@@ -43,7 +43,9 @@ with everything they use.
   for this translation, as a patch against the version of AnTT used,
   and `CHANGES.md`, which describes each of them.
 - `docs/` tells how the translation was done: `highlights.md` lists its
-  important steps, `how-it-was-done.md` is the account of the work, with
+  important steps, `difficulties-and-decisions.md` the main difficulties
+  and the decisions taken, and by whom, `how-it-was-done.md` is the
+  account of the work, with
   its ups and downs, and `log.md` the dated log kept along the way,
   which ends with the mistakes made.
 

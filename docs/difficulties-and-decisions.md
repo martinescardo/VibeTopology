@@ -1,0 +1,95 @@
+# Difficulties and decisions
+
+The main difficulties met in translating TypeTopology into AnTT, and the
+decisions taken along the way, with who took each. Martin Escardo
+directed the work and Claude carried it out. The full account is
+`how-it-was-done.md`.
+
+## Difficulties
+
+1. **Universes.** AnTT's levels are prenex, so it has nothing like
+   Agda's `𝓤ω`, where TypeTopology's hypotheses live: `FunExt`,
+   `propositional-truncations-exist`, the quotients. In all of
+   TypeTopology, 56% of the definitions take such a hypothesis, directly
+   or through an enclosing module.
+2. **Structural recursion.** AnTT checks each recursive call against the
+   patterns of its own clause. Agda also accepts recursion through
+   where-helpers, at rebuilt arguments and by size-change. Most of the
+   translator work, and all the hand repairs but one, come from this.
+3. **Matching inside pairs.** AnTT's record patterns bind variables
+   only, while TypeTopology matches freely inside pairs, including on
+   `refl` under constructors.
+4. **Induction-recursion.** AnTT does not have it. The codes for ordinals
+   in `Ordinals.InductiveRecursiveCodesInterpretations` are defined by
+   it.
+5. **Built-in types.** Agda binds each built-in notion once, and both
+   the translator's reflection and TypeTopology want to bind `ℕ`, `Bool`,
+   `List`, `Maybe` and `ℤ`.
+6. **Silent failures.** An import clash kept 154 of the 258 modules of
+   the closure of UF from being checked at all, which showed up only as
+   modules missing from the counts.
+7. **Fixed tests.** AnTT's own test fixtures may not change, so several
+   translator changes had to be narrowed until their expected outputs
+   stayed the same.
+8. **Hand repairs tied to generated text.** A repair must repeat the
+   generated statement exactly and replaces a whole emitted block, which
+   made some repairs harder to install than to write.
+9. **The proved kernel.** AnTT's second kernel, whose soundness is
+   proved in Lean, rechecks through AnTT's cache, which does not work on
+   macOS. The library has so far been checked by the main kernel only.
+
+## Decisions taken by Martin
+
+1. **What to translate, and in what order:** the safe part of
+   TypeTopology, starting with MLTT, then `source/TypeTopology`, then
+   `source/Ordinals` and `source/Groups`, with `source/TypeTopology` to
+   be completed before Ordinals.
+2. **The universe `𝓤ω`.** Of the three options Claude put forward, a
+   hypothesis becomes one argument for each level instance at which a
+   definition uses it. This keeps TypeTopology's discipline that every
+   assumption is visible in the type of the theorem that uses it.
+3. **Induction-recursion.** To change TypeTopology, in the translated
+   copy only: the codes become an indexed family, moving them from `𝓤₀`
+   to `𝓤₁`, so that `Definition-7-1` is stated at `𝓤₁`.
+4. **Installing before completion.** To install `source/TypeTopology`
+   at 11,380 of 11,388 declarations, and then to complete it.
+5. **Names:** the library is VibeTopology, and its source folder is
+   `source`, as in TypeTopology.
+6. **Recovery.** To restore the translator's source, which Claude had
+   deleted, from the Time Machine snapshot, as Claude recommended.
+7. **The record of the work:** to keep a record of Claude's mistakes, to
+   publish everything in a private repository with an account of the
+   work, and to render the library in html, with the universes shown
+   without dots.
+8. **A vibe coded project.** To leave the choices of method to Claude,
+   while keeping a say.
+
+## Decisions taken by Claude
+
+1. **AnTT stays as Anthropic ships it.** Only the translator changes, so
+   that every verdict is AnTT's own, and every change to the translator
+   leaves its 176 tests passing.
+2. **The translator first.** A declaration is fixed in the translator
+   where that is reasonable, so that every declaration of the same shape
+   benefits, and by a hand repair otherwise. TypeTopology itself is
+   changed only with Martin's decision, with one exception: the patch
+   for the built-in types, without which the translator does not run.
+3. **Hand repairs state what TypeTopology states.** Each repeats the
+   generated statement exactly, and the translator checks that it does.
+   All follow Agda's clauses except `mult-commutativity`, which needed a
+   new proof by structural recursion.
+4. **Records in `𝓤ω`.** Such a record becomes records over levels, one
+   for each number of levels its fields take, and the declarations in
+   `𝓤ω` are left out once their families stand for them.
+5. **Induction-recursion in the translator.** Mutually defined
+   functions whose types name each other become one function into a Σ
+   type, so that the equations of the original clauses still hold by
+   computation.
+6. **Regression after every change.** Every change is followed by full
+   runs over the test closures, compared declaration by declaration with
+   the previous runs, so that a gain elsewhere never hides a loss.
+7. **The repository.** VibeTopology itself is the repository; AnTT is
+   not included, and the translator changes are given as a patch.
+8. **The html rendering.** It follows TypeTopology's own pages and shows
+   the code as TypeTopology writes it, by hiding and showing rather than
+   rewriting, so that each page still holds the text that AnTT checked.
