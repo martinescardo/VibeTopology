@@ -316,6 +316,19 @@ such a declaration.
   README updated: the table, the paragraph on 𝓤ω, and the repair of
   `recurs`, retired since generalize.rs, taken off the list.
 
+## 2026-12-21: the private repository
+
+- At Martin's request, ~/claude/VibeTopology became a git repository and
+  was pushed as the private GitHub repository martinescardo/VibeTopology
+  (version 83b25584, committed under Martin's name only). Added for it:
+  `translator/` (the patch of translator changes, `CHANGES.md` with
+  their description, and a README naming AnTT version 3237c1496) and
+  `docs/` (`how-it-was-done.md`, an account of the work with its ups
+  and downs, and `log.md`, a copy of this log). The README points to
+  both and describes the tools by the repository's own files. Martin
+  left the choices to me: the repository is VibeTopology itself, AnTT
+  is not included, and the account was pushed for him to revise there.
+
 ## My mistakes
 
 Kept at Martin's request, for the history of the work: the mistakes I

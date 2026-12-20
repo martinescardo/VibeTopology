@@ -17,8 +17,9 @@ course of the work day by day, with the figures after each stage.
 Next comes what the translation needed: the changes to TypeTopology,
 the configuration, the changes to the translator, and the hand
 repairs. We then turn to the ups and downs, including the mistakes
-Claude made, and close with what comes next and how to reproduce the
-translation.
+Claude made. Next we say how close the translation is to TypeTopology:
+where it differs, how it was checked, and what it leaves out. We close
+with what comes next and how to reproduce the translation.
 
 ## The setting
 
@@ -371,22 +372,83 @@ translator rebuilt while test runs were using it, and the number of
 hand repairs given as 6 rather than 8 in a summary. Each was corrected
 when found, and the procedures were changed so that it would not recur.
 
+## How close the translation is to TypeTopology
+
+### Where it differs
+
+Within its scope the translation is complete: every declaration that
+the translator writes for `source/TypeTopology` and for what it uses is
+admitted, none is refused or left with a hole, and none is skipped or
+pruned. It differs from TypeTopology in the following ways.
+
+- Declarations in `𝓤ω` do not appear under their own names. The
+  records `propositional-truncations-exist`,
+  `general-set-quotients-exist⁼` and `general-set-quotients-exist⁺`,
+  the names `set-quotients-exist`, `large-set-quotients-exist` and
+  `Definition-2-16`, and the definitions whose value is such a record
+  are each rendered by their family over levels, every member of which
+  is admitted, and the translator reports which declarations were
+  rendered in this way. A reader comparing the library with
+  TypeTopology name by name meets these families in place of the
+  original declarations. In the same way, `general-set-quotients-exist
+  ℓ` is present as its copies for the two functions on universes that
+  TypeTopology applies it to, `λ 𝓤 → 𝓤` and `_⁺`, rather than as a
+  theory over every `ℓ`.
+- TypeTopology was changed before translating, in the two ways
+  described above. With `builtins.patch`, `ℕ`, `Bool`, `List`, `Maybe`
+  and `ℤ` are Agda's own types, which agree with TypeTopology's up to
+  the order of the two constructors of `Bool`. With `ir-codes.patch`,
+  the inductive-recursive codes are an indexed family, which moves them
+  from `𝓤₀` to `𝓤₁`, so that `Definition-7-1` is stated at `𝓤₁`. This
+  is a change of statement, decided by Martin.
+- Eight declarations are hand repairs. Each states exactly what
+  TypeTopology states. The repair of `mult-commutativity` gives a proof
+  of its own, and the repairs of the three `filter-member` lemmas
+  compute as Agda's do at every list built from `[]` and `_∷_`, while
+  at a list variable they wait for the list where Agda's reduce to a
+  call of the lemma.
+- The where-functions of TypeTopology become functions of their own,
+  often with arguments added, as a recursive call passed in or the
+  components of a pair taken apart. Their names and argument lists
+  differ from Agda's, while the theorems that use them keep their
+  statements.
+
+### How it was checked
+
+AnTT has two kernels. The main kernel gives the verdicts of `antt
+check`, and every figure in this account is its verdict. The second,
+whose soundness is proved in Lean, rechecks in `antt-core` the finished
+terms that `antt check` writes to its cache. On macOS AnTT runs without
+its cache, since it finds its own build through `/proc`, which Linux
+has, so the library has been checked by the main kernel and has yet to
+be rechecked by the proved one, which a Linux machine can do. AnTT's
+own overview describes both kernels as only days old.
+
+AnTT is designed without axiom K and without uniqueness of identity
+proofs: a match on `refl` keeps an equation whose two sides are the
+same rather than deleting it, as Agda does under `--without-K`. This is
+the setting that TypeTopology works in, and the one in which
+univalence, which refutes axiom K, can be taken as a hypothesis.
+
+### What it leaves out
+
+The modules outside `source/TypeTopology` are present only in part,
+with the definitions that `source/TypeTopology` uses: the library has
+336 modules, of the 984 in the safe part of TypeTopology. Of the rest,
+`source/Ordinals` and `source/Groups` are in progress, with 11,673 of
+the 12,170 declarations of their closure admitted, and the closure of
+UF has 7,560 of 7,737 admitted. The other directories of TypeTopology
+are still to be tried.
+
 ## What comes next
 
-The next stage is `source/Ordinals`, whose closure together with
-`source/Groups` stands at 11,673 admitted declarations of 12,170. The
-largest groups of what remains are the quotients and the propositional
-truncation used whole in modules outside `source/TypeTopology`, matches
-on `refl` inside pairs in the exponentiation of ordinals, and a few
-recursions that are not yet structural for AnTT. After that come
-`source/Groups` and the rest of UF.
-
-Declarations in `𝓤ω` do not appear under their own names in the
-library. Each is rendered by its family over levels, every member of
-which is admitted, and the translator records which declarations were
-rendered in this way. A reader comparing the library with TypeTopology
-name by name meets these families in place of the original
-declarations.
+The next stage is `source/Ordinals`. The largest groups of what
+remains in its closure and that of `source/Groups` are the quotients
+and the propositional truncation used whole in modules outside
+`source/TypeTopology`, matches on `refl` inside pairs in the
+exponentiation of ordinals, and a few recursions that are not yet
+structural for AnTT. After that come `source/Groups` and the rest of
+UF.
 
 ## Reproducing the translation
 
