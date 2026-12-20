@@ -1,0 +1,69 @@
+/* Aspects. */
+.Agda .Comment       { color: #808080 }
+.Agda .Background    { color: black }
+.Agda .Markup        { color: LightGray }
+.Agda .Keyword       { color: #CD6600 }
+.Agda .String        { color: #B22222 }
+.Agda .Number        { color: #A020F0 }
+.Agda .Symbol        { color: #404040 }
+.Agda .PrimitiveType { color: #0000CD }
+.Agda .Pragma        { color: black   }
+.Agda .Operator      {}
+.Agda .Hole          { background: #B4EEB4 }
+
+/* NameKinds. */
+.Agda .Bound                  { color: #191970   }
+.Agda .Generalizable          { color: #191970   }
+.Agda .InductiveConstructor   { color: #008B00 }
+.Agda .CoinductiveConstructor { color: #8B7500 }
+.Agda .Datatype               { color: #0000CD }
+.Agda .Field                  { color: #EE1289 }
+.Agda .Function               { color: #0000CD }
+.Agda .Module                 { color: #A020F0 }
+.Agda .Postulate              { color: #0000CD }
+.Agda .Primitive              { color: #0000CD }
+.Agda .Record                 { color: #0000CD }
+
+/* OtherAspects. */
+.Agda .DottedPattern        {}
+.Agda .UnsolvedMeta         { color: black; background: yellow         }
+.Agda .UnsolvedConstraint   { color: black; background: yellow         }
+.Agda .TerminationProblem   { color: black; background: #FFA07A        }
+.Agda .IncompletePattern    { color: black; background: #F5DEB3        }
+.Agda .Error                { color: red;   text-decoration: underline }
+.Agda .TypeChecks           { color: black; background: #ADD8E6        }
+.Agda .Deadcode             { color: black; background: #808080        }
+.Agda .ShadowingInTelescope { color: black; background: #808080        }
+
+/* Standard attributes. */
+.Agda a { text-decoration: none }
+.Agda a[href]:hover { background-color: #B4EEB4 }
+.Agda [href].hover-highlight { background-color: #B4EEB4; }
+
+/* What render-html.py shows otherwise than AnTT's text, so that the
+   code reads as TypeTopology writes it: universes, (X : 𝓤) and 𝓤⁺ for
+   ◌̇ {𝓤} and Type (𝓤 + 1); pairs, (a , b) for record { pr₁ = a ;
+   pr₂ = b }; and operators in infix form, x ＝ y for ◌＝◌ x y. The text
+   as AnTT checked it stays in the page, in <as-checked>, and what is
+   shown in its place is in <shown>. Taking out the first line and
+   hiding <shown> instead gives the text as checked, with the arguments
+   of an operator in the order in which the operator shows them. */
+.Agda as-checked { display: none }
+
+/* The implicit arguments of an application, {𝓤, 𝓥} and {X = A}, the
+   implicit binders that nothing shown uses, and brackets made
+   unnecessary by the above and by TypeTopology's fixities, all marked
+   up by render-html.py. Taking this line out shows them again. */
+.Agda implicit { display: none }
+
+/* The module qualifier of a name, as in MLTT⋅Sigma-Type.Σ, which the
+   link says. Taking this line out shows it again. */
+.Agda qualifier { display: none }
+
+/* The translator's marker before each declaration, -- @generated name.
+   Taking this line out shows it again. */
+.Agda generated { display: none }
+
+/* The translator writes a declaration on one line, so long lines are
+   wrapped at the width of the window. */
+pre.Agda { white-space: pre-wrap }

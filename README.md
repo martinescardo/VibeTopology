@@ -26,6 +26,19 @@ with everything they use.
     learned to write itself;
   - `regen.sh`, which regenerates `source/` and `residue/` from scratch
     in about a minute.
+  - `render-html.py`, which writes `html/` from `source/`, with AnTT's
+    `antt tokens`, in about a minute, and `FIXITIES.tsv`, the fixities
+    of TypeTopology's operators, which it uses for brackets, and
+    `Agda.css`, the stylesheet.
+- `html/` renders the library for reading, one page per module, named
+  as TypeTopology names its pages, with every name linked to its
+  definition and an index in `html/index.html`. The pages follow
+  TypeTopology's own, with its stylesheet, and show the code as
+  TypeTopology writes it: universes as `(X : 𝓤)`, operators in infix
+  form, pairs as `(a , b)`, and implicit arguments hidden. Each page
+  holds the text that AnTT checked, and `html/Agda.css` says how to show
+  it. A button on each page leads to the original Agda module in
+  TypeTopology.
 - `translator/` has the changes made to AnTT's translator `agda2antt`
   for this translation, as a patch against the version of AnTT used,
   and `CHANGES.md`, which describes each of them.

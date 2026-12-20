@@ -1,0 +1,421 @@
+<!DOCTYPE HTML>
+<html><head><meta charset="utf-8"><title>VibeTopology</title><link rel="stylesheet" href="Agda.css"></head><body><pre class="Agda"><a class="Background">VibeTopology
+
+A translation of TypeTopology into AnTT. Every module below is
+checked by AnTT in full. Universes are shown as TypeTopology
+shows them, as in (X : 𝓤), and implicit arguments are hidden,
+as in the Agda source.
+
+How the translation was done: </a><a href="https://github.com/martinescardo/VibeTopology/blob/main/docs/how-it-was-done.md" class="Background">docs/how-it-was-done.md</a>
+
+<a id="Agda"></a><a class="Keyword">Agda</a>
+
+  <a href="Agda.html" class="Module">Agda</a>
+  <a href="Agda.Builtin.html" class="Module">Agda.Builtin</a>
+  <a href="Agda.Builtin.Bool.html" class="Module">Agda.Builtin.Bool</a>
+  <a href="Agda.Builtin.Int.html" class="Module">Agda.Builtin.Int</a>
+  <a href="Agda.Builtin.List.html" class="Module">Agda.Builtin.List</a>
+  <a href="Agda.Builtin.Maybe.html" class="Module">Agda.Builtin.Maybe</a>
+  <a href="Agda.Builtin.Nat.html" class="Module">Agda.Builtin.Nat</a>
+
+<a id="Apartness"></a><a class="Keyword">Apartness</a>
+
+  <a href="Apartness.html" class="Module">Apartness</a>
+  <a href="Apartness.Definition.html" class="Module">Apartness.Definition</a>
+  <a href="Apartness.Definition.Apartness.html" class="Module">Apartness.Definition.Apartness</a>
+
+<a id="CantorSchroederBernstein"></a><a class="Keyword">CantorSchroederBernstein</a>
+
+  <a href="CantorSchroederBernstein.html" class="Module">CantorSchroederBernstein</a>
+  <a href="CantorSchroederBernstein.CSB-WLPO.html" class="Module">CantorSchroederBernstein.CSB-WLPO</a>
+
+<a id="CoNaturals"></a><a class="Keyword">CoNaturals</a>
+
+  <a href="CoNaturals.html" class="Module">CoNaturals</a>
+  <a href="CoNaturals.UniversalProperty.html" class="Module">CoNaturals.UniversalProperty</a>
+
+<a id="DedekindReals"></a><a class="Keyword">DedekindReals</a>
+
+  <a href="DedekindReals.html" class="Module">DedekindReals</a>
+  <a href="DedekindReals.Order.html" class="Module">DedekindReals.Order</a>
+  <a href="DedekindReals.Type&#x27;.html" class="Module">DedekindReals.Type&#x27;</a>
+
+<a id="Fin"></a><a class="Keyword">Fin</a>
+
+  <a href="Fin.html" class="Module">Fin</a>
+  <a href="Fin.Bishop.html" class="Module">Fin.Bishop</a>
+  <a href="Fin.Embeddings.html" class="Module">Fin.Embeddings</a>
+  <a href="Fin.Order.html" class="Module">Fin.Order</a>
+  <a href="Fin.Topology.html" class="Module">Fin.Topology</a>
+  <a href="Fin.Type&#x27;.html" class="Module">Fin.Type&#x27;</a>
+  <a href="Fin.Variation.html" class="Module">Fin.Variation</a>
+
+<a id="InjectiveTypes"></a><a class="Keyword">InjectiveTypes</a>
+
+  <a href="InjectiveTypes.html" class="Module">InjectiveTypes</a>
+  <a href="InjectiveTypes.Blackboard.html" class="Module">InjectiveTypes.Blackboard</a>
+
+<a id="Integers"></a><a class="Keyword">Integers</a>
+
+  <a href="Integers.html" class="Module">Integers</a>
+  <a href="Integers.Abs.html" class="Module">Integers.Abs</a>
+  <a href="Integers.Addition.html" class="Module">Integers.Addition</a>
+  <a href="Integers.Division.html" class="Module">Integers.Division</a>
+  <a href="Integers.HCF.html" class="Module">Integers.HCF</a>
+  <a href="Integers.Multiplication.html" class="Module">Integers.Multiplication</a>
+  <a href="Integers.Negation.html" class="Module">Integers.Negation</a>
+  <a href="Integers.Order.html" class="Module">Integers.Order</a>
+  <a href="Integers.Type&#x27;.html" class="Module">Integers.Type&#x27;</a>
+
+<a id="MGS"></a><a class="Keyword">MGS</a>
+
+  <a href="MGS.html" class="Module">MGS</a>
+  <a href="MGS.Basic-UF.html" class="Module">MGS.Basic-UF</a>
+  <a href="MGS.Equivalences.html" class="Module">MGS.Equivalences</a>
+  <a href="MGS.FunExt-from-Univalence.html" class="Module">MGS.FunExt-from-Univalence</a>
+  <a href="MGS.MLTT.html" class="Module">MGS.MLTT</a>
+  <a href="MGS.Retracts.html" class="Module">MGS.Retracts</a>
+  <a href="MGS.Solved-Exercises.html" class="Module">MGS.Solved-Exercises</a>
+  <a href="MGS.TypeTopology-Interface.html" class="Module">MGS.TypeTopology-Interface</a>
+  <a href="MGS.Universe-Lifting.html" class="Module">MGS.Universe-Lifting</a>
+
+<a id="MLTT"></a><a class="Keyword">MLTT</a>
+
+  <a href="MLTT.html" class="Module">MLTT</a>
+  <a href="MLTT.AlternativePlus.html" class="Module">MLTT.AlternativePlus</a>
+  <a href="MLTT.Bool.html" class="Module">MLTT.Bool</a>
+  <a href="MLTT.Empty.html" class="Module">MLTT.Empty</a>
+  <a href="MLTT.Empty-Type.html" class="Module">MLTT.Empty-Type</a>
+  <a href="MLTT.Fin.html" class="Module">MLTT.Fin</a>
+  <a href="MLTT.Id.html" class="Module">MLTT.Id</a>
+  <a href="MLTT.Identity-Type.html" class="Module">MLTT.Identity-Type</a>
+  <a href="MLTT.List.html" class="Module">MLTT.List</a>
+  <a href="MLTT.List-Properties.html" class="Module">MLTT.List-Properties</a>
+  <a href="MLTT.List-Properties.list-indexing.html" class="Module">MLTT.List-Properties.list-indexing</a>
+  <a href="MLTT.List.list-util.html" class="Module">MLTT.List.list-util</a>
+  <a href="MLTT.Maybe.html" class="Module">MLTT.Maybe</a>
+  <a href="MLTT.NaturalNumbers.html" class="Module">MLTT.NaturalNumbers</a>
+  <a href="MLTT.Negation.html" class="Module">MLTT.Negation</a>
+  <a href="MLTT.Pi.html" class="Module">MLTT.Pi</a>
+  <a href="MLTT.Plus.html" class="Module">MLTT.Plus</a>
+  <a href="MLTT.Plus-Properties.html" class="Module">MLTT.Plus-Properties</a>
+  <a href="MLTT.Plus-Properties.Defs.html" class="Module">MLTT.Plus-Properties.Defs</a>
+  <a href="MLTT.Plus-Properties.Defs.encode-decode-inl.html" class="Module">MLTT.Plus-Properties.Defs.encode-decode-inl</a>
+  <a href="MLTT.Plus-Properties.Defs.encode-decode-inr.html" class="Module">MLTT.Plus-Properties.Defs.encode-decode-inr</a>
+  <a href="MLTT.Plus-Type.html" class="Module">MLTT.Plus-Type</a>
+  <a href="MLTT.Sigma.html" class="Module">MLTT.Sigma</a>
+  <a href="MLTT.Sigma-Type.html" class="Module">MLTT.Sigma-Type</a>
+  <a href="MLTT.SpartanList.html" class="Module">MLTT.SpartanList</a>
+  <a href="MLTT.Two.html" class="Module">MLTT.Two</a>
+  <a href="MLTT.Two-Properties.html" class="Module">MLTT.Two-Properties</a>
+  <a href="MLTT.Unit.html" class="Module">MLTT.Unit</a>
+  <a href="MLTT.Unit-Properties.html" class="Module">MLTT.Unit-Properties</a>
+  <a href="MLTT.Unit-Type.html" class="Module">MLTT.Unit-Type</a>
+  <a href="MLTT.Universes.html" class="Module">MLTT.Universes</a>
+  <a href="MLTT.Vector.html" class="Module">MLTT.Vector</a>
+  <a href="MLTT.Vector.vector-util.html" class="Module">MLTT.Vector.vector-util</a>
+
+<a id="Modal"></a><a class="Keyword">Modal</a>
+
+  <a href="Modal.html" class="Module">Modal</a>
+  <a href="Modal.Homotopy.html" class="Module">Modal.Homotopy</a>
+  <a href="Modal.Open.html" class="Module">Modal.Open</a>
+  <a href="Modal.ReflectiveSubuniverse.html" class="Module">Modal.ReflectiveSubuniverse</a>
+  <a href="Modal.SigmaClosedReflectiveSubuniverse.html" class="Module">Modal.SigmaClosedReflectiveSubuniverse</a>
+  <a href="Modal.Subuniverse.html" class="Module">Modal.Subuniverse</a>
+
+<a id="Naturals"></a><a class="Keyword">Naturals</a>
+
+  <a href="Naturals.html" class="Module">Naturals</a>
+  <a href="Naturals.Addition.html" class="Module">Naturals.Addition</a>
+  <a href="Naturals.Binary.html" class="Module">Naturals.Binary</a>
+  <a href="Naturals.Division.html" class="Module">Naturals.Division</a>
+  <a href="Naturals.ExitTruncation.html" class="Module">Naturals.ExitTruncation</a>
+  <a href="Naturals.ExitTruncation.exit-truncations.html" class="Module">Naturals.ExitTruncation.exit-truncations</a>
+  <a href="Naturals.HCF.html" class="Module">Naturals.HCF</a>
+  <a href="Naturals.Multiplication.html" class="Module">Naturals.Multiplication</a>
+  <a href="Naturals.Order.html" class="Module">Naturals.Order</a>
+  <a href="Naturals.Properties.html" class="Module">Naturals.Properties</a>
+  <a href="Naturals.Sequence.html" class="Module">Naturals.Sequence</a>
+  <a href="Naturals.Subtraction.html" class="Module">Naturals.Subtraction</a>
+  <a href="Naturals.UniversalProperty.html" class="Module">Naturals.UniversalProperty</a>
+
+<a id="Notation"></a><a class="Keyword">Notation</a>
+
+  <a href="Notation.html" class="Module">Notation</a>
+  <a href="Notation.CanonicalMap.html" class="Module">Notation.CanonicalMap</a>
+  <a href="Notation.General.html" class="Module">Notation.General</a>
+  <a href="Notation.Order.html" class="Module">Notation.Order</a>
+
+<a id="NotionsOfDecidability"></a><a class="Keyword">NotionsOfDecidability</a>
+
+  <a href="NotionsOfDecidability.html" class="Module">NotionsOfDecidability</a>
+  <a href="NotionsOfDecidability.Complemented.html" class="Module">NotionsOfDecidability.Complemented</a>
+  <a href="NotionsOfDecidability.Decidable.html" class="Module">NotionsOfDecidability.Decidable</a>
+
+<a id="Ordinals"></a><a class="Keyword">Ordinals</a>
+
+  <a href="Ordinals.html" class="Module">Ordinals</a>
+  <a href="Ordinals.AdditionProperties.html" class="Module">Ordinals.AdditionProperties</a>
+  <a href="Ordinals.Arithmetic.html" class="Module">Ordinals.Arithmetic</a>
+  <a href="Ordinals.BrouwerCodes.html" class="Module">Ordinals.BrouwerCodes</a>
+  <a href="Ordinals.BrouwerCodesDiscreteAndCompactInterpretations.html" class="Module">Ordinals.BrouwerCodesDiscreteAndCompactInterpretations</a>
+  <a href="Ordinals.BrouwerCodesInterpretations.html" class="Module">Ordinals.BrouwerCodesInterpretations</a>
+  <a href="Ordinals.BrouwerCodesIntoInductiveRecursiveCodes.html" class="Module">Ordinals.BrouwerCodesIntoInductiveRecursiveCodes</a>
+  <a href="Ordinals.ChurchEncoding.html" class="Module">Ordinals.ChurchEncoding</a>
+  <a href="Ordinals.Closure.html" class="Module">Ordinals.Closure</a>
+  <a href="Ordinals.CompactnessOfSuprema.html" class="Module">Ordinals.CompactnessOfSuprema</a>
+  <a href="Ordinals.ConvergentSequence.html" class="Module">Ordinals.ConvergentSequence</a>
+  <a href="Ordinals.Equivalence.html" class="Module">Ordinals.Equivalence</a>
+  <a href="Ordinals.FailureOfTotalSeparatedness.html" class="Module">Ordinals.FailureOfTotalSeparatedness</a>
+  <a href="Ordinals.FailureOfTrichotomy.html" class="Module">Ordinals.FailureOfTrichotomy</a>
+  <a href="Ordinals.Fin.html" class="Module">Ordinals.Fin</a>
+  <a href="Ordinals.InductiveRecursiveCodesInterpretations.html" class="Module">Ordinals.InductiveRecursiveCodesInterpretations</a>
+  <a href="Ordinals.InductiveRecursiveCodesInterpretations.Defs.html" class="Module">Ordinals.InductiveRecursiveCodesInterpretations.Defs</a>
+  <a href="Ordinals.InductiveRecursiveCodesInterpretations.Defs.Κ-extension.html" class="Module">Ordinals.InductiveRecursiveCodesInterpretations.Defs.Κ-extension</a>
+  <a href="Ordinals.InfProperty.html" class="Module">Ordinals.InfProperty</a>
+  <a href="Ordinals.Injectivity.html" class="Module">Ordinals.Injectivity</a>
+  <a href="Ordinals.Injectivity.ordinals-injectivity.html" class="Module">Ordinals.Injectivity.ordinals-injectivity</a>
+  <a href="Ordinals.Injectivity.ordinals-injectivity-order.html" class="Module">Ordinals.Injectivity.ordinals-injectivity-order</a>
+  <a href="Ordinals.Injectivity.topped-ordinals-injectivity.html" class="Module">Ordinals.Injectivity.topped-ordinals-injectivity</a>
+  <a href="Ordinals.LexicographicCompactness.html" class="Module">Ordinals.LexicographicCompactness</a>
+  <a href="Ordinals.LexicographicOrder.html" class="Module">Ordinals.LexicographicOrder</a>
+  <a href="Ordinals.LexicographicOrder.lexicographic-commutation.html" class="Module">Ordinals.LexicographicOrder.lexicographic-commutation</a>
+  <a href="Ordinals.LimitPoints.html" class="Module">Ordinals.LimitPoints</a>
+  <a href="Ordinals.Maps.html" class="Module">Ordinals.Maps</a>
+  <a href="Ordinals.Notions.html" class="Module">Ordinals.Notions</a>
+  <a href="Ordinals.Omega.html" class="Module">Ordinals.Omega</a>
+  <a href="Ordinals.OrdinalOfOrdinals.html" class="Module">Ordinals.OrdinalOfOrdinals</a>
+  <a href="Ordinals.OrdinalOfOrdinalsSuprema.html" class="Module">Ordinals.OrdinalOfOrdinalsSuprema</a>
+  <a href="Ordinals.OrdinalOfOrdinalsSuprema.Defs.html" class="Module">Ordinals.OrdinalOfOrdinalsSuprema.Defs</a>
+  <a href="Ordinals.OrdinalOfOrdinalsSuprema.Defs.construction-using-image.html" class="Module">Ordinals.OrdinalOfOrdinalsSuprema.Defs.construction-using-image</a>
+  <a href="Ordinals.OrdinalOfOrdinalsSuprema.suprema.html" class="Module">Ordinals.OrdinalOfOrdinalsSuprema.suprema</a>
+  <a href="Ordinals.OrdinalOfTruthValues.html" class="Module">Ordinals.OrdinalOfTruthValues</a>
+  <a href="Ordinals.Propositions.html" class="Module">Ordinals.Propositions</a>
+  <a href="Ordinals.ShulmanTaboo.html" class="Module">Ordinals.ShulmanTaboo</a>
+  <a href="Ordinals.SupSum.html" class="Module">Ordinals.SupSum</a>
+  <a href="Ordinals.Taboos.html" class="Module">Ordinals.Taboos</a>
+  <a href="Ordinals.Taboos.Defs.html" class="Module">Ordinals.Taboos.Defs</a>
+  <a href="Ordinals.Taboos.Defs.discrete-trichotomous-taboo-construction.html" class="Module">Ordinals.Taboos.Defs.discrete-trichotomous-taboo-construction</a>
+  <a href="Ordinals.ToppedAdditionProperties.html" class="Module">Ordinals.ToppedAdditionProperties</a>
+  <a href="Ordinals.ToppedArithmetic.html" class="Module">Ordinals.ToppedArithmetic</a>
+  <a href="Ordinals.ToppedType.html" class="Module">Ordinals.ToppedType</a>
+  <a href="Ordinals.TotallySeparated.html" class="Module">Ordinals.TotallySeparated</a>
+  <a href="Ordinals.TrichotomousArithmetic.html" class="Module">Ordinals.TrichotomousArithmetic</a>
+  <a href="Ordinals.TrichotomousType.html" class="Module">Ordinals.TrichotomousType</a>
+  <a href="Ordinals.Two.html" class="Module">Ordinals.Two</a>
+  <a href="Ordinals.Type&#x27;.html" class="Module">Ordinals.Type&#x27;</a>
+  <a href="Ordinals.Underlying.html" class="Module">Ordinals.Underlying</a>
+  <a href="Ordinals.WellOrderArithmetic.html" class="Module">Ordinals.WellOrderArithmetic</a>
+  <a href="Ordinals.WellOrderArithmetic.pip.html" class="Module">Ordinals.WellOrderArithmetic.pip</a>
+  <a href="Ordinals.WellOrderArithmetic.plus.html" class="Module">Ordinals.WellOrderArithmetic.plus</a>
+  <a href="Ordinals.WellOrderArithmetic.prop.html" class="Module">Ordinals.WellOrderArithmetic.prop</a>
+  <a href="Ordinals.WellOrderArithmetic.sum.html" class="Module">Ordinals.WellOrderArithmetic.sum</a>
+  <a href="Ordinals.WellOrderArithmetic.sum-cotransitive.html" class="Module">Ordinals.WellOrderArithmetic.sum-cotransitive</a>
+  <a href="Ordinals.WellOrderArithmetic.sum-top.html" class="Module">Ordinals.WellOrderArithmetic.sum-top</a>
+  <a href="Ordinals.WellOrderArithmetic.times.html" class="Module">Ordinals.WellOrderArithmetic.times</a>
+  <a href="Ordinals.WellOrderExtension.html" class="Module">Ordinals.WellOrderExtension</a>
+  <a href="Ordinals.WellOrderExtension.extension.html" class="Module">Ordinals.WellOrderExtension.extension</a>
+  <a href="Ordinals.WellOrderTransport.html" class="Module">Ordinals.WellOrderTransport</a>
+  <a href="Ordinals.WellOrderTransport.Defs.html" class="Module">Ordinals.WellOrderTransport.Defs</a>
+  <a href="Ordinals.WellOrderTransport.Defs.order-transfer-lemma₁.html" class="Module">Ordinals.WellOrderTransport.Defs.order-transfer-lemma₁</a>
+  <a href="Ordinals.WellOrderTransport.Defs.order-transfer-lemma₂.html" class="Module">Ordinals.WellOrderTransport.Defs.order-transfer-lemma₂</a>
+
+<a id="Quotient"></a><a class="Keyword">Quotient</a>
+
+  <a href="Quotient.html" class="Module">Quotient</a>
+  <a href="Quotient.FromSetReplacement.html" class="Module">Quotient.FromSetReplacement</a>
+  <a href="Quotient.GivesSetReplacement.html" class="Module">Quotient.GivesSetReplacement</a>
+  <a href="Quotient.GivesSetReplacement.Defs.html" class="Module">Quotient.GivesSetReplacement.Defs</a>
+  <a href="Quotient.GivesSetReplacement.Defs.set-replacement-construction.html" class="Module">Quotient.GivesSetReplacement.Defs.set-replacement-construction</a>
+  <a href="Quotient.Large.html" class="Module">Quotient.Large</a>
+  <a href="Quotient.Large.Defs.html" class="Module">Quotient.Large.Defs</a>
+  <a href="Quotient.Large.Defs.large-quotient.html" class="Module">Quotient.Large.Defs.large-quotient</a>
+  <a href="Quotient.Type&#x27;.html" class="Module">Quotient.Type&#x27;</a>
+  <a href="Quotient.Type&#x27;.general-set-quotients-exist.html" class="Module">Quotient.Type&#x27;.general-set-quotients-exist</a>
+
+<a id="Rationals"></a><a class="Keyword">Rationals</a>
+
+  <a href="Rationals.html" class="Module">Rationals</a>
+  <a href="Rationals.Addition.html" class="Module">Rationals.Addition</a>
+  <a href="Rationals.Fractions.html" class="Module">Rationals.Fractions</a>
+  <a href="Rationals.FractionsOperations.html" class="Module">Rationals.FractionsOperations</a>
+  <a href="Rationals.FractionsOrder.html" class="Module">Rationals.FractionsOrder</a>
+  <a href="Rationals.Multiplication.html" class="Module">Rationals.Multiplication</a>
+  <a href="Rationals.Negation.html" class="Module">Rationals.Negation</a>
+  <a href="Rationals.Order.html" class="Module">Rationals.Order</a>
+  <a href="Rationals.Type&#x27;.html" class="Module">Rationals.Type&#x27;</a>
+
+<a id="Slice"></a><a class="Keyword">Slice</a>
+
+  <a href="Slice.html" class="Module">Slice</a>
+  <a href="Slice.Construction.html" class="Module">Slice.Construction</a>
+
+<a id="SyntheticHomotopyTheory"></a><a class="Keyword">SyntheticHomotopyTheory</a>
+
+  <a href="SyntheticHomotopyTheory.html" class="Module">SyntheticHomotopyTheory</a>
+  <a href="SyntheticHomotopyTheory.Circle.html" class="Module">SyntheticHomotopyTheory.Circle</a>
+  <a href="SyntheticHomotopyTheory.Circle.Construction.html" class="Module">SyntheticHomotopyTheory.Circle.Construction</a>
+  <a href="SyntheticHomotopyTheory.Circle.Integers.html" class="Module">SyntheticHomotopyTheory.Circle.Integers</a>
+  <a href="SyntheticHomotopyTheory.Circle.Integers-Properties.html" class="Module">SyntheticHomotopyTheory.Circle.Integers-Properties</a>
+  <a href="SyntheticHomotopyTheory.Circle.Integers-SymmetricInduction.html" class="Module">SyntheticHomotopyTheory.Circle.Integers-SymmetricInduction</a>
+
+<a id="TWA"></a><a class="Keyword">TWA</a>
+
+  <a href="TWA.html" class="Module">TWA</a>
+  <a href="TWA.Closeness.html" class="Module">TWA.Closeness</a>
+  <a href="TWA.Closeness.Defs.html" class="Module">TWA.Closeness.Defs</a>
+  <a href="TWA.Closeness.Defs.sequences.html" class="Module">TWA.Closeness.Defs.sequences</a>
+
+<a id="Taboos"></a><a class="Keyword">Taboos</a>
+
+  <a href="Taboos.html" class="Module">Taboos</a>
+  <a href="Taboos.BasicDiscontinuity.html" class="Module">Taboos.BasicDiscontinuity</a>
+  <a href="Taboos.LPO.html" class="Module">Taboos.LPO</a>
+  <a href="Taboos.MarkovsPrinciple.html" class="Module">Taboos.MarkovsPrinciple</a>
+  <a href="Taboos.WLPO.html" class="Module">Taboos.WLPO</a>
+
+<a id="TypeTopology"></a><a class="Keyword">TypeTopology</a>
+
+  <a href="TypeTopology.html" class="Module">TypeTopology</a>
+  <a href="TypeTopology.ADecidableQuantificationOverTheNaturals.html" class="Module">TypeTopology.ADecidableQuantificationOverTheNaturals</a>
+  <a href="TypeTopology.ADecidableQuantificationOverTheNaturals.examples.html" class="Module">TypeTopology.ADecidableQuantificationOverTheNaturals.examples</a>
+  <a href="TypeTopology.AbsolutenessOfCompactness.html" class="Module">TypeTopology.AbsolutenessOfCompactness</a>
+  <a href="TypeTopology.AbsolutenessOfCompactness.WithFunExtAndRepleteSigmaClosed.html" class="Module">TypeTopology.AbsolutenessOfCompactness.WithFunExtAndRepleteSigmaClosed</a>
+  <a href="TypeTopology.AbsolutenessOfCompactnessExample.html" class="Module">TypeTopology.AbsolutenessOfCompactnessExample</a>
+  <a href="TypeTopology.BoundedDecreasingSequences.html" class="Module">TypeTopology.BoundedDecreasingSequences</a>
+  <a href="TypeTopology.Cantor.html" class="Module">TypeTopology.Cantor</a>
+  <a href="TypeTopology.Cantor.notions-of-continuity.html" class="Module">TypeTopology.Cantor.notions-of-continuity</a>
+  <a href="TypeTopology.CantorMinusPoint.html" class="Module">TypeTopology.CantorMinusPoint</a>
+  <a href="TypeTopology.CantorSearch.html" class="Module">TypeTopology.CantorSearch</a>
+  <a href="TypeTopology.CantorSearch.examples.html" class="Module">TypeTopology.CantorSearch.examples</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.BDC.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs.BDC</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.BtoE.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs.BtoE</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.FTS.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs.FTS</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.FTr.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs.FTr</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.IRC.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs.IRC</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.OLP.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs.OLP</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesArticle.Defs.suprema.html" class="Module">TypeTopology.CompactTotallySeparatedTypesArticle.Defs.suprema</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.BDC.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.BDC</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.BtoE.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.BtoE</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.IRC.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.IRC</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.suprema.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.Defs.suprema</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.FTS.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.FTS</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.FTr.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.FTr</a>
+  <a href="TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.OLP.html" class="Module">TypeTopology.CompactTotallySeparatedTypesExtendedAbstract.OLP</a>
+  <a href="TypeTopology.CompactTypes.html" class="Module">TypeTopology.CompactTypes</a>
+  <a href="TypeTopology.CompactTypes.CompactTypesPT.html" class="Module">TypeTopology.CompactTypes.CompactTypesPT</a>
+  <a href="TypeTopology.CompactTypes.warm-up.html" class="Module">TypeTopology.CompactTypes.warm-up</a>
+  <a href="TypeTopology.ConvergentSequenceHasInf.html" class="Module">TypeTopology.ConvergentSequenceHasInf</a>
+  <a href="TypeTopology.DecidabilityOfNonContinuity.html" class="Module">TypeTopology.DecidabilityOfNonContinuity</a>
+  <a href="TypeTopology.DecidabilityOfNonContinuity.Defs.html" class="Module">TypeTopology.DecidabilityOfNonContinuity.Defs</a>
+  <a href="TypeTopology.DecidabilityOfNonContinuity.Defs.Π-compactness-and-uniform-continuity.html" class="Module">TypeTopology.DecidabilityOfNonContinuity.Defs.Π-compactness-and-uniform-continuity</a>
+  <a href="TypeTopology.DecidabilityOfNonContinuity.continuity-criteria.html" class="Module">TypeTopology.DecidabilityOfNonContinuity.continuity-criteria</a>
+  <a href="TypeTopology.DecidabilityOfNonContinuity.eventual-constancy-under-propositional-truncations.html" class="Module">TypeTopology.DecidabilityOfNonContinuity.eventual-constancy-under-propositional-truncations</a>
+  <a href="TypeTopology.DecidabilityOfNonContinuity.eventual-constancy-under-propositional-truncations⁺.html" class="Module">TypeTopology.DecidabilityOfNonContinuity.eventual-constancy-under-propositional-truncations⁺</a>
+  <a href="TypeTopology.DecidabilityOfNonContinuity.more-continuity-criteria.html" class="Module">TypeTopology.DecidabilityOfNonContinuity.more-continuity-criteria</a>
+  <a href="TypeTopology.DelayMonad.html" class="Module">TypeTopology.DelayMonad</a>
+  <a href="TypeTopology.DenseMapsProperties.html" class="Module">TypeTopology.DenseMapsProperties</a>
+  <a href="TypeTopology.Density.html" class="Module">TypeTopology.Density</a>
+  <a href="TypeTopology.DisconnectedTypes.html" class="Module">TypeTopology.DisconnectedTypes</a>
+  <a href="TypeTopology.ExtendedSumCompact.html" class="Module">TypeTopology.ExtendedSumCompact</a>
+  <a href="TypeTopology.ExtensionTotallySeparated.html" class="Module">TypeTopology.ExtensionTotallySeparated</a>
+  <a href="TypeTopology.FailureOfTotalSeparatedness.html" class="Module">TypeTopology.FailureOfTotalSeparatedness</a>
+  <a href="TypeTopology.FailureOfTotalSeparatedness.examples-of-non-weakly-isolated-points.html" class="Module">TypeTopology.FailureOfTotalSeparatedness.examples-of-non-weakly-isolated-points</a>
+  <a href="TypeTopology.FailureOfTotalSeparatedness.general-example.html" class="Module">TypeTopology.FailureOfTotalSeparatedness.general-example</a>
+  <a href="TypeTopology.FailureOfTotalSeparatedness.isolated-elements-of-ℕ∞₂.html" class="Module">TypeTopology.FailureOfTotalSeparatedness.isolated-elements-of-ℕ∞₂</a>
+  <a href="TypeTopology.GenericConvergentSequence.html" class="Module">TypeTopology.GenericConvergentSequence</a>
+  <a href="TypeTopology.GenericConvergentSequence2.html" class="Module">TypeTopology.GenericConvergentSequence2</a>
+  <a href="TypeTopology.GenericConvergentSequenceCompactness.html" class="Module">TypeTopology.GenericConvergentSequenceCompactness</a>
+  <a href="TypeTopology.LimitPoints.html" class="Module">TypeTopology.LimitPoints</a>
+  <a href="TypeTopology.MicroInfTychonoff.html" class="Module">TypeTopology.MicroInfTychonoff</a>
+  <a href="TypeTopology.MicroTychonoff.html" class="Module">TypeTopology.MicroTychonoff</a>
+  <a href="TypeTopology.RicesTheoremForTheUniverse.html" class="Module">TypeTopology.RicesTheoremForTheUniverse</a>
+  <a href="TypeTopology.SequentiallyHausdorff.html" class="Module">TypeTopology.SequentiallyHausdorff</a>
+  <a href="TypeTopology.SigmaDiscrete.html" class="Module">TypeTopology.SigmaDiscrete</a>
+  <a href="TypeTopology.SigmaTotallySeparated.html" class="Module">TypeTopology.SigmaTotallySeparated</a>
+  <a href="TypeTopology.SimpleTypes.html" class="Module">TypeTopology.SimpleTypes</a>
+  <a href="TypeTopology.SquashedCantor.html" class="Module">TypeTopology.SquashedCantor</a>
+  <a href="TypeTopology.SquashedSum.html" class="Module">TypeTopology.SquashedSum</a>
+  <a href="TypeTopology.SquashedSum.original-version-and-equivalence-with-new-version.html" class="Module">TypeTopology.SquashedSum.original-version-and-equivalence-with-new-version</a>
+  <a href="TypeTopology.StoneTypes.html" class="Module">TypeTopology.StoneTypes</a>
+  <a href="TypeTopology.StoneTypes.Defs.html" class="Module">TypeTopology.StoneTypes.Defs</a>
+  <a href="TypeTopology.StoneTypes.Defs.fiberwise-agreement.html" class="Module">TypeTopology.StoneTypes.Defs.fiberwise-agreement</a>
+  <a href="TypeTopology.StoneTypes.Defs.singleton-𝟏-ultrafilter.html" class="Module">TypeTopology.StoneTypes.Defs.singleton-𝟏-ultrafilter</a>
+  <a href="TypeTopology.StoneTypes.Defs.ultrafilter-on-ℕ∞.html" class="Module">TypeTopology.StoneTypes.Defs.ultrafilter-on-ℕ∞</a>
+  <a href="TypeTopology.StoneTypes.Defs.ultrafilter-over-base-point.html" class="Module">TypeTopology.StoneTypes.Defs.ultrafilter-over-base-point</a>
+  <a href="TypeTopology.TheTopologyOfTheUniverse.html" class="Module">TypeTopology.TheTopologyOfTheUniverse</a>
+  <a href="TypeTopology.TotallySeparated.html" class="Module">TypeTopology.TotallySeparated</a>
+  <a href="TypeTopology.TotallySeparated.total-separatedness-via-apartness.html" class="Module">TypeTopology.TotallySeparated.total-separatedness-via-apartness</a>
+  <a href="TypeTopology.TotallySeparated.totally-separated-reflection.html" class="Module">TypeTopology.TotallySeparated.totally-separated-reflection</a>
+  <a href="TypeTopology.TotallySeparatedReflectionViaQuotients.html" class="Module">TypeTopology.TotallySeparatedReflectionViaQuotients</a>
+  <a href="TypeTopology.TotallySeparatedReflectionViaQuotients.comparison.html" class="Module">TypeTopology.TotallySeparatedReflectionViaQuotients.comparison</a>
+  <a href="TypeTopology.UniformSearch.html" class="Module">TypeTopology.UniformSearch</a>
+  <a href="TypeTopology.WeaklyCompactTypes.html" class="Module">TypeTopology.WeaklyCompactTypes</a>
+
+<a id="UF"></a><a class="Keyword">UF</a>
+
+  <a href="UF.html" class="Module">UF</a>
+  <a href="UF.Base.html" class="Module">UF.Base</a>
+  <a href="UF.ClassicalLogic.html" class="Module">UF.ClassicalLogic</a>
+  <a href="UF.DiscreteAndSeparated.html" class="Module">UF.DiscreteAndSeparated</a>
+  <a href="UF.Embeddings.html" class="Module">UF.Embeddings</a>
+  <a href="UF.Equiv.html" class="Module">UF.Equiv</a>
+  <a href="UF.Equiv-FunExt.html" class="Module">UF.Equiv-FunExt</a>
+  <a href="UF.EquivalenceExamples.html" class="Module">UF.EquivalenceExamples</a>
+  <a href="UF.ExitPropTrunc.html" class="Module">UF.ExitPropTrunc</a>
+  <a href="UF.ExitPropTrunc.split-support-and-collapsibility.html" class="Module">UF.ExitPropTrunc.split-support-and-collapsibility</a>
+  <a href="UF.FunExt.html" class="Module">UF.FunExt</a>
+  <a href="UF.FunExt-Properties.html" class="Module">UF.FunExt-Properties</a>
+  <a href="UF.Hedberg.html" class="Module">UF.Hedberg</a>
+  <a href="UF.HedbergApplications.html" class="Module">UF.HedbergApplications</a>
+  <a href="UF.ImageAndSurjection.html" class="Module">UF.ImageAndSurjection</a>
+  <a href="UF.KrausLemma.html" class="Module">UF.KrausLemma</a>
+  <a href="UF.LeftCancellable.html" class="Module">UF.LeftCancellable</a>
+  <a href="UF.Lower-FunExt.html" class="Module">UF.Lower-FunExt</a>
+  <a href="UF.NotNotStablePropositions.html" class="Module">UF.NotNotStablePropositions</a>
+  <a href="UF.PairFun.html" class="Module">UF.PairFun</a>
+  <a href="UF.Powerset.html" class="Module">UF.Powerset</a>
+  <a href="UF.Powerset-MultiUniverse.html" class="Module">UF.Powerset-MultiUniverse</a>
+  <a href="UF.PropIndexedPiSigma.html" class="Module">UF.PropIndexedPiSigma</a>
+  <a href="UF.PropTrunc.html" class="Module">UF.PropTrunc</a>
+  <a href="UF.PropTrunc.PropositionalTruncation.html" class="Module">UF.PropTrunc.PropositionalTruncation</a>
+  <a href="UF.Retracts.html" class="Module">UF.Retracts</a>
+  <a href="UF.Retracts-FunExt.html" class="Module">UF.Retracts-FunExt</a>
+  <a href="UF.SIP.html" class="Module">UF.SIP</a>
+  <a href="UF.SIP.sip.html" class="Module">UF.SIP.sip</a>
+  <a href="UF.SIP.sip-with-axioms.html" class="Module">UF.SIP.sip-with-axioms</a>
+  <a href="UF.Sets.html" class="Module">UF.Sets</a>
+  <a href="UF.Sets-Properties.html" class="Module">UF.Sets-Properties</a>
+  <a href="UF.SigmaIdentity.html" class="Module">UF.SigmaIdentity</a>
+  <a href="UF.SigmaIdentity.Σ-identity.html" class="Module">UF.SigmaIdentity.Σ-identity</a>
+  <a href="UF.Singleton-Properties.html" class="Module">UF.Singleton-Properties</a>
+  <a href="UF.Size.html" class="Module">UF.Size</a>
+  <a href="UF.Subsingletons.html" class="Module">UF.Subsingletons</a>
+  <a href="UF.Subsingletons-FunExt.html" class="Module">UF.Subsingletons-FunExt</a>
+  <a href="UF.Subsingletons-Properties.html" class="Module">UF.Subsingletons-Properties</a>
+  <a href="UF.SubtypeClassifier.html" class="Module">UF.SubtypeClassifier</a>
+  <a href="UF.SubtypeClassifier-Properties.html" class="Module">UF.SubtypeClassifier-Properties</a>
+  <a href="UF.UA-FunExt.html" class="Module">UF.UA-FunExt</a>
+  <a href="UF.Univalence.html" class="Module">UF.Univalence</a>
+  <a href="UF.UniverseEmbedding.html" class="Module">UF.UniverseEmbedding</a>
+  <a href="UF.Universes.html" class="Module">UF.Universes</a>
+  <a href="UF.Yoneda.html" class="Module">UF.Yoneda</a>
+
+<a id="Various"></a><a class="Keyword">Various</a>
+
+  <a href="Various.html" class="Module">Various</a>
+  <a href="Various.LawvereFPT.html" class="Module">Various.LawvereFPT</a>
+  <a href="Various.LawvereFPT.retract-version.html" class="Module">Various.LawvereFPT.retract-version</a>
+
+<a id="W"></a><a class="Keyword">W</a>
+
+  <a href="W.html" class="Module">W</a>
+  <a href="W.Properties.html" class="Module">W.Properties</a>
+  <a href="W.Type&#x27;.html" class="Module">W.Type&#x27;</a>
+
+</pre></body></html>
