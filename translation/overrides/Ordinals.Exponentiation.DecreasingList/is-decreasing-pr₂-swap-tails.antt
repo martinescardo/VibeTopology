@@ -1,0 +1,20 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Id use transport, ◌⁻¹
+from VibeTopology.MLTT.Plus-Type use inl, inr
+use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
+from VibeTopology.Ordinals.Type' use Ordinal, Transitivity, underlying-type-of-ordinal
+from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
+from VibeTopology.UF.Univalence use Univalence
+
+-- Agda's clauses match refl inside a pair, in 'head-lex (inr (refl , u))', and match the pair
+-- '(a' , b')' at the tail with its second component forced to that of the head, '(a' , .b)'.
+-- AnTT's pair patterns bind variables only, so here the pairs stay whole, and each refl is used
+-- through transport: the second components agree in the case 'inr w', by the first component of
+-- w, and the heads agree in the case 'tail-lex p u', by p. The clause for an empty l, which Agda
+-- leaves out, is absurd, as no lex proof ends in an empty list.
+abbrev pub is-decreasing-pr₂-swap-tails {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (l : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β))) → (l'' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β))) → (x : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β)) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α β (◌∷◌ x l)) → (x'' : is-decreasing-pr₂ {𝓤, 𝓥} ua α β l'') → (x''' : lex {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) α β)} (R {𝓤, 𝓥} ua α β) l'' l) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (◌∷◌ x l'')
+is-decreasing-pr₂-swap-tails ua α β [] l'' x δ ε x''' = elim x''' [ ]
+is-decreasing-pr₂-swap-tails ua α β (◌∷◌ y l₀) [] x δ ε xlex = sing-decr (x).pr₂
+is-decreasing-pr₂-swap-tails ua α β (◌∷◌ y l₀) (◌∷◌ y' l₀') x δ ε (head-lex (inl u)) = many-decr (Transitivity {𝓥} β (y').pr₂ (y).pr₂ (x).pr₂ u (heads-are-decreasing-pr₂ {𝓤, 𝓥} ua α β (x).pr₁ (y).pr₁ (x).pr₂ (y).pr₂ l₀ δ)) ε
+is-decreasing-pr₂-swap-tails ua α β (◌∷◌ y l₀) (◌∷◌ y' l₀') x δ ε (head-lex (inr w)) = many-decr (transport {𝓥, 𝓥} (λ t. (underlying-type-of-ordinal {𝓥}).underlying-order β t (x).pr₂) (◌⁻¹ {𝓥} (w).pr₁) (heads-are-decreasing-pr₂ {𝓤, 𝓥} ua α β (x).pr₁ (y).pr₁ (x).pr₂ (y).pr₂ l₀ δ)) ε
+is-decreasing-pr₂-swap-tails ua α β (◌∷◌ y l₀) (◌∷◌ y' l₀') x δ ε (tail-lex p u) = many-decr (transport {𝓤 ⊔ 𝓥, 𝓥} (λ t. (underlying-type-of-ordinal {𝓥}).underlying-order β (t).pr₂ (x).pr₂) (◌⁻¹ {𝓤 ⊔ 𝓥} p) (heads-are-decreasing-pr₂ {𝓤, 𝓥} ua α β (x).pr₁ (y).pr₁ (x).pr₂ (y).pr₂ l₀ δ)) ε

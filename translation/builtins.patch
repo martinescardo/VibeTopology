@@ -1,0 +1,103 @@
+--- a/source/MLTT/Natural-Numbers-Type.lagda
++++ b/source/MLTT/Natural-Numbers-Type.lagda
+@@ -8,10 +8,6 @@
+ 
+ open import MLTT.Universes
+ 
+-data ℕ : 𝓤₀ ̇  where
+- zero : ℕ
+- succ : ℕ → ℕ
++open import Agda.Builtin.Nat public using (zero) renaming (Nat to ℕ ; suc to succ)
+ 
+-{-# BUILTIN NATURAL ℕ #-}
+-
+ \end{code}
+--- a/source/MLTT/Bool.lagda
++++ b/source/MLTT/Bool.lagda
+@@ -8,13 +8,8 @@
+ 
+ open import MLTT.Spartan
+ 
+-data Bool : 𝓤₀ ̇ where
+- true false : Bool
++open import Agda.Builtin.Bool public using (Bool ; true ; false)
+ 
+-{-# BUILTIN BOOL  Bool  #-}
+-{-# BUILTIN FALSE false #-}
+-{-# BUILTIN TRUE  true  #-}
+-
+ true-is-not-false : true ≠ false
+ true-is-not-false p = transport f p ⋆
+  where
+--- a/source/MLTT/List.lagda
++++ b/source/MLTT/List.lagda
+@@ -17,14 +17,8 @@
+ open import Notation.Order
+ open import UF.Base
+ open import UF.Subsingletons
+-
+-data List {𝓤} (X : 𝓤 ̇ ) : 𝓤 ̇ where
+- [] : List X
+- _∷_ : X → List X → List X
+ 
+-infixr 3 _∷_
+-
+-{-# BUILTIN LIST List #-}
++open import Agda.Builtin.List public using (List ; []) renaming (_∷_ to infixr 3 _∷_)
+ 
+ length : {X : 𝓤 ̇ } → List X → ℕ
+ length []       = 0
+--- a/source/MLTT/Maybe.lagda
++++ b/source/MLTT/Maybe.lagda
+@@ -8,12 +8,8 @@
+ 
+ open import MLTT.Spartan
+ 
+-data Maybe {𝓤 : Universe} (A : 𝓤 ̇ ) : 𝓤 ̇ where
+- Nothing : Maybe A
+- Just    : A → Maybe A
++open import Agda.Builtin.Maybe public using (Maybe) renaming (nothing to Nothing ; just to Just)
+ 
+-{-# BUILTIN MAYBE Maybe #-}
+-
+ Just-is-not-Nothing : {A : 𝓤 ̇ } {a : A} → Just a ≠ Nothing
+ Just-is-not-Nothing {𝓤} {A} p = transport f p ⋆
+  where
+--- a/source/Naturals/Addition.lagda
++++ b/source/Naturals/Addition.lagda
+@@ -18,7 +18,6 @@
+ _+ᴸ_ : ℕ → ℕ → ℕ
+ m +ᴸ n = n + m
+ 
+-{-# BUILTIN NATPLUS _+_ #-}
+ 
+ zero-right-neutral : (n : ℕ) → n + 0 ＝ n
+ zero-right-neutral n = refl
+--- a/source/Naturals/Multiplication.lagda
++++ b/source/Naturals/Multiplication.lagda
+@@ -28,7 +28,6 @@
+ 
+ infixl 32 _*_
+ 
+-{-# BUILTIN NATTIMES _*_ #-}
+ 
+ _*ᴸ_ : (x y : ℕ) → ℕ
+ x *ᴸ y = y * x
+--- a/source/Integers/Type.lagda
++++ b/source/Integers/Type.lagda
+@@ -28,14 +28,8 @@
+ 
+ \begin{code}
+ 
+-data ℤ : 𝓤₀ ̇ where
+- pos     : ℕ → ℤ
+- negsucc : ℕ → ℤ
++open import Agda.Builtin.Int public using (pos) renaming (Int to ℤ ; negsuc to negsucc)
+ 
+-{-# BUILTIN INTEGER       ℤ       #-}
+-{-# BUILTIN INTEGERPOS    pos     #-}
+-{-# BUILTIN INTEGERNEGSUC negsucc #-}
+-
+ \end{code}
+ 
+ Now we have the predecessor and successor functions on integers.

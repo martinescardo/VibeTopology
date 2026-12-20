@@ -1,0 +1,18 @@
+from VibeTopology.MLTT.Identity-Type use refl
+from VibeTopology.MLTT.List use empty-list-has-no-members
+
+-- Agda's nth-is-surjection recurses through its where-helper †, which matches on the membership
+-- proof and, in the case in-tail p, makes the recursive call at the tail xs through a where-helper
+-- IH. Agda binds the tail afresh in that case, so the translation cannot tell that the call is
+-- made at the tail of the list that nth-is-surjection matched. Here nth-is-surjection-† matches on
+-- the membership proof with the tail of its own arguments, and takes the recursive call as the
+-- argument rec, which nth-is-surjection supplies at xs. The pair (y , μ) is taken by λ, because
+-- its place lies past the arguments that the type of nth-is-surjection names.
+-- drops: † IH
+abbrev nth-is-surjection-† {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (x : X) → (xs : List {𝓤} X) → (y : X) → (μ : ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} y (◌∷◌ x xs))) → (rec : (p : member {𝓤} {X = X} y xs) → ◌∈image◌ {𝓤, 0, 𝓤} X pt₀ (Fin (length {𝓤} {X = X} xs)) {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ v. ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} v xs))} record { pr₁ = y ; pr₂ = ∣◌∣ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} y xs) p } (nth {𝓤} pt₀ pt₁ {X = X} xs)) → (m : member {𝓤} {X = X} y (◌∷◌ x xs)) → Exists {𝓤, 0, 𝓤} X pt₀ (Fin (length {𝓤} {X = X} (◌∷◌ x xs))) (λ i. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x''. ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} x'' (◌∷◌ x xs)))} (nth {𝓤} pt₀ pt₁ {X = X} (◌∷◌ x xs) i) record { pr₁ = y ; pr₂ = μ })
+nth-is-surjection-† pt₀ pt₁ {X = X} x xs y μ rec in-head = (pt₀).∣◌∣ _ record { pr₁ = inr record { } ; pr₂ = to-subtype-＝ {𝓤, 𝓤} {X = X} {A = λ x'. (pt₀).∥◌∥ (member {𝓤} {X = X} x' (◌∷◌ x xs))} (λ x'. (pt₀).∥∥-is-prop (member {𝓤} {X = X} x' (◌∷◌ x xs))) (refl {x = x}) }
+nth-is-surjection-† pt₀ pt₁ {X = X} x xs y μ rec (in-tail p) = (pt₁).∥∥-rec _ _ (PropositionalTruncation.∃-is-prop {0, 𝓤} pt₀ _ _) (‡ {𝓤} pt₀ pt₁ {X = X} {y = y} x {xs = xs} μ p) (rec p)
+
+abbrev pub nth-is-surjection {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (xs : List {𝓤} X) → is-surjection {𝓤, 0, 𝓤} X pt₀ (Fin (length {𝓤} {X = X} xs)) {Y = Sigma {𝓤, 𝓤} X (λ x. ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} x xs))} (nth {𝓤} pt₀ pt₁ {X = X} xs)
+nth-is-surjection pt₀ pt₁ {X = X} [] = λ σ. (pt₁).∥∥-rec _ _ (PropositionalTruncation.∃-is-prop {0, 𝓤} pt₀ _ _) (λ m. 𝟘-elim {𝓤, 0} (empty-list-has-no-members {𝓤} {X = X} (σ).pr₁ m)) (σ).pr₂
+nth-is-surjection pt₀ pt₁ {X = X} (◌∷◌ x xs) = λ σ. (pt₁).∥∥-rec _ _ (PropositionalTruncation.∃-is-prop {0, 𝓤} pt₀ _ _) (nth-is-surjection-† {𝓤} pt₀ pt₁ {X = X} x xs (σ).pr₁ (σ).pr₂ (λ p. nth-is-surjection {𝓤} pt₀ pt₁ {X = X} xs record { pr₁ = (σ).pr₁ ; pr₂ = ∣◌∣ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} (σ).pr₁ xs) p })) (σ).pr₂

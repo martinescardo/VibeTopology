@@ -1,0 +1,11 @@
+# What tools/agda2antt would write, a tab, what VibeTopology writes: TypeTopology's names for the built-in types that its translation goes through (builtins.patch).
+Agda.Builtin.Nat.Nat	ℕ
+Agda.Builtin.Nat.suc	succ
+Agda.Builtin.Maybe.nothing	Nothing
+Agda.Builtin.Maybe.just	Just
+Agda.Builtin.Int.Int	ℤ
+Agda.Builtin.Int.negsuc	negsucc
+# A module part that AnTT reserves as a word (Fin.Type): primed.
+Type	Type'
+# A name that is a part of an operator of AnTT's Prim, where AnTT reads it as that operator: written as the operator, which it then shadows, since it means the same.
+MGS.MLTT.¬	¬◌

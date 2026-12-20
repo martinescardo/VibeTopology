@@ -1,0 +1,18 @@
+-- Agda's filter'-member← recurses through its where-helper h, which also calls itself, both at
+-- the tail xs of the list. Here filter'-member←-h calls only itself: where h calls
+-- filter'-member← at xs, it takes the step that filter'-member←'s two clauses take at xs. The
+-- results agree, by computation, at every list built from [] and _∷_; at a variable xs,
+-- filter'-member←-h waits for xs, where Agda's h reduces to a call of filter'-member←. The
+-- first clause has the body of h's own helper II written out.
+-- drops: h₃
+abbrev filter'-member←-h {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (A_is_prop_valued : (x : X) → is-prop {𝓥} (A x)) → (y : X) → (x : X) → (xs : List {𝓤} X) → (d : ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (a : A y) → (m : member {𝓤} {X = X} y (Agda⋅Builtin⋅List.◌∷◌ x xs)) → member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (conditionally-prepend {𝓤, 𝓥} {X = X} A x d (filter' {𝓤, 𝓥} {X = X} A δ xs))
+filter'-member←-h {X = X} A δ A_is_prop_valued y _ xs (inl b) a in-head = transport {𝓥, 𝓤 ⊔ 𝓥} {X = A y} (λ -''. member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (Agda⋅Builtin⋅List.◌∷◌ record { pr₁ = y ; pr₂ = -'' } (filter' {𝓤, 𝓥} {X = X} A δ xs))) {x = a} {y = b} (A_is_prop_valued y a b) (in-head {x = record { pr₁ = y ; pr₂ = a }} {xs = filter' {𝓤, 𝓥} {X = X} A δ xs})
+filter'-member←-h {X = X} A δ A_is_prop_valued y x Agda⋅Builtin⋅List.[] (inl b) a (in-tail m) = 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (conditionally-prepend {𝓤, 𝓥} {X = X} A x (inl b) Agda⋅Builtin⋅List.[])} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter'-member←-h {X = X} A δ A_is_prop_valued y x (Agda⋅Builtin⋅List.◌∷◌ x' xs) (inl b) a (in-tail m) = in-tail {x = record { pr₁ = y ; pr₂ = a }} {y = record { pr₁ = x ; pr₂ = b }} {xs = filter' {𝓤, 𝓥} {X = X} A δ (Agda⋅Builtin⋅List.◌∷◌ x' xs)} (filter'-member←-h {𝓤, 𝓥} {X = X} A δ A_is_prop_valued y x' xs (δ x') a m)
+filter'-member←-h {X = X} A δ A_is_prop_valued y _ xs (inr r) a in-head = 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (filter' {𝓤, 𝓥} {X = X} A δ xs)} (r a)
+filter'-member←-h {X = X} A δ A_is_prop_valued y x Agda⋅Builtin⋅List.[] (inr _) a (in-tail m) = 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } Agda⋅Builtin⋅List.[]} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter'-member←-h {X = X} A δ A_is_prop_valued y x (Agda⋅Builtin⋅List.◌∷◌ x' xs) (inr _) a (in-tail m) = filter'-member←-h {𝓤, 𝓥} {X = X} A δ A_is_prop_valued y x' xs (δ x') a m
+
+abbrev pub filter'-member← {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (A_is_prop_valued : (x : X) → is-prop {𝓥} (A x)) → (y : X) → (xs : List {𝓤} X) → (a : A y) → (x : member {𝓤} {X = X} y xs) → member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (filter' {𝓤, 𝓥} {X = X} A δ xs)
+filter'-member← {X = X} A δ A_is_prop_valued y Agda⋅Builtin⋅List.[] a m = 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } Agda⋅Builtin⋅List.[]} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter'-member← {X = X} A δ A_is_prop_valued y (Agda⋅Builtin⋅List.◌∷◌ x xs) a m = filter'-member←-h {𝓤, 𝓥} {X = X} A δ A_is_prop_valued y x xs (δ x) a m

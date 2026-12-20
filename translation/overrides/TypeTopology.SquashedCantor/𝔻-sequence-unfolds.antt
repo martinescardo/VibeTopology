@@ -1,0 +1,54 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+use VibeTopology.CoNaturals.UniversalProperty as CoNaturals⋅UniversalProperty
+from VibeTopology.CoNaturals.UniversalProperty use E, PRED, Q, SUCC, SUCC-PRED, coalg-morphism-Succ, coalg-morphism-Zero, hl, ℕ∞-corec, ℕ∞-corec-homomorphism, 𝟙+
+use VibeTopology.InjectiveTypes.Blackboard as InjectiveTypes⋅Blackboard
+from VibeTopology.InjectiveTypes.Blackboard use retract-extension
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Pi use Π, ◌∘◌
+from VibeTopology.MLTT.Plus use cases
+from VibeTopology.MLTT.Plus-Properties use +functor
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+from VibeTopology.MLTT.Two use ₀, ₁, 𝟚, 𝟚-induction
+from VibeTopology.MLTT.Two-Properties use ≤₂-criterion, ≤₂-refl, 𝟚-equality-cases
+from VibeTopology.MLTT.Unit use 𝟙
+from VibeTopology.MLTT.Universes use ◌̇
+use VibeTopology.Naturals.Addition as Naturals⋅Addition
+from VibeTopology.Naturals.Binary use L, R, Z, binary, binary-unary, unary, unary-binary, 𝔹
+use VibeTopology.Naturals.Sequence as Naturals⋅Sequence
+from VibeTopology.Naturals.Sequence use seq-corec, seq-corec-head, seq-corec-tail, seq-corec-uniqueness
+use VibeTopology.TypeTopology.DelayMonad as TypeTopology⋅DelayMonad
+from VibeTopology.TypeTopology.DelayMonad use 𝔻-is-set, 𝔻-out, 𝔻-out₀, 𝔻-out₁
+from VibeTopology.TypeTopology.GenericConvergentSequence use Canonical-Map-ℕ-ℕ∞, Pred, Pred-Succ, Succ, Succ-not-Zero, Succ-∞-is-∞, Zero, Zero-is-finite, Zero-is-finite', Zero-not-Succ, being-finite-is-prop, canonical-map-ℕ∞-ℕ→𝟚, is-Zero, is-Zero-equal-Zero, is-decreasing, is-finite, is-finite-down, is-finite-up, is-finite-up', is-positive, positive-equal-Succ, size, size-property, unique-fixed-point-of-Succ, ℕ-to-ℕ∞-is-finite, ℕ-to-ℕ∞-lc, ℕ∞, ℕ∞-ddensity, ℕ∞-is-¬¬-separated, ∞
+use VibeTopology.TypeTopology.SquashedSum as TypeTopology⋅SquashedSum
+from VibeTopology.TypeTopology.SquashedSum use Σ¹-is-totally-separated
+from VibeTopology.TypeTopology.TotallySeparated use is-totally-separated
+from VibeTopology.UF.Base use to-Σ-＝
+from VibeTopology.UF.DiscreteAndSeparated use Π-is-¬¬-separated, 𝟚-is-set
+from VibeTopology.UF.Equiv use is-equiv, qinvs-are-equivs, ◌≃◌
+from VibeTopology.UF.FunExt use Fun-Ext, FunExt, dfunext
+from VibeTopology.UF.Retracts use retracts-compose, retract◌of◌, ×-retract, Σ-retract
+from VibeTopology.UF.Retracts-FunExt use retract-contravariance
+from VibeTopology.UF.Sets-Properties use Π-is-set
+from VibeTopology.UF.Subsingletons use existsUnique, is-prop, to-subtype-＝
+from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
+
+-- Agda's 𝔻-sequence-unfolds recurses through its where-helper II, which binds the number n afresh
+-- and, in its case succ m, makes the recursive call at m. The parent supplies II at its own n, so
+-- the call is at the predecessor of that n, but the translation passes it to II abstracted over the
+-- number, and AnTT no longer sees it go down. Here 𝔻-sequence-unfolds matches on n, as II does,
+-- and its two clauses use II's two clauses as the helpers 𝔻-sequence-unfolds-II-zero and
+-- 𝔻-sequence-unfolds-II-succ, the second taking the recursive call at m as the argument rec.
+-- drops: II₁₂
+abbrev 𝔻-sequence-unfolds-II-zero {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (x : is-positive u) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π } zero) (Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite u} {Y = X} {Z = λ x'. Cantor} (h₁ {𝓤} fe {X = X} c' n u π) π } zero)
+𝔻-sequence-unfolds-II-zero fe {X = X} c' n u π p' = let r' = ◌∶∶◌ ₁ (Cons fe record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. ℕ → 𝟚} (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) (is-finite-up' (fe' {0, 0} fe) u) }) in let r'' = Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite u} {Y = X} {Z = λ x. Cantor} (h₁ {𝓤} fe {X = X} c' n u π) π } zero in let r''' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } zero in let r'''' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } in ◌＝⟨◌⟩◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π } zero) {y = ₁} {z = r''} (𝔻-head₁ {𝓤} fe {X = X} c' u π p') (◌＝⟨◌⟩◌ {0} {X = 𝟚} ₁ {y = r'''} {z = r''} (ap {0, 0} {X = ℕ → 𝟚} {Y = 𝟚} (λ -'. -' zero) {x = r'} {x' = r''''} (◌⁻¹ {0} {X = ℕ → 𝟚} {x = r''''} {y = r'} (Cons-positive fe u (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) p'))) (refl {x = r'''}))
+
+abbrev 𝔻-sequence-unfolds-II-succ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (rec : ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = Pred u ; pr₂ = λ x. π (is-finite-up' (fe' {0, 0} fe) u x) } m') (Cons fe (𝔻-functor {𝓤, 0} {X = X} {Y = Cantor} (𝔻-corec {𝓤} fe {X = X} c') record { pr₁ = Pred u ; pr₂ = λ x. π (is-finite-up' (fe' {0, 0} fe) u x) }) m')) → (x : is-positive u) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π } (succ m')) (Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite u} {Y = X} {Z = λ x'. Cantor} (h₁ {𝓤} fe {X = X} c' n u π) π } (succ m'))
+𝔻-sequence-unfolds-II-succ fe {X = X} c' n u π m' rec p' = let r' = Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite u} {Y = X} {Z = λ x. Cantor} (h₁ {𝓤} fe {X = X} c' n u π) π } (succ m') in let r'' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } (succ m') in ◌＝⟨◌⟩◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π } (succ m')) {y = 𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 𝓤} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. X} π (is-finite-up' (fe' {0, 0} fe) u) } m'} {z = r'} (II₀ {𝓤} fe {X = X} c' n u π m' p') (◌＝⟨◌⟩◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = Pred u ; pr₂ = λ x. π (is-finite-up' (fe' {0, 0} fe) u x) } m') {y = Cons fe (𝔻-functor {𝓤, 0} {X = X} {Y = Cantor} (𝔻-corec {𝓤} fe {X = X} c') record { pr₁ = Pred u ; pr₂ = λ x. π (is-finite-up' (fe' {0, 0} fe) u x) }) m'} {z = r'} rec (◌＝⟨◌⟩◌ {0} {X = 𝟚} (Cons fe record { pr₁ = Pred u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π (is-finite-up' (fe' {0, 0} fe) u x)) } m') {y = r''} {z = r'} (II₂₁ {𝓤} fe {X = X} c' n u π m' p') (refl {x = r''})))
+
+abbrev pub 𝔻-sequence-unfolds {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (d' : 𝔻 {𝓤} X) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' d' n) (Cons fe (𝔻-functor {𝓤, 0} {X = X} {Y = Cantor} (𝔻-corec {𝓤} fe {X = X} c') d') n)
+𝔻-sequence-unfolds fe {X = X} c' zero r' = 𝟚-equality-cases {0} {A = ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ } zero) (Cons fe record { pr₁ = (r').pr₁ ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite (r').pr₁} {Y = X} {Z = λ x. Cantor} (h₁ {𝓤} fe {X = X} c' zero (r').pr₁ (r').pr₂) (r').pr₂ } zero)} {b = (canonical-map-ℕ∞-ℕ→𝟚).ι (r').pr₁ zero} (I₁₂ {𝓤} fe {X = X} c' zero (r').pr₁ (r').pr₂ zero) (𝔻-sequence-unfolds-II-zero {𝓤} fe {X = X} c' zero (r').pr₁ (r').pr₂)
+𝔻-sequence-unfolds fe {X = X} c' (succ m) r' = 𝟚-equality-cases {0} {A = ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ } (succ m)) (Cons fe record { pr₁ = (r').pr₁ ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite (r').pr₁} {Y = X} {Z = λ x. Cantor} (h₁ {𝓤} fe {X = X} c' (succ m) (r').pr₁ (r').pr₂) (r').pr₂ } (succ m))} {b = (canonical-map-ℕ∞-ℕ→𝟚).ι (r').pr₁ zero} (I₁₂ {𝓤} fe {X = X} c' (succ m) (r').pr₁ (r').pr₂ (succ m)) (𝔻-sequence-unfolds-II-succ {𝓤} fe {X = X} c' (succ m) (r').pr₁ (r').pr₂ m (𝔻-sequence-unfolds {𝓤} fe {X = X} c' m record { pr₁ = Pred (r').pr₁ ; pr₂ = λ x. (r').pr₂ (is-finite-up' (fe' {0, 0} fe) (r').pr₁ x) }))

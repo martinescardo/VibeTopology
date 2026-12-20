@@ -1,0 +1,17 @@
+-- Agda's filter-member← recurses through its where-helper h, which also calls itself, both at
+-- the tail xs of the list. Here filter-member←-h calls only itself: where h calls
+-- filter-member← at xs, it takes the step that filter-member←'s two clauses take at xs. The
+-- results agree, by computation, at every list built from [] and _∷_; at a variable xs,
+-- filter-member←-h waits for xs, where Agda's h reduces to a call of filter-member←.
+-- drops: h₁
+abbrev filter-member←-h {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (p : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (p x) (¬◌ {𝓥} (p x))) → (y : X) → (x : X) → (xs : List {𝓤} X) → (d : ◌+◌ {𝓥, 𝓥} (p x) (¬◌ {𝓥} (p x))) → (py : p y) → (m : member {𝓤} {X = X} y (Agda⋅Builtin⋅List.◌∷◌ x xs)) → member {𝓤} {X = X} y (filter-helper {𝓤, 𝓥} {X = X} p x d (filter {𝓤, 𝓥} {X = X} p δ xs))
+filter-member←-h {X = X} p δ y _ xs (inl _) py in-head = in-head {x = y} {xs = filter {𝓤, 𝓥} {X = X} p δ xs}
+filter-member←-h {X = X} p δ y x Agda⋅Builtin⋅List.[] (inl _) py (in-tail m) = 𝟘-elim {𝓤, 0} {A = member {𝓤} {X = X} y (Agda⋅Builtin⋅List.◌∷◌ x Agda⋅Builtin⋅List.[])} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter-member←-h {X = X} p δ y x (Agda⋅Builtin⋅List.◌∷◌ x' xs) (inl _) py (in-tail m) = in-tail {x = y} {y = x} {xs = filter {𝓤, 𝓥} {X = X} p δ (Agda⋅Builtin⋅List.◌∷◌ x' xs)} (filter-member←-h {𝓤, 𝓥} {X = X} p δ y x' xs (δ x') py m)
+filter-member←-h {X = X} p δ y _ xs (inr r) py in-head = 𝟘-elim {𝓤, 0} {A = member {𝓤} {X = X} y (filter {𝓤, 𝓥} {X = X} p δ xs)} (r py)
+filter-member←-h {X = X} p δ y x Agda⋅Builtin⋅List.[] (inr _) py (in-tail m) = 𝟘-elim {𝓤, 0} {A = member {𝓤} {X = X} y Agda⋅Builtin⋅List.[]} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter-member←-h {X = X} p δ y x (Agda⋅Builtin⋅List.◌∷◌ x' xs) (inr _) py (in-tail m) = filter-member←-h {𝓤, 𝓥} {X = X} p δ y x' xs (δ x') py m
+
+abbrev pub filter-member← {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (p : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (p x) (¬◌ {𝓥} (p x))) → (y : X) → (xs : List {𝓤} X) → (x : p y) → (x' : member {𝓤} {X = X} y xs) → member {𝓤} {X = X} y (filter {𝓤, 𝓥} {X = X} p δ xs)
+filter-member← {X = X} p δ y Agda⋅Builtin⋅List.[] py m = 𝟘-elim {𝓤, 0} {A = member {𝓤} {X = X} y Agda⋅Builtin⋅List.[]} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter-member← {X = X} p δ y (Agda⋅Builtin⋅List.◌∷◌ x xs) py m = filter-member←-h {𝓤, 𝓥} {X = X} p δ y x xs (δ x) py m

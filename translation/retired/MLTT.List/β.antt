@@ -1,0 +1,9 @@
+-- Agda's β matches inside both of its pairs, and a call of it, in f, leaves out the second
+-- pair, so the translation keeps β's argument list. Here β takes the pairs apart and β-split
+-- has Agda's two clauses, at the components.
+abbrev β-split {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (xs : List {𝓤} X) → (σs : List {𝓤} (type-from-list {𝓤} {X = X} xs)) → (μ : (σ : type-from-list {𝓤} {X = X} xs) → member {𝓤} {X = type-from-list {𝓤} {X = X} xs} σ σs) → (y : X) → (m : member {𝓤} {X = X} y (Agda⋅Builtin⋅List.◌∷◌ x xs)) → member {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x'. member {𝓤} {X = X} x' (Agda⋅Builtin⋅List.◌∷◌ x xs))} record { pr₁ = y ; pr₂ = m } (α {𝓤} {X = X} x xs σs)
+β-split {X = X} x xs σs μ _ in-head = in-head {x = h₂ {𝓤} {X = X} x xs x} {xs = map {𝓤, 𝓤} {X = type-from-list {𝓤} {X = X} xs} {Y = type-from-list {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ x xs)} (t {𝓤} {X = X} x xs) σs}
+β-split {X = X} x xs σs μ y (in-tail m) = in-tail {x = record { pr₁ = y ; pr₂ = in-tail {x = y} {y = x} {xs = xs} m }} {y = h₂ {𝓤} {X = X} x xs x} {xs = map {𝓤, 𝓤} {X = type-from-list {𝓤} {X = X} xs} {Y = type-from-list {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ x xs)} (t {𝓤} {X = X} x xs) σs} (member-map {𝓤, 𝓤} {X = type-from-list {𝓤} {X = X} xs} {Y = type-from-list {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ x xs)} (t {𝓤} {X = X} x xs) record { pr₁ = y ; pr₂ = m } σs (μ record { pr₁ = y ; pr₂ = m }))
+
+abbrev pub β {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (xs : List {𝓤} X) → (patternInTele0 : listed {𝓤} (type-from-list {𝓤} {X = X} xs)) → (τ : type-from-list {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ x xs)) → member {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x'. member {𝓤} {X = X} x' (Agda⋅Builtin⋅List.◌∷◌ x xs))} τ (α {𝓤} {X = X} x xs (patternInTele0).pr₁)
+β {X = X} x xs r τ = β-split {𝓤} {X = X} x xs (r).pr₁ (r).pr₂ (τ).pr₁ (τ).pr₂

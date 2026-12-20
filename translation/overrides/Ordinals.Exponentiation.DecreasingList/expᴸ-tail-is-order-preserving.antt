@@ -1,0 +1,23 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Plus-Type use inl, inr
+use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
+from VibeTopology.Ordinals.Type' use Ordinal, underlying-type-of-ordinal
+from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
+from VibeTopology.UF.Univalence use Univalence
+from VibeTopology.MLTT.Id use ap
+from VibeTopology.Ordinals.OrdinalOfOrdinals use segment-inclusion-lc
+from VibeTopology.UF.Base use to-×-＝
+
+-- Agda matches refl inside a pair, in 'head-lex (inr (refl , u))', and under 'tail-lex', where the
+-- heads of the two lists are pairs written with the same variables. AnTT's pair patterns bind
+-- variables only, so here the heads stay whole: in the case 'inr w' the two points of the segment
+-- agree by segment-inclusion-lc at the first component of w, and in the case 'tail-lex p u' the
+-- heads agree componentwise along p. The two clauses whose right-hand list is empty are absurd, as
+-- in Agda, where they use lex-gives-non-empty-right.
+abbrev pub expᴸ-tail-is-order-preserving {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (a₀ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b₀ : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (l₂' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (δ₁ : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β (◌∷◌ record { pr₁ = a₀ ; pr₂ = b₀ } l₁)) → (δ₂ : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β (◌∷◌ record { pr₁ = a₀ ; pr₂ = b₀ } l₂')) → (x : lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β) l₁ l₂') → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁ α (◌↓◌ {𝓥} β b₀)) (expᴸ-tail {𝓤, 𝓥} ua₀ ua₁ α β a₀ b₀ l₁ δ₁) (expᴸ-tail {𝓤, 𝓥} ua₀ ua₁ α β a₀ b₀ l₂' δ₂)
+expᴸ-tail-is-order-preserving ua₀ ua₁ α β a₀ b₀ [] [] δ₁ δ₂ x = elim x [ ]
+expᴸ-tail-is-order-preserving ua₀ ua₁ α β a₀ b₀ [] (◌∷◌ r₂ l₂) δ₁ δ₂ x = xlex
+expᴸ-tail-is-order-preserving ua₀ ua₁ α β a₀ b₀ (◌∷◌ r₁ l₁) [] δ₁ δ₂ x = elim x [ ]
+expᴸ-tail-is-order-preserving ua₀ ua₁ α β a₀ b₀ (◌∷◌ r₁ l₁) (◌∷◌ r₂ l₂) δ₁ δ₂ (head-lex (inl u')) = head-lex (inl u')
+expᴸ-tail-is-order-preserving ua₀ ua₁ α β a₀ b₀ (◌∷◌ r₁ l₁) (◌∷◌ r₂ l₂) δ₁ δ₂ (head-lex (inr w)) = head-lex (inr record { pr₁ = segment-inclusion-lc {𝓥} β b₀ _ _ (w).pr₁ ; pr₂ = (w).pr₂ })
+expᴸ-tail-is-order-preserving ua₀ ua₁ α β a₀ b₀ (◌∷◌ r₁ l₁) (◌∷◌ r₂ l₂) δ₁ δ₂ (tail-lex p u') = tail-lex (to-×-＝ (ap (λ t. (t).pr₁) p) (segment-inclusion-lc {𝓥} β b₀ _ _ (ap (λ t. (t).pr₂) p))) (expᴸ-tail-is-order-preserving ua₀ ua₁ α β a₀ b₀ l₁ l₂ (is-decreasing-pr₂-skip {𝓤, 𝓥} ua₁ α β record { pr₁ = a₀ ; pr₂ = b₀ } r₁ l₁ δ₁) (is-decreasing-pr₂-skip {𝓤, 𝓥} ua₁ α β record { pr₁ = a₀ ; pr₂ = b₀ } r₂ l₂ δ₂) u')

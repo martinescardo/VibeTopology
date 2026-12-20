@@ -1,0 +1,75 @@
+diff -ru a/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda b/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda
+--- a/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda
++++ b/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda
+@@ -97,22 +97,25 @@
+ 
+ \begin{code}
+ 
+-data E : 𝓤₀ ̇
+-Δ : E → Ordᵀ
++data E' : Ordᵀ → 𝓤₁ ̇ where
++ ⌜𝟙⌝'   : E' 𝟙ᵒ
++ ⌜ω+𝟙⌝' : E' (succₒ ω)
++ _⌜+⌝'_ : (ν₀ ν₁ : Σ E') → E' (pr₁ ν₀ +ᵒ pr₁ ν₁)
++ _⌜×⌝'_ : (ν₀ ν₁ : Σ E') → E' (pr₁ ν₀ ×ᵒ pr₁ ν₁)
++ ⌜Σ⌝'   : (ν : Σ E') (A : ⟨ pr₁ ν ⟩ → Σ E') → E' (∑ (pr₁ ν) (λ x → pr₁ (A x)))
+ 
+-data E where
+- ⌜𝟙⌝   : E
+- ⌜ω+𝟙⌝ : E
+- _⌜+⌝_ : E → E → E
+- _⌜×⌝_ : E → E → E
+- ⌜Σ⌝   : (ν : E) → (⟨ Δ ν ⟩ → E) → E
++E : 𝓤₁ ̇
++E = Σ E'
+ 
+-Δ ⌜𝟙⌝         = 𝟙ᵒ
+-Δ ⌜ω+𝟙⌝       = succₒ ω
+-Δ (ν₀ ⌜+⌝ ν₁) = Δ ν₀ +ᵒ Δ ν₁
+-Δ (ν₀ ⌜×⌝ ν₁) = Δ ν₀ ×ᵒ Δ ν₁
+-Δ (⌜Σ⌝ ν A)   = ∑ (Δ ν) (Δ ∘ A)
++Δ : E → Ordᵀ
++Δ = pr₁
+ 
++pattern ⌜𝟙⌝         = (_ , ⌜𝟙⌝')
++pattern ⌜ω+𝟙⌝       = (_ , ⌜ω+𝟙⌝')
++pattern _⌜+⌝_ ν₀ ν₁ = (_ , ν₀ ⌜+⌝' ν₁)
++pattern _⌜×⌝_ ν₀ ν₁ = (_ , ν₀ ⌜×⌝' ν₁)
++pattern ⌜Σ⌝ ν A     = (_ , ⌜Σ⌝' ν A)
++
+ is-⌜+⌝ : E → 𝓤₀ ̇
+ is-⌜+⌝ ⌜𝟙⌝       = 𝟘
+ is-⌜+⌝ ⌜ω+𝟙⌝     = 𝟘
+@@ -879,7 +882,7 @@
+          → (A : ⟨ Δ ν ⟩ → E) (A' : ⟨ Δ ν' ⟩ → E)
+          → ((n : ℕ) → A (ρ ν n) ＝ A' (ρ ν' n))
+          → ⌜Σ⌝ ν A ＝ ⌜Σ⌝ ν' A'
+-  ⌜Σ⌝-＝ ν .ν refl A A' h = ap (⌜Σ⌝ ν) (dfunext (fe 𝓤₀ 𝓤₀) I)
++  ⌜Σ⌝-＝ ν .ν refl A A' h = ap (⌜Σ⌝ ν) (dfunext (fe 𝓤₀ 𝓤₁) I)
+    where
+     I : A ∼ A'
+     I x = A x               ＝⟨ ap A ((ρσ ν x)⁻¹) ⟩
+diff -ru a/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda b/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda
+--- a/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda
++++ b/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda
+@@ -2586,7 +2586,7 @@
+ \begin{code}
+ 
+ -- def:E
+-Definition-7-1 : 𝓤₀ ̇
++Definition-7-1 : 𝓤₁ ̇
+ Definition-7-1 = IRC.E
+ 
+ Definition-7-1-Δ : IRC.E → Ordᵀ
+diff -ru a/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda b/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda
+--- a/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda
++++ b/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda
+@@ -1675,7 +1675,7 @@
+ \begin{code}
+ 
+ -- def:E
+-Definition-7-1 : 𝓤₀ ̇
++Definition-7-1 : 𝓤₁ ̇
+ Definition-7-1 = IRC.E
+ 
+ Definition-7-1-Δ : IRC.E → Ordᵀ

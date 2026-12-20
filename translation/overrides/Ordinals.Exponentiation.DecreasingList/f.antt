@@ -1,0 +1,26 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Plus-Type use inl, inr
+use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
+from VibeTopology.Ordinals.Type' use Ordinal, underlying-type-of-ordinal
+from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
+from VibeTopology.UF.Univalence use Univalence
+from VibeTopology.MLTT.Id use transport
+
+-- The function f of expᴸ-↓-cons-≃ₒ, after the translator has taken its record argument apart.
+-- Agda matches refl inside a pair, in 'head-lex (inr (refl , u))', and writes the head of the list
+-- as a pair whose second component is forced, '(a' , .b)'. AnTT's pair patterns bind variables
+-- only, so here the head y' stays whole, and each refl is used through transport: of the second
+-- component of y' to b, by the first component of w, and of y' to (a , b), by p. The translator
+-- writes f as one clause that calls f-split', which calls f-split'-split, the function it makes
+-- from f's clauses; f-split' and f are as it writes them.
+abbrev f-split'-split {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (l : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₂ α β))) → (δ : is-decreasing-pr₂ {𝓤, 𝓥} ua₂ α β (◌∷◌ record { pr₁ = a ; pr₂ = b } l)) → (x₁₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua₂ ua₂) α β))) → (x₁₂ : is-decreasing-pr₂ {𝓤, 𝓥} ua₂ α β x₁₁) → (x₂ : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₁ ua₂ α β) record { pr₁ = x₁₁ ; pr₂ = x₁₂ } record { pr₁ = ◌∷◌ record { pr₁ = a ; pr₂ = b } l ; pr₂ = δ }) → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (RHS {𝓤, 𝓥} ua₀ ua₁ ua₂ α β a b l δ)
+f-split'-split ua₀ ua₁ ua₂ α β a b l δ [] x₁₂ x₂ = inl record { pr₁ = record { pr₁ = [] ; pr₂ = xdecr } ; pr₂ = inl record {  } }
+f-split'-split ua₀ ua₁ ua₂ α β a b l δ (◌∷◌ y' l') x₁₂ (head-lex (inl u)) = inl record { pr₁ = expᴸ-tail {𝓤, 𝓥} ua₁ ua₂ α β a b (◌∷◌ y' l') (many-decr u x₁₂) ; pr₂ = inl record {  } }
+f-split'-split ua₀ ua₁ ua₂ α β a b l δ (◌∷◌ y' l') x₁₂ (head-lex (inr w)) = inl record { pr₁ = expᴸ-tail {𝓤, 𝓥} ua₁ ua₂ α β a b l' (transport {𝓥, 𝓥} (λ t. is-decreasing-pr₂ {𝓤, 𝓥} ua₂ α β (◌∷◌ record { pr₁ = a ; pr₂ = t } l')) (w).pr₁ x₁₂) ; pr₂ = inr record { pr₁ = (y').pr₁ ; pr₂ = (w).pr₂ } }
+f-split'-split ua₀ ua₁ ua₂ α β a b l δ (◌∷◌ y' l') x₁₂ (tail-lex p u) = let ε = transport {𝓤 ⊔ 𝓥, 𝓥} (λ t. is-decreasing-pr₂ {𝓤, 𝓥} ua₂ α β (◌∷◌ t l')) p x₁₂ in inr record { pr₁ = expᴸ-tail {𝓤, 𝓥} ua₁ ua₂ α β a b l' ε ; pr₂ = expᴸ-tail-is-order-preserving {𝓤, 𝓥} ua₁ ua₂ α β a b l' l ε δ u }
+
+abbrev f-split' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (l : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₂ α β))) → (δ : is-decreasing-pr₂ {𝓤, 𝓥} ua₂ α β (◌∷◌ record { pr₁ = a ; pr₂ = b } l)) → (x₁ : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₁ ua₂ α β)) → (x₂ : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₁ ua₂ α β) x₁ record { pr₁ = ◌∷◌ record { pr₁ = a ; pr₂ = b } l ; pr₂ = δ }) → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (RHS {𝓤, 𝓥} ua₀ ua₁ ua₂ α β a b l δ)
+f-split' ua₀ ua₁ ua₂ α β a b l δ x₁ x₂ = f-split'-split {𝓤, 𝓥} ua₀ ua₁ ua₂ α β a b l δ (x₁).pr₁ (x₁).pr₂ x₂
+
+abbrev pub f {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (l : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₂ α β))) → (δ : is-decreasing-pr₂ {𝓤, 𝓥} ua₂ α β (◌∷◌ record { pr₁ = a ; pr₂ = b } l)) → (x : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (LHS {𝓤, 𝓥} ua₁ ua₂ α β a b l δ)) → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (RHS {𝓤, 𝓥} ua₀ ua₁ ua₂ α β a b l δ)
+f ua₀ ua₁ ua₂ α β a b l δ x = f-split' {𝓤, 𝓥} ua₀ ua₁ ua₂ α β a b l δ (x).pr₁ (x).pr₂

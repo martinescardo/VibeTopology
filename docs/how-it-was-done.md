@@ -1,0 +1,400 @@
+# How the translation was done
+
+VibeTopology is a translation of TypeTopology into AnTT, the proof
+assistant of Anthropic's Rattle project. Between 19 and 21 December
+2026 it reached all of `source/TypeTopology` together with everything
+those modules use: 10,034 declarations in 336 modules, every one of
+them checked by AnTT. The work was done by Claude, Anthropic's model,
+running in Claude Code, and directed by Martin Escardo, who chose what
+to translate and in what order, and took the decisions that changed
+TypeTopology or the shape of the translation. The project is
+deliberately vibe coded: Claude wrote the code, the hand repairs and
+this account, and Martin steered.
+
+We first describe the setting: the two systems, the translator that
+connects them, and the rules that the work kept to. We then follow the
+course of the work day by day, with the figures after each stage.
+Next comes what the translation needed: the changes to TypeTopology,
+the configuration, the changes to the translator, and the hand
+repairs. We then turn to the ups and downs, including the mistakes
+Claude made, and close with what comes next and how to reproduce the
+translation.
+
+## The setting
+
+### TypeTopology, AnTT and the translator
+
+TypeTopology is an Agda development of univalent mathematics,
+constructive topology and the theory of ordinals, of about 200,000
+lines in its safe part. Its foundations are spartan Martin-Löf type
+theory: the universes are those of Agda, written `𝓤 ̇`, and the axioms
+are hypotheses, such as `fe : FunExt` or `pt :
+propositional-truncations-exist`, rather than postulates. Many of these
+hypotheses quantify over all universe levels, and so live in Agda's
+`Setω`, written `𝓤ω`.
+
+AnTT is a dependently typed proof assistant with a small kernel,
+inductive families, records with η, universe levels and structural
+recursion. Two of its features shaped most of the work. Its levels are
+prenex: a declaration may take levels as parameters, `{𝓤 𝓥}`, but no
+type quantifies over levels, so AnTT has nothing like `𝓤ω`. And it
+accepts structural recursion only, checked call by call against the
+patterns of the clause, where Agda accepts any recursion that its
+size-change termination checker can see.
+
+The translator `agda2antt` comes with AnTT. Anthropic wrote it for the
+translation of the cubical library of Agda into AnTT. It has two halves.
+The first runs inside Agda and writes out, by reflection, Agda's
+elaborated syntax of each definition, after Agda has inserted the
+implicit arguments, solved the metavariables and compiled the
+pattern matching. The second, written in Rust, reads these dumps and
+writes AnTT modules. AnTT then checks them, the translator writes the
+residue, a table of every declaration that AnTT did not admit with the
+reason, and prunes the library down to the admitted declarations.
+
+### The rules of the work
+
+A few rules were fixed at the start and kept throughout.
+
+- AnTT itself stays as Anthropic ships it: the checker, its kernel and
+  its libraries. Only the translator changes, and the translator's own
+  test fixtures, which belong to AnTT, stay as they are, so every
+  change to the translator must leave its 176 tests passing without
+  editing what they expect.
+- TypeTopology is used at a fixed version, 949fc5d5, copied into a
+  work folder, and changed there only with Martin's decision. Martin's
+  own clone is never touched.
+- A declaration that the translator cannot yet write is fixed in the
+  translator where that is reasonable, so that every declaration of the
+  same shape benefits, and by a hand repair only where it is not. A
+  hand repair must state exactly what the translator generated, so that
+  every declaration in the library proves the statement that
+  TypeTopology proves.
+- After each change, the full translations of a set of test closures
+  are run again and compared declaration by declaration with the
+  previous run, so that a change that admits new declarations and loses
+  old ones is seen at once.
+- A dated log records every step, with the figures (`log.md`).
+
+### The estimate
+
+Before any measurement, on 19 December, Claude estimated the
+translation of the whole safe part of TypeTopology at 30,000 to 40,000
+generated declarations, a few months of work, and a cost in model use
+of roughly 10,000 to 60,000 dollars, most of it for repairing a residue
+of 5 to 15 percent by hand. The main difficulties foreseen were
+TypeTopology's hypotheses in `𝓤ω`, AnTT's structural recursion, and
+inductive-recursive definitions. All three came up, and all three were
+met mostly in the translator rather than by hand, which made the
+residue far smaller than estimated: the 10,034 declarations translated
+so far rest on 8 hand repairs.
+
+## The course of the work
+
+### 19 December: the MLTT modules and the universe `𝓤ω`
+
+AnTT was installed from the Rattle repository and the translator
+built. The first difficulty came before any translation: Agda binds
+each built-in notion, such as the natural numbers, once in a session,
+and the translator's reflection needs them bound to Agda's own types,
+while TypeTopology binds them to its own. A patch to the work copy
+makes TypeTopology's `ℕ`, `Bool`, `List`, `Maybe` and `ℤ` Agda's own,
+imported under TypeTopology's names.
+
+The MLTT modules then gave 281 admitted declarations at first. Three
+changes to the translator followed in quick succession: a record whose
+universe is written `𝓤 ̇` gets that definition unfolded in its header
+(527 admitted), fields opened as instances are recognized (580), and
+AnTT's reserved word `Type`, the name of the module `Fin.Type`, is
+spelled `Type'` (615). The remaining declarations were held up by
+hypotheses in `𝓤ω`.
+
+For these Claude proposed three options: to replace each hypothesis by
+one argument for each instance at which a definition uses it, to make
+the hypotheses level-polymorphic axioms of AnTT, or to prove them in
+AnTT once and for all. Martin chose the first, which keeps
+TypeTopology's discipline that every assumption is visible in the type
+of the theorem that uses it. A new pass of the translator, `omega.rs`,
+computes over the whole call graph the instances that each definition
+needs: `fe : FunExt` becomes `fe₀ : FunExt {𝓤, 𝓥}`, `fe₁ : FunExt
+{𝓤 + 1, 0}` and so on. A record in `𝓤ω` such as
+`propositional-truncations-exist` becomes one record over levels for
+each number of levels that its fields take: `∥_∥`, `∥∥-is-prop` and
+`∣_∣` in `propositional-truncations-exist₁ {𝓤}`, and `∥∥-rec` in
+`propositional-truncations-exist₂ {𝓤 𝓥}`, which takes an instance of
+the first record as its parameter. A second new pass, `levelfun.rs`,
+copies a declaration that takes a function on universes, such as
+`general-set-quotients-exist (ℓ : Universe → Universe)`, for each of
+the few functions TypeTopology applies it to.
+
+With these and the first hand repairs, the MLTT modules and what they
+use came to 660 declarations, all admitted. A trial on the closure of
+UF followed, which brought out an import clash that had silently kept
+154 of its 258 modules from being checked.
+
+### 20 December: the closure of `source/TypeTopology`
+
+The modules that `TypeTopology/index.lagda` imports, with everything
+they use, gave 11,243 declarations and 10,171 admitted in the morning.
+The day went into the translator: pairs matched under constructors,
+functions that call each other, where-helpers that call the function
+they belong to, dotted arguments, levels, literals and module copies.
+Three hand repairs were written, `mult-commutativity`, `recurs` and
+`𝔻-sequence-unfolds`, then a fourth, `id-is-vv-equiv`. In the evening
+the closure stood at 10,998 admitted of 11,362.
+
+The largest obstacle left was `Ordinals.InductiveRecursiveCodesInterpretations`,
+whose codes for ordinals are defined by induction-recursion, `E`
+together with `Δ : E → Ordᵀ`, which AnTT does not have. Martin decided
+to change TypeTopology here, in the work copy: the codes become an
+indexed family `E' : Ordᵀ → 𝓤₁ ̇` whose index is the value of `Δ`,
+with `E = Σ E'` and `Δ = pr₁`, and pattern synonyms keep the rest of
+the module as it was. The codes move from `𝓤₀` to `𝓤₁`, which needs two
+more small edits. The translator then needed three new passes:
+`nested.rs` takes apart a constructor field whose type is a record over
+the family being declared, `tuple.rs` turns functions defined by
+recursion together, where the type of one names another, into one
+function into a Σ type, the usual way of writing a small
+induction-recursion in type theory, and an extension of `omega.rs`
+replaces a data type's parameter in `𝓤ω` by its instances. By night
+the closure stood at 11,380 admitted of 11,388, and Martin chose to
+install it: 10,025 declarations went into VibeTopology. The eight left
+were the three records in `𝓤ω` and five declarations that use them
+whole.
+
+### 20 and 21 December: Ordinals and Groups, and the last eight
+
+Martin then asked for `source/Ordinals` and `source/Groups`, in that
+order. Their closure first gave 10,709 admitted declarations of 12,117.
+A parameter in `𝓤ω` left in constructor terms, data types whose
+constructors name each other, and recursion on accessibility proofs
+with computed indices were settled in the translator. The module
+`Ordinals.Exponentiation.DecreasingList` needed eight hand repairs,
+since its proofs match `refl` inside pairs under constructors of the
+lexicographic order, which AnTT's patterns cannot express. A where-helper
+whose type is `type-of IH` looked to the translator as if it called the
+function it belongs to, and three small passes, `implicit.rs`,
+`undot.rs` and `unfold.rs`, settled that, a clause with dots among its
+leading arguments, and a call of a function by itself that leads to a
+clause without recursion. The free groups of `Groups.Free`, 74
+declarations, came in with them. That closure now stands at 11,673
+admitted of 12,170.
+
+Martin then asked to complete `source/TypeTopology` first. The last
+eight declarations all came down to `𝓤ω`. The translator already
+rendered a hypothesis or a record in `𝓤ω`, and a definition whose
+value is such a record, by its family over levels. It lacked the same
+rendering for a name of such a record, as `Definition-2-16 =
+set-quotients-exist` of the Article on compact totally separated types,
+and for a definition that leaves out its last argument, as
+`Prose-set-replacement-and-quotients = set-quotients-from-set-replacement`.
+With both added to `omega.rs`, `Definition-2-16` becomes
+`Definition-2-16₂ {𝓤 𝓥}` and `Definition-2-16₃ {𝓤 𝓥 𝓦}`, nothing uses
+the declarations in `𝓤ω` any more, and the translator leaves them out,
+since their families stand for them. The closure of `source/TypeTopology`
+reached 11,389 admitted of 11,389, and the regenerated library, 10,034
+declarations, went into VibeTopology.
+
+### The figures
+
+The closure of `source/TypeTopology` with everything it uses, as
+measured in the test runs:
+
+| when | declarations | admitted | what made the difference |
+|---|---|---|---|
+| 20 Dec, morning | 11,243 | 10,171 | the translator of the MLTT and UF stages |
+| 20 Dec, evening | 11,362 | 10,998 | pairs, mutual recursion, helpers, levels |
+| 20 Dec, night | 11,386 | 11,352 | the inductive-recursive codes as an indexed family |
+| 20 Dec, night | 11,388 | 11,380 | types read by computation, recursive calls at other values |
+| 21 Dec | 11,389 | 11,389 | names and partial definitions of records in `𝓤ω` |
+
+The library in VibeTopology holds the same declarations after pruning
+and without the test runs' scaffolding: 514 from the MLTT modules,
+4,386 from the modules of `source/TypeTopology`, 5,129 that these use
+from elsewhere, and 5 built-in types.
+
+## What the translation needed
+
+### Changes to TypeTopology
+
+Two patches are applied to the work copy of TypeTopology before
+translating, and both are in `translation/`. `builtins.patch` makes the
+built-in types Agda's own, as described above. `ir-codes.patch` writes
+the inductive-recursive codes as an indexed family. Agda accepts both
+patched versions. The README describes each.
+
+### Configuration
+
+Agda 2.8.0 with `--without-K`, as TypeTopology itself uses, and a short
+table of spellings, `translation/SPELLINGS.tsv`: the built-in types get
+TypeTopology's names back, the module `Fin.Type` is written
+`Fin.Type'`, and the negation of `MGS.MLTT` is written as AnTT's
+operator `¬◌`.
+
+### Changes to the translator
+
+The translator grew by about 11,000 lines, to about 49,000, with nine new
+passes. `translator/CHANGES.md` describes each change with the
+TypeTopology declarations that called for it, in the order in which
+they were made. By theme:
+
+- Universes. `omega.rs` renders everything in `𝓤ω` by families over
+  levels: hypotheses, type formers, records, records with parameters,
+  definitions whose value is a record, names of records, and data types
+  with parameters in `𝓤ω`. `levelfun.rs` copies declarations over a
+  function on universes for each function they are applied to.
+- Recursion. Functions that call each other become one mutual block.
+  A where-helper's call of the function it belongs to is made in the
+  function's own clause and passed to the helper, where AnTT can see
+  that it is structural (`passed.rs`, which existed and was extended a
+  good deal). `generalize.rs` makes the computed index of an
+  accessibility proof a variable with an equation, as AnTT's own error
+  message advises. `tuple.rs` writes induction-recursion as one
+  function into a Σ type. `unfold.rs`, `undot.rs` and `implicit.rs`
+  settle three smaller shapes.
+- Patterns. AnTT's record patterns bind variables only, while Agda
+  matches freely inside pairs. A function that matches inside a pair,
+  including a pair under a constructor and a pair whose type is a
+  record only after an earlier match, is split into functions that
+  take the components (`uncurry.rs`, extended). A dotted argument of a
+  record type moves after the variables it is solved from (`dots.rs`).
+  A constructor field that is a record over the family being declared
+  is taken apart (`nested.rs`).
+- Records. A record value made of the projections of one term is
+  written as that term, which AnTT's η for records makes the same; this
+  alone admitted about 300 declarations of MGS. Record headers, instance
+  fields and the unit record's pattern are written as AnTT wants them.
+- Smaller things: literals, levels left to inference, imports whose
+  names clash, module copies applied to only some of their levels.
+
+### Hand repairs
+
+The library rests on 8 hand repairs, each a file in
+`translation/overrides` with a comment saying why it is needed. The
+translator puts each one in place only after checking that it repeats
+the generated statement exactly. Five are in the MLTT modules, and are
+recursions through where-helpers in a shape that the translator hides
+from AnTT: `remove-length`, `filter-member→`, `filter-member←`,
+`filter'-member←` and `nth-is-surjection`. `𝔻-sequence-unfolds` in
+`TypeTopology.SquashedCantor` is of the same kind. `id-is-vv-equiv` in
+`UF.Equiv` matches `refl` inside a pair in a pattern-matching λ. And
+`mult-commutativity` in `Naturals.Multiplication` calls itself at
+`(succ x , y)`, `(y , x)` and `(succ y , x)`, which Agda's size-change
+termination accepts and AnTT's structural recursion does not; the
+repair is a new proof, by recursion on `y` with a lemma proved by
+recursion on `x`, and everything that uses the commutativity of
+multiplication, the rationals included, rests on it. This is the one
+repair that departs from Agda's own clauses.
+
+Three earlier repairs were retired once the translator learned to write
+those declarations itself: `β` and `delete` in `MLTT.List`, and
+`recurs` in `Ordinals.Fin`. They are kept in `translation/retired`.
+
+The folder `translation/overrides` also holds the repairs written so
+far for `source/Ordinals`, the next stage: eight for
+`Ordinals.Exponentiation.DecreasingList` and two, still to be put into
+the form the translator accepts, for
+`Ordinals.Exponentiation.DecreasingListProperties-Concrete`. They take
+no part in the library as it stands.
+
+## Ups and downs
+
+### What went well
+
+- The decision on `𝓤ω`. Translating each hypothesis at the levels where
+  it is used kept every assumption visible, as in TypeTopology, and
+  turned out to cover nearly everything: on the closure of UF a
+  definition takes on average 1.6 hypotheses in `𝓤ω`, which become 2.5
+  arguments. Only four modules resisted it in that trial, and in the
+  end every declaration in the closure of `source/TypeTopology` was
+  rendered this way.
+- Single changes with large effects. Writing a record value made of the
+  projections of one term as that term admitted the three hundred
+  declarations of MGS that depended on one helper of `to-Σ-＝`. Taking a
+  data type out of an import where its name clashed brought 154 modules
+  of UF back into the check. A parameter in `𝓤ω` left in constructor
+  terms had given every use of a constructor two arguments too many in
+  `Ordinals.Exponentiation.DecreasingList`, and removing it admitted
+  about a hundred declarations.
+- Induction-recursion. With Martin's change to an indexed family and
+  the pass that writes mutually defined functions as one function into
+  a Σ type, the inductive-recursive codes and everything built on them
+  are admitted, and the equations of the original clauses still hold
+  by computation.
+- AnTT's messages. Several translator changes, among them
+  `generalize.rs`, follow the advice of AnTT's own error messages,
+  which say what to change to make a recursion structural.
+
+### What was hard
+
+- Structural recursion. Agda accepts recursion through where-helpers,
+  through calls at rebuilt arguments and by size-change, and AnTT checks
+  each call against the patterns of its own clause. Much of the
+  translator work, and all the hand repairs but one, come from this
+  difference. A call that the translator passes to a helper must keep
+  the very pattern variables that AnTT checks against, and several
+  first attempts lost them.
+- Matching inside pairs. AnTT's record patterns bind variables only.
+  Taking pairs apart into separate arguments works widely, but a match
+  on `refl` inside a pair under a constructor, as in the proofs about
+  decreasing lists, would need the types of a clause's variables to be
+  rebuilt before unification. These were written by hand, following
+  Agda's case split with transports where Agda has `refl`.
+- Fixed fixtures. Since AnTT's fixtures may not change, a first version
+  of a translator change that altered their expected output had to be
+  narrowed until it did not, which happened several times, for instance
+  for `implicit.rs`, whose first version also rewrote a fixture's
+  function that returns a hidden natural number.
+- Hand repairs are tied to the generated text. A repair must repeat
+  the generated statement, including the names of its binders, and it
+  replaces a whole emitted block, so a repair written against a
+  function the translator made, rather than against the block it
+  stands in, is not applied.
+
+### Claude's mistakes
+
+Martin asked for Claude's mistakes to be recorded as part of the
+history, and the last section of `log.md` lists them with their dates,
+what each cost and how it was put right. The most serious came on the
+night of 20 December: in regenerating the patch of translator changes,
+Claude ran a recursive deletion in a scratch folder through a symbolic
+link that led to the translator's source, and deleted it, with all the
+changes of the previous two days, and then overwrote the patch with an
+empty one. With Martin's permission the source was restored from the
+computer's Time Machine snapshot of half an hour earlier, and the
+translator built from it was identical, byte for byte, to the one built
+before the deletion, so nothing was lost. Other mistakes were of
+measurement: totals doubled by counting a summary table's rows twice,
+a figure for UF reported while an import clash kept half of its
+modules from being checked, a stale run read as a new one, the
+translator rebuilt while test runs were using it, and the number of
+hand repairs given as 6 rather than 8 in a summary. Each was corrected
+when found, and the procedures were changed so that it would not recur.
+
+## What comes next
+
+The next stage is `source/Ordinals`, whose closure together with
+`source/Groups` stands at 11,673 admitted declarations of 12,170. The
+largest groups of what remains are the quotients and the propositional
+truncation used whole in modules outside `source/TypeTopology`, matches
+on `refl` inside pairs in the exponentiation of ordinals, and a few
+recursions that are not yet structural for AnTT. After that come
+`source/Groups` and the rest of UF.
+
+Declarations in `𝓤ω` do not appear under their own names in the
+library. Each is rendered by its family over levels, every member of
+which is admitted, and the translator records which declarations were
+rendered in this way. A reader comparing the library with TypeTopology
+name by name meets these families in place of the original
+declarations.
+
+## Reproducing the translation
+
+`translation/regen.sh WORKDIR` regenerates `source/` and `residue/`
+from scratch: it copies TypeTopology at the version in
+`translation/TYPETOPOLOGY-VERSION`, applies the two patches, runs Agda
+2.8.0 and the translator with the spellings and the hand repairs, has
+AnTT check the result, writes the residue and prunes. It needs AnTT at
+the version named in `translator/README.md`, with the patch applied.
+On a MacBook Air with an Apple M4 the translation and the check take
+about a minute, after Agda's own type checking of TypeTopology.

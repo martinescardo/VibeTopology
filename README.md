@@ -1,0 +1,179 @@
+# VibeTopology
+
+A translation of TypeTopology into AnTT, made mechanically from Agda's
+elaborated syntax by the translator `agda2antt`, and checked by AnTT. It
+holds the modules under `MLTT` and those of `source/TypeTopology`,
+with everything they use.
+
+## Contents
+
+- `source/` is the AnTT library `VibeTopology`, which `antt-project.json`
+  names. A module keeps its TypeTopology name, so `MLTT.Id` is
+  `source/MLTT/Id.antt`, used as `from VibeTopology.MLTT.Id use ap`.
+  Every declaration in it is admitted by AnTT.
+- `residue/` lists, module by module, each declaration that was
+  generated and left out because AnTT does not admit it, with AnTT's
+  reason or the translator's. `residue/SUMMARY.md` has the totals.
+- `translation/` has what the translation is made from:
+  - `ROOTS`, the TypeTopology modules translated;
+  - `TYPETOPOLOGY-VERSION`, the version of TypeTopology used;
+  - `builtins.patch` and `ir-codes.patch`, changes made to that version
+    before translating (below);
+  - `SPELLINGS.tsv`, names that the translation spells otherwise than
+    the translator would;
+  - `overrides/`, declarations written by hand in place of generated
+    ones (below), and `retired/`, those that the translator has since
+    learned to write itself;
+  - `regen.sh`, which regenerates `source/` and `residue/` from scratch
+    in about a minute.
+- `translator/` has the changes made to AnTT's translator `agda2antt`
+  for this translation, as a patch against the version of AnTT used,
+  and `CHANGES.md`, which describes each of them.
+- `docs/` tells how the translation was done: `how-it-was-done.md` is
+  the account of the work, with its ups and downs, and `log.md` the
+  dated log kept along the way, which ends with the mistakes made.
+
+The translation of a module includes everything that it uses, so
+`source/` also has parts of `UF`, `Notation`, `Naturals`, `Fin` and
+`Ordinals`: exactly the definitions that the translated modules use,
+and not those modules whole. The module `Agda.Builtin` holds the types that
+TypeTopology binds to Agda's built-in notions (below).
+
+## Where it stands
+
+Translated from TypeTopology version 949fc5d5 on 2026-12-21, from the
+modules of `MLTT` and of `source/TypeTopology` listed in
+`translation/ROOTS`.
+
+| | declared | admitted | refused | holes | blocked |
+|---|---|---|---|---|---|
+| the MLTT modules | 514 | 514 | 0 | 0 | 0 |
+| the modules of `source/TypeTopology` | 4,386 | 4,386 | 0 | 0 | 0 |
+| what they use from elsewhere | 5,129 | 5,129 | 0 | 0 | 0 |
+| the built-in types | 5 | 5 | 0 | 0 | 0 |
+| all | 10,034 | 10,034 | 0 | 0 | 0 |
+
+Every declaration of the translation is admitted, and `source/` holds
+all 10,034 of them, in 336 modules.
+
+A declaration is refused when AnTT rejects it, it has a hole where the
+translator found nothing to write, and it is blocked when it uses a
+declaration that is refused or has a hole. The declarations counted are
+those of the translation, so they include the helpers of the hand
+repairs below and leave out the where-helpers that those repairs
+replace.
+
+Hypotheses and types in the universe `𝓤ω`, such as `FunExt` and
+`propositional-truncations-exist`, are translated at the levels at which
+they are used. AnTT quantifies levels only at the head of a signature, so
+a hypothesis `fe : FunExt` becomes one argument for each pair of levels
+that the definition uses it at, and the record
+`propositional-truncations-exist` becomes two records over levels,
+`propositional-truncations-exist₁ {𝓤}`, which holds `∥_∥`, `∥∥-is-prop`
+and `∣_∣`, and `propositional-truncations-exist₂ {𝓤 𝓥}`, which holds
+`∥∥-rec` and takes an instance of the first record as its parameter.
+A name for such a record and a definition whose value is such a
+record are translated in the same way: `Definition-2-16`, which names
+`set-quotients-exist` in `TypeTopology.CompactTotallySeparatedTypesArticle`,
+becomes `Definition-2-16₂ {𝓤 𝓥}` and `Definition-2-16₃ {𝓤 𝓥 𝓦}`, and
+`set-quotients-from-set-replacement` becomes two definitions, which
+build the fields of the two records over levels that render
+`set-quotients-exist`. Each declaration in `𝓤ω` is rendered by its
+family over levels in this way, and so does not appear under its own
+name.
+
+## Hand repairs
+
+The files in `translation/overrides` are declarations written by hand,
+each beginning with a comment that says why. The translator puts each
+one where it would have written its own declaration, after checking
+that it repeats the generated statement exactly, so every repair proves
+the statement that TypeTopology proves. The repairs follow Agda's own
+clauses, except the repair of `mult-commutativity`, which gives a proof
+of its own.
+
+- `remove-length` in `MLTT.List` recurses through its where-helper `h`,
+  at the tail of its list. The translator passes that call to `h` as an
+  argument abstracted over the list, which hides the structural
+  recursion from AnTT, and the repair passes it fixed at the tail.
+- `filter-member→`, `filter-member←` and `filter'-member←` in
+  `MLTT.List` recurse through a where-helper that also calls itself. In
+  the repairs the helper calls only itself, taking at the tail of the
+  list the step that the function's own clauses take there. The results
+  agree by computation at every list built from `[]` and `_∷_`, and at
+  a list variable the helper waits for the list, where Agda's reduces
+  to a call of the function.
+- `nth-is-surjection` in the module `list-indexing` of
+  `MLTT.List-Properties` recurses through its where-helper `†`, which
+  matches on a membership proof and makes the recursive call through a
+  where-helper `IH`. In the case `in-tail p` Agda binds the tail of the
+  list afresh, so the translator cannot see that the call is made at
+  the tail. In the repair the helper `nth-is-surjection-†` matches with
+  the tail of its own arguments and takes the recursive call as an
+  argument, which `nth-is-surjection` supplies at the tail. It replaces
+  `†` and `IH`.
+- `mult-commutativity` in `Naturals.Multiplication` calls itself in the
+  case `(succ x , succ y)` at `(succ x , y)`, at `(y , x)` and at
+  `(succ y , x)`. Agda accepts this by size-change termination, and
+  AnTT accepts structural recursion, at which no single argument
+  decreases here. The repair recurses on `y` alone, since `x * succ y`
+  is `x + x * y` by definition, with a lemma `x + y * x ＝ succ y * x`
+  proved by recursion on `x` from the laws of addition that Agda's
+  where-helpers use. It replaces `γ`, `γ₁` and the steps `i` to `viii`.
+  Everything that depends on multiplication being commutative, which
+  includes the rationals, rests on this repair.
+- `𝔻-sequence-unfolds` in `TypeTopology.SquashedCantor` recurses
+  through its where-helper `II`, which binds the number afresh and makes
+  the recursive call at its predecessor. The translator passes that
+  call to `II` abstracted over the number, which hides the structural
+  recursion from AnTT. In the repair `𝔻-sequence-unfolds` matches on
+  the number, as `II` does, and uses the two clauses of `II` as two
+  helpers, the second taking the recursive call as an argument.
+- `id-is-vv-equiv` in `UF.Equiv` gives the second component of its pair
+  as a pattern-matching λ that matches `refl` inside a pair, `λ (.y ,
+  refl) → refl`. In the repair the match is made by a helper
+  `id-is-vv-equiv-γ` defined by clauses, which takes the two components
+  of the pair as arguments.
+
+## The changes to TypeTopology before translating
+
+Agda binds each built-in notion, such as `NATURAL` and `LIST`, once in a
+session, and the reflection that `agda2antt` runs inside Agda needs them
+bound to Agda's own types. TypeTopology binds them to its own `ℕ`,
+`Bool`, `List`, `Maybe` and `ℤ`. So `builtins.patch` makes those types
+Agda's, imported under TypeTopology's names (`Nat` as `ℕ`, `suc` as
+`succ`, `nothing` and `just` as `Nothing` and `Just`, `Int` as `ℤ` and
+`negsuc` as `negsucc`), and removes the pragmas
+`NATPLUS` and `NATTIMES`, which only speed up computation. The types are
+the same as TypeTopology's up to the order in which `Bool` lists its
+constructors, and the patched MLTT modules check with Agda 2.8.0.
+`SPELLINGS.tsv` then gives the translated types TypeTopology's names
+back.
+
+`SPELLINGS.tsv` also writes the module `Fin.Type` as `Fin.Type'`,
+because `Type` is a reserved word of AnTT, and the negation `¬` of
+`MGS.MLTT` as the operator `¬◌`. AnTT's built-in module `Prim` declares
+negation as that operator, and reads a plain `¬` as a part of it. Both
+mean `X → 𝟘`, so the one of `MGS.MLTT` takes the place of `Prim`'s in
+the modules that use it.
+
+The codes for ordinals of `Ordinals.InductiveRecursiveCodesInterpretations`
+are defined by induction-recursion, `E` together with `Δ : E → Ordᵀ`.
+AnTT has indexed families, and `ir-codes.patch` defines the codes as
+one, `E' : Ordᵀ → 𝓤₁ ̇`, whose index is the value of `Δ`, with `E = Σ
+E'` and `Δ = pr₁`, and pattern synonyms for the old constructors,
+so that the rest of the module reads as before. The codes then live in
+`𝓤₁` rather than `𝓤₀`, and this needs two more changes: one level in
+`⌜Σ⌝-＝`, and `Definition-7-1 : 𝓤₁ ̇` in
+`TypeTopology.CompactTotallySeparatedTypesArticle` and in its extended
+abstract. The patched modules check with Agda 2.8.0.
+
+## Tools
+
+The translator is `agda2antt`, built from AnTT at the version that
+`translator/README.md` names with the patch in `translator/` applied,
+and the checker is AnTT's `antt` at that version. Agda is version 2.8.0.
+
+To check the library:
+
+    antt check source

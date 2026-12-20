@@ -1,0 +1,8 @@
+-- Agda's id-is-vv-equiv gives the second component as λ (.y , refl) → refl, a pattern-matching λ
+-- that matches refl inside a pair. antt matches refl only in a definition by clauses, so the
+-- match is made in id-is-vv-equiv-γ, which takes the two components of the pair as arguments.
+abbrev id-is-vv-equiv-γ {𝓤} : (X : ◌̇ {𝓤}) → (y : X) → (x : X) → (p : ◌＝◌ {𝓤} {X = X} (id {𝓤} {X = X} x) y) → ◌＝◌ {𝓤} {X = fiber {𝓤, 𝓤} {X = X} {Y = X} (id {𝓤} {X = X}) y} record { pr₁ = y ; pr₂ = refl {x = id {𝓤} {X = X} y} } record { pr₁ = x ; pr₂ = p }
+id-is-vv-equiv-γ X y _ refl = refl
+
+abbrev pub id-is-vv-equiv {𝓤} : (X : ◌̇ {𝓤}) → is-vv-equiv {𝓤, 𝓤} {X = X} {Y = X} (id {𝓤} {X = X})
+id-is-vv-equiv X y = record { pr₁ = record { pr₁ = y ; pr₂ = refl {x = id {𝓤} {X = X} y} } ; pr₂ = λ σ. id-is-vv-equiv-γ {𝓤} X y (σ).pr₁ (σ).pr₂ }

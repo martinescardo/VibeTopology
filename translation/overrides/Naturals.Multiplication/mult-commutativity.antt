@@ -1,0 +1,18 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.Naturals.Addition use addition-associativity, addition-commutativity, succ-left, ◌+◌
+
+-- Agda's mult-commutativity calls itself at (succ x , y), (y , x) and (succ y , x) in the case
+-- (succ x , succ y), which Agda accepts by size-change termination, and AnTT accepts structural
+-- recursion. Here mult-commutativity recurses on y alone, with x * succ y = x + x * y by
+-- definition, and the lemma mult-commutativity-succ-left, x + y * x = succ y * x, recurses on x,
+-- using the laws of addition that Agda's where-helpers i to viii use.
+-- drops: γ γ₁ i ii iii iv v vi vii viii
+abbrev mult-commutativity-succ-left : (y : ℕ) → (x : ℕ) → ◌＝◌ {0} {X = ℕ} (◌+◌ x (◌*◌ y x)) (◌*◌ (succ y) x)
+mult-commutativity-succ-left y zero = refl
+mult-commutativity-succ-left y (succ x) = ◌∙◌ (succ-left x (◌+◌ y (◌*◌ y x))) (◌∙◌ (ap succ (◌⁻¹ (addition-associativity x y (◌*◌ y x)))) (◌∙◌ (ap (λ t. succ (◌+◌ t (◌*◌ y x))) (addition-commutativity x y)) (◌∙◌ (ap succ (addition-associativity y x (◌*◌ y x))) (◌∙◌ (◌⁻¹ (succ-left y (◌+◌ x (◌*◌ y x)))) (ap (λ t. ◌+◌ (succ y) t) (mult-commutativity-succ-left y x))))))
+
+abbrev pub mult-commutativity : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ x y) (◌*◌ y x)
+mult-commutativity x zero = ◌⁻¹ (zero-left-base x)
+mult-commutativity x (succ y) = ◌∙◌ (ap (λ t. ◌+◌ x t) (mult-commutativity x y)) (mult-commutativity-succ-left y x)

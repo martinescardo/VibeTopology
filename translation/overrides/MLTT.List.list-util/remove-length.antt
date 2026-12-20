@@ -1,0 +1,28 @@
+from VibeTopology.Agda.Builtin.Bool use Bool, false, true
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Bool use Eq, if◌then◌else◌, true-is-not-false
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.List use empty-list-has-no-members, in-head, in-tail, length, member
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Naturals.Properties use positive-not-zero, succ-lc
+
+-- Agda's remove-length recurses through its where-helper h, at the tail zs of its list. The
+-- translation passes that call to h as an argument, and since h's clauses bind x and zs inside
+-- the pattern of m rather than at h's own places, the generated call is abstracted over them
+-- and AnTT no longer sees it go down on zs. Here the call is passed fixed at x' and zs, to
+-- remove-length-h, which has h's clauses with that argument placed after p, and the body of
+-- h's own helper II written out where h uses it.
+-- drops: h II
+abbrev remove-length-h {𝓤} : {X : ◌̇ {𝓤}} → (x : Eq {𝓤} X) → (x' : X) → (z : X) → (zs : List {𝓤} X) → (m : member {𝓤} {X = X} x' (◌∷◌ z zs)) → (n : ℕ) → (p : ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (◌∷◌ z zs)) (succ n)) → (rec : (m' : member {𝓤} {X = X} x' zs) → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} zs) (succ n') → ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' zs)) n') → (x'' : member {𝓤} {X = X} x' (◌∷◌ z zs)) → (n' : ℕ) → (x''' : ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (◌∷◌ z zs)) (succ n')) → (b' : Bool) → (x'''' : ◌＝◌ {0} {X = Bool} ((x).◌==◌ x' z) b') → ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' (◌∷◌ z zs))) n'
+remove-length-h {X = X} x x' z zs m n p rec x'' n' p' true q = ◌＝⟨◌⟩◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' (◌∷◌ z zs))) {y = length {𝓤} {X = X} zs} {z = n'} (ap {𝓤, 0} {X = List {𝓤} X} {Y = ℕ} (length {𝓤} {X = X}) {x = if◌then◌else◌ {𝓤} {X = List {𝓤} X} ((x).◌==◌ x' z) zs (◌∷◌ z (remove {𝓤} {X = X} x x' zs))} {x' = zs} (remove-head {𝓤} {X = X} x x' z zs q)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (length {𝓤} {X = X} zs) {y = n'} {z = n'} (succ-lc {i = length {𝓤} {X = X} zs} {j = n'} p') (refl {x = n'}))
+remove-length-h {X = X} x _ _ _ m n p rec (in-head {x = x'} {xs = zs}) n' p' false q = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' (◌∷◌ x' zs))) n'} (true-is-not-false (◌＝⟨◌⟩◌ {0} {X = Bool} true {y = (x).◌==◌ x' x'} {z = false} (◌⁻¹ {0} {X = Bool} {x = (x).◌==◌ x' x'} {y = true} ((x).==-refl x')) (◌＝⟨◌⟩◌ {0} {X = Bool} ((x).◌==◌ x' x') {y = false} {z = false} q (refl {x = false}))))
+remove-length-h {X = X} x _ _ _ m n p rec (in-tail {x = x'} {y = z} (in-head {xs = xs})) zero p' false q = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' (◌∷◌ z (◌∷◌ x' xs)))) zero} (positive-not-zero (length {𝓤} {X = X} xs) (succ-lc {i = succ (length {𝓤} {X = X} xs)} {j = zero} p'))
+remove-length-h {X = X} x _ _ _ m n p rec (in-tail {x = x'} {y = z} (in-tail {y = y} {xs = xs} m')) zero p' false q = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' (◌∷◌ z (◌∷◌ y xs)))) zero} (positive-not-zero (length {𝓤} {X = X} xs) (succ-lc {i = succ (length {𝓤} {X = X} xs)} {j = zero} p'))
+remove-length-h {X = X} x _ _ _ m n p rec (in-tail {x = x'} {y = z} {xs = zs} m') (succ n') p' false q = ◌＝⟨◌⟩◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' (◌∷◌ z zs))) {y = length {𝓤} {X = X} (◌∷◌ z (remove {𝓤} {X = X} x x' zs))} {z = succ n'} (I₂ {𝓤} {X = X} x n {x = x'} {z = z} {zs = zs} m p m' n' p' q) (◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' zs))) {y = succ n'} {z = succ n'} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = length {𝓤} {X = X} (remove {𝓤} {X = X} x x' zs)} {x' = n'} (rec m' n' (succ-lc {i = length {𝓤} {X = X} zs} {j = succ n'} p'))) (refl {x = succ n'}))
+
+abbrev pub remove-length {𝓤} : {X : ◌̇ {𝓤}} → (x : Eq {𝓤} X) → (x' : X) → (ys : List {𝓤} X) → (x'' : member {𝓤} {X = X} x' ys) → (n : ℕ) → (x''' : ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} ys) (succ n)) → ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' ys)) n
+remove-length {X = X} x x' [] m n p = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} (remove {𝓤} {X = X} x x' [])) n} (empty-list-has-no-members {𝓤} {X = X} x' m)
+remove-length {X = X} x x' (◌∷◌ z zs) m n p = remove-length-h {𝓤} {X = X} x x' z zs m n p (λ m' n' p'. remove-length {𝓤} {X = X} x x' zs m' n' p') m n p ((x).◌==◌ x' z) (refl {x = (x).◌==◌ x' z})

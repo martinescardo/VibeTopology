@@ -1,0 +1,358 @@
+# Changes to the translator
+
+Every change made to the translator `agda2antt` for this translation, in
+the order in which the changes were made, from TypeTopology's MLTT
+modules on 2026-12-19 to the last declarations of `source/TypeTopology`
+on 2026-12-21. `agda2antt-changes.patch` holds them as a patch, and the
+translator's own tests, 176 of them, pass with them.
+
+- A hypothesis in Setω, such as `fe : FunExt`, is replaced by one
+  argument for each level instance at which the definition uses it,
+  computed over the whole call graph by a new pass, `omega.rs`. So `fe :
+  FunExt` becomes `fe₀ : FunExt {𝓤, 𝓥}`, `fe₁ : FunExt {𝓤 + 1, 0}` and
+  so on. A type former in Setω such as `FunExt` takes the levels it is a
+  family over as level parameters, and so does a definition whose
+  conclusion is such a type, such as `Univalence-gives-FunExt`. A record
+  in Setω, such as `propositional-truncations-exist`, becomes one record
+  over levels for each number of levels its fields take:
+  `propositional-truncations-exist₁ {𝓤}` holds `∥_∥`, `∥∥-is-prop` and
+  `∣_∣`, and `propositional-truncations-exist₂ {𝓤 𝓥}` holds `∥∥-rec`,
+  with the instance of the first record that the type of `∥∥-rec` uses
+  as its parameter. Each of these records keeps the parameters of the
+  record it comes from, as in `pushout-exists₀ {𝓤 𝓥 𝓦} f g`, and a
+  parameter in Setω, such as the `fe` of `general-truncations-exist fe`,
+  stands as the instances of it that the record's fields use. A record
+  in Setω whose fields take no levels of their own, such as
+  `JoinSemiLattice 𝓥 𝓣`, becomes a record in a universe, `Type _`. A
+  definition whose value is a record in Setω, such as
+  `resizing-truncation fe R`, becomes one definition for each record
+  over levels, `resizing-truncation₁` and `resizing-truncation₂`, each
+  building that record's fields, and so does an alias of it such as `pt
+  = general-truncations-give-propositional-truncations te`. A data type
+  declared in a module with hypotheses in Setω, such as `simple-type` in
+  `TypeTopology.SimpleTypes`, whose module takes `fe : FunExt` and `pt :
+  propositional-truncations-exist`, has those hypotheses as parameters
+  in Agda. Where nothing in the data type uses them, they are taken out
+  of it. A hypothesis that the pass cannot place in this way, such as
+  the propositional truncation of `UF.PropTrunc-Variation`, which is
+  used at levels given by a function on universes, keeps the form Agda
+  gives it, and its declaration keeps its hole.
+- A declaration that takes a function on universes, as
+  `general-set-quotients-exist (ℓ : Universe → Universe)` in
+  `Quotient.Type` does, has no AnTT type, since AnTT has no functions on
+  levels. TypeTopology applies such a declaration to a few closed
+  functions, here `λ 𝓤 → 𝓤` in `set-quotients-exist` and `_⁺` in
+  `large-set-quotients-exist`. A new pass, `levelfun.rs`, which runs
+  before `omega.rs`, makes a copy of the declaration for each of them,
+  `general-set-quotients-exist⁼` and `general-set-quotients-exist⁺`,
+  with the function put in, and each call at that function calls the
+  copy. The copies' own calls are at closed functions in turn, so the
+  general theory over `ℓ`, such as `/-induction`, is copied as far as it
+  is used. The dump leaves the record's parameter out of every
+  projection, and the pass reads it from the type of the record
+  argument. A name for a copy such as `set-quotients-exist` is unfolded
+  where it is used, so that a hypothesis `sq : set-quotients-exist` is
+  of the copy, and a declaration whose copies stand for it, and that
+  nothing else uses, is taken out. The field `/-universality` takes the
+  level `𝓦` after the equivalence relation; it takes its levels at the
+  front instead, which is where `omega.rs` reads them and where AnTT
+  has them, and its calls and record values take their arguments in the
+  new order. A record value written with the record's parameters
+  before its fields, as the dump writes `large-set-quotients`, loses the
+  argument for `ℓ` when it becomes a value of a copy, and a field value
+  given as a partial application, as `/ₛ-universality R` in
+  `Quotient.FromSetReplacement` is, becomes a λ over all the arguments
+  of the field. The same pass copies `global-≃-ap'` of
+  `UF.UniverseEmbedding` and `MGS.Universe-Lifting`, which takes a
+  function on universes `F`.
+- Functions that call each other, each matching an argument on a
+  constructor, are written as one `abbrev mutual` block, which AnTT
+  checks as one structural recursion. A function of such a cycle with
+  one clause that matches no argument on a constructor, as `A n p = p (ε
+  n p)` in `TypeTopology.CantorSearch`, has nothing to recurse on, and
+  AnTT asks for its body in place of its calls: it is unfolded into the
+  other functions of the cycle and declared after them, which here
+  leaves `ε` recursive on its own. Two changes in `passed.rs` reach
+  `ℕ-to-ℕ∞-lemma` in `TypeTopology.GenericConvergentSequence`. A
+  where-helper that some other module mentions, because Agda's reduction
+  left it in a term there, still counts as private to its clause when
+  its parent calls it with all of the clause's variables first. And where
+  a helper takes the second component of a parent's call whose result is
+  a dependent Σ, the whole call is passed, for every helper of the
+  parent, since a second component passed by itself would have a type
+  that names the parent. The fixture `fixtures/mutual` holds both kinds
+  of cycle.
+- Agda lets the clauses of a function bind different numbers of
+  arguments where the result type is a function type in some cases
+  only, as in `truncated-types-closed-under-Σ` in `UF.TruncatedTypes`,
+  whose clause for `succ n` binds two pairs `(x , y)` more than its
+  clause for `−2`. AnTT wants every clause to take the same arguments,
+  and the record patterns of the longer clause are now bound by a λ on
+  the right, as its trailing variables already were. A where-helper's
+  call of its parent may pass arguments that only a field of a
+  definition by copatterns shows, as `lower-bound-lemma u r n` does in
+  `TypeTopology.ConvergentSequenceHasInf`, whose type ends in the
+  instance field `a ≼ u`. `passed.rs` reads the type of such a call
+  through the field's clause. The fixture `fixtures/uneven` holds both
+  shapes.
+- A clause that matches a constructor inside a pair is moved to a
+  helper that takes the two components, and where the pair comes after
+  the arguments that the type names, the helper's type unfolds the
+  definitions in the result type. That unfolding now reduces a field of
+  a record value, as the order of `Ωₒ` in `Ordinals.OrdinalOfTruthValues`
+  is the second component of the pair that defines `Ωₒ`, and a field of
+  an instance defined by copatterns, as `underlying-order` of
+  `underlying-type-of-ordinal` is, also where that instance's clause
+  binds arguments after the field. So `⊥-is-least : is-least Ωₒ ⊥`
+  keeps its statement, and its helper `⊥-is-least-split` takes the
+  pair `(refl , q)` apart. This settles fifteen declarations of
+  `source/TypeTopology/` and its closure, most of them on ordinals, and
+  about 360 that depended on them.
+- A universe whose level is left for AnTT to infer is written
+  `Type _`, which AnTT accepts in records and `abbrev` definitions.
+- A data type imported only because one of its constructors is used
+  is left out of a module's imports where another module brings in a
+  name spelled the same, as in `MGS.Univalence`, which uses the `𝟙` of
+  `MGS.MLTT` beside the `⋆` of `MLTT.Unit-Type`. AnTT accepts one import
+  for each name, and this clash alone had stopped 154 of the 258
+  modules that UF depends on.
+- A clause that matches inside a pair of TypeTopology's own Σ, such as
+  `to-×-＝ (refl x , refl y) = refl (x , y)`, moves to a helper that
+  takes the two components as separate arguments, as the translator
+  already did for Agda's builtin Σ. The translator now recognizes any
+  record of two fields shaped like Σ. It also splits a pair that comes
+  after the arguments the type names, where the type is a definition
+  that unfolds to a Π, as in `pair₀-is-decidable (₀ , x) = …` at
+  `each-fiber-of pair₀ is-decidable`: the helper's type unfolds the
+  definition, and the function takes the remaining arguments by λ.
+- A function that calls itself through its `where` definitions, where
+  the type of one of them mentions the function through another, as in
+  `subtraction-ℕ₋₂`, whose `p : (m + 1) + k ＝ n + 1` has
+  `k = pr₁ IH` and `IH = subtraction-ℕ₋₂ m n o`, gets those definitions
+  written out where they are used. The recursive calls then stand in
+  the function's own clauses, where AnTT sees that they are
+  structural. This settles eight such functions, among them the
+  constructions of `Fin.ArithmeticViaEquivalence`.
+- A record value whose fields are the projections of one term, such as
+  `record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }`, is written as that term,
+  `r`, which AnTT's η for records makes the same. Agda writes such
+  values for a record pattern and in the solutions it finds for
+  arguments of a record type, as in `(p holds , pr₂ p)` for `p : Ω 𝓤`.
+  Written as `p`, an equation `p ＝ q` gives AnTT variables to solve.
+  This made the helper of `to-Σ-＝` in `MGS.Basic-UF` admitted, and
+  with it the three hundred declarations of MGS that depended on it, so
+  that every module of MGS in the closure of UF is now admitted whole.
+- A pattern-matching λ that matches `refl`, as in `λ {refl → id , id}`,
+  becomes a definition by clauses of its own, which takes the endpoints
+  of the path as arguments. AnTT solves the endpoints in a clause, and
+  solves nothing bound outside an `elim` expression.
+
+- A record whose universe is written through a definition, as
+  TypeTopology's `𝓤 ̇` is, gets that definition unfolded in its header,
+  because AnTT wants a record's type to be `Type ℓ` as written. Agda
+  stores a data type's universe already reduced, so data types needed
+  nothing.
+- A field opened as `open R {{...}} public` goes by a second name that
+  a copattern such as `_<_ {{Strict-Order-ℕ-ℕ}} = _<ℕ_` uses. The
+  translator recognized such second names only when Agda had also
+  copied a record type, so instances defined this way were left as
+  holes.
+- A function that matches `refl` inside a pair, as `to-Σ-＝` does with
+  `(refl , refl)`, is taken apart into its components when the
+  identity type's indices are one variable of `refl` and all but one of
+  the indices are variables of the clause that the remaining index does
+  not mention. The pair whose components Agda records as determined by
+  that match is taken apart first, and a projection of a pair just
+  built is reduced, so that the indices come out as variables.
+- A where-helper that some call gives too few arguments to reach its
+  pair, as when it is handed over as a function value, keeps its
+  argument list, and a copy of it is taken apart, as the translator
+  already did for functions that other modules may call. This covers
+  `β` in `MLTT.List` as far as the pair goes.
+- A call that a where-helper passes back to the function it belongs to
+  stays fixed at an argument that the function's result type mentions,
+  when the call supplies more arguments than the function's type shows
+  as binders, as with TypeTopology's `f ∼ g`. Made general there, the
+  passed call applied a function of the abstracted argument to
+  arguments typed at the original one (`h₁` in `MLTT.SpartanList`).
+- A data type's parameters keep off the names of its constructors'
+  hidden arguments. Those names are labels, and a parameter that the
+  translator names itself, such as the unnamed instance argument of
+  `_is-in_` in `MLTT.Vector`, would otherwise capture a constructor's
+  `{x : X}`.
+
+- A function that matches a pair under a constructor, as in `inr (r ,
+  l)`, keeps its argument list and gets one clause for each constructor
+  of that argument's data type, each calling a new function that takes
+  the constructor's arguments, the pair among them as its components.
+  A new function of the same shape is split in its turn. Where-helpers
+  are split the same way, and so is a pair left under a constructor
+  once the pairs at a function's own arguments are taken apart, as in
+  `γ₆` of `Ordinals.Closure`. Where a function has both kinds of pair,
+  it is split at the constructor first. The types of the new functions
+  are read through projections of record values and through fields of
+  instances defined by copatterns, and a record value matched against
+  a variable is matched by η.
+- A function whose clauses differ at a pair's argument in a way that an
+  earlier argument's constructors sort out, as `ℓ Z ⋆ = ₀` and `ℓ (S b)
+  (inl ⋆ , x) = ℓ b x` in `Ordinals.BrouwerCodesDiscreteAndCompactInterpretations`,
+  where only the case `S b` makes the argument a pair, is split at that
+  earlier argument first. Where the function calls itself, the new
+  functions are registered as its helpers, and `passed.rs`, run again
+  after the record arguments are taken apart, passes those calls in
+  from the function's own clauses, where AnTT sees that they are
+  structural. Clauses that bind different numbers of arguments are
+  first brought to the same number, the shorter ones taking the extra
+  arguments when the type has binders for them. A pair whose type is a
+  record only once an earlier argument is matched, as the pair `(refl ,
+  u)` of type `w ＝ʷ t` in `W-centrality`, which is a Σ once `w` and `t`
+  are `ssup`s, is reached by splitting at that argument first. This
+  settles the Brouwer codes and `W.Properties`.
+- A function that calls itself directly can now have its clauses moved
+  to a copy, which then calls the function back. The function's one
+  clause is written out in the copy, so that the copy calls itself.
+- The option `--let-antt-judge-matches` keeps a split where the
+  translator cannot predict whether AnTT accepts the matches that
+  remain, and leaves the verdict to AnTT. VibeTopology is translated
+  with it. With it the hand override for `β` in `MLTT.List` is no longer
+  needed.
+- A new pass, `dots.rs`, moves a dotted argument of a record type that
+  Agda solved from variables bound at later arguments after those
+  variables, since AnTT solves a dotted variable only from variables
+  bound before it. The function keeps its signature and calls a copy
+  with the arguments in the new order, for functions of one clause and
+  of several alike.
+- A call that gives the first levels of a definition only, as Agda's
+  module applications often do, gets `_` for the others, `{𝓥, _, _}`,
+  since AnTT takes the levels of a call all together.
+- A module copy applied short of a level that no universe among its
+  binders determines is written out, so that AnTT has that level, as
+  for the copies of `ainjective-type`.
+- The pattern `⋆` of TypeTopology's unit type, a record with no
+  fields, is written `_`.
+- An inline pattern-matching λ that splits its first argument and binds
+  variables after it is written `λ x̄. elim [ c ↦ λ ȳ. e ]`, so that each
+  case has its own goal. One that matches `refl`, given unapplied as a
+  constructor's argument whose type is known, as in `inl (λ {refl → a
+  refl})`, becomes a definition by clauses, as such a λ already did
+  elsewhere.
+- Agda writes the clause of a module copy with its levels only, `copy
+  fe 𝓤 = original 𝓤`, and leaves the other arguments out. Where a
+  hypothesis in Setω among those arguments goes because the original
+  uses it at no level, `omega.rs` now binds it in the copy's clause
+  first. This settles `ainjectivity-of-Lifting` in
+  `InjectiveTypes.Blackboard`.
+- A name for a projection applied to a pair, with arguments that Agda
+  left unknown, as `⟨ x , s ⟩` with `⟨_⟩ = pr₁` in the type of `γ` in
+  `UF.SigmaIdentity`, is written as the component, Agda's normal form,
+  since AnTT cannot solve those arguments from the pair.
+- A natural number literal above 64 is written as AnTT's numeral, which
+  AnTT reads at the type expected as that many successors of zero. The
+  examples of `TypeTopology.CantorSearch`, such as `κ₁-example 100000 ＝
+  ₁` proved by `refl`, are admitted.
+- The fixture `fixtures/pairs` holds pairs under constructors and a
+  dotted argument of a record type that moves after the variables of
+  its value.
+- A constructor field whose type is a record over the data type being
+  declared, as `ν : Σ E'` in the indexed family that encodes
+  TypeTopology's inductive-recursive codes, becomes one field for each
+  field of the record, `ν-pr₁ : Ordᵀ` and `ν-pr₂ : E' ν-pr₁`, since AnTT
+  has the data type only at the end of a field. Every application and
+  every pattern of the constructor takes the components. This is a new
+  pass, `nested.rs`.
+- A data type whose hypotheses in Setω are all parameters, as `fe :
+  FunExt` of `E'`, has them replaced by their instances at the levels
+  used, together with its constructors, as `omega.rs` already did for
+  functions.
+- Functions defined by recursion together, where the type of one names
+  another, as `ι : (ν : E) → ⟨ Δ ν ⟩ → ⟨ Κ ν ⟩` names `Κ` and the clause
+  of `Κ` for `⌜Σ⌝` uses `ι`, become one function into a Σ type whose
+  clauses give their values together, and each of them becomes a
+  projection of it. The equations of their clauses still hold by
+  computation. This is the usual way of writing a small
+  induction-recursion in type theory, and a new pass, `tuple.rs`. For
+  it, the record arguments of the functions of a mutual block that
+  match alike are taken apart together.
+- A function that matches a constructor of an indexed family whose
+  indices are variables bound at earlier arguments, and then a pair, as
+  `ℓ` does, gets one new function for each constructor, which leaves
+  the index out and reads it as the constructor's value for it.
+- A function of one clause that matches nothing is written out in a
+  cycle with a copy also where it is applied to fewer arguments than its
+  clause binds, as a λ of the rest. Clauses that bind different numbers
+  of arguments are evened out before a copy is made, and a private
+  helper with a dot pattern inside its pair gets a copy. Two calls of a
+  function passed in to its where-helpers are one argument when they are
+  the same call, whatever spelling of its type each place gives, and a
+  call that is an earlier one at other values, as `Κ-agreement (b (pr₁
+  w))` is `λ n → Κ-agreement (b n)` at `pr₁ w`, is the earlier argument
+  applied to those values.
+- Where a function by clauses is computed to read a type, as for the
+  argument of a local function whose type is a pair only once `Κ` has
+  been computed, an argument that a constructor's pattern meets is
+  computed first, and a dot pattern matches whatever stands there.
+- A parameter in `𝓤ω` that a data type never uses, such as the module
+  parameters `ua` and `pt` of `is-decreasing` in
+  `Ordinals.Exponentiation.DecreasingList`, is taken out of the
+  constructor terms as well as out of the data type, its constructors'
+  types and its mentions, since the dump writes a constructor term with
+  the parameters first.
+- Data types whose constructors name each other, as `S-edge` and
+  `R-edge` of `Groups.ModularGroup.Type`, are written as one `mutual`
+  block.
+- A pair made of the variables of a pair pattern that stands under a
+  data constructor's pattern, as `(a' , b')` in a clause that matches
+  `(a , b) ∷ (a' , b') ∷ l`, is written as the pattern's variable, so
+  that AnTT sees that a recursive call on `(a' , b') ∷ l` is on part of
+  the pattern. A pair pattern that is a whole argument keeps the pair
+  written out, as the fixture `agda2antt-slips` of AnTT records.
+- A new pass, `generalize.rs`: a function that recurses on its last
+  argument, an accessibility proof whose index is computed from earlier
+  arguments, as `is-accessible _<_ (f x)`, becomes one clause that calls
+  a new function, which takes the index as a variable `v` and the
+  equation `v ＝ f x` matched with `refl`, as AnTT's own message advises.
+- A function that calls itself and matches a pair pattern under a
+  constructor, as `normalize-list ((inl ⋆ , b) ∷ l) = normalize-list l`
+  in `Ordinals.Exponentiation.RelatingConstructions`, is now split at
+  that constructor too, and its calls in the new functions are passed
+  in from its own clauses. In each new function the constructor's
+  arguments that every clause binds by a variable, as `l` here, come
+  first, and so does their place in each clause's telescope, so the
+  call passed in is the structural call `normalize-list xs`.
+- A new pass, `implicit.rs`: an application of a function whose value
+  is a type and whose one clause returns a hidden argument, as
+  `type-of IH` and `codomain f`, is written as that argument. A
+  where-function whose type is `type-of IH` then no longer looks as if
+  it called the function it belongs to, which IH calls.
+- A new pass, `undot.rs`, which `passed.rs` calls for a group it would
+  otherwise leave as holes: a where-function's clause with dot patterns
+  among its leading arguments, as `γ (inl refl)` of `Church-Rosser⋆` in
+  `Relations.ChurchRosser`, gets variables there, the binding of the
+  dotted variable inside `refl` becomes the dot, and the group is tried
+  again. This admits the 74 declarations of `Groups.Free` that rest on
+  `from-∿`.
+- A new pass, `unfold.rs`: a call of a function by itself at
+  constructors that select, with certainty, a clause without recursion
+  is written as that clause's right-hand side, as `w ₀` in the clause
+  for `w ₁` in `Ordinals.IdentifyingEquivalentOrdinals`, which AnTT
+  would read as a call that is not structural.
+- In `omega.rs`, a name for a record in `𝓤ω`, as `set-quotients-exist`
+  and `Definition-2-16` of `TypeTopology.CompactTotallySeparatedTypesArticle`,
+  is made one name for each record over levels that renders the record,
+  and a definition whose value is such a record and whose clause leaves
+  out its last arguments, as `Prose-set-replacement-and-quotients`,
+  binds them and gets its parts like the other definitions of this
+  kind. Nothing then uses the declarations in `𝓤ω`, which are taken
+  out, each being rendered by its family over levels. With this, every
+  declaration of `source/TypeTopology` and of everything it uses is
+  admitted.
+
+The copy for a where-helper handed over as a function value also
+applies to `handed` in the translator's fixture `uncurry-left-alone`,
+whose test expected a hole there, and the copy for a function that calls
+itself applies to `both-ways` there. The test and the fixture's
+description now expect the copies, which AnTT admits. In the same
+fixture, `cyc` calls itself through a where-helper of one clause, which
+is now written out in the cycle, so what keeps `cyc` as Agda has it in
+the test is its match on `refl`; with `--let-antt-judge-matches` it gets
+a copy, which AnTT admits.

@@ -1,0 +1,14 @@
+from VibeTopology.Naturals.Properties use succ-lc, zero-not-positive
+
+-- Agda's delete matches inside the pair (xs , p), and where it matches in-head that match
+-- determines xs, which Agda records as a dot pattern inside the pair. Here delete takes the
+-- pair apart and delete-split has Agda's clauses, at the list and the proof separately.
+abbrev delete-split {𝓤} : {X : ◌̇ {𝓤}} → (n : ℕ) → {y : X} → (ys : List {𝓤} X) → (p : ◌＝◌ {0} {X = ℕ} (length {𝓤} {X = X} ys) (succ n)) → (m : member {𝓤} {X = X} y ys) → Vector' {𝓤} X n
+delete-split {X = X} n Agda⋅Builtin⋅List.[] p m = 𝟘-elim {𝓤, 0} {A = Vector' {𝓤} X n} (zero-not-positive n p)
+delete-split {X = X} zero (Agda⋅Builtin⋅List.◌∷◌ _ xs) p in-head = record { pr₁ = Agda⋅Builtin⋅List.[] ; pr₂ = refl {x = zero} }
+delete-split {X = X} zero (Agda⋅Builtin⋅List.◌∷◌ _ xs) p (in-tail m) = record { pr₁ = Agda⋅Builtin⋅List.[] ; pr₂ = refl {x = zero} }
+delete-split {X = X} (succ n) (Agda⋅Builtin⋅List.◌∷◌ _ xs) p in-head = record { pr₁ = xs ; pr₂ = succ-lc {i = length {𝓤} {X = X} xs} {j = succ n} p }
+delete-split {X = X} (succ n) (Agda⋅Builtin⋅List.◌∷◌ x xs) p (in-tail m) = ◌∷'◌ {𝓤} {X = X} n x (delete-split {𝓤} {X = X} n xs (succ-lc {i = length {𝓤} {X = X} xs} {j = succ n} p) m)
+
+abbrev pub delete {𝓤} : {X : ◌̇ {𝓤}} → (n : ℕ) → {y : X} → (patternInTele0 : Vector' {𝓤} X (succ n)) → (x : member {𝓤} {X = X} y (patternInTele0).pr₁) → Vector' {𝓤} X n
+delete {X = X} n {y = y} r m = delete-split {𝓤} {X = X} n {y = y} (r).pr₁ (r).pr₂ m

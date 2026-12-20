@@ -1,0 +1,14 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹
+from VibeTopology.Ordinals.Type' use Ordinal, Transitivity, underlying-type-of-ordinal
+from VibeTopology.UF.Univalence use Univalence
+
+-- Agda writes the head of l₂ as the nested pair '(a' , (b' , u))' and matches refl inside a
+-- pair, in 'head-lex (inr (refl , v))', and under 'tail-lex'. AnTT's pair patterns bind
+-- variables only, so here the head r stays whole, u is ((r).pr₂).pr₂, and each refl is used by
+-- transport. The clause for an empty l₂ is absurd, as in Agda.
+abbrev pub predecessor-of-expᴸ-segment-inclusion-lemma {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (b₀ : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β))) → (l₂' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α (◌↓◌ {𝓥} β b₀)))) → (x : lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua α β) (◌∷◌ record { pr₁ = a ; pr₂ = b } l₁) (expᴸ-segment-inclusion-list {𝓤, 𝓥} ua α β b₀ l₂')) → (underlying-type-of-ordinal {𝓥}).underlying-order β b b₀
+predecessor-of-expᴸ-segment-inclusion-lemma ua α β b₀ a b l₁ [] x = elim x [ ]
+predecessor-of-expᴸ-segment-inclusion-lemma ua α β b₀ a b l₁ (◌∷◌ r l₂) (head-lex (inl v)) = Transitivity {𝓥} β b ((r).pr₂).pr₁ b₀ v ((r).pr₂).pr₂
+predecessor-of-expᴸ-segment-inclusion-lemma ua α β b₀ a b l₁ (◌∷◌ r l₂) (head-lex (inr w)) = transport {𝓥, 𝓥} (λ t. (underlying-type-of-ordinal {𝓥}).underlying-order β t b₀) (◌⁻¹ (w).pr₁) ((r).pr₂).pr₂
+predecessor-of-expᴸ-segment-inclusion-lemma ua α β b₀ a b l₁ (◌∷◌ r l₂) (tail-lex p v) = transport {𝓥, 𝓥} (λ t. (underlying-type-of-ordinal {𝓥}).underlying-order β t b₀) (◌⁻¹ (ap (λ t. (t).pr₂) p)) ((r).pr₂).pr₂

@@ -1,0 +1,25 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Plus-Type use inl, inr
+use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
+from VibeTopology.Ordinals.Type' use Ordinal, underlying-type-of-ordinal
+from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
+from VibeTopology.UF.Univalence use Univalence
+from VibeTopology.MLTT.Id use ap
+from VibeTopology.Ordinals.Maps use is-order-preserving
+
+-- Agda matches the two lists inside their records, and refl inside a pair, in
+-- 'head-lex (inr (refl , u))', and under 'tail-lex'. Here the helper
+-- expᴸ-map-is-order-preserving-lists takes the lists and their proofs of being decreasing as
+-- separate arguments, so that it can match the lists, and it recurses on the lex proof, as Agda
+-- does. The pairs stay whole: in the case 'inr w' the images agree by ap f' at the first
+-- component of w, and in the case 'tail-lex p v' the mapped heads agree by ap along p.
+abbrev expᴸ-map-is-order-preserving-lists {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (ua₂ : Univalence {𝓤 ⊔ 𝓦}) → (ua₃ : Univalence {𝓦}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ : Ordinal {𝓦}) → (f' : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β → (underlying-type-of-ordinal {𝓦}).⟨◌⟩ γ) → (fop : is-order-preserving {𝓥, 𝓦} β γ f') → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (δ₁ : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β l₁) → (l₂ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (δ₂ : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β l₂) → (u : lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β) l₁ l₂) → (underlying-type-of-ordinal {𝓤 ⊔ 𝓦}).underlying-order (expᴸ[𝟙+◌]' {𝓤, 𝓦} ua₂ ua₃ α γ) (expᴸ-map {𝓤, 𝓥, 𝓦} ua₀ ua₁ ua₂ ua₃ α β γ f' fop record { pr₁ = l₁ ; pr₂ = δ₁ }) (expᴸ-map {𝓤, 𝓥, 𝓦} ua₀ ua₁ ua₂ ua₃ α β γ f' fop record { pr₁ = l₂ ; pr₂ = δ₂ })
+expᴸ-map-is-order-preserving-lists ua₀ ua₁ ua₂ ua₃ α β γ f' fop [] δ₁ [] δ₂ u = elim u [ ]
+expᴸ-map-is-order-preserving-lists ua₀ ua₁ ua₂ ua₃ α β γ f' fop [] δ₁ (◌∷◌ r₂ l₂) δ₂ u = xlex
+expᴸ-map-is-order-preserving-lists ua₀ ua₁ ua₂ ua₃ α β γ f' fop (◌∷◌ r₁ l₁) δ₁ [] δ₂ u = elim u [ ]
+expᴸ-map-is-order-preserving-lists ua₀ ua₁ ua₂ ua₃ α β γ f' fop (◌∷◌ r₁ l₁) δ₁ (◌∷◌ r₂ l₂) δ₂ (head-lex (inl v)) = head-lex (inl (fop (r₁).pr₂ (r₂).pr₂ v))
+expᴸ-map-is-order-preserving-lists ua₀ ua₁ ua₂ ua₃ α β γ f' fop (◌∷◌ r₁ l₁) δ₁ (◌∷◌ r₂ l₂) δ₂ (head-lex (inr w)) = head-lex (inr record { pr₁ = ap f' (w).pr₁ ; pr₂ = (w).pr₂ })
+expᴸ-map-is-order-preserving-lists ua₀ ua₁ ua₂ ua₃ α β γ f' fop (◌∷◌ r₁ l₁) δ₁ (◌∷◌ r₂ l₂) δ₂ (tail-lex p v) = tail-lex (ap (λ t. record { pr₁ = (t).pr₁ ; pr₂ = f' (t).pr₂ }) p) (expᴸ-map-is-order-preserving-lists ua₀ ua₁ ua₂ ua₃ α β γ f' fop l₁ (tail-is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β r₁ l₁ δ₁) l₂ (tail-is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β r₂ l₂ δ₂) v)
+
+abbrev pub expᴸ-map-is-order-preserving {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (ua₂ : Univalence {𝓤 ⊔ 𝓦}) → (ua₃ : Univalence {𝓦}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ : Ordinal {𝓦}) → (f' : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β → (underlying-type-of-ordinal {𝓦}).⟨◌⟩ γ) → (f_is_order_preserving : is-order-preserving {𝓥, 𝓦} β γ f') → is-order-preserving {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁ α β) (expᴸ[𝟙+◌]' {𝓤, 𝓦} ua₂ ua₃ α γ) (expᴸ-map {𝓤, 𝓥, 𝓦} ua₀ ua₁ ua₂ ua₃ α β γ f' f_is_order_preserving)
+expᴸ-map-is-order-preserving ua₀ ua₁ ua₂ ua₃ α β γ f' fop x y u = expᴸ-map-is-order-preserving-lists {𝓤, 𝓥, 𝓦} ua₀ ua₁ ua₂ ua₃ α β γ f' fop (x).pr₁ (x).pr₂ (y).pr₁ (y).pr₂ u

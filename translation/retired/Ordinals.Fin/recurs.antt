@@ -1,0 +1,18 @@
+from VibeTopology.Agda.Builtin.Nat use ℕ
+from VibeTopology.Fin.Embeddings use ⟦◌⟧
+from VibeTopology.Fin.Order use Strict-Order-Fin-Fin
+from VibeTopology.Fin.Type' use Fin
+from VibeTopology.MLTT.Id use transport⁻¹
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.Naturals.Order use Strict-Order-ℕ-ℕ
+from VibeTopology.Ordinals.Notions use acc, is-accessible
+
+-- Agda's recurs recurses on an accessibility proof whose type has the index ⟦ i ⟧, which is no
+-- variable, and AnTT recurses on an argument whose indices are variables. Here recurs-at takes
+-- the index as a variable v, with the equation v ＝ ⟦ i ⟧ as a further argument, and has Agda's
+-- clause, the comparison r moved along that equation; recurs supplies refl.
+abbrev recurs-at : (n : ℕ) → (i : Fin n) → (i' : Fin n) → (v : ℕ) → (x : is-accessible {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ v) → (e : ◌＝◌ {0} {X = ℕ} v (⟦◌⟧ n i')) → is-accessible {0, 0} {X = Fin n} (Strict-Order-Fin-Fin n).◌<◌ i'
+recurs-at n i i' v (acc rec₁) e = acc {x = i'} (λ j r. recurs-at n i j (⟦◌⟧ n j) (rec₁ (⟦◌⟧ n j) (transport⁻¹ (λ w. (Strict-Order-ℕ-ℕ).◌<◌ (⟦◌⟧ n j) w) e r)) refl)
+
+abbrev pub recurs : (n : ℕ) → (i : Fin n) → (i' : Fin n) → (x : is-accessible {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (⟦◌⟧ n i')) → is-accessible {0, 0} {X = Fin n} (Strict-Order-Fin-Fin n).◌<◌ i'
+recurs n i i' x = recurs-at n i i' (⟦◌⟧ n i') x refl

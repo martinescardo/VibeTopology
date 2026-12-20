@@ -1,0 +1,16 @@
+-- Agda's filter-member→ recurses through its where-helper h, which also calls itself, both at
+-- the tail xs of the list. Here filter-member→-h calls only itself: where h calls
+-- filter-member→ at xs, it takes the step that filter-member→'s two clauses take at xs. The
+-- results agree, by computation, at every list built from [] and _∷_; at a variable xs,
+-- filter-member→-h waits for xs, where Agda's h reduces to a call of filter-member→.
+-- drops: h
+abbrev filter-member→-h {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (p : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (p x) (¬◌ {𝓥} (p x))) → (y : X) → (x : X) → (xs : List {𝓤} X) → (d : ◌+◌ {𝓥, 𝓥} (p x) (¬◌ {𝓥} (p x))) → (m : member {𝓤} {X = X} y (filter-helper {𝓤, 𝓥} {X = X} p x d (filter {𝓤, 𝓥} {X = X} p δ xs))) → p y
+filter-member→-h {X = X} p δ y _ xs (inl l) in-head = l
+filter-member→-h {X = X} p δ y x Agda⋅Builtin⋅List.[] (inl _) (in-tail m) = 𝟘-elim {𝓥, 0} {A = p y} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter-member→-h {X = X} p δ y x (Agda⋅Builtin⋅List.◌∷◌ x' xs) (inl _) (in-tail m) = filter-member→-h {𝓤, 𝓥} {X = X} p δ y x' xs (δ x') m
+filter-member→-h {X = X} p δ y x Agda⋅Builtin⋅List.[] (inr _) m = 𝟘-elim {𝓥, 0} {A = p y} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter-member→-h {X = X} p δ y x (Agda⋅Builtin⋅List.◌∷◌ x' xs) (inr _) m = filter-member→-h {𝓤, 𝓥} {X = X} p δ y x' xs (δ x') m
+
+abbrev pub filter-member→ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (p : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (p x) (¬◌ {𝓥} (p x))) → (y : X) → (xs : List {𝓤} X) → (x : member {𝓤} {X = X} y (filter {𝓤, 𝓥} {X = X} p δ xs)) → p y
+filter-member→ {X = X} p δ y Agda⋅Builtin⋅List.[] m = 𝟘-elim {𝓥, 0} {A = p y} (empty-list-has-no-members {𝓤} {X = X} y m)
+filter-member→ {X = X} p δ y (Agda⋅Builtin⋅List.◌∷◌ x xs) m = filter-member→-h {𝓤, 𝓥} {X = X} p δ y x xs (δ x) m

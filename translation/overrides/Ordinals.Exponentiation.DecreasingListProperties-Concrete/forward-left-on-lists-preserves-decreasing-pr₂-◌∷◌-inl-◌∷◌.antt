@@ -1,0 +1,19 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Id use ap, transport⁻¹
+from VibeTopology.MLTT.Plus-Type use inl, inr
+use VibeTopology.Ordinals.Exponentiation.DecreasingList as Ordinals⋅Exponentiation⋅DecreasingList
+from VibeTopology.Ordinals.Exponentiation.DecreasingList use heads-are-decreasing-pr₂, many-decr, sing-decr, tail-is-decreasing-pr₂, xdecr
+from VibeTopology.Ordinals.Type' use Ordinal, underlying-type-of-ordinal
+from VibeTopology.UF.Univalence use Univalence
+
+-- Agda proves this by matching '(a , inl b) ∷ (a' , inl b') ∷ l' and recursing on
+-- '(a' , inl b') ∷ l', a part of that pattern. AnTT's pair patterns bind only variables, so the
+-- translator matched the second components in further functions, and the recursive call rebuilt
+-- the list from the parts it was given, which AnTT reads as no smaller. Here the function
+-- recurses on the list alone, with pair patterns that bind variables, and takes the second
+-- components apart by 'elim ... as', so that each recursive call passes a part of its own pattern.
+abbrev pub forward-left-on-lists-preserves-decreasing-pr₂ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (l : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ')))) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') l) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' l)
+forward-left-on-lists-preserves-decreasing-pr₂ ua α β γ' [] δ = xdecr
+forward-left-on-lists-preserves-decreasing-pr₂ ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = p } []) δ = (elim p as (λ s. (δ' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = a ; pr₂ = s } [])) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = s } []))) [ inl b ↦ λ δ'. sing-decr b | inr c ↦ λ δ'. xdecr ]) δ
+forward-left-on-lists-preserves-decreasing-pr₂ ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = p } (◌∷◌ record { pr₁ = a' ; pr₂ = q } l)) δ = (elim p as (λ s. (δ' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = a ; pr₂ = s } (◌∷◌ record { pr₁ = a' ; pr₂ = q } l))) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = s } (◌∷◌ record { pr₁ = a' ; pr₂ = q } l)))) [ inl b ↦ λ δ'. (elim q as (λ t. (h : (underlying-type-of-ordinal {𝓥}).underlying-order (◌+ₒ◌ {𝓥} β γ') t (inl b)) → (r : is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a' ; pr₂ = t } l))) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = (inl b) } (◌∷◌ record { pr₁ = a' ; pr₂ = t } l)))) [ inl b' ↦ λ h r. many-decr h r | inr c ↦ λ h r. 𝟘-elim h ]) (heads-are-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') a a' (inl b) q l δ') (forward-left-on-lists-preserves-decreasing-pr₂ {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a' ; pr₂ = q } l) (tail-is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') record { pr₁ = a ; pr₂ = (inl b) } (◌∷◌ record { pr₁ = a' ; pr₂ = q } l) δ')) | inr c ↦ λ δ'. forward-left-on-lists-preserves-decreasing-pr₂ {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a' ; pr₂ = q } l) (tail-is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') record { pr₁ = a ; pr₂ = (inr c) } (◌∷◌ record { pr₁ = a' ; pr₂ = q } l) δ') ]) δ
