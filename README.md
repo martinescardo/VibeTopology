@@ -29,9 +29,10 @@ with everything they use.
 - `translator/` has the changes made to AnTT's translator `agda2antt`
   for this translation, as a patch against the version of AnTT used,
   and `CHANGES.md`, which describes each of them.
-- `docs/` tells how the translation was done: `how-it-was-done.md` is
-  the account of the work, with its ups and downs, and `log.md` the
-  dated log kept along the way, which ends with the mistakes made.
+- `docs/` tells how the translation was done: `highlights.md` lists its
+  important steps, `how-it-was-done.md` is the account of the work, with
+  its ups and downs, and `log.md` the dated log kept along the way,
+  which ends with the mistakes made.
 
 The translation of a module includes everything that it uses, so
 `source/` also has parts of `UF`, `Notation`, `Naturals`, `Fin` and

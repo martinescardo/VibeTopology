@@ -1,0 +1,58 @@
+# Highlights
+
+The important steps of the translation of TypeTopology into AnTT, 19 to
+21 December 2026. The full account is `how-it-was-done.md`.
+
+1. **Built-in types.** TypeTopology binds Agda's built-in notions to
+   its own `ℕ`, `Bool`, `List`, `Maybe` and `ℤ`, and the translator's
+   reflection needs Agda's own. `builtins.patch` makes them Agda's,
+   under TypeTopology's names.
+2. **MLTT first.** Three small translator changes took the MLTT
+   modules from 281 admitted declarations to 615, and hand repairs of
+   recursion through where-helpers completed them: 660 of 660.
+3. **The universe `𝓤ω`.** AnTT has prenex levels only. By Martin's
+   choice, each hypothesis in `𝓤ω`, such as `fe : FunExt`, becomes one
+   argument for each level instance used, and a record such as
+   `propositional-truncations-exist` becomes records over levels
+   (`omega.rs`). Every assumption stays visible in the type of the
+   theorem that uses it.
+4. **Functions on universes.** A declaration over `ℓ : Universe →
+   Universe` is copied for each function TypeTopology applies it to
+   (`levelfun.rs`).
+5. **Two single fixes with large effects.** An import clash had kept
+   154 of the 258 modules of the closure of UF from being checked, and
+   writing a record value made of the projections of one term as that
+   term admitted 300 declarations of MGS.
+6. **Recursion as AnTT wants it.** Functions that call each other
+   become one mutual block, and a where-helper's call of the function
+   it belongs to is made in the function's own clause and passed in,
+   where AnTT sees that it is structural.
+7. **Pairs.** AnTT's record patterns bind variables only, so a function
+   that matches inside a pair, even under a constructor, is split into
+   functions that take the components.
+8. **`mult-commutativity`.** Agda accepts it by size-change
+   termination. The hand repair is a new proof by structural recursion,
+   on which everything using commutativity of multiplication rests.
+9. **Induction-recursion.** By Martin's decision the codes of
+   `Ordinals.InductiveRecursiveCodesInterpretations` became an indexed
+   family (`ir-codes.patch`, moving them to `𝓤₁`), and mutually defined
+   functions became one function into a Σ type (`nested.rs`,
+   `tuple.rs`).
+10. **First installation.** The closure of `source/TypeTopology` at
+    11,380 of 11,388 admitted, with 10,025 declarations installed in
+    VibeTopology.
+11. **Ordinals and Groups begun.** Recursion on accessibility proofs
+    with computed indices (`generalize.rs`), eight hand repairs for the
+    decreasing lists of the exponentiation of ordinals, and the free
+    groups of `Groups.Free` (`implicit.rs`, `undot.rs`, `unfold.rs`).
+12. **A deletion, and its recovery.** Claude deleted the translator's
+    source through a symbolic link. It was restored from a Time Machine
+    snapshot, and the rebuilt translator was identical byte for byte to
+    the one before.
+13. **`source/TypeTopology` complete.** Names of records in `𝓤ω` and
+    definitions that leave out their last argument were given families
+    over levels too: 11,389 of 11,389 admitted, and the library of
+    10,034 declarations in 336 modules installed, all admitted, on 8
+    hand repairs.
+14. **The repository.** VibeTopology was put in a private GitHub
+    repository, with the translator changes and this documentation.
