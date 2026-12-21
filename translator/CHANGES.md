@@ -393,3 +393,19 @@ The changes made since, for `source/Ordinals`:
   nested, as `((a' , p') , b')` in `Ordinals.Exponentiation.Grayson`.
   A recursive call at `((a' , p') , b') ∷ l` is then a call at `r' ∷ l`,
   which AnTT reads as a part of the clause's pattern (2026-12-21).
+- A private helper whose record pattern cannot be taken apart in place,
+  because the record's type computes only once an earlier argument is
+  matched, is split at that argument first, as a function that other
+  files may call already was (2026-12-21). This gives `σ` in
+  `Ordinals.BrouwerCodesVariationInterpretations`, whose pair has type
+  `⟨ Κ ν ⟩`, a `Σ` only for `ν = Add ν μ`, `Mul ν μ` and `L ν`.
+- A definition whose value is a record in `𝓤ω`, which `omega.rs`
+  replaces by parts, one for each record over levels, now stands for
+  its parts throughout (2026-12-21): a part calls the corresponding
+  part of the definition it delegates to by name, the analysis reads
+  the definition through its parts' needs, a field projected from its
+  value goes to the part by name, also at no levels, and the
+  definition's own value, which AnTT has no type for, stays as it was
+  without leaving its hypotheses whole in every caller. This completes
+  the free-group corollaries and theorems in `Groups.Free`, the
+  modules `Quotient.*`, `Groups.Large` and `Ordinals.BuraliForti`.

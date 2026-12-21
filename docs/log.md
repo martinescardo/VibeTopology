@@ -414,6 +414,22 @@ and the rest from six roots inside Ordinals.
   og31 11,900 admitted (+14: f₀, f₀-decreasing and what waits on them);
   ttir15 11,432 of 11,432, uf36 7,743, mltt-s30 660; cargo test 176.
   Installed, patch regenerated.
+- Audit. lostcheck.py had read the list of lost names from cmpruns.py,
+  which prints at most 15. Recomputed in full, og27 → og31 shows 174
+  declarations no longer admitted under their old names: 165 have both
+  copies admitted, 7 more are uncurry's helpers whose copies put the
+  suffix elsewhere (`h⁼-[]` for `h-[]`), all admitted, and the last two
+  are the generic quotient record and its constructor, which was a hole
+  in og27 too (the residue files it under another module there). So
+  nothing admitted was lost, but the earlier statement rested on a
+  truncated list.
+- Remaining roots in og31 (by what waits on them): the truncation
+  record in the free groups 30 (calls passing the hypothesis without the
+  levels it is used at, inside the records of good-freely-generated-
+  group-exists), hmap-η 18, chain-lemma← 18, Taboos g-initial-segment
+  17 and f'-initial-seg 12, M-centrality-split 17, forward-is-order-
+  preserving 11, ＝-is-equivariant 10, Groups.Aut φ 9, Grayson
+  g₀-decreasing 2 (recursive call rebuilds `r' ∷ l`, needs a helper).
 - emit/term.rs: a record value whose fields are the variables of a
   record pattern nested under a constructor's pattern was already
   printed as that pattern's variable, one level deep; now at any depth
@@ -458,22 +474,39 @@ and the rest from six roots inside Ordinals.
   (Setω records used whole) and on good-freely-generated-group-exists
   (a record with a level quantifier in a field), and σ in
   BrouwerCodesVariationInterpretations, a hole of its own.
-- Audit. lostcheck.py had read the list of lost names from cmpruns.py,
-  which prints at most 15. Recomputed in full, og27 → og31 shows 174
-  declarations no longer admitted under their old names: 165 have both
-  copies admitted, 7 more are uncurry's helpers whose copies put the
-  suffix elsewhere (`h⁼-[]` for `h-[]`), all admitted, and the last two
-  are the generic quotient record and its constructor, which was a hole
-  in og27 too (the residue files it under another module there). So
-  nothing admitted was lost, but the earlier statement rested on a
-  truncated list.
-- Remaining roots in og31 (by what waits on them): the truncation
-  record in the free groups 30 (calls passing the hypothesis without the
-  levels it is used at, inside the records of good-freely-generated-
-  group-exists), hmap-η 18, chain-lemma← 18, Taboos g-initial-segment
-  17 and f'-initial-seg 12, M-centrality-split 17, forward-is-order-
-  preserving 11, ＝-is-equivariant 10, Groups.Aut φ 9, Grayson
-  g₀-decreasing 2 (recursive call rebuilds `r' ∷ l`, needs a helper).
+- uncurry.rs: a private where-helper whose record pattern cannot be
+  taken apart in place now falls back, as a public function already
+  did, to a split on the earlier data argument that makes the record's
+  type compute (dispatch_mixed). This gives σ in
+  Ordinals.BrouwerCodesVariationInterpretations, whose pair has type
+  ⟨ Κ ν ⟩, a Σ only once ν is Add, Mul or L. og38 11,985 admitted, the
+  module complete, nothing lost; ttir17 11,432/11,432, uf38 7,750
+  (+7), mltt-s32 660/660, cargo test 176. The run took 28 minutes
+  instead of 3 because the machine slept in the middle of it; the
+  runs are now started under caffeinate.
+- omega.rs, four changes about definitions whose value is a record in
+  Setω, which the translator replaces by parts, one for each record
+  over levels. (1) A part calls the corresponding part of the
+  definition it delegates to by name; at no levels it used to call the
+  whole, so it needed the whole to be rewritable. This completes the
+  free-group corollaries and Quotient.* (og39 12,011, +26). (2) A whole
+  that cannot be rewritten stays as it was, as other definitions whose
+  calls cannot all be rewritten already did, instead of counting as
+  broken, which left its hypotheses whole in every caller. (3) The
+  analysis reads such a whole through its parts' needs instead of its
+  body. (4) A field projected from such a definition's value, at no
+  levels, goes to the part over no levels by name, in the analysis and
+  in the rewriting alike. With (2)–(4), Theorem₂ in Groups.Free and
+  everything after it in Groups.Large and Ordinals.BuraliForti (og42
+  12,025, +14, nothing lost). Regression with this translator
+  (frozen12, now installed): ttir18 11,432/11,432, uf39 7,750,
+  mltt-s33 660/660, nothing lost; cargo test 176.
+- The closure of Ordinals/index is now complete, except for the record
+  good-freely-generated-group-exists itself, a Setω record that stays
+  as a hole because Definition-7-2 in Groups.MoreGroupsArticle names
+  it; its two records over levels stand for it everywhere else. In the
+  closure of Ordinals and Groups, 94 declarations remain, in Groups,
+  EGroups and Iterative.
 
 ## My mistakes
 
@@ -556,3 +589,10 @@ are listed only where the mistake was mine rather than the code's.
   declarations with admitted copies. The check read cmpruns.py's list of
   lost names, which stops at 15; the full list had 174, all accounted
   for in the end, but I had stated it before seeing them.
+
+- 2026-12-21: I inserted the entries on the DecreasingListProperties
+  and Taboos repairs above two older entries of the same day (the audit
+  and the remaining roots in og31) instead of after them, so this log
+  read out of order, and the copy in VibeTopology's docs/log.md was
+  pushed that way in 1a17a46. Found when adding the next entry;
+  reordered, and the docs copy is refreshed with the next version.

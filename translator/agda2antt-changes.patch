@@ -5331,8 +5331,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/nested.rs b/tools/agda2antt/sr
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src/omega.rs
 --- a/tools/agda2antt/src/omega.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/omega.rs	2026-12-20 21:52:19
-@@ -0,0 +1,3987 @@
++++ b/tools/agda2antt/src/omega.rs	2026-12-21 09:56:46
+@@ -0,0 +1,4032 @@
 +// SPDX-License-Identifier: Apache-2.0
 +
 +//! Hypotheses that live in Setω, read at the levels at which they are used.
@@ -6663,11 +6663,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +            let mut entries = Vec::new();
 +            for n in &rec.groups {
 +                let n = *n;
-+                let name = QName {
-+                    text: format!("{}{}", q.text, subscript(n)).as_str().into(),
-+                    idx: (1 << 43) + q.idx * 16 + n as u64,
-+                    module_hash: q.module_hash,
-+                };
++                let name = part_name(q, n);
 +                // the levels are named as the first field of the group names them
 +                let f0 = rec
 +                    .fields
@@ -6730,8 +6726,10 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +                            .collect();
 +                        Term::Con(rec.con_q[&n].clone(), vals)
 +                    }
++                    // (the corresponding part of the definition this one calls, by its name:
++                    // the call of the whole, at no levels, would ask for the whole to be read)
 +                    Term::Def(q2, qargs) => {
-+                        Term::Def(q2.clone(), [qargs.as_slice(), &level_args].concat())
++                        Term::Def(part_name(q2, n), [qargs.as_slice(), &level_args].concat())
 +                    }
 +                    _ => unreachable!(),
 +                };
@@ -7063,6 +7061,33 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +            Some((p, n)) => an.part_result(p, *n, &t, &ctx),
 +            None => an.term(&t, &ctx),
 +        }
++        if let Some(pr) = self.prods.get(q)
++            && !self.part_of.contains_key(q)
++        {
++            // a definition whose value is a record in Setω stands for its parts: its hypotheses
++            // are needed at the instances its parts need them at, as far as these are stated
++            // with its own arguments; its own body, a record in Setω, is not read
++            for p in pr.parts.values() {
++                for (s, vs) in self.need.get(p).into_iter().flatten() {
++                    if *s >= pr.kp {
++                        continue;
++                    }
++                    for v in vs {
++                        if v.iter().all(|l| l.0.iter().all(|(a, _)| *a < pr.kp as i64)) {
++                            an.need.entry(*s).or_default().insert(v.clone());
++                        } else {
++                            an.esc_slot(*s, "a part of it uses it at the levels of the part");
++                        }
++                    }
++                }
++                for (s, w) in self.esc.get(p).into_iter().flatten() {
++                    if *s < pr.kp {
++                        an.esc.entry(*s).or_insert_with(|| w.clone());
++                    }
++                }
++            }
++            return an;
++        }
 +        if let Defn::Function(cs) = &e.defn {
 +            let former = result_inf(&e.ty);
 +            for c in cs {
@@ -7340,10 +7365,15 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +            && let Term::Def(q, qargs) = e
 +            && let Some(pr) = self.om.prods.get(q)
 +            && qargs.len() == pr.kp
-+            && pr.parts.contains_key(&lv.len())
-+            && let Some((t, c)) = extend(e, ctx, lv.iter().cloned().map(At::Val).collect())
++            && let Some(part) = pr.parts.get(&lv.len())
++            && let Some((t, c)) = extend(
++                &Term::Def(part.clone(), qargs.clone()),
++                ctx,
++                lv.iter().cloned().map(At::Val).collect(),
++            )
 +        {
-+            // a definition whose value is a record in Setω: its part at the levels
++            // a definition whose value is a record in Setω: its part at the levels, by name,
++            // also at no levels, where the call would otherwise read as one of the whole
 +            self.term(&t, &c);
 +            return;
 +        }
@@ -7890,6 +7920,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +                    Term::Def(q, qargs)
 +                        if self.prods.get(q).is_some_and(|pr| pr.kp == qargs.len()) =>
 +                    {
++                        // (the part over the field's levels, by name, also at no levels)
++                        let q = self.prods[q].parts.get(&n).unwrap_or(q);
 +                        Term::Def(q.clone(), [qargs.as_slice(), &args[k + 1..=k + n]].concat())
 +                    }
 +                    _ => {
@@ -8838,7 +8870,11 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +                    new_entries.insert(q.clone(), e);
 +                }
 +                Err(why) => {
-+                    if om.sigs.contains_key(q) || om.part_of.contains_key(q) {
++                    // (a definition whose value is a record in Setω stands for its parts, which
++                    // its callers call: its own value, which antt has no type for, stays as it was)
++                    if om.prods.contains_key(q) && !om.part_of.contains_key(q) {
++                        unchanged.push((q.clone(), why));
++                    } else if om.sigs.contains_key(q) || om.part_of.contains_key(q) {
 +                        broken.insert(q.clone(), why);
 +                        failed = true;
 +                    } else {
@@ -9319,6 +9355,15 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +        done.push(q);
 +    }
 +    done
++}
++
++/// The name of the part over n levels of a definition whose value is a record in Setω.
++fn part_name(q: &QName, n: usize) -> QName {
++    QName {
++        text: format!("{}{}", q.text, subscript(n)).as_str().into(),
++        idx: (1 << 43) + q.idx * 16 + n as u64,
++        module_hash: q.module_hash,
++    }
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/src/passed.rs
 --- a/tools/agda2antt/src/passed.rs	2026-12-19 10:04:48
@@ -10800,7 +10845,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/tuple.rs b/tools/agda2antt/src
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/src/uncurry.rs
 --- a/tools/agda2antt/src/uncurry.rs	2026-12-19 10:04:48
-+++ b/tools/agda2antt/src/uncurry.rs	2026-12-21 07:54:36
++++ b/tools/agda2antt/src/uncurry.rs	2026-12-21 08:37:37
 @@ -100,6 +100,45 @@
      }
  }
@@ -10904,7 +10949,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
                  public.push((g.clone(), None));
              }
              continue;
-@@ -324,21 +387,36 @@
+@@ -324,21 +387,49 @@
          users,
          undo: None,
      };
@@ -10933,6 +10978,19 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
 +                // whose components are arguments of its own, may have)
 +                if why == SHORT_CALL || why.starts_with("a clause has a dot pattern inside") {
 +                    public.push((g, Some(why)));
++                } else if let Some(i) = type_dispatch_at(w.lib, &g, &recs).filter(|&i| i >= leading)
++                {
++                    // a record's type that computes only once an earlier argument is matched,
++                    // as '⟨ Κ ν ⟩' is a pair only for 'ν = Add …': the helper is split there first
++                    // (dispatch_mixed), as a copy of a public function is below
++                    w.begin();
++                    match dispatch_mixed(&mut w, &g, i, &recs, &mut fresh) {
++                        Ok(parts) => report.dispatched.push((g, parts)),
++                        Err(w2) => {
++                            w.roll_back();
++                            report.declined.push((g, format!("{why}; {w2}")));
++                        }
++                    }
 +                } else {
 +                    report.declined.push((g, why));
 +                }
@@ -10946,7 +11004,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      for (g, not_private) in public {
          w.begin();
          let refused = |w: &mut Work<'_>, report: &mut Report, g: QName, why: String| {
-@@ -368,14 +446,13 @@
+@@ -368,14 +459,13 @@
                      let mut parts = Vec::new();
                      let mut todo = first;
                      while let Some(h) = todo.pop() {
@@ -10968,7 +11026,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
                          if let Err(w) = step {
                              why = Some(format!(
                                  "agda2antt tried one new function for each constructor at the argument where the record pattern stands under a constructor's pattern, and gave them all up because of {} (which is therefore not in the antt file; it would have had {}'s clauses for one constructor): {w}",
-@@ -398,25 +475,400 @@
+@@ -398,25 +488,400 @@
              }
              continue;
          }
@@ -11373,7 +11431,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  /// Takes apart every record argument of g that some clause matches inside (split_once until none
  /// is left), then checks the function as a whole. All or nothing, since a function taken apart
  /// halfway would keep its hole for nothing: on Err the caller restores the library. Ok: how many
-@@ -437,6 +889,12 @@
+@@ -437,6 +902,12 @@
      if wants_split(lib, g, recs) {
          return Err("some clause has something else than the record's constructor pattern at the matched argument".into());
      }
@@ -11386,7 +11444,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if times > 0
          && let Some(why) = whole_function_check(lib, g, recs, leading)
      {
-@@ -462,6 +920,23 @@
+@@ -462,6 +933,23 @@
          && ps.iter().any(|a| needs_split(&a.value, recs)))
  }
  
@@ -11410,7 +11468,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  /// g keeps its argument list and has a record's pattern directly under a data constructor's pattern
  /// at its own argument i: each constructor c of that data type gets a new function before g (g's
  /// clauses for c, c's fields in place of argument i), and g is left one clause for each c, 'g args
-@@ -472,6 +947,55 @@
+@@ -472,6 +960,55 @@
      recs: &HashMap<QName, Rec>,
      fresh: &mut u64,
  ) -> Result<Vec<QName>, String> {
@@ -11466,7 +11524,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      let lib: &Library = w.lib;
      let e = lib.entries.get(g).ok_or("it has no entry")?.clone();
      let Defn::Function(clauses) = &e.defn else {
-@@ -481,8 +1005,15 @@
+@@ -481,8 +1018,15 @@
      if clauses.iter().any(|c| c.pats.len() != width) {
          return Err("its clauses bind different numbers of arguments".into());
      }
@@ -11484,7 +11542,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          return Err(
              "no argument of its own has a record's pattern directly under a constructor's pattern"
                  .into(),
-@@ -508,12 +1039,9 @@
+@@ -508,12 +1052,9 @@
          dbinders += 1;
          t = b;
      }
@@ -11500,7 +11558,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      for c in clauses {
          match &c.pats[i].value {
              Pattern::Con(k, _) if cons.contains(k) => {}
-@@ -533,25 +1061,36 @@
+@@ -533,25 +1074,36 @@
      let mut seen: HashSet<QName> = HashSet::new();
      let mut todo: Vec<QName> = Vec::new();
      crate::emit::clauses_refs(clauses, &mut todo);
@@ -11546,7 +11604,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if binders.len() < width {
          return Err("its type has fewer binders than its clauses have patterns".into());
      }
-@@ -564,19 +1103,27 @@
+@@ -564,19 +1116,27 @@
          return Err("its type has a pattern-matching λ after the matched argument, which this pass does not rewrite".into());
      }
      // the argument's type: the data type applied to its parameters (a one-clause name for it is
@@ -11579,7 +11637,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          Term::Def(r, dargs) if *r == data && dargs.len() == pars => dargs.clone(),
          _ => {
              return Err(format!(
-@@ -586,6 +1133,14 @@
+@@ -586,6 +1146,14 @@
          }
      };
      let sigma: Vec<Rc<Term>> = dargs.iter().rev().map(|a| a.value.clone()).collect();
@@ -11594,7 +11652,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      let mut parts = Vec::new();
      let mut made: Vec<(QName, Entry)> = Vec::new();
      let mut forward = Vec::new();
-@@ -724,8 +1279,45 @@
+@@ -724,8 +1292,45 @@
                  })
                  .collect(),
              pats,
@@ -11641,7 +11699,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          let mut copy = e.clone();
          copy.name = h.clone();
          copy.ty = new_ty;
-@@ -752,6 +1344,126 @@
+@@ -752,6 +1357,126 @@
      Ok(parts)
  }
  
@@ -11768,7 +11826,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  /// Makes the copy of a function whose argument list must stay: a new entry with g's type and
  /// clauses, placed before g, while g is left one clause, 'g args = copy args'. Err: why not.
  fn copy_of(
-@@ -785,28 +1497,46 @@
+@@ -785,28 +1510,46 @@
      {
          return Err("some clause has something else than the record's constructor pattern at the matched argument, so a copy would not hold the whole function".into());
      }
@@ -11824,7 +11882,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if binders.len() < width {
          return Err("its type has fewer binders than its clauses have patterns".into());
      }
-@@ -1002,12 +1732,12 @@
+@@ -1002,12 +1745,12 @@
      let Defn::Function(clauses) = &e.defn else {
          return None;
      };
@@ -11843,7 +11901,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if clauses.iter().any(|c| c.pats.len() > binders.len()) {
          return Some(format!(
              "its type has fewer binders than its clauses have patterns. {ADVICE}"
-@@ -1049,6 +1779,9 @@
+@@ -1049,6 +1792,9 @@
              continue;
          }
          if !pats.iter().all(|q| flat(q, recs)) {
@@ -11853,7 +11911,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              return Some(format!(
                  "once its records are taken apart, one of its arguments is still matched inside a record's or pair's pattern, or by a constructor whose own arguments are matched in turn: agda2antt has not looked at the indices of the types matched there. {ADVICE}"
              ));
-@@ -1099,6 +1832,7 @@
+@@ -1099,6 +1845,7 @@
          seen.extend(taken);
          match solvable {
              Ok(()) => {}
@@ -11861,7 +11919,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              Err(Unsolvable::Type) => {
                  return Some(format!(
                      "one of the arguments that its clauses match by a constructor, a literal or an absurd pattern '()' has a type that is not a data type once a clause's patterns at the earlier arguments are put into it and names that compute are unfolded (it may be a function stuck on a variable, or a built-in type), so agda2antt cannot see its indices; or one of those earlier patterns has a record's pattern inside a constructor's, which agda2antt cannot put into the type. {ADVICE}"
-@@ -1324,42 +2058,111 @@
+@@ -1324,42 +2071,111 @@
      clash
  }
  
@@ -11997,7 +12055,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      let Some(Defn::Function(clauses)) = lib.entries.get(f).map(|e| &e.defn) else {
          return None;
      };
-@@ -1369,7 +2172,7 @@
+@@ -1369,7 +2185,7 @@
          }
          let mut sigma: Vec<Option<Rc<Term>>> = vec![None; c.tel.len()];
          for (p, a) in c.pats.iter().zip(args.iter()) {
@@ -12006,7 +12064,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
                  Match::Yes => {}
                  Match::No => continue 'clauses,
                  Match::Stuck => return None,
-@@ -1383,25 +2186,147 @@
+@@ -1383,25 +2199,147 @@
      None
  }
  
@@ -12162,7 +12220,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  /// Where a clause's own pattern is put in place of the argument it matches (open_form), the
  /// pattern's variables become variables from RIGID on: above every binder of the function's type,
  /// and dropped from 'taken', so the caller never sees one. antt binds them where it splits that
-@@ -1964,6 +2889,40 @@
+@@ -1964,6 +2902,40 @@
      }
  }
  
@@ -12203,7 +12261,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  /// True if agda2antt can tell that antt's clause compiler will take the matches that the
  /// clauses make at one argument of type 'D params indices' ('pats': the patterns there of the
  /// clauses that meet this match together).
-@@ -1994,6 +2953,9 @@
+@@ -1994,6 +2966,9 @@
  /// not be instantiated here (through an index, and through a parameter). The clauses are
  /// alternatives, so each pattern is solved on its own; the keys of all the variables instantiated
  /// are added to 'taken'.
@@ -12213,7 +12271,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  fn indices_solvable(
      lib: &Library,
      d: &QName,
-@@ -2029,6 +2991,42 @@
+@@ -2029,6 +3004,42 @@
      let Some(Defn::Data { cons, .. }) = lib.entries.get(d).map(|e| &e.defn) else {
          return false;
      };
@@ -12256,7 +12314,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if pats.iter().any(|p| matches!(p, Pattern::Lit(_))) {
          return false;
      }
-@@ -2215,18 +3213,67 @@
+@@ -2215,18 +3226,67 @@
      };
      let width = clauses.iter().map(|c| c.pats.len()).min().unwrap_or(0);
      let Some((i, con)) = (0..width).find_map(|i| {
@@ -12326,7 +12384,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      let rec = &recs[&con];
      let n = rec.fields.len();
      if n == 0 {
-@@ -2273,14 +3320,7 @@
+@@ -2273,14 +3333,7 @@
          return Err("a clause has a dot pattern inside that record pattern: a match at another argument determines that field, and antt would have to equate a projection with it".into());
      }
      // the type: binder i must be the record applied to its parameters
@@ -12342,7 +12400,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if binders.len() <= i {
          return Err("its type has fewer binders than its clauses have patterns".into());
      }
-@@ -2292,12 +3332,11 @@
+@@ -2292,12 +3345,11 @@
      // deep): the two are equal by computation, and antt checks the rewritten calls against
      // whatever its own copy of the name computes to
      let mut at_i: Rc<Term> = binders[i].0.value.clone();
@@ -12358,7 +12416,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              break;
          };
          at_i = Rc::new(unfolded);
-@@ -2340,7 +3379,7 @@
+@@ -2340,7 +3392,7 @@
          });
      }
      if short {
@@ -12367,7 +12425,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      }
      // the field telescope at the record's parameters
      let sigma: Vec<Rc<Term>> = rargs.iter().rev().map(|a| a.value.clone()).collect();
-@@ -2446,6 +3485,7 @@
+@@ -2446,6 +3498,7 @@
          seen.extend(taken);
          match solvable {
              Ok(()) => {}
@@ -12375,7 +12433,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              Err(Unsolvable::Type) => {
                  return Err("a component matched by a constructor, a literal or an absurd pattern '()' has a type that is not a data type once a clause's patterns at the earlier arguments are put into it and names that compute are unfolded (it may be a function stuck on a variable, or a built-in type); or one of those earlier patterns has a record's pattern inside a constructor's, which agda2antt cannot put into the type. Fill the hole by hand or with an override file (README, 'The port tree')".into());
              }
-@@ -2471,7 +3511,11 @@
+@@ -2471,7 +3524,11 @@
          new_binders.push((
              Arg {
                  info: a.info,
@@ -12388,7 +12446,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              },
              x.clone(),
          ));
-@@ -2484,7 +3528,11 @@
+@@ -2484,7 +3541,11 @@
      {
          return Err("its type has a pattern-matching λ after the matched argument, which this pass does not rewrite".into());
      }
@@ -12401,7 +12459,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      let new_ty = new_binders
          .into_iter()
          .rev()
-@@ -2536,6 +3584,119 @@
+@@ -2536,6 +3597,119 @@
      Ok(true)
  }
  
@@ -12521,7 +12579,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  /// 't', which stands under 'at' binders after the matched variable's, with that variable replaced
  /// by the constructor applied to its n field variables, which take its place.
  fn taken_apart(
-@@ -2592,6 +3753,52 @@
+@@ -2592,6 +3766,52 @@
      }
  }
  
@@ -12574,7 +12632,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  fn has_pattern_lambda(t: &Term) -> bool {
      let any = |xs: &Args| xs.iter().any(|a| has_pattern_lambda(&a.value));
      match t {
-@@ -2996,8 +4203,9 @@
+@@ -2996,8 +4216,9 @@
          assert!(matches!(&cs[0].pats[8].value, Pattern::Con(c, _) if c.text.ends_with("refl")));
      }
  
@@ -12586,7 +12644,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      /// beside the pair's constructor). Four sections' definitions that are not private and a helper
      /// in a NAMED where module (another file can name it) keep their argument lists through copies.
      #[test]
-@@ -3006,42 +4214,44 @@
+@@ -3006,42 +4227,44 @@
          let mut lib = Library::parse(LEFT).unwrap();
          let before = lib.entries.clone();
          let report = apply(&mut lib);
@@ -12651,7 +12709,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          // 'half' has a variable where another clause matches the constructor that holds the pair:
          // it is left as Agda has it too
          let half = named(&lib, "LeftAlone.half");
-@@ -3094,7 +4304,17 @@
+@@ -3094,7 +4317,17 @@
              );
          }
          assert_eq!(report.kept.len(), 20, "{:?}", report.kept);
@@ -12669,7 +12727,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              report.kept.iter().any(|(q, why)| *q == nest
                  && why.contains("gave them all up because of LeftAlone.nest-inl")
                  && why.contains("every clause names a constructor there")),
-@@ -3108,12 +4328,6 @@
+@@ -3108,12 +4341,6 @@
              "a new function of 'nest' is still in the library"
          );
          assert!(
@@ -12682,7 +12740,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              report.kept.iter().any(
                  |(q, why)| *q == half && why.contains("every clause names a constructor there")
              ),
-@@ -3127,14 +4341,22 @@
+@@ -3127,14 +4354,22 @@
              "._.two-clauses",
              "._.at-another",
              ".Out.go",
@@ -12707,7 +12765,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          let mut touched: Vec<QName> = Vec::new();
          for last in with_a_copy {
              let g = named(&lib, last);
-@@ -3160,7 +4382,14 @@
+@@ -3160,7 +4395,14 @@
              touched.push(g);
              touched.push(h.clone());
          }
@@ -12723,7 +12781,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          for (q, e) in &before {
              if touched.contains(q) {
                  continue;
-@@ -3341,4 +4570,316 @@
+@@ -3341,4 +4583,316 @@
              before
          );
      }
