@@ -792,6 +792,14 @@ are listed only where the mistake was mine rather than the code's.
   arguments. Both rules are narrower now (the parent at the helper's
   leading variables; dots among the variables of the parent's clause),
   and cargo test goes with every build from here on.
+- 2026-12-21 (tychonoff). The first parallel regen.sh put a library file
+  of its own beside the one that agda2antt writes, and Agda allows one
+  in a folder, so all 208 dumps failed after the type checking. It cost
+  one run of two and a half minutes; a trial on two modules first would
+  have shown it.
+- 2026-12-21. The account pushed as cae0432 still said, under "What it
+  leaves out" and "What comes next", that source/Groups was in progress,
+  though it was complete. Put right with source/Various.
 
 ## 2026-12-21, 17:30 GMT: paused on euler, to continue on tychonoff
 
@@ -824,3 +832,47 @@ State at the pause:
 - Martin, on euler after the pause: "leave E untranslated for now,
   commit and push". So the formula section of RootsOfBooleanFunctions
   (E and the 62 declarations on it) stays in Various' residue.
+- Committed and pushed to VibeTopology as cae0432 ("source/Groups,
+  source/Factorial and source/Fin translated and installed"), as
+  Martin, no trailers.
+
+## 2026-12-21, evening: continued on tychonoff
+
+- rustup installed with Homebrew (keg-only, no change to the shell
+  profile) and AnTT's toolchain nightly-2026-08-15 downloaded, with
+  Martin's agreement. Claude Code upgraded to 2.1.353.
+- frozen23 built, cargo test 176 passed, installed in bin/ (frozen19
+  kept in ~/.cache/VibeTopology-bin). The figures of euler came out
+  again: mltt 660, ff 1,725, og 12,126, uf 7,750 of 7,835, various
+  3,019 of 3,083. The MLTT and TypeTopology roots of ROOTS alone give
+  10,062 of 10,062; the 11,432 of tt-ir had more roots.
+- Agda in parallel (scripts-tychonoff): one type-checking run over all
+  roots takes 157 s and 2.4 GB with 2.8.0, copies of the result (APFS
+  clones) are then dumped at the same time. One module,
+  TypeTopology.CompactTotallySeparatedTypesArticle, needs about 10 GB,
+  so it held up the first division of the work (18 min); regen.sh now
+  has a common queue, largest modules first, and JOBS workers.
+- The pristine copy of AnTT's translator needs third_party too, since
+  many of its files are links into it. A copy is kept in
+  pristine-agda2antt; copy tools/agda2antt from it with cp -RL before
+  the diff.
+- Agda 2.9.0 (Martin's question): it runs the translator unchanged. The
+  same type-checking run takes 70 s, and with -j8 34 s (-j4 41 s, -j12
+  32 s; also his question). Of 207 dumps 124 are the same; 0.9% of the
+  entries differ, since 2.9.0 elaborates some terms further. AnTT
+  admits 18,632 of the 18,696 declarations made from them, and the
+  counts of what is left out are those of source/Various with 2.8.0
+  (7 rejected, 1 hole, 56 blocked).
+- Compared declaration by declaration, the translation from 2.9.0 has
+  everything that the one from 2.8.0 has but 16 instances, such as
+  canonical-map-Ordinalᵀ-Ordinal and Decimal-ℕ-to-ℕ: 2.9.0 shows the
+  terms that use them unfolded, so nothing refers to them any more. The
+  library is made with 2.8.0, which keeps them by name.
+- source/Various installed, 18:35: 19,515 declarations in 587 modules,
+  all admitted; Various 1,305 of 1,369, the 64 others in residue/. The
+  regeneration took 31 minutes with JOBS=5. Against cae0432 the counts
+  of the six earlier directories are the same; names of
+  Various.LawvereFPT and two of DomainTheory.Basics.Dcpo moved to
+  submodules, now that their modules are translated whole or used more.
+- Next: UF, 85 declarations left of its closure's 7,835; a regeneration
+  with 2.9.0 would settle the one module not yet tried with it.

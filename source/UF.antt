@@ -25,6 +25,7 @@ pub mod NotNotStablePropositions
 pub mod PairFun
 pub mod Powerset
 pub mod Powerset-MultiUniverse
+pub mod Powerset-Resizing
 pub mod PreSIP
 pub mod PreSIP-Examples
 pub mod PreUnivalence

@@ -94,3 +94,11 @@ Lemma₄ r' = Lemma₃ {𝓤} (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁
 abbrev pub Theorem {𝓤} : ¬◌ {𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (◌≃◌ {𝓤 + 1, 𝓤} (◌̇ {𝓤})))
 Theorem r' = Lemma₄ {𝓤} record { pr₁ = (r').pr₁ ; pr₂ = ≃-gives-◁ {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (r').pr₁ (r').pr₂ }
 
+-- @generated Corollary
+abbrev pub Corollary {𝓤} : ¬◌ {𝓤 + 2} (◌≃◌ {𝓤 + 2, 𝓤 + 1} (◌̇ {𝓤 + 1}) (◌̇ {𝓤}))
+Corollary e = Theorem {𝓤 + 1} record { pr₁ = ◌̇ {𝓤} ; pr₂ = e }
+
+-- @generated corollary
+abbrev pub corollary {𝓤} : ¬◌ {𝓤 + 2} (retract◌of◌ {𝓤 + 2, 𝓤 + 1} (◌̇ {𝓤 + 1}) (◌̇ {𝓤}))
+corollary ρ = Lemma₄ {𝓤 + 1} record { pr₁ = ◌̇ {𝓤} ; pr₂ = ρ }
+

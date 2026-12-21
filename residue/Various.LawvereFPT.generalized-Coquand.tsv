@@ -1,0 +1,4 @@
+declaration	status	detail	generated signature
+δ₁	hole	a Level quantifier inside a type (levels are prenex in antt); a Level quantifier inside a type (levels are prenex in antt); MLTT.Universes.𝓤₁ (not translated); a level expression used as a value (antt: ExpectedFunctionType: this is applied to an argument but has a type not yet determined here — it depends on ?1 (a hole); fill the hole at 110:32 first, or give the applied term a type (annotate its binder, `λ (f : …). …`, or bind it with a typed `let`))	abbrev pub δ₁ : (h : (A : ?) → ?) → ◌≃◌ {2, 1} (◌̇ {1}) (◌̇ {0})
+γ₁	blocked-by:δ₁		abbrev pub γ₁ : (h : (A : ?) → ?) → 𝟘 {0}
+global-invariance-under-≃-false	blocked-by:γ₁		abbrev pub global-invariance-under-≃-false : (x : (A : ?) → ?) → 𝟘 {0}

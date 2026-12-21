@@ -248,3 +248,7 @@ small-implies-locally-small X r = λ x x'. record { pr₁ = ◌＝◌ {𝓥} {X 
 abbrev pub propositional-resizing-gives-that-sets-are-locally-small {𝓤 𝓥} : (x : propositional-resizing {𝓤, 𝓥}) → (X : ◌̇ {𝓤}) → (x' : is-set {𝓤} X) → ◌is-locally◌small {𝓤, 𝓥} X
 propositional-resizing-gives-that-sets-are-locally-small ρ X X_is_set x y = ρ (◌＝◌ {𝓤} {X = X} x y) (X_is_set x y)
 
+-- @generated resize-is-prop
+abbrev pub resize-is-prop {𝓤 𝓥} : (ρ : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → is-prop {𝓥} (resize {𝓤, 𝓥} ρ P i)
+resize-is-prop ρ P i = equiv-to-prop {𝓤, 𝓥} P (resized {𝓤, 𝓥} P (ρ P i)) (ρ P i).pr₂ i
+

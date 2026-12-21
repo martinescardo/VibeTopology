@@ -40,3 +40,11 @@ Conjunction-◌∧'◌ P Q = record { pr₁ = ◌×'◌ {𝓤, 𝓥} (◌holds {
 abbrev pub Negation-of-equality-◌≢◌ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : X) → Ω {𝓤}
 Negation-of-equality-◌≢◌ fe {X = X} x y = record { pr₁ = ◌≠◌ {𝓤} {X = X} x y ; pr₂ = Π-is-prop {𝓤, 0} fe {X = ◌＝◌ {𝓤} {X = X} x y} (λ x'. 𝟘 {0}) (λ x'. 𝟘-is-prop {0}) }
 
+-- @generated Implication-γ
+abbrev pub Implication-γ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → is-prop {𝓤 ⊔ 𝓥} (◌holds {𝓤} P → ◌holds {𝓥} Q)
+Implication-γ fe P Q = Π-is-prop {𝓤, 𝓥} fe {X = ◌holds {𝓤} P} (λ x. ◌holds {𝓥} Q) (λ x. holds-is-prop {𝓥} Q)
+
+-- @generated Implication-◌⇒◌
+abbrev pub Implication-◌⇒◌ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
+Implication-◌⇒◌ fe P Q = record { pr₁ = ◌holds {𝓤} P → ◌holds {𝓥} Q ; pr₂ = Implication-γ {𝓤, 𝓥} fe P Q }
+

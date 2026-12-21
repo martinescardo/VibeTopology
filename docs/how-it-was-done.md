@@ -256,6 +256,33 @@ as it stood admitted all 1,725 declarations of their closure on its
 first run. The three were installed together, and the library grew to
 18,212 declarations in 557 modules, every one of them admitted.
 
+### 21 December: `source/Various`
+
+`source/Various` has 15 modules, with 3,083 declarations in their
+closure, and needed two changes to the translator. In
+`Various.CantorTheoremForEmbeddings` a where-function mentions, in its
+type, a field of the definition it belongs to, which is given by a
+clause of its own; the translator now reads the field off, as Agda's
+computation does. In `Various.RootsOfBooleanFunctions` the recursion of
+`ε-is-roots-lower-bound` goes down on a number that Agda binds inside a
+pair, and the translator now keeps that number fixed in the recursive
+call. With these, 3,019 of the 3,083 are admitted.
+
+The 64 others are of two kinds. The data type `E` of formulas in
+`Various.RootsOfBooleanFunctions` is nested: its constructor `𝕗` takes a
+vector of formulas, `E n ^ n`, where AnTT asks a constructor to mention
+the type directly. The 61 declarations of the section on formulas depend
+on it, and Martin decided to leave them out for now. The statement
+`global-invariance-under-≃-false` of `Various.LawvereFPT` has a
+hypothesis that quantifies over all universes and takes a function of
+universes as its argument, which has no instances at fixed levels to be
+rendered by, and it is left out with its two where-functions.
+
+The work moved during this stage from the MacBook Air to a Mac mini with
+an Apple M6, and there the regeneration was divided: Agda type-checks
+the library once, and several copies of the result are then translated
+at the same time.
+
 ### The figures
 
 The closure of `source/TypeTopology` with everything it uses, as
@@ -291,18 +318,21 @@ At 10:00 the closure of `Ordinals.index` was complete but for the record
 `source/Groups` names, and the 94 declarations left all lie in
 `source/Groups`, `source/EGroups` and `source/Iterative`.
 
-The library in VibeTopology holds the declarations of the roots and
-what they use, after pruning and without the test runs' scaffolding:
+The library in VibeTopology holds 19,515 declarations in 587 modules,
+those of the roots and what they use, after pruning and without the
+test runs' scaffolding:
 514 from the MLTT modules, 4,384 from the modules of
 `source/TypeTopology`, 6,250 from the modules of `source/Ordinals`,
 1,638 from those of `source/Groups`, 171 from those of
-`source/Factorial`, 502 from those of `source/Fin`, 4,748 that these use
-from elsewhere, and 5 built-in types.
+`source/Factorial`, 502 from those of `source/Fin`, 1,305 from those of
+`source/Various`, 4,746 that these use from elsewhere, and 5 built-in
+types.
 
 ### How long it took
 
 The work was done in one continuous session of Claude Code, on a
-MacBook Air with an Apple M4. The times are those of the session's
+MacBook Air with an Apple M4 and, from the evening of 21 December, on a
+Mac mini with an Apple M6. The times are those of the session's
 record, in GMT.
 
 | when | what |
@@ -325,6 +355,8 @@ record, in GMT.
 | 21 Dec, 15:49 | the closure of `source/Ordinals` and `source/Groups` complete, 12,126 declarations |
 | 21 Dec, 16:18 | the closure of `source/Factorial` and `source/Fin` complete at the first run, 1,725 declarations |
 | 21 Dec, 17:15 | the library regenerated with the three and installed, 18,212 declarations |
+| 21 Dec, 17:30 | `source/Various` at 3,019 of 3,083, and the work moved to the Mac mini |
+| 21 Dec, 18:35 | the library regenerated with `source/Various` and installed, 19,515 declarations |
 
 So `source/TypeTopology` with everything it uses was translated in 35½
 hours from the first question, of which 8 hours were the pause
@@ -341,6 +373,9 @@ because the first list of roots named only `Ordinals.index`.
 `source/Groups` took about 3 hours, `source/Factorial` and `source/Fin`
 half an hour, and their installation, which ran while `source/Various`
 was begun, a little under 2 hours.
+
+`source/Various` took a little over 2 hours, from about 16:20 to 18:35,
+the last of them on the Mac mini, with the regeneration in 31 minutes.
 
 ## What the translation needed
 
@@ -560,19 +595,25 @@ univalence, which refutes axiom K, can be taken as a hypothesis.
 
 ### What it leaves out
 
-The modules outside `MLTT`, `source/TypeTopology` and
-`source/Ordinals` are present only in part, with the definitions that
-these use: the library has 474 modules, of the 984 in the safe part of
-TypeTopology. Of the rest, `source/Groups` is in progress, with 12,025
-of the 12,119 declarations of its closure with `source/Ordinals`
-admitted, and the closure of UF has 7,750 of 7,835 admitted. The other
-directories of TypeTopology are still to be tried.
+Of the modules translated, 64 declarations of `source/Various` are left
+out, with their reasons in `residue/`: the section of
+`Various.RootsOfBooleanFunctions` on formulas, 61 declarations that rest
+on the nested data type `E`, and `global-invariance-under-≃-false` of
+`Various.LawvereFPT` with its two where-functions.
+
+The modules outside `MLTT` and the directories translated, namely
+`source/TypeTopology`, `source/Ordinals`, `source/Groups`,
+`source/Factorial`, `source/Fin` and `source/Various`, are present only
+in part, with the definitions that these use. Of the rest, the closure
+of UF has 7,750 of 7,835 declarations admitted in the test runs. The
+other directories of TypeTopology are still to be tried.
 
 ## What comes next
 
-The next stage is `source/Groups`, whose 94 remaining declarations lie
-mostly in the modular group and in group actions, and after it the rest
-of UF.
+The next stage is the rest of UF, where 85 declarations of the closure
+remain, and after it the other directories of TypeTopology. The formulas
+of `Various.RootsOfBooleanFunctions` would come with a translation of
+nested data types into mutually defined ones.
 
 ## Reproducing the translation
 
@@ -582,6 +623,8 @@ from scratch: it copies TypeTopology at the version in
 2.8.0 and the translator with the spellings and the hand repairs, has
 AnTT check the result, writes the residue and prunes. It needs AnTT at
 the version named in `translator/README.md`, with the patch applied.
-On a MacBook Air with an Apple M4 the whole regeneration takes about an
-hour and a half, almost all of it Agda's own type checking of
-TypeTopology.
+The setting `JOBS` says on how many modules Agda works at once, and
+one of them needs about 10 GB of memory. On a Mac mini with an Apple M6
+the whole regeneration takes about half an hour with five jobs. Before
+it was divided in this way it took an hour and a half or more on a
+MacBook Air with an Apple M4.

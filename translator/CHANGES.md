@@ -438,3 +438,21 @@ The changes made since, for `source/Ordinals`:
   `good-freely-generated-group-exists₀ {𝓤, 𝓥, 𝓦} A`, and
   `Definition-7-2₁` takes the further level `𝓥'` of the field
   `universality` and a value of the first.
+- A where-function that mentions the definition it belongs to at the
+  variables it shares with that definition's clause, through a field
+  that the definition gives by a copattern clause without mentioning
+  itself, now has the field read off, as that is no call (2026-12-21).
+  The type of `lem·0` in `Various.CantorTheoremForEmbeddings` mentions
+  `pr₁ retr-has-section U`, which is `ϕ U` by the clause
+  `pr₁ retr-has-section U = ϕ U`. This completes
+  `Various.CantorTheoremForEmbeddings`.
+- Dot patterns among a where-function's leading arguments that name
+  variables bound inside a matched constructor, where they stand among
+  the variables of the clause it belongs to, are now written as those
+  variables before the recursive calls are passed in, as they already
+  were as a last resort (2026-12-21). In `γ` of `ε-is-roots-lower-bound`
+  in `Various.RootsOfBooleanFunctions`, Agda binds `n` inside the
+  pattern `_,_ {n} ₀ xs`, and the call passed in now keeps `n` fixed and
+  goes down on it. This gives `ε-is-roots-lower-bound`,
+  `ε-is-upper-bound-of-roots-lower-bounds`, `ε-is-roots-infimum` and
+  `𝟚^n-has-inf`.

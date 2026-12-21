@@ -1,2 +1,13 @@
+pub mod CantorTheoremForEmbeddings
+pub mod Dedekind
+pub mod DedekindNonAxiomatic
+pub mod DummettDisjunction
 pub mod LawvereFPT
 pub mod LawvereFPT-Generalized
+pub mod Lumsdaine
+pub mod NatIsSetWithoutUniverse
+pub mod NonCollapsibleFamily
+pub mod Pataraia
+pub mod Pataraia-Taylor
+pub mod RootsOfBooleanFunctions
+pub mod UnivalenceFromScratch

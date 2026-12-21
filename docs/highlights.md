@@ -77,3 +77,9 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
     `source/Groups`; `source/Factorial` and `source/Fin` needed nothing
     new. The library holds 18,212 declarations in 557 modules, all
     admitted, with 33 files of hand repairs.
+19. **`source/Various`.** Two more changes to the translator brought in
+    all of its 15 modules but 64 declarations: the formulas of
+    `Various.RootsOfBooleanFunctions`, whose data type is nested, and a
+    statement that takes a function of universes as an argument. The
+    library holds 19,515 declarations in 587 modules, and is regenerated
+    in half an hour, with Agda working on several modules at once.

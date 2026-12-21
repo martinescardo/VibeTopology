@@ -14,7 +14,7 @@ from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Base use to-Σ-＝
 from VibeTopology.UF.FunExt use funext
 from VibeTopology.UF.Subsingletons use is-prop, propext, to-subtype-＝, 𝟘-is-not-𝟙, 𝟘-is-prop, 𝟙-is-prop
-from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, equal-𝟙-gives-holds, holds-gives-equal-𝟙, negations-are-props-statement
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, equal-𝟙-gives-holds, holds-gives-equal-𝟙, negations-are-props, negations-are-props-statement
 
 -- @generated Ω
 abbrev pub Ω {𝓤} : ◌̇ {𝓤 + 1}
@@ -188,4 +188,12 @@ XI fe pe p' q' r u' v w = no-truth-values-other-than-⊥-or-⊤ {𝓤} fe pe rec
 -- @generated no-three-distinct-propositions
 abbrev pub no-three-distinct-propositions {𝓤} : (x : funext {𝓤, 𝓤}) → (x' : propext {𝓤}) → ¬◌ {𝓤 + 1} (has-three-distinct-points {𝓤 + 1} (Ω {𝓤}))
 no-three-distinct-propositions fe pe r' = XI {𝓤} fe pe (r').pr₁.pr₁ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂
+
+-- @generated Ω₀
+abbrev pub Ω₀ : ◌̇ {1}
+Ω₀ = Ω {0}
+
+-- @generated not
+abbrev pub not {𝓤} : (x : funext {𝓤, 0}) → (x' : Ω {𝓤}) → Ω {𝓤}
+not fe = not' {𝓤} (negations-are-props {𝓤} fe)
 

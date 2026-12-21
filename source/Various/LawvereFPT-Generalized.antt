@@ -5,6 +5,8 @@ from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Equiv use ◌≃◌
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.Various.LawvereFPT use lfix
 pub mod generalized-Coquand-streamlined
 
@@ -35,4 +37,28 @@ relational-LFPT A X -≈- r s rs f = record { pr₁ = lfix {𝓤, 𝓥} {A = A} 
 -- @generated LFPT-with-equivalence
 abbrev pub LFPT-with-equivalence {𝓤 𝓥} : {A : ◌̇ {𝓤}} → (r : A → A → ◌̇ {𝓥}) → (s : (A → ◌̇ {𝓥}) → A) → (x : (g' : A → ◌̇ {𝓥}) → (a : A) → ◌≃◌ {𝓥, 𝓥} (r (s g') a) (g' a)) → (f : ◌̇ {𝓥} → ◌̇ {𝓥}) → Sigma {𝓥 + 1, 𝓥} (◌̇ {𝓥}) (λ B. ◌≃◌ {𝓥, 𝓥} B (f B))
 LFPT-with-equivalence {A = A} = relational-LFPT {𝓤, 𝓥 + 1, 𝓥} A (◌̇ {𝓥}) (◌≃◌ {𝓥, 𝓥})
+
+-- @generated ◌≈̇◌₁
+abbrev pub ◌≈̇◌₁ {𝓤 𝓥 𝓦} : (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓥}) → (-≈- : X → X → ◌̇ {𝓦}) → (x : A → X) → (x' : A → X) → ◌̇ {𝓤 ⊔ 𝓦}
+◌≈̇◌₁ A X -≈- ϕ ψ = (a : A) → -≈- (ϕ a) (ψ a)
+
+-- @generated Exists
+abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+
+-- @generated g₁
+abbrev pub g₁ {𝓤 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓥}) → (-≈- : X → X → ◌̇ {𝓦}) → (φ : A → A → X) → (s : (g' : A → X) → Exists {𝓤, 𝓤 ⊔ 𝓦} pt A (λ a. ◌≈̇◌₁ {𝓤, 𝓥, 𝓦} A X -≈- (φ a) g')) → (f : X → X) → (x : A) → X
+g₁ pt A X -≈- φ s f a = f (φ a a)
+
+-- @generated I
+abbrev pub I {𝓤 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓥}) → (-≈- : X → X → ◌̇ {𝓦}) → (φ : A → A → X) → (s : (g' : A → X) → Exists {𝓤, 𝓤 ⊔ 𝓦} pt A (λ a. ◌≈̇◌₁ {𝓤, 𝓥, 𝓦} A X -≈- (φ a) g')) → (f : X → X) → (x : Sigma {𝓤, 𝓤 ⊔ 𝓦} A (λ a. ◌≈̇◌₁ {𝓤, 𝓥, 𝓦} A X -≈- (φ a) (g₁ {𝓤, 𝓥, 𝓦} pt A X -≈- φ s f))) → Sigma {𝓥, 𝓦} X (λ x'. -≈- x' (f x'))
+I pt A X -≈- φ s f r = record { pr₁ = φ (r).pr₁ (r).pr₁ ; pr₂ = (r).pr₂ (r).pr₁ }
+
+-- @generated II
+abbrev pub II {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} pt₀) → (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓥}) → (-≈- : X → X → ◌̇ {𝓦}) → (φ : A → A → X) → (s : (g' : A → X) → Exists {𝓤, 𝓤 ⊔ 𝓦} pt₀ A (λ a. ◌≈̇◌₁ {𝓤, 𝓥, 𝓦} A X -≈- (φ a) g')) → (f : X → X) → Exists {𝓥, 𝓦} pt₁ X (λ x. -≈- x (f x))
+II pt₀ pt₁ pt₂ A X -≈- φ s f = PropositionalTruncation.∥∥-functor {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} pt₀ pt₁ pt₂ {X = Sigma {𝓤, 𝓤 ⊔ 𝓦} A (λ a. ◌≈̇◌₁ {𝓤, 𝓥, 𝓦} A X -≈- (φ a) (g₁ {𝓤, 𝓥, 𝓦} pt₀ A X -≈- φ s f))} {Y = Sigma {𝓥, 𝓦} X (λ x. -≈- x (f x))} (I {𝓤, 𝓥, 𝓦} pt₀ A X -≈- φ s f) (s (g₁ {𝓤, 𝓥, 𝓦} pt₀ A X -≈- φ s f))
+
+-- @generated relational-surjection-LFPT
+abbrev pub relational-surjection-LFPT {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} pt₀) → (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓥}) → (-≈- : X → X → ◌̇ {𝓦}) → (φ : A → A → X) → (s : (g' : A → X) → Exists {𝓤, 𝓤 ⊔ 𝓦} pt₀ A (λ a. ◌≈̇◌₁ {𝓤, 𝓥, 𝓦} A X -≈- (φ a) g')) → (f : X → X) → Exists {𝓥, 𝓦} pt₁ X (λ x. -≈- x (f x))
+relational-surjection-LFPT pt₀ pt₁ pt₂ A X -≈- φ s f = II {𝓤, 𝓥, 𝓦} pt₀ pt₁ pt₂ A X -≈- φ s f
 

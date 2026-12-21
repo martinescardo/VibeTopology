@@ -7,7 +7,7 @@ checker and its libraries were used as they come, and the translator was
 extended for TypeTopology.
 
 - `agda2antt-changes.patch` holds those extensions, as differences from
-  the translator of that version: about 11,850 lines added to its
+  the translator of that version: about 12,050 lines added to its
   38,500, among them nine new passes (`omega.rs`, `levelfun.rs`,
   `nested.rs`, `tuple.rs`, `dots.rs`, `generalize.rs`, `implicit.rs`,
   `undot.rs` and `unfold.rs`), and three new test fixtures. The
@@ -23,4 +23,5 @@ To apply the patch to that version of AnTT and build the translator:
     cargo build --release -p agda2antt
 
 AnTT asks for the nightly Rust compiler that its `rust-toolchain.toml`
-names. The translator's Agda half runs inside Agda 2.8.0.
+names. The translator's Agda half runs inside Agda 2.8.0. It also runs inside
+Agda 2.9.0, as the README of VibeTopology describes under Tools.

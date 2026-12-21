@@ -1,6 +1,6 @@
 # The TypeTopology modules whose translation, with everything they use, makes up source/, one per line:
 # the MLTT modules and the modules of source/TypeTopology, source/Ordinals, source/Groups,
-# source/Factorial and source/Fin.
+# source/Factorial, source/Fin and source/Various.
 MLTT.AlternativePlus
 MLTT.Athenian
 MLTT.Bool
@@ -194,3 +194,18 @@ Fin.Topology
 Fin.Type
 Fin.UniverseInvariance
 Fin.Variation
+Various.CantorTheoremForEmbeddings
+Various.Dedekind
+Various.DedekindNonAxiomatic
+Various.DummettDisjunction
+Various.index
+Various.LawvereFPT
+Various.LawvereFPT-Generalized
+Various.Lumsdaine
+Various.NatIsSetWithoutUniverse
+Various.NonCollapsibleFamily
+Various.Pataraia
+Various.Pataraia-Taylor
+Various.RootsOfBooleanFunctions
+Various.Types2019
+Various.UnivalenceFromScratch

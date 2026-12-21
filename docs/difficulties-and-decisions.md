@@ -20,7 +20,8 @@ first 9 hours. The estimate given at the start foresaw a few months.
 hours, most of them Agda's type checking of TypeTopology.
 `source/Groups` took about 3 hours more, `source/Factorial` and
 `source/Fin` half an hour, and their installation a little under 2
-hours.
+hours. `source/Various` took a little over 2 hours, its installation
+included.
 
 ## Difficulties
 
@@ -80,6 +81,9 @@ hours.
    without dots.
 8. **A vibe coded project.** To leave the choices of method to Claude,
    while keeping a say.
+9. **The nested data type of formulas.** To leave out, for now, the type
+   `E` of `Various.RootsOfBooleanFunctions` and the 60 declarations that
+   depend on it, and to install the rest of `source/Various`.
 
 ## Decisions taken by Claude
 
@@ -125,3 +129,6 @@ hours.
     translator makes it two names over levels, as it does for a name of
     a record without parameters, rather than a repair stating something
     else.
+12. **Regeneration in parallel.** Agda type-checks TypeTopology once,
+    and several copies of the result are translated at the same time,
+    the modules with the most imports first.

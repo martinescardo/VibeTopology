@@ -2,6 +2,7 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Plus-Properties use +disjoint, +disjoint', inl-lc, inl-lc-is-section, inr-lc, inr-lc-is-section
@@ -54,4 +55,8 @@ hSet = Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (is-set {𝓤})
 -- @generated K-axiom
 abbrev pub K-axiom {𝓤} : ◌̇ {𝓤 + 1}
 K-axiom = (X : ◌̇ {𝓤}) → is-set {𝓤} X
+
+-- @generated 𝟘-is-set
+abbrev pub 𝟘-is-set {𝓤} : is-set {𝓤} (𝟘 {𝓤})
+𝟘-is-set x y = 𝟘-elim {𝓤, 𝓤} {A = is-prop {𝓤} (◌＝◌ {𝓤} {X = 𝟘 {𝓤}} x y)} x
 

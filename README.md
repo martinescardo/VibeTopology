@@ -3,8 +3,8 @@
 A translation of TypeTopology into AnTT, made mechanically from Agda's
 elaborated syntax by the translator `agda2antt`, and checked by AnTT. It
 holds the modules under `MLTT` and those of `source/TypeTopology`,
-`source/Ordinals`, `source/Groups`, `source/Factorial` and `source/Fin`,
-with everything they use.
+`source/Ordinals`, `source/Groups`, `source/Factorial`, `source/Fin` and
+`source/Various`, with everything they use.
 
 ## Contents
 
@@ -26,8 +26,8 @@ with everything they use.
     ones (below), and `retired/`, those that the translator has since
     learned to write itself;
   - `regen.sh`, which regenerates `source/` and `residue/` from scratch
-    in about an hour and a half, almost all of it Agda's type checking
-    of TypeTopology;
+    in about half an hour on a Mac mini with an Apple M6, with Agda
+    working on several modules at once;
   - `render-html.py`, which writes `html/` from `source/`, with AnTT's
     `antt tokens`, in a few minutes, and `FIXITIES.tsv`, the fixities
     of TypeTopology's operators, which it uses for brackets, and
@@ -61,8 +61,10 @@ TypeTopology binds to Agda's built-in notions (below).
 
 Translated from TypeTopology version 949fc5d5, from the modules of
 `MLTT`, of `source/TypeTopology`, `source/Ordinals`, `source/Groups`,
-`source/Factorial` and `source/Fin` listed in `translation/ROOTS`. The
-first two were complete on 2026-12-20, and the others on 2026-12-21.
+`source/Factorial`, `source/Fin` and `source/Various` listed in
+`translation/ROOTS`. The first two were complete on 2026-12-20, and the
+next four on 2026-12-21, when `source/Various` was added with all but 64
+of its declarations.
 
 | | declared | admitted | refused | holes | blocked |
 |---|---|---|---|---|---|
@@ -72,12 +74,23 @@ first two were complete on 2026-12-20, and the others on 2026-12-21.
 | the modules of `source/Groups` | 1,638 | 1,638 | 0 | 0 | 0 |
 | the modules of `source/Factorial` | 171 | 171 | 0 | 0 | 0 |
 | the modules of `source/Fin` | 502 | 502 | 0 | 0 | 0 |
-| what they use from elsewhere | 4,748 | 4,748 | 0 | 0 | 0 |
+| the modules of `source/Various` | 1,369 | 1,305 | 7 | 1 | 56 |
+| what they use from elsewhere | 4,746 | 4,746 | 0 | 0 | 0 |
 | the built-in types | 5 | 5 | 0 | 0 | 0 |
-| all | 18,212 | 18,212 | 0 | 0 | 0 |
+| all | 19,579 | 19,515 | 7 | 1 | 56 |
 
-Every declaration of the translation is admitted, and `source/` holds
-all 18,212 of them, in 557 modules.
+`source/` holds the 19,515 declarations that AnTT admits, in 587
+modules. The 64 others belong to two parts of `source/Various`:
+
+- the section on formulas of `Various.RootsOfBooleanFunctions`, 61
+  declarations. Its data type `E` is nested: the constructor `𝕗` takes a
+  vector of formulas, where AnTT asks a constructor to mention the type
+  directly. The rest of the module is translated, including the theorem
+  that `ε` gives the infimum of the roots;
+- `global-invariance-under-≃-false` of `Various.LawvereFPT`, with its
+  two where-functions. Its hypothesis takes an argument that is itself a
+  function of universes, for which AnTT, whose levels are quantified at
+  the head of a signature, has no type.
 
 A declaration is refused when AnTT rejects it, it has a hole where the
 translator found nothing to write, and it is blocked when it uses a
@@ -242,7 +255,17 @@ abstract. The patched modules check with Agda 2.8.0.
 
 The translator is `agda2antt`, built from AnTT at the version that
 `translator/README.md` names with the patch in `translator/` applied,
-and the checker is AnTT's `antt` at that version. Agda is version 2.8.0.
+and the checker is AnTT's `antt` at that version. Agda is version 2.8.0,
+the one that AnTT's documentation names.
+
+Agda 2.9.0 runs the translator as well. It type-checks the modules
+translated here together with those of UF in 70 seconds where 2.8.0
+takes 157, and in 34 with its option `-j8`. The translation made with it
+was compared with this one for all the modules in `translation/ROOTS`
+but `TypeTopology.CompactTotallySeparatedTypesArticle`, and has the same
+declarations except for 16 coercion instances, such as
+`canonical-map-Ordinalᵀ-Ordinal`, which 2.9.0 unfolds where they are
+used. The library is made with 2.8.0, which keeps them by name.
 
 To check the library:
 

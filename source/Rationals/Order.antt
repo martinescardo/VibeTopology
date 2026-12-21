@@ -344,3 +344,7 @@ abbrev pub ℚ-no-least-element : (q : ℚ) → Sigma {0, 0} ℚ (λ p. (Strict-
 abbrev pub ℚ<-irrefl : (p : ℚ) → ¬◌ {0} ((Strict-Order-ℚ-ℚ).◌<◌ p p)
 ℚ<-irrefl r = λ l. ℤ-equal-not-less-than (◌*◌ (r).pr₁.pr₁ (pos (succ (r).pr₁.pr₂))) l
 
+-- @generated 1/2<1
+abbrev pub 1/2<1 : (Strict-Order-ℚ-ℚ).◌<◌ 1/2 1ℚ
+1/2<1 = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (1/2).pr₁.pr₁ (pos (succ (1ℚ).pr₁.pr₂)))) (pos zero)} }
+
