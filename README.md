@@ -57,7 +57,7 @@ TypeTopology binds to Agda's built-in notions (below).
 
 ## Where it stands
 
-Translated from TypeTopology version 949fc5d5 on 2026-12-21, from the
+Translated from TypeTopology version 949fc5d5 on 2026-12-20, from the
 modules of `MLTT` and of `source/TypeTopology` listed in
 `translation/ROOTS`.
 

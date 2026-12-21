@@ -1,9 +1,20 @@
 # Difficulties and decisions
 
 The main difficulties met in translating TypeTopology into AnTT, and the
-decisions taken along the way, with who took each. Martin Escardo
+decisions taken along the way, with who took each, after the time the
+translation took. Martin Escardo
 directed the work and Claude carried it out. The full account is
 `how-it-was-done.md`.
+
+## How long it took
+
+`source/TypeTopology`, with everything it uses, was translated in one
+continuous session of Claude Code: 35½ hours from Martin's first
+question, on 19 December at 10:21 GMT, to the last declaration, on 20
+December at 21:53. Of these, 8 hours were a pause overnight, which
+leaves about 27½ hours of work, including Martin's pauses during the day
+and the runs of Agda and of the full tests. The MLTT modules took the
+first 9 hours. The estimate given at the start foresaw a few months.
 
 ## Difficulties
 

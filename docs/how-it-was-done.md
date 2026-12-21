@@ -1,7 +1,7 @@
 # How the translation was done
 
 VibeTopology is a translation of TypeTopology into AnTT, the proof
-assistant of Anthropic's Rattle project. Between 19 and 21 December
+assistant of Anthropic's Rattle project. Between 19 and 20 December
 2026 it reached all of `source/TypeTopology` together with everything
 those modules use: 10,034 declarations in 336 modules, every one of
 them checked by AnTT. The work was done by Claude, Anthropic's model,
@@ -13,7 +13,8 @@ this account, and Martin steered.
 
 We first describe the setting: the two systems, the translator that
 connects them, and the rules that the work kept to. We then follow the
-course of the work day by day, with the figures after each stage.
+course of the work day by day, with the figures after each stage and
+the time it took.
 Next comes what the translation needed: the changes to TypeTopology,
 the configuration, the changes to the translator, and the hand
 repairs. We then turn to the ups and downs, including the mistakes
@@ -141,8 +142,8 @@ The day went into the translator: pairs matched under constructors,
 functions that call each other, where-helpers that call the function
 they belong to, dotted arguments, levels, literals and module copies.
 Three hand repairs were written, `mult-commutativity`, `recurs` and
-`𝔻-sequence-unfolds`, then a fourth, `id-is-vv-equiv`. In the evening
-the closure stood at 10,998 admitted of 11,362.
+`𝔻-sequence-unfolds`, then a fourth, `id-is-vv-equiv`. By the middle of
+the afternoon the closure stood at 10,998 admitted of 11,362.
 
 The largest obstacle left was `Ordinals.InductiveRecursiveCodesInterpretations`,
 whose codes for ordinals are defined by induction-recursion, `E`
@@ -157,13 +158,14 @@ the family being declared, `tuple.rs` turns functions defined by
 recursion together, where the type of one names another, into one
 function into a Σ type, the usual way of writing a small
 induction-recursion in type theory, and an extension of `omega.rs`
-replaces a data type's parameter in `𝓤ω` by its instances. By night
-the closure stood at 11,380 admitted of 11,388, and Martin chose to
-install it: 10,025 declarations went into VibeTopology. The eight left
+replaces a data type's parameter in `𝓤ω` by its instances. By five in
+the afternoon the closure stood at 11,380 admitted of 11,388, and
+Martin chose to install it: 10,025 declarations went into VibeTopology.
+The eight left
 were the three records in `𝓤ω` and five declarations that use them
 whole.
 
-### 20 and 21 December: Ordinals and Groups, and the last eight
+### 20 December, evening: Ordinals and Groups, and the last eight
 
 Martin then asked for `source/Ordinals` and `source/Groups`, in that
 order. Their closure first gave 10,709 admitted declarations of 12,117.
@@ -203,16 +205,42 @@ measured in the test runs:
 
 | when | declarations | admitted | what made the difference |
 |---|---|---|---|
-| 20 Dec, morning | 11,243 | 10,171 | the translator of the MLTT and UF stages |
-| 20 Dec, evening | 11,362 | 10,998 | pairs, mutual recursion, helpers, levels |
-| 20 Dec, night | 11,386 | 11,352 | the inductive-recursive codes as an indexed family |
-| 20 Dec, night | 11,388 | 11,380 | types read by computation, recursive calls at other values |
-| 21 Dec | 11,389 | 11,389 | names and partial definitions of records in `𝓤ω` |
+| 20 Dec, 11:29 | 11,243 | 10,171 | the translator of the MLTT and UF stages |
+| 20 Dec, 15:37 | 11,362 | 10,998 | pairs, mutual recursion, helpers, levels |
+| 20 Dec, 16:26 | 11,386 | 11,352 | the inductive-recursive codes as an indexed family |
+| 20 Dec, 16:54 | 11,388 | 11,380 | types read by computation, recursive calls at other values |
+| 20 Dec, 21:53 | 11,389 | 11,389 | names and partial definitions of records in `𝓤ω` |
 
 The library in VibeTopology holds the same declarations after pruning
 and without the test runs' scaffolding: 514 from the MLTT modules,
 4,386 from the modules of `source/TypeTopology`, 5,129 that these use
 from elsewhere, and 5 built-in types.
+
+### How long it took
+
+The work was done in one continuous session of Claude Code, on a
+MacBook Air with an Apple M4. The times are those of the session's
+record, in GMT.
+
+| when | what |
+|---|---|
+| 19 Dec, 10:21 | Martin asks how difficult the translation would be |
+| 19 Dec, 11:11 | the translation of the MLTT modules begins |
+| 19 Dec, 20:14 | the MLTT modules and what they use, 660 of 660 admitted |
+| 20 Dec, 00:31 to 08:30 | a pause overnight |
+| 20 Dec, 11:29 | the first measurement of the closure of `source/TypeTopology` |
+| 20 Dec, 17:51 | the first installation, 10,025 declarations |
+| 20 Dec, 18:00 to 21:30 | `source/Ordinals` and `source/Groups` begun |
+| 20 Dec, 21:53 | the closure of `source/TypeTopology`, 11,389 of 11,389 admitted |
+| 20 Dec, 22:18 | the library regenerated and installed, 10,034 declarations |
+| 20 Dec, 22:55 to 23:58 | the repository, this account and the html rendering |
+
+So `source/TypeTopology` with everything it uses was translated in 35½
+hours from the first question, of which 8 hours were the pause
+overnight, about 27½ hours of work. The working hours include Martin's
+pauses during the day and the time taken by Agda and by the full test
+runs after each change. The estimate given at the start foresaw a few
+months.
 
 ## What the translation needed
 
@@ -357,12 +385,12 @@ no part in the library as it stands.
 Martin asked for Claude's mistakes to be recorded as part of the
 history, and the last section of `log.md` lists them with their dates,
 what each cost and how it was put right. The most serious came on the
-night of 20 December: in regenerating the patch of translator changes,
+evening of 20 December: in regenerating the patch of translator changes,
 Claude ran a recursive deletion in a scratch folder through a symbolic
 link that led to the translator's source, and deleted it, with all the
 changes of the previous two days, and then overwrote the patch with an
 empty one. With Martin's permission the source was restored from the
-computer's Time Machine snapshot of half an hour earlier, and the
+computer's Time Machine snapshot of a few minutes earlier, and the
 translator built from it was identical, byte for byte, to the one built
 before the deletion, so nothing was lost. Other mistakes were of
 measurement: totals doubled by counting a summary table's rows twice,

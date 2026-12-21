@@ -1,7 +1,7 @@
 # Highlights
 
-The important steps of the translation of TypeTopology into AnTT, 19 to
-21 December 2026. The full account is `how-it-was-done.md`.
+The important steps of the translation of TypeTopology into AnTT, 19 and
+20 December 2026. The full account is `how-it-was-done.md`.
 
 1. **Built-in types.** TypeTopology binds Agda's built-in notions to
    its own `ℕ`, `Bool`, `List`, `Maybe` and `ℤ`, and the translator's
@@ -54,5 +54,9 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
     over levels too: 11,389 of 11,389 admitted, and the library of
     10,034 declarations in 336 modules installed, all admitted, on 8
     hand repairs.
-14. **The repository.** VibeTopology was put in a private GitHub
+14. **The time taken.** `source/TypeTopology` with everything it uses
+    was translated in about 27½ hours of work, over 35½ hours from the
+    first question on 19 December at 10:21 to the last declaration on
+    20 December at 21:53.
+15. **The repository.** VibeTopology was put in a private GitHub
     repository, with the translator changes and this documentation.

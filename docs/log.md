@@ -275,7 +275,7 @@ such a declaration.
   they still need the generated signature line of the block's key
   function, so they are not yet applied (see My mistakes).
 
-## 2026-12-21: source/TypeTopology complete
+## 2026-12-20, late evening: source/TypeTopology complete
 
 - omega.rs, two additions, which complete the closure of
   source/TypeTopology: ttir12 admits all 11,389 declarations
@@ -316,7 +316,7 @@ such a declaration.
   README updated: the table, the paragraph on 𝓤ω, and the repair of
   `recurs`, retired since generalize.rs, taken off the list.
 
-## 2026-12-21: the private repository
+## 2026-12-20, night: the private repository
 
 - At Martin's request, ~/claude/VibeTopology became a git repository and
   was pushed as the private GitHub repository martinescardo/VibeTopology
@@ -328,6 +328,38 @@ such a declaration.
   both and describes the tools by the repository's own files. Martin
   left the choices to me: the repository is VibeTopology itself, AnTT
   is not included, and the account was pushed for him to revise there.
+- At Martin's request, how-it-was-done.md gained a section "How close
+  the translation is to TypeTopology": where it differs (𝓤ω families,
+  the two patches, the hand repairs, the shape of helpers), how it was
+  checked (main kernel only; the proved kernel's recheck needs AnTT's
+  cache, which needs Linux; AnTT has no K or UIP) and what it leaves
+  out. Pushed as d61130f, with docs/log.md brought up to date.
+- At Martin's request, docs/highlights.md: the important steps of the
+  translation in fourteen short items, linked from the README. Pushed
+  as 59ce06b.
+- At Martin's request, an html rendering of the library, following
+  TypeTopology's (Agda --html, assets/Agda.css, admin-utilities/
+  agda-html.py): translation/render-html.py turns `antt tokens` (kinds and
+  definition sites of every token) into one page per module in html/,
+  with every name linked. Shown as TypeTopology writes its code, by
+  markup that the stylesheet hides or shows: universes without dots,
+  (X : 𝓤), 𝓤⁺, 𝓤₀ (Martin: "don't show the upperscript dots"); operators
+  infix where their explicit parameters are their placeholders; brackets
+  left out by application and by TypeTopology's fixities, per declaring
+  module (translation/FIXITIES.tsv, 392 declarations, 44 operator names
+  with differing fixities across modules); pairs (a , b); implicit
+  arguments and unused implicit binders hidden. Checked on all 335
+  pages: well nested, and each holds exactly the characters of its
+  module (256 in another order, where operators are shown infix).
+  80 MB, 4.2 MB compressed. Pushed as f4183b4.
+- At Martin's request, the time the translation took, from the
+  session's record: 19 Dec 10:21 to 20 Dec 21:53 GMT, 35½ hours, less 8
+  hours overnight, about 27½ hours of work; MLTT complete at 19 Dec
+  20:14. Added to how-it-was-done.md (a table of times), to
+  highlights.md and to difficulties-and-decisions.md.
+- At Martin's request, docs/difficulties-and-decisions.md: nine
+  difficulties, and the decisions taken by Martin (eight) and by me
+  (eight). Linked from the README.
 
 ## My mistakes
 
@@ -390,9 +422,18 @@ are listed only where the mistake was mine rather than the code's.
   From now on the patch is made by a plain diff against `b`, with
   nothing copied or deleted, and I check what a path resolves to
   before any recursive deletion.
-- 2026-12-21. In summarizing the completion of source/TypeTopology for
+- 2026-12-20. In summarizing the completion of source/TypeTopology for
   Martin I said that the library rests on 6 hand repairs. It rests on
   8: five in MLTT (`remove-length`, the three `filter-member` lemmas,
   `nth-is-surjection`), `mult-commutativity`, `𝔻-sequence-unfolds` and
   `id-is-vv-equiv`. Found when counting the files for the account of
   the translation, and corrected there and to Martin.
+- 2026-12-20. I dated the completion of source/TypeTopology, and
+  everything after it, 21 December, and described the afternoon's
+  stages as "evening" and "night". All of it happened on 20 December:
+  11,380 at 16:54, the first installation at 17:51, the deletion at
+  21:29 (the snapshot was 6 minutes older, not half an hour), 11,389 at
+  21:53. I had been counting days by the length of the work rather than
+  reading the clock. Found when Martin asked how long the translation
+  took and I read the session's timestamps; corrected in every document,
+  in this log and in memory.

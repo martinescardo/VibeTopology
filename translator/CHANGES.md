@@ -3,7 +3,7 @@
 Every change made to the translator `agda2antt` for this translation, in
 the order in which the changes were made, from TypeTopology's MLTT
 modules on 2026-12-19 to the last declarations of `source/TypeTopology`
-on 2026-12-21. `agda2antt-changes.patch` holds them as a patch, and the
+on 2026-12-20. `agda2antt-changes.patch` holds them as a patch, and the
 translator's own tests, 176 of them, pass with them.
 
 - A hypothesis in Setω, such as `fe : FunExt`, is replaced by one
