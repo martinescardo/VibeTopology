@@ -1,10 +1,9 @@
 # Difficulties and decisions
 
-The main difficulties met in translating TypeTopology into AnTT, and the
-decisions taken along the way, with who took each, after the time the
-translation took. Martin Escardo
-directed the work and Claude carried it out. The full account is
-`how-it-was-done.md`.
+How long the translation of TypeTopology into AnTT took, the main
+difficulties met, and the decisions taken along the way, with who took
+each. Martin Escardo directed the work and Claude carried it out. The
+full account is `how-it-was-done.md`.
 
 ## How long it took
 
