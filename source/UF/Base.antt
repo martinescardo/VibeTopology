@@ -216,3 +216,23 @@ NatΠ X A B f g x = f x (g x)
 abbrev pub transport₃ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (A : X → Y → Z → ◌̇ {𝓣}) → {x : X} → {x' : X} → {y : Y} → {y' : Y} → {z : Z} → {z' : Z} → (x'' : ◌＝◌ {𝓤} {X = X} x x') → (x''' : ◌＝◌ {𝓥} {X = Y} y y') → (x'''' : ◌＝◌ {𝓦} {X = Z} z z') → (x''''' : A x y z) → A x' y' z'
 transport₃ {X = X} {Y = Y} {Z = Z} A {x = x} {y = y} {z = z} refl refl refl = λ x'. x'
 
+-- @generated fromto-Σ-＝-split
+abbrev pub fromto-Σ-＝-split {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (pr₁ : X) → (pr₂ : A pr₁) → (pr₁' : ◌＝◌ {𝓤} {X = X} (σ).pr₁ pr₁) → (pr₂' : ◌＝◌ {𝓥} {X = A pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (σ).pr₁} {y = pr₁} pr₁' (σ).pr₂) pr₂) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X} (σ).pr₁ pr₁} (λ p. ◌＝◌ {𝓥} {X = A pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (σ).pr₁} {y = pr₁} p (σ).pr₂) pr₂)} (from-Σ-＝ {𝓤, 𝓥} {X = X} {Y = A} {σ = σ} {τ = record { pr₁ = pr₁ ; pr₂ = pr₂ }} (to-Σ-＝ {𝓤, 𝓥} {X = X} {A = A} {σ = σ} {τ = record { pr₁ = pr₁ ; pr₂ = pr₂ }} record { pr₁ = pr₁' ; pr₂ = pr₂' })) record { pr₁ = pr₁' ; pr₂ = pr₂' }
+fromto-Σ-＝-split {X = X} A σ _ _ refl refl = let r = transport {𝓤, 𝓥} {X = X} A {x = (σ).pr₁} {y = (σ).pr₁} (refl {x = (σ).pr₁}) (σ).pr₂ in refl {x = from-Σ-＝ {𝓤, 𝓥} {X = X} {Y = A} {σ = σ} {τ = record { pr₁ = (σ).pr₁ ; pr₂ = r }} (to-Σ-＝ {𝓤, 𝓥} {X = X} {A = A} {σ = σ} {τ = record { pr₁ = (σ).pr₁ ; pr₂ = r }} record { pr₁ = refl {x = (σ).pr₁} ; pr₂ = refl {x = r} })}
+
+-- @generated fromto-Σ-＝
+abbrev pub fromto-Σ-＝ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (τ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (w : Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (σ).pr₁ (τ).pr₁) (λ p. ◌＝◌ {𝓥} {X = A (τ).pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (σ).pr₁} {y = (τ).pr₁} p (σ).pr₂) (τ).pr₂)) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X} (σ).pr₁ (τ).pr₁} (λ p. ◌＝◌ {𝓥} {X = A (τ).pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (σ).pr₁} {y = (τ).pr₁} p (σ).pr₂) (τ).pr₂)} (from-Σ-＝ {𝓤, 𝓥} {X = X} {Y = A} {σ = σ} {τ = τ} (to-Σ-＝ {𝓤, 𝓥} {X = X} {A = A} {σ = σ} {τ = τ} w)) w
+fromto-Σ-＝ {X = X} A σ τ w = fromto-Σ-＝-split {𝓤, 𝓥} {X = X} A σ (τ).pr₁ (τ).pr₂ (w).pr₁ (w).pr₂
+
+-- @generated homotopies-are-natural''
+abbrev pub homotopies-are-natural'' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (f : X → A) → (g : X → A) → (H : ◌∼◌ {𝓤, 𝓥} X (λ x. A) f g) → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = ◌＝◌ {𝓥} {X = A} (g x) (g y)} (◌∙◌ {𝓥} {X = A} {x = g x} {y = f y} {z = g y} (◌∙◌ {𝓥} {X = A} {x = g x} {y = f x} {z = f y} (◌⁻¹ {𝓥} {X = A} {x = f x} {y = g x} (H x)) (ap {𝓤, 𝓥} {X = X} {Y = A} f {x = x} {x' = y} p)) (H y)) (ap {𝓤, 𝓥} {X = X} {Y = A} g {x = x} {x' = y} p)
+homotopies-are-natural'' {X = X} {A = A} f g H {x = x} refl = trans-sym {𝓥} {X = A} {x = f x} {y = g x} (H x)
+
+-- @generated forth-and-back-transport
+abbrev pub forth-and-back-transport {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → {a : A x} → ◌＝◌ {𝓥} {X = A x} (transport⁻¹ {𝓤, 𝓥} {X = X} A {x = x} {y = y} p (transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p a)) a
+forth-and-back-transport {X = X} A {x = x} refl {a = a} = refl {x = transport⁻¹ {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) a)}
+
+-- @generated transport-is-pre-comp
+abbrev pub transport-is-pre-comp {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {X' : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (p : ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X X') → (g : X → Y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = X' → Y} (transport {𝓤 + 1, 𝓤 ⊔ 𝓥} {X = Type 𝓤} (λ -'. -' → Y) {x = X} {y = X'} p g) (◌∘◌ {𝓤, 𝓤, 𝓥} {X = X'} {Y = X} {Z = λ x. Y} g (Idtofun {𝓤} {X = X'} {Y = X} (◌⁻¹ {𝓤 + 1} {X = Type 𝓤} {x = X} {y = X'} p)))
+transport-is-pre-comp {X = X} {Y = Y} refl g = refl {x = transport {𝓤 + 1, 𝓤 ⊔ 𝓥} {X = Type 𝓤} (λ -'. -' → Y) {x = X} {y = X} (refl {x = X}) g}
+

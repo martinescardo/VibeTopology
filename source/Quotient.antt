@@ -1,3 +1,4 @@
+pub mod Effectivity
 pub mod FromSetReplacement
 pub mod GivesPropTrunc
 pub mod GivesSetReplacement

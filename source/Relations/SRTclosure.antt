@@ -56,14 +56,14 @@ abbrev pub iteration-transitive' {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X �
 iteration-transitive' {X = X} B zero x _ z refl b = record { pr₁ = z ; pr₂ = record { pr₁ = b ; pr₂ = refl {x = z} } }
 iteration-transitive' {X = X} B (succ n) x y z r b' = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = iteration-transitive' {𝓤} {X = X} B n (r).pr₁ y z (r).pr₂.pr₂ b' } }
 
--- @generated γ
-abbrev pub γ {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (sym : symmetric {𝓤, 𝓤} {X = X} B) → (m : ℕ) → (x : X) → (y : X) → (z : X) → (b : B x z) → (c : iteration {𝓤} {X = X} B m z y) → (rec : iteration {𝓤} {X = X} B m y z) → iteration {𝓤} {X = X} B (succ m) y x
-γ {X = X} B sym m x y z b c rec = iteration-transitive' {𝓤} {X = X} B m y z x rec (sym x z b)
+-- @generated γ₁
+abbrev pub γ₁ {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (sym : symmetric {𝓤, 𝓤} {X = X} B) → (m : ℕ) → (x : X) → (y : X) → (z : X) → (b : B x z) → (c : iteration {𝓤} {X = X} B m z y) → (rec : iteration {𝓤} {X = X} B m y z) → iteration {𝓤} {X = X} B (succ m) y x
+γ₁ {X = X} B sym m x y z b c rec = iteration-transitive' {𝓤} {X = X} B m y z x rec (sym x z b)
 
 -- @generated iteration-symmetric
 abbrev pub iteration-symmetric {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (x : symmetric {𝓤, 𝓤} {X = X} B) → (m : ℕ) → symmetric {𝓤, 𝓤} {X = X} (iteration {𝓤} {X = X} B m)
 iteration-symmetric {X = X} B sym zero x _ refl = refl {x = x}
-iteration-symmetric {X = X} B sym (succ m) x y r = γ {𝓤} {X = X} B sym m x y (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ (iteration-symmetric {𝓤} {X = X} B sym m (r).pr₁ y (r).pr₂.pr₂)
+iteration-symmetric {X = X} B sym (succ m) x y r = γ₁ {𝓤} {X = X} B sym m x y (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ (iteration-symmetric {𝓤} {X = X} B sym m (r).pr₁ y (r).pr₂.pr₂)
 
 -- @generated rt-symmetric
 abbrev pub rt-symmetric {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (x : symmetric {𝓤, 𝓤} {X = X} B) → symmetric {𝓤, 𝓤} {X = X} (rt-closure {𝓤} {X = X} B)
@@ -129,4 +129,63 @@ srt-extension'' {X = X} A = rt-extension {𝓤} {X = X} (s-closure {𝓤, 𝓤} 
 -- @generated srt-extension
 abbrev pub srt-extension {𝓤} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → ◌⊑◌ {𝓤, 𝓤, 𝓤} {X = X} A (srt-closure {𝓤} {X = X} A)
 srt-extension {X = X} A x y = λ x'. srt-extension'' {𝓤} {X = X} A x y (inl x')
+
+-- @generated iteration-reflexive
+abbrev pub iteration-reflexive {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (x : X) → iteration {𝓤} {X = X} B zero x x
+iteration-reflexive {X = X} B x = refl {x = x}
+
+-- @generated γ
+abbrev pub γ {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (n : ℕ) → (x : X) → (z : X) → (y : X) → (b : B x y) → (t : X) → (b' : B y t) → (i : iteration {𝓤} {X = X} B n t z) → (rec : Sigma {𝓤, 𝓤} X (λ y'. ◌×'◌ {𝓤, 𝓤} (iteration {𝓤} {X = X} B n y y') (B y' z))) → Sigma {𝓤, 𝓤} X (λ u. ◌×'◌ {𝓤, 𝓤} (iteration {𝓤} {X = X} B (succ n) x u) (B u z))
+γ {X = X} B n x z y b t b' i rec = record { pr₁ = (rec).pr₁ ; pr₂ = record { pr₁ = record { pr₁ = y ; pr₂ = record { pr₁ = b ; pr₂ = (rec).pr₂.pr₁ } } ; pr₂ = (rec).pr₂.pr₂ } }
+
+-- @generated iteration-transitive'-converse-split
+abbrev pub iteration-transitive'-converse-split {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (n : ℕ) → (x : X) → (z : X) → (pr₁ : X) → (pr₁' : B x pr₁) → (pr₂ : iteration {𝓤} {X = X} B n pr₁ z) → Sigma {𝓤, 𝓤} X (λ y. ◌×'◌ {𝓤, 𝓤} (iteration {𝓤} {X = X} B n x y) (B y z))
+iteration-transitive'-converse-split {X = X} B zero x z _ b refl = record { pr₁ = x ; pr₂ = record { pr₁ = refl {x = x} ; pr₂ = b } }
+iteration-transitive'-converse-split {X = X} B (succ n) x z y b r = γ {𝓤} {X = X} B n x z y b (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ (iteration-transitive'-converse-split {𝓤} {X = X} B n y z (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂)
+
+-- @generated iteration-transitive'-converse
+abbrev pub iteration-transitive'-converse {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (n : ℕ) → (x : X) → (z : X) → (x' : iteration {𝓤} {X = X} B (succ n) x z) → Sigma {𝓤, 𝓤} X (λ y. ◌×'◌ {𝓤, 𝓤} (iteration {𝓤} {X = X} B n x y) (B y z))
+iteration-transitive'-converse {X = X} B n x z x7 = iteration-transitive'-converse-split {𝓤} {X = X} B n x z (x7).pr₁ (x7).pr₂.pr₁ (x7).pr₂.pr₂
+
+-- @generated γ₂
+abbrev pub γ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (R : X → X → ◌̇ {𝓥}) → (r : reflexive {𝓤, 𝓥} {X = X} R) → (t : transitive {𝓤, 𝓥} {X = X} R) → (B_included_in_R : ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} B R) → (x : X) → (y : X) → (n : ℕ) → (b : ◌^◌ {𝓤} {X = X} B n x y) → R x y
+γ₂ {X = X} B R r t B_included_in_R x _ zero refl = r x
+γ₂ {X = X} B R r t B_included_in_R x y (succ n) r'' = t x (r'').pr₁ y (B_included_in_R x (r'').pr₁ (r'').pr₂.pr₁) (γ₂ {𝓤, 𝓥} {X = X} B R r t B_included_in_R (r'').pr₁ y n (r'').pr₂.pr₂)
+
+-- @generated rt-induction
+abbrev pub rt-induction {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → (R : X → X → ◌̇ {𝓥}) → (x : reflexive {𝓤, 𝓥} {X = X} R) → (x' : transitive {𝓤, 𝓥} {X = X} R) → (x'' : ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} B R) → ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} (rt-closure {𝓤} {X = X} B) R
+rt-induction {X = X} B R r t B_included_in_R = λ x y patternInTele0. γ₂ {𝓤, 𝓥} {X = X} B R r t B_included_in_R x y (patternInTele0).pr₁ (patternInTele0).pr₂
+
+-- @generated rt-reflexive
+abbrev pub rt-reflexive {𝓤} : {X : ◌̇ {𝓤}} → (B : X → X → ◌̇ {𝓤}) → reflexive {𝓤, 𝓤} {X = X} (rt-closure {𝓤} {X = X} B)
+rt-reflexive {X = X} B x = record { pr₁ = zero ; pr₂ = refl {x = x} }
+
+-- @generated s-extension
+abbrev pub s-extension {𝓥 𝓤} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓥}) → ◌⊑◌ {𝓤, 𝓥, 𝓥} {X = X} A (s-closure {𝓥, 𝓤} {X = X} A)
+s-extension {X = X} A x y = inl
+
+-- @generated s-induction
+abbrev pub s-induction {𝓥 𝓤 𝓦} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓥}) → (R : X → X → ◌̇ {𝓦}) → (x : symmetric {𝓤, 𝓦} {X = X} R) → (x' : ◌⊑◌ {𝓤, 𝓥, 𝓦} {X = X} A R) → ◌⊑◌ {𝓤, 𝓥, 𝓦} {X = X} (s-closure {𝓥, 𝓤} {X = X} A) R
+s-induction {X = X} A R s A_included_in_R x y (inl a) = A_included_in_R x y a
+s-induction {X = X} A R s A_included_in_R x y (inr a) = s y x (A_included_in_R y x a)
+
+-- @generated srt-extension'
+abbrev pub srt-extension' {𝓤} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → ◌⊑◌ {𝓤, 𝓤, 𝓤} {X = X} A (s-closure {𝓤, 𝓤} {X = X} A)
+srt-extension' {X = X} A = λ x y. inl
+
+-- @generated δ
+abbrev pub δ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → (R : X → X → ◌̇ {𝓥}) → (s : symmetric {𝓤, 𝓥} {X = X} R) → (r : reflexive {𝓤, 𝓥} {X = X} R) → (t : transitive {𝓤, 𝓥} {X = X} R) → (A_included_in_R : ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} A R) → (x : X) → (y : X) → ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} (s-closure {𝓤, 𝓤} {X = X} A) R
+δ {X = X} A R s r t A_included_in_R x y = s-induction {𝓤, 𝓤, 𝓥} {X = X} A R s A_included_in_R
+
+-- @generated γ₃
+abbrev pub γ₃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → (R : X → X → ◌̇ {𝓥}) → (s : symmetric {𝓤, 𝓥} {X = X} R) → (r : reflexive {𝓤, 𝓥} {X = X} R) → (t : transitive {𝓤, 𝓥} {X = X} R) → (A_included_in_R : ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} A R) → (x : X) → (y : X) → (x' : srt-closure {𝓤} {X = X} A x y) → R x y
+γ₃ {X = X} A R s r t A_included_in_R x y = rt-induction {𝓤, 𝓥} {X = X} (s-closure {𝓤, 𝓤} {X = X} A) R r t (δ {𝓤, 𝓥} {X = X} A R s r t A_included_in_R x y) x y
+
+-- @generated srt-induction
+abbrev pub srt-induction {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → (R : X → X → ◌̇ {𝓥}) → (x : symmetric {𝓤, 𝓥} {X = X} R) → (x' : reflexive {𝓤, 𝓥} {X = X} R) → (x'' : transitive {𝓤, 𝓥} {X = X} R) → (x''' : ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} A R) → ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} (srt-closure {𝓤} {X = X} A) R
+srt-induction {X = X} A R s r t A_included_in_R x y = γ₃ {𝓤, 𝓥} {X = X} A R s r t A_included_in_R x y
+
+-- @generated srt-reflexive
+abbrev pub srt-reflexive {𝓤} : {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → reflexive {𝓤, 𝓤} {X = X} (srt-closure {𝓤} {X = X} A)
+srt-reflexive {X = X} A = λ x. record { pr₁ = zero ; pr₂ = refl {x = x} }
 

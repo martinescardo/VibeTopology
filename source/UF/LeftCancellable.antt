@@ -2,6 +2,8 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Pi use ◌∘◌
+from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use left-cancellable
 from VibeTopology.UF.Equiv use is-equiv
@@ -19,4 +21,16 @@ left-cancellable-reflects-is-prop {X = X} {Y = Y} f lc i x x' = lc x x' (i (f x)
 -- @generated is-equiv-lc
 abbrev pub is-equiv-lc {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f) → left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f
 is-equiv-lc {X = X} {Y = Y} f r = λ x x'. section-lc {𝓤, 𝓥} {X = X} {A = Y} f (r).pr₂ x x'
+
+-- @generated left-cancellable-closed-under-∘
+abbrev pub left-cancellable-closed-under-∘ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → (x : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f) → (x' : left-cancellable {𝓥, 𝓦} {X = Y} {Y = Z} g) → left-cancellable {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x''. Z} g f)
+left-cancellable-closed-under-∘ {X = X} {Y = Y} {Z = Z} f g lcf lcg x x' = λ x''. lcf x x' (lcg (f x) (f x') x'')
+
+-- @generated ◌↣◌
+abbrev pub ◌↣◌ {𝓤 𝓥} : (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+◌↣◌ X Y = Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (X → Y) (left-cancellable {𝓤, 𝓥} {X = X} {Y = Y})
+
+-- @generated ⌈◌⌉
+abbrev pub ⌈◌⌉ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : ◌↣◌ {𝓤, 𝓥} X Y) → (x' : X) → Y
+⌈◌⌉ {X = X} {Y = Y} r = (r).pr₁
 

@@ -181,11 +181,6 @@ delete-split {X = X} {n = (succ n)} {y = y} (Agda⋅Builtin⋅List.◌∷◌ x x
 abbrev pub delete {𝓤} : {X : ◌̇ {𝓤}} → (n : ℕ) → {y : X} → (patternInTele0 : Vector' {𝓤} X (succ n)) → (x : member {𝓤} {X = X} y (patternInTele0).pr₁) → Vector' {𝓤} X n
 delete {X = X} n {y = y} patternInTele0 x6 = delete-split {𝓤} {X = X} {n = n} {y = y} (patternInTele0).pr₁ (patternInTele0).pr₂ x6
 
--- @generated filter'
-abbrev pub filter' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x : (x : X) → ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (x' : List {𝓤} X) → List {𝓤 ⊔ 𝓥} (Sigma {𝓤, 𝓥} X A)
-filter' {X = X} A δ Agda⋅Builtin⋅List.[] = Agda⋅Builtin⋅List.[]
-filter' {X = X} A δ (Agda⋅Builtin⋅List.◌∷◌ x xs) = conditionally-prepend {𝓤, 𝓥} {X = X} A x (δ x) (filter' {𝓤, 𝓥} {X = X} A δ xs)
-
 -- @generated lists-with-members-are-non-empty
 abbrev pub lists-with-members-are-non-empty {𝓤} : {X : ◌̇ {𝓤}} → {y : X} → {xs : List {𝓤} X} → (x : member {𝓤} {X = X} y xs) → is-non-empty {𝓤} {X = X} xs
 lists-with-members-are-non-empty {X = X} {y = y} (in-head {xs = xs}) = record {  }
@@ -195,9 +190,10 @@ lists-with-members-are-non-empty {X = X} {y = y} (in-tail {y = y'} {xs = xs} m) 
 abbrev pub empty-list-has-no-members {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → ¬◌ {𝓤} (member {𝓤} {X = X} x Agda⋅Builtin⋅List.[])
 empty-list-has-no-members {X = X} x m = 𝟘-elim {0, 𝓤} {A = 𝟘 {0}} (lists-with-members-are-non-empty {𝓤} {X = X} {y = x} {xs = Agda⋅Builtin⋅List.[]} m)
 
--- @generated II₃
-abbrev pub II₃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (A_is_prop_valued : (x : X) → is-prop {𝓥} (A x)) → (x : X) → (xs : List {𝓤} X) → (y : X) → (xs' : List {𝓤} X) → (b : A y) → (a : A y) → member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (Agda⋅Builtin⋅List.◌∷◌ record { pr₁ = y ; pr₂ = b } (filter' {𝓤, 𝓥} {X = X} A δ xs'))
-II₃ {X = X} A δ A_is_prop_valued x xs y xs' b a = transport {𝓥, 𝓤 ⊔ 𝓥} {X = A y} (λ -''. member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (Agda⋅Builtin⋅List.◌∷◌ record { pr₁ = y ; pr₂ = -'' } (filter' {𝓤, 𝓥} {X = X} A δ xs'))) {x = a} {y = b} (A_is_prop_valued y a b) (in-head {x = record { pr₁ = y ; pr₂ = a }} {xs = filter' {𝓤, 𝓥} {X = X} A δ xs'})
+-- @generated filter'
+abbrev pub filter' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x : (x : X) → ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (x' : List {𝓤} X) → List {𝓤 ⊔ 𝓥} (Sigma {𝓤, 𝓥} X A)
+filter' {X = X} A δ Agda⋅Builtin⋅List.[] = Agda⋅Builtin⋅List.[]
+filter' {X = X} A δ (Agda⋅Builtin⋅List.◌∷◌ x xs) = conditionally-prepend {𝓤, 𝓥} {X = X} A x (δ x) (filter' {𝓤, 𝓥} {X = X} A δ xs)
 
 -- @generated filter'-member←
 -- OVERRIDE (hand-written: overrides/MLTT.List/filter'-member←.antt)
@@ -231,6 +227,10 @@ listed X = Sigma {𝓤, 𝓤} (List {𝓤} X) (λ xs. (x : X) → member {𝓤} 
 -- @generated detachable-subtype-of-listed-type-is-listed
 abbrev pub detachable-subtype-of-listed-type-is-listed {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x : (x : X) → is-decidable {𝓥} (A x)) → (x' : (x' : X) → is-prop {𝓥} (A x')) → (x'' : listed {𝓤} X) → listed {𝓤 ⊔ 𝓥} (Sigma {𝓤, 𝓥} X A)
 detachable-subtype-of-listed-type-is-listed {X = X} A δ A_is_prop_valued r = record { pr₁ = filter' {𝓤, 𝓥} {X = X} A δ (r).pr₁ ; pr₂ = γ {𝓤, 𝓥} {X = X} A δ A_is_prop_valued (r).pr₁ (r).pr₂ }
+
+-- @generated II₃
+abbrev pub II₃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (A_is_prop_valued : (x : X) → is-prop {𝓥} (A x)) → (x : X) → (xs : List {𝓤} X) → (y : X) → (xs' : List {𝓤} X) → (b : A y) → (a : A y) → member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (Agda⋅Builtin⋅List.◌∷◌ record { pr₁ = y ; pr₂ = b } (filter' {𝓤, 𝓥} {X = X} A δ xs'))
+II₃ {X = X} A δ A_is_prop_valued x xs y xs' b a = transport {𝓥, 𝓤 ⊔ 𝓥} {X = A y} (λ -''. member {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = y ; pr₂ = a } (Agda⋅Builtin⋅List.◌∷◌ record { pr₁ = y ; pr₂ = -'' } (filter' {𝓤, 𝓥} {X = X} A δ xs'))) {x = a} {y = b} (A_is_prop_valued y a b) (in-head {x = record { pr₁ = y ; pr₂ = a }} {xs = filter' {𝓤, 𝓥} {X = X} A δ xs'})
 
 -- @generated listed⁺
 abbrev pub listed⁺ {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}

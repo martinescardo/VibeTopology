@@ -7,6 +7,7 @@ from VibeTopology.MLTT.Id use ap
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
 from VibeTopology.MLTT.Negation use is-empty, ¬¬-stable, ¬¬◌
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Notation.General use ◌↔◌
 from VibeTopology.UF.DiscreteAndSeparated use is-¬¬-separated
 from VibeTopology.UF.FunExt use dfunext, funext
 from VibeTopology.UF.Hedberg use Id-collapsible, Id-collapsibles-are-sets, collapsible
@@ -39,4 +40,8 @@ abbrev pub ¬¬-separated-types-are-Id-collapsible {𝓤} : (x : funext {𝓤, 0
 -- @generated ¬¬-separated-types-are-sets
 abbrev pub ¬¬-separated-types-are-sets {𝓤} : (x : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x' : is-¬¬-separated {𝓤} X) → is-set {𝓤} X
 ¬¬-separated-types-are-sets fe X s x y = Id-collapsibles-are-sets {𝓤} X (¬¬-separated-types-are-Id-collapsible {𝓤} fe X s) x y
+
+-- @generated ¬¬-stable-↔
+abbrev pub ¬¬-stable-↔ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌↔◌ {𝓤, 𝓥} X Y) → (x' : ¬¬-stable {𝓤} X) → ¬¬-stable {𝓥} Y
+¬¬-stable-↔ X Y r σ = λ h. (r).pr₁ (σ (λ x. h (λ x'. x ((r).pr₂ x'))))
 

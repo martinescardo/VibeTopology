@@ -29,9 +29,17 @@ nth pt₀ pt₁ {X = X} [] i = 𝟘-elim {𝓤, 0} {A = Sigma {𝓤, 𝓤} X (λ
 nth pt₀ pt₁ {X = X} (◌∷◌ x xs) (inr _) = record { pr₁ = x ; pr₂ = (pt₀).∣◌∣ (member {𝓤} {X = X} x (◌∷◌ x xs)) (in-head {x = x} {xs = xs}) }
 nth pt₀ pt₁ {X = X} (◌∷◌ x xs) (inl n) = record { pr₁ = (nth {𝓤} pt₀ pt₁ {X = X} xs n).pr₁ ; pr₂ = PropositionalTruncation.∥∥-functor {𝓤, 𝓤} pt₀ pt₀ pt₁ {X = member {𝓤} {X = X} (nth {𝓤} pt₀ pt₁ {X = X} xs n).pr₁ xs} {Y = member {𝓤} {X = X} (nth {𝓤} pt₀ pt₁ {X = X} xs n).pr₁ (◌∷◌ x xs)} (in-tail {x = (nth {𝓤} pt₀ pt₁ {X = X} xs n).pr₁} {y = x} {xs = xs}) (nth {𝓤} pt₀ pt₁ {X = X} xs n).pr₂ }
 
+-- @generated is-surjection
+abbrev pub is-surjection {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X' : ◌̇ {𝓤₁}) → {Y : ◌̇ {𝓥}} → (x : X' → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
+is-surjection X pt X' {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X'} {Y = Y} x
+
 -- @generated ∣◌∣
 abbrev pub ∣◌∣ {𝓤 𝓤₁} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁}) → (X' : ◌̇ {𝓤₁}) → (x : X') → (pt).∥◌∥ X'
 ∣◌∣ X pt = (pt).∣◌∣
+
+-- @generated ◌∈image◌
+abbrev pub ◌∈image◌ {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X' : ◌̇ {𝓤₁}) → {Y : ◌̇ {𝓥}} → (x : Y) → (x' : X' → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
+◌∈image◌ X pt X' {Y = Y} x x' = UF⋅ImageAndSurjection.◌∈image◌ {𝓤₁, 𝓥} pt {X = X'} {Y = Y} x x'
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X' : ◌̇ {𝓤₁}) → (Y : X' → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
@@ -40,14 +48,6 @@ Exists X pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
 -- @generated ‡
 abbrev pub ‡ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → {y : X} → (x : X) → {xs : List {𝓤} X} → (μ : ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} y (◌∷◌ x xs))) → (p : member {𝓤} {X = X} y xs) → (x' : Sigma {0, 𝓤} (Fin (length {𝓤} {X = X} xs)) (λ i. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x'. ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} x' xs))} (nth {𝓤} pt₀ pt₁ {X = X} xs i) record { pr₁ = y ; pr₂ = ∣◌∣ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} y xs) p })) → Exists {𝓤, 0, 𝓤} X pt₀ (Fin (length {𝓤} {X = X} (◌∷◌ x xs))) (λ i. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x''. ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} x'' (◌∷◌ x xs)))} (nth {𝓤} pt₀ pt₁ {X = X} (◌∷◌ x xs) i) record { pr₁ = y ; pr₂ = μ })
 ‡ pt₀ pt₁ {X = X} {y = y} x {xs = xs} μ p r = (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ◌+◌ {0, 0} (Fin (length {𝓤} {X = X} xs)) (𝟙 {0})} (λ i. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x'. ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} x' (◌∷◌ x xs)))} (nth {𝓤} pt₀ pt₁ {X = X} (◌∷◌ x xs) i) record { pr₁ = y ; pr₂ = μ })) record { pr₁ = inl (r).pr₁ ; pr₂ = to-subtype-＝ {𝓤, 𝓤} {X = X} {A = λ x'. (pt₀).∥◌∥ (member {𝓤} {X = X} x' (◌∷◌ x xs))} {x = (nth {𝓤} pt₀ pt₁ {X = X} xs (r).pr₁).pr₁} {y = y} {a = PropositionalTruncation.∥∥-functor {𝓤, 𝓤} pt₀ pt₀ pt₁ {X = member {𝓤} {X = X} (nth {𝓤} pt₀ pt₁ {X = X} xs (r).pr₁).pr₁ xs} {Y = member {𝓤} {X = X} (nth {𝓤} pt₀ pt₁ {X = X} xs (r).pr₁).pr₁ (◌∷◌ x xs)} (in-tail {x = (nth {𝓤} pt₀ pt₁ {X = X} xs (r).pr₁).pr₁} {y = x} {xs = xs}) (nth {𝓤} pt₀ pt₁ {X = X} xs (r).pr₁).pr₂} {b = μ} (λ x'. (pt₀).∥∥-is-prop (member {𝓤} {X = X} x' (◌∷◌ x xs))) (from-Σ-＝ {𝓤, 𝓤} {X = X} {Y = λ x'. ∥◌∥ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} x' xs)} {σ = nth {𝓤} pt₀ pt₁ {X = X} xs (r).pr₁} {τ = record { pr₁ = y ; pr₂ = ∣◌∣ {𝓤, 𝓤} X pt₀ (member {𝓤} {X = X} y xs) p }} (r).pr₂).pr₁ }
-
--- @generated is-surjection
-abbrev pub is-surjection {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X' : ◌̇ {𝓤₁}) → {Y : ◌̇ {𝓥}} → (x : X' → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-is-surjection X pt X' {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X'} {Y = Y} x
-
--- @generated ◌∈image◌
-abbrev pub ◌∈image◌ {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X' : ◌̇ {𝓤₁}) → {Y : ◌̇ {𝓥}} → (x : Y) → (x' : X' → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌∈image◌ X pt X' {Y = Y} x x' = UF⋅ImageAndSurjection.◌∈image◌ {𝓤₁, 𝓥} pt {X = X'} {Y = Y} x x'
 
 -- @generated nth-is-surjection
 -- OVERRIDE (hand-written: overrides/MLTT.List-Properties.list-indexing/nth-is-surjection.antt)

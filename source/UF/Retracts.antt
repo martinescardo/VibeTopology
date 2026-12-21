@@ -14,7 +14,7 @@ from VibeTopology.MLTT.Two use ₀, ₁, 𝟚, 𝟚-cases
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use fiber, left-cancellable
-from VibeTopology.UF.Base use NatΣ, back-and-forth-transport, to-×-＝, to-Σ-＝, to-Σ-＝'
+from VibeTopology.UF.Base use NatΣ, ap-ap, ap-id-is-id', back-and-forth-transport, homotopies-are-natural'', to-×-＝, to-Σ-＝, to-Σ-＝', ∙assoc
 from VibeTopology.UF.Subsingletons use is-prop, is-singleton, subtypes-of-props-are-props', 𝟙-is-prop
 
 -- @generated is-section
@@ -50,7 +50,7 @@ abbrev pub retraction {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} �
 retraction {X = X} {Y = Y} r' = (r').pr₁
 
 -- @generated retract-condition
-abbrev pub retract-condition {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (ρ : retract◌of◌ {𝓤, 𝓥} X Y) → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (retraction {𝓤, 𝓥} {X = X} {Y = Y} ρ) (section {𝓤, 𝓥} {X = X} {Y = Y} ρ)) (id {𝓤} {X = X})
+abbrev pub retract-condition {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (ρ' : retract◌of◌ {𝓤, 𝓥} X Y) → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (retraction {𝓤, 𝓥} {X = X} {Y = Y} ρ') (section {𝓤, 𝓥} {X = X} {Y = Y} ρ')) (id {𝓤} {X = X})
 retract-condition X Y r' = (r').pr₂.pr₂
 
 -- @generated retract-of-singleton
@@ -97,12 +97,12 @@ abbrev pub +-retract-of-+' {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) �
 +-retract-of-+' X Y = record { pr₁ = g₂ {𝓤} {X = X} {Y = Y} ; pr₂ = record { pr₁ = f₂ {𝓤} {X = X} {Y = Y} ; pr₂ = gf {𝓤} {X = X} {Y = Y} } }
 
 -- @generated h
-abbrev pub h {𝓤 𝓥} : (X : ◌̇ {𝓤}) → {Y : ◌̇ {𝓥}} → (ρ : retract◌of◌ {𝓥, 𝓤} Y X) → (y : Y) → Sigma {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (retraction {𝓥, 𝓤} {X = Y} {Y = X} ρ x) y)
-h X {Y = Y} ρ y = record { pr₁ = section {𝓥, 𝓤} {X = Y} {Y = X} ρ y ; pr₂ = retract-condition {𝓥, 𝓤} Y X ρ y }
+abbrev pub h {𝓤 𝓥} : (X : ◌̇ {𝓤}) → {Y : ◌̇ {𝓥}} → (ρ' : retract◌of◌ {𝓥, 𝓤} Y X) → (y : Y) → Sigma {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (retraction {𝓥, 𝓤} {X = Y} {Y = X} ρ' x) y)
+h X {Y = Y} ρ' y = record { pr₁ = section {𝓥, 𝓤} {X = Y} {Y = X} ρ' y ; pr₂ = retract-condition {𝓥, 𝓤} Y X ρ' y }
 
 -- @generated retract-of-gives-retract-Of
 abbrev pub retract-of-gives-retract-Of {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : retract◌of◌ {𝓥, 𝓤} Y X) → retract◌Of◌ {𝓥, 𝓤} Y X
-retract-of-gives-retract-Of X Y ρ = record { pr₁ = retraction {𝓥, 𝓤} {X = Y} {Y = X} ρ ; pr₂ = h {𝓤, 𝓥} X {Y = Y} ρ }
+retract-of-gives-retract-Of X Y ρ' = record { pr₁ = retraction {𝓥, 𝓤} {X = Y} {Y = X} ρ' ; pr₂ = h {𝓤, 𝓥} X {Y = Y} ρ' }
 
 -- @generated has-section-closed-under-∼'
 abbrev pub has-section-closed-under-∼' {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (f' : X → Y) → (g' : X → Y) → (x : has-section {𝓤, 𝓥} {X = X} {Y = Y} f') → (x' : ◌∼◌ {𝓤, 𝓥} X (λ x'. Y) f' g') → has-section {𝓤, 𝓥} {X = X} {Y = Y} g'
@@ -117,24 +117,24 @@ abbrev pub ◌◁⟨◌⟩◌ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌
 ◌◁⟨◌⟩◌ X Y Z d e = retracts-compose {𝓦, 𝓥, 𝓤} Z Y X e d
 
 -- @generated S
-abbrev pub S {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (x : X) → (x' : A x) → B x
-S {X = X} A B ρ x = section {𝓥, 𝓦} {X = A x} {Y = B x} (ρ x)
+abbrev pub S {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ' : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (x : X) → (x' : A x) → B x
+S {X = X} A B ρ' x = section {𝓥, 𝓦} {X = A x} {Y = B x} (ρ' x)
 
 -- @generated R
-abbrev pub R {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (x : X) → (x' : B x) → A x
-R {X = X} A B ρ x = retraction {𝓥, 𝓦} {X = A x} {Y = B x} (ρ x)
+abbrev pub R {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ' : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (x : X) → (x' : B x) → A x
+R {X = X} A B ρ' x = retraction {𝓥, 𝓦} {X = A x} {Y = B x} (ρ' x)
 
 -- @generated RS
-abbrev pub RS {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (x : X) → (a : A x) → ◌＝◌ {𝓥} {X = A x} (R {𝓤, 𝓥, 𝓦} {X = X} A B ρ x (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ x a)) a
-RS {X = X} A B ρ x = retract-condition {𝓥, 𝓦} (A x) (B x) (ρ x)
+abbrev pub RS {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ' : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (x : X) → (a : A x) → ◌＝◌ {𝓥} {X = A x} (R {𝓤, 𝓥, 𝓦} {X = X} A B ρ' x (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ' x a)) a
+RS {X = X} A B ρ' x = retract-condition {𝓥, 𝓦} (A x) (B x) (ρ' x)
 
 -- @generated rs
-abbrev pub rs {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (NatΣ {𝓤, 𝓦, 𝓥} {X = X} {A = B} {B = A} (R {𝓤, 𝓥, 𝓦} {X = X} A B ρ) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ) σ)) σ
-rs {X = X} A B ρ r' = to-Σ-＝' {𝓤, 𝓥} X A (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ) record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ }).pr₁ {y = R {𝓤, 𝓥, 𝓦} {X = X} A B ρ (r').pr₁ (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ (r').pr₁ (r').pr₂)} {y' = (r').pr₂} (RS {𝓤, 𝓥, 𝓦} {X = X} A B ρ (r').pr₁ (r').pr₂)
+abbrev pub rs {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ρ' : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (NatΣ {𝓤, 𝓦, 𝓥} {X = X} {A = B} {B = A} (R {𝓤, 𝓥, 𝓦} {X = X} A B ρ') (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ') σ)) σ
+rs {X = X} A B ρ' r' = to-Σ-＝' {𝓤, 𝓥} X A (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ') record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ }).pr₁ {y = R {𝓤, 𝓥, 𝓦} {X = X} A B ρ' (r').pr₁ (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ' (r').pr₁ (r').pr₂)} {y' = (r').pr₂} (RS {𝓤, 𝓥, 𝓦} {X = X} A B ρ' (r').pr₁ (r').pr₂)
 
 -- @generated Σ-retract
 abbrev pub Σ-retract {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (x : (x : X) → retract◌of◌ {𝓥, 𝓦} (A x) (B x)) → retract◌of◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B)
-Σ-retract {X = X} A B ρ = record { pr₁ = NatΣ {𝓤, 𝓦, 𝓥} {X = X} {A = B} {B = A} (R {𝓤, 𝓥, 𝓦} {X = X} A B ρ) ; pr₂ = record { pr₁ = NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ) ; pr₂ = rs {𝓤, 𝓥, 𝓦} {X = X} A B ρ } }
+Σ-retract {X = X} A B ρ' = record { pr₁ = NatΣ {𝓤, 𝓦, 𝓥} {X = X} {A = B} {B = A} (R {𝓤, 𝓥, 𝓦} {X = X} A B ρ') ; pr₂ = record { pr₁ = NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} (S {𝓤, 𝓥, 𝓦} {X = X} A B ρ') ; pr₂ = rs {𝓤, 𝓥, 𝓦} {X = X} A B ρ' } }
 
 -- @generated γ₁
 abbrev pub γ₁ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → {A : ◌̇ {𝓦}} → {B : ◌̇ {𝓣}} → (r' : A → X) → (s' : X → A) → (rs' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r' (s' x)) (λ x. x)) → (R' : (x : X) → retract◌of◌ {𝓥, 𝓣} (Y x) B) → (x : X) → (x' : Y x) → B
@@ -213,7 +213,7 @@ abbrev pub retract-𝟙+𝟙-of-𝟚 : retract◌of◌ {0, 0} (◌+◌ {0, 0} (�
 retract-𝟙+𝟙-of-𝟚 = record { pr₁ = f₄ ; pr₂ = record { pr₁ = g₄ ; pr₂ = fg₃ } }
 
 -- @generated retraction-has-section
-abbrev pub retraction-has-section {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (ρ : retract◌of◌ {𝓤, 𝓥} X Y) → has-section {𝓥, 𝓤} {X = Y} {Y = X} (retraction {𝓤, 𝓥} {X = X} {Y = Y} ρ)
+abbrev pub retraction-has-section {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (ρ' : retract◌of◌ {𝓤, 𝓥} X Y) → has-section {𝓥, 𝓤} {X = Y} {Y = X} (retraction {𝓤, 𝓥} {X = X} {Y = Y} ρ')
 retraction-has-section X Y r' = (r').pr₂
 
 -- @generated p
@@ -309,4 +309,60 @@ fg {X = X} {Y = Y} {A = A} {B = B} r'' s' rs' t u tu r' = let r''' = g {𝓤, �
 -- @generated ×-retract
 abbrev pub ×-retract {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : ◌̇ {𝓦}) → (B : ◌̇ {𝓣}) → (x : retract◌of◌ {𝓤, 𝓦} X A) → (x' : retract◌of◌ {𝓥, 𝓣} Y B) → retract◌of◌ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} (◌×'◌ {𝓤, 𝓥} X Y) (◌×'◌ {𝓦, 𝓣} A B)
 ×-retract X Y A B r' r'' = record { pr₁ = f {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} {A = A} {B = B} (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂ (r'').pr₁ (r'').pr₂.pr₁ (r'').pr₂.pr₂ ; pr₂ = record { pr₁ = g {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} {A = A} {B = B} (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂ (r'').pr₁ (r'').pr₂.pr₁ (r'').pr₂.pr₂ ; pr₂ = fg {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} {A = A} {B = B} (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂ (r'').pr₁ (r'').pr₂.pr₁ (r'').pr₂.pr₂ } }
+
+-- @generated iii
+abbrev pub iii {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (r' : Y → X) → (rs' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r' (s' x)) (λ x. x)) → (x : X) → (x' : X) → (p' : ◌＝◌ {𝓤} {X = X} x x') → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (ap {𝓤, 𝓤} {X = X} {Y = X} (λ x''. r' (s' x'')) {x = x} {x' = x'} p')) (rs' x')) (ap {𝓤, 𝓤} {X = X} {Y = X} (λ x''. x'') {x = x} {x' = x'} p')
+iii {X = X} {Y = Y} s' r' rs' x x' p' = homotopies-are-natural'' {𝓤, 𝓤} {X = X} {A = X} (λ x''. r' (s' x'')) (λ x''. x'') rs' {x = x} {y = x'} p'
+
+-- @generated ii
+abbrev pub ii {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (r' : Y → X) → (rs' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r' (s' x)) (λ x. x)) → (x : X) → (x' : X) → (p' : ◌＝◌ {𝓤} {X = X} x x') → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p'))) (rs' x')) (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (ap {𝓤, 𝓤} {X = X} {Y = X} (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ x''. X} r' s') {x = x} {x' = x'} p')) (rs' x'))
+ii {X = X} {Y = Y} s' r' rs' x x' p' = ap {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = X} (r' (s' x)) (r' (s' x'))} {Y = ◌＝◌ {𝓤} {X = X} x x'} (λ -'. ◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) -') (rs' x')) {x = ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p')} {x' = ap {𝓤, 𝓤} {X = X} {Y = X} (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ x''. X} r' s') {x = x} {x' = x'} p'} (ap-ap {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = X} s' r' {x = x} {x' = x'} p')
+
+-- @generated i
+abbrev pub i {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (r' : Y → X) → (rs' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r' (s' x)) (λ x. x)) → (x : X) → (x' : X) → (p' : ◌＝◌ {𝓤} {X = X} x x') → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = x'} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (◌∙◌ {𝓤} {X = X} {x = r' (s' x)} {y = r' (s' x')} {z = x'} (ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p')) (rs' x'))) (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p'))) (rs' x'))
+i {X = X} {Y = Y} s' r' rs' x x' p' = let r'' = ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p') in ◌⁻¹ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} {x = ◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) r'') (rs' x')} {y = ◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = x'} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (◌∙◌ {𝓤} {X = X} {x = r' (s' x)} {y = r' (s' x')} {z = x'} r'' (rs' x'))} (∙assoc {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} {t = x'} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) r'' (rs' x'))
+
+-- @generated ρ
+abbrev pub ρ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (r' : Y → X) → (rs' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r' (s' x)) (λ x. x)) → (x : X) → (x' : X) → (x'' : ◌＝◌ {𝓥} {X = Y} (s' x) (s' x')) → ◌＝◌ {𝓤} {X = X} x x'
+ρ {X = X} {Y = Y} s' r' rs' x x' q = ◌＝⟨◌⟩◌ {𝓤} {X = X} x {y = r' (s' x)} {z = x'} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (r' (s' x)) {y = r' (s' x')} {z = x'} (ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} q) (◌＝⟨◌⟩◌ {𝓤} {X = X} (r' (s' x')) {y = x'} {z = x'} (rs' x') (refl {x = x'})))
+
+-- @generated ρap
+abbrev pub ρap {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (r' : Y → X) → (rs' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r' (s' x)) (λ x. x)) → (x : X) → (x' : X) → (p' : ◌＝◌ {𝓤} {X = X} x x') → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} (ρ {𝓤, 𝓥} {X = X} {Y = Y} s' r' rs' x x' (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p')) p'
+ρap {X = X} {Y = Y} s' r' rs' x x' p' = let r'' = ◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p'))) (rs' x') in ◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = x'} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (◌∙◌ {𝓤} {X = X} {x = r' (s' x)} {y = r' (s' x')} {z = x'} (ap {𝓥, 𝓤} {X = Y} {Y = X} r' {x = s' x} {x' = s' x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} p')) (rs' x'))) {y = r''} {z = p'} (i {𝓤, 𝓥} {X = X} {Y = Y} s' r' rs' x x' p') (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} r'' {y = ◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (ap {𝓤, 𝓤} {X = X} {Y = X} (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ x''. X} r' s') {x = x} {x' = x'} p')) (rs' x')} {z = p'} (ii {𝓤, 𝓥} {X = X} {Y = Y} s' r' rs' x x' p') (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x')} {z = x'} (◌∙◌ {𝓤} {X = X} {x = x} {y = r' (s' x)} {z = r' (s' x')} (◌⁻¹ {𝓤} {X = X} {x = r' (s' x)} {y = x} (rs' x)) (ap {𝓤, 𝓤} {X = X} {Y = X} (λ x''. r' (s' x'')) {x = x} {x' = x'} p')) (rs' x')) {y = ap {𝓤, 𝓤} {X = X} {Y = X} (λ x''. x'') {x = x} {x' = x'} p'} {z = p'} (iii {𝓤, 𝓥} {X = X} {Y = Y} s' r' rs' x x' p') (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} (ap {𝓤, 𝓤} {X = X} {Y = X} (λ x''. x'') {x = x} {x' = x'} p') {y = p'} {z = p'} (◌⁻¹ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} {x = p'} {y = ap {𝓤, 𝓤} {X = X} {Y = X} (λ x''. x'') {x = x} {x' = x'} p'} (ap-id-is-id' {𝓤} {X = X} {x = x} {y = x'} p')) (refl {x = p'}))))
+
+-- @generated ap-of-section-is-section
+abbrev pub ap-of-section-is-section {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (x : is-section {𝓤, 𝓥} {X = X} {Y = Y} s') → (x' : X) → (x'' : X) → is-section {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X} x' x''} {Y = ◌＝◌ {𝓥} {X = Y} (s' x') (s' x'')} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x'} {x' = x''})
+ap-of-section-is-section {X = X} {Y = Y} s' r' x x' = record { pr₁ = ρ {𝓤, 𝓥} {X = X} {Y = Y} s' (r').pr₁ (r').pr₂ x x' ; pr₂ = ρap {𝓤, 𝓥} {X = X} {Y = Y} s' (r').pr₁ (r').pr₂ x x' }
+
+-- @generated has-retraction
+abbrev pub has-retraction {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
+has-retraction {X = X} {Y = Y} = is-section {𝓤, 𝓥} {X = X} {Y = Y}
+
+-- @generated retraction-of
+abbrev pub retraction-of {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (r' : X → Y) → (x : has-retraction {𝓤, 𝓥} {X = X} {Y = Y} r') → (x' : Y) → X
+retraction-of {X = X} {Y = Y} s' r' = (r').pr₁
+
+-- @generated retraction-equation
+abbrev pub retraction-equation {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (h' : has-retraction {𝓤, 𝓥} {X = X} {Y = Y} s') → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (retraction-of {𝓤, 𝓥} {X = X} {Y = Y} s' h') s') (id {𝓤} {X = X})
+retraction-equation {X = X} {Y = Y} s' r' = (r').pr₂
+
+-- @generated ρ₁
+abbrev pub ρ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (s_sect : is-section {𝓤, 𝓥} {X = X} {Y = Y} s') → (x : X) → (x' : X) → (x'' : ◌＝◌ {𝓥} {X = Y} (s' x) (s' x')) → ◌＝◌ {𝓤} {X = X} x x'
+ρ₁ {X = X} {Y = Y} s' s_sect x x' = retraction-of {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X} x x'} {Y = ◌＝◌ {𝓥} {X = Y} (s' x) (s' x')} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'}) (ap-of-section-is-section {𝓤, 𝓥} {X = X} {Y = Y} s' s_sect x x')
+
+-- @generated η
+abbrev pub η {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (s_sect : is-section {𝓤, 𝓥} {X = X} {Y = Y} s') → (x : X) → (x' : X) → ◌∼◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x x') (λ x''. ◌＝◌ {𝓤} {X = X} x x') (◌∘◌ {𝓤, 𝓥, 𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'} {Y = ◌＝◌ {𝓥} {X = Y} (s' x) (s' x')} {Z = λ x''. ◌＝◌ {𝓤} {X = X} x x'} (ρ₁ {𝓤, 𝓥} {X = X} {Y = Y} s' s_sect x x') (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'})) (id {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x'})
+η {X = X} {Y = Y} s' s_sect x x' = retraction-equation {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X} x x'} {Y = ◌＝◌ {𝓥} {X = Y} (s' x) (s' x')} (ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'}) (ap-of-section-is-section {𝓤, 𝓥} {X = X} {Y = Y} s' s_sect x x')
+
+-- @generated ＝-retract
+abbrev pub ＝-retract {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s' : X → Y) → (x : is-section {𝓤, 𝓥} {X = X} {Y = Y} s') → (x' : X) → (x'' : X) → ◌◁◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x' x'') (◌＝◌ {𝓥} {X = Y} (s' x') (s' x''))
+＝-retract {X = X} {Y = Y} s' s_sect x x' = record { pr₁ = ρ₁ {𝓤, 𝓥} {X = X} {Y = Y} s' s_sect x x' ; pr₂ = record { pr₁ = ap {𝓤, 𝓥} {X = X} {Y = Y} s' {x = x} {x' = x'} ; pr₂ = η {𝓤, 𝓥} {X = X} {Y = Y} s' s_sect x x' } }
+
+-- @generated section-map
+abbrev pub section-map {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (r' : X → Y) → (x : has-section {𝓤, 𝓥} {X = X} {Y = Y} r') → (x' : Y) → X
+section-map {X = X} {Y = Y} r'' r' = (r').pr₁
+
+-- @generated section-equation
+abbrev pub section-equation {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (r' : X → Y) → (h' : has-section {𝓤, 𝓥} {X = X} {Y = Y} r') → ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} r' (section-map {𝓤, 𝓥} {X = X} {Y = Y} r' h')) (id {𝓥} {X = Y})
+section-equation {X = X} {Y = Y} r'' r' = (r').pr₂
 

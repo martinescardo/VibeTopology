@@ -227,6 +227,35 @@ The 76 modules of `source/Ordinals` then joined the roots, and the
 regenerated library, 15,569 declarations in 474 modules, every one of
 them admitted, went into VibeTopology.
 
+### 21 December: `source/Groups`, `source/Factorial` and `source/Fin`
+
+The closure of `source/Groups` needed five hand repairs and five
+changes to the translator. Two definitions given by copattern clauses
+with different patterns, `＝-is-equivariant` in `Groups.GroupActions`
+and `φ` in `Groups.Aut`, are repaired as one record value. In
+`Groups.ModularGroup`, the where-functions `lemma-η` and `lemma-θ`, and
+`hmap-η` and `hmap-θ`, call each other over the two kinds of edges, and
+the translator now writes each pair as a mutual block rather than taking
+one for a helper of the other. `twist-involute` recurses by size change,
+and its repair recurses on `S-edge` in a helper. In `EGroups.Reduction`
+the recursive call of `chain-lemma←` passes a variable that its helper
+binds after matching `refl`, beside the number that the recursion goes
+down on, and the translator now leaves that call to AnTT, which accepts
+it. `h-respects-≈[FA]` in `EGroups.Free` and `M-centrality` in
+`Iterative.Multisets` match `refl` where the recursion passes through,
+and both are repaired; the second also needed the translator to read the
+order of a repaired declaration from its text where Agda's order made a
+cycle of it. Last, `Definition-7-2` of `Groups.MoreGroupsArticle`, the
+article's name for the record of good free groups in `𝓤ω`, is now made
+two names over levels, as the record itself is. With these the closure
+of `source/Ordinals` and `source/Groups`, 12,126 declarations, was
+complete at 15:49.
+
+`source/Factorial` and `source/Fin` needed nothing new: the translator
+as it stood admitted all 1,725 declarations of their closure on its
+first run. The three were installed together, and the library grew to
+18,212 declarations in 557 modules, every one of them admitted.
+
 ### The figures
 
 The closure of `source/TypeTopology` with everything it uses, as
@@ -251,6 +280,11 @@ they use, in the same way:
 | 21 Dec, 08:27 | 12,114 | 11,980 | the hand repairs of the exponentiation of ordinals |
 | 21 Dec, 09:06 | 12,118 | 11,985 | a where-helper split where the type of its record computes |
 | 21 Dec, 10:00 | 12,119 | 12,025 | definitions in `𝓤ω` standing for their parts |
+| 21 Dec, 14:13 | 12,122 | 12,040 | the repair of `＝-is-equivariant` |
+| 21 Dec, 14:52 | 12,122 | 12,074 | mutual where-functions, the repair of `φ` |
+| 21 Dec, 14:59 | 12,126 | 12,101 | `chain-lemma←`, two more repairs |
+| 21 Dec, 15:18 | 12,126 | 12,124 | the repair of `M-centrality` and the order it needs |
+| 21 Dec, 15:49 | 12,126 | 12,126 | `Definition-7-2` made two names over levels |
 
 At 10:00 the closure of `Ordinals.index` was complete but for the record
 `good-freely-generated-group-exists` in `𝓤ω`, which only a module of
@@ -261,7 +295,9 @@ The library in VibeTopology holds the declarations of the roots and
 what they use, after pruning and without the test runs' scaffolding:
 514 from the MLTT modules, 4,384 from the modules of
 `source/TypeTopology`, 6,250 from the modules of `source/Ordinals`,
-4,416 that these use from elsewhere, and 5 built-in types.
+1,638 from those of `source/Groups`, 171 from those of
+`source/Factorial`, 502 from those of `source/Fin`, 4,748 that these use
+from elsewhere, and 5 built-in types.
 
 ### How long it took
 
@@ -285,6 +321,10 @@ record, in GMT.
 | 21 Dec, 00:33 to 07:14 | a pause overnight |
 | 21 Dec, 10:00 | the closure of `source/Ordinals` complete but for one record |
 | 21 Dec, 12:34 | the library regenerated with `source/Ordinals` and installed, 15,569 declarations |
+| 21 Dec, 12:58 | `source/Groups` resumed |
+| 21 Dec, 15:49 | the closure of `source/Ordinals` and `source/Groups` complete, 12,126 declarations |
+| 21 Dec, 16:18 | the closure of `source/Factorial` and `source/Fin` complete at the first run, 1,725 declarations |
+| 21 Dec, 17:15 | the library regenerated with the three and installed, 18,212 declarations |
 
 So `source/TypeTopology` with everything it uses was translated in 35½
 hours from the first question, of which 8 hours were the pause
@@ -297,6 +337,10 @@ months.
 December and 3¼ on 21 December, and its installation two more hours,
 most of them Agda's type checking of TypeTopology, which ran twice
 because the first list of roots named only `Ordinals.index`.
+
+`source/Groups` took about 3 hours, `source/Factorial` and `source/Fin`
+half an hour, and their installation, which ran while `source/Various`
+was begun, a little under 2 hours.
 
 ## What the translation needed
 
@@ -318,7 +362,7 @@ operator `¬◌`.
 
 ### Changes to the translator
 
-The translator grew by about 11,000 lines, to about 49,000, with nine new
+The translator grew by about 11,900 lines, to about 50,000, with nine new
 passes. `translator/CHANGES.md` describes each change with the
 TypeTopology declarations that called for it, in the order in which
 they were made. By theme:

@@ -71,3 +71,9 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
     `source/Ordinals` joined the library on 21 December: 15,569
     declarations in 474 modules, all admitted, with 28 files of hand
     repairs.
+18. **`source/Groups`, `source/Factorial` and `source/Fin` complete.**
+    Five more hand repairs, sibling where-functions written as mutual
+    blocks, and `Definition-7-2` made two names over levels completed
+    `source/Groups`; `source/Factorial` and `source/Fin` needed nothing
+    new. The library holds 18,212 declarations in 557 modules, all
+    admitted, with 33 files of hand repairs.

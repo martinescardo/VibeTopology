@@ -5,8 +5,10 @@ from VibeTopology.MLTT.Id use ap, transport, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
 from VibeTopology.MLTT.Pi use id, Π, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Base use happly
+from VibeTopology.UF.Equiv use qinveq, ◌≃◌
 from VibeTopology.UF.FunExt use dfunext, funext, funext-happly
 from VibeTopology.UF.Retracts use retract-of-prop, retract◌of◌
 from VibeTopology.UF.Sets use is-set
@@ -94,4 +96,24 @@ III X A X_is_set {x = x} {φ = φ} {φ' = φ'} p = transport {𝓤, 𝓤 ⊔ �
 -- @generated forest-＝
 abbrev pub forest-＝ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (x' : is-set {𝓤} X) → {x : X} → {φ : A x → 𝕎 {𝓤, 𝓥} X A} → {φ' : A x → 𝕎 {𝓤, 𝓥} X A} → (x'' : ◌＝◌ {𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (ssup x φ) (ssup x φ')) → ◌∼◌ {𝓥, 𝓤 ⊔ 𝓥} (A x) (λ x'''. 𝕎 {𝓤, 𝓥} X A) φ φ'
 forest-＝ X A X_is_set {x = x} {φ = φ} {φ' = φ'} p = happly {𝓥, 𝓤 ⊔ 𝓥} {X = A x} {A = λ x'. 𝕎 {𝓤, 𝓥} X A} {f = φ} {g = φ'} (III {𝓤, 𝓥} X A X_is_set {x = x} {φ = φ} {φ' = φ'} p)
+
+-- @generated from-to-W-＝-split
+abbrev pub from-to-W-＝-split {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → {x : X} → {φ : A x → 𝕎 {𝓤, 𝓥} X A} → {x' : X} → (φ' : A x' → 𝕎 {𝓤, 𝓥} X A) → (pr₁ : ◌＝◌ {𝓤} {X = X} x x') → (pr₂ : ◌＝◌ {𝓤 ⊔ 𝓥} {X = A x → 𝕎 {𝓤, 𝓥} X A} φ (◌∘◌ {𝓥, 𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = A x'} {Z = λ x''. 𝕎 {𝓤, 𝓥} X A} φ' (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x'} pr₁))) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤} {X = X} x x'} (λ p. ◌＝◌ {𝓤 ⊔ 𝓥} {X = A x → 𝕎 {𝓤, 𝓥} X A} φ (◌∘◌ {𝓥, 𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = A x'} {Z = λ x''. 𝕎 {𝓤, 𝓥} X A} φ' (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x'} p)))} (from-W-＝ {𝓤, 𝓥} X A x φ x' φ' (to-W-＝ {𝓤, 𝓥} X A x φ x' φ' record { pr₁ = pr₁ ; pr₂ = pr₂ })) record { pr₁ = pr₁ ; pr₂ = pr₂ }
+from-to-W-＝-split X A {x = x} {φ = φ} _ refl refl = refl {x = from-W-＝ {𝓤, 𝓥} X A x φ x φ (to-W-＝ {𝓤, 𝓥} X A x φ x φ record { pr₁ = refl {x = x} ; pr₂ = refl {x = ◌∘◌ {𝓥, 𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = A x} {Z = λ x'. 𝕎 {𝓤, 𝓥} X A} φ (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}))} })}
+
+-- @generated from-to-W-＝
+abbrev pub from-to-W-＝ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → {x : X} → {φ : A x → 𝕎 {𝓤, 𝓥} X A} → {x' : X} → (φ' : A x' → 𝕎 {𝓤, 𝓥} X A) → (σ : Sigma {𝓤, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤} {X = X} x x') (λ p. ◌＝◌ {𝓤 ⊔ 𝓥} {X = A x → 𝕎 {𝓤, 𝓥} X A} φ (◌∘◌ {𝓥, 𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = A x'} {Z = λ x''. 𝕎 {𝓤, 𝓥} X A} φ' (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x'} p)))) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤} {X = X} x x'} (λ p. ◌＝◌ {𝓤 ⊔ 𝓥} {X = A x → 𝕎 {𝓤, 𝓥} X A} φ (◌∘◌ {𝓥, 𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = A x'} {Z = λ x''. 𝕎 {𝓤, 𝓥} X A} φ' (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x'} p)))} (from-W-＝ {𝓤, 𝓥} X A x φ x' φ' (to-W-＝ {𝓤, 𝓥} X A x φ x' φ' σ)) σ
+from-to-W-＝ X A {x = x} {φ = φ} {x' = x'} φ' σ = from-to-W-＝-split {𝓤, 𝓥} X A {x = x} {φ = φ} {x' = x'} φ' (σ).pr₁ (σ).pr₂
+
+-- @generated W-decode-code
+abbrev pub W-decode-code {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (w : 𝕎 {𝓤, 𝓥} X A) → (t : 𝕎 {𝓤, 𝓥} X A) → (q : ◌＝◌ {𝓤 ⊔ 𝓥} {X = W {𝓤, 𝓥} X A} w t) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = W {𝓤, 𝓥} X A} w t} (W-decode {𝓤, 𝓥} X A w t (W-code {𝓤, 𝓥} X A w t q)) q
+W-decode-code X A (ssup x φ) _ refl = refl {x = W-decode {𝓤, 𝓥} X A (ssup x φ) (ssup x φ) (W-code {𝓤, 𝓥} X A (ssup x φ) (ssup x φ) (refl {x = ssup x φ}))}
+
+-- @generated to-from-W-＝
+abbrev pub to-from-W-＝ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → {x : X} → {φ : A x → 𝕎 {𝓤, 𝓥} X A} → {x' : X} → {φ' : A x' → 𝕎 {𝓤, 𝓥} X A} → (q : -Id {𝓤 ⊔ 𝓥} (𝕎 {𝓤, 𝓥} X A) (ssup x φ) (ssup x' φ')) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (ssup x φ) (ssup x' φ')} (to-W-＝ {𝓤, 𝓥} X A x φ x' φ' (from-W-＝ {𝓤, 𝓥} X A x φ x' φ' q)) q
+to-from-W-＝ X A {x = x} {φ = φ} {x' = x'} {φ' = φ'} = W-decode-code {𝓤, 𝓥} X A (ssup x φ) (ssup x' φ')
+
+-- @generated W-＝
+abbrev pub W-＝ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (x : X) → (φ : A x → 𝕎 {𝓤, 𝓥} X A) → (x' : X) → (φ' : A x' → 𝕎 {𝓤, 𝓥} X A) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (-Id {𝓤 ⊔ 𝓥} (𝕎 {𝓤, 𝓥} X A) (ssup x φ) (ssup x' φ')) (Sigma {𝓤, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤} {X = X} x x') (λ p. ◌＝◌ {𝓤 ⊔ 𝓥} {X = A x → 𝕎 {𝓤, 𝓥} X A} φ (◌∘◌ {𝓥, 𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = A x'} {Z = λ x''. 𝕎 {𝓤, 𝓥} X A} φ' (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x'} p))))
+W-＝ X A x φ x' φ' = qinveq {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = -Id {𝓤 ⊔ 𝓥} (𝕎 {𝓤, 𝓥} X A) (ssup x φ) (ssup x' φ')} {Y = Sigma {𝓤, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤} {X = X} x x') (λ p. ◌＝◌ {𝓤 ⊔ 𝓥} {X = A x → 𝕎 {𝓤, 𝓥} X A} φ (◌∘◌ {𝓥, 𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = A x'} {Z = λ x''. 𝕎 {𝓤, 𝓥} X A} φ' (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x'} p)))} (from-W-＝ {𝓤, 𝓥} X A x φ x' φ') record { pr₁ = to-W-＝ {𝓤, 𝓥} X A x φ x' φ' ; pr₂ = record { pr₁ = to-from-W-＝ {𝓤, 𝓥} X A {x = x} {φ = φ} {x' = x'} {φ' = φ'} ; pr₂ = from-to-W-＝ {𝓤, 𝓥} X A {x = x} {φ = φ} {x' = x'} φ' } }
 

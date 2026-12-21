@@ -2,30 +2,46 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+use VibeTopology.Fin.Bishop.finiteness
+from VibeTopology.Fin.Properties use Fin1-is-singleton
 from VibeTopology.Fin.Type' use Fin
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Plus-Type use inl, inr
+from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Negation use is-decidable, ¬◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.SpartanList use vec, vec', vec-≃
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.TypeTopology.CompactTypes use +-is-Compact, binary-Tychonoff, compact∙-types-are-closed-under-equiv, is-Compact, is-compact∙, 𝟙-is-Compact, 𝟙-is-compact∙
-from VibeTopology.UF.DiscreteAndSeparated use +-is-discrete, discrete-types-are-sets, is-discrete, 𝟘-is-discrete, 𝟙-is-discrete
-from VibeTopology.UF.FunExt use funext
+from VibeTopology.NotionsOfDecidability.Complemented use is-complemented
+from VibeTopology.TypeTopology.CompactTypes use +-is-Compact, Compact-closed-under-≃, Compact-pointed-gives-Compact∙, binary-Tychonoff, compact∙-types-are-closed-under-equiv, is-Compact, is-Compact∙, is-compact∙, is-Π-Compact, ×-is-Compact, Σ-Compact-types-are-Π-Compact, 𝟙-is-Compact, 𝟙-is-compact∙
+use VibeTopology.TypeTopology.CompactTypes.CompactTypesPT
+from VibeTopology.UF.ClassicalLogic use EM
+from VibeTopology.UF.DiscreteAndSeparated use +-is-discrete, being-discrete-is-prop, discrete-types-are-sets, is-discrete, lc-maps-reflect-discreteness, 𝟘-is-discrete, 𝟙-is-discrete
+from VibeTopology.UF.Equiv use equiv-to-singleton, equivs-are-lc, is-equiv, ≃-sym, ◌≃◌
+from VibeTopology.UF.EquivalenceExamples use singleton-≃, Σ-assoc
+from VibeTopology.UF.FunExt use Fun-Ext, FunExt, funext
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.Subsingletons use is-prop, is-singleton, propext, 𝟘-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use the-true-props-form-a-singleton-type
+from VibeTopology.UF.SubtypeClassifier use Ω, ◌holds
 
 -- @generated finite-product-compact∙
-abbrev pub finite-product-compact∙ {𝓤} : (n : ℕ) → (X : Fin n → ◌̇ {𝓤}) → (x : (i : Fin n) → is-compact∙ {𝓤} (X i)) → is-compact∙ {𝓤} (vec {𝓤} n X)
-finite-product-compact∙ zero X c = 𝟙-is-compact∙ {𝓤}
-finite-product-compact∙ (succ n) X c = binary-Tychonoff {𝓤, 𝓤} (X (inr record {  })) (vec {𝓤} n (λ x. X (inl x))) (c (inr record {  })) (finite-product-compact∙ {𝓤} n (λ x. X (inl x)) (λ x. c (inl x)))
+abbrev pub finite-product-compact∙ {𝓤} : (n : ℕ) → (X' : Fin n → ◌̇ {𝓤}) → (x : (i : Fin n) → is-compact∙ {𝓤} (X' i)) → is-compact∙ {𝓤} (vec {𝓤} n X')
+finite-product-compact∙ zero X' c = 𝟙-is-compact∙ {𝓤}
+finite-product-compact∙ (succ n) X' c = binary-Tychonoff {𝓤, 𝓤} (X' (inr record {  })) (vec {𝓤} n (λ x. X' (inl x))) (c (inr record {  })) (finite-product-compact∙ {𝓤} n (λ x. X' (inl x)) (λ x. c (inl x)))
 
 -- @generated finitely-indexed-product-compact∙
-abbrev pub finitely-indexed-product-compact∙ {𝓤} : (x : funext {0, 𝓤}) → (n : ℕ) → (X : Fin n → ◌̇ {𝓤}) → (x' : (i : Fin n) → is-compact∙ {𝓤} (X i)) → is-compact∙ {𝓤} ((i : Fin n) → X i)
-finitely-indexed-product-compact∙ fe n X c = compact∙-types-are-closed-under-equiv {𝓤, 𝓤} (vec {𝓤} n X) (vec' {𝓤} n X) (vec-≃ {𝓤} fe n X) (finite-product-compact∙ {𝓤} n X c)
+abbrev pub finitely-indexed-product-compact∙ {𝓤} : (x : funext {0, 𝓤}) → (n : ℕ) → (X' : Fin n → ◌̇ {𝓤}) → (x' : (i : Fin n) → is-compact∙ {𝓤} (X' i)) → is-compact∙ {𝓤} ((i : Fin n) → X' i)
+finitely-indexed-product-compact∙ fe n X' c = compact∙-types-are-closed-under-equiv {𝓤, 𝓤} (vec {𝓤} n X') (vec' {𝓤} n X') (vec-≃ {𝓤} fe n X') (finite-product-compact∙ {𝓤} n X' c)
 
 -- @generated Fin-Compact
 abbrev pub Fin-Compact {𝓤} : (n : ℕ) → is-Compact {0, 𝓤} (Fin n)
-Fin-Compact zero = λ A δ. inr (λ σ. 𝟘-elim {0, 0} {A = 𝟘 {0}} (σ).pr₁)
+Fin-Compact zero = λ A' δ. inr (λ σ. 𝟘-elim {0, 0} {A = 𝟘 {0}} (σ).pr₁)
 Fin-Compact (succ n) = +-is-Compact {0, 0, 𝓤} (Fin n) (𝟙 {0}) (Fin-Compact {𝓤} n) (𝟙-is-Compact {0, 𝓤})
 
 -- @generated Fin-is-discrete
@@ -36,4 +52,106 @@ Fin-is-discrete (succ n) = +-is-discrete {0, 0} (Fin n) (𝟙 {0}) (Fin-is-discr
 -- @generated Fin-is-set
 abbrev pub Fin-is-set : (n : ℕ) → is-set {0} (Fin n)
 Fin-is-set n x y = discrete-types-are-sets {0} (Fin n) (Fin-is-discrete n) x y
+
+-- @generated γ
+abbrev pub γ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X' : ◌̇ {𝓤}) → (n : ℕ) → (s' : finiteness.◌has-cardinality◌ {𝓤} pt X' n) → (x : ◌≃◌ {𝓤, 0} X' (Fin n)) → is-discrete {𝓤} X'
+γ pt X' n s' r = lc-maps-reflect-discreteness {𝓤, 0} {X = X'} {Y = Fin n} (r).pr₁ (equivs-are-lc {𝓤, 0} {X = X'} {Y = Fin n} (r).pr₁ (r).pr₂) (Fin-is-discrete n)
+
+-- @generated is-finite
+abbrev pub is-finite {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-finite pt = finiteness.is-finite {𝓤} pt
+
+-- @generated finite-types-are-discrete
+abbrev pub finite-types-are-discrete {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (X' : ◌̇ {𝓤}) → (x : is-finite {𝓤} pt₀ X') → is-discrete {𝓤} X'
+finite-types-are-discrete pt₀ pt₁ fe₀ fe₁ X' r = (pt₁).∥∥-rec (◌≃◌ {𝓤, 0} X' (Fin (r).pr₁)) (is-discrete {𝓤} X') (being-discrete-is-prop {𝓤} fe₀ fe₁ X') (γ {𝓤} pt₀ X' (r).pr₁ (r).pr₂) (r).pr₂
+
+-- @generated Fin-Compact∙
+abbrev pub Fin-Compact∙ {𝓤} : (n : ℕ) → is-Compact∙ {0, 𝓤} (Fin (succ n))
+Fin-Compact∙ n = Compact-pointed-gives-Compact∙ {0, 𝓤} {X = Fin (succ n)} (Fin-Compact {𝓤} (succ n)) (inr record {  })
+
+-- @generated Fin-Π-Compact
+abbrev pub Fin-Π-Compact {𝓤} : (n : ℕ) → is-Π-Compact {0, 𝓤} (Fin n)
+Fin-Π-Compact n = Σ-Compact-types-are-Π-Compact {0, 𝓤} (Fin n) (Fin-Compact {𝓤} n)
+
+-- @generated finite-product-compact
+abbrev pub finite-product-compact {𝓤} : (n : ℕ) → (X' : Fin n → ◌̇ {𝓤}) → (x : (i : Fin n) → is-Compact {𝓤, 𝓤} (X' i)) → is-Compact {𝓤, 𝓤} (vec {𝓤} n X')
+finite-product-compact zero X' c = 𝟙-is-Compact {𝓤, 𝓤}
+finite-product-compact (succ n) X' c = ×-is-Compact {𝓤, 𝓤, 𝓤} (X' (inr record {  })) (vec {𝓤} n (λ x. X' (inl x))) (c (inr record {  })) (finite-product-compact {𝓤} n (λ x. X' (inl x)) (λ x. c (inl x)))
+
+-- @generated γ₂
+abbrev pub γ₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {P : ◌̇ {𝓤}} → (i : is-prop {𝓤} P) → (n : ℕ) → (s' : finiteness.◌has-cardinality◌ {𝓤} pt₀ P (succ n)) → P
+γ₂ pt₀ pt₁ {P = P} i n s' = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = P → ◌+◌ {0, 0} (Fin n) (𝟙 {0})} (λ f'. MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 0} {X = ◌+◌ {0, 0} (Fin n) (𝟙 {0}) → P} (λ s''. (x : ◌+◌ {0, 0} (Fin n) (𝟙 {0})) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (Fin n) (𝟙 {0})} (f' (s'' x)) x)} (λ x. MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌+◌ {0, 0} (Fin n) (𝟙 {0}) → P} (λ r. (x' : P) → ◌＝◌ {𝓤} {X = P} (r (f' x')) x')))) P i (λ 𝕗. (𝕗).pr₂.pr₁.pr₁ (inr record {  })) s'
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → {P : ◌̇ {𝓤}} → (i : is-prop {𝓤} P) → (s' : finiteness.◌has-cardinality◌ {𝓤} pt₀ P zero) → (x : P) → 𝟘 {0}
+γ₁ pt₀ pt₁ {P = P} i s' p = (pt₁).∥∥-rec (◌≃◌ {𝓤, 0} P (Fin zero)) (𝟘 {0}) (𝟘-is-prop {0}) (λ patternInTele0. (patternInTele0).pr₁ p) s'
+
+-- @generated finite-propositions-are-decidable-split
+abbrev pub finite-propositions-are-decidable-split {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (P : ◌̇ {𝓤}) → (x : is-prop {𝓤} P) → (pr₁ : ℕ) → (pr₂ : finiteness.◌has-cardinality◌ {𝓤} pt₀ P pr₁) → is-decidable {𝓤} P
+finite-propositions-are-decidable-split pt₀ pt₁ pt₂ P i zero s' = inr (γ₁ {𝓤} pt₀ pt₁ {P = P} i s')
+finite-propositions-are-decidable-split pt₀ pt₁ pt₂ P i (succ n) s' = inl (γ₂ {𝓤} pt₀ pt₂ {P = P} i n s')
+
+-- @generated finite-propositions-are-decidable
+abbrev pub finite-propositions-are-decidable {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (P : ◌̇ {𝓤}) → (x : is-prop {𝓤} P) → (x' : is-finite {𝓤} pt₀ P) → is-decidable {𝓤} P
+finite-propositions-are-decidable pt₀ pt₁ pt₂ P x6 x7 = finite-propositions-are-decidable-split {𝓤} pt₀ pt₁ pt₂ P x6 (x7).pr₁ (x7).pr₂
+
+-- @generated finite-∥Compact∥
+abbrev pub finite-∥Compact∥ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ (𝓥 + 1)} pt₀) → (X' : ◌̇ {𝓤}) → (x : is-finite {𝓤} pt₀ X') → (pt₁).∥◌∥ (is-Compact {𝓤, 𝓥} X')
+finite-∥Compact∥ pt₀ pt₁ pt₂ X' r = PropositionalTruncation.∥∥-functor {𝓤, 𝓤 ⊔ (𝓥 + 1)} pt₀ pt₁ pt₂ {X = ◌≃◌ {𝓤, 0} X' (Fin (r).pr₁)} {Y = (A' : X' → ◌̇ {𝓥}) → is-complemented {𝓤, 𝓥} {X = X'} A' → is-decidable {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X'} A')} (λ e'. Compact-closed-under-≃ {0, 𝓤, 𝓥} (Fin (r).pr₁) X' (≃-sym {𝓤, 0} X' (Fin (r).pr₁) e') (Fin-Compact {𝓥} (r).pr₁)) (r).pr₂
+
+-- @generated is-∃-Compact
+abbrev pub is-∃-Compact {𝓤 𝓥} : (x : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → ◌̇ {𝓤 ⊔ (𝓥 + 1)}
+is-∃-Compact x pt = CompactTypesPT.is-∃-Compact {𝓤, 𝓥} x pt
+
+-- @generated finite-types-are-∃-Compact
+abbrev pub finite-types-are-∃-Compact {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓤 ⊔ (𝓥 + 1)}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ (𝓥 + 1)} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} pt₂) → (fe₀ : Fun-Ext {𝓤 ⊔ 𝓥, 0}) → (fe₁ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₂ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (X' : ◌̇ {𝓤}) → (x : is-finite {𝓤} pt₀ X') → is-∃-Compact {𝓤, 𝓥} X' pt₁
+finite-types-are-∃-Compact pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ fe₀ fe₁ fe₂ X' φ = CompactTypesPT.∥Compact∥-gives-∃-Compact {𝓤, 𝓥} pt₁ pt₂ pt₄ pt₅ fe₀ fe₁ fe₂ X' (finite-∥Compact∥ {𝓤, 𝓥} pt₀ pt₂ pt₃ X' φ)
+
+-- @generated finite-propositions-are-decidable'
+abbrev pub finite-propositions-are-decidable' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (fe₀ : Fun-Ext {𝓤, 0}) → (fe₁ : Fun-Ext {𝓤, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤}) → (P : ◌̇ {𝓤}) → (x : is-prop {𝓤} P) → (x' : is-finite {𝓤} pt₀ P) → is-decidable {𝓤} P
+finite-propositions-are-decidable' pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ fe₀ fe₁ fe₂ P i j' = CompactTypesPT.∃-Compact-propositions-are-decidable {𝓤} pt₀ pt₃ P i (finite-types-are-∃-Compact {𝓤, 𝓤} pt₀ pt₀ pt₁ pt₄ pt₂ pt₅ fe₀ fe₁ fe₂ P j')
+
+-- @generated finite-types-are-sets
+abbrev pub finite-types-are-sets {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (X' : ◌̇ {𝓤}) → (x : is-finite {𝓤} pt₀ X') → is-set {𝓤} X'
+finite-types-are-sets pt₀ pt₁ fe₀ fe₁ X' φ x y = discrete-types-are-sets {𝓤} X' (finite-types-are-discrete {𝓤} pt₀ pt₁ fe₀ fe₁ X' φ) x y
+
+-- @generated finitely-indexed-product-compact
+abbrev pub finitely-indexed-product-compact {𝓤} : (x : funext {0, 𝓤}) → (n : ℕ) → (X' : Fin n → ◌̇ {𝓤}) → (x' : (i : Fin n) → is-Compact {𝓤, 𝓤} (X' i)) → is-Compact {𝓤, 𝓤} ((i : Fin n) → X' i)
+finitely-indexed-product-compact fe n X' c = Compact-closed-under-≃ {𝓤, 𝓤, 𝓤} (vec {𝓤} n X') (vec' {𝓤} n X') (vec-≃ {𝓤} fe n X') (finite-product-compact {𝓤} n X' c)
+
+-- @generated X
+abbrev pub X {𝓦} : (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → ◌̇ {𝓦 + 1}
+X fe pe P i = Ω {𝓦}
+
+-- @generated A
+abbrev pub A {𝓦} : (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → (x : X {𝓦} fe pe P i) → ◌̇ {𝓦}
+A fe pe P i p = ◌holds {𝓦} p
+
+-- @generated e
+abbrev pub e {𝓦} : (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → ◌≃◌ {𝓦 + 1, 𝓦 + 1} (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X {𝓦} fe pe P i} (A {𝓦} fe pe P i)) (Sigma {𝓦 + 1, 𝓦} (◌̇ {𝓦}) (λ P'. ◌×'◌ {𝓦, 𝓦} (is-prop {𝓦} P') P'))
+e fe pe P i = Σ-assoc {𝓦 + 1, 𝓦, 𝓦} (◌̇ {𝓦}) (is-prop {𝓦}) (A {𝓦} fe pe P i)
+
+-- @generated s
+abbrev pub s {𝓦} : (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → is-singleton {𝓦 + 1} (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X {𝓦} fe pe P i} (A {𝓦} fe pe P i))
+s fe pe P i = equiv-to-singleton {𝓦 + 1, 𝓦 + 1} (Sigma {𝓦 + 1, 𝓦} (◌̇ {𝓦}) (λ P'. ◌×'◌ {𝓦, 𝓦} (is-prop {𝓦} P') P')) (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X {𝓦} fe pe P i} (A {𝓦} fe pe P i)) (e {𝓦} fe pe P i) (the-true-props-form-a-singleton-type {𝓦} fe pe)
+
+-- @generated f
+abbrev pub f {𝓦} : (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → ◌≃◌ {𝓦 + 1, 0} (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X {𝓦} fe pe P i} (A {𝓦} fe pe P i)) (Fin (succ zero))
+f fe pe P i = singleton-≃ {𝓦 + 1, 0} (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X {𝓦} fe pe P i} (A {𝓦} fe pe P i)) (Fin (succ zero)) (s {𝓦} fe pe P i) Fin1-is-singleton
+
+-- @generated j
+abbrev pub j {𝓦} : (pt : propositional-truncations-exist₁ {𝓦 + 1}) → (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → is-finite {𝓦 + 1} pt (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X {𝓦} fe pe P i} (A {𝓦} fe pe P i))
+j pt fe pe P i = let r = MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X {𝓦} fe pe P i} (A {𝓦} fe pe P i) in record { pr₁ = succ zero ; pr₂ = (pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦 + 1} {X = r → Fin (succ zero)} (is-equiv {𝓦 + 1, 0} {X = r} {Y = Fin (succ zero)})) (f {𝓦} fe pe P i) }
+
+-- @generated k
+abbrev pub k {𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦 + 1}) → (ϕ : (X' : ◌̇ {𝓦 + 1}) → (A' : X' → ◌̇ {𝓦}) → is-finite {(𝓦 + 1) ⊔ 𝓦} pt₁ (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X'} A') → (x' : X') → is-finite {𝓦} pt₀ (A' x')) → (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → is-finite {𝓦} pt₀ P
+k pt₀ pt₁ ϕ fe pe P i = ϕ (Ω {𝓦}) (◌holds {𝓦}) (j {𝓦} pt₁ fe pe P i) record { pr₁ = P ; pr₂ = i }
+
+-- @generated γ₃
+abbrev pub γ₃ {𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓦, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓦, 𝓦} pt₀) → (ϕ : (X' : ◌̇ {𝓦 + 1}) → (A' : X' → ◌̇ {𝓦}) → is-finite {(𝓦 + 1) ⊔ 𝓦} pt₁ (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X'} A') → (x' : X') → is-finite {𝓦} pt₀ (A' x')) → (fe : funext {𝓦, 𝓦}) → (pe : propext {𝓦}) → (P : ◌̇ {𝓦}) → (i : is-prop {𝓦} P) → ◌+◌ {𝓦, 𝓦} P (¬◌ {𝓦} P)
+γ₃ pt₀ pt₁ pt₂ pt₃ ϕ fe pe P i = finite-propositions-are-decidable {𝓦} pt₀ pt₂ pt₃ P i (k {𝓦} pt₀ pt₁ ϕ fe pe P i)
+
+-- @generated summands-of-finite-sum-always-finite-gives-EM
+abbrev pub summands-of-finite-sum-always-finite-gives-EM {𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓦, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓦, 𝓦} pt₀) → (ϕ : (X' : ◌̇ {𝓦 + 1}) → (A' : X' → ◌̇ {𝓦}) → is-finite {(𝓦 + 1) ⊔ 𝓦} pt₁ (MLTT⋅Sigma-Type.Σ {𝓦 + 1, 𝓦} {X = X'} A') → (x' : X') → is-finite {𝓦} pt₀ (A' x')) → (x : funext {𝓦, 𝓦}) → (x' : propext {𝓦}) → EM {𝓦}
+summands-of-finite-sum-always-finite-gives-EM pt₀ pt₁ pt₂ pt₃ ϕ fe pe P i = γ₃ {𝓦} pt₀ pt₁ pt₂ pt₃ ϕ fe pe P i
 

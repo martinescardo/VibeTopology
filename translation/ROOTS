@@ -1,5 +1,6 @@
 # The TypeTopology modules whose translation, with everything they use, makes up source/, one per line:
-# the MLTT modules, the modules of source/TypeTopology and those of source/Ordinals.
+# the MLTT modules and the modules of source/TypeTopology, source/Ordinals, source/Groups,
+# source/Factorial and source/Fin.
 MLTT.AlternativePlus
 MLTT.Athenian
 MLTT.Bool
@@ -145,3 +146,51 @@ Ordinals.WellOrderTransport
 Ordinals.WellOrderingPrinciple
 Ordinals.WellOrderingTaboo
 Ordinals.index
+Groups.Aut
+Groups.Cokernel
+Groups.Free
+Groups.GroupActions
+Groups.GroupStructureGivesEM
+Groups.Homomorphisms
+Groups.Image
+Groups.Kernel
+Groups.Large
+Groups.ModularGroup.Base
+Groups.ModularGroup.Group
+Groups.ModularGroup.Induction
+Groups.ModularGroup.Inverse
+Groups.ModularGroup.Multiplication
+Groups.ModularGroup.Properties
+Groups.ModularGroup.Transposition
+Groups.ModularGroup.Twist
+Groups.ModularGroup.Type
+Groups.ModularGroup.UniversalProperty
+Groups.ModularGroup.index
+Groups.MoreGroupsArticle
+Groups.Opposite
+Groups.Quotient
+Groups.Subgroups
+Groups.Symmetric
+Groups.Torsors
+Groups.Triv
+Groups.Type
+Groups.index
+Factorial.index
+Factorial.Law
+Factorial.PlusOneLC
+Factorial.Swap
+Fin.ArithmeticViaEquivalence
+Fin.Bishop
+Fin.Choice
+Fin.Dedekind
+Fin.Embeddings
+Fin.index
+Fin.Kuratowski
+Fin.Omega
+Fin.Order
+Fin.Pigeonhole
+Fin.Properties
+Fin.Topology
+Fin.Type
+Fin.UniverseInvariance
+Fin.Variation

@@ -683,25 +683,13 @@ I₁₆ fe₀ fe₁ {X = X} c' h' = Π-is-prop {𝓤, 0} (fe' {𝓤, 0} fe₁) {
 abbrev pub II₁₄ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (x : X) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ∞} (λ u. is-finite u → Cantor)} (Cons⁻¹ fe (Cons fe (TypeTopology⋅DelayMonad.𝔻-functor {𝓤, 0} {X = X} {Y = Cantor} (𝔻-corec {𝓤} fe {X = X} c') (c' x)))) (TypeTopology⋅DelayMonad.𝔻-functor {𝓤, 0} {X = X} {Y = Cantor} (𝔻-corec {𝓤} fe {X = X} c') (c' x))
 II₁₄ fe {X = X} c' x = Cons⁻¹-Cons fe (TypeTopology⋅DelayMonad.𝔻-functor {𝓤, 0} {X = X} {Y = Cantor} (𝔻-corec {𝓤} fe {X = X} c') (c' x))
 
--- @generated II₂₁
-abbrev pub II₂₁ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (p' : is-positive u) → ◌＝◌ {0} {X = 𝟚} (◌∶∶◌ ₁ (Cons fe record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. ℕ → 𝟚} (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) (is-finite-up' (fe' {0, 0} fe) u) }) (succ m')) (Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } (succ m'))
-II₂₁ fe {X = X} c' n u π m' p' = let r' = ◌∶∶◌ ₁ (Cons fe record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. ℕ → 𝟚} (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) (is-finite-up' (fe' {0, 0} fe) u) }) in let r'' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } in ap {0, 0} {X = ℕ → 𝟚} {Y = 𝟚} (λ -'. -' (succ m')) {x = r'} {x' = r''} (◌⁻¹ {0} {X = ℕ → 𝟚} {x = r''} {y = r'} (Cons-positive fe u (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) p'))
+-- @generated I₁₃
+abbrev pub I₁₃ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (z : is-Zero u) → ◌＝◌ {0} {X = 𝟚} (◌∶∶◌ ₀ (𝔻-corec {𝓤} fe {X = X} c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) (succ m')) (Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } (succ m'))
+I₁₃ fe {X = X} c' n u π m' z = let r' = ◌∶∶◌ ₀ (𝔻-corec {𝓤} fe {X = X} c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) in let r'' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } in ap {0, 0} {X = ℕ → 𝟚} {Y = 𝟚} (λ -'. -' (succ m')) {x = r'} {x' = r''} (◌⁻¹ {0} {X = ℕ → 𝟚} {x = r''} {y = r'} (Cons-Zero fe u (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) z))
 
 -- @generated h₁
 abbrev pub h₁ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (x : X) → Cantor
 h₁ fe {X = X} c' n u π = 𝔻-corec {𝓤} fe {X = X} c'
-
--- @generated 𝔻-functor
-abbrev pub 𝔻-functor {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : TypeTopology⋅DelayMonad.𝔻 {𝓤} X) → TypeTopology⋅DelayMonad.𝔻 {𝓥} Y
-𝔻-functor = TypeTopology⋅DelayMonad.𝔻-functor
-
--- @generated II₀
-abbrev pub II₀ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (p' : is-positive u) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' (𝔻-tail {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π }) m') (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 𝓤} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. X} π (is-finite-up' (fe' {0, 0} fe) u) } m')
-II₀ fe {X = X} c' n u π m' p' = ap {𝓤, 0} {X = 𝔻 {𝓤} X} {Y = 𝟚} (λ -'. 𝔻-sequence {𝓤} fe {X = X} c' -' m') {x = 𝔻-tail {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π }} {x' = record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 𝓤} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. X} π (is-finite-up' (fe' {0, 0} fe) u) }} (𝔻-tail₁ {𝓤} fe {X = X} c' u π p')
-
--- @generated I₁₃
-abbrev pub I₁₃ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (z : is-Zero u) → ◌＝◌ {0} {X = 𝟚} (◌∶∶◌ ₀ (𝔻-corec {𝓤} fe {X = X} c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) (succ m')) (Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } (succ m'))
-I₁₃ fe {X = X} c' n u π m' z = let r' = ◌∶∶◌ ₀ (𝔻-corec {𝓤} fe {X = X} c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) in let r'' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } in ap {0, 0} {X = ℕ → 𝟚} {Y = 𝟚} (λ -'. -' (succ m')) {x = r'} {x' = r''} (◌⁻¹ {0} {X = ℕ → 𝟚} {x = r''} {y = r'} (Cons-Zero fe u (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) z))
 
 -- @generated I₀
 abbrev pub I₀ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (z : is-Zero u) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' (𝔻-tail {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π }) m') (𝔻-sequence {𝓤} fe {X = X} c' (c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) m')
@@ -711,6 +699,18 @@ I₀ fe {X = X} c' n u π m' z = ap {𝓤, 0} {X = 𝔻 {𝓤} X} {Y = 𝟚} (λ
 abbrev pub I₁₂ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (n' : ℕ) → (x : is-Zero u) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π } n') (Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite u} {Y = X} {Z = λ x'. Cantor} (h₁ {𝓤} fe {X = X} c' n u π) π } n')
 I₁₂ fe {X = X} c' n u π zero z = let r' = Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite u} {Y = X} {Z = λ x. Cantor} (h₁ {𝓤} fe {X = X} c' n u π) π } zero in let r'' = ◌∶∶◌ ₀ (𝔻-corec {𝓤} fe {X = X} c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) in let r''' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } zero in let r'''' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } in ◌＝⟨◌⟩◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π } zero) {y = ₀} {z = r'} (𝔻-head₀ {𝓤} fe {X = X} c' u π z) (◌＝⟨◌⟩◌ {0} {X = 𝟚} ₀ {y = r'''} {z = r'} (ap {0, 0} {X = ℕ → 𝟚} {Y = 𝟚} (λ -'. -' zero) {x = r''} {x' = r''''} (◌⁻¹ {0} {X = ℕ → 𝟚} {x = r''''} {y = r''} (Cons-Zero fe u (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) z))) (refl {x = r'''}))
 I₁₂ fe {X = X} c' n u π (succ m') z = let r' = Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 𝓤, 0} {X = is-finite u} {Y = X} {Z = λ x. Cantor} (h₁ {𝓤} fe {X = X} c' n u π) π } (succ m') in let r'' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } (succ m') in ◌＝⟨◌⟩◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π } (succ m')) {y = 𝔻-sequence {𝓤} fe {X = X} c' (c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) m'} {z = r'} (I₀ {𝓤} fe {X = X} c' n u π m' z) (◌＝⟨◌⟩◌ {0} {X = 𝟚} (𝔻-corec {𝓤} fe {X = X} c' (π (Zero-is-finite' (fe' {0, 0} fe) u z)) m') {y = r''} {z = r'} (I₁₃ {𝓤} fe {X = X} c' n u π m' z) (refl {x = r''}))
+
+-- @generated 𝔻-functor
+abbrev pub 𝔻-functor {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : TypeTopology⋅DelayMonad.𝔻 {𝓤} X) → TypeTopology⋅DelayMonad.𝔻 {𝓥} Y
+𝔻-functor = TypeTopology⋅DelayMonad.𝔻-functor
+
+-- @generated II₂₁
+abbrev pub II₂₁ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (p' : is-positive u) → ◌＝◌ {0} {X = 𝟚} (◌∶∶◌ ₁ (Cons fe record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. ℕ → 𝟚} (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) (is-finite-up' (fe' {0, 0} fe) u) }) (succ m')) (Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } (succ m'))
+II₂₁ fe {X = X} c' n u π m' p' = let r' = ◌∶∶◌ ₁ (Cons fe record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. ℕ → 𝟚} (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) (is-finite-up' (fe' {0, 0} fe) u) }) in let r'' = Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } in ap {0, 0} {X = ℕ → 𝟚} {Y = 𝟚} (λ -'. -' (succ m')) {x = r'} {x' = r''} (◌⁻¹ {0} {X = ℕ → 𝟚} {x = r''} {y = r'} (Cons-positive fe u (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) p'))
+
+-- @generated II₀
+abbrev pub II₀ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (p' : is-positive u) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' (𝔻-tail {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π }) m') (𝔻-sequence {𝓤} fe {X = X} c' record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 𝓤} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. X} π (is-finite-up' (fe' {0, 0} fe) u) } m')
+II₀ fe {X = X} c' n u π m' p' = ap {𝓤, 0} {X = 𝔻 {𝓤} X} {Y = 𝟚} (λ -'. 𝔻-sequence {𝓤} fe {X = X} c' -' m') {x = 𝔻-tail {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π }} {x' = record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 𝓤} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. X} π (is-finite-up' (fe' {0, 0} fe) u) }} (𝔻-tail₁ {𝓤} fe {X = X} c' u π p')
 
 -- @generated 𝔻-sequence-unfolds
 -- OVERRIDE (hand-written: overrides/TypeTopology.SquashedCantor/𝔻-sequence-unfolds.antt)

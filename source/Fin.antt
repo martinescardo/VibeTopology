@@ -1,7 +1,14 @@
+pub mod ArithmeticViaEquivalence
 pub mod Bishop
+pub mod Choice
+pub mod Dedekind
 pub mod Embeddings
+pub mod Kuratowski
+pub mod Omega
 pub mod Order
+pub mod Pigeonhole
 pub mod Properties
 pub mod Topology
 pub mod Type'
+pub mod UniverseInvariance
 pub mod Variation

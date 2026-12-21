@@ -18,6 +18,9 @@ first 9 hours. The estimate given at the start foresaw a few months.
 `source/Ordinals` took about 7 hours of work more, over the evening of
 20 December and the morning of 21 December, and its installation two
 hours, most of them Agda's type checking of TypeTopology.
+`source/Groups` took about 3 hours more, `source/Factorial` and
+`source/Fin` half an hour, and their installation a little under 2
+hours.
 
 ## Difficulties
 
@@ -116,3 +119,9 @@ hours, most of them Agda's type checking of TypeTopology.
     `source/Ordinals` are listed one by one, as those of
     `source/TypeTopology` are, since a module contributes its own
     declarations and what they use.
+11. **`Definition-7-2` by the translator.** A hand repair repeats the
+    generated statement, and the generated statement of `Definition-7-2`
+    names the record of good free groups in `𝓤ω` as a whole. So the
+    translator makes it two names over levels, as it does for a name of
+    a record without parameters, rather than a repair stating something
+    else.

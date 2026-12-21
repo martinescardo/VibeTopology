@@ -86,3 +86,7 @@ Fun-Ext = funext {𝓤, 𝓥}
 abbrev pub FunExt {𝓤 𝓥} : Type _
 FunExt = funext {𝓤, 𝓥}
 
+-- @generated happly-≃
+abbrev pub happly-≃ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (fe : funext {𝓤, 𝓥}) → (f : (x : X) → A x) → (g : (x : X) → A x) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = (x : X) → A x} f g) (◌∼◌ {𝓤, 𝓥} X A f g)
+happly-≃ X A fe f g = record { pr₁ = happly {𝓤, 𝓥} {X = X} {A = A} {f = f} {g = g} ; pr₂ = fe X A f g }
+

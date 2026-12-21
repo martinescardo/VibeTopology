@@ -9,6 +9,7 @@ from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.DiscreteAndSeparated use is-isolated
+from VibeTopology.UF.Equiv use is-equiv, qinvs-are-equivs, ◌≃◌
 
 -- @generated φ
 abbrev pub φ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (a : X) → (b : Y) → (i : is-isolated {𝓤} {X = X} a) → (f : X → Y) → (x : X) → (x' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} a x) (◌≠◌ {𝓤} {X = X} a x)) → Y
@@ -62,13 +63,31 @@ abbrev pub γ₁ {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is
 abbrev pub swap-equation₁ {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → ◌＝◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j b) a
 swap-equation₁ {X = X} a b i j = γ₁ {𝓤} {X = X} a b i j (j a)
 
--- @generated γ₂
-abbrev pub γ₂ {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → (x : X) → (x' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} a x) (◌≠◌ {𝓤} {X = X} a x)) → (x'' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} b x) (◌≠◌ {𝓤} {X = X} b x)) → ◌＝◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) x
-γ₂ {X = X} a b i j x (inl p) x' = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) {y = swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j a)} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (λ -. swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j -)) {x = x} {x' = a} (◌⁻¹ {𝓤} {X = X} {x = a} {y = x} p)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j a)) {y = swap {𝓤} {X = X} a b i j b} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = swap {𝓤} {X = X} a b i j a} {x' = b} (swap-equation₀ {𝓤} {X = X} a b i j)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j b) {y = a} {z = x} (swap-equation₁ {𝓤} {X = X} a b i j) (◌＝⟨◌⟩◌ {𝓤} {X = X} a {y = x} {z = x} p (refl {x = x}))))
-γ₂ {X = X} a b i j x (inr x') (inl q) = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) {y = swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j b)} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (λ -. swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j -)) {x = x} {x' = b} (◌⁻¹ {𝓤} {X = X} {x = b} {y = x} q)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j b)) {y = swap {𝓤} {X = X} a b i j a} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = swap {𝓤} {X = X} a b i j b} {x' = a} (swap-equation₁ {𝓤} {X = X} a b i j)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j a) {y = b} {z = x} (swap-equation₀ {𝓤} {X = X} a b i j) (◌＝⟨◌⟩◌ {𝓤} {X = X} b {y = x} {z = x} q (refl {x = x}))))
-γ₂ {X = X} a b i j x (inr m) (inr n) = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) {y = swap {𝓤} {X = X} a b i j x} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = swap {𝓤} {X = X} a b i j x} {x' = x} (swap-equation₂ {𝓤} {X = X} a b i j x m n)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j x) {y = x} {z = x} (swap-equation₂ {𝓤} {X = X} a b i j x m n) (refl {x = x}))
+-- @generated γ₃
+abbrev pub γ₃ {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → (x : X) → (x' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} a x) (◌≠◌ {𝓤} {X = X} a x)) → (x'' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} b x) (◌≠◌ {𝓤} {X = X} b x)) → ◌＝◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) x
+γ₃ {X = X} a b i j x (inl p) x' = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) {y = swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j a)} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (λ -'. swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j -')) {x = x} {x' = a} (◌⁻¹ {𝓤} {X = X} {x = a} {y = x} p)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j a)) {y = swap {𝓤} {X = X} a b i j b} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = swap {𝓤} {X = X} a b i j a} {x' = b} (swap-equation₀ {𝓤} {X = X} a b i j)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j b) {y = a} {z = x} (swap-equation₁ {𝓤} {X = X} a b i j) (◌＝⟨◌⟩◌ {𝓤} {X = X} a {y = x} {z = x} p (refl {x = x}))))
+γ₃ {X = X} a b i j x (inr x') (inl q) = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) {y = swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j b)} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (λ -'. swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j -')) {x = x} {x' = b} (◌⁻¹ {𝓤} {X = X} {x = b} {y = x} q)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j b)) {y = swap {𝓤} {X = X} a b i j a} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = swap {𝓤} {X = X} a b i j b} {x' = a} (swap-equation₁ {𝓤} {X = X} a b i j)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j a) {y = b} {z = x} (swap-equation₀ {𝓤} {X = X} a b i j) (◌＝⟨◌⟩◌ {𝓤} {X = X} b {y = x} {z = x} q (refl {x = x}))))
+γ₃ {X = X} a b i j x (inr m) (inr n) = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j (swap {𝓤} {X = X} a b i j x)) {y = swap {𝓤} {X = X} a b i j x} {z = x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = swap {𝓤} {X = X} a b i j x} {x' = x} (swap-equation₂ {𝓤} {X = X} a b i j x m n)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j x) {y = x} {z = x} (swap-equation₂ {𝓤} {X = X} a b i j x m n) (refl {x = x}))
 
 -- @generated swap-involutive
 abbrev pub swap-involutive {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = X} {Z = λ x. X} (swap {𝓤} {X = X} a b i j) (swap {𝓤} {X = X} a b i j)) (id {𝓤} {X = X})
-swap-involutive {X = X} a b i j x = γ₂ {𝓤} {X = X} a b i j x (i x) (j x)
+swap-involutive {X = X} a b i j x = γ₃ {𝓤} {X = X} a b i j x (i x) (j x)
+
+-- @generated swap-is-equiv
+abbrev pub swap-is-equiv {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → is-equiv {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j)
+swap-is-equiv {X = X} a b i j = qinvs-are-equivs {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) record { pr₁ = swap {𝓤} {X = X} a b i j ; pr₂ = record { pr₁ = swap-involutive {𝓤} {X = X} a b i j ; pr₂ = swap-involutive {𝓤} {X = X} a b i j } }
+
+-- @generated γ₂
+abbrev pub γ₂ {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → (x : X) → (x' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} a x) (◌≠◌ {𝓤} {X = X} a x)) → (x'' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} b x) (◌≠◌ {𝓤} {X = X} b x)) → ◌＝◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j x) (swap {𝓤} {X = X} b a j i x)
+γ₂ {X = X} a b i j x (inl p) x' = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j x) {y = swap {𝓤} {X = X} a b i j a} {z = swap {𝓤} {X = X} b a j i x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = x} {x' = a} (◌⁻¹ {𝓤} {X = X} {x = a} {y = x} p)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j a) {y = b} {z = swap {𝓤} {X = X} b a j i x} (swap-equation₀ {𝓤} {X = X} a b i j) (◌＝⟨◌⟩◌ {𝓤} {X = X} b {y = swap {𝓤} {X = X} b a j i a} {z = swap {𝓤} {X = X} b a j i x} (◌⁻¹ {𝓤} {X = X} {x = swap {𝓤} {X = X} b a j i a} {y = b} (swap-equation₁ {𝓤} {X = X} b a j i)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} b a j i a) {y = swap {𝓤} {X = X} b a j i x} {z = swap {𝓤} {X = X} b a j i x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} b a j i) {x = a} {x' = x} p) (refl {x = swap {𝓤} {X = X} b a j i x}))))
+γ₂ {X = X} a b i j x (inr x') (inl q) = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j x) {y = swap {𝓤} {X = X} a b i j b} {z = swap {𝓤} {X = X} b a j i x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} a b i j) {x = x} {x' = b} (◌⁻¹ {𝓤} {X = X} {x = b} {y = x} q)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j b) {y = a} {z = swap {𝓤} {X = X} b a j i x} (swap-equation₁ {𝓤} {X = X} a b i j) (◌＝⟨◌⟩◌ {𝓤} {X = X} a {y = swap {𝓤} {X = X} b a j i b} {z = swap {𝓤} {X = X} b a j i x} (◌⁻¹ {𝓤} {X = X} {x = swap {𝓤} {X = X} b a j i b} {y = a} (swap-equation₀ {𝓤} {X = X} b a j i)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} b a j i b) {y = swap {𝓤} {X = X} b a j i x} {z = swap {𝓤} {X = X} b a j i x} (ap {𝓤, 𝓤} {X = X} {Y = X} (swap {𝓤} {X = X} b a j i) {x = b} {x' = x} q) (refl {x = swap {𝓤} {X = X} b a j i x}))))
+γ₂ {X = X} a b i j x (inr m) (inr n) = ◌＝⟨◌⟩◌ {𝓤} {X = X} (swap {𝓤} {X = X} a b i j x) {y = x} {z = swap {𝓤} {X = X} b a j i x} (swap-equation₂ {𝓤} {X = X} a b i j x m n) (◌＝⟨◌⟩◌ {𝓤} {X = X} x {y = swap {𝓤} {X = X} b a j i x} {z = swap {𝓤} {X = X} b a j i x} (◌⁻¹ {𝓤} {X = X} {x = swap {𝓤} {X = X} b a j i x} {y = x} (swap-equation₂ {𝓤} {X = X} b a j i x n m)) (refl {x = swap {𝓤} {X = X} b a j i x}))
+
+-- @generated swap-symmetric
+abbrev pub swap-symmetric {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (swap {𝓤} {X = X} a b i j) (swap {𝓤} {X = X} b a j i)
+swap-symmetric {X = X} a b i j x = γ₂ {𝓤} {X = X} a b i j x (i x) (j x)
+
+-- @generated ≃-swap
+abbrev pub ≃-swap {𝓤} : {X : ◌̇ {𝓤}} → (a : X) → (b : X) → (i : is-isolated {𝓤} {X = X} a) → (j : is-isolated {𝓤} {X = X} b) → ◌≃◌ {𝓤, 𝓤} X X
+≃-swap {X = X} a b i j = record { pr₁ = swap {𝓤} {X = X} a b i j ; pr₂ = swap-is-equiv {𝓤} {X = X} a b i j }
 

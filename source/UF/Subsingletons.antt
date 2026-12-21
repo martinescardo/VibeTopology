@@ -178,3 +178,15 @@ abbrev pub ×-𝟘-is-prop {𝓤 𝓥} : (X : ◌̇ {𝓤}) → is-prop {𝓤 �
 abbrev pub +-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : is-prop {𝓤} X) → (x' : is-prop {𝓥} Y) → (x'' : X → ¬◌ {𝓥} Y) → is-prop {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} X Y)
 +-is-prop {X = X} Y = sum-of-contradictory-props {𝓤, 𝓥, 0} {P = X} {Q = Y}
 
+-- @generated witness-uniqueness
+abbrev pub witness-uniqueness {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : existsUnique {𝓤, 𝓥} X A') → (x' : X) → (y : X) → (x'' : A' x') → (x''' : A' y) → ◌＝◌ {𝓤} {X = X} x' y
+witness-uniqueness {X = X} A' e x y a b = ap {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {Y = X} (λ r. (r).pr₁) {x = record { pr₁ = x ; pr₂ = a }} {x' = record { pr₁ = y ; pr₂ = b }} (singletons-are-props {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A') e record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })
+
+-- @generated is-contr
+abbrev pub is-contr {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-contr = is-singleton {𝓤}
+
+-- @generated singleton'-center
+abbrev pub singleton'-center {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → singleton-type' {𝓤} {X = X} x
+singleton'-center {X = X} x = record { pr₁ = x ; pr₂ = refl {x = x} }
+

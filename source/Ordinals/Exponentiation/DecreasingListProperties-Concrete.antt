@@ -276,14 +276,6 @@ abbrev pub stay-left-list {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordin
 stay-left-list ua α β γ' [] a b δ = stay-left-list--- {𝓤, 𝓥} ua α β γ' a b δ
 stay-left-list ua α β γ' (◌∷◌ x' xs) a b δ = stay-left-list-◌∷◌ {𝓤, 𝓥} ua α β γ' xs (x').pr₁ (λ b'' a' δ''. stay-left-list {𝓤, 𝓥} ua α β γ' xs a' b'' δ'') (x').pr₂ a b δ
 
--- @generated forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr---
-abbrev pub forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (w1 : (γ').pr₁) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inr w1 } [])) → is-decreasing-pr₂ {𝓤, 𝓥} ua α γ' (forward-right-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inr w1 } []))
-forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr--- ua α β γ' a c δ = sing-decr c
-
--- @generated forward-right-on-lists-preserves-decreasing-pr₂---
-abbrev pub forward-right-on-lists-preserves-decreasing-pr₂--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') []) → is-decreasing-pr₂ {𝓤, 𝓥} ua α γ' (forward-right-on-lists {𝓤, 𝓥} ua α β γ' [])
-forward-right-on-lists-preserves-decreasing-pr₂--- ua α β γ' δ = xdecr
-
 -- @generated forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr-◌∷◌
 -- OVERRIDE (hand-written: overrides/Ordinals.Exponentiation.DecreasingListProperties-Concrete/forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr-◌∷◌.antt)
 -- OVERRIDE (hand-written). Agda's forward-right-on-lists-preserves-decreasing-pr₂ matches on (a , inl b) ∷ (a' , q) ∷ l
@@ -300,6 +292,10 @@ forward-right-on-lists-preserves-decreasing-pr₂-on-lists ua α β γ' (◌∷�
 abbrev pub forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr-◌∷◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (w1 : (γ').pr₁) → (pr₁' : (α).pr₁) → (pr₂ : (◌+ₒ◌ {𝓥} β γ').pr₁) → (xs : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ')))) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inr w1 } (◌∷◌ record { pr₁ = pr₁' ; pr₂ = pr₂ } xs))) → is-decreasing-pr₂ {𝓤, 𝓥} ua α γ' (forward-right-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inr w1 } (◌∷◌ record { pr₁ = pr₁' ; pr₂ = pr₂ } xs)))
 forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr-◌∷◌ ua α β γ' a b a' q xs δ = forward-right-on-lists-preserves-decreasing-pr₂-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = (inr b) } (◌∷◌ record { pr₁ = a' ; pr₂ = q } xs)) δ
 
+-- @generated forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr---
+abbrev pub forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (w1 : (γ').pr₁) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inr w1 } [])) → is-decreasing-pr₂ {𝓤, 𝓥} ua α γ' (forward-right-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inr w1 } []))
+forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr--- ua α β γ' a c δ = sing-decr c
+
 -- @generated forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr
 -- OVERRIDE (hand-written: overrides/Ordinals.Exponentiation.DecreasingListProperties-Concrete/forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr.antt)
 -- OVERRIDE (hand-written): calls forward-right-on-lists-preserves-decreasing-pr₂-on-lists, the lemma by recursion on the list,
@@ -313,6 +309,10 @@ forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr ua α β γ' a b
 -- defined with the override of forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌-inr-◌∷◌.
 abbrev pub forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (pr₂ : (◌+ₒ◌ {𝓥} β γ').pr₁) → (xs : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ')))) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = pr₂ } xs)) → is-decreasing-pr₂ {𝓤, 𝓥} ua α γ' (forward-right-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = pr₂ } xs))
 forward-right-on-lists-preserves-decreasing-pr₂-◌∷◌ ua α β γ' a p xs δ = forward-right-on-lists-preserves-decreasing-pr₂-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = p } xs) δ
+
+-- @generated forward-right-on-lists-preserves-decreasing-pr₂---
+abbrev pub forward-right-on-lists-preserves-decreasing-pr₂--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') []) → is-decreasing-pr₂ {𝓤, 𝓥} ua α γ' (forward-right-on-lists {𝓤, 𝓥} ua α β γ' [])
+forward-right-on-lists-preserves-decreasing-pr₂--- ua α β γ' δ = xdecr
 
 -- @generated forward-right-on-lists-preserves-decreasing-pr₂
 -- OVERRIDE (hand-written: overrides/Ordinals.Exponentiation.DecreasingListProperties-Concrete/forward-right-on-lists-preserves-decreasing-pr₂.antt)
@@ -349,14 +349,6 @@ I' ua α β γ' l₁ δ₁ l₂ δ₂ l₁' (◌∷◌ y l₂') δ₁' δ₂' = 
 I' ua α β γ' l₁ δ₁ l₂ δ₂ [] [] δ₁' δ₂' = refl {x = forward-left-on-lists {𝓤, 𝓥} ua α β γ' (backward-on-lists {𝓤, 𝓥} ua α β γ' [] [])}
 I' ua α β γ' l₁ δ₁ l₂ δ₂ (◌∷◌ x' l₁') [] δ₁' δ₂' = let r = List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β)) in ap {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = r} {Y = r} (◌∷◌ x') {x = forward-left-on-lists {𝓤, 𝓥} ua α β γ' (backward-on-lists {𝓤, 𝓥} ua α β γ' l₁' [])} {x' = l₁'} (I' {𝓤, 𝓥} ua α β γ' l₁ δ₁ l₂ δ₂ l₁' [] (tail-is-decreasing-pr₂ {𝓤, 𝓥} ua α β x' l₁' δ₁') xdecr)
 
--- @generated forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl---
-abbrev pub forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (w1 : (β).pr₁) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inl w1 } [])) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inl w1 } []))
-forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl--- ua α β γ' a b δ = sing-decr b
-
--- @generated forward-left-on-lists-preserves-decreasing-pr₂---
-abbrev pub forward-left-on-lists-preserves-decreasing-pr₂--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') []) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' [])
-forward-left-on-lists-preserves-decreasing-pr₂--- ua α β γ' δ = xdecr
-
 -- @generated forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl-◌∷◌
 -- OVERRIDE (hand-written: overrides/Ordinals.Exponentiation.DecreasingListProperties-Concrete/forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl-◌∷◌.antt)
 -- OVERRIDE (hand-written). Agda's forward-left-on-lists-preserves-decreasing-pr₂ matches on (a , inl b) ∷ (a' , q) ∷ l
@@ -373,6 +365,10 @@ forward-left-on-lists-preserves-decreasing-pr₂-on-lists ua α β γ' (◌∷�
 abbrev pub forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl-◌∷◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (w1 : (β).pr₁) → (pr₁' : (α).pr₁) → (pr₂ : (◌+ₒ◌ {𝓥} β γ').pr₁) → (xs : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ')))) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inl w1 } (◌∷◌ record { pr₁ = pr₁' ; pr₂ = pr₂ } xs))) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inl w1 } (◌∷◌ record { pr₁ = pr₁' ; pr₂ = pr₂ } xs)))
 forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl-◌∷◌ ua α β γ' a b a' q xs δ = forward-left-on-lists-preserves-decreasing-pr₂-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = (inl b) } (◌∷◌ record { pr₁ = a' ; pr₂ = q } xs)) δ
 
+-- @generated forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl---
+abbrev pub forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (w1 : (β).pr₁) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inl w1 } [])) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = inl w1 } []))
+forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl--- ua α β γ' a b δ = sing-decr b
+
 -- @generated forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl
 -- OVERRIDE (hand-written: overrides/Ordinals.Exponentiation.DecreasingListProperties-Concrete/forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl.antt)
 -- OVERRIDE (hand-written): calls forward-left-on-lists-preserves-decreasing-pr₂-on-lists, the lemma by recursion on the list,
@@ -386,6 +382,10 @@ forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl ua α β γ' a b 
 -- defined with the override of forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl-◌∷◌.
 abbrev pub forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (pr₁ : (α).pr₁) → (pr₂ : (◌+ₒ◌ {𝓥} β γ').pr₁) → (xs : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ')))) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') (◌∷◌ record { pr₁ = pr₁ ; pr₂ = pr₂ } xs)) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = pr₁ ; pr₂ = pr₂ } xs))
 forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌ ua α β γ' a p xs δ = forward-left-on-lists-preserves-decreasing-pr₂-on-lists {𝓤, 𝓥} ua α β γ' (◌∷◌ record { pr₁ = a ; pr₂ = p } xs) δ
+
+-- @generated forward-left-on-lists-preserves-decreasing-pr₂---
+abbrev pub forward-left-on-lists-preserves-decreasing-pr₂--- {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') []) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' [])
+forward-left-on-lists-preserves-decreasing-pr₂--- ua α β γ' δ = xdecr
 
 -- @generated forward-left-on-lists-preserves-decreasing-pr₂
 -- OVERRIDE (hand-written: overrides/Ordinals.Exponentiation.DecreasingListProperties-Concrete/forward-left-on-lists-preserves-decreasing-pr₂.antt)

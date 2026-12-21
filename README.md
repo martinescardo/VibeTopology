@@ -2,8 +2,9 @@
 
 A translation of TypeTopology into AnTT, made mechanically from Agda's
 elaborated syntax by the translator `agda2antt`, and checked by AnTT. It
-holds the modules under `MLTT`, those of `source/TypeTopology` and those
-of `source/Ordinals`, with everything they use.
+holds the modules under `MLTT` and those of `source/TypeTopology`,
+`source/Ordinals`, `source/Groups`, `source/Factorial` and `source/Fin`,
+with everything they use.
 
 ## Contents
 
@@ -59,21 +60,24 @@ TypeTopology binds to Agda's built-in notions (below).
 ## Where it stands
 
 Translated from TypeTopology version 949fc5d5, from the modules of
-`MLTT`, of `source/TypeTopology` and of `source/Ordinals` listed in
-`translation/ROOTS`. The first two were complete on 2026-12-20, and
-`source/Ordinals` on 2026-12-21.
+`MLTT`, of `source/TypeTopology`, `source/Ordinals`, `source/Groups`,
+`source/Factorial` and `source/Fin` listed in `translation/ROOTS`. The
+first two were complete on 2026-12-20, and the others on 2026-12-21.
 
 | | declared | admitted | refused | holes | blocked |
 |---|---|---|---|---|---|
 | the MLTT modules | 514 | 514 | 0 | 0 | 0 |
 | the modules of `source/TypeTopology` | 4,384 | 4,384 | 0 | 0 | 0 |
 | the modules of `source/Ordinals` | 6,250 | 6,250 | 0 | 0 | 0 |
-| what they use from elsewhere | 4,416 | 4,416 | 0 | 0 | 0 |
+| the modules of `source/Groups` | 1,638 | 1,638 | 0 | 0 | 0 |
+| the modules of `source/Factorial` | 171 | 171 | 0 | 0 | 0 |
+| the modules of `source/Fin` | 502 | 502 | 0 | 0 | 0 |
+| what they use from elsewhere | 4,748 | 4,748 | 0 | 0 | 0 |
 | the built-in types | 5 | 5 | 0 | 0 | 0 |
-| all | 15,569 | 15,569 | 0 | 0 | 0 |
+| all | 18,212 | 18,212 | 0 | 0 | 0 |
 
 Every declaration of the translation is admitted, and `source/` holds
-all 15,569 of them, in 474 modules.
+all 18,212 of them, in 557 modules.
 
 A declaration is refused when AnTT rejects it, it has a hole where the
 translator found nothing to write, and it is blocked when it uses a
@@ -184,6 +188,22 @@ are initial segments, and Agda matches `refl` inside a pair in the case
 of a point below the image. The repairs go by cases on the points, with
 a lemma that nothing lies below the least element, and identify the
 points by `to-×-＝`.
+
+For `source/Groups` the folder holds five repairs. `＝-is-equivariant`
+in `Groups.GroupActions` and `φ` in `Groups.Aut` are given by copattern
+clauses with different patterns, a mix that the repairs write as one
+record value, the first of them with helpers that match `refl` on the
+carriers and on the structures. `twist-involute` in
+`Groups.ModularGroup.Twist` calls itself at `η se` from the clauses at
+`sr∙ se`, `sr²∙ se`, `r∙ se` and `r²∙ se`, which Agda accepts by
+size-change termination, and the repair takes the clauses at `inl` into
+a helper on `S-edge`, whose call at `se` is structural.
+`h-respects-≈[FA]` in `EGroups.Free` matches `refl` inside the pairs
+that relate two nonempty words, and the repair splits on the two signs
+in a helper on the components. `M-centrality` in `Iterative.Multisets`
+recurses through its where-helper `V`, which matches `refl` on `X ＝ Y`,
+and the repair passes the recursive call to that helper at `φ x`, with
+`X` and `φ` fixed.
 
 ## The changes to TypeTopology before translating
 

@@ -3,12 +3,18 @@
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.Factorial.PlusOneLC use +𝟙-cancellable
-from VibeTopology.Fin.Type' use Fin
+from VibeTopology.Fin.Type' use Fin, fsucc
 from VibeTopology.MLTT.Empty use 𝟘-elim
-from VibeTopology.MLTT.Id use ap
+from VibeTopology.MLTT.Empty-Type use 𝟘
+from VibeTopology.MLTT.Id use ap, ◌⁻¹
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Plus-Type use inr
+from VibeTopology.MLTT.Negation use is-empty, ◌≠◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Unit use 𝟙
+from VibeTopology.MLTT.Unit-Properties use 𝟙-is-not-𝟘
+from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Equiv use ⌜◌⌝, ◌≃◌
+from VibeTopology.UF.Subsingletons use is-central, is-prop, is-singleton
 
 -- @generated q
 abbrev pub q : (m : ℕ) → (n : ℕ) → (p : ◌≃◌ {0, 0} (Fin (succ m)) (Fin (succ n))) → ◌≃◌ {0, 0} (Fin m) (Fin n)
@@ -20,4 +26,67 @@ Fin-lc zero zero p = refl {x = zero}
 Fin-lc (succ m) zero p = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ m) zero} (⌜◌⌝ {0, 0} {X = Fin (succ m)} {Y = Fin zero} p (inr record {  }))
 Fin-lc zero (succ n) p = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} zero (succ n)} ((p).pr₂.pr₁.pr₁ (inr record {  }))
 Fin-lc (succ m) (succ n) p = ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = m} {x' = n} (Fin-lc m n (q m n p))
+
+-- @generated f
+abbrev pub f : (n : ℕ) → (x : Fin (succ n)) → (p : ◌＝◌ {0} {X = ◌+◌ {0, 0} (Fin (succ n)) (𝟙 {0})} (fsucc (succ n) x) (inr record {  })) → (x' : Fin (succ (succ n))) → ◌̇ {0}
+f n x p (inr _) = 𝟘 {0}
+f n x p (inl x') = 𝟙 {0}
+
+-- @generated g
+abbrev pub g : (n : ℕ) → {x : Fin (succ n)} → (p : ◌＝◌ {0} {X = ◌+◌ {0, 0} (Fin (succ n)) (𝟙 {0})} (fsucc (succ n) x) (inr record {  })) → (x' : ◌＝◌ {0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (Fin n) (𝟙 {0})) (𝟙 {0})} (inl x) (inr record {  })) → ◌＝◌ {1} {X = Type 0} (𝟙 {0}) (𝟘 {0})
+g n {x = x} p = ap {0, 1} {X = Fin (succ (succ n))} {Y = ◌̇ {0}} (f n x p) {x = inl x} {x' = inr record {  }}
+
+-- @generated positive-not-𝟎
+abbrev pub positive-not-𝟎 : (n : ℕ) → (x : Fin n) → ◌≠◌ {0} {X = ◌+◌ {0, 0} (Fin n) (𝟙 {0})} (fsucc n x) (inr record {  })
+positive-not-𝟎 zero x = λ p. 𝟘-elim {0, 0} {A = 𝟘 {0}} x
+positive-not-𝟎 (succ n) x = λ p. 𝟙-is-not-𝟘 (g n {x = x} p p)
+
+-- @generated ⟪◌⟫
+abbrev pub ⟪◌⟫ : (n : ℕ) → Fin (succ n)
+⟪◌⟫ zero = inr record {  }
+⟪◌⟫ (succ n) = inl (⟪◌⟫ n)
+
+-- @generated Fin0-is-empty
+abbrev pub Fin0-is-empty : is-empty {0} (Fin zero)
+Fin0-is-empty i = i
+
+-- @generated Fin0-is-prop
+abbrev pub Fin0-is-prop : is-prop {0} (Fin zero)
+Fin0-is-prop i = 𝟘-elim {0, 0} {A = (y : Fin zero) → ◌＝◌ {0} {X = Fin zero} i y} i
+
+-- @generated Fin1-is-prop
+abbrev pub Fin1-is-prop : is-prop {0} (Fin (succ zero))
+Fin1-is-prop (inr _) (inr _) = refl {x = inr record {  }}
+Fin1-is-prop (inr _) (inl x) = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = Fin (succ zero)} (inr record {  }) (inl x)} x
+Fin1-is-prop (inl x) y = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = Fin (succ zero)} (inl x) y} x
+
+-- @generated γ
+abbrev pub γ : (i : Fin (succ zero)) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (Fin zero) (𝟙 {0})} (inr record {  }) i
+γ (inr _) = refl {x = inr record {  }}
+γ (inl x) = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ◌+◌ {0, 0} (Fin zero) (𝟙 {0})} (inr record {  }) (inl x)} x
+
+-- @generated Fin1-is-singleton
+abbrev pub Fin1-is-singleton : is-singleton {0} (Fin (succ zero))
+Fin1-is-singleton = record { pr₁ = inr record {  } ; pr₂ = γ }
+
+-- @generated when-Fin-is-prop
+abbrev pub when-Fin-is-prop : (n : ℕ) → (x : is-prop {0} (Fin n)) → ◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ} n zero) (◌＝◌ {0} {X = ℕ} n (succ zero))
+when-Fin-is-prop zero i = inl (refl {x = zero})
+when-Fin-is-prop (succ zero) i = inr (refl {x = succ zero})
+when-Fin-is-prop (succ (succ n)) i = 𝟘-elim {0, 0} {A = ◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ} (succ (succ n)) zero) (◌＝◌ {0} {X = ℕ} (succ (succ n)) (succ zero))} (positive-not-𝟎 (succ n) (inr record {  }) (i (inl (inr record {  })) (inr record {  })))
+
+-- @generated when-Fin-is-singleton-zero
+abbrev pub when-Fin-is-singleton-zero : (x : is-singleton {0} (Fin zero)) → ◌＝◌ {0} {X = ℕ} zero (succ zero)
+when-Fin-is-singleton-zero r = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} zero (succ zero)} (r).pr₁
+
+-- @generated when-Fin-is-singleton-suc
+abbrev pub when-Fin-is-singleton-suc : (n : ℕ) → (pr₁ : Fin (succ n)) → (pr₂ : is-central {0} (Fin (succ n)) pr₁) → ◌＝◌ {0} {X = ℕ} (succ n) (succ zero)
+when-Fin-is-singleton-suc zero pr₁ pr₂ = refl {x = succ zero}
+when-Fin-is-singleton-suc (succ n) (inr _) c = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ (succ n)) (succ zero)} (positive-not-𝟎 (succ n) (inr record {  }) (◌⁻¹ {0} {X = ◌+◌ {0, 0} (Fin (succ n)) (𝟙 {0})} {x = inr record {  }} {y = fsucc (succ n) (inr record {  })} (c (inl (inr record {  })))))
+when-Fin-is-singleton-suc (succ n) (inl k) c = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ (succ n)) (succ zero)} (positive-not-𝟎 (succ n) k (c (inr record {  })))
+
+-- @generated when-Fin-is-singleton
+abbrev pub when-Fin-is-singleton : (n : ℕ) → (x : is-singleton {0} (Fin n)) → ◌＝◌ {0} {X = ℕ} n (succ zero)
+when-Fin-is-singleton zero x1 = when-Fin-is-singleton-zero x1
+when-Fin-is-singleton (succ n) x2 = when-Fin-is-singleton-suc n (x2).pr₁ (x2).pr₂
 

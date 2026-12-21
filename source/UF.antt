@@ -1,6 +1,9 @@
 pub mod Base
 pub mod Choice
 pub mod ClassicalLogic
+pub mod Classifiers
+pub mod Connected
+pub mod ConnectedTypes
 pub mod CumulativeHierarchy
 pub mod CumulativeHierarchy-LocallySmall
 pub mod DiscreteAndSeparated
@@ -36,12 +39,16 @@ pub mod Sets-Properties
 pub mod SigmaIdentity
 pub mod Singleton-Properties
 pub mod Size
+pub mod Size-TruncatedConnected
 pub mod SmallnessProperties
 pub mod Subsingletons
 pub mod Subsingletons-FunExt
 pub mod Subsingletons-Properties
 pub mod SubtypeClassifier
 pub mod SubtypeClassifier-Properties
+pub mod TruncatedTypes
+pub mod TruncationLevels
+pub mod Truncations
 pub mod UA-FunExt
 pub mod Univalence
 pub mod UniverseEmbedding

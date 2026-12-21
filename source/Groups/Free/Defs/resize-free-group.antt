@@ -22,12 +22,12 @@ use VibeTopology.Relations.ChurchRosser as Relations⋅ChurchRosser
 from VibeTopology.Relations.ChurchRosser use from-∿, to-∿
 from VibeTopology.Relations.SRTclosure use is-equiv-rel-transport, ◌^◌
 from VibeTopology.UF.Embeddings use equivs-are-embeddings', is-embedding, ∘-is-embedding
-from VibeTopology.UF.Equiv use equiv-to-singleton, inverses-are-retractions', inverses-are-sections', qinveq, ≃-sym, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌
+from VibeTopology.UF.Equiv use equiv-to-singleton, inverses-are-retractions', inverses-are-sections', logically-equivalent-props-are-equivalent, qinveq, ≃-sym, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌
 from VibeTopology.UF.FunExt use Fun-Ext, dfunext
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Size use equivs-have-any-size', ◌is◌small, ◌is◌small-map
+from VibeTopology.UF.Size use equivs-have-any-size', native-size-of-map, ◌is◌small, ◌is◌small-map
 from VibeTopology.UF.SmallnessProperties use ∘-small-maps
 from VibeTopology.UF.Subsingletons use Prop-Ext, existsUnique, to-subtype-＝, ×-is-prop
 from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
@@ -267,4 +267,12 @@ free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁼ A 
 -- @generated free-group-construction-step₂-ηᴳʳᵖ⁼
 abbrev pub free-group-construction-step₂-ηᴳʳᵖ⁼ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a' : A) → -＝₀- a' a') → (from_＝₀ : (a' : A) → (b' : A) → -＝₀- a' b' → ◌＝◌ {𝓤 + 1} {X = A} a' b') → (sq : general-set-quotients-exist⁼₂ {𝓤 + 1, 𝓤 + 1}) → (x : A) → free-group-construction.free-group-construction-step₁-free-group-construction-step₂-FA/∾⁼ {𝓤 + 1} A pt₀ pt₁ sq
 free-group-construction-step₂-ηᴳʳᵖ⁼ pt₀ pt₁ A -＝₀- refl₀ from_＝₀ sq = free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁼ {𝓤} A -＝₀- refl₀ from_＝₀ pt₀ pt₁ sq
+
+-- @generated η⁻-is-large
+abbrev pub η⁻-is-large {𝓤} : (fe₀ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤 + 2}) → (pe : Prop-Ext {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a' : A) → -＝₀- a' a') → (from_＝₀ : (a' : A) → (b' : A) → -＝₀- a' b' → ◌＝◌ {𝓤 + 1} {X = A} a' b') → ◌is◌small-map {𝓤 + 1, 𝓤 + 2, 𝓤 + 2} {X = A} {Y = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-FA/∾⁺ {𝓤 + 1} A pt₀ pt₂ (large-set-quotients₂ {𝓤 + 1, 𝓤 + 1} pt₁ fe₁ fe₀ pe)} (ηᴳʳᵖ {𝓤} fe₀ fe₁ pe pt₀ pt₁ pt₂ A -＝₀- refl₀ from_＝₀)
+η⁻-is-large fe₀ fe₁ pe pt₀ pt₁ pt₂ A -＝₀- refl₀ from_＝₀ = native-size-of-map {𝓤 + 1, 𝓤 + 2} {X = A} {Y = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-FA/∾⁺ {𝓤 + 1} A pt₀ pt₂ (large-set-quotients₂ {𝓤 + 1, 𝓤 + 1} pt₁ fe₁ fe₀ pe)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁺ {𝓤 + 1} A pt₀ pt₂ (large-set-quotients₂ {𝓤 + 1, 𝓤 + 1} pt₁ fe₁ fe₀ pe))
+
+-- @generated ∿-is-equivalent-to-∥≏∥
+abbrev pub ∿-is-equivalent-to-∥≏∥ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a' : A) → -＝₀- a' a') → (from_＝₀ : (a' : A) → (b' : A) → -＝₀- a' b' → ◌＝◌ {𝓤 + 1} {X = A} a' b') → (s : FA {𝓤} A -＝₀- refl₀ from_＝₀) → (t : FA {𝓤} A -＝₀- refl₀ from_＝₀) → ◌≃◌ {𝓤 + 1, 𝓤} (◌∾◌ {𝓤} pt₁ A -＝₀- refl₀ from_＝₀ s t) (◌∥≏∥◌ {𝓤} pt₀ A -＝₀- refl₀ from_＝₀ s t)
+∿-is-equivalent-to-∥≏∥ pt₀ pt₁ pt₂ pt₃ A -＝₀- refl₀ from_＝₀ s t = let r = Relations⋅ChurchRosser.◌∿◌ {𝓤 + 1} {X = free-group-construction.FA {𝓤 + 1} A} (free-group-construction.◌▷◌ {𝓤 + 1} A) s t in let r' = ∾-is-logically-equivalent-to-∥≏∥ {𝓤} pt₀ pt₁ pt₂ pt₃ A -＝₀- refl₀ from_＝₀ s t in logically-equivalent-props-are-equivalent {𝓤 + 1, 𝓤} {P = (pt₁).∥◌∥ r} {Q = (pt₀).∥◌∥ (◌≏◌ {𝓤} A -＝₀- refl₀ from_＝₀ s t)} ((pt₁).∥∥-is-prop r) ((pt₀).∥∥-is-prop (◌≏◌ {𝓤} A -＝₀- refl₀ from_＝₀ s t)) (r').pr₁ (r').pr₂
 

@@ -1,3 +1,4 @@
 pub mod CanonicalMap
+pub mod Decimal
 pub mod General
 pub mod Order

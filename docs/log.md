@@ -520,6 +520,147 @@ and the rest from six roots inside Ordinals.
   how-it-was-done.md, highlights.md and difficulties-and-decisions.md
   updated.
 
+## 2026-12-21, afternoon: source/Groups
+
+The closure of Ordinals and Groups had 94 declarations left (og42),
+from 13 roots, all outside Ordinals.
+
+- Groups.GroupActions. Id-equiv-Action-Iso_prelim is a name that Agda
+  reads as an operator with a hole inside it; AnTT read the converter's
+  spelling Id-equiv-Action-Iso◌prelim as the start of an operator. A row
+  of SPELLINGS.tsv (keyed by the AnTT module and the converter's
+  spelling, Groups.GroupActions.Id-equiv-Action-Iso◌prelim) spells it
+  Id-equiv-Action-Iso-prelim. ＝-is-equivariant gives the components of
+  an equivalence by two copattern clauses whose patterns differ at the
+  second action, and the translator kept the first clause's patterns,
+  leaving the second's structure unbound. A hand repair of the whole
+  block: the function passes the components of the two actions to
+  ＝-is-equivariant-split, which matches refl on the carriers, and
+  ＝-is-equivariant-at gives the two components at one carrier, the
+  first by ＝-is-equivariant-pr₁, which matches refl on the structures
+  (generator scratchpad eqv/gen.py). og45 12,040 (+15), nothing lost;
+  the module is complete but for one declaration blocked by Groups.Aut.
+- lostcheck.py now also compares AnTT's admitted counts module by
+  module (below, under the mistakes).
+- Groups.Aut: φ is given by three copattern clauses, the first at a
+  variable and the inner two at the pair (∣f∣ , is), a mix that the
+  translator leaves a hole. Hand repair: the nested record value, with
+  the projections of f and the translator's p₁ and p₂ (og47, module
+  complete).
+- passed.rs, helpers_of: a function beside the parent in the same
+  anonymous module, which the parent calls with its clause's variables
+  first, counted as the parent's helper even when something else calls
+  it too. For lemma-η and lemma-θ of twist-iter (Groups.ModularGroup.
+  Twist), and hmap-η and hmap-θ (UniversalProperty), each looked like
+  the other's helper; they are siblings in a where block, mutually
+  recursive over S-edge and R-edge. Such a sibling with other callers
+  is now public, so the pair is a mutual block like twist-η and
+  twist-θ. og47 12,074 (+34), nothing lost.
+- twist-involute (Groups.ModularGroup.Twist) calls itself at η se from
+  the clauses at sr∙ se, sr²∙ se, r∙ se and r²∙ se, which Agda accepts
+  by size-change termination. Hand repair: the clauses at inl are those
+  of a helper twist-involute-η on S-edge, whose call at se is
+  structural (twist/gen.py).
+- h-respects-≈[FA] (EGroups.Free) matches refl inside the pair of pairs
+  that relates two nonempty words. Hand repair: a helper on the
+  components of the two letters, the halves of the relation and the
+  recursive result, split on the two signs (hresp/gen.py).
+- passed.rs, abstracted: a helper's own variable at a place where the
+  parent matches was refused even when the recursion goes down at
+  another place, as in chain-lemma← (EGroups.Reduction), which recurses
+  on n while γ rebinds c after matching refl. It is now refused only
+  when no other matched place of the call has anything but the
+  helper's own variables, and AnTT judges the rest. og49 12,101 (+15
+  with the two repairs above), nothing lost; EGroups.Reduction
+  complete.
+- M-centrality (Iterative.Multisets): Agda's V matches refl on X ＝ Y
+  and the translator abstracts the recursive call over X and φ too, so
+  the call at φ' x is not structural. Hand repair: a helper
+  M-centrality-V takes X and φ before the call, abstracted over γ and u
+  alone (mcent/gen.py). A cycle with a repaired member takes all its
+  members from repairs, so M-centrality has a file too, as generated.
+- Three repairs needed a second run for an import (sr-η and its
+  siblings, 𝟘-elim, ◌⁻¹), and one helper name with ◌ read as an
+  operator.
+- emit/mod.rs, override_edges: a cycle with a repaired member keeps
+  its other members as holes, and Agda's edge from M-centrality-split
+  to M-centrality made one, although the repair of M-centrality-split
+  calls itself and no longer M-centrality. Of Agda's edges that close a
+  cycle through a repaired declaration, those to functions that its
+  text does not cite are now dropped (frozen16). og52 12,124 of 12,126;
+  Iterative.Multisets and Iterative.Sets complete.
+- omega.rs: a name for a record in Setω was made one name per record
+  over levels only for a record without parameters (Definition-2-16).
+  Definition-7-2 = good-freely-generated-group-exists takes the
+  article module's two hypotheses, which it leaves unused, and then the
+  record's parameters, and its clause applies the record to the ones it
+  binds. Such a name now gets its parts as well: Definition-7-2₀ and
+  Definition-7-2₁, the latter at the further level 𝓥' of universality.
+  With nothing left that uses the record whole, the record goes too.
+  frozen19. og56 admits all 12,126 declarations of the closure of
+  source/Ordinals and source/Groups; ttir23, uf44 and mltt-s38 lose
+  nothing; cargo test 176. frozen19 installed, patch regenerated (41
+  files), the four Groups repairs installed in VibeTopology (33 files
+  in all), the 29 Groups modules added to ROOTS.
+
+## 2026-12-21, evening: source/Factorial and source/Fin
+
+- Martin: "Do source/Factorial and source/Fin next." 19 modules (4 in
+  Factorial, 15 in Fin). Work copy ~/.cache/VibeTopology-ff, a clone of
+  the Ordinals and Groups work copy with its Agda interfaces, ported on
+  these 19 roots while the library is regenerated with Groups.
+- ff1, the first run with the installed translator (frozen19): all
+  1,725 declarations of the closure of the 19 modules admitted, with no
+  holes and nothing skipped in any of the 24 modules and submodules of
+  Fin and Factorial. Nothing new was needed: what the translation of
+  MLTT, UF, source/TypeTopology, Ordinals and Groups called for covers
+  them. The first port failed at once for want of tree/antt-project.json
+  in the cloned work copy, removed with the old tree.
+- The regeneration with Groups, 25 minutes in, was stopped and started
+  again (~/.cache/VibeTopology-regen-gff) with the 19 modules added to
+  ROOTS, so that one regeneration installs Groups, Factorial and Fin.
+
+## 2026-12-21, evening: source/Various
+
+- Martin: "Next do source/Various". 15 modules. Work copy
+  ~/.cache/VibeTopology-various, cloned from the Factorial/Fin one, ported
+  on these roots while the library is regenerated.
+- va1 (frozen19): 3,012 of 3,083 admitted. Roots: lem·0 in
+  CantorTheoremForEmbeddings (type mismatch, ϕ against rec), δ₁ in
+  LawvereFPT.generalized-Coquand (hypothesis of
+  global-invariance-under-≃-false quantifies over universes inside its
+  type, with an argument A that is itself a function of universes),
+  the data type E in RootsOfBooleanFunctions (nested: 𝕗 : E n ^ n → E n,
+  with _^_ the vectors of the module; 56 blocked behind it), and
+  ε-is-roots-lower-bound and ε-is-upper-bound-of-roots-lower-bounds
+  (not structural).
+- passed.rs, a field read off: the type of lem·0 mentions
+  'pr₁ retr-has-section U', which the copattern clause
+  'pr₁ retr-has-section U = ϕ U' gives without recursion, and the
+  translator passed it in as rec, so the generated statement itself
+  mixed ϕ U and rec U. A field of the parent given by a copattern
+  clause that mentions neither the parent nor a helper, with variables
+  before and after the projection, is now read off in the helper
+  (own_field). frozen20, va2 3,015 (+3), CantorTheoremForEmbeddings
+  complete.
+- passed.rs, undot first: in γ of the two lemmas Agda binds n inside
+  the pattern '_,_ {n} ₀ xs' and dots it among the leading arguments,
+  so the call passed in was abstracted over n, f and the rest and was
+  no structural call. undot.rs, until now a last resort, is tried
+  first. Tried for every helper (frozen21), it cost W-centrality in
+  W.Properties (9 declarations in ttir24 and uf45) and V' and
+  V-reordered in Iterative.Multisets, whose dots come from matching
+  refl; so helpers that match refl are left to the last resort
+  (frozen22). va3: 3,019 (+4: the two lemmas, ε-is-roots-infimum and
+  𝟚^n-has-inf).
+- frozen23 (the two passed.rs rules narrowed for the fixtures): va5
+  3,019 of 3,083, ff3 1,725, og59 12,126, ttir26, uf47 and mltt-s41
+  nothing lost, cargo test 176. Left in Various: the nested data type E
+  of RootsOfBooleanFunctions with the 62 declarations of the section on
+  formulas, a question for Martin since a translation would state them
+  with a type of tuples of formulas in place of E n ^ k; and
+  global-invariance-under-≃-false with δ₁ and γ₁.
+
 ## My mistakes
 
 Kept at Martin's request, for the history of the work: the mistakes I
@@ -615,3 +756,71 @@ are listed only where the mistake was mine rather than the code's.
   the 32-minute regeneration added 28 declarations. ROOTS already
   listed the MLTT and TypeTopology modules one by one, which should
   have told me. The 76 modules of source/Ordinals are now listed.
+
+- 2026-12-21: In the first ＝-is-equivariant repair I named a binder
+  `as`, a reserved word of AnTT, so AnTT could not read
+  Groups.GroupActions at all, and Groups.Torsors, which imports it,
+  went with it: 219 declarations. lostcheck.py reported nothing lost,
+  since it reads the lost names from the residue rows, and a module
+  that AnTT cannot read has none. Caught only because the total fell.
+  lostcheck.py now also compares AnTT's admitted counts module by
+  module, and reports og42 → og43 as the loss it was.
+
+- 2026-12-21 (Groups). To bring M-centrality into line I gave it an
+  override file of its own as generated, without first reading what an
+  override on the parent of a split does: it switches the split off, so
+  the file made M-centrality a cycle with Agda's V, and seven
+  declarations were lost in og50. Reading the emitter first would have
+  shown it.
+- 2026-12-21 (Groups). The first rule that made an override's edges
+  follow its text (frozen15) dropped every uncited edge to a function,
+  and so the edge from an Ordinals override to a helper that it names
+  with a spelling the citation check does not recognise: og51 lost 27
+  Ordinals declarations. I had foreseen the risk for constructors and
+  fields and not for the translator's own names. The rule now touches
+  only edges that close a cycle, which was the case it was written for.
+- 2026-12-21 (Groups). Twice I changed the alias rule in omega.rs on a
+  guess about the shape of Definition-7-2's clause (no patterns; then
+  the levels last), with a full run and three regressions each time,
+  before printing the clause and seeing the module's two hypotheses in
+  front. A debug print first would have saved two rounds.
+- 2026-12-21 (Various). I regression-tested frozen20 to frozen22 on the
+  libraries but ran cargo test only after frozen22, and the fixtures had
+  changed since frozen20: the field read-off rewrote the helpers of the
+  fixture FieldOfACall, which call the parent at other arguments, and
+  the first undot rewrote go₂ of OneType, whose dots are its own
+  arguments. Both rules are narrower now (the parent at the helper's
+  leading variables; dots among the variables of the parent's clause),
+  and cargo test goes with every build from here on.
+
+## 2026-12-21, 17:30 GMT: paused on euler, to continue on tychonoff
+
+State at the pause:
+- VibeTopology working tree (synced, NOT yet committed): the library
+  regenerated with Groups, Factorial and Fin installed in source/ and
+  residue/ (18,212 of 18,212 admitted, 557 modules), the 5 Groups
+  repairs in translation/overrides, ROOTS with the 29 Groups and 19
+  Factorial/Fin modules, SPELLINGS row, translator patch of frozen19
+  (the translator that made this library), CHANGES.md, README and docs
+  updated for it, html re-rendered (558 pages). Left to do: look over
+  the html, refresh docs/log.md (header + PROGRESS from line 9),
+  commit as Martin with no trailers, push.
+- The two Various changes of CHANGES.md are held back in
+  scripts-euler-2026-12-21/changes-various.md until Various is
+  installed, since the committed patch is frozen19's.
+- Translator source in antt/tools/agda2antt is at frozen23 (Various
+  changes); bin/agda2antt is still frozen19. cargo test passes on the
+  source. To continue: rebuild (target dir is per machine), install,
+  regenerate the patch from a pristine copy of AnTT's translator (the
+  pd3/a tree was in euler's scratchpad; recreate it from Rattle commit
+  3237c1496).
+- Local to euler, not synced: work copies ~/.cache/VibeTopology-og,
+  -ff, -various, -tt-ir, -uf-measure, -work, the run outputs in
+  ~/.cache/VibeTopology-omega, the frozen binaries and the scratchpad.
+  The scripts are copied to scripts-euler-2026-12-21/ here.
+- Open question to Martin: the nested data type E of
+  Various.RootsOfBooleanFunctions (leave, translator pass making it
+  mutual, or patch the module).
+- Martin, on euler after the pause: "leave E untranslated for now,
+  commit and push". So the formula section of RootsOfBooleanFunctions
+  (E and the 62 declarations on it) stays in Various' residue.

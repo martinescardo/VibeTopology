@@ -17,7 +17,7 @@ from VibeTopology.UF.Subsingletons use is-prop, propext, to-subtype-＝
 from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, negations-are-props, Π-is-prop
 from VibeTopology.UF.SubtypeClassifier use holds-is-prop, Ω, ◌holds
 from VibeTopology.UF.SubtypeClassifier-Properties use Ω-is-set
-from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
+from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt, univalence-gives-funext'
 from VibeTopology.UF.Univalence use Univalence, univalence-gives-propext
 pub mod inhabited-subsets
 
@@ -108,4 +108,16 @@ being-empty-subset-is-prop fe₀ fe₁ X A = Π-is-prop {𝓤, 𝓥} fe₀ {X = 
 -- @generated 𝓟-is-set'
 abbrev pub 𝓟-is-set' {𝓤} : (x : funext {𝓤, 𝓤 + 1}) → (x' : propext {𝓤}) → (X : ◌̇ {𝓤}) → is-set {𝓤 + 1} (𝓟 {𝓤, 𝓤} X)
 𝓟-is-set' = powersets-are-sets {𝓤}
+
+-- @generated subset-extensionality
+abbrev pub subset-extensionality {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → {X : ◌̇ {𝓤}} → {A : 𝓟 {𝓤, 𝓤} X} → {B : 𝓟 {𝓤, 𝓤} X} → (x'' : ◌⊆◌ {𝓤, 𝓤, 𝓤} X A B) → (x''' : ◌⊆◌ {𝓤, 𝓤, 𝓤} X B A) → ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} A B
+subset-extensionality pe fe {X = X} {A = A} {B = B} = subset-extensionality'' {𝓤, 𝓤} pe fe (lower-funext {𝓤, 𝓤, 𝓤, 𝓤 + 1} fe) {X = X} {A = A} {B = B}
+
+-- @generated subset-extensionality'
+abbrev pub subset-extensionality' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → {A : 𝓟 {𝓤, 𝓤} X} → {B : 𝓟 {𝓤, 𝓤} X} → (x : ◌⊆◌ {𝓤, 𝓤, 𝓤} X A B) → (x' : ◌⊆◌ {𝓤, 𝓤, 𝓤} X B A) → ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} A B
+subset-extensionality' ua₀ ua₁ {X = X} {A = A} {B = B} = subset-extensionality {𝓤} (univalence-gives-propext {𝓤} ua₀) (univalence-gives-funext' {𝓤, 𝓤 + 1} ua₀ ua₁) {X = X} {A = A} {B = B}
+
+-- @generated 𝓟-is-set
+abbrev pub 𝓟-is-set {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → is-set {𝓤 + 1} (𝓟 {𝓤, 𝓤} X)
+𝓟-is-set ua₀ ua₁ X x y = 𝓟-is-set' {𝓤} (univalence-gives-funext' {𝓤, 𝓤 + 1} ua₀ ua₁) (univalence-gives-propext {𝓤} ua₀) X x y
 

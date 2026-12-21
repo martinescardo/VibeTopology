@@ -6,7 +6,7 @@ from VibeTopology.MLTT.Identity-Type use refl
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use reflexive, symmetric, transitive
-from VibeTopology.Relations.SRTclosure use is-equiv-rel, s-closure, srt-closure, srt-symmetric, srt-transitive, ◌^◌
+from VibeTopology.Relations.SRTclosure use is-equiv-rel, s-closure, srt-closure, srt-extension, srt-induction, srt-symmetric, srt-transitive, ◌^◌, ◌⊑◌
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Subsingletons use is-prop
@@ -34,4 +34,12 @@ psrt-is-prop-valued pt {X = X} A x y = (pt).∥∥-is-prop (srt-closure {𝓤} {
 -- @generated psrt-is-equiv-rel
 abbrev pub psrt-is-equiv-rel {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → is-equiv-rel {𝓤, 𝓤} {X = X} (psrt-closure {𝓤} pt₀ {X = X} A)
 psrt-is-equiv-rel pt₀ pt₁ {X = X} A = record { pr₁ = psrt-is-prop-valued {𝓤} pt₀ {X = X} A ; pr₂ = record { pr₁ = psrt-reflexive {𝓤} pt₀ {X = X} A ; pr₂ = record { pr₁ = psrt-symmetric {𝓤} pt₀ pt₁ {X = X} A ; pr₂ = psrt-transitive {𝓤} pt₀ pt₁ {X = X} A } } }
+
+-- @generated psrt-extension
+abbrev pub psrt-extension {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → ◌⊑◌ {𝓤, 𝓤, 𝓤} {X = X} A (psrt-closure {𝓤} pt₀ {X = X} A)
+psrt-extension pt₀ pt₁ {X = X} A x y a = PropositionalTruncation.∥∥-functor {𝓤, 𝓤} pt₀ pt₀ pt₁ {X = A x y} {Y = srt-closure {𝓤} {X = X} A x y} (srt-extension {𝓤} {X = X} A x y) ((pt₀).∣◌∣ (A x y) a)
+
+-- @generated psrt-induction
+abbrev pub psrt-induction {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (A : X → X → ◌̇ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → (R : X → X → ◌̇ {𝓥}) → (x : (x : X) → (y : X) → is-prop {𝓥} (R x y)) → (x' : reflexive {𝓤, 𝓥} {X = X} R) → (x'' : symmetric {𝓤, 𝓥} {X = X} R) → (x''' : transitive {𝓤, 𝓥} {X = X} R) → (x'''' : ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} A R) → ◌⊑◌ {𝓤, 𝓤, 𝓥} {X = X} (psrt-closure {𝓤} pt₀ {X = X} A) R
+psrt-induction pt₀ {X = X} A pt₁ R p r s t A_included_in_R x y = (pt₁).∥∥-rec (srt-closure {𝓤} {X = X} A x y) (R x y) (p x y) (srt-induction {𝓤, 𝓥} {X = X} A R s r t A_included_in_R x y)
 

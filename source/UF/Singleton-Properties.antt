@@ -5,8 +5,11 @@ from VibeTopology.MLTT.Id use transport, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.UF.EquivalenceExamples use Σ-＝-≃
-from VibeTopology.UF.Subsingletons use center, is-central, is-singleton
+from VibeTopology.UF.Equiv use is-equiv, ◌≃◌
+from VibeTopology.UF.Equiv-FunExt use ≃-is-prop
+from VibeTopology.UF.EquivalenceExamples use singleton-≃, Σ-＝-≃
+from VibeTopology.UF.FunExt use FunExt
+from VibeTopology.UF.Subsingletons use center, is-central, is-singleton, pointed-props-are-singletons, singletons-are-props
 
 -- @generated p
 abbrev pub p {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (c : X) → (C : is-central {𝓤} X c) → (h : (x : X) → is-singleton {𝓥} (A x)) → (x : X) → (a : A x) → ◌＝◌ {𝓥} {X = A x} (transport {𝓤, 𝓥} {X = X} A {x = c} {y = x} (C x) (h c).pr₁) a
@@ -19,4 +22,8 @@ abbrev pub Σ-centrality {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {
 -- @generated Σ-is-singleton
 abbrev pub Σ-is-singleton {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x : is-singleton {𝓤} X) → (x' : (x' : X) → is-singleton {𝓥} (A x')) → is-singleton {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A)
 Σ-is-singleton {X = X} A r h = record { pr₁ = record { pr₁ = (r).pr₁ ; pr₂ = (h (r).pr₁).pr₁ } ; pr₂ = Σ-centrality {𝓤, 𝓥} {X = X} A (r).pr₁ (r).pr₂ h }
+
+-- @generated ≃-is-singleton
+abbrev pub ≃-is-singleton {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓥}) → (fe₂ : FunExt {𝓥, 𝓤}) → (fe₃ : FunExt {𝓥, 𝓥}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-singleton {𝓤} X) → (x' : is-singleton {𝓥} Y) → is-singleton {𝓤 ⊔ 𝓥} (◌≃◌ {𝓤, 𝓥} X Y)
+≃-is-singleton fe₀ fe₁ fe₂ fe₃ X Y i j = pointed-props-are-singletons {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = X → Y} (is-equiv {𝓤, 𝓥} {X = X} {Y = Y})} (singleton-≃ {𝓤, 𝓥} X Y i j) (≃-is-prop {𝓤, 𝓥} fe₀ fe₁ fe₂ fe₃ X Y (singletons-are-props {𝓥} Y j))
 

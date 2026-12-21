@@ -2,8 +2,11 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Plus-Type use ◌+◌
+from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Plus-Properties use inl-lc
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 
@@ -11,4 +14,22 @@ from VibeTopology.MLTT.Universes use ◌̇
 abbrev pub Fin : (x : ℕ) → ◌̇ {0}
 Fin zero = 𝟘 {0}
 Fin (succ n) = ◌+◌ {0, 0} (Fin n) (𝟙 {0})
+
+-- @generated fsucc
+abbrev pub fsucc : (n : ℕ) → (x : Fin n) → Fin (succ n)
+fsucc n = inl
+
+-- @generated suc-lc
+abbrev pub suc-lc : (n : ℕ) → {j : Fin n} → {k : Fin n} → (x : ◌＝◌ {0} {X = ◌+◌ {0, 0} (Fin n) (𝟙 {0})} (fsucc n j) (fsucc n k)) → ◌＝◌ {0} {X = Fin n} j k
+suc-lc n {j = j} {k = k} = inl-lc {0, 0} {X = Fin n} {Y = 𝟙 {0}} {x = j} {x' = k}
+
+-- @generated Fin-induction
+abbrev pub Fin-induction {𝓤} : (P : (n : ℕ) → Fin n → ◌̇ {𝓤}) → (x : (n : ℕ) → P (succ n) (inr record {  })) → (x' : (n : ℕ) → (i : Fin n) → P n i → P (succ n) (inl i)) → (n : ℕ) → (i : Fin n) → P n i
+Fin-induction P β σ zero i = 𝟘-elim {𝓤, 0} {A = P zero i} i
+Fin-induction P β σ (succ n) (inr _) = β n
+Fin-induction P β σ (succ n) (inl i) = σ n i (Fin-induction {𝓤} P β σ n i)
+
+-- @generated fzero
+abbrev pub fzero : (n : ℕ) → Fin (succ n)
+fzero n = inr record {  }
 

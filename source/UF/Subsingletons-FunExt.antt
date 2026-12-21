@@ -8,15 +8,17 @@ from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use ¬◌
 from VibeTopology.MLTT.Pi use Π, ◌∘◌
 from VibeTopology.MLTT.Plus-Type use ◌+◌
-from VibeTopology.MLTT.Sigma use ◌×'◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use ◌↔◌
-from VibeTopology.UF.Base use Idtofun
+from VibeTopology.UF.Base use Idtofun, to-Σ-＝
 from VibeTopology.UF.FunExt use Fun-Ext, dfunext, funext
 from VibeTopology.UF.Hedberg use local-hedberg', wconstant
 from VibeTopology.UF.Retracts use retract-of-prop
-from VibeTopology.UF.Subsingletons use is-prop, is-singleton, propext, sum-of-contradictory-props, ×-is-prop, ×-prop-criterion, 𝟘-is-prop, 𝟙-is-prop
+from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.Subsingletons use is-central, is-prop, is-singleton, propext, singletons-are-props, sum-of-contradictory-props, to-subtype-＝, ×-is-prop, ×-prop-criterion, 𝟘-is-prop, 𝟙-is-prop
 from VibeTopology.UF.Subsingletons-Properties use props-are-sets
 
 -- @generated Π-is-prop
@@ -36,8 +38,8 @@ abbrev pub negations-are-props {𝓤} : (x : funext {𝓤, 0}) → negations-are
 negations-are-props fe X = Π-is-prop {𝓤, 0} fe {X = X} (λ x. 𝟘 {0}) (λ x. 𝟘-is-prop {0})
 
 -- @generated Π₃-is-prop
-abbrev pub Π₃-is-prop {𝓤 𝓥 𝓦 𝓣} : (fe₀ : Fun-Ext {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓥, 𝓦 ⊔ 𝓣}) → (fe₂ : Fun-Ext {𝓦, 𝓣}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → {Z : (x : X) → Y x → ◌̇ {𝓦}} → (T : (x : X) → (y : Y x) → Z x y → ◌̇ {𝓣}) → (x : (x : X) → (y : Y x) → (z : Z x y) → is-prop {𝓣} (T x y z)) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} ((x' : X) → (y : Y x') → (z : Z x' y) → T x' y z)
-Π₃-is-prop fe₀ fe₁ fe₂ {X = X} {Y = Y} {Z = Z} T i = Π-is-prop {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} fe₀ {X = X} (λ x. (x' : Y x) → (y : Z x x') → T x x' y) (λ x. Π₂-is-prop {𝓥, 𝓦, 𝓣} fe₁ fe₂ {X = Y x} {Y = Z x} (T x) (i x))
+abbrev pub Π₃-is-prop {𝓤 𝓥 𝓦 𝓣} : (fe₀ : Fun-Ext {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓥, 𝓦 ⊔ 𝓣}) → (fe₂ : Fun-Ext {𝓦, 𝓣}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → {Z : (x : X) → Y x → ◌̇ {𝓦}} → (T' : (x : X) → (y : Y x) → Z x y → ◌̇ {𝓣}) → (x : (x : X) → (y : Y x) → (z : Z x y) → is-prop {𝓣} (T' x y z)) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} ((x' : X) → (y : Y x') → (z : Z x' y) → T' x' y z)
+Π₃-is-prop fe₀ fe₁ fe₂ {X = X} {Y = Y} {Z = Z} T' i = Π-is-prop {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} fe₀ {X = X} (λ x. (x' : Y x) → (y : Z x x') → T' x x' y) (λ x. Π₂-is-prop {𝓥, 𝓦, 𝓣} fe₁ fe₂ {X = Y x} {Y = Z x} (T' x) (i x))
 
 -- @generated Π₄-is-prop
 abbrev pub Π₄-is-prop {𝓤 𝓥₀ 𝓥₁ 𝓥₂ 𝓥₃} : (fe₀ : Fun-Ext {𝓤, ((𝓥₀ ⊔ 𝓥₁) ⊔ 𝓥₂) ⊔ 𝓥₃}) → (fe₁ : Fun-Ext {𝓥₀, (𝓥₁ ⊔ 𝓥₂) ⊔ 𝓥₃}) → (fe₂ : Fun-Ext {𝓥₁, 𝓥₂ ⊔ 𝓥₃}) → (fe₃ : Fun-Ext {𝓥₂, 𝓥₃}) → {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥₀}} → {C : (a : A) → B a → ◌̇ {𝓥₁}} → {D : (a : A) → (b : B a) → C a b → ◌̇ {𝓥₂}} → (E : (a : A) → (b : B a) → (c' : C a b) → D a b c' → ◌̇ {𝓥₃}) → (x : (a : A) → (b : B a) → (c' : C a b) → (d : D a b c') → is-prop {𝓥₃} (E a b c' d)) → is-prop {(((𝓤 ⊔ 𝓥₀) ⊔ 𝓥₁) ⊔ 𝓥₂) ⊔ 𝓥₃} ((a : A) → (b : B a) → (c' : C a b) → (d : D a b c') → E a b c' d)
@@ -126,4 +128,40 @@ identifications-with-props-are-props pe fe P i = γ {𝓤} pe fe P i
 -- @generated equal-𝟙-gives-holds
 abbrev pub equal-𝟙-gives-holds {𝓤} : (P : ◌̇ {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = Type 𝓤} P (𝟙 {𝓤})) → P
 equal-𝟙-gives-holds P r = Idtofun {𝓤} {X = 𝟙 {𝓤}} {Y = P} (◌⁻¹ {𝓤 + 1} {X = Type 𝓤} {x = P} {y = 𝟙 {𝓤}} r) record {  }
+
+-- @generated iss
+abbrev pub iss {𝓤} : (fe : funext {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (φ' : is-central {𝓤} X x) → (y : X) → (γ' : is-central {𝓤} X y) → is-set {𝓤} X
+iss fe {X = X} x φ' y γ' x' y' = props-are-sets {𝓤} X (singletons-are-props {𝓤} X record { pr₁ = y ; pr₂ = γ' }) x' y'
+
+-- @generated δ
+abbrev pub δ {𝓤} : (fe : funext {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (φ' : is-central {𝓤} X x) → (y : X) → (γ' : is-central {𝓤} X y) → ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ v. (x' : X) → ◌＝◌ {𝓤} {X = X} v x')} record { pr₁ = x ; pr₂ = φ' } record { pr₁ = y ; pr₂ = γ' }
+δ fe {X = X} x φ' y γ' = to-Σ-＝ {𝓤, 𝓤} {X = X} {A = λ v. (x' : X) → ◌＝◌ {𝓤} {X = X} v x'} {σ = record { pr₁ = x ; pr₂ = φ' }} {τ = record { pr₁ = y ; pr₂ = γ' }} record { pr₁ = φ' y ; pr₂ = dfunext {𝓤, 𝓤} fe X (◌＝◌ {𝓤} {X = X} y) (transport {𝓤, 𝓤} {X = X} (λ v. (x' : X) → ◌＝◌ {𝓤} {X = X} v x') {x = x} {y = y} (φ' y) φ') γ' (λ z. iss {𝓤} fe {X = X} x φ' y γ' y z (transport {𝓤, 𝓤} {X = X} (λ v. (x' : X) → ◌＝◌ {𝓤} {X = X} v x') {x = x} {y = y} (φ' y) φ' z) (γ' z)) }
+
+-- @generated being-singleton-is-prop
+abbrev pub being-singleton-is-prop {𝓤} : (x : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} (is-singleton {𝓤} X)
+being-singleton-is-prop fe X r r' = δ {𝓤} fe {X = X} (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂
+
+-- @generated s
+abbrev pub s {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Type 𝓤) → (i : is-prop {𝓤} P) → (p : P) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝟙 {𝓤}) P
+s fe pe P i p = pe (𝟙 {𝓤}) P (𝟙-is-prop {𝓤}) i (λ x. p) (λ x. record {  })
+
+-- @generated φ
+abbrev pub φ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : ◌̇ {𝓤}) → is-prop {𝓤} (◌×'◌ {𝓤, 𝓤} (is-prop {𝓤} P) P)
+φ fe pe P r = ×-is-prop {𝓤, 𝓤} (is-prop {𝓤} P) P (being-prop-is-prop {𝓤} P fe) (r).pr₁ record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (σ : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (λ v. ◌×'◌ {𝓤, 𝓤} (is-prop {𝓤} v) v)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (λ v. ◌×'◌ {𝓤, 𝓤} (is-prop {𝓤} v) v)} record { pr₁ = 𝟙 {𝓤} ; pr₂ = record { pr₁ = 𝟙-is-prop {𝓤} ; pr₂ = record {  } } } σ
+γ₁ fe pe r = to-subtype-＝ {𝓤 + 1, 𝓤} {X = Type 𝓤} {A = λ v. ◌×'◌ {𝓤, 𝓤} (is-prop {𝓤} v) v} {x = 𝟙 {𝓤}} {y = (r).pr₁} {a = record { pr₁ = 𝟙-is-prop {𝓤} ; pr₂ = record {  } }} {b = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ }} (φ {𝓤} fe pe) (s {𝓤} fe pe (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂)
+
+-- @generated T
+abbrev pub T {𝓤} : ◌̇ {𝓤 + 1}
+T = Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ P. ◌×'◌ {𝓤, 𝓤} (is-prop {𝓤} P) P)
+
+-- @generated 𝟙-is-true-props-center
+abbrev pub 𝟙-is-true-props-center {𝓤} : (x : funext {𝓤, 𝓤}) → (x' : propext {𝓤}) → (σ : T {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (λ P. ◌×'◌ {𝓤, 𝓤} (is-prop {𝓤} P) P)} record { pr₁ = 𝟙 {𝓤} ; pr₂ = record { pr₁ = 𝟙-is-prop {𝓤} ; pr₂ = record {  } } } σ
+𝟙-is-true-props-center fe pe = γ₁ {𝓤} fe pe
+
+-- @generated the-true-props-form-a-singleton-type
+abbrev pub the-true-props-form-a-singleton-type {𝓤} : (x : funext {𝓤, 𝓤}) → (x' : propext {𝓤}) → is-singleton {𝓤 + 1} (T {𝓤})
+the-true-props-form-a-singleton-type fe pe = record { pr₁ = record { pr₁ = 𝟙 {𝓤} ; pr₂ = record { pr₁ = 𝟙-is-prop {𝓤} ; pr₂ = record {  } } } ; pr₂ = 𝟙-is-true-props-center {𝓤} fe pe }
 

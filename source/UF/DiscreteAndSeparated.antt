@@ -70,20 +70,20 @@ abbrev pub 𝟚-is-¬¬-separated : is-¬¬-separated {0} 𝟚
 𝟚-is-¬¬-separated = discrete-is-¬¬-separated {0} 𝟚 𝟚-is-discrete
 
 -- @generated lemma₀
-abbrev pub lemma₀ {𝓤 𝓥} : (fe : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (s' : (x : X) → is-¬¬-separated {𝓥} (Y x)) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → (h' : ¬¬◌ {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} f' g')) → (x : ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x : X) → Y x} f' g') → (x' : X) → ◌＝◌ {𝓥} {X = Y x'} (f' x') (g' x')
-lemma₀ fe {X = X} {Y = Y} s' f' g' h' r' x = ap {𝓤 ⊔ 𝓥, 𝓥} {X = (x' : X) → Y x'} {Y = Y x} (λ -'. -' x) {x = f'} {x' = g'} r'
+abbrev pub lemma₀ {𝓤 𝓥} : (fe : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (s' : (x : X) → is-¬¬-separated {𝓥} (Y x)) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → (h'' : ¬¬◌ {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} f' g')) → (x : ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x : X) → Y x} f' g') → (x' : X) → ◌＝◌ {𝓥} {X = Y x'} (f' x') (g' x')
+lemma₀ fe {X = X} {Y = Y} s' f' g' h'' r' x = ap {𝓤 ⊔ 𝓥, 𝓥} {X = (x' : X) → Y x'} {Y = Y x} (λ -'. -' x) {x = f'} {x' = g'} r'
 
 -- @generated lemma₁
-abbrev pub lemma₁ {𝓤 𝓥} : (fe : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (s' : (x : X) → is-¬¬-separated {𝓥} (Y x)) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → (h' : ¬¬◌ {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} f' g')) → (x : X) → ¬¬◌ {𝓥} (◌＝◌ {𝓥} {X = Y x} (f' x) (g' x))
-lemma₁ fe {X = X} Y s' f' g' h' = λ x g''. h' (λ x'. g'' (lemma₀ {𝓤, 𝓥} fe {X = X} {Y = Y} s' f' g' h' x' x))
+abbrev pub lemma₁ {𝓤 𝓥} : (fe : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (s' : (x : X) → is-¬¬-separated {𝓥} (Y x)) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → (h'' : ¬¬◌ {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} f' g')) → (x : X) → ¬¬◌ {𝓥} (◌＝◌ {𝓥} {X = Y x} (f' x) (g' x))
+lemma₁ fe {X = X} Y s' f' g' h'' = λ x g''. h'' (λ x'. g'' (lemma₀ {𝓤, 𝓥} fe {X = X} {Y = Y} s' f' g' h'' x' x))
 
 -- @generated lemma₂
-abbrev pub lemma₂ {𝓤 𝓥} : (fe : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (s' : (x : X) → is-¬¬-separated {𝓥} (Y x)) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → (h' : ¬¬◌ {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} f' g')) → (x : X) → ◌＝◌ {𝓥} {X = Y x} (f' x) (g' x)
-lemma₂ fe {X = X} Y s' f' g' h' x = s' x (f' x) (g' x) (lemma₁ {𝓤, 𝓥} fe {X = X} Y s' f' g' h' x)
+abbrev pub lemma₂ {𝓤 𝓥} : (fe : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (s' : (x : X) → is-¬¬-separated {𝓥} (Y x)) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → (h'' : ¬¬◌ {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} f' g')) → (x : X) → ◌＝◌ {𝓥} {X = Y x} (f' x) (g' x)
+lemma₂ fe {X = X} Y s' f' g' h'' x = s' x (f' x) (g' x) (lemma₁ {𝓤, 𝓥} fe {X = X} Y s' f' g' h'' x)
 
 -- @generated Π-is-¬¬-separated
 abbrev pub Π-is-¬¬-separated {𝓤 𝓥} : (x : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (x' : (x' : X) → is-¬¬-separated {𝓥} (Y x')) → is-¬¬-separated {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)
-Π-is-¬¬-separated fe {X = X} Y s' f' g' h' = dfunext {𝓤, 𝓥} fe X Y f' g' (lemma₂ {𝓤, 𝓥} fe {X = X} Y s' f' g' h')
+Π-is-¬¬-separated fe {X = X} Y s' f' g' h'' = dfunext {𝓤, 𝓥} fe X Y f' g' (lemma₂ {𝓤, 𝓥} fe {X = X} Y s' f' g' h'')
 
 -- @generated Cantor-is-¬¬-separated
 abbrev pub Cantor-is-¬¬-separated : (x : funext₀) → is-¬¬-separated {0} (ℕ → 𝟚)
@@ -171,7 +171,7 @@ retract-is-discrete X Y r' d = λ y y'. g {𝓤, 𝓥} {X = X} {Y = Y} (r').pr�
 
 -- @generated isolated-inl
 abbrev pub isolated-inl {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (i : is-isolated {𝓤} {X = X} x) → (y : X) → (r' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} x y))} (i y) (inl r')
-isolated-inl {X = X} x i y r' = let r'' = ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} x y)) in equality-cases {𝓤, 𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} {Y = ¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} x y)} {A = ◌＝◌ {𝓤} {X = r''} (i y) (inl r')} (i y) (λ p q'. ◌∙◌ {𝓤} {X = r''} {x = i y} {y = inl p} {z = inl r'} q' (ap {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} {Y = r''} inl {x = p} {x' = r'} (isolated-points-are-h-isolated {𝓤} {X = X} x i y p r'))) (λ h' q'. 𝟘-elim {𝓤, 0} {A = ◌＝◌ {𝓤} {X = r''} (i y) (inl r')} (h' r'))
+isolated-inl {X = X} x i y r' = let r'' = ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} x y)) in equality-cases {𝓤, 𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} {Y = ¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} x y)} {A = ◌＝◌ {𝓤} {X = r''} (i y) (inl r')} (i y) (λ p q'. ◌∙◌ {𝓤} {X = r''} {x = i y} {y = inl p} {z = inl r'} q' (ap {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} {Y = r''} inl {x = p} {x' = r'} (isolated-points-are-h-isolated {𝓤} {X = X} x i y p r'))) (λ h'' q'. 𝟘-elim {𝓤, 0} {A = ◌＝◌ {𝓤} {X = r''} (i y) (inl r')} (h'' r'))
 
 -- @generated discrete-inl
 abbrev pub discrete-inl {𝓤} : {X : ◌̇ {𝓤}} → (d : is-discrete {𝓤} X) → (x : X) → (y : X) → (r' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} x y))} (d x y) (inl r')
@@ -262,7 +262,7 @@ abbrev pub +-is-discrete {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥})
 -- @generated κ
 abbrev pub κ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (P : X → ◌̇ {𝓥}) → (pv : (x : X) → is-prop {𝓥} (P x)) → (d : is-discrete {𝓤} X) → (x : X) → (p : P x) → (y : X) → (q' : P y) → (x' : is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} x y)) → is-decidable {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} P} record { pr₁ = x ; pr₂ = p } record { pr₁ = y ; pr₂ = q' })
 κ {X = X} P pv d x p y q' (inl e) = inl (to-subtype-＝ {𝓤, 𝓥} {X = X} {A = P} {x = x} {y = y} {a = p} {b = q'} pv e)
-κ {X = X} P pv d x p y q' (inr ne) = inr (λ h'. ne (ap {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} P} {Y = X} (λ r'. (r').pr₁) {x = record { pr₁ = x ; pr₂ = p }} {x' = record { pr₁ = y ; pr₂ = q' }} h'))
+κ {X = X} P pv d x p y q' (inr ne) = inr (λ h''. ne (ap {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} P} {Y = X} (λ r'. (r').pr₁) {x = record { pr₁ = x ; pr₂ = p }} {x' = record { pr₁ = y ; pr₂ = q' }} h''))
 
 -- @generated subtype-is-discrete
 abbrev pub subtype-is-discrete {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (P : X → ◌̇ {𝓥}) → (x : (x : X) → is-prop {𝓥} (P x)) → (x' : is-discrete {𝓤} X) → is-discrete {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} P)
@@ -434,4 +434,16 @@ equiv-to-discrete X Y r' = equivs-preserve-discreteness {𝓤, 𝓥} {X = X} {Y 
 -- @generated is-discrete'
 pub record is-discrete' {𝓤} (X : ◌̇ {𝓤}) : Type 𝓤 where
   pub discrete'-gives-discrete : is-discrete {𝓤} X
+
+-- @generated h'
+abbrev pub h' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (f' : 𝟙 {𝓥} → X) → (h'' : is-h-isolated {𝓤} {X = X} (f' record {  })) → (p : 𝟙 {𝓥}) → is-h-isolated {𝓤} {X = X} (f' p)
+h' {X = X} f' h'' _ = λ y. h'' y
+
+-- @generated global-point-is-embedding
+abbrev pub global-point-is-embedding {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (f' : 𝟙 {𝓥} → X) → (x : is-h-isolated {𝓤} {X = X} (f' record {  })) → is-embedding {𝓥, 𝓤} {X = 𝟙 {𝓥}} {Y = X} f'
+global-point-is-embedding {X = X} f' h'' = maps-of-props-into-h-isolated-points-are-embeddings {𝓥, 𝓤} {P = 𝟙 {𝓥}} {X = X} f' (𝟙-is-prop {𝓥}) (h' {𝓤, 𝓥} {X = X} f' h'')
+
+-- @generated embeddings-reflect-discreteness
+abbrev pub embeddings-reflect-discreteness {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f') → (x' : is-discrete {𝓥} Y) → is-discrete {𝓤} X
+embeddings-reflect-discreteness {X = X} {Y = Y} f' e = lc-maps-reflect-discreteness {𝓤, 𝓥} {X = X} {Y = Y} f' (embeddings-are-lc {𝓤, 𝓥} {X = X} {Y = Y} f' e)
 

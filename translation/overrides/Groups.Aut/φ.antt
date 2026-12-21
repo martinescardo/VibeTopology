@@ -1,0 +1,8 @@
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+
+-- OVERRIDE (hand-written). Agda gives φ by three copattern clauses, the first at a variable and the
+-- two inner ones at the pair (∣f∣ , is), and the translator leaves such a mix of copatterns a hole.
+-- Here φ is the nested record value, with ∣f∣ and is the projections of f, and the where-helpers p
+-- of the two inner clauses are p₁ and p₂, as the translator writes them.
+abbrev pub φ {𝓤} : (fe : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (i : is-set {𝓤} X) → (f : Aut {𝓤} X) → Sigma {𝓤, 𝓤} (Aut {𝓤} X) (λ f'. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X → X} (is-equiv {𝓤, 𝓤} {X = X} {Y = X})} (◌·◌ {𝓤} fe X i f' f) (e₁ {𝓤} fe X i)) (◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X → X} (is-equiv {𝓤, 𝓤} {X = X} {Y = X})} (◌·◌ {𝓤} fe X i f f') (e₁ {𝓤} fe X i)))
+φ fe X i f = record { pr₁ = ≃-sym {𝓤, 𝓤} X X f ; pr₂ = record { pr₁ = to-Σ-＝ {𝓤, 𝓤} record { pr₁ = p₁ {𝓤} fe X i (f).pr₁ (f).pr₂ ; pr₂ = being-equiv-is-prop'' {𝓤} {X = X} {Y = X} fe _ _ _ } ; pr₂ = to-Σ-＝ {𝓤, 𝓤} record { pr₁ = p₂ {𝓤} fe X i (f).pr₁ (f).pr₂ ; pr₂ = being-equiv-is-prop'' {𝓤} {X = X} {Y = X} fe _ _ _ } } }

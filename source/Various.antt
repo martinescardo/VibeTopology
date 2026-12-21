@@ -1,1 +1,2 @@
 pub mod LawvereFPT
+pub mod LawvereFPT-Generalized

@@ -9,3 +9,5 @@ Agda.Builtin.Int.negsuc	negsucc
 Type	Type'
 # A name that is a part of an operator of AnTT's Prim, where AnTT reads it as that operator: written as the operator, which it then shadows, since it means the same.
 MGS.MLTT.¬	¬◌
+# A name that Agda reads as an operator with a hole inside its own name, which AnTT reads as the start of an operator: the hole written as a hyphen.
+Groups.GroupActions.Id-equiv-Action-Iso◌prelim	Id-equiv-Action-Iso-prelim

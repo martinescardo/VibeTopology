@@ -1,0 +1,14 @@
+from VibeTopology.MLTT.Id use ◌⁻¹
+from VibeTopology.UF.Univalence use idtoeq-eqtoid
+
+-- OVERRIDE (hand-written), the block of M-centrality-split. Agda's where-helper V matches refl on
+-- X ＝ Y and on 𝕗 ＝ idtoeq X Y p, and makes the recursive call at φ x for the φ of the pattern
+-- ssup X φ. The translator passes that call abstracted over X and φ as well, as V rebinds them,
+-- and a call at φ' x for a bound φ' is no structural call. Here the helper M-centrality-V takes
+-- X and φ before the call, which is abstracted over γ and u alone, so that M-centrality-split
+-- makes it at φ x.
+abbrev M-centrality-V {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (rec : (γ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (u : (x : X) → ◌≃ᴹ◌ {𝓤} (φ x) (γ (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = X} (idtoeq {𝓤} X X (refl {x = X})) x))) → (x : X) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = 𝕄 {𝓤}} (◌≃ᴹ◌ {𝓤} (φ x))} (M-center {𝓤} (φ x)) record { pr₁ = γ (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = X} (idtoeq {𝓤} X X (refl {x = X})) x) ; pr₂ = u x }) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (p : ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) → (𝕗 : ◌≃◌ {𝓤, 𝓤} X Y) → (u : (x : X) → ◌≃ᴹ◌ {𝓤} (φ x) (γ (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 x))) → (x : ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X → Y} (is-equiv {𝓤, 𝓤} {X = X} {Y = Y})} 𝕗 (idtoeq {𝓤} X Y p)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = 𝕄 {𝓤}} (◌≃ᴹ◌ {𝓤} (ssup X φ))} (M-center {𝓤} (ssup X φ)) record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = 𝕗 ; pr₂ = u } }
+M-centrality-V ua₀ ua₁ X φ rec _ γ refl _ u refl = IV {𝓤} ua₀ ua₁ {X = X} φ γ u (rec γ u)
+
+abbrev pub M-centrality-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (M : 𝕄 {𝓤}) → (pr₁ : 𝕄 {𝓤}) → (pr₂ : ◌≃ᴹ◌ {𝓤} M pr₁) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = 𝕄 {𝓤}} (◌≃ᴹ◌ {𝓤} M)} (M-center {𝓤} M) record { pr₁ = pr₁ ; pr₂ = pr₂ }
+M-centrality-split ua₀ ua₁ (ssup X φ) (ssup Y γ) r = M-centrality-V {𝓤} ua₀ ua₁ X φ (λ γ' u x. M-centrality-split {𝓤} ua₀ ua₁ (φ x) (γ' (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = X} (idtoeq {𝓤} X X (refl {x = X})) x)) (u x)) Y γ ((ua₀ X Y).pr₁.pr₁ (r).pr₁) (r).pr₁ (r).pr₂ (◌⁻¹ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X → Y} (is-equiv {𝓤, 𝓤} {X = X} {Y = Y})} {x = idtoeq {𝓤} X Y ((ua₀ X Y).pr₁.pr₁ (r).pr₁)} {y = (r).pr₁} (idtoeq-eqtoid {𝓤} ua₀ X Y (r).pr₁))

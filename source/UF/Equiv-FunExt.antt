@@ -9,10 +9,13 @@ from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use fiber
 from VibeTopology.UF.Base use happly', to-Σ-＝, to-Σ-＝'
 from VibeTopology.UF.Equiv use equiv-to-prop, equivs-are-qinvs, fg'', hf'', idtoeq, inverse, inverses-are-retractions, inverses-are-sections, inversion-involutive, is-equiv, qinv, qinveq, qinvs-are-equivs, qinvs-are-vv-equivs, ∘-is-equiv, ≃-refl, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■, ◌●◌
-from VibeTopology.UF.FunExt use FunExt, dfunext, funext, happly-funext, naive-funext
+from VibeTopology.UF.FunExt use Fun-Ext, FunExt, dfunext, funext, happly-funext, naive-funext
 from VibeTopology.UF.Retracts use has-section, is-section, retract-of-singleton
+from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.Sets-Properties use equiv-to-set, Π-is-set, Σ-is-set
 from VibeTopology.UF.Subsingletons use is-prop, is-singleton, propext, singletons-are-props, to-subtype-＝, ×-prop-criterion
 from VibeTopology.UF.Subsingletons-FunExt use identifications-with-props-are-props
+from VibeTopology.UF.Subsingletons-Properties use props-are-sets
 
 -- @generated g'₁
 abbrev pub g'₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {A : ◌̇ {𝓦}} → (nfe : naive-funext {𝓥, 𝓦}) → (nfe' : naive-funext {𝓤, 𝓦}) → (f : X → Y) → (g : Y → X) → (η'' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g (f x)) (λ x. x)) → (ε'' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f (g x)) (λ x. x)) → (x : X → A) → (x' : Y) → A
@@ -257,4 +260,32 @@ prop-univalent-≃ pe fe X P i = record { pr₁ = idtoeq {𝓤} X P ; pr₂ = pr
 -- @generated ≃-is-prop
 abbrev pub ≃-is-prop {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓥}) → (fe₂ : FunExt {𝓥, 𝓤}) → (fe₃ : FunExt {𝓥, 𝓥}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-prop {𝓥} Y) → is-prop {𝓤 ⊔ 𝓥} (◌≃◌ {𝓤, 𝓥} X Y)
 ≃-is-prop fe₀ fe₁ fe₂ fe₃ X Y i r' r'' = to-subtype-＝ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = X → Y} {A = is-equiv {𝓤, 𝓥} {X = X} {Y = Y}} {x = (r').pr₁} {y = (r'').pr₁} {a = (r').pr₂} {b = (r'').pr₂} (being-equiv-is-prop {𝓤, 𝓥} fe₀ fe₂ fe₃ {X = X} {Y = Y}) (dfunext {𝓤, 𝓥} fe₁ X (λ x. Y) (r').pr₁ (r'').pr₁ (λ x. i ((r').pr₁ x) ((r'').pr₁ x)))
+
+-- @generated ≃-refl-right'
+abbrev pub ≃-refl-right' {𝓥 𝓤} : (x : funext {𝓥, 𝓤}) → (x' : funext {𝓥, 𝓥}) → (x'' : funext {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (α' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌＝◌ {𝓥 ⊔ 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓥 ⊔ 𝓤, 𝓥 ⊔ 𝓤} {X = X → Y} (is-equiv {𝓤, 𝓥} {X = X} {Y = Y})} (◌●◌ {𝓤, 𝓥, 𝓥} X Y Y α' (≃-refl {𝓥} Y)) α'
+≃-refl-right' fe₀ fe₁ fe₂ {X = X} {Y = Y} α' = let r' = ∘-is-equiv {𝓤, 𝓥, 𝓥} X Y Y (α').pr₁ (≃-refl {𝓥} Y).pr₁ (α').pr₂ (≃-refl {𝓥} Y).pr₂ in to-Σ-＝' {𝓥 ⊔ 𝓤, 𝓥 ⊔ 𝓤} (X → Y) (is-equiv {𝓤, 𝓥} {X = X} {Y = Y}) (λ x. (≃-refl {𝓥} Y).pr₁ ((α').pr₁ x)) {y = r'} {y' = (α').pr₂} (being-equiv-is-prop' {𝓤, 𝓥} {X = X} {Y = Y} fe₀ fe₁ fe₂ fe₀ (λ v. (≃-refl {𝓥} Y).pr₁ ((α').pr₁ v)) r' (α').pr₂)
+
+-- @generated ≃-assoc
+abbrev pub ≃-assoc {𝓤 𝓥 𝓦 𝓣} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓣, 𝓤}) → (fe₂ : FunExt {𝓣, 𝓣}) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (Z : ◌̇ {𝓦}) → {T : ◌̇ {𝓣}} → (α' : ◌≃◌ {𝓤, 𝓥} X Y) → (β : ◌≃◌ {𝓥, 𝓦} Y Z) → (γ' : ◌≃◌ {𝓦, 𝓣} Z T) → ◌＝◌ {𝓤 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣} {X = X → T} (is-equiv {𝓤, 𝓣} {X = X} {Y = T})} (◌●◌ {𝓤, 𝓥, 𝓣} X Y T α' (◌●◌ {𝓥, 𝓦, 𝓣} Y Z T β γ')) (◌●◌ {𝓤, 𝓦, 𝓣} X Z T (◌●◌ {𝓤, 𝓥, 𝓦} X Y Z α' β) γ')
+≃-assoc fe₀ fe₁ fe₂ {X = X} Y Z {T = T} = ≃-assoc' {𝓣, 𝓤, 𝓥, 𝓦} fe₁ fe₂ fe₀ {X = X} Y Z {T = T}
+
+-- @generated ≃-sym-right-inverse
+abbrev pub ≃-sym-right-inverse {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (α' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X → X} (is-equiv {𝓤, 𝓤} {X = X} {Y = X})} (◌●◌ {𝓤, 𝓥, 𝓤} X Y X α' (≃-sym {𝓤, 𝓥} X Y α')) (≃-refl {𝓤} X)
+≃-sym-right-inverse fe {X = X} Y = ≃-sym-right-inverse' {𝓤, 𝓥} fe {X = X} Y
+
+-- @generated ≃-refl-right
+abbrev pub ≃-refl-right {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓤}) → (fe₂ : FunExt {𝓥, 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (α' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = X → Y} (is-equiv {𝓤, 𝓥} {X = X} {Y = Y})} (◌●◌ {𝓤, 𝓥, 𝓥} X Y Y α' (≃-refl {𝓥} Y)) α'
+≃-refl-right fe₀ fe₁ fe₂ {X = X} {Y = Y} = ≃-refl-right' {𝓥, 𝓤} fe₁ fe₂ fe₀ {X = X} {Y = Y}
+
+-- @generated ≃-sym-left-inverse
+abbrev pub ≃-sym-left-inverse {𝓤 𝓥} : (fe : FunExt {𝓥, 𝓥}) → (X : ◌̇ {𝓤}) → {Y : ◌̇ {𝓥}} → (α' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌＝◌ {𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓥} {X = Y → Y} (is-equiv {𝓥, 𝓥} {X = Y} {Y = Y})} (◌●◌ {𝓥, 𝓤, 𝓥} Y X Y (≃-sym {𝓤, 𝓥} X Y α') α') (≃-refl {𝓥} Y)
+≃-sym-left-inverse fe X {Y = Y} = ≃-sym-left-inverse' {𝓥, 𝓤} fe X {Y = Y}
+
+-- @generated ≃-refl-left
+abbrev pub ≃-refl-left {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓤}) → (fe₂ : FunExt {𝓥, 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (α' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = X → Y} (is-equiv {𝓤, 𝓥} {X = X} {Y = Y})} (◌●◌ {𝓤, 𝓤, 𝓥} X X Y (≃-refl {𝓤} X) α') α'
+≃-refl-left fe₀ fe₁ fe₂ {X = X} {Y = Y} = ≃-refl-left' {𝓥, 𝓤} fe₁ fe₂ fe₀ {X = X} {Y = Y}
+
+-- @generated ≃-is-set
+abbrev pub ≃-is-set {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓥}) → (fe₂ : Fun-Ext {𝓥, 𝓤}) → (fe₃ : Fun-Ext {𝓥, 𝓥}) → (x : is-set {𝓤} X) → is-set {𝓤 ⊔ 𝓥} (◌≃◌ {𝓤, 𝓥} X Y)
+≃-is-set X Y fe₀ fe₁ fe₂ fe₃ X_is_set 𝕗 𝕘 = Σ-is-set {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = X → Y} (λ x. MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓥} {X = Y → X} (λ s'. (x' : Y) → ◌＝◌ {𝓥} {X = Y} (x (s' x')) x')} (λ x'. MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤} {X = Y → X} (λ r'. (x'' : X) → ◌＝◌ {𝓤} {X = X} (r' (x x'')) x''))) (Π-is-set {𝓤, 𝓥} fe₁ {X = X} (λ x. Y) (λ x. equiv-to-set {𝓥, 𝓤} Y X (≃-sym {𝓤, 𝓥} X Y 𝕗) X_is_set)) (λ x. props-are-sets {𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓥} {X = X} {Y = Y} x) (being-equiv-is-prop {𝓤, 𝓥} fe₀ fe₂ fe₃ {X = X} {Y = Y} x)) 𝕗 𝕘
 

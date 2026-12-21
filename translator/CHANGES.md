@@ -409,3 +409,32 @@ The changes made since, for `source/Ordinals`:
   without leaving its hypotheses whole in every caller. This completes
   the free-group corollaries and theorems in `Groups.Free`, the
   modules `Quotient.*`, `Groups.Large` and `Ordinals.BuraliForti`.
+- A function beside the definition that calls it, in the same anonymous
+  module and not named under it, now counts as its sibling when
+  something else calls it too (2026-12-21). The where-functions
+  `lemma-η` and `lemma-θ` of `Groups.ModularGroup.Twist`, and `hmap-η`
+  and `hmap-θ` of `Groups.ModularGroup.UniversalProperty`, each call
+  the other over `S-edge` and `R-edge`, and are now a mutual block, as
+  `twist-η` and `twist-θ` already were.
+- A helper's own variable at an argument where the definition it calls
+  matches now goes to AnTT whenever the call passes something other than
+  the helper's own variables at another such argument, where the
+  recursion may go down (2026-12-21). In `chain-lemma←` of
+  `EGroups.Reduction`, the where-function `γ` rebinds `c` by matching
+  `refl` and calls `chain-lemma← (reduct s r) t n c` from the clause at
+  `succ n`, which goes down on `n`. This completes `EGroups.Reduction`.
+- A hand repair's edges in the order of declarations follow its text
+  where they close a cycle (2026-12-21): an edge of Agda's to a function
+  that the repair does not cite is dropped when that function depends
+  on the repaired one. The repair of `M-centrality-split` in
+  `Iterative.Multisets` calls itself and no longer `M-centrality` as
+  Agda's clauses do, so `M-centrality-split` comes first and
+  `M-centrality`, which calls it, after it.
+- A name for a record in `𝓤ω` that takes the record's parameters, as
+  `Definition-7-2 = good-freely-generated-group-exists` in
+  `Groups.MoreGroupsArticle`, is now made one name for each record over
+  levels, as a name for a record without parameters already was
+  (2026-12-21): `Definition-7-2₀ {𝓤 𝓥 𝓦} A` is
+  `good-freely-generated-group-exists₀ {𝓤, 𝓥, 𝓦} A`, and
+  `Definition-7-2₁` takes the further level `𝓥'` of the field
+  `universality` and a value of the first.

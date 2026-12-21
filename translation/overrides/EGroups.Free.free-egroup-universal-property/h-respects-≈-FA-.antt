@@ -1,0 +1,18 @@
+from VibeTopology.MLTT.Empty use 𝟘-elim
+
+-- OVERRIDE (hand-written). Agda matches refl inside the pair of pairs that relates two nonempty
+-- words, whose type is a pair only once both words are conses, and the translator leaves the
+-- function a hole. Here a helper takes the components of the two letters, the two halves of the
+-- relation of the words and the recursive result, and splits on the two signs as Agda's last four
+-- clauses do; the identification of the signs is not needed where they agree.
+abbrev h-respects-≈-FA-cons {𝓤 𝓥 𝓦} : (A : ◌̇ {𝓤 + 1}) → (-≈- : A → A → ◌̇ {𝓤}) → (≈r : reflexive {𝓤 + 1, 𝓤} {X = A} -≈-) → (≈s : symmetric {𝓤 + 1, 𝓤} {X = A} -≈-) → (≈t : transitive {𝓤 + 1, 𝓤} {X = A} -≈-) → (𝓖 : EGroup {𝓥, 𝓦}) → (f : A → ⟨◌⟩ {𝓥, 𝓦} 𝓖) → (f_resp : (a : A) → (b : A) → -≈- a b → underlying-relation {𝓥, 𝓦} 𝓖 (f a) (f b)) → (m : 𝟚) → (a : A) → (s : FA {𝓤} A -≈- ≈r ≈s ≈t) → (n : 𝟚) → (b : A) → (t : FA {𝓤} A -≈- ≈r ≈s ≈t) → (e : ◌＝◌ {0} {X = 𝟚} m n) → (q : -≈- a b) → (ih : underlying-relation {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp t)) → underlying-relation {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp (◌∷◌ record { pr₁ = m ; pr₂ = a } s)) (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp (◌∷◌ record { pr₁ = n ; pr₂ = b } t))
+h-respects-≈-FA-cons A -≈- ≈r ≈s ≈t 𝓖 f f_resp ₀ a s ₀ b t e q ih = *-cong {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp (f a) (f b) (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp t) (f_resp a b q) ih
+h-respects-≈-FA-cons A -≈- ≈r ≈s ≈t 𝓖 f f_resp ₀ a s ₁ b t e q ih = zero-is-one-elim {𝓦} e
+h-respects-≈-FA-cons A -≈- ≈r ≈s ≈t 𝓖 f f_resp ₁ a s ₀ b t e q ih = one-is-zero-elim {𝓦} e
+h-respects-≈-FA-cons A -≈- ≈r ≈s ≈t 𝓖 f f_resp ₁ a s ₁ b t e q ih = *-cong {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp (invᴳ {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp (f a)) (invᴳ {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp (f b)) (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp t) (egroup-theory.≈-inv-cong {𝓥, 𝓦} 𝓖 (f a) (f b) (f_resp a b q)) ih
+
+abbrev pub h-respects-≈-FA- {𝓤 𝓥 𝓦} : (A : ◌̇ {𝓤 + 1}) → (-≈- : A → A → ◌̇ {𝓤}) → (≈r : reflexive {𝓤 + 1, 𝓤} {X = A} -≈-) → (≈s : symmetric {𝓤 + 1, 𝓤} {X = A} -≈-) → (≈t : transitive {𝓤 + 1, 𝓤} {X = A} -≈-) → (𝓖 : EGroup {𝓥, 𝓦}) → (f : A → ⟨◌⟩ {𝓥, 𝓦} 𝓖) → (f_resp : (a : A) → (b : A) → -≈- a b → underlying-relation {𝓥, 𝓦} 𝓖 (f a) (f b)) → (s : FA {𝓤} A -≈- ≈r ≈s ≈t) → (t : FA {𝓤} A -≈- ≈r ≈s ≈t) → (x : ◌≈[FA]◌ {𝓤} A -≈- ≈r ≈s ≈t s t) → underlying-relation {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp t)
+h-respects-≈-FA- A -≈- ≈r ≈s ≈t 𝓖 f f_resp [] [] u = erefl {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp [])
+h-respects-≈-FA- A -≈- ≈r ≈s ≈t 𝓖 f f_resp [] (◌∷◌ y t) v = 𝟘-elim v
+h-respects-≈-FA- A -≈- ≈r ≈s ≈t 𝓖 f f_resp (◌∷◌ x s) [] v = 𝟘-elim v
+h-respects-≈-FA- A -≈- ≈r ≈s ≈t 𝓖 f f_resp (◌∷◌ x s) (◌∷◌ y t) w = h-respects-≈-FA-cons {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp (x).pr₁ (x).pr₂ s (y).pr₁ (y).pr₂ t ((w).pr₁).pr₁ ((w).pr₁).pr₂ (h-respects-≈-FA- {𝓤, 𝓥, 𝓦} A -≈- ≈r ≈s ≈t 𝓖 f f_resp s t (w).pr₂)

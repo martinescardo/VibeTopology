@@ -3,6 +3,7 @@
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
+from VibeTopology.MLTT.Id use ap
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use is-decidable, ¬◌
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
@@ -12,7 +13,8 @@ from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use fiber
 from VibeTopology.UF.ClassicalLogic use EM
-from VibeTopology.UF.Equiv use equiv-to-prop, equivs-are-vv-equivs, is-equiv, logically-equivalent-props-are-equivalent, ≃-refl, ≃-sym, ⌜◌⌝, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
+from VibeTopology.UF.Embeddings use ap-is-equiv, to-subtype-＝-≃
+from VibeTopology.UF.Equiv use equiv-to-prop, equivs-are-vv-equivs, is-equiv, logically-equivalent-props-are-equivalent, ≃-refl, ≃-sym, ⌜⌝⁻¹-is-equiv, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
 from VibeTopology.UF.Equiv-FunExt use prop-univalent-≃, ≃-cong
 from VibeTopology.UF.EquivalenceExamples use total-fiber-is-domain, Σ-change-of-variable, Σ-cong, 𝟙-≃-singleton
 from VibeTopology.UF.FunExt use FunExt
@@ -22,8 +24,9 @@ from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Subsingletons use PropExt, is-prop, is-singleton, 𝟘-is-prop, 𝟙-is-prop
 from VibeTopology.UF.SubtypeClassifier use Ω
 from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
-from VibeTopology.UF.Univalence use Univalence, univalence-≃
+from VibeTopology.UF.Univalence use Univalence, is-univalent, univalence-≃
 from VibeTopology.UF.UniverseEmbedding use Lift, Lift-is-embedding, Lift-is-universe-embedding, prop-fiber-Lift
+use VibeTopology.Various.LawvereFPT.generalized-Coquand
 
 -- @generated ◌is◌small
 abbrev pub ◌is◌small {𝓤 𝓥} : (x : ◌̇ {𝓤}) → ◌̇ {(𝓥 + 1) ⊔ 𝓤}
@@ -208,4 +211,40 @@ resize ρ P i = (ρ P i).pr₁
 -- @generated from-resize
 abbrev pub from-resize {𝓤 𝓥} : (ρ : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x : resize {𝓤, 𝓥} ρ P i) → P
 from-resize ρ P i = ⌜◌⌝ {𝓥, 𝓤} {X = resize {𝓤, 𝓥} ρ P i} {Y = P} (ρ P i).pr₂
+
+-- @generated native-size-of-map
+abbrev pub native-size-of-map {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → ◌is◌small-map {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f'
+native-size-of-map {X = X} {Y = Y} f' y = native-size {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f' y)
+
+-- @generated II
+abbrev pub II {𝓤 𝓤₁} : ¬◌ {𝓤₁ + 1} (Sigma {𝓤₁ + 1, 𝓤₁ + 1} (◌̇ {𝓤₁}) (λ X. ◌≃◌ {𝓤₁, 𝓤₁ + 1} X (◌̇ {𝓤₁})))
+II = λ x. generalized-Coquand.Theorem {𝓤₁} record { pr₁ = (x).pr₁ ; pr₂ = ≃-sym {𝓤₁, 𝓤₁ + 1} (x).pr₁ (◌̇ {𝓤₁}) (x).pr₂ }
+
+-- @generated universes-are-large
+abbrev pub universes-are-large {𝓤} : is-large {𝓤} (◌̇ {𝓤})
+universes-are-large = II {𝓤, 𝓤}
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A : X → ◌̇ {𝓤 + 1}) → (A_is_prop_valued : (x : X) → is-prop {𝓤 + 1} (A x)) → (X_is_ls : is-locally-small {𝓤} X) → (x : X) → (a' : A x) → (y : X) → (b' : A y) → is-small {𝓤} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' })
+γ₁ {X = X} A A_is_prop_valued X_is_ls x a' y b' = let r = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' } in record { pr₁ = (X_is_ls x y).pr₁ ; pr₂ = ◌≃⟨◌⟩◌ {𝓤, 𝓤 + 1, 𝓤 + 1} (X_is_ls x y).pr₁ (◌＝◌ {𝓤 + 1} {X = X} x y) r (X_is_ls x y).pr₂ (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = X} x y) r r (to-subtype-＝-≃ {𝓤 + 1, 𝓤 + 1} {X = X} A A_is_prop_valued x y a' b') (◌■ {𝓤 + 1} r)) }
+
+-- @generated subtype-is-locally-small
+abbrev pub subtype-is-locally-small {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A : X → ◌̇ {𝓤 + 1}) → (x : (x : X) → is-prop {𝓤 + 1} (A x)) → (x' : is-locally-small {𝓤} X) → is-locally-small {𝓤} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A)
+subtype-is-locally-small {X = X} A A_is_prop_valued X_is_ls r r' = γ₁ {𝓤} {X = X} A A_is_prop_valued X_is_ls (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂
+
+-- @generated universes-are-locally-small
+abbrev pub universes-are-locally-small {𝓤} : (x : is-univalent {𝓤}) → is-locally-small {𝓤} (◌̇ {𝓤})
+universes-are-locally-small ua X Y = record { pr₁ = ◌≃◌ {𝓤, 𝓤} X Y ; pr₂ = ≃-sym {𝓤 + 1, 𝓤} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) (◌≃◌ {𝓤, 𝓤} X Y) (univalence-≃ {𝓤} ua X Y) }
+
+-- @generated path-resized
+abbrev pub path-resized {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤} Y X) → (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (⌜◌⌝⁻¹ {𝓥, 𝓤} {X = Y} {Y = X} e' x) (⌜◌⌝⁻¹ {𝓥, 𝓤} {X = Y} {Y = X} e' x')) (◌＝◌ {𝓤} {X = X} x x')
+path-resized X Y e' x x' = ≃-sym {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x x') (◌＝◌ {𝓥} {X = Y} ((e').pr₂.pr₁.pr₁ x) ((e').pr₂.pr₁.pr₁ x')) record { pr₁ = ap {𝓤, 𝓥} {X = X} {Y = Y} (e').pr₂.pr₁.pr₁ {x = x} {x' = x'} ; pr₂ = ap-is-equiv {𝓤, 𝓥} {X = X} {Y = Y} (e').pr₂.pr₁.pr₁ (⌜⌝⁻¹-is-equiv {𝓥, 𝓤} Y X e') x x' }
+
+-- @generated small-implies-locally-small
+abbrev pub small-implies-locally-small {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : ◌is◌small {𝓤, 𝓥} X) → ◌is-locally◌small {𝓤, 𝓥} X
+small-implies-locally-small X r = λ x x'. record { pr₁ = ◌＝◌ {𝓥} {X = (r).pr₁} (((r).pr₂).pr₂.pr₁.pr₁ x) (((r).pr₂).pr₂.pr₁.pr₁ x') ; pr₂ = path-resized {𝓤, 𝓥} X (r).pr₁ (r).pr₂ x x' }
+
+-- @generated propositional-resizing-gives-that-sets-are-locally-small
+abbrev pub propositional-resizing-gives-that-sets-are-locally-small {𝓤 𝓥} : (x : propositional-resizing {𝓤, 𝓥}) → (X : ◌̇ {𝓤}) → (x' : is-set {𝓤} X) → ◌is-locally◌small {𝓤, 𝓥} X
+propositional-resizing-gives-that-sets-are-locally-small ρ X X_is_set x y = ρ (◌＝◌ {𝓤} {X = X} x y) (X_is_set x y)
 

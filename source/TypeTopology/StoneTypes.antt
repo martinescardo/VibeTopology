@@ -8,7 +8,8 @@ pub use VibeTopology.TypeTopology.StoneTypes.Defs.ultrafilter-on-ℕ∞
 pub use VibeTopology.TypeTopology.StoneTypes.Defs.ultrafilter-over-base-point
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.CantorSchroederBernstein.CSB-WLPO use Π-compact-types-are-Π-Compact
-from VibeTopology.Fin.Bishop use finite-linear-order, finiteness-is-finite, finiteness-◌has-cardinality◌
+from VibeTopology.Fin.Bishop use finite-linear-order
+use VibeTopology.Fin.Bishop.finiteness
 from VibeTopology.Fin.Type' use Fin
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
@@ -758,12 +759,12 @@ abbrev pub finite-linear-orders-are-stone-types {𝓤} : (fe₀ : Fun-Ext {0, 0}
 finite-linear-orders-are-stone-types fe₀ pt₀ pt₁ fe₁ fe₂ X r' = equiv-to-stone-type {𝓤, 0} fe₁ fe₂ fe₀ fe₀ X (Fin (r').pr₁) (r').pr₂ (Fin-is-stone-type fe₀ pt₀ pt₁ (r').pr₁)
 
 -- @generated II₁₀
-abbrev pub II₁₀ {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₁ : Fun-Ext {𝓤, 0}) → (fe₂ : Fun-Ext {𝓤, 𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₂) → (X : ◌̇ {𝓤}) → (n : ℕ) → (φ : finiteness-◌has-cardinality◌ {𝓤} pt₂ X n) → is-stone-type {𝓤} X
+abbrev pub II₁₀ {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₁ : Fun-Ext {𝓤, 0}) → (fe₂ : Fun-Ext {𝓤, 𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₂) → (X : ◌̇ {𝓤}) → (n : ℕ) → (φ : finiteness.◌has-cardinality◌ {𝓤} pt₂ X n) → is-stone-type {𝓤} X
 II₁₀ fe₀ pt₀ pt₁ fe₁ fe₂ pt₂ pt₃ X n φ = (pt₃).∥∥-rec (◌≃◌ {𝓤, 0} X (Fin n)) (is-stone-type {𝓤} X) (being-stone-type-is-prop {𝓤} fe₁ fe₂ X) (λ 𝕗. finite-linear-orders-are-stone-types {𝓤} fe₀ pt₀ pt₁ fe₁ fe₂ X record { pr₁ = n ; pr₂ = 𝕗 }) φ
 
 -- @generated is-finite
 abbrev pub is-finite {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x' : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-finite pt = finiteness-is-finite {𝓤} pt
+is-finite pt = finiteness.is-finite {𝓤} pt
 
 -- @generated finite-types-are-stone-types
 abbrev pub finite-types-are-stone-types {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₁ : Fun-Ext {𝓤, 0}) → (fe₂ : Fun-Ext {𝓤, 𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₂) → (X : ◌̇ {𝓤}) → (x' : is-finite {𝓤} pt₂ X) → is-stone-type {𝓤} X

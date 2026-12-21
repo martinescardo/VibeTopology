@@ -15,7 +15,8 @@ from VibeTopology.UF.Hedberg use Id-collapsibles-are-sets
 from VibeTopology.UF.LeftCancellable use left-cancellable-reflects-is-prop, section-lc
 from VibeTopology.UF.Retracts use retract-of-prop, retract◌of◌
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Subsingletons use is-prop, pr₁-lc, Σ-is-prop
+from VibeTopology.UF.Subsingletons use is-prop, pr₁-lc, subtypes-of-props-are-props', Σ-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, Π-is-prop
 
 -- @generated a
 abbrev pub a {𝓤 𝓥} : (fe : funext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (isa : (x : X) → is-set {𝓥} (A x)) → (f' : Π {𝓤, 𝓥} {X = X} A) → (g' : Π {𝓤, 𝓥} {X = X} A) → is-prop {𝓤 ⊔ 𝓥} (◌∼◌ {𝓤, 𝓥} X A f' g')
@@ -50,22 +51,38 @@ abbrev pub Σ-is-set {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥
 Σ-is-set {X = X} A i j σ τ = γ {𝓤, 𝓥} {X = X} A i j σ τ
 
 -- @generated f
-abbrev pub f {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (m : X → Y) → (i : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} m) → (h : is-set {𝓥} Y) → (x : X) → (y : X) → (x'' : X) → {x' : X} → (x''' : ◌＝◌ {𝓤} {X = X} x'' x') → ◌＝◌ {𝓤} {X = X} x'' x'
-f {X = X} {Y = Y} m i h x y x' {x' = x''} r = i x' x'' (ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} r)
+abbrev pub f {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (m : X → Y) → (i : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} m) → (h' : is-set {𝓥} Y) → (x : X) → (y : X) → (x'' : X) → {x' : X} → (x''' : ◌＝◌ {𝓤} {X = X} x'' x') → ◌＝◌ {𝓤} {X = X} x'' x'
+f {X = X} {Y = Y} m i h' x y x' {x' = x''} r = i x' x'' (ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} r)
 
 -- @generated g
-abbrev pub g {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (m : X → Y) → (i : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} m) → (h : is-set {𝓥} Y) → (x : X) → (y : X) → (x'' : X) → {x' : X} → (r : ◌＝◌ {𝓤} {X = X} x'' x') → (s : ◌＝◌ {𝓤} {X = X} x'' x') → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x'' x'} (f {𝓤, 𝓥} {X = X} {Y = Y} m i h x y x'' {x' = x'} r) (f {𝓤, 𝓥} {X = X} {Y = Y} m i h x y x'' {x' = x'} s)
-g {X = X} {Y = Y} m i h x y x' {x' = x''} r s = ap {𝓥, 𝓤} {X = ◌＝◌ {𝓥} {X = Y} (m x') (m x'')} {Y = ◌＝◌ {𝓤} {X = X} x' x''} (i x' x'') {x = ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} r} {x' = ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} s} (h (m x') (m x'') (ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} r) (ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} s))
+abbrev pub g {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (m : X → Y) → (i : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} m) → (h' : is-set {𝓥} Y) → (x : X) → (y : X) → (x'' : X) → {x' : X} → (r : ◌＝◌ {𝓤} {X = X} x'' x') → (s : ◌＝◌ {𝓤} {X = X} x'' x') → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x'' x'} (f {𝓤, 𝓥} {X = X} {Y = Y} m i h' x y x'' {x' = x'} r) (f {𝓤, 𝓥} {X = X} {Y = Y} m i h' x y x'' {x' = x'} s)
+g {X = X} {Y = Y} m i h' x y x' {x' = x''} r s = ap {𝓥, 𝓤} {X = ◌＝◌ {𝓥} {X = Y} (m x') (m x'')} {Y = ◌＝◌ {𝓤} {X = X} x' x''} (i x' x'') {x = ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} r} {x' = ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} s} (h' (m x') (m x'') (ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} r) (ap {𝓤, 𝓥} {X = X} {Y = Y} m {x = x'} {x' = x''} s))
 
 -- @generated subtypes-of-sets-are-sets'
 abbrev pub subtypes-of-sets-are-sets' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (m : X → Y) → (x : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} m) → (x' : is-set {𝓥} Y) → is-set {𝓤} X
-subtypes-of-sets-are-sets' {X = X} {Y = Y} m i h x y = Id-collapsibles-are-sets {𝓤} X (λ x' y'. record { pr₁ = f {𝓤, 𝓥} {X = X} {Y = Y} m i h x y x' {x' = y'} ; pr₂ = g {𝓤, 𝓥} {X = X} {Y = Y} m i h x y x' {x' = y'} }) x y
+subtypes-of-sets-are-sets' {X = X} {Y = Y} m i h' x y = Id-collapsibles-are-sets {𝓤} X (λ x' y'. record { pr₁ = f {𝓤, 𝓥} {X = X} {Y = Y} m i h' x y x' {x' = y'} ; pr₂ = g {𝓤, 𝓥} {X = X} {Y = Y} m i h' x y x' {x' = y'} }) x y
 
 -- @generated subsets-of-sets-are-sets
 abbrev pub subsets-of-sets-are-sets {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (x : is-set {𝓤} X) → (x' : (x' : X) → is-prop {𝓥} (Y x')) → is-set {𝓤 ⊔ 𝓥} (Sigma {𝓤, 𝓥} X Y)
-subsets-of-sets-are-sets X Y h p x y = subtypes-of-sets-are-sets' {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} {Y = X} (λ r. (r).pr₁) (pr₁-lc {𝓤, 𝓥} {X = X} Y p) h x y
+subsets-of-sets-are-sets X Y h' p x y = subtypes-of-sets-are-sets' {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} {Y = X} (λ r. (r).pr₁) (pr₁-lc {𝓤, 𝓥} {X = X} Y p) h' x y
 
 -- @generated equiv-to-set
 abbrev pub equiv-to-set {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → (x' : is-set {𝓥} Y) → is-set {𝓤} X
 equiv-to-set X Y e = subtypes-of-sets-are-sets' {𝓤, 𝓥} {X = X} {Y = Y} (⌜◌⌝ {𝓤, 𝓥} {X = X} {Y = Y} e) (equivs-are-lc {𝓤, 𝓥} {X = X} {Y = Y} (⌜◌⌝ {𝓤, 𝓥} {X = X} {Y = Y} e) (e).pr₂)
+
+-- @generated is-set'
+abbrev pub is-set' {𝓤} : (fe : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-set' fe X X' = (x : X') → (y : X') → is-prop {𝓤} (◌＝◌ {𝓤} {X = X'} x y)
+
+-- @generated being-set-is-prop'
+abbrev pub being-set-is-prop' {𝓤} : (fe : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (X' : ◌̇ {𝓤}) → (x : funext {𝓤, 𝓤}) → is-prop {𝓤} (is-set' {𝓤} fe X X')
+being-set-is-prop' fe X X' fe' = Π-is-prop {𝓤, 𝓤} fe' {X = X'} (λ x. Π {𝓤, 𝓤} {X = X'} (λ x'. is-prop {𝓤} (◌＝◌ {𝓤} {X = X'} x x'))) (λ x. Π-is-prop {𝓤, 𝓤} fe' {X = X'} (λ x'. is-prop {𝓤} (◌＝◌ {𝓤} {X = X'} x x')) (λ y. being-prop-is-prop {𝓤} (◌＝◌ {𝓤} {X = X'} x y) fe'))
+
+-- @generated h
+abbrev pub h {𝓤} : (fe : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} (is-set {𝓤} X)
+h fe X = subtypes-of-props-are-props' {𝓤, 𝓤} {X = is-set {𝓤} X} {Y = is-set' {𝓤} fe X X} (λ s x y. s x y) (λ x x'. ap {𝓤, 𝓤} {X = is-set' {𝓤} fe X X} {Y = is-set {𝓤} X} (λ s x'' y. s x'' y) {x = λ x'' y. x x'' y} {x' = λ x'' y. x' x'' y}) (being-set-is-prop' {𝓤} fe X X fe)
+
+-- @generated being-set-is-prop
+abbrev pub being-set-is-prop {𝓤} : (x : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} (is-set {𝓤} X)
+being-set-is-prop fe X = h {𝓤} fe X
 

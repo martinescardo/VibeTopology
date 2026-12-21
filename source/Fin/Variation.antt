@@ -12,7 +12,7 @@ from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Order use Strict-Order-ℕ-ℕ
-from VibeTopology.UF.Equiv use is-equiv, qinvs-are-equivs
+from VibeTopology.UF.Equiv use is-equiv, qinvs-are-equivs, ◌≃◌
 
 -- @generated Fin'
 abbrev pub Fin' : (x : ℕ) → ◌̇ {0}
@@ -57,4 +57,12 @@ abbrev pub εFin : (n : ℕ) → ◌∼◌ {0, 0} (Fin n) (λ x. Fin n) (◌∘�
 -- @generated Fin-prime-is-equiv
 abbrev pub Fin-prime-is-equiv : (n : ℕ) → is-equiv {0, 0} {X = Fin n} {Y = Fin' n} (Fin-prime n)
 Fin-prime-is-equiv n = qinvs-are-equivs {0, 0} {X = Fin n} {Y = Fin' n} (Fin-prime n) record { pr₁ = Fin-unprime n ; pr₂ = record { pr₁ = εFin n ; pr₂ = ηFin n } }
+
+-- @generated ≃-Fin
+abbrev pub ≃-Fin : (n : ℕ) → ◌≃◌ {0, 0} (Fin n) (Fin' n)
+≃-Fin n = record { pr₁ = Fin-prime n ; pr₂ = Fin-prime-is-equiv n }
+
+-- @generated 𝟎'
+abbrev pub 𝟎' : (n : ℕ) → Fin' (succ n)
+𝟎' n = record { pr₁ = zero ; pr₂ = record {  } }
 
