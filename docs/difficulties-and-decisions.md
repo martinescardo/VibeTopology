@@ -21,7 +21,7 @@ hours, most of them Agda's type checking of TypeTopology.
 `source/Groups` took about 3 hours more, `source/Factorial` and
 `source/Fin` half an hour, and their installation a little under 2
 hours. `source/Various` took a little over 2 hours, its installation
-included.
+included, and `source/UF` a little over 1½ hours, likewise.
 
 ## Difficulties
 
@@ -84,6 +84,10 @@ included.
 9. **The nested data type of formulas.** To leave out, for now, the type
    `E` of `Various.RootsOfBooleanFunctions` and the 60 declarations that
    depend on it, and to install the rest of `source/Various`.
+10. **Shulman's splitting construction.** To restate the definition
+    `Shulman's-Splitting-Construction` of `UF.Size`, a statement in
+    `𝓤ω`, without its hypothesis `Fun-Ext`, which every theorem that
+    uses it assumes, as Claude recommended.
 
 ## Decisions taken by Claude
 

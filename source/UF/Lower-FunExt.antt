@@ -46,3 +46,7 @@ DN-funext-gives-funext dnfe X A f g = γ {𝓤, 𝓥} dnfe X A f g
 abbrev pub lower-funext {𝓤 𝓥 𝓦 𝓣} : (x : funext {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣}) → funext {𝓤, 𝓥}
 lower-funext fe X A = DN-funext-gives-funext {𝓤, 𝓥} (lower-DN-funext {𝓤, 𝓥, 𝓦, 𝓣} (dfunext {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} fe)) X A
 
+-- @generated lower-fun-ext
+abbrev pub lower-fun-ext {𝓤 𝓥 𝓦 𝓣} : (x : funext {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣}) → funext {𝓤, 𝓥}
+lower-fun-ext fe X A = DN-funext-gives-funext {𝓤, 𝓥} (lower-DN-funext {𝓤, 𝓥, 𝓦, 𝓣} (dfunext {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} fe)) X A
+

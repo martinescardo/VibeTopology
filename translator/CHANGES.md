@@ -456,3 +456,25 @@ The changes made since, for `source/Ordinals`:
   goes down on it. This gives `ε-is-roots-lower-bound`,
   `ε-is-upper-bound-of-roots-lower-bounds`, `ε-is-roots-infimum` and
   `𝟚^n-has-inf`.
+- A new pass, `inner.rs`, makes the records in `𝓤ω` that hold other
+  records in `𝓤ω` flat, before `omega.rs` divides them over levels
+  (2026-12-21). The field `sys : Has-Id-Sys A a fam` of `Id-Sys` in
+  `UF.IdentitySystems` becomes the fields `sys-ctr`, `sys-ind` and
+  `sys-ind-β`, with their levels first, and `push-ex` of
+  `pushouts-exist` in `UF.Pushouts`, which gives a record for each span,
+  becomes five fields in the same way. The old field stays as the
+  definition that builds the inner record from the new fields. A name
+  for a function type into such a record, `Unbiased-Id-Sys`, is written
+  out where it is used, and a definition given by copattern clauses
+  whose value is such a record, as `id-sys`, `pair-id-sys` and
+  `＝-id-sys`, becomes one definition for each field together with the
+  record value that they make.
+- In `omega.rs`, a definition whose value is a record in `𝓤ω`, passed
+  as an argument at no levels, is now passed as its part over no levels,
+  where the call named the whole definition (2026-12-21). And records in
+  `𝓤ω` with no use left are taken out repeatedly, since one of them may
+  be the only use of another, as `pushouts-exist` was of
+  `pushout-exists`.
+- A module whose name AnTT reads as one word with its brackets, as `[a]`
+  in `UF.IdentitySystems`, now has its `use` line where its names are
+  written `[a].fam` (2026-12-21).

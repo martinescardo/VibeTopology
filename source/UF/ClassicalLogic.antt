@@ -3,15 +3,18 @@
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Identity-Type use ◌＝◌
-from VibeTopology.MLTT.Negation use is-empty, is-nonempty, ¬¬◌, ¬◌
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Negation use is-empty, is-nonempty, ¬¬◌, ¬◌, ◌≠◌
 from VibeTopology.MLTT.Pi use Pi
 from VibeTopology.MLTT.Plus use Cases, cases
+from VibeTopology.MLTT.Plus-Properties use +disjoint
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
-from VibeTopology.MLTT.Sigma use Sigma
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use ◌↔◌
+from VibeTopology.UF.Base use ap₂
 from VibeTopology.UF.DiscreteAndSeparated use discrete-types-are-sets, is-discrete
 from VibeTopology.UF.Equiv use equiv-to-prop
 from VibeTopology.UF.FunExt use FunExt, funext
@@ -19,7 +22,8 @@ from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositi
 use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop
-from VibeTopology.UF.Subsingletons-FunExt use decidability-of-prop-is-prop, negations-are-props, Π-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use decidability-of-prop-is-prop, negations-are-props, Π-is-prop, Π₂-is-prop, Π₃-is-prop, Π₅-is-prop
+from VibeTopology.UF.SubtypeClassifier use holds-is-prop, Ω, ◌holds
 from VibeTopology.UF.Univalence use is-univalent
 from VibeTopology.UF.UniverseEmbedding use Lift, Lift-is-universe-embedding, lower
 from VibeTopology.UF.Universes use universes-are-not-sets
@@ -83,7 +87,7 @@ d em P P_is_prop = em (Lift {𝓤, 𝓥} P) (equiv-to-prop {𝓤, 𝓤 ⊔ 𝓥}
 -- @generated f
 abbrev pub f {𝓤 𝓥} : (em : EM {𝓤 ⊔ 𝓥}) → (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (x : ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} P) (¬◌ {𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} P))) → ◌+◌ {𝓤, 𝓤} P (¬◌ {𝓤} P)
 f em P P_is_prop (inl p) = inl (lower {𝓤, 𝓥} {X = P} p)
-f em P P_is_prop (inr ν) = inr (λ p. ν record { pr₁ = p ; pr₂ = record {  } })
+f em P P_is_prop (inr ν') = inr (λ p. ν' record { pr₁ = p ; pr₂ = record {  } })
 
 -- @generated lower-EM
 abbrev pub lower-EM {𝓤 𝓥} : (x : EM {𝓤 ⊔ 𝓥}) → EM {𝓤}
@@ -111,7 +115,7 @@ abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 
 
 -- @generated γ
 abbrev pub γ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (em : EM {𝓤 ⊔ 𝓥}) → (f' : ¬◌ {𝓤 ⊔ 𝓥} ((x : X) → ¬◌ {𝓥} (A x))) → ¬¬◌ {𝓤 ⊔ 𝓥} (∃ {𝓤, 𝓥} pt {X = X} A)
-γ pt X A em f' g = f' (λ x a. g ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) record { pr₁ = x ; pr₂ = a }))
+γ pt X A em f' g' = f' (λ x a. g' ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) record { pr₁ = x ; pr₂ = a }))
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -123,7 +127,7 @@ not-Π-not-implies-∃ pt X A em f' = EM-gives-DNE {𝓤 ⊔ 𝓥} em (Propositi
 
 -- @generated I
 abbrev pub I {𝓤} : (fe : funext {𝓤, 0}) → (ϕ : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ Q. ◌↔◌ {𝓤, 𝓤} P (¬◌ {𝓤} Q))) → (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (x : Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ Q. ◌↔◌ {𝓤, 𝓤} P (¬◌ {𝓤} Q))) → (x' : ¬¬◌ {𝓤} P) → P
-I fe ϕ P P_is_prop r ν = (r).pr₂.pr₂ (λ x. ν (λ x'. (r).pr₂.pr₁ x' x))
+I fe ϕ P P_is_prop r ν' = (r).pr₂.pr₂ (λ x. ν' (λ x'. (r).pr₂.pr₁ x' x))
 
 -- @generated all-props-negative-gives-DNE
 abbrev pub all-props-negative-gives-DNE {𝓤} : (x : funext {𝓤, 0}) → (x' : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ Q. ◌↔◌ {𝓤, 𝓤} P (¬◌ {𝓤} Q))) → DNE {𝓤}
@@ -152,4 +156,338 @@ E pt {X = X} A em i f' = PropositionalTruncation.Exists {𝓤, 𝓥} pt X (λ x.
 -- @generated not-Π-implies-∃-not
 abbrev pub not-Π-implies-∃-not {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x : EM {𝓤 ⊔ 𝓥}) → (x' : (x' : X) → is-prop {𝓥} (A x')) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} ((x'' : X) → A x'')) → Exists {𝓤, 𝓥} pt X (λ x'''. ¬◌ {𝓥} (A x'''))
 not-Π-implies-∃-not pt {X = X} A em i f' = Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = E {𝓤, 𝓥} pt {X = X} A em i f'} {Y = ¬◌ {𝓤 ⊔ 𝓥} (E {𝓤, 𝓥} pt {X = X} A em i f')} {A = E {𝓤, 𝓥} pt {X = X} A em i f'} (em (E {𝓤, 𝓥} pt {X = X} A em i f') (PropositionalTruncation.∃-is-prop {𝓤, 𝓥} pt X (λ x. ¬◌ {𝓥} (A x)))) (λ x. x) (λ u. 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = E {𝓤, 𝓥} pt {X = X} A em i f'} (f' (λ x. EM-gives-DNE {𝓥} (lower-EM {𝓥, 𝓤} em) (A x) (i x) (λ v. u ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v'. ¬◌ {𝓥} (A v'))) record { pr₁ = x ; pr₂ = v })))))
+
+-- @generated non-empty-is-inhabited
+abbrev pub non-empty-is-inhabited {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : EM {𝓤}) → (X : ◌̇ {𝓤}) → (x' : ¬¬◌ {𝓤} X) → (pt).∥◌∥ X
+non-empty-is-inhabited pt em X φ = cases {𝓤, 𝓤, 𝓤} {X = (pt).∥◌∥ X} {Y = ¬◌ {𝓤} ((pt).∥◌∥ X)} {A = (pt).∥◌∥ X} (λ s. s) (λ u. 𝟘-elim {𝓤, 0} {A = (pt).∥◌∥ X} (φ (λ x. u ((pt).∣◌∣ X x)))) (em ((pt).∥◌∥ X) ((pt).∥∥-is-prop X))
+
+-- @generated De-Morgan
+abbrev pub De-Morgan {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
+De-Morgan pt = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → is-prop {𝓤} P → is-prop {𝓤} Q → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → PropositionalTruncation.◌∨'◌ {𝓤, 𝓤} pt (¬◌ {𝓤} P) (¬◌ {𝓤} Q)
+
+-- @generated untruncated-typal-De-Morgan
+abbrev pub untruncated-typal-De-Morgan {𝓤} : ◌̇ {𝓤 + 1}
+untruncated-typal-De-Morgan = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)
+
+-- @generated typal-De-Morgan
+abbrev pub typal-De-Morgan {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
+typal-De-Morgan pt = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → PropositionalTruncation.◌∨'◌ {𝓤, 𝓤} pt (¬◌ {𝓤} P) (¬◌ {𝓤} Q)
+
+-- @generated untruncated-typal-De-Morgan-gives-typal-De-Morgan
+abbrev pub untruncated-typal-De-Morgan-gives-typal-De-Morgan {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : untruncated-typal-De-Morgan {𝓤}) → typal-De-Morgan {𝓤} pt
+untruncated-typal-De-Morgan-gives-typal-De-Morgan pt d' P Q ν' = (pt).∣◌∣ (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)) (d' P Q ν')
+
+-- @generated untruncated-De-Morgan
+abbrev pub untruncated-De-Morgan {𝓤} : ◌̇ {𝓤 + 1}
+untruncated-De-Morgan = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → is-prop {𝓤} P → is-prop {𝓤} Q → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)
+
+-- @generated untruncated-De-Morgan-gives-De-Morgan
+abbrev pub untruncated-De-Morgan-gives-De-Morgan {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : untruncated-De-Morgan {𝓤}) → De-Morgan {𝓤} pt
+untruncated-De-Morgan-gives-De-Morgan pt d' P Q i j ν' = (pt).∣◌∣ (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)) (d' P Q i j ν')
+
+-- @generated non-contradiction
+abbrev pub non-contradiction {𝓤} : (X : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} X (¬◌ {𝓤} X))
+non-contradiction X r = (r).pr₂ (r).pr₁
+
+-- @generated ◌∨'◌
+abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+◌∨'◌ pt = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt
+
+-- @generated I₃
+abbrev pub I₃ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe : funext {𝓤, 0}) → (dm : De-Morgan {𝓤} pt) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x : ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P (¬◌ {𝓤} P))) → ◌∨'◌ {𝓤, 𝓤} pt (¬◌ {𝓤} P) (¬¬◌ {𝓤} P)
+I₃ pt fe dm P i = dm P (¬◌ {𝓤} P) i (negations-are-props {𝓤} fe P)
+
+-- @generated II₅
+abbrev pub II₅ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe : funext {𝓤, 0}) → (dm : De-Morgan {𝓤} pt) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌∨'◌ {𝓤, 𝓤} pt (¬◌ {𝓤} P) (¬¬◌ {𝓤} P)
+II₅ pt fe dm P i = I₃ {𝓤} pt fe dm P i (non-contradiction {𝓤} P)
+
+-- @generated III₂
+abbrev pub III₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : funext {𝓤, 0}) → (dm : De-Morgan {𝓤} pt₀) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬¬◌ {𝓤} P)
+III₂ pt₀ pt₁ fe dm P i = PropositionalTruncation.exit-∥∥ {𝓤} pt₀ pt₁ {P = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} (¬◌ {𝓤} P))} (decidability-of-prop-is-prop {𝓤} fe (¬◌ {𝓤} P) (negations-are-props {𝓤} fe P)) (II₅ {𝓤} pt₀ fe dm P i)
+
+-- @generated De-Morgan-gives-WEM
+abbrev pub De-Morgan-gives-WEM {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → (x' : De-Morgan {𝓤} pt₀) → WEM {𝓤}
+De-Morgan-gives-WEM pt₀ pt₁ fe dm P i = III₂ {𝓤} pt₀ pt₁ fe dm P i
+
+-- @generated typal-WEM-gives-untruncated-typal-De-Morgan
+abbrev pub typal-WEM-gives-untruncated-typal-De-Morgan {𝓤} : (x : typal-WEM {𝓤}) → untruncated-typal-De-Morgan {𝓤}
+typal-WEM-gives-untruncated-typal-De-Morgan wem' A B = λ ν'. Cases {𝓤, 𝓤, 𝓤} {X = ¬◌ {𝓤} A} {Y = ¬¬◌ {𝓤} A} {A = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} B)} (wem' A) inl (λ ϕ. Cases {𝓤, 𝓤, 𝓤} {X = ¬◌ {𝓤} B} {Y = ¬¬◌ {𝓤} B} {A = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} B)} (wem' B) inr (λ γ'. 𝟘-elim {𝓤, 0} {A = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} B)} (ϕ (λ a. γ' (λ b. ν' record { pr₁ = a ; pr₂ = b })))))
+
+-- @generated ⦅5⦆
+abbrev pub ⦅5⦆ {𝓤} : ◌̇ {𝓤 + 1}
+⦅5⦆ = untruncated-De-Morgan {𝓤}
+
+-- @generated ⦅6⦆
+abbrev pub ⦅6⦆ {𝓤} : ◌̇ {𝓤 + 1}
+⦅6⦆ = untruncated-typal-De-Morgan {𝓤}
+
+-- @generated ⦅4⦆
+abbrev pub ⦅4⦆ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
+⦅4⦆ pt = typal-De-Morgan {𝓤} pt
+
+-- @generated ⦅3⦆
+abbrev pub ⦅3⦆ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
+⦅3⦆ pt = De-Morgan {𝓤} pt
+
+-- @generated ⦅1⦆
+abbrev pub ⦅1⦆ {𝓤} : ◌̇ {𝓤 + 1}
+⦅1⦆ = WEM {𝓤}
+
+-- @generated ⦅2⦆
+abbrev pub ⦅2⦆ {𝓤} : ◌̇ {𝓤 + 1}
+⦅2⦆ = typal-WEM {𝓤}
+
+-- @generated De-Morgan-WEM-diagram
+abbrev pub De-Morgan-WEM-diagram {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → ◌×'◌ {𝓤 + 1, 𝓤 + 1} (⦅1⦆ {𝓤} → ⦅2⦆ {𝓤}) (◌×'◌ {𝓤 + 1, 𝓤 + 1} (⦅2⦆ {𝓤} → ⦅6⦆ {𝓤}) (◌×'◌ {𝓤 + 1, 𝓤 + 1} (⦅3⦆ {𝓤} pt₀ → ⦅1⦆ {𝓤}) (◌×'◌ {𝓤 + 1, 𝓤 + 1} (⦅4⦆ {𝓤} pt₀ → ⦅3⦆ {𝓤} pt₀) (◌×'◌ {𝓤 + 1, 𝓤 + 1} (⦅5⦆ {𝓤} → ⦅3⦆ {𝓤} pt₀) (◌×'◌ {𝓤 + 1, 𝓤 + 1} (⦅6⦆ {𝓤} → ⦅4⦆ {𝓤} pt₀) (⦅6⦆ {𝓤} → ⦅5⦆ {𝓤}))))))
+De-Morgan-WEM-diagram pt₀ pt₁ fe = record { pr₁ = WEM-gives-typal-WEM {𝓤} fe ; pr₂ = record { pr₁ = typal-WEM-gives-untruncated-typal-De-Morgan {𝓤} ; pr₂ = record { pr₁ = De-Morgan-gives-WEM {𝓤} pt₀ pt₁ fe ; pr₂ = record { pr₁ = λ d' P Q i j. d' P Q ; pr₂ = record { pr₁ = untruncated-De-Morgan-gives-De-Morgan {𝓤} pt₀ ; pr₂ = record { pr₁ = untruncated-typal-De-Morgan-gives-typal-De-Morgan {𝓤} pt₀ ; pr₂ = λ d' P Q i j. d' P Q } } } } } }
+
+-- @generated De-Morgan-gives-typal-WEM
+abbrev pub De-Morgan-gives-typal-WEM {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → (x' : De-Morgan {𝓤} pt₀) → typal-WEM {𝓤}
+De-Morgan-gives-typal-WEM pt₀ pt₁ fe = λ x. WEM-gives-typal-WEM {𝓤} fe (De-Morgan-gives-WEM {𝓤} pt₀ pt₁ fe x)
+
+-- @generated De-Morgan-gives-typal-De-Morgan
+abbrev pub De-Morgan-gives-typal-De-Morgan {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → (x' : De-Morgan {𝓤} pt₀) → typal-De-Morgan {𝓤} pt₀
+De-Morgan-gives-typal-De-Morgan pt₀ pt₁ fe d' A B ν' = (pt₀).∣◌∣ (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} B)) (typal-WEM-gives-untruncated-typal-De-Morgan {𝓤} (De-Morgan-gives-typal-WEM {𝓤} pt₀ pt₁ fe d') A B ν')
+
+-- @generated typal-WEM-gives-untruncated-De-Morgan
+abbrev pub typal-WEM-gives-untruncated-De-Morgan {𝓤} : (x : typal-WEM {𝓤}) → untruncated-De-Morgan {𝓤}
+typal-WEM-gives-untruncated-De-Morgan = λ x P Q i j. typal-WEM-gives-untruncated-typal-De-Morgan {𝓤} x P Q
+
+-- @generated De-Morgan-gives-untruncated-De-Morgan
+abbrev pub De-Morgan-gives-untruncated-De-Morgan {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → (x' : De-Morgan {𝓤} pt₀) → untruncated-De-Morgan {𝓤}
+De-Morgan-gives-untruncated-De-Morgan pt₀ pt₁ fe t P Q i j ν' = typal-WEM-gives-untruncated-De-Morgan {𝓤} (De-Morgan-gives-typal-WEM {𝓤} pt₀ pt₁ fe t) P Q i j ν'
+
+-- @generated De-Morgan-is-prop
+abbrev pub De-Morgan-is-prop {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤 + 1, 𝓤}) → (fe₂ : FunExt {𝓤 + 1, 𝓤 + 1}) → is-prop {𝓤 + 1} (De-Morgan {𝓤} pt)
+De-Morgan-is-prop pt fe₀ fe₁ fe₂ = Π₅-is-prop {𝓤 + 1, 𝓤 + 1, 𝓤, 𝓤, 𝓤, 𝓤} fe₂ fe₁ fe₀ fe₀ fe₀ {A = ◌̇ {𝓤}} {B = λ x. ◌̇ {𝓤}} {C = λ a x. is-prop {𝓤} a} {D = λ a b x. is-prop {𝓤} b} {E = λ a b c x. ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} a b)} (λ a b c d' x. PropositionalTruncation.◌∨'◌ {𝓤, 𝓤} pt (¬◌ {𝓤} a) (¬◌ {𝓤} b)) (λ P Q i j ν'. PropositionalTruncation.∨-is-prop {𝓤, 𝓤} pt (¬◌ {𝓤} P) (¬◌ {𝓤} Q))
+
+-- @generated LEM
+abbrev pub LEM {𝓤} : ◌̇ {𝓤 + 1}
+LEM = (p : Ω {𝓤}) → ◌+◌ {𝓤, 𝓤} (◌holds {𝓤} p) (¬◌ {𝓤} (◌holds {𝓤} p))
+
+-- @generated EM-gives-LEM
+abbrev pub EM-gives-LEM {𝓤} : (x : EM {𝓤}) → LEM {𝓤}
+EM-gives-LEM em p = em (◌holds {𝓤} p) (holds-is-prop {𝓤} p)
+
+-- @generated EM-gives-WEM
+abbrev pub EM-gives-WEM {𝓤} : (x : funext {𝓤, 0}) → (x' : EM {𝓤}) → WEM {𝓤}
+EM-gives-WEM fe em P i = em (¬◌ {𝓤} P) (negations-are-props {𝓤} fe P)
+
+-- @generated EM-gives-untruncated-De-Morgan
+abbrev pub EM-gives-untruncated-De-Morgan {𝓤} : (x : EM {𝓤}) → untruncated-De-Morgan {𝓤}
+EM-gives-untruncated-De-Morgan em A B i j = λ ν'. Cases {𝓤, 𝓤, 𝓤} {X = A} {Y = ¬◌ {𝓤} A} {A = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} B)} (em A i) (λ a. Cases {𝓤, 𝓤, 𝓤} {X = B} {Y = ¬◌ {𝓤} B} {A = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} B)} (em B j) (λ b. 𝟘-elim {𝓤, 0} {A = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} B)} (ν' record { pr₁ = a ; pr₂ = b })) inr) inl
+
+-- @generated EM-is-prop
+abbrev pub EM-is-prop {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (fe₂ : FunExt {𝓤 + 1, 𝓤}) → is-prop {𝓤 + 1} (EM {𝓤})
+EM-is-prop fe₀ fe₁ fe₂ = Π₂-is-prop {𝓤 + 1, 𝓤, 𝓤} fe₂ fe₁ {X = ◌̇ {𝓤}} {Y = is-prop {𝓤}} (λ x x'. ◌+◌ {𝓤, 𝓤} x (¬◌ {𝓤} x)) (λ x. decidability-of-prop-is-prop {𝓤} fe₀ x)
+
+-- @generated LEM-gives-EM
+abbrev pub LEM-gives-EM {𝓤} : (x : LEM {𝓤}) → EM {𝓤}
+LEM-gives-EM lem P i = lem record { pr₁ = P ; pr₂ = i }
+
+-- @generated WEM-is-prop
+abbrev pub WEM-is-prop {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (fe₂ : FunExt {𝓤 + 1, 𝓤}) → is-prop {𝓤 + 1} (WEM {𝓤})
+WEM-is-prop fe₀ fe₁ fe₂ = Π₂-is-prop {𝓤 + 1, 𝓤, 𝓤} fe₂ fe₁ {X = ◌̇ {𝓤}} {Y = is-prop {𝓤}} (λ x x'. ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} x) (¬◌ {𝓤} (¬◌ {𝓤} x))) (λ x x'. decidability-of-prop-is-prop {𝓤} fe₀ (¬◌ {𝓤} x) (negations-are-props {𝓤} fe₀ x))
+
+-- @generated double-negation-elim
+abbrev pub double-negation-elim {𝓤} : (x : EM {𝓤}) → DNE {𝓤}
+double-negation-elim = EM-gives-DNE {𝓤}
+
+-- @generated double-negation-is-truncation-gives-DNE
+abbrev pub double-negation-is-truncation-gives-DNE {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : (X : ◌̇ {𝓤}) → ¬¬◌ {𝓤} X → (pt₀).∥◌∥ X) → DNE {𝓤}
+double-negation-is-truncation-gives-DNE pt₀ pt₁ f' P i u = PropositionalTruncation.exit-∥∥ {𝓤} pt₀ pt₁ {P = P} i (f' P u)
+
+-- @generated typal-De-Morgan-gives-De-Morgan
+abbrev pub typal-De-Morgan-gives-De-Morgan {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : typal-De-Morgan {𝓤} pt) → De-Morgan {𝓤} pt
+typal-De-Morgan-gives-De-Morgan pt d' P Q i j = d' P Q
+
+-- @generated typal-De-Morgan-is-prop
+abbrev pub typal-De-Morgan-is-prop {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤 + 1, 𝓤}) → (fe₂ : FunExt {𝓤 + 1, 𝓤 + 1}) → is-prop {𝓤 + 1} (typal-De-Morgan {𝓤} pt)
+typal-De-Morgan-is-prop pt fe₀ fe₁ fe₂ = Π₃-is-prop {𝓤 + 1, 𝓤 + 1, 𝓤, 𝓤} fe₂ fe₁ fe₀ {X = ◌̇ {𝓤}} {Y = λ x. ◌̇ {𝓤}} {Z = λ x x'. ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} x x')} (λ x y x'. PropositionalTruncation.◌∨'◌ {𝓤, 𝓤} pt (¬◌ {𝓤} x) (¬◌ {𝓤} y)) (λ P Q ν'. PropositionalTruncation.∨-is-prop {𝓤, 𝓤} pt (¬◌ {𝓤} P) (¬◌ {𝓤} Q))
+
+-- @generated typal-WEM-gives-WEM
+abbrev pub typal-WEM-gives-WEM {𝓤} : (x : typal-WEM {𝓤}) → WEM {𝓤}
+typal-WEM-gives-WEM wem' P P_is_prop = wem' P
+
+-- @generated typal-WEM-is-prop
+abbrev pub typal-WEM-is-prop {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤 + 1, 𝓤}) → is-prop {𝓤 + 1} (typal-WEM {𝓤})
+typal-WEM-is-prop fe₀ fe₁ = Π-is-prop {𝓤 + 1, 𝓤} fe₁ {X = ◌̇ {𝓤}} (λ x. ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} x) (¬◌ {𝓤} (¬◌ {𝓤} x))) (λ x. decidability-of-prop-is-prop {𝓤} fe₀ (¬◌ {𝓤} x) (negations-are-props {𝓤} fe₀ x))
+
+-- @generated untruncated-De-Morgan-gives-WEM
+abbrev pub untruncated-De-Morgan-gives-WEM {𝓤} : (x : funext {𝓤, 0}) → (x' : untruncated-De-Morgan {𝓤}) → WEM {𝓤}
+untruncated-De-Morgan-gives-WEM fe d' P i = d' P (¬◌ {𝓤} P) i (negations-are-props {𝓤} fe P) (non-contradiction {𝓤} P)
+
+-- @generated untruncated-De-Morgan-gives-typal-WEM
+abbrev pub untruncated-De-Morgan-gives-typal-WEM {𝓤} : (x : funext {𝓤, 0}) → (x' : untruncated-De-Morgan {𝓤}) → typal-WEM {𝓤}
+untruncated-De-Morgan-gives-typal-WEM fe = λ x. WEM-gives-typal-WEM {𝓤} fe (untruncated-De-Morgan-gives-WEM {𝓤} fe x)
+
+-- @generated wem₁
+abbrev pub wem₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → typal-WEM {𝓤}
+wem₁ fe δ = untruncated-De-Morgan-gives-typal-WEM {𝓤} fe δ
+
+-- @generated g₁
+abbrev pub g₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (j : is-prop {𝓤} Q) → (ν' : ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q)) → (a : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬¬◌ {𝓤} P)) → (b : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} Q) (¬¬◌ {𝓤} Q)) → (c : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)
+g₁ fe δ P Q i j ν' (inl x) (inl v) (inl x') = inr v
+g₁ fe δ P Q i j ν' (inl u) (inl x) (inr x') = inl u
+g₁ fe δ P Q i j ν' (inl x) (inr x') c = δ P Q i j ν'
+g₁ fe δ P Q i j ν' (inr x) b c = δ P Q i j ν'
+
+-- @generated δ'₁
+abbrev pub δ'₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → untruncated-De-Morgan {𝓤}
+δ'₁ fe δ P Q i j ν' = g₁ {𝓤} fe δ P Q i j ν' (wem₁ {𝓤} fe δ P) (wem₁ {𝓤} fe δ Q) (δ P Q i j ν')
+
+-- @generated ν₁
+abbrev pub ν₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} (𝟘 {𝓤}) (𝟘 {𝓤}))
+ν₁ fe δ r = 𝟘-elim {0, 𝓤} {A = 𝟘 {0}} (r).pr₁
+
+-- @generated III₀₁
+abbrev pub III₀₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (e : ◌＝◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → is-prop {𝓤} P → is-prop {𝓤} Q → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} (δ'₁ {𝓤} fe δ) δ) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ'₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (𝟘-is-prop {𝓤}) (𝟘-is-prop {𝓤}) (ν₁ {𝓤} fe δ)) (δ (𝟘 {𝓤}) (𝟘 {𝓤}) (𝟘-is-prop {𝓤}) (𝟘-is-prop {𝓤}) (ν₁ {𝓤} fe δ))
+III₀₁ fe δ e = ap {𝓤 + 1, 𝓤} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → is-prop {𝓤} P → is-prop {𝓤} Q → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} {Y = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (λ -'. -' (𝟘 {𝓤}) (𝟘 {𝓤}) (𝟘-is-prop {𝓤}) (𝟘-is-prop {𝓤}) (ν₁ {𝓤} fe δ)) {x = δ'₁ {𝓤} fe δ} {x' = δ} e
+
+-- @generated m₁
+abbrev pub m₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (j : is-prop {𝓤} (𝟘 {𝓤})) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))
+m₁ fe δ i j = δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ)
+
+-- @generated II₂₁
+abbrev pub II₂₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (j : is-prop {𝓤} (𝟘 {𝓤})) → (m' : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))) → (x : ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (m₁ {𝓤} fe δ i j) m') → ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (g₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) m') (m₁ {𝓤} fe δ i j)
+II₂₁ fe δ i j (inl x) p = λ q. +disjoint {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤})) x (𝟘-elim {0, 𝓤} {A = 𝟘 {0}}) (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤}))} (inl x) {y = m₁ {𝓤} fe δ i j} {z = inr (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} (◌⁻¹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤}))} {x = m₁ {𝓤} fe δ i j} {y = inl x} p) (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (m₁ {𝓤} fe δ i j) {y = g₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl x)} {z = inr (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} (◌⁻¹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} {x = g₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl x)} {y = m₁ {𝓤} fe δ i j} q) (refl {x = inr (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})})))
+II₂₁ fe δ i j (inr x) p = λ q. +disjoint {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤})) (𝟘-elim {0, 𝓤} {A = 𝟘 {0}}) x (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤}))} (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) {y = m₁ {𝓤} fe δ i j} {z = inr x} q (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (m₁ {𝓤} fe δ i j) {y = inr x} {z = inr x} p (refl {x = inr x})))
+
+-- @generated I₀₁
+abbrev pub I₀₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (h : ¬◌ {𝓤} (𝟘 {𝓤})) → (a : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))) → (x : ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem₁ {𝓤} fe δ (𝟘 {𝓤})) a) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem₁ {𝓤} fe δ (𝟘 {𝓤})) (inl h)
+I₀₁ fe δ i h (inl u) = transport {𝓤, 𝓤} {X = ¬◌ {𝓤} (𝟘 {𝓤})} (λ -'. ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem₁ {𝓤} fe δ (𝟘 {𝓤})) (inl -')) {x = u} {y = h} (negations-are-props {𝓤} fe (𝟘 {𝓤}) u h)
+I₀₁ fe δ i h (inr ϕ) = λ p. 𝟘-elim {𝓤, 0} {A = ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem₁ {𝓤} fe δ (𝟘 {𝓤})) (inl h)} (ϕ h)
+
+-- @generated I₂
+abbrev pub I₂ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (h : ¬◌ {𝓤} (𝟘 {𝓤})) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem₁ {𝓤} fe δ (𝟘 {𝓤})) (inl h)
+I₂ fe δ i h = I₀₁ {𝓤} fe δ i h (wem₁ {𝓤} fe δ (𝟘 {𝓤})) (refl {x = wem₁ {𝓤} fe δ (𝟘 {𝓤})})
+
+-- @generated n₁
+abbrev pub n₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (j : is-prop {𝓤} (𝟘 {𝓤})) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))
+n₁ fe δ i j = g₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (m₁ {𝓤} fe δ i j)
+
+-- @generated II₁₁
+abbrev pub II₁₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (j : is-prop {𝓤} (𝟘 {𝓤})) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ'₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ)) (n₁ {𝓤} fe δ i j)
+II₁₁ fe δ i j = ap₂ {𝓤, 𝓤, 𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} {Y = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} {Z = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (λ -₁ -₂. g₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ) -₁ -₂ (m₁ {𝓤} fe δ i j)) {x₀ = wem₁ {𝓤} fe δ (𝟘 {𝓤})} {x₁ = inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} {y₀ = wem₁ {𝓤} fe δ (𝟘 {𝓤})} {y₁ = inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} (I₂ {𝓤} fe δ i (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (I₂ {𝓤} fe δ j (𝟘-elim {0, 𝓤} {A = 𝟘 {0}}))
+
+-- @generated II₃₁
+abbrev pub II₃₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (j : is-prop {𝓤} (𝟘 {𝓤})) → ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ'₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ)) (m₁ {𝓤} fe δ i j)
+II₃₁ fe δ i j = transport {𝓤, 𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (λ section. ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} section (m₁ {𝓤} fe δ i j)) {x = n₁ {𝓤} fe δ i j} {y = δ'₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ)} (◌⁻¹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} {x = δ'₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ)} {y = n₁ {𝓤} fe δ i j} (II₁₁ {𝓤} fe δ i j)) (II₂₁ {𝓤} fe δ i j (m₁ {𝓤} fe δ i j) (refl {x = m₁ {𝓤} fe δ i j}))
+
+-- @generated II₄
+abbrev pub II₄ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (i : is-prop {𝓤} (𝟘 {𝓤})) → (j : is-prop {𝓤} (𝟘 {𝓤})) → ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ'₁ {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ)) (δ (𝟘 {𝓤}) (𝟘 {𝓤}) i j (ν₁ {𝓤} fe δ))
+II₄ fe δ i j = II₃₁ {𝓤} fe δ i j
+
+-- @generated III₁
+abbrev pub III₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → ◌≠◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → is-prop {𝓤} P → is-prop {𝓤} Q → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} (δ'₁ {𝓤} fe δ) δ
+III₁ fe δ e = II₄ {𝓤} fe δ (𝟘-is-prop {𝓤}) (𝟘-is-prop {𝓤}) (III₀₁ {𝓤} fe δ e)
+
+-- @generated untruncated-De-Morgan-has-at-least-two-witnesses-if-it-has-one
+abbrev pub untruncated-De-Morgan-has-at-least-two-witnesses-if-it-has-one {𝓤} : (x : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → Sigma {𝓤 + 1, 𝓤 + 1} (untruncated-De-Morgan {𝓤}) (λ δ''. ◌≠◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → is-prop {𝓤} P → is-prop {𝓤} Q → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} δ'' δ)
+untruncated-De-Morgan-has-at-least-two-witnesses-if-it-has-one fe δ = record { pr₁ = δ'₁ {𝓤} fe δ ; pr₂ = III₁ {𝓤} fe δ }
+
+-- @generated IV₁
+abbrev pub IV₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-De-Morgan {𝓤}) → (x : Sigma {𝓤 + 1, 𝓤 + 1} (untruncated-De-Morgan {𝓤}) (λ δ''. ◌≠◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → is-prop {𝓤} P → is-prop {𝓤} Q → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} δ'' δ)) → ¬◌ {𝓤 + 1} (is-prop {𝓤 + 1} (untruncated-De-Morgan {𝓤}))
+IV₁ fe δ r = λ i. (r).pr₂ (i (r).pr₁ δ)
+
+-- @generated untruncated-De-Morgan-is-not-prop
+abbrev pub untruncated-De-Morgan-is-not-prop {𝓤} : (x : funext {𝓤, 0}) → (x' : untruncated-De-Morgan {𝓤}) → ¬◌ {𝓤 + 1} (is-prop {𝓤 + 1} (untruncated-De-Morgan {𝓤}))
+untruncated-De-Morgan-is-not-prop fe δ = IV₁ {𝓤} fe δ (untruncated-De-Morgan-has-at-least-two-witnesses-if-it-has-one {𝓤} fe δ)
+
+-- @generated untruncated-De-Morgan-is-prop
+abbrev pub untruncated-De-Morgan-is-prop {𝓤} : (x : ¬◌ {𝓤 + 1} (untruncated-De-Morgan {𝓤})) → is-prop {𝓤 + 1} (untruncated-De-Morgan {𝓤})
+untruncated-De-Morgan-is-prop ν' δ = 𝟘-elim {𝓤 + 1, 0} {A = (y : untruncated-De-Morgan {𝓤}) → ◌＝◌ {𝓤 + 1} {X = untruncated-De-Morgan {𝓤}} δ y} (ν' δ)
+
+-- @generated untruncated-De-Morgan-curiousity
+abbrev pub untruncated-De-Morgan-curiousity {𝓤} : (x : funext {𝓤, 0}) → (x' : ¬¬◌ {𝓤 + 1} (is-prop {𝓤 + 1} (untruncated-De-Morgan {𝓤}))) → is-prop {𝓤 + 1} (untruncated-De-Morgan {𝓤})
+untruncated-De-Morgan-curiousity fe = λ x. untruncated-De-Morgan-is-prop {𝓤} (λ x'. x (untruncated-De-Morgan-is-not-prop {𝓤} fe x'))
+
+-- @generated untruncated-De-Morgan-gives-untruncated-typal-De-Morgan
+abbrev pub untruncated-De-Morgan-gives-untruncated-typal-De-Morgan {𝓤} : (x : funext {𝓤, 0}) → (x' : untruncated-De-Morgan {𝓤}) → untruncated-typal-De-Morgan {𝓤}
+untruncated-De-Morgan-gives-untruncated-typal-De-Morgan fe = λ x. typal-WEM-gives-untruncated-typal-De-Morgan {𝓤} (untruncated-De-Morgan-gives-typal-WEM {𝓤} fe x)
+
+-- @generated untruncated-typal-De-Morgan-gives-untruncated-De-Morgan
+abbrev pub untruncated-typal-De-Morgan-gives-untruncated-De-Morgan {𝓤} : (x : untruncated-typal-De-Morgan {𝓤}) → untruncated-De-Morgan {𝓤}
+untruncated-typal-De-Morgan-gives-untruncated-De-Morgan d' P Q i j = d' P Q
+
+-- @generated wem
+abbrev pub wem {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → typal-WEM {𝓤}
+wem fe δ = untruncated-De-Morgan-gives-typal-WEM {𝓤} fe (λ P Q i j. δ P Q)
+
+-- @generated g
+abbrev pub g {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → (ν' : ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q)) → (a : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬¬◌ {𝓤} P)) → (b : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} Q) (¬¬◌ {𝓤} Q)) → (c : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)
+g fe δ P Q ν' (inl x) (inl v) (inl x') = inr v
+g fe δ P Q ν' (inl u) (inl x) (inr x') = inl u
+g fe δ P Q ν' (inl x) (inr x') c = δ P Q ν'
+g fe δ P Q ν' (inr x) b c = δ P Q ν'
+
+-- @generated δ'
+abbrev pub δ' {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → untruncated-typal-De-Morgan {𝓤}
+δ' fe δ P Q ν' = g {𝓤} fe δ P Q ν' (wem {𝓤} fe δ P) (wem {𝓤} fe δ Q) (δ P Q ν')
+
+-- @generated ν
+abbrev pub ν {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} (𝟘 {𝓤}) (𝟘 {𝓤}))
+ν fe δ r = 𝟘-elim {0, 𝓤} {A = 𝟘 {0}} (r).pr₁
+
+-- @generated III₀
+abbrev pub III₀ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → (e : ◌＝◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} (δ' {𝓤} fe δ) δ) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ' {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)) (δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ))
+III₀ fe δ e = ap {𝓤 + 1, 𝓤} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} {Y = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (λ -'. -' (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)) {x = δ' {𝓤} fe δ} {x' = δ} e
+
+-- @generated m
+abbrev pub m {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))
+m fe δ = δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)
+
+-- @generated II₂
+abbrev pub II₂ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → (m' : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))) → (x : ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (m {𝓤} fe δ) m') → ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (g {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) m') (m {𝓤} fe δ)
+II₂ fe δ (inl x) p = λ q. +disjoint {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤})) x (𝟘-elim {0, 𝓤} {A = 𝟘 {0}}) (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤}))} (inl x) {y = m {𝓤} fe δ} {z = inr (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} (◌⁻¹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤}))} {x = m {𝓤} fe δ} {y = inl x} p) (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (m {𝓤} fe δ) {y = g {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl x)} {z = inr (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} (◌⁻¹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} {x = g {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl x)} {y = m {𝓤} fe δ} q) (refl {x = inr (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})})))
+II₂ fe δ (inr x) p = λ q. +disjoint {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤})) (𝟘-elim {0, 𝓤} {A = 𝟘 {0}}) x (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟘 {𝓤} → 𝟘 {0}) (¬◌ {𝓤} (𝟘 {𝓤}))} (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) {y = m {𝓤} fe δ} {z = inr x} q (◌＝⟨◌⟩◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (m {𝓤} fe δ) {y = inr x} {z = inr x} p (refl {x = inr x})))
+
+-- @generated I₀
+abbrev pub I₀ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → (h : ¬◌ {𝓤} (𝟘 {𝓤})) → (a : ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))) → (x : ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem {𝓤} fe δ (𝟘 {𝓤})) a) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem {𝓤} fe δ (𝟘 {𝓤})) (inl h)
+I₀ fe δ h (inl u) = transport {𝓤, 𝓤} {X = ¬◌ {𝓤} (𝟘 {𝓤})} (λ -'. ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem {𝓤} fe δ (𝟘 {𝓤})) (inl -')) {x = u} {y = h} (negations-are-props {𝓤} fe (𝟘 {𝓤}) u h)
+I₀ fe δ h (inr ϕ) = λ p. 𝟘-elim {𝓤, 0} {A = ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem {𝓤} fe δ (𝟘 {𝓤})) (inl h)} (ϕ h)
+
+-- @generated I₁
+abbrev pub I₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → (h : ¬◌ {𝓤} (𝟘 {𝓤})) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} (wem {𝓤} fe δ (𝟘 {𝓤})) (inl h)
+I₁ fe δ h = I₀ {𝓤} fe δ h (wem {𝓤} fe δ (𝟘 {𝓤})) (refl {x = wem {𝓤} fe δ (𝟘 {𝓤})})
+
+-- @generated n
+abbrev pub n {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))
+n fe δ = g {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (m {𝓤} fe δ)
+
+-- @generated II₁
+abbrev pub II₁ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ' {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)) (n {𝓤} fe δ)
+II₁ fe δ = ap₂ {𝓤, 𝓤, 𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} {Y = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬¬◌ {𝓤} (𝟘 {𝓤}))} {Z = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (λ -₁ -₂. g {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ) -₁ -₂ (m {𝓤} fe δ)) {x₀ = wem {𝓤} fe δ (𝟘 {𝓤})} {x₁ = inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} {y₀ = wem {𝓤} fe δ (𝟘 {𝓤})} {y₁ = inl (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})} (I₁ {𝓤} fe δ (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})) (I₁ {𝓤} fe δ (𝟘-elim {0, 𝓤} {A = 𝟘 {0}}))
+
+-- @generated II₃
+abbrev pub II₃ {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ' {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)) (m {𝓤} fe δ)
+II₃ fe δ = transport {𝓤, 𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (λ section. ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} section (m {𝓤} fe δ)) {x = n {𝓤} fe δ} {y = δ' {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)} (◌⁻¹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} {x = δ' {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)} {y = n {𝓤} fe δ} (II₁ {𝓤} fe δ)) (II₂ {𝓤} fe δ (m {𝓤} fe δ) (refl {x = m {𝓤} fe δ}))
+
+-- @generated II
+abbrev pub II {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → ◌≠◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (𝟘 {𝓤})) (¬◌ {𝓤} (𝟘 {𝓤}))} (δ' {𝓤} fe δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ)) (δ (𝟘 {𝓤}) (𝟘 {𝓤}) (ν {𝓤} fe δ))
+II fe δ = II₃ {𝓤} fe δ
+
+-- @generated III
+abbrev pub III {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → ◌≠◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} (δ' {𝓤} fe δ) δ
+III fe δ e = II {𝓤} fe δ (III₀ {𝓤} fe δ e)
+
+-- @generated untruncated-typal-De-Morgan-has-two-witnesses-if-it-has-one
+abbrev pub untruncated-typal-De-Morgan-has-two-witnesses-if-it-has-one {𝓤} : (x : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → Sigma {𝓤 + 1, 𝓤 + 1} (untruncated-typal-De-Morgan {𝓤}) (λ δ''. ◌≠◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} δ'' δ)
+untruncated-typal-De-Morgan-has-two-witnesses-if-it-has-one fe δ = record { pr₁ = δ' {𝓤} fe δ ; pr₂ = III {𝓤} fe δ }
+
+-- @generated IV
+abbrev pub IV {𝓤} : (fe : funext {𝓤, 0}) → (δ : untruncated-typal-De-Morgan {𝓤}) → (x : Sigma {𝓤 + 1, 𝓤 + 1} (untruncated-typal-De-Morgan {𝓤}) (λ δ''. ◌≠◌ {𝓤 + 1} {X = (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓤}) → ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P Q) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} P) (¬◌ {𝓤} Q)} δ'' δ)) → ¬◌ {𝓤 + 1} (is-prop {𝓤 + 1} (untruncated-typal-De-Morgan {𝓤}))
+IV fe δ r = λ i. (r).pr₂ (i (r).pr₁ δ)
+
+-- @generated untruncated-typal-De-Morgan-is-not-prop
+abbrev pub untruncated-typal-De-Morgan-is-not-prop {𝓤} : (x : funext {𝓤, 0}) → (x' : untruncated-typal-De-Morgan {𝓤}) → ¬◌ {𝓤 + 1} (is-prop {𝓤 + 1} (untruncated-typal-De-Morgan {𝓤}))
+untruncated-typal-De-Morgan-is-not-prop fe δ = IV {𝓤} fe δ (untruncated-typal-De-Morgan-has-two-witnesses-if-it-has-one {𝓤} fe δ)
+
+-- @generated ¬¬Σ→∃
+abbrev pub ¬¬Σ→∃ {𝓤 𝓣} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓣}) → (x : DNE {𝓤 ⊔ 𝓣}) → (x' : ¬¬◌ {𝓤 ⊔ 𝓣} (Sigma {𝓤, 𝓣} X A)) → Exists {𝓤, 𝓣} pt X A
+¬¬Σ→∃ pt X A₁ dn ¬¬Σ = dn ((pt).∥◌∥ (Sigma {𝓤, 𝓣} X A₁)) ((pt).∥∥-is-prop (Sigma {𝓤, 𝓣} X A₁)) (λ x. ¬¬Σ (λ x'. x ((pt).∣◌∣ (Sigma {𝓤, 𝓣} X A₁) x')))
+
+-- @generated ∃+Π-not
+abbrev pub ∃+Π-not {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : EM {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x' : (x' : X) → is-prop {𝓥} (A x')) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Exists {𝓤, 𝓥} pt X A) (Pi {𝓤, 𝓥} X (λ x''. ¬◌ {𝓥} (A x'')))
+∃+Π-not pt em {X = X} A is_prop_valued = Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = PropositionalTruncation.Exists {𝓤, 𝓥} pt X A} {Y = ¬◌ {𝓤 ⊔ 𝓥} (PropositionalTruncation.Exists {𝓤, 𝓥} pt X A)} {A = ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (PropositionalTruncation.Exists {𝓤, 𝓥} pt X A) ((x : X) → A x → 𝟘 {0})} (em (PropositionalTruncation.Exists {𝓤, 𝓥} pt X A) (PropositionalTruncation.∃-is-prop {𝓤, 𝓥} pt X A)) inl (λ u. inr (λ x v. u ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) record { pr₁ = x ; pr₂ = v })))
 

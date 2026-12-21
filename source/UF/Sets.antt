@@ -25,24 +25,24 @@ is-set X = (x : X) → is-h-isolated {𝓤} {X = X} x
 abbrev pub r₁ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (i : is-set {𝓤} X) → (j : is-set {𝓥} Y) → (y : Y) → (y' : Y) → (p : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')) → (q : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} (ap {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr {x = y} {x' = y'} (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} p)) (ap {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr {x = y} {x' = y'} (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} q))
 r₁ X Y i j y y' p q = ap {𝓥, 𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓥} {X = Y} y y'} {Y = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} (ap {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr {x = y} {x' = y'}) {x = inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} p} {x' = inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} q} (j y y' (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} p) (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} q))
 
--- @generated γ₁
-abbrev pub γ₁ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (i : is-set {𝓤} X) → (j : is-set {𝓥} Y) → (y : Y) → (y' : Y) → (p : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')) → (q : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} p q
-γ₁ X Y i j y y' p q = let r' = ap {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr {x = y} {x' = y'} (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} q) in let r'' = ap {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr {x = y} {x' = y'} (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} p) in ◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} {x = p} {y = r'} {z = q} (◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} {x = p} {y = r''} {z = r'} (◌⁻¹ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} {x = r''} {y = p} (inr-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} p)) (r₁ {𝓤, 𝓥} X Y i j y y' p q)) (inr-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} q)
+-- @generated γ₂
+abbrev pub γ₂ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (i : is-set {𝓤} X) → (j : is-set {𝓥} Y) → (y : Y) → (y' : Y) → (p : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')) → (q : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} p q
+γ₂ X Y i j y y' p q = let r' = ap {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr {x = y} {x' = y'} (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} q) in let r'' = ap {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr {x = y} {x' = y'} (inr-lc {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} p) in ◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} {x = p} {y = r'} {z = q} (◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} {x = p} {y = r''} {z = r'} (◌⁻¹ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inr y')} {x = r''} {y = p} (inr-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} p)) (r₁ {𝓤, 𝓥} X Y i j y y' p q)) (inr-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {y = y} {y' = y'} q)
 
 -- @generated r
 abbrev pub r {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (i : is-set {𝓤} X) → (j : is-set {𝓥} Y) → (x : X) → (x' : X) → (p : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')) → (q : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} (ap {𝓤, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl {x = x} {x' = x'} (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} p)) (ap {𝓤, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl {x = x} {x' = x'} (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} q))
 r X Y i j x x' p q = ap {𝓤, 𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤} {X = X} x x'} {Y = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} (ap {𝓤, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl {x = x} {x' = x'}) {x = inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} p} {x' = inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} q} (i x x' (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} p) (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} q))
 
--- @generated γ
-abbrev pub γ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (i : is-set {𝓤} X) → (j : is-set {𝓥} Y) → (x : X) → (x' : X) → (p : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')) → (q : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} p q
-γ X Y i j x x' p q = let r' = ap {𝓤, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl {x = x} {x' = x'} (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} q) in let r'' = ap {𝓤, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl {x = x} {x' = x'} (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} p) in ◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} {x = p} {y = r'} {z = q} (◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} {x = p} {y = r''} {z = r'} (◌⁻¹ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} {x = r''} {y = p} (inl-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} p)) (r {𝓤, 𝓥} X Y i j x x' p q)) (inl-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} q)
+-- @generated γ₁
+abbrev pub γ₁ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (i : is-set {𝓤} X) → (j : is-set {𝓥} Y) → (x : X) → (x' : X) → (p : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')) → (q : ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} p q
+γ₁ X Y i j x x' p q = let r' = ap {𝓤, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl {x = x} {x' = x'} (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} q) in let r'' = ap {𝓤, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl {x = x} {x' = x'} (inl-lc {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} p) in ◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} {x = p} {y = r'} {z = q} (◌∙◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} {x = p} {y = r''} {z = r'} (◌⁻¹ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inl x')} {x = r''} {y = p} (inl-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} p)) (r {𝓤, 𝓥} X Y i j x x' p q)) (inl-lc-is-section {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = x'} q)
 
 -- @generated +-is-set
 abbrev pub +-is-set {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-set {𝓤} X) → (x' : is-set {𝓥} Y) → is-set {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} X Y)
-+-is-set X Y i j (inl x) (inl x') = λ p q. γ {𝓤, 𝓥} X Y i j x x' p q
++-is-set X Y i j (inl x) (inl x') = λ p q. γ₁ {𝓤, 𝓥} X Y i j x x' p q
 +-is-set X Y i j (inl x) (inr y) = λ p q. 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inl x) (inr y)} p q} (+disjoint {𝓤, 𝓥} X Y x y p)
 +-is-set X Y i j (inr y) (inl x) = λ p q. 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X Y} (inr y) (inl x)} p q} (+disjoint' {𝓤, 𝓥} X Y x y p)
-+-is-set X Y i j (inr y) (inr y') = λ p q. γ₁ {𝓤, 𝓥} X Y i j y y' p q
++-is-set X Y i j (inr y) (inr y') = λ p q. γ₂ {𝓤, 𝓥} X Y i j y y' p q
 
 -- @generated ×-is-set
 abbrev pub ×-is-set {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-set {𝓤} X) → (x' : is-set {𝓥} Y) → is-set {𝓤 ⊔ 𝓥} (◌×'◌ {𝓤, 𝓥} X Y)
@@ -59,4 +59,28 @@ K-axiom = (X : ◌̇ {𝓤}) → is-set {𝓤} X
 -- @generated 𝟘-is-set
 abbrev pub 𝟘-is-set {𝓤} : is-set {𝓤} (𝟘 {𝓤})
 𝟘-is-set x y = 𝟘-elim {𝓤, 𝓤} {A = is-prop {𝓤} (◌＝◌ {𝓤} {X = 𝟘 {𝓤}} x y)} x
+
+-- @generated K-Axiom
+abbrev pub K-Axiom {𝓤} : Type _
+K-Axiom = K-axiom {𝓤}
+
+-- @generated γ
+abbrev pub γ {𝓤} : (X : ◌̇ {𝓤}) → (x : X) → (i : is-prop {𝓤} (◌＝◌ {𝓤} {X = X} x x)) → (y : X) → is-prop {𝓤} (◌＝◌ {𝓤} {X = X} x y)
+γ X _ i _ (refl {x = x}) = i (refl {x = x})
+
+-- @generated h-isolatedness-criterion
+abbrev pub h-isolatedness-criterion {𝓤} : (X : ◌̇ {𝓤}) → (x : X) → (x' : is-prop {𝓤} (◌＝◌ {𝓤} {X = X} x x)) → is-h-isolated {𝓤} {X = X} x
+h-isolatedness-criterion X x i y = γ {𝓤} X x i y
+
+-- @generated refl-is-set
+abbrev pub refl-is-set {𝓤} : (X : ◌̇ {𝓤}) → (x : (x : X) → (p : ◌＝◌ {𝓤} {X = X} x x) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x} p (refl {x = x})) → is-set {𝓤} X
+refl-is-set X r' x _ p refl = r' x p
+
+-- @generated underlying-set
+abbrev pub underlying-set {𝓤} : (x : hSet {𝓤}) → ◌̇ {𝓤}
+underlying-set = λ r'. (r').pr₁
+
+-- @generated underlying-set-is-set
+abbrev pub underlying-set-is-set {𝓤} : (𝓐 : hSet {𝓤}) → is-set {𝓤} (underlying-set {𝓤} 𝓐)
+underlying-set-is-set = λ r'. (r').pr₂
 

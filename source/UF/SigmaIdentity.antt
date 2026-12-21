@@ -1,1 +1,3 @@
 pub mod Σ-identity
+pub mod Σ-identity-join
+pub mod Σ-identity-with-axioms

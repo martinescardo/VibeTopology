@@ -10,16 +10,17 @@ from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.Decimal use Decimal-ℕ-to-ℕ, make-decimal-with-no-constraint, really-no-constraint
+from VibeTopology.Notation.General use each-fiber-of, fiber
 from VibeTopology.Notation.Order use ◌≥◌₁
 from VibeTopology.UF.Embeddings use embedding-gives-embedding', equiv-embeds-into-function, to-subtype-＝-≃, ◌↪◌
-from VibeTopology.UF.Equiv use is-equiv, ≃-gives-◁, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
+from VibeTopology.UF.Equiv use is-equiv, logically-equivalent-props-are-equivalent, ≃-gives-◁, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
 from VibeTopology.UF.EquivalenceExamples use Σ-＝-≃
 from VibeTopology.UF.FunExt use Fun-Ext, FunExt, happly-≃
 from VibeTopology.UF.Retracts use retract-of-singleton, retract◌of◌, ＝-retract
 from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Singleton-Properties use Σ-is-singleton, ≃-is-singleton
 from VibeTopology.UF.Subsingletons use is-contr, is-prop, pointed-props-are-singletons, singletons-are-props
-from VibeTopology.UF.Subsingletons-FunExt use being-singleton-is-prop, Π-is-singleton, Π₂-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, being-singleton-is-prop, Π-is-prop, Π-is-singleton, Π₂-is-prop
 from VibeTopology.UF.Subsingletons-Properties use props-are-sets
 use VibeTopology.UF.TruncationLevels as UF⋅TruncationLevels
 from VibeTopology.UF.TruncationLevels use Decimal-ℕ-to-ℕ₋₂, Order-ℕ₋₂-ℕ₋₂, subtraction-ℕ₋₂, subtraction-ℕ₋₂-identification, subtraction-ℕ₋₂-term, ℕ₋₂, −1, −2, ◌+◌
@@ -130,4 +131,28 @@ p n {n' = n'} X o X_n_trunc = ◌＝⟨◌⟩◌ {0} {X = ℕ₋₂} (◌+◌ n 
 -- @generated truncation-levels-are-upper-closed'
 abbrev pub truncation-levels-are-upper-closed' {𝓤} : (n : ℕ₋₂) → (n' : ℕ₋₂) → (X : ◌̇ {𝓤}) → (x : (Order-ℕ₋₂-ℕ₋₂).◌≤◌ n n') → (x' : ◌is◌truncated {𝓤} X n) → ◌is◌truncated {𝓤} X n'
 truncation-levels-are-upper-closed' n n' X o X_n_trunc = transport {0, 𝓤} {X = ℕ₋₂} (◌is◌truncated {𝓤} X) {x = ◌+◌ n (subtraction-ℕ₋₂-term n n' o)} {y = n'} (p {𝓤} n {n' = n'} X o X_n_trunc) (truncation-levels-are-upper-closed-+ {𝓤} n (subtraction-ℕ₋₂ n n' o).pr₁ X X_n_trunc)
+
+-- @generated ◌is◌truncated-map
+abbrev pub ◌is◌truncated-map {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : ℕ₋₂) → ◌̇ {𝓤 ⊔ 𝓥}
+◌is◌truncated-map {X = X} {Y = Y} f n = each-fiber-of {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f (λ -'. ◌is◌truncated {𝓤 ⊔ 𝓥} -' n)
+
+-- @generated truncated-types-closed-under-→
+abbrev pub truncated-types-closed-under-→ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (n : ℕ₋₂) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌is◌truncated {𝓥} Y n) → ◌is◌truncated {𝓤 ⊔ 𝓥} (X → Y) n
+truncated-types-closed-under-→ fe n X Y m = truncated-types-closed-under-Π {𝓤, 𝓥} fe n {X = X} (λ -'. Y) (λ -'. m)
+
+-- @generated being-prop'-is-prop
+abbrev pub being-prop'-is-prop {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} (is-prop' {𝓤} X)
+being-prop'-is-prop fe X = being-truncated-is-prop {𝓤} fe (UF⋅TruncationLevels.succ −2) X
+
+-- @generated being-truncated-map-is-prop
+abbrev pub being-truncated-map-is-prop {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (n : ℕ₋₂) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (f : X → Y) → is-prop {𝓤 ⊔ 𝓥} (◌is◌truncated-map {𝓤, 𝓥} {X = X} {Y = Y} f n)
+being-truncated-map-is-prop fe₀ fe₁ n X Y f = Π-is-prop {𝓥, 𝓤 ⊔ 𝓥} fe₁ {X = Y} (λ x. ◌is◌truncated {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f x) n) (λ y. being-truncated-is-prop {𝓤 ⊔ 𝓥} fe₀ n (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y))
+
+-- @generated is-prop'-implies-is-prop
+abbrev pub is-prop'-implies-is-prop {𝓤} : (X : ◌̇ {𝓤}) → (x : is-prop' {𝓤} X) → is-prop {𝓤} X
+is-prop'-implies-is-prop X X_is_prop' x x' = (X_is_prop' x x').pr₁
+
+-- @generated is-prop-equiv-is-prop'
+abbrev pub is-prop-equiv-is-prop' {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} (is-prop {𝓤} X) (is-prop' {𝓤} X)
+is-prop-equiv-is-prop' fe X = logically-equivalent-props-are-equivalent {𝓤, 𝓤} {P = is-prop {𝓤} X} {Q = is-prop' {𝓤} X} (being-prop-is-prop {𝓤} X fe) (being-prop'-is-prop {𝓤} fe X) (is-prop-implies-is-prop' {𝓤} X) (λ X_is_prop' x x'. (X_is_prop' x x').pr₁)
 

@@ -1,0 +1,18 @@
+from VibeTopology.Agda.Builtin.List use List
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Sigma use Sigma
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.UF.Powerset use 𝓟
+from VibeTopology.UF.Powerset-Fin use is-Kuratowski-finite-subset
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.SubtypeClassifier use Ω
+
+-- OVERRIDE (hand-written). Agda matches (l , refl), which solves the subset A by the list l.
+-- AnTT asks that A come after l for this, so γ-at takes l first and then A.
+-- drops: γ-split
+abbrev γ-at {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (l : List {𝓤} X) → (A : 𝓟 {𝓤} X) → (q : ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} (κ {𝓤} pt₁ {X = X} X_is_set l) A) → is-Kuratowski-finite-subset {𝓤} pt₁ X A
+γ-at pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set l _ refl = κ-of-list-is-Kuratowski-finite-subset {𝓤} pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set l
+
+abbrev pub γ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (A : 𝓟 {𝓤} X) → (x : Sigma {𝓤, 𝓤 + 1} (List {𝓤} X) (λ l. ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} (κ {𝓤} pt₁ {X = X} X_is_set l) A)) → is-Kuratowski-finite-subset {𝓤} pt₁ X A
+γ pt₀ pt₁ pt₂ pt₃ X X_is_set A x9 = γ-at {𝓤} pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set (x9).pr₁ A (x9).pr₂

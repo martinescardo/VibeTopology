@@ -14,6 +14,8 @@ from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Sets-Properties use subsets-of-sets-are-sets
 from VibeTopology.UF.Subsingletons use is-prop, propext
 from VibeTopology.UF.SubtypeClassifier use ◌holds
+from VibeTopology.UF.UA-FunExt use univalence-gives-funext'
+from VibeTopology.UF.Univalence use Univalence, univalence-gives-propext
 
 -- @generated is-inhabited
 abbrev pub is-inhabited {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (x : 𝓟 {𝓥, 𝓤} X) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -42,4 +44,12 @@ abbrev pub 𝓟⁺-is-set' {𝓤} : (pt : propositional-truncations-exist₁ {�
 -- @generated ◌∈⁺◌
 abbrev pub ◌∈⁺◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : 𝓟⁺ {𝓤} pt X) → ◌̇ {𝓤}
 ◌∈⁺◌ pt {X = X} x r = ◌holds {𝓤} ((r).pr₁ x)
+
+-- @generated ◌∉⁺◌
+abbrev pub ◌∉⁺◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : 𝓟⁺ {𝓤} pt X) → ◌̇ {𝓤}
+◌∉⁺◌ pt {X = X} x A = ¬◌ {𝓤} (◌∈⁺◌ {𝓤} pt {X = X} x A)
+
+-- @generated 𝓟⁺-is-set
+abbrev pub 𝓟⁺-is-set {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → is-set {𝓤 + 1} (𝓟⁺ {𝓤} pt X)
+𝓟⁺-is-set pt ua₀ ua₁ X x y = 𝓟⁺-is-set' {𝓤} pt (univalence-gives-funext' {𝓤, 𝓤 + 1} ua₀ ua₁) (univalence-gives-propext {𝓤} ua₀) X x y
 

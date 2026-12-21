@@ -1,0 +1,13 @@
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Notation.General use fiber
+from VibeTopology.UF.Equiv use qinveq, ◌≃◌
+
+-- OVERRIDE (hand-written). Agda proves that to-𝕋-fiber is a retraction of from-𝕋-fiber by a
+-- pattern-matching λ on ((x , m) , refl). Here to-from-𝕋-fiber takes the pair and the
+-- identification as arguments and matches refl; the rest is as generated.
+abbrev to-from-𝕋-fiber {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (K : 𝓟 {𝓥, 𝓤} X) → (t : 𝕋 {𝓤, 𝓥} X K) → (x : X) → (q : ◌＝◌ {𝓤} {X = X} (𝕋-to-carrier {𝓤, 𝓥} {X = X} K t) x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = fiber {𝓤 ⊔ 𝓥, 𝓤} {X = 𝕋 {𝓤, 𝓥} X K} {Y = X} (𝕋-to-carrier {𝓤, 𝓥} {X = X} K) x} (to-𝕋-fiber {𝓤, 𝓥} {X = X} K x (from-𝕋-fiber {𝓤, 𝓥} {X = X} K x record { pr₁ = t ; pr₂ = q })) record { pr₁ = t ; pr₂ = q }
+to-from-𝕋-fiber {X = X} K t _ refl = refl {x = to-𝕋-fiber {𝓤, 𝓥} {X = X} K (t).pr₁ (t).pr₂}
+
+abbrev pub 𝕋-fiber {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (K : 𝓟 {𝓥, 𝓤} X) → (x : X) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓥} (fiber {𝓤 ⊔ 𝓥, 𝓤} {X = 𝕋 {𝓤, 𝓥} X K} {Y = X} (𝕋-to-carrier {𝓤, 𝓥} {X = X} K) x) (◌∈◌ {𝓤, 𝓥} {X = X} x K)
+𝕋-fiber {X = X} K x = qinveq {𝓤 ⊔ 𝓥, 𝓥} {X = fiber {𝓤 ⊔ 𝓥, 𝓤} {X = 𝕋 {𝓤, 𝓥} X K} {Y = X} (𝕋-to-carrier {𝓤, 𝓥} {X = X} K) x} {Y = ◌∈◌ {𝓤, 𝓥} {X = X} x K} (from-𝕋-fiber {𝓤, 𝓥} {X = X} K x) record { pr₁ = to-𝕋-fiber {𝓤, 𝓥} {X = X} K x ; pr₂ = record { pr₁ = λ w. to-from-𝕋-fiber {𝓤, 𝓥} {X = X} K (w).pr₁ x (w).pr₂ ; pr₂ = λ m. refl {x = from-𝕋-fiber {𝓤, 𝓥} {X = X} K x (to-𝕋-fiber {𝓤, 𝓥} {X = X} K x m)} } }

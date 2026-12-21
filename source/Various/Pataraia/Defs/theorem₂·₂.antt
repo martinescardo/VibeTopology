@@ -10,7 +10,9 @@ from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.FunExt use Fun-Ext
-from VibeTopology.UF.Logic use Conjunction-◌∧'◌, Implication-◌⇒◌, Universal-∀[꞉]-syntax
+use VibeTopology.UF.Logic.Conjunction
+use VibeTopology.UF.Logic.Implication
+use VibeTopology.UF.Logic.Universal
 from VibeTopology.UF.Powerset-MultiUniverse use ◌∈◌
 use VibeTopology.UF.Powerset-Resizing as UF⋅Powerset-Resizing
 from VibeTopology.UF.Powerset-Resizing use from-⋂, to-⋂
@@ -33,7 +35,7 @@ D pt 𝓓 patternInTele0 I f fm fi = ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓
 
 -- @generated C₃
 abbrev pub C₃ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe : Fun-Ext {𝓤, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}) → Ω {𝓤}
-C₃ pt fe 𝓓 patternInTele0 I f fm fi = λ A. Universal-∀[꞉]-syntax {𝓤, 𝓤} fe I (λ i. Universal-∀[꞉]-syntax {𝓤, 𝓤} fe (D {𝓤} pt 𝓓 patternInTele0 I f fm fi) (λ x. Implication-◌⇒◌ {𝓤, 𝓤} fe (A x) (A (f i x))))
+C₃ pt fe 𝓓 patternInTele0 I f fm fi = λ A. Universal.∀[꞉]-syntax {𝓤, 𝓤} fe I (λ i. Universal.∀[꞉]-syntax {𝓤, 𝓤} fe (D {𝓤} pt 𝓓 patternInTele0 I f fm fi) (λ x. Implication.◌⇒◌ {𝓤, 𝓤} fe (A x) (A (f i x))))
 
 -- @generated C₁
 abbrev pub C₁ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}) → Ω {𝓤 + 1}
@@ -41,7 +43,7 @@ C₁ pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi = is-closed-under-directed-sup
 
 -- @generated C
 abbrev pub C {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}) → Ω {𝓤 + 1}
-C pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi = λ A. Conjunction-◌∧'◌ {𝓤 + 1, 𝓤} (C₁ {𝓤} pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi A) (Conjunction-◌∧'◌ {𝓤, 𝓤} (A (patternInTele0).pr₁) (C₃ {𝓤} pt fe₀ 𝓓 patternInTele0 I f fm fi A))
+C pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi = λ A. Conjunction.◌∧'◌ {𝓤 + 1, 𝓤} (C₁ {𝓤} pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi A) (Conjunction.◌∧'◌ {𝓤, 𝓤} (A (patternInTele0).pr₁) (C₃ {𝓤} pt fe₀ 𝓓 patternInTele0 I f fm fi A))
 
 -- @generated S
 abbrev pub S {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : D {𝓤} pt 𝓓 patternInTele0 I f fm fi) → (le : (i : I) → ◌⊑◌ {𝓤} pt 𝓓 patternInTele0 I f fm fi (f i x) x) → (x' : D {𝓤} pt 𝓓 patternInTele0 I f fm fi) → Ω {𝓤}

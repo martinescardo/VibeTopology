@@ -3,6 +3,7 @@
 
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Pi use ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Base use sym-is-inverse, sym-is-inverse'
@@ -55,5 +56,21 @@ c₁ {X = X} _ pc y p q x refl = sym-is-inverse' {𝓤} {X = X} {x = x} {y = x} 
 
 -- @generated local-hedberg'
 abbrev pub local-hedberg' {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (x' : (y : X) → collapsible {𝓤} (◌＝◌ {𝓤} {X = X} y x)) → (y : X) → is-prop {𝓤} (◌＝◌ {𝓤} {X = X} y x)
-local-hedberg' {X = X} x pc y p q = let r = ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} ((pc y).pr₁ q) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x}))) in ◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} p {y = ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} (f₁ {𝓤} {X = X} x pc y p q y p) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} (f₁ {𝓤} {X = X} x pc y p q x (refl {x = x})))} {z = q} (c₁ {𝓤} {X = X} x pc y p q y p) (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} (◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} ((pc y).pr₁ p) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x})))) {y = ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} (f₁ {𝓤} {X = X} x pc y p q y q) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x})))} {z = q} (ap {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} {Y = ◌＝◌ {𝓤} {X = X} y x} (λ -. ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} - (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x})))) {x = (pc y).pr₁ p} {x' = f₁ {𝓤} {X = X} x pc y p q y q} ((pc y).pr₂ p q)) (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} r {y = q} {z = q} (◌⁻¹ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} {x = q} {y = r} (c₁ {𝓤} {X = X} x pc y p q y q)) (refl {x = q})))
+local-hedberg' {X = X} x pc y p q = let r = ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} ((pc y).pr₁ q) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x}))) in ◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} p {y = ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} (f₁ {𝓤} {X = X} x pc y p q y p) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} (f₁ {𝓤} {X = X} x pc y p q x (refl {x = x})))} {z = q} (c₁ {𝓤} {X = X} x pc y p q y p) (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} (◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} ((pc y).pr₁ p) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x})))) {y = ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} (f₁ {𝓤} {X = X} x pc y p q y q) (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x})))} {z = q} (ap {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} {Y = ◌＝◌ {𝓤} {X = X} y x} (λ -'. ◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = x} -' (◌⁻¹ {𝓤} {X = X} {x = x} {y = x} ((pc x).pr₁ (refl {x = x})))) {x = (pc y).pr₁ p} {x' = f₁ {𝓤} {X = X} x pc y p q y q} ((pc y).pr₂ p q)) (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} r {y = q} {z = q} (◌⁻¹ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y x} {x = q} {y = r} (c₁ {𝓤} {X = X} x pc y p q y q)) (refl {x = q})))
+
+-- @generated h-isolated-points-are-Id-collapsible
+abbrev pub h-isolated-points-are-Id-collapsible {𝓤} : (X : ◌̇ {𝓤}) → (x : X) → (x' : is-h-isolated {𝓤} {X = X} x) → Id-collapsible' {𝓤} {X = X} x
+h-isolated-points-are-Id-collapsible X x h y = record { pr₁ = λ x'. x' ; pr₂ = h y }
+
+-- @generated sets-are-Id-collapsible
+abbrev pub sets-are-Id-collapsible {𝓤} : (X : ◌̇ {𝓤}) → (x : is-set {𝓤} X) → Id-collapsible {𝓤} X
+sets-are-Id-collapsible X u x y = record { pr₁ = λ x'. x' ; pr₂ = u x y }
+
+-- @generated wconstant-post-comp
+abbrev pub wconstant-post-comp {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g : Y → Z) → (x : wconstant {𝓥, 𝓦} {X = Y} {Y = Z} g) → wconstant {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g f')
+wconstant-post-comp {X = X} {Y = Y} {Z = Z} f' g c' x x' = c' (f' x) (f' x')
+
+-- @generated wconstant-pre-comp
+abbrev pub wconstant-pre-comp {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g : Y → Z) → (x : wconstant {𝓤, 𝓥} {X = X} {Y = Y} f') → wconstant {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g f')
+wconstant-pre-comp {X = X} {Y = Y} {Z = Z} f' g c' x x' = ap {𝓥, 𝓦} {X = Y} {Y = Z} g {x = f' x} {x' = f' x'} (c' x x')
 

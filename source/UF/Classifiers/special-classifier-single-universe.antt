@@ -53,3 +53,7 @@ classifier-gives-special-classifier s P Y = γ {𝓤, 𝓥} s P Y
 abbrev pub χ-special-is-equiv {𝓤 𝓥} : (x : is-univalent {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (P : ◌̇ {𝓤} → ◌̇ {𝓥}) → (Y : ◌̇ {𝓤}) → is-equiv {(𝓤 + 1) ⊔ 𝓥, (𝓤 + 1) ⊔ 𝓥} {X = ◌/[◌]'◌ {𝓤, 𝓥, 𝓤} P Y} {Y = Y → MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} P} (χ-special {𝓤, 𝓥} P Y)
 χ-special-is-equiv ua fe P Y = classifier-gives-special-classifier {𝓤, 𝓥} (classifier-single-universe.universes-are-classifiers {𝓤} ua fe) P Y
 
+-- @generated special-classification
+abbrev pub special-classification {𝓤 𝓥} : (x : is-univalent {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (P : ◌̇ {𝓤} → ◌̇ {𝓥}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {(𝓤 + 1) ⊔ 𝓥, (𝓤 + 1) ⊔ 𝓥} (◌/[◌]'◌ {𝓤, 𝓥, 𝓤} P Y) (Y → MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} P)
+special-classification ua fe P Y = record { pr₁ = χ-special {𝓤, 𝓥} P Y ; pr₂ = χ-special-is-equiv {𝓤, 𝓥} ua fe P Y }
+

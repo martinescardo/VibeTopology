@@ -1,0 +1,19 @@
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.UF.Equiv use is-equiv
+from VibeTopology.UF.FunExt use dfunext, funext
+from VibeTopology.UF.Retracts use has-section, is-section
+
+-- OVERRIDE (hand-written). Agda proves that from-＝ₛ is a retraction of to-＝ₛ by a copattern
+-- clause that also matches refl. Here from-＝ₛ-to-＝ₛ is that clause, stated as a definition of its
+-- own; the rest is as generated.
+abbrev from-＝ₛ-to-＝ₛ {𝓤} : (A : ◌̇ {𝓤}) → (x : A) → (y : A) → (p : ◌＝◌ {𝓤} {X = A} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = A} x y} (from-＝ₛ {𝓤} {A = A} {x = x} {y = y} (to-＝ₛ {𝓤} {A = A} {x = x} {y = y} p)) p
+from-＝ₛ-to-＝ₛ A x _ refl = refl {x = refl {x = x}}
+
+abbrev pub to-＝ₛ-is-equiv {𝓤} : (A : ◌̇ {𝓤}) → (x : A) → (y : A) → (fe : funext {𝓤, 𝓤}) → is-equiv {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = A} x y} {Y = ◌＝ₛ◌ {𝓤} {A = A} x y} (to-＝ₛ {𝓤} {A = A} {x = x} {y = y})
+to-＝ₛ-is-equiv A x y fe = record { pr₁ = self-pr₁ ; pr₂ = self-pr₂ }
+  where
+  self-pr₁ : has-section {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = A} x y} {Y = ◌＝ₛ◌ {𝓤} {A = A} x y} (to-＝ₛ {𝓤} {A = A} {x = x} {y = y})
+  self-pr₁ = record { pr₁ = from-＝ₛ {𝓤} {A = A} {x = x} {y = y} ; pr₂ = λ q. dfunext {𝓤, 𝓤} fe A (λ x'. ◌＝◌ {𝓤} {X = A} x' x → ◌＝◌ {𝓤} {X = A} x' y) (to-＝ₛ {𝓤} {A = A} {x = x} {y = y} (from-＝ₛ {𝓤} {A = A} {x = x} {y = y} q)) q (λ z. dfunext {𝓤, 𝓤} fe (◌＝◌ {𝓤} {X = A} z x) (λ x'. ◌＝◌ {𝓤} {X = A} z y) (to-＝ₛ {𝓤} {A = A} {x = x} {y = y} (from-＝ₛ {𝓤} {A = A} {x = x} {y = y} q) z) (q z) (lem {𝓤} {A = A} {x = x} {y = y} fe q z)) }
+  self-pr₂ : is-section {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = A} x y} {Y = ◌＝ₛ◌ {𝓤} {A = A} x y} (to-＝ₛ {𝓤} {A = A} {x = x} {y = y})
+  self-pr₂ = record { pr₁ = from-＝ₛ {𝓤} {A = A} {x = x} {y = y} ; pr₂ = λ p. from-＝ₛ-to-＝ₛ {𝓤} A x y p }

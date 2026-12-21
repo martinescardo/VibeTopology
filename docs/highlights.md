@@ -83,3 +83,10 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
     statement that takes a function of universes as an argument. The
     library holds 19,515 declarations in 587 modules, and is regenerated
     in half an hour, with Agda working on several modules at once.
+20. **`source/UF`.** Records in `𝓤ω` that hold other such records, as
+    the identity systems do, are made flat before they are divided over
+    levels, and six more hand repairs match `refl` in helpers. This
+    brought in all of the 80 modules of `source/UF` but 15 declarations,
+    those that rest on Shulman's splitting construction taken as a
+    hypothesis. The library holds 22,363 declarations in 680
+    modules, with 39 files of hand repairs.

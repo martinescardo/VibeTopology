@@ -33,7 +33,8 @@ from VibeTopology.UF.Equiv use is-equiv, ≃-sym, ⌜◌⌝, ◌≃◌, ◌≃�
 from VibeTopology.UF.EquivalenceExamples use NatΣ-is-equiv
 use VibeTopology.UF.ImageAndSurjection as UF⋅ImageAndSurjection
 from VibeTopology.UF.ImageAndSurjection use being-in-the-image-is-prop, corestriction, corestriction-of-embedding-is-equivalence, image, surjective-embeddings-are-equivs, ◌∈image◌
-from VibeTopology.UF.Logic use Negation-of-equality-◌≢◌, Universal-∀[꞉]-syntax
+from VibeTopology.UF.Logic use Negation-of-equality-◌≢◌
+use VibeTopology.UF.Logic.Universal
 from VibeTopology.UF.Powerset use 𝓟
 use VibeTopology.UF.Powerset-MultiUniverse as UF⋅Powerset-MultiUniverse
 from VibeTopology.UF.Powerset-MultiUniverse use being-empty-subset-is-prop, is-empty-subset, ◌∈◌
@@ -54,7 +55,7 @@ is-inhabited pt = inhabited-subsets.is-inhabited {𝓤, 𝓥} pt
 
 -- @generated ϕ
 abbrev pub ϕ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → X) → X
-ϕ ua pt {X = X} X_is_set ε' ε_behaviour α s = ε' (λ x. Universal-∀[꞉]-syntax {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ a. Negation-of-equality-◌≢◌ {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) {X = X} (s a) x))
+ϕ ua pt {X = X} X_is_set ε' ε_behaviour α s = ε' (λ x. Universal.∀[꞉]-syntax {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ a. Negation-of-equality-◌≢◌ {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) {X = X} (s a) x))
 
 -- @generated f
 abbrev pub f {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (x : Ordinal {𝓤}) → X
@@ -62,7 +63,7 @@ f ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour = transfinite-recursion-on-OO
 
 -- @generated A
 abbrev pub A {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (x : Ordinal {𝓤}) → 𝓟 {𝓤} X
-A ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α = λ x. Universal-∀[꞉]-syntax {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ a. Negation-of-equality-◌≢◌ {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua₀ ua₀) {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a)) x)
+A ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α = λ x. Universal.∀[꞉]-syntax {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ a. Negation-of-equality-◌≢◌ {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua₀ ua₀) {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a)) x)
 
 -- @generated f-behaviour
 abbrev pub f-behaviour {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (ε' (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α))

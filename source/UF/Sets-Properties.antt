@@ -10,10 +10,10 @@ from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use left-cancellable
 from VibeTopology.UF.Base use from-Σ-＝, happly, to-Σ-＝, tofrom-Σ-＝
 from VibeTopology.UF.Equiv use equivs-are-lc, ⌜◌⌝, ◌≃◌
-from VibeTopology.UF.FunExt use dfunext, funext
+from VibeTopology.UF.FunExt use Fun-Ext, dfunext, funext
 from VibeTopology.UF.Hedberg use Id-collapsibles-are-sets
 from VibeTopology.UF.LeftCancellable use left-cancellable-reflects-is-prop, section-lc
-from VibeTopology.UF.Retracts use retract-of-prop, retract◌of◌
+from VibeTopology.UF.Retracts use retract-of-prop, retract◌of◌, sections-are-lc
 from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Subsingletons use is-prop, pr₁-lc, subtypes-of-props-are-props', Σ-is-prop
 from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, Π-is-prop
@@ -85,4 +85,16 @@ h fe X = subtypes-of-props-are-props' {𝓤, 𝓤} {X = is-set {𝓤} X} {Y = is
 -- @generated being-set-is-prop
 abbrev pub being-set-is-prop {𝓤} : (x : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} (is-set {𝓤} X)
 being-set-is-prop fe X = h {𝓤} fe X
+
+-- @generated retract-of-set
+abbrev pub retract-of-set {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : retract◌of◌ {𝓤, 𝓥} X Y) → (x' : is-set {𝓥} Y) → is-set {𝓤} X
+retract-of-set X Y r' = subtypes-of-sets-are-sets' {𝓤, 𝓥} {X = X} {Y = Y} (r').pr₂.pr₁ (sections-are-lc {𝓤, 𝓥} {X = X} {Y = Y} (r').pr₂.pr₁ record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂.pr₂ })
+
+-- @generated Π₂-is-set
+abbrev pub Π₂-is-set {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (Z : (x : X) → Y x → ◌̇ {𝓦}) → (x : (x : X) → (y : Y x) → is-set {𝓦} (Z x y)) → is-set {(𝓤 ⊔ 𝓥) ⊔ 𝓦} ((x' : X) → (y : Y x') → Z x' y)
+Π₂-is-set fe₀ fe₁ {X = X} {Y = Y} Z i x y = Π-is-set {𝓤, 𝓥 ⊔ 𝓦} fe₀ {X = X} (λ x'. Π {𝓥, 𝓦} {X = Y x'} (Z x')) (λ x'. Π-is-set {𝓥, 𝓦} fe₁ {X = Y x'} (Z x') (i x')) x y
+
+-- @generated Π₃-is-set
+abbrev pub Π₃-is-set {𝓤 𝓥 𝓦 𝓣} : (fe₀ : Fun-Ext {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓥, 𝓦 ⊔ 𝓣}) → (fe₂ : Fun-Ext {𝓦, 𝓣}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → {Z : (x : X) → Y x → ◌̇ {𝓦}} → (T : (x : X) → (y : Y x) → Z x y → ◌̇ {𝓣}) → (x : (x : X) → (y : Y x) → (z : Z x y) → is-set {𝓣} (T x y z)) → is-set {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} ((x' : X) → (y : Y x') → (z : Z x' y) → T x' y z)
+Π₃-is-set fe₀ fe₁ fe₂ {X = X} {Y = Y} {Z = Z} T i x y = Π-is-set {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} fe₀ {X = X} (λ x'. (x'' : Y x') → (y' : Z x' x'') → T x' x'' y') (λ x'. Π₂-is-set {𝓥, 𝓦, 𝓣} fe₁ fe₂ {X = Y x'} {Y = Z x'} (T x') (i x')) x y
 

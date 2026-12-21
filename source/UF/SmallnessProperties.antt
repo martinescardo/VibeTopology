@@ -3,12 +3,13 @@
 
 from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
 from VibeTopology.MLTT.Empty use 𝟘-elim
-from VibeTopology.MLTT.Id use ap, ◌⁻¹
+from VibeTopology.MLTT.Id use Id, ap, ◌⁻¹, ◌∼◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.List use -'◌-', equal-tails, xis-not-cons
 from VibeTopology.MLTT.Negation use is-decidable
-from VibeTopology.MLTT.Pi use ◌∘◌
-from VibeTopology.MLTT.Plus-Type use inl, inr
+from VibeTopology.MLTT.Pi use Pi, id, Π, ◌∘◌
+from VibeTopology.MLTT.Plus-Properties use +disjoint, +disjoint'
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
@@ -16,12 +17,16 @@ from VibeTopology.MLTT.Two-Properties use zero-is-not-one, zero-is-one-elim
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use each-fiber-of, fiber
 from VibeTopology.NotionsOfDecidability.Decidable use decidability-is-closed-under-≃, decidable-closed-under-Σ
-from VibeTopology.UF.Embeddings use is-embedding
-from VibeTopology.UF.Equiv use is-equiv, qinveq, ≃-sym, ⌜◌⌝, ◌≃◌, ◌≃⟨◌⟩◌, ◌■, ◌●◌
-from VibeTopology.UF.EquivalenceExamples use fiber-of-composite, Σ-bicong, Σ-change-of-variable-≃, Σ-cong
+from VibeTopology.UF.Base use Nat, NatΣ
+from VibeTopology.UF.Embeddings use inl-is-embedding, inr-is-embedding, is-embedding
+from VibeTopology.UF.Equiv use id-is-equiv, is-equiv, qinveq, ≃-sym, ⌜◌⌝, ◌≃◌, ◌≃⟨◌⟩◌, ◌■, ◌●◌
+from VibeTopology.UF.EquivalenceExamples use NatΣ-fiber-equiv, fiber-of-composite, Π-bicong, Π-cong, Σ-bicong, Σ-change-of-variable-≃, Σ-cong
+from VibeTopology.UF.FunExt use FunExt, funext, ≃-funext
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 use VibeTopology.UF.PropTrunc.PropositionalTruncation
-from VibeTopology.UF.Size use decidable-propositions-have-any-size, ◌is◌small, ◌is◌small-map
+from VibeTopology.UF.Size use decidable-propositions-have-any-size, equivs-have-any-size, identity-types-of-small-types-are-small, ◌is◌small, ◌is◌small-map
+from VibeTopology.UF.UA-FunExt use univalence-gives-funext
+from VibeTopology.UF.Univalence use is-univalent, univalence-≃
 
 -- @generated xis-decidable
 abbrev pub xis-decidable {𝓤} : (X : ◌̇ {𝓤}) → each-fiber-of {𝓤, 𝓤, 𝓤} {X = X} {Y = List {𝓤} X} (-'◌-' {𝓤} {X = X}) (is-decidable {𝓤})
@@ -58,13 +63,13 @@ xis-embedding X = λ y x y'. xis-embedding-split {𝓤} {X = X} y (x).pr₁ (x).
 abbrev pub δ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → (ge : is-embedding {𝓥, 𝓦} {X = Y} {Y = Z} g) → (σ : each-fiber-of {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f (is-decidable {𝓤 ⊔ 𝓥})) → (τ : each-fiber-of {𝓥, 𝓦, 𝓥 ⊔ 𝓦} {X = Y} {Y = Z} g (is-decidable {𝓥 ⊔ 𝓦})) → (z : Z) → is-decidable {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z) (λ patternInTele0. fiber {𝓤, 𝓥} {X = X} {Y = Y} f (patternInTele0).pr₁))
 δ X Y {Z = Z} f g ge σ τ z = decidable-closed-under-Σ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z} (λ x. fiber {𝓤, 𝓥} {X = X} {Y = Y} f (x).pr₁) (ge z) (τ z) (λ patternInTele0. σ (patternInTele0).pr₁)
 
--- @generated γ₁
-abbrev pub γ₁ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → (ge : is-embedding {𝓥, 𝓦} {X = Y} {Y = Z} g) → (σ : each-fiber-of {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f (is-decidable {𝓤 ⊔ 𝓥})) → (τ : each-fiber-of {𝓥, 𝓦, 𝓥 ⊔ 𝓦} {X = Y} {Y = Z} g (is-decidable {𝓥 ⊔ 𝓦})) → (z : Z) → is-decidable {𝓤 ⊔ 𝓦} (fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g f) z)
-γ₁ X Y {Z = Z} f g ge σ τ z = let r = Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z) (λ patternInTele0. fiber {𝓤, 𝓥} {X = X} {Y = Y} f (patternInTele0).pr₁) in let r' = fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g f) z in decidability-is-closed-under-≃ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦} r r' (≃-sym {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r' r (fiber-of-composite {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f g z)) (δ {𝓤, 𝓥, 𝓦} X Y {Z = Z} f g ge σ τ z)
+-- @generated γ₂
+abbrev pub γ₂ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → (ge : is-embedding {𝓥, 𝓦} {X = Y} {Y = Z} g) → (σ : each-fiber-of {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f (is-decidable {𝓤 ⊔ 𝓥})) → (τ : each-fiber-of {𝓥, 𝓦, 𝓥 ⊔ 𝓦} {X = Y} {Y = Z} g (is-decidable {𝓥 ⊔ 𝓦})) → (z : Z) → is-decidable {𝓤 ⊔ 𝓦} (fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g f) z)
+γ₂ X Y {Z = Z} f g ge σ τ z = let r = Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z) (λ patternInTele0. fiber {𝓤, 𝓥} {X = X} {Y = Y} f (patternInTele0).pr₁) in let r' = fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g f) z in decidability-is-closed-under-≃ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦} r r' (≃-sym {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r' r (fiber-of-composite {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f g z)) (δ {𝓤, 𝓥, 𝓦} X Y {Z = Z} f g ge σ τ z)
 
 -- @generated ∘-decidable-embeddings
 abbrev pub ∘-decidable-embeddings {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (Z : ◌̇ {𝓦}) → (f : X → Y) → (g : Y → Z) → (x : is-embedding {𝓥, 𝓦} {X = Y} {Y = Z} g) → (x' : each-fiber-of {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f (is-decidable {𝓤 ⊔ 𝓥})) → (x'' : each-fiber-of {𝓥, 𝓦, 𝓥 ⊔ 𝓦} {X = Y} {Y = Z} g (is-decidable {𝓥 ⊔ 𝓦})) → each-fiber-of {𝓤, 𝓦, 𝓤 ⊔ 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'''. Z} g f) (is-decidable {𝓤 ⊔ 𝓦})
-∘-decidable-embeddings X Y Z f g ge σ τ z = γ₁ {𝓤, 𝓥, 𝓦} X Y {Z = Z} f g ge σ τ z
+∘-decidable-embeddings X Y Z f g ge σ τ z = γ₂ {𝓤, 𝓥, 𝓦} X Y {Z = Z} f g ge σ τ z
 
 -- @generated pair₀-is-embedding-split
 abbrev pub pair₀-is-embedding-split {𝓤} : {X : ◌̇ {𝓤}} → (pr₁ : 𝟚) → (pr₂ : X) → (pr₁' : X) → (pr₂' : ◌＝◌ {𝓤} {X = ◌×'◌ {0, 𝓤} 𝟚 X} (pair₀ {𝓤} {X = X} pr₁') record { pr₁ = pr₁ ; pr₂ = pr₂ }) → (pr₁'' : X) → (pr₂'' : ◌＝◌ {𝓤} {X = ◌×'◌ {0, 𝓤} 𝟚 X} (pair₀ {𝓤} {X = X} pr₁'') record { pr₁ = pr₁ ; pr₂ = pr₂ }) → ◌＝◌ {𝓤 ⊔ 𝓤} {X = fiber {𝓤, 𝓤} {X = X} {Y = ◌×'◌ {0, 𝓤} 𝟚 X} (pair₀ {𝓤} {X = X}) record { pr₁ = pr₁ ; pr₂ = pr₂ }} record { pr₁ = pr₁' ; pr₂ = pr₂' } record { pr₁ = pr₁'' ; pr₂ = pr₂'' }
@@ -123,11 +128,73 @@ I X Y {Z = Z} f g σ τ z = Σ-change-of-variable-≃ {𝓥 ⊔ 𝓦, 𝓣', �
 abbrev pub δ₁ {𝓤 𝓥 𝓦 𝓣 𝓣'} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → (σ : ◌is◌small-map {𝓤, 𝓥, 𝓣} {X = X} {Y = Y} f) → (τ : ◌is◌small-map {𝓥, 𝓦, 𝓣'} {X = Y} {Y = Z} g) → (z : Z) → MLTT⋅Sigma-Type.Σ {((𝓤 ⊔ 𝓦) ⊔ 𝓣) ⊔ 𝓣', ((𝓤 ⊔ 𝓦) ⊔ 𝓣) ⊔ 𝓣'} {X = Sigma {𝓣', 𝓣} (τ z).pr₁ (λ b. (σ (⌜◌⌝ {𝓣', 𝓥 ⊔ 𝓦} {X = B {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z} {Y = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z} (τ z).pr₂ b).pr₁).pr₁) → fiber {𝓤, 𝓦} {X = X} {Y = Z} (λ x'. g (f x')) z} (is-equiv {𝓣 ⊔ 𝓣', 𝓤 ⊔ 𝓦} {X = Sigma {𝓣', 𝓣} (τ z).pr₁ (λ b. (σ (⌜◌⌝ {𝓣', 𝓥 ⊔ 𝓦} {X = B {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z} {Y = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z} (τ z).pr₂ b).pr₁).pr₁)} {Y = fiber {𝓤, 𝓦} {X = X} {Y = Z} (λ x. g (f x)) z})
 δ₁ X Y {Z = Z} f g σ τ z = let r = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y} (λ x. ◌＝◌ {𝓦} {X = Z} (g x) z) in ◌≃⟨◌⟩◌ {𝓣 ⊔ 𝓣', (𝓥 ⊔ 𝓦) ⊔ 𝓣, 𝓤 ⊔ 𝓦} (Sigma {𝓣', 𝓣} (τ z).pr₁ (λ b. (σ (⌜◌⌝ {𝓣', 𝓥 ⊔ 𝓦} {X = B {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z} {Y = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z} (τ z).pr₂ b).pr₁).pr₁)) (Sigma {𝓥 ⊔ 𝓦, 𝓣} r (λ x. (σ (x).pr₁).pr₁)) (fiber {𝓤, 𝓦} {X = X} {Y = Z} (λ x. g (f x)) z) (I {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z) (◌≃⟨◌⟩◌ {(𝓥 ⊔ 𝓦) ⊔ 𝓣, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Sigma {𝓥 ⊔ 𝓦, 𝓣} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z) (λ patternInTele0. (σ (patternInTele0).pr₁).pr₁)) (MLTT⋅Sigma-Type.Σ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = r} (λ x. fiber {𝓤, 𝓥} {X = X} {Y = Y} f (x).pr₁)) (fiber {𝓤, 𝓦} {X = X} {Y = Z} (λ x. g (f x)) z) (II {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z) (◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z) (λ patternInTele0. fiber {𝓤, 𝓥} {X = X} {Y = Y} f (patternInTele0).pr₁)) (fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g f) z) (fiber {𝓤, 𝓦} {X = X} {Y = Z} (λ x. g (f x)) z) (III {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z) (◌■ {𝓤 ⊔ 𝓦} (fiber {𝓤, 𝓦} {X = X} {Y = Z} (λ x. g (f x)) z))))
 
--- @generated γ₂
-abbrev pub γ₂ {𝓤 𝓥 𝓦 𝓣 𝓣'} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → (σ : ◌is◌small-map {𝓤, 𝓥, 𝓣} {X = X} {Y = Y} f) → (τ : ◌is◌small-map {𝓥, 𝓦, 𝓣'} {X = Y} {Y = Z} g) → (z : Z) → ◌is◌small {𝓤 ⊔ 𝓦, 𝓣 ⊔ 𝓣'} (fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g f) z)
-γ₂ X Y {Z = Z} f g σ τ z = record { pr₁ = Sigma {𝓣', 𝓣} (τ z).pr₁ (λ b. (σ (⌜◌⌝ {𝓣', 𝓥 ⊔ 𝓦} {X = B {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z} {Y = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z} (τ z).pr₂ b).pr₁).pr₁) ; pr₂ = δ₁ {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z }
+-- @generated γ₃
+abbrev pub γ₃ {𝓤 𝓥 𝓦 𝓣 𝓣'} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → (σ : ◌is◌small-map {𝓤, 𝓥, 𝓣} {X = X} {Y = Y} f) → (τ : ◌is◌small-map {𝓥, 𝓦, 𝓣'} {X = Y} {Y = Z} g) → (z : Z) → ◌is◌small {𝓤 ⊔ 𝓦, 𝓣 ⊔ 𝓣'} (fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g f) z)
+γ₃ X Y {Z = Z} f g σ τ z = record { pr₁ = Sigma {𝓣', 𝓣} (τ z).pr₁ (λ b. (σ (⌜◌⌝ {𝓣', 𝓥 ⊔ 𝓦} {X = B {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z} {Y = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g z} (τ z).pr₂ b).pr₁).pr₁) ; pr₂ = δ₁ {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z }
 
 -- @generated ∘-small-maps
 abbrev pub ∘-small-maps {𝓤 𝓥 𝓦 𝓣 𝓣'} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (Z : ◌̇ {𝓦}) → (f : X → Y) → (g : Y → Z) → (x : ◌is◌small-map {𝓤, 𝓥, 𝓣} {X = X} {Y = Y} f) → (x' : ◌is◌small-map {𝓥, 𝓦, 𝓣'} {X = Y} {Y = Z} g) → ◌is◌small-map {𝓤, 𝓦, 𝓣 ⊔ 𝓣'} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x''. Z} g f)
-∘-small-maps X Y Z f g σ τ z = γ₂ {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z
+∘-small-maps X Y Z f g σ τ z = γ₃ {𝓤, 𝓥, 𝓦, 𝓣, 𝓣'} X Y {Z = Z} f g σ τ z
+
+-- @generated II₁
+abbrev pub II₁ {𝓤} : (ua : is-univalent {𝓤}) → (fe⁺ : funext {𝓤, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = X} (λ x. ◌∼◌ {𝓤, 𝓤 + 1} X (λ x'. Type 𝓤) (◌＝◌ {𝓤} {X = X} x) A')) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = X} (λ x. ◌＝◌ {𝓤 + 1} {X = X → Type 𝓤} (◌＝◌ {𝓤} {X = X} x) A'))
+II₁ ua fe⁺ X A' = Σ-cong {𝓤, 𝓤 + 1, 𝓤 + 1} {X = X} (λ x. ◌∼◌ {𝓤, 𝓤 + 1} X (λ x'. Type 𝓤) (◌＝◌ {𝓤} {X = X} x) A') (λ x. ◌＝◌ {𝓤 + 1} {X = X → Type 𝓤} (◌＝◌ {𝓤} {X = X} x) A') (λ x. ≃-sym {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = X → Type 𝓤} (◌＝◌ {𝓤} {X = X} x) A') (◌∼◌ {𝓤, 𝓤 + 1} X (λ x'. Type 𝓤) (◌＝◌ {𝓤} {X = X} x) A') (≃-funext {𝓤, 𝓤 + 1} fe⁺ X (λ x'. Type 𝓤) (◌＝◌ {𝓤} {X = X} x) A'))
+
+-- @generated I₁
+abbrev pub I₁ {𝓤} : (ua : is-univalent {𝓤}) → (fe⁺ : funext {𝓤, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤 + 1} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x. Π {𝓤, 𝓤} {X = X} (λ x'. ◌≃◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x x') (A' x')))) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = X} (λ x. Π {𝓤, 𝓤 + 1} {X = X} (λ x'. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌＝◌ {𝓤} {X = X} x x') (A' x'))))
+I₁ ua fe⁺ X A' = Σ-cong {𝓤, 𝓤, 𝓤 + 1} {X = X} (λ x. Π {𝓤, 𝓤} {X = X} (λ x'. ◌≃◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x x') (A' x'))) (λ x. Π {𝓤, 𝓤 + 1} {X = X} (λ x'. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌＝◌ {𝓤} {X = X} x x') (A' x'))) (λ x. Π-cong {𝓤, 𝓤, 𝓤 + 1} (univalence-gives-funext {𝓤} ua) fe⁺ {X = X} (λ x'. ◌≃◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x x') (A' x')) (λ x'. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌＝◌ {𝓤} {X = X} x x') (A' x')) (λ y. ≃-sym {𝓤 + 1, 𝓤} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌＝◌ {𝓤} {X = X} x y) (A' y)) (◌≃◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (A' y)) (univalence-≃ {𝓤} ua (◌＝◌ {𝓤} {X = X} x y) (A' y))))
+
+-- @generated Id-is-small
+abbrev pub Id-is-small {𝓤} : (x : is-univalent {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → ◌is◌small-map {𝓤, 𝓤 + 1, 𝓤} {X = X} {Y = X → ◌̇ {𝓤}} (Id {𝓤} {X = X})
+Id-is-small ua fe⁺ X A' = let r = fiber {𝓤, 𝓤 + 1} {X = X} {Y = X → ◌̇ {𝓤}} (Id {𝓤} {X = X}) A' in let r' = Sigma {𝓤, 𝓤} X (λ x. Pi {𝓤, 𝓤} X (λ y. ◌≃◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (A' y))) in record { pr₁ = r' ; pr₂ = ◌≃⟨◌⟩◌ {𝓤, 𝓤 + 1, 𝓤 + 1} r' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = X} (λ x. Π {𝓤, 𝓤 + 1} {X = X} (λ x'. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌＝◌ {𝓤} {X = X} x x') (A' x')))) r (I₁ {𝓤} ua fe⁺ X A') (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (Sigma {𝓤, 𝓤 + 1} X (λ x. Pi {𝓤, 𝓤 + 1} X (λ y. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌＝◌ {𝓤} {X = X} x y) (A' y)))) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = X} (λ x. ◌＝◌ {𝓤 + 1} {X = X → Type 𝓤} (◌＝◌ {𝓤} {X = X} x) A')) r (II₁ {𝓤} ua fe⁺ X A') (◌■ {𝓤 + 1} r)) }
+
+-- @generated γ₄
+abbrev pub γ₄ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (B' : X → ◌̇ {𝓦}) → (τ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B') → (τ_small : (x : X) → ◌is◌small-map {𝓥, 𝓦, 𝓣} {X = A' x} {Y = B' x} (τ x)) → ◌is◌small-map {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦, 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B'} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} τ)
+γ₄ {X = X} A' B' τ τ_small r = let r' = fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B'} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} τ) record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } in let r'' = fiber {𝓥, 𝓦} {X = A' (r).pr₁} {Y = B' (r).pr₁} (τ (r).pr₁) (r).pr₂ in record { pr₁ = (τ_small (r).pr₁ (r).pr₂).pr₁ ; pr₂ = ◌≃⟨◌⟩◌ {𝓣, 𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (τ_small (r).pr₁ (r).pr₂).pr₁ r'' r' (τ_small (r).pr₁ (r).pr₂).pr₂ (◌≃⟨◌⟩◌ {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r'' r' r' (NatΣ-fiber-equiv {𝓤, 𝓥, 𝓦} {X = X} A' B' τ (r).pr₁ (r).pr₂) (◌■ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} r')) }
+
+-- @generated NatΣ-is-small
+abbrev pub NatΣ-is-small {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (B' : X → ◌̇ {𝓦}) → (τ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B') → (x : (x : X) → ◌is◌small-map {𝓥, 𝓦, 𝓣} {X = A' x} {Y = B' x} (τ x)) → ◌is◌small-map {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦, 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B'} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} τ)
+NatΣ-is-small {X = X} A' B' τ τ_small = γ₄ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} A' B' τ τ_small
+
+-- @generated xhas-any-size
+abbrev pub xhas-any-size {𝓤 𝓦} : (X : ◌̇ {𝓤}) → ◌is◌small-map {𝓤, 𝓤, 𝓦} {X = X} {Y = List {𝓤} X} (-'◌-' {𝓤} {X = X})
+xhas-any-size X = decidable-embeddings-have-any-size {𝓤, 𝓤, 𝓦} X (List {𝓤} X) (-'◌-' {𝓤} {X = X}) (xis-embedding {𝓤} X) (xis-decidable {𝓤} X)
+
+-- @generated id-has-any-size
+abbrev pub id-has-any-size {𝓤 𝓦} : (X : ◌̇ {𝓤}) → ◌is◌small-map {𝓤, 𝓤, 𝓦} {X = X} {Y = X} (id {𝓤} {X = X})
+id-has-any-size 𝓤' = equivs-have-any-size {𝓤, 𝓤, 𝓦} {X = 𝓤'} {Y = 𝓤'} (λ x. x) (id-is-equiv {𝓤} 𝓤')
+
+-- @generated γ₅
+abbrev pub γ₅ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → each-fiber-of {𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl (is-decidable {𝓤 ⊔ 𝓥})
+γ₅ X Y (inl x) = inl record { pr₁ = x ; pr₂ = refl {x = inl x} }
+γ₅ X Y (inr y) = inr (λ patternInTele0. +disjoint {𝓤, 𝓥} X Y (patternInTele0).pr₁ y (patternInTele0).pr₂)
+
+-- @generated inl-has-any-size
+abbrev pub inl-has-any-size {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → ◌is◌small-map {𝓤, 𝓤 ⊔ 𝓥, 𝓦} {X = X} {Y = ◌+◌ {𝓤, 𝓥} X Y} inl
+inl-has-any-size X Y = decidable-embeddings-have-any-size {𝓤, 𝓤 ⊔ 𝓥, 𝓦} X (◌+◌ {𝓤, 𝓥} X Y) inl (inl-is-embedding {𝓤, 𝓥} X Y) (γ₅ {𝓤, 𝓥, 𝓦} X Y)
+
+-- @generated γ₆
+abbrev pub γ₆ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → each-fiber-of {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr (is-decidable {𝓤 ⊔ 𝓥})
+γ₆ X Y (inl x) = inr (λ patternInTele0. +disjoint' {𝓤, 𝓥} X Y x (patternInTele0).pr₁ (patternInTele0).pr₂)
+γ₆ X Y (inr y) = inl record { pr₁ = y ; pr₂ = refl {x = inr y} }
+
+-- @generated inr-has-any-size
+abbrev pub inr-has-any-size {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → ◌is◌small-map {𝓥, 𝓤 ⊔ 𝓥, 𝓦} {X = Y} {Y = ◌+◌ {𝓤, 𝓥} X Y} inr
+inr-has-any-size X Y = decidable-embeddings-have-any-size {𝓥, 𝓤 ⊔ 𝓥, 𝓦} Y (◌+◌ {𝓤, 𝓥} X Y) inr (inr-is-embedding {𝓤, 𝓥} X Y) (γ₆ {𝓤, 𝓥, 𝓦} X Y)
+
+-- @generated maps-between-small-types-are-small-maps
+abbrev pub maps-between-small-types-are-small-maps {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : ◌is◌small {𝓤, 𝓦} X) → (x' : ◌is◌small {𝓥, 𝓦} Y) → ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f
+maps-between-small-types-are-small-maps {X = X} {Y = Y} f X_small Y_small y = Σ-is-small {𝓤, 𝓥, 𝓦, 𝓦} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) y) X_small (λ x. identity-types-of-small-types-are-small {𝓥, 𝓦} {X = Y} Y_small (f x) y)
+
+-- @generated pair₀-has-any-size
+abbrev pub pair₀-has-any-size {𝓤 𝓦} : (X : ◌̇ {𝓤}) → ◌is◌small-map {𝓤, 𝓤, 𝓦} {X = X} {Y = ◌×'◌ {0, 𝓤} 𝟚 X} (pair₀ {𝓤} {X = X})
+pair₀-has-any-size X = decidable-embeddings-have-any-size {𝓤, 𝓤, 𝓦} X (◌×'◌ {0, 𝓤} 𝟚 X) (pair₀ {𝓤} {X = X}) (pair₀-is-embedding {𝓤} X) (pair₀-is-decidable {𝓤} X)
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤 𝓥 𝓤' 𝓥'} : (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓤', 𝓥}) → (fe₂ : FunExt {𝓤', 𝓥'}) → {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (X' : ◌̇ {𝓤'}) → (𝕗 : ◌≃◌ {𝓤', 𝓤} X' X) → (σ : (x : X) → ◌is◌small {𝓥, 𝓥'} (A' x)) → ◌is◌small {𝓤 ⊔ 𝓥, 𝓤' ⊔ 𝓥'} (Π {𝓤, 𝓥} {X = X} A')
+γ₁ fe₀ fe₁ fe₂ {X = X} A' X' 𝕗 σ = record { pr₁ = Π {𝓤', 𝓥'} {X = X'} (λ x. (σ (⌜◌⌝ {𝓤', 𝓤} {X = X'} {Y = X} 𝕗 x)).pr₁) ; pr₂ = Π-bicong {𝓤', 𝓥', 𝓤, 𝓥} fe₂ fe₁ fe₀ {X = X'} (λ x. (σ (⌜◌⌝ {𝓤', 𝓤} {X = X'} {Y = X} 𝕗 x)).pr₁) {X' = X} A' 𝕗 (λ x. (σ (⌜◌⌝ {𝓤', 𝓤} {X = X'} {Y = X} 𝕗 x)).pr₂) }
+
+-- @generated Π-is-small
+abbrev pub Π-is-small {𝓤 𝓥 𝓤' 𝓥'} : (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓤', 𝓥}) → (fe₂ : FunExt {𝓤', 𝓥'}) → {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : ◌is◌small {𝓤, 𝓤'} X) → (x' : (x' : X) → ◌is◌small {𝓥, 𝓥'} (A' x')) → ◌is◌small {𝓤 ⊔ 𝓥, 𝓤' ⊔ 𝓥'} (Π {𝓤, 𝓥} {X = X} A')
+Π-is-small fe₀ fe₁ fe₂ {X = X} A' r σ = γ₁ {𝓤, 𝓥, 𝓤', 𝓥'} fe₀ fe₁ fe₂ {X = X} A' (r).pr₁ (r).pr₂ σ
 

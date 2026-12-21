@@ -800,6 +800,16 @@ are listed only where the mistake was mine rather than the code's.
 - 2026-12-21. The account pushed as cae0432 still said, under "What it
   leaves out" and "What comes next", that source/Groups was in progress,
   though it was complete. Put right with source/Various.
+- 2026-12-21, evening: rendered the html of the UF version from the token
+  files of the version before, which the script reused because they were
+  there. It stopped at a character cut in two, and with other text it
+  would have linked names to the wrong places. The script now keys the
+  tokens to the text of the whole library. My first form of that change
+  lacked an import, which one run would have shown before I started the
+  long one.
+- 2026-12-21, evening: found that an earlier commit of mine had taken in
+  a compiled Python file, translation/__pycache__. It is removed, and
+  .gitignore has such files.
 
 ## 2026-12-21, 17:30 GMT: paused on euler, to continue on tychonoff
 
@@ -876,3 +886,72 @@ State at the pause:
   submodules, now that their modules are translated whole or used more.
 - Next: UF, 85 declarations left of its closure's 7,835; a regeneration
   with 2.9.0 would settle the one module not yet tried with it.
+
+## 2026-12-21, evening: source/UF
+
+- Began at 7,750 of the closure's 7,835 declarations, with 85 left: the
+  identity systems, whose records in 𝓤ω hold other such records;
+  pushouts-exist, likewise; six proofs; and Shulman's splitting
+  construction.
+- New pass inner.rs in the translator, before omega.rs. A field that is
+  itself a record in 𝓤ω, or gives one, is replaced by that record's
+  fields (Id-Sys.sys by sys-ctr, sys-ind, sys-ind-β; push-ex of
+  pushouts-exist by five), a name for a function type into such a record
+  (Unbiased-Id-Sys) is written out, and a definition of such a record by
+  copatterns (id-sys, pair-id-sys, ＝-id-sys) becomes one definition for
+  each field.
+- omega.rs: a definition whose value is a record in 𝓤ω, passed at no
+  levels, is passed as its part (from-＝, to-＝ and to-＝-is-equiv
+  taken through sys); records with no use left go repeatedly, as one may
+  be the only use of another. emit/mod.rs: a module named with brackets,
+  [a], gets its use line.
+- Six hand repairs, each matching refl in a helper where AnTT has no
+  pattern for Agda's: Has-Id-Sys.to-＝-is-equiv, to-＝ₛ-is-equiv in
+  SemistrictIdentity, 𝕋-fiber in Powerset-MultiUniverse, γ in
+  PairFun.pair-fun-surjection, γ in Powerset-Fin, and v in
+  SIP-Examples.type-valued-preorder.
+- Result: 7,849 of 7,867 admitted in the closure of UF, none rejected.
+  The 18 left are 15 of UF.Size and the 3 of Various.LawvereFPT.
+  Shulman's-Splitting-Construction is `Fun-Ext → {𝓤 𝓥} → …`, a
+  hypothesis that itself takes a hypothesis in 𝓤ω, and
+  retracts-of-small-types-are-small with its 13 where-functions takes it.
+  Rendering it by its instances would drop its hypothesis Fun-Ext, which
+  changes the definition, so it is left out, for Martin to decide.
+- The translator's 176 tests pass, and mltt, ff, og, tt and various give
+  what they gave before, declaration by declaration (frozen24, now in
+  bin/). The regeneration with UF's 80 modules began at 19:31.
+- Martin decided: restate Shulman's-Splitting-Construction without its
+  hypothesis Fun-Ext, and go on with source/InjectiveTypes. Every use
+  has Fun-Ext at hand (an argument in UF.Size, Univalence of the module
+  in InjectiveTypes.Resizing and ExamplesCounterExamplesArticle). The
+  restatement is a patch of two places in UF.Size, splitting.patch; it
+  joins the installed library with the next stage.
+- The regeneration ended at 20:03 and was installed at 20:05: 22,363
+  declarations in 680 modules, all admitted, checked together in about a
+  second. 79 are left out: 61 and 3 of Various, 15 of UF.Size.
+- render-html.py now keeps its token files in a folder for each version
+  of the library, since it had read those of the version before.
+
+## 2026-12-21, evening: source/InjectiveTypes
+
+- The 19 modules of source/InjectiveTypes, with splitting.patch applied,
+  type-check, and were dumped in 3 minutes, two at a time.
+- First run, on eleven of them: 4,111 of 4,127 declarations of the
+  closure admitted. Two proofs caused the rest, and each led to a change
+  to the translator rather than a hand repair:
+  - f of Lifting.UnivalentWildCategory matches (x , refl), which solves
+    an earlier argument l : 𝓛 X. Agda writes it as a pair with dots
+    inside, and dots.rs, which moves such an argument after x, looked
+    for a dot alone. It now takes a record pattern of dots too, and an
+    argument of a function type into a record, such as 𝓟 X.
+  - ∣-round-trip in InjectiveTypes.Algebra passes _∣'_ short of its
+    hidden arguments to implicit-dfunext, whose type is a name for a
+    function type. The translator now reads through that name to write
+    the λs back.
+- Then 6,682 of 6,682 admitted in the closure of all 19 modules, without
+  a hand repair of their own. Theorem-7-12 and InjectiveTypes.Resizing
+  take Shulman's-Splitting-Construction {𝓤, 𝓤 + 1}, as restated.
+- The translator (frozen25) passes its 176 tests; mltt, ff, og, tt,
+  various and uf lose nothing, uf gains one.
+- Next: the 118 modules of Notation, Naturals, NotionsOfDecidability, W,
+  Quotient, Apartness, CoNaturals, Lifting, Taboos and MGS, whole.

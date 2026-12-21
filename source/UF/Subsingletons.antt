@@ -3,9 +3,10 @@
 
 from VibeTopology.MLTT.Empty use unique-from-𝟘, 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use J, ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use J, ap, transport, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
-from VibeTopology.MLTT.Negation use ¬◌, ◌≠◌
+from VibeTopology.MLTT.Negation use has-two-distinct-points, ¬¬◌, ¬◌, ◌≠◌
+from VibeTopology.MLTT.Plus-Properties use +disjoint, inl-lc, inr-lc
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
@@ -113,7 +114,7 @@ abbrev pub ×₄-is-prop {𝓥₀ 𝓥₁ 𝓥₂ 𝓥₃} : (X₀ : ◌̇ {𝓥
 
 -- @generated prop-criterion
 abbrev pub prop-criterion {𝓤} : {X : ◌̇ {𝓤}} → (x : X → is-prop {𝓤} X) → is-prop {𝓤} X
-prop-criterion {X = X} φ x = φ x x
+prop-criterion {X = X} φ' x = φ' x x
 
 -- @generated Σ-is-prop
 abbrev pub Σ-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : is-prop {𝓤} X) → (x' : (x' : X) → is-prop {𝓥} (A' x')) → is-prop {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A')
@@ -151,7 +152,7 @@ abbrev pub ∃!-witness {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {
 ∃!-witness {X = X} A' r = (r).pr₁.pr₁
 
 -- @generated ∃!-is-witness
-abbrev pub ∃!-is-witness {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓥}) → (u : ∃! {𝓤, 𝓥} {X = X} A') → A' (∃!-witness {𝓤, 𝓥} {X = X} A' u)
+abbrev pub ∃!-is-witness {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓥}) → (u' : ∃! {𝓤, 𝓥} {X = X} A') → A' (∃!-witness {𝓤, 𝓥} {X = X} A' u')
 ∃!-is-witness X A' r = (r).pr₁.pr₂
 
 -- @generated center
@@ -163,12 +164,12 @@ abbrev pub description {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {�
 description {X = X} {A = A'} r = (r).pr₁
 
 -- @generated ∃!-uniqueness'
-abbrev pub ∃!-uniqueness' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (u : ∃! {𝓤, 𝓥} {X = X} A) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (description {𝓤, 𝓥} {X = X} {A = A} u) σ
+abbrev pub ∃!-uniqueness' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (u' : ∃! {𝓤, 𝓥} {X = X} A) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (description {𝓤, 𝓥} {X = X} {A = A} u') σ
 ∃!-uniqueness' {X = X} {A = A'} r = (r).pr₂
 
 -- @generated ∃!-uniqueness
-abbrev pub ∃!-uniqueness {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (u : ∃! {𝓤, 𝓥} {X = X} A) → (x : X) → (a : A x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (description {𝓤, 𝓥} {X = X} {A = A} u) record { pr₁ = x ; pr₂ = a }
-∃!-uniqueness {X = X} {A = A'} u x a = ∃!-uniqueness' {𝓤, 𝓥} {X = X} {A = A'} u record { pr₁ = x ; pr₂ = a }
+abbrev pub ∃!-uniqueness {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (u' : ∃! {𝓤, 𝓥} {X = X} A) → (x : X) → (a : A x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (description {𝓤, 𝓥} {X = X} {A = A} u') record { pr₁ = x ; pr₂ = a }
+∃!-uniqueness {X = X} {A = A'} u' x a = ∃!-uniqueness' {𝓤, 𝓥} {X = X} {A = A'} u' record { pr₁ = x ; pr₂ = a }
 
 -- @generated ×-𝟘-is-prop
 abbrev pub ×-𝟘-is-prop {𝓤 𝓥} : (X : ◌̇ {𝓤}) → is-prop {𝓤 ⊔ 𝓥} (◌×'◌ {𝓤, 𝓥} X (𝟘 {𝓥}))
@@ -205,4 +206,92 @@ abbrev pub ×₇-is-prop {𝓥₀ 𝓥₁ 𝓥₂ 𝓥₃ 𝓥₄ 𝓥₅ 𝓥�
 -- @generated ×₈-is-prop
 abbrev pub ×₈-is-prop {𝓥₀ 𝓥₁ 𝓥₂ 𝓥₃ 𝓥₄ 𝓥₅ 𝓥₆ 𝓥₇} : (X₀ : ◌̇ {𝓥₀}) → (X₁ : ◌̇ {𝓥₁}) → (X₂ : ◌̇ {𝓥₂}) → (X₃ : ◌̇ {𝓥₃}) → (X₄ : ◌̇ {𝓥₄}) → (X₅ : ◌̇ {𝓥₅}) → (X₆ : ◌̇ {𝓥₆}) → (X₇ : ◌̇ {𝓥₇}) → (x : is-prop {𝓥₀} X₀) → (x' : is-prop {𝓥₁} X₁) → (x'' : is-prop {𝓥₂} X₂) → (x''' : is-prop {𝓥₃} X₃) → (x'''' : is-prop {𝓥₄} X₄) → (x''''' : is-prop {𝓥₅} X₅) → (x'''''' : is-prop {𝓥₆} X₆) → (x''''''' : is-prop {𝓥₇} X₇) → is-prop {((((((𝓥₀ ⊔ 𝓥₁) ⊔ 𝓥₂) ⊔ 𝓥₃) ⊔ 𝓥₄) ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} (◌×'◌ {𝓥₀, (((((𝓥₁ ⊔ 𝓥₂) ⊔ 𝓥₃) ⊔ 𝓥₄) ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₀ (◌×'◌ {𝓥₁, ((((𝓥₂ ⊔ 𝓥₃) ⊔ 𝓥₄) ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₁ (◌×'◌ {𝓥₂, (((𝓥₃ ⊔ 𝓥₄) ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₂ (◌×'◌ {𝓥₃, ((𝓥₄ ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₃ (◌×'◌ {𝓥₄, (𝓥₅ ⊔ 𝓥₆) ⊔ 𝓥₇} X₄ (◌×'◌ {𝓥₅, 𝓥₆ ⊔ 𝓥₇} X₅ (◌×'◌ {𝓥₆, 𝓥₇} X₆ X₇)))))))
 ×₈-is-prop X₀ X₁ X₂ X₃ X₄ X₅ X₆ X₇ i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ = ×-is-prop {𝓥₀, (((((𝓥₁ ⊔ 𝓥₂) ⊔ 𝓥₃) ⊔ 𝓥₄) ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₀ (◌×'◌ {𝓥₁, ((((𝓥₂ ⊔ 𝓥₃) ⊔ 𝓥₄) ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₁ (◌×'◌ {𝓥₂, (((𝓥₃ ⊔ 𝓥₄) ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₂ (◌×'◌ {𝓥₃, ((𝓥₄ ⊔ 𝓥₅) ⊔ 𝓥₆) ⊔ 𝓥₇} X₃ (◌×'◌ {𝓥₄, (𝓥₅ ⊔ 𝓥₆) ⊔ 𝓥₇} X₄ (◌×'◌ {𝓥₅, 𝓥₆ ⊔ 𝓥₇} X₅ (◌×'◌ {𝓥₆, 𝓥₇} X₆ X₇)))))) i₀ (×₇-is-prop {𝓥₁, 𝓥₂, 𝓥₃, 𝓥₄, 𝓥₅, 𝓥₆, 𝓥₇} X₁ X₂ X₃ X₄ X₅ X₆ X₇ i₁ i₂ i₃ i₄ i₅ i₆ i₇)
+
+-- @generated is-subsingleton
+abbrev pub is-subsingleton {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-subsingleton = is-prop {𝓤}
+
+-- @generated singleton-types-are-props
+abbrev pub singleton-types-are-props {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → is-prop {𝓤} (singleton-type {𝓤} {X = X} x)
+singleton-types-are-props {X = X} x = singletons-are-props {𝓤} (singleton-type {𝓤} {X = X} x) (singleton-types-are-singletons {𝓤} {X = X} x)
+
+-- @generated +-is-prop'
+abbrev pub +-is-prop' {𝓤 𝓥} : (X : ◌̇ {𝓤}) → {Y : ◌̇ {𝓥}} → (x : is-prop {𝓤} X) → (x' : is-prop {𝓥} Y) → (x'' : Y → ¬◌ {𝓤} X) → is-prop {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} X Y)
++-is-prop' X {Y = Y} i j f = +-is-prop {𝓤, 𝓥} {X = X} Y i j (λ y x. f x y)
+
+-- @generated centrality
+abbrev pub centrality {𝓤} : (X : ◌̇ {𝓤}) → (i : is-singleton {𝓤} X) → is-central {𝓤} X (center {𝓤} {X = X} i)
+centrality X = λ r. (r).pr₂
+
+-- @generated is-center-of-contraction-of
+abbrev pub is-center-of-contraction-of {𝓤} : (X : ◌̇ {𝓤}) → (x : X) → ◌̇ {𝓤}
+is-center-of-contraction-of = is-central {𝓤}
+
+-- @generated is-truth-value
+abbrev pub is-truth-value {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-truth-value = is-prop {𝓤}
+
+-- @generated l
+abbrev pub l {𝓤} : (pe : propext {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (f : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟘 {𝓤})) → (g : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟙 {𝓤})) → (p : P) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} P (𝟙 {𝓤})
+l pe P i f g p = pe P (𝟙 {𝓤}) i (𝟙-is-prop {𝓤}) (λ a. record {  }) (λ x. p)
+
+-- @generated u
+abbrev pub u {𝓤} : (pe : propext {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (f : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟘 {𝓤})) → (g : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟙 {𝓤})) → ¬◌ {𝓤} P
+u pe P i f g p = g (l {𝓤} pe P i f g p)
+
+-- @generated l₁
+abbrev pub l₁ {𝓤} : (pe : propext {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (f : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟘 {𝓤})) → (g : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟙 {𝓤})) → (u' : ¬◌ {𝓤} P) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} P (𝟘 {𝓤})
+l₁ pe P i f g u' = pe P (𝟘 {𝓤}) i (𝟘-is-prop {𝓤}) (λ p. 𝟘-elim {𝓤, 0} {A = 𝟘 {𝓤}} (u' p)) (𝟘-elim {𝓤, 𝓤} {A = P})
+
+-- @generated φ
+abbrev pub φ {𝓤} : (pe : propext {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (f : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟘 {𝓤})) → (g : ◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟙 {𝓤})) → ¬¬◌ {𝓤} P
+φ pe P i f g u' = f (l₁ {𝓤} pe P i f g u')
+
+-- @generated no-props-other-than-𝟘-or-𝟙
+abbrev pub no-props-other-than-𝟘-or-𝟙 {𝓤} : (x : propext {𝓤}) → ¬◌ {𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ P. ◌×'◌ {𝓤, 𝓤 + 1} (is-prop {𝓤} P) (◌×'◌ {𝓤 + 1, 𝓤 + 1} (◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟘 {𝓤})) (◌≠◌ {𝓤 + 1} {X = Type 𝓤} P (𝟙 {𝓤})))))
+no-props-other-than-𝟘-or-𝟙 pe r = 𝟘-elim {0, 0} {A = 𝟘 {0}} (φ {𝓤} pe (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ (u {𝓤} pe (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂))
+
+-- @generated prop-criterion'
+abbrev pub prop-criterion' {𝓤} : {X : ◌̇ {𝓤}} → (x : X → is-singleton {𝓤} X) → is-prop {𝓤} X
+prop-criterion' {X = X} φ' x = singletons-are-props {𝓤} X (φ' x) x
+
+-- @generated singleton-types-are-singletons'-split
+abbrev pub singleton-types-are-singletons'-split {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → (pr₁ : X) → (pr₂ : ◌＝◌ {𝓤} {X = X} x pr₁) → ◌＝◌ {𝓤} {X = singleton-type {𝓤} {X = X} x} (singleton-center {𝓤} {X = X} x) record { pr₁ = pr₁ ; pr₂ = pr₂ }
+singleton-types-are-singletons'-split {X = X} y refl = refl {x = singleton-center {𝓤} {X = X} y}
+
+-- @generated singleton-types-are-singletons'
+abbrev pub singleton-types-are-singletons' {𝓤} : (X : ◌̇ {𝓤}) → (x : X) → is-central {𝓤} (singleton-type {𝓤} {X = X} x) (singleton-center {𝓤} {X = X} x)
+singleton-types-are-singletons' X x x' = singleton-types-are-singletons'-split {𝓤} {X = X} {x = x} (x').pr₁ (x').pr₂
+
+-- @generated subsets-of-props-are-props
+abbrev pub subsets-of-props-are-props {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (x : is-prop {𝓤} X) → (x' : (x' : X) → is-prop {𝓥} (Y x')) → is-prop {𝓤 ⊔ 𝓥} (Sigma {𝓤, 𝓥} X Y)
+subsets-of-props-are-props X Y h p = subtypes-of-props-are-props' {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} {Y = X} (λ r. (r).pr₁) (pr₁-lc {𝓤, 𝓥} {X = X} Y p) h
+
+-- @generated sum-of-contradictory-props'
+abbrev pub sum-of-contradictory-props' {𝓤 𝓥 𝓦} : (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓥}) → (x : ◌×'◌ {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (is-prop {𝓤} P) (◌×'◌ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (is-prop {𝓥} Q) (P → Q → 𝟘 {𝓦}))) → is-prop {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} P Q)
+sum-of-contradictory-props' P Q r = sum-of-contradictory-props {𝓤, 𝓥, 𝓦} {P = P} {Q = Q} (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂
+
+-- @generated sum-of-contradictory-props'-converse
+abbrev pub sum-of-contradictory-props'-converse {𝓤 𝓥 𝓦} : (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓥}) → (x : is-prop {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} P Q)) → ◌×'◌ {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (is-prop {𝓤} P) (◌×'◌ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (is-prop {𝓥} Q) (P → Q → 𝟘 {𝓦}))
+sum-of-contradictory-props'-converse P Q k = record { pr₁ = λ p p'. inl-lc {𝓤, 𝓥} {X = P} {Y = Q} {x = p} {x' = p'} (k (inl p) (inl p')) ; pr₂ = record { pr₁ = λ q q'. inr-lc {𝓤, 𝓥} {X = P} {Y = Q} {y = q} {y' = q'} (k (inr q) (inr q')) ; pr₂ = λ p q. 𝟘-elim {𝓦, 0} {A = 𝟘 {𝓦}} (+disjoint {𝓤, 𝓥} P Q p q (k (inl p) (inr q))) } }
+
+-- @generated universe-has-two-distinct-points
+abbrev pub universe-has-two-distinct-points {𝓤} : has-two-distinct-points {𝓤 + 1} (◌̇ {𝓤})
+universe-has-two-distinct-points = record { pr₁ = record { pr₁ = 𝟘 {𝓤} ; pr₂ = 𝟙 {𝓤} } ; pr₂ = 𝟘-is-not-𝟙 {𝓤} }
+
+-- @generated ×-prop-criterion-necessity
+abbrev pub ×-prop-criterion-necessity {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-prop {𝓤 ⊔ 𝓥} (◌×'◌ {𝓤, 𝓥} X Y)) → ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Y → is-prop {𝓤} X) (X → is-prop {𝓥} Y)
+×-prop-criterion-necessity X Y i = record { pr₁ = λ y x x'. ap {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x''. Y)} {Y = X} (λ r. (r).pr₁) {x = record { pr₁ = x ; pr₂ = y }} {x' = record { pr₁ = x' ; pr₂ = y }} (i record { pr₁ = x ; pr₂ = y } record { pr₁ = x' ; pr₂ = y }) ; pr₂ = λ x y y'. ap {𝓤 ⊔ 𝓥, 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x'. Y)} {Y = Y} (λ r. (r).pr₂) {x = record { pr₁ = x ; pr₂ = y }} {x' = record { pr₁ = x ; pr₂ = y' }} (i record { pr₁ = x ; pr₂ = y } record { pr₁ = x ; pr₂ = y' }) }
+
+-- @generated ∃!-intro
+abbrev pub ∃!-intro {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (x' : (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = x ; pr₂ = a } σ) → ∃! {𝓤, 𝓥} {X = X} A
+∃!-intro {X = X} {A = A'} x a o = record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = o }
+
+-- @generated ∃!-uniqueness''
+abbrev pub ∃!-uniqueness'' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (u' : ∃! {𝓤, 𝓥} {X = X} A) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (ω : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} σ ω
+∃!-uniqueness'' {X = X} {A = A'} u' σ ω = ◌∙◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {x = σ} {y = description {𝓤, 𝓥} {X = X} {A = A'} u'} {z = ω} (◌⁻¹ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {x = description {𝓤, 𝓥} {X = X} {A = A'} u'} {y = σ} (∃!-uniqueness' {𝓤, 𝓥} {X = X} {A = A'} u' σ)) (∃!-uniqueness' {𝓤, 𝓥} {X = X} {A = A'} u' ω)
+
+-- @generated 𝟘-×-is-prop
+abbrev pub 𝟘-×-is-prop {𝓤 𝓥} : (X : ◌̇ {𝓤}) → is-prop {𝓤 ⊔ 𝓥} (◌×'◌ {𝓥, 𝓤} (𝟘 {𝓥}) X)
+𝟘-×-is-prop X r = λ y. 𝟘-elim {𝓤 ⊔ 𝓥, 𝓥} {A = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌×'◌ {𝓥, 𝓤} (𝟘 {𝓥}) X} record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } y} (r).pr₁
 

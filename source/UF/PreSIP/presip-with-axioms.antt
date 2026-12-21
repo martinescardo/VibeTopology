@@ -65,3 +65,7 @@ add-axioms {S = S} axioms i r = record { pr₁ = ι' {𝓤, 𝓥, 𝓦, 𝓣} {S
 abbrev pub ＝-embedding-with-axioms {𝓤 𝓥 𝓣 𝓦} : (x : is-preunivalent {𝓤}) → {S : ◌̇ {𝓤} → ◌̇ {𝓥}} → (σ : presip.SNS {𝓤, 𝓥, 𝓣} S) → (axioms : (X : ◌̇ {𝓤}) → S X → ◌̇ {𝓦}) → (x' : (X : ◌̇ {𝓤}) → (s : S X) → is-prop {𝓦} (axioms X s)) → (A : Sigma {𝓤 + 1, 𝓥 ⊔ 𝓦} (◌̇ {𝓤}) (λ X. Sigma {𝓥, 𝓦} (S X) (axioms X))) → (B : Sigma {𝓤 + 1, 𝓥 ⊔ 𝓦} (◌̇ {𝓤}) (λ X. Sigma {𝓥, 𝓦} (S X) (axioms X))) → ◌↪◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓣} (◌＝◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥 ⊔ 𝓦} {X = ◌̇ {𝓤}} (λ X. Sigma {𝓥, 𝓦} (S X) (axioms X))} A B) (presip.◌≃[◌]'◌ {𝓤, 𝓥, 𝓣} {S = S} (-'◌-' {𝓤, 𝓥, 𝓦} {S = S} axioms A) σ (-'◌-' {𝓤, 𝓥, 𝓦} {S = S} axioms B))
 ＝-embedding-with-axioms ua {S = S} σ axioms i = presip.＝-embedding {𝓤, 𝓥 ⊔ 𝓦, 𝓣} ua {S = λ X. Sigma {𝓥, 𝓦} (S X) (axioms X)} (add-axioms {𝓤, 𝓥, 𝓦, 𝓣} {S = S} axioms i σ)
 
+-- @generated ⟪◌⟫
+abbrev pub ⟪◌⟫ {𝓤 𝓥 𝓦} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (axioms : (X : ◌̇ {𝓤}) → S X → ◌̇ {𝓦}) → (x : Sigma {𝓤 + 1, 𝓥 ⊔ 𝓦} (◌̇ {𝓤}) (λ X. Sigma {𝓥, 𝓦} (S X) (axioms X))) → ◌̇ {𝓤}
+⟪◌⟫ S axioms r = (r).pr₁
+

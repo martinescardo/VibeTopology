@@ -176,3 +176,15 @@ AC₃-gives-AC₁ pt₀ pt₁ pt₂ pt₃ pt₄ ac₃ X A X_is_set A_is_set_valu
 abbrev pub AC₃-gives-AC₀ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (pt₄ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓥, 𝓤 ⊔ 𝓥} pt₂) → (x : AC₃ {𝓤 ⊔ 𝓥} pt₀ pt₁) → AC₀ {𝓤, 𝓥} pt₀ pt₂
 AC₃-gives-AC₀ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ ac₃ = Univalent-Choice.AC₁-gives-AC₀ {𝓤, 𝓥} pt₀ pt₂ pt₃ (AC₃-gives-AC₁ {𝓤, 𝓥} pt₀ pt₁ pt₂ pt₄ pt₅ ac₃)
 
+-- @generated Axiom-of-Choice₃
+abbrev pub Axiom-of-Choice₃ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → Type _
+Axiom-of-Choice₃ pt₀ pt₁ = AC₃ {𝓤} pt₀ pt₁
+
+-- @generated Choice-gives-Choice₃
+abbrev pub Choice-gives-Choice₃ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pe : PropExt {𝓤}) → (fe : FunExt {𝓤, 𝓤 + 1}) → (c : Axiom-of-Choice {𝓤 + 1, 𝓤} pt₁ pt₀) → Axiom-of-Choice₃ {𝓤} pt₀ pt₁
+Choice-gives-Choice₃ pt₀ pt₁ pe fe c = AC₀-gives-AC₃ {𝓤} pt₀ pt₁ pe fe c
+
+-- @generated Choice₃-gives-Choice
+abbrev pub Choice₃-gives-Choice {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (pt₄ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓥, 𝓤 ⊔ 𝓥} pt₂) → (c : Axiom-of-Choice₃ {𝓤 ⊔ 𝓥} pt₀ pt₁) → Axiom-of-Choice {𝓤, 𝓥} pt₀ pt₂
+Choice₃-gives-Choice pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ c = AC₃-gives-AC₀ {𝓤, 𝓥} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ c
+

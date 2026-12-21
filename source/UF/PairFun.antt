@@ -5,22 +5,25 @@ from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use transport⁻¹
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use ¬◌
-from VibeTopology.MLTT.Sigma use Sigma
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use fiber
 from VibeTopology.TypeTopology.Density use is-dense
-from VibeTopology.UF.Embeddings use equivs-are-embeddings, id-is-embedding, is-embedding, ◌↪◌
-from VibeTopology.UF.Equiv use equiv-to-prop, equivs-are-vv-equivs, is-equiv, is-vv-equiv, qinveq, vv-equivs-are-equivs, ⌜◌⌝, ◌≃◌
-from VibeTopology.UF.Subsingletons use is-prop, is-singleton, pointed-props-are-singletons, pr₁-lc, subtypes-of-props-are-props'
+from VibeTopology.UF.Embeddings use equivs-are-embeddings, id-is-embedding, is-embedding, maps-of-props-are-embeddings, ∘-is-embedding, ⌊◌⌋, ⌊◌⌋-is-embedding, ◌↪◌
+from VibeTopology.UF.Equiv use equiv-to-prop, equivs-are-vv-equivs, is-equiv, is-vv-equiv, qinveq, vv-equivs-are-equivs, ≃-sym, ⌜◌⌝, ◌≃◌
+from VibeTopology.UF.EquivalenceExamples use 𝟙-rneutral
+from VibeTopology.UF.Subsingletons use is-prop, is-singleton, pointed-props-are-singletons, pr₁-lc, subtypes-of-props-are-props', 𝟙-is-prop
+pub mod pair-fun-surjection
 
 -- @generated pair-fun-fiber'
 abbrev pub pair-fun-fiber' {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (y : Y) → (x' : B y) → ◌̇ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣}
 pair-fun-fiber' {X = X} {A = A} {Y = Y} B f g y b = Sigma {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} (fiber {𝓤, 𝓦} {X = X} {Y = Y} f y) (λ patternInTele0. fiber {𝓥, 𝓣} {X = A (patternInTele0).pr₁} {Y = B (f (patternInTele0).pr₁)} (g (patternInTele0).pr₁) (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (patternInTele0).pr₁} {y = y} (patternInTele0).pr₂ b))
 
 -- @generated i
-abbrev pub i {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e : is-embedding {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-embedding {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (pair-fun-fiber' {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b)
-i {X = X} {A = A} {Y = Y} B f g e d y b = let r' = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} (λ v. ◌＝◌ {𝓦} {X = Y} (f v) y) in subtypes-of-props-are-props' {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} {X = r'} (λ x'. fiber {𝓥, 𝓣} {X = A (x').pr₁} {Y = B (f (x').pr₁)} (g (x').pr₁) (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (x').pr₁} {y = y} (x').pr₂ b))} {Y = r'} (λ r. (r).pr₁) (pr₁-lc {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} {X = r'} (λ x'. fiber {𝓥, 𝓣} {X = A (x').pr₁} {Y = B (f (x').pr₁)} (g (x').pr₁) (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (x').pr₁} {y = y} (x').pr₂ b)) (λ w'. d (w').pr₁ (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (w').pr₁} {y = y} (w').pr₂ b))) (e y)
+abbrev pub i {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e' : is-embedding {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-embedding {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (pair-fun-fiber' {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b)
+i {X = X} {A = A} {Y = Y} B f g e' d y b = let r' = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} (λ v. ◌＝◌ {𝓦} {X = Y} (f v) y) in subtypes-of-props-are-props' {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} {X = r'} (λ x'. fiber {𝓥, 𝓣} {X = A (x').pr₁} {Y = B (f (x').pr₁)} (g (x').pr₁) (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (x').pr₁} {y = y} (x').pr₂ b))} {Y = r'} (λ r. (r).pr₁) (pr₁-lc {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} {X = r'} (λ x'. fiber {𝓥, 𝓣} {X = A (x').pr₁} {Y = B (f (x').pr₁)} (g (x').pr₁) (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (x').pr₁} {y = y} (x').pr₂ b)) (λ w'. d (w').pr₁ (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (w').pr₁} {y = y} (w').pr₂ b))) (e' y)
 
 -- @generated pair-fun
 abbrev pub pair-fun {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → {B : Y → ◌̇ {𝓣}} → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (x' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B
@@ -63,36 +66,36 @@ abbrev pub pair-fun-fiber-≃ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A 
 pair-fun-fiber-≃ {X = X} {A = A} {Y = Y} B f g y b = qinveq {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b }} {Y = pair-fun-fiber' {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b} (φ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b) record { pr₁ = γ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b ; pr₂ = record { pr₁ = γφ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g y b ; pr₂ = φγ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b } }
 
 -- @generated h
-abbrev pub h {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e : is-embedding {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-embedding {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b })
-h {X = X} {A = A} {Y = Y} B f g e d y b = equiv-to-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (pair-fun-fiber' {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b) (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b }) (pair-fun-fiber-≃ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b) (i {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e d y b)
+abbrev pub h {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e' : is-embedding {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-embedding {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b })
+h {X = X} {A = A} {Y = Y} B f g e' d y b = equiv-to-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (pair-fun-fiber' {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b) (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b }) (pair-fun-fiber-≃ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b) (i {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e' d y b)
 
 -- @generated pair-fun-is-embedding
 abbrev pub pair-fun-is-embedding {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (x' : is-embedding {𝓤, 𝓦} {X = X} {Y = Y} f) → (x'' : (x'' : X) → is-embedding {𝓥, 𝓣} {X = A x''} {Y = B (f x'')} (g x'')) → is-embedding {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g)
-pair-fun-is-embedding {X = X} {A = A} {Y = Y} B f g e d r = h {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e d (r).pr₁ (r).pr₂
+pair-fun-is-embedding {X = X} {A = A} {Y = Y} B f g e' d r = h {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e' d (r).pr₁ (r).pr₂
 
 -- @generated k
-abbrev pub k {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b })
-k {X = X} {A = A} {Y = Y} B f g e d y b = pair-fun-is-embedding {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g (equivs-are-embeddings {𝓤, 𝓦} {X = X} {Y = Y} f (vv-equivs-are-equivs {𝓤, 𝓦} {X = X} {Y = Y} f e)) (λ x'. equivs-are-embeddings {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x') (vv-equivs-are-equivs {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x') (d x'))) record { pr₁ = y ; pr₂ = b }
+abbrev pub k {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e' : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-prop {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b })
+k {X = X} {A = A} {Y = Y} B f g e' d y b = pair-fun-is-embedding {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g (equivs-are-embeddings {𝓤, 𝓦} {X = X} {Y = Y} f (vv-equivs-are-equivs {𝓤, 𝓦} {X = X} {Y = Y} f e')) (λ x'. equivs-are-embeddings {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x') (vv-equivs-are-equivs {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x') (d x'))) record { pr₁ = y ; pr₂ = b }
 
 -- @generated x
-abbrev pub x {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → X
-x {X = X} {A = A} {Y = Y} B f g e d y b = (e y).pr₁.pr₁
+abbrev pub x {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e' : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → X
+x {X = X} {A = A} {Y = Y} B f g e' d y b = (e' y).pr₁.pr₁
 
 -- @generated w
-abbrev pub w {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → pair-fun-fiber' {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b
-w {X = X} {A = A} {Y = Y} B f g e d y b = record { pr₁ = (e y).pr₁ ; pr₂ = (d (e y).pr₁.pr₁ (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (x {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e d y b)} {y = y} (e y).pr₁.pr₂ b)).pr₁ }
+abbrev pub w {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e' : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → pair-fun-fiber' {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b
+w {X = X} {A = A} {Y = Y} B f g e' d y b = record { pr₁ = (e' y).pr₁ ; pr₂ = (d (e' y).pr₁.pr₁ (transport⁻¹ {𝓦, 𝓣} {X = Y} B {x = f (x {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e' d y b)} {y = y} (e' y).pr₁.pr₂ b)).pr₁ }
 
 -- @generated h₁
-abbrev pub h₁ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-singleton {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b })
-h₁ {X = X} {A = A} {Y = Y} B f g e d y b = pointed-props-are-singletons {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (λ x'. ◌＝◌ {𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g x') record { pr₁ = y ; pr₂ = b })} ((pair-fun-fiber-≃ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b).pr₂.pr₁.pr₁ (w {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e d y b)) (k {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e d y b)
+abbrev pub h₁ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (e' : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (d : (x' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x')) → (y : Y) → (b : B y) → is-singleton {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (fiber {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) record { pr₁ = y ; pr₂ = b })
+h₁ {X = X} {A = A} {Y = Y} B f g e' d y b = pointed-props-are-singletons {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (λ x'. ◌＝◌ {𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g x') record { pr₁ = y ; pr₂ = b })} ((pair-fun-fiber-≃ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g y b).pr₂.pr₁.pr₁ (w {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e' d y b)) (k {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e' d y b)
 
 -- @generated pair-fun-is-vv-equiv
 abbrev pub pair-fun-is-vv-equiv {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (x' : is-vv-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (x'' : (x'' : X) → is-vv-equiv {𝓥, 𝓣} {X = A x''} {Y = B (f x'')} (g x'')) → is-vv-equiv {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g)
-pair-fun-is-vv-equiv {X = X} {A = A} {Y = Y} B f g e d r = h₁ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e d (r).pr₁ (r).pr₂
+pair-fun-is-vv-equiv {X = X} {A = A} {Y = Y} B f g e' d r = h₁ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g e' d (r).pr₁ (r).pr₂
 
 -- @generated pair-fun-is-equiv
 abbrev pub pair-fun-is-equiv {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (x' : is-equiv {𝓤, 𝓦} {X = X} {Y = Y} f) → (x'' : (x'' : X) → is-equiv {𝓥, 𝓣} {X = A x''} {Y = B (f x'')} (g x'')) → is-equiv {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g)
-pair-fun-is-equiv {X = X} {A = A} {Y = Y} B f g e d = vv-equivs-are-equivs {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) (pair-fun-is-vv-equiv {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g (equivs-are-vv-equivs {𝓤, 𝓦} {X = X} {Y = Y} f e) (λ x'. equivs-are-vv-equivs {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x') (d x')))
+pair-fun-is-equiv {X = X} {A = A} {Y = Y} B f g e' d = vv-equivs-are-equivs {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g) (pair-fun-is-vv-equiv {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g (equivs-are-vv-equivs {𝓤, 𝓦} {X = X} {Y = Y} f e') (λ x'. equivs-are-vv-equivs {𝓥, 𝓣} {X = A x'} {Y = B (f x')} (g x') (d x')))
 
 -- @generated pair-fun-equiv
 abbrev pub pair-fun-equiv {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (Y : ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (f : ◌≃◌ {𝓤, 𝓦} X Y) → (x' : (x' : X) → ◌≃◌ {𝓥, 𝓣} (A x') (B (⌜◌⌝ {𝓤, 𝓦} {X = X} {Y = Y} f x'))) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) (MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B)
@@ -124,5 +127,37 @@ pair-fun-dense {X = X} {A = A} {Y = Y} B f g i' j = λ x'. i' (γ₁ {𝓤, 𝓥
 
 -- @generated Σ-change-of-variable-embedding
 abbrev pub Σ-change-of-variable-embedding {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g : Y → X) → (x' : is-embedding {𝓥, 𝓤} {X = Y} {Y = X} g) → ◌↪◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Sigma {𝓥, 𝓦} Y (λ y. A (g y))) (Sigma {𝓤, 𝓦} X A)
-Σ-change-of-variable-embedding {X = X} {Y = Y} A g e = record { pr₁ = pair-fun {𝓥, 𝓦, 𝓤, 𝓦} {X = Y} {A = λ y. A (g y)} {Y = X} {B = A} g (λ x' x''. x'') ; pr₂ = pair-fun-is-embedding {𝓥, 𝓦, 𝓤, 𝓦} {X = Y} {A = λ x'. A (g x')} {Y = X} A g (λ x' x''. x'') e (λ x'. id-is-embedding {𝓦} (A (g x'))) }
+Σ-change-of-variable-embedding {X = X} {Y = Y} A g e' = record { pr₁ = pair-fun {𝓥, 𝓦, 𝓤, 𝓦} {X = Y} {A = λ y. A (g y)} {Y = X} {B = A} g (λ x' x''. x'') ; pr₂ = pair-fun-is-embedding {𝓥, 𝓦, 𝓤, 𝓦} {X = Y} {A = λ x'. A (g x')} {Y = X} A g (λ x' x''. x'') e' (λ x'. id-is-embedding {𝓦} (A (g x'))) }
+
+-- @generated pair-fun-embedding
+abbrev pub pair-fun-embedding {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (Y : ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (e' : ◌↪◌ {𝓤, 𝓦} X Y) → (x' : (x' : X) → ◌↪◌ {𝓥, 𝓣} (A x') (B (⌊◌⌋ {𝓤, 𝓦} {X = X} {Y = Y} e' x'))) → ◌↪◌ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) (MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B)
+pair-fun-embedding {X = X} A Y B r g = record { pr₁ = pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} (r).pr₁ (λ x'. ⌊◌⌋ {𝓥, 𝓣} {X = A x'} {Y = B ((r).pr₁ x')} (g x')) ; pr₂ = pair-fun-is-embedding {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B (r).pr₁ (λ x'. ⌊◌⌋ {𝓥, 𝓣} {X = A x'} {Y = B ((r).pr₁ x')} (g x')) (r).pr₂ (λ x'. ⌊◌⌋-is-embedding {𝓥, 𝓣} (A x') (B (⌊◌⌋ {𝓤, 𝓦} {X = X} {Y = Y} record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } x')) (g x')) }
+
+-- @generated g'
+abbrev pub g' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (B : Y → ◌̇ {𝓦}) → (f : X → Y) → (g : (x' : X) → B (f x')) → (f_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (B_is_prop : (y : Y) → is-prop {𝓦} (B y)) → (x' : X) → (x'' : 𝟙 {𝓤}) → B (f x')
+g' {X = X} {Y = Y} B f g f_emb B_is_prop x' x'' = g x'
+
+-- @generated g'-emb
+abbrev pub g'-emb {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (B : Y → ◌̇ {𝓦}) → (f : X → Y) → (g : (x' : X) → B (f x')) → (f_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (B_is_prop : (y : Y) → is-prop {𝓦} (B y)) → (x' : X) → is-embedding {𝓤, 𝓦} {X = 𝟙 {𝓤}} {Y = B (f x')} (g' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop x')
+g'-emb {X = X} {Y = Y} B f g f_emb B_is_prop x' = maps-of-props-are-embeddings {𝓤, 𝓦} {P = 𝟙 {𝓤}} {Q = B (f x')} (λ x''. g x') (𝟙-is-prop {𝓤}) (B_is_prop (f x'))
+
+-- @generated k₁
+abbrev pub k₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (B : Y → ◌̇ {𝓦}) → (f : X → Y) → (g : (x' : X) → B (f x')) → (f_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (B_is_prop : (y : Y) → is-prop {𝓦} (B y)) → ◌≃◌ {𝓤, 𝓤} X (◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤}))
+k₁ {X = X} {Y = Y} B f g f_emb B_is_prop = ≃-sym {𝓤, 𝓤} (◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤})) X (𝟙-rneutral {𝓤, 𝓤} X)
+
+-- @generated k-emb
+abbrev pub k-emb {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (B : Y → ◌̇ {𝓦}) → (f : X → Y) → (g : (x' : X) → B (f x')) → (f_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (B_is_prop : (y : Y) → is-prop {𝓦} (B y)) → is-embedding {𝓤, 𝓤} {X = X} {Y = ◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤})} (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = ◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤})} (k₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop))
+k-emb {X = X} {Y = Y} B f g f_emb B_is_prop = equivs-are-embeddings {𝓤, 𝓤} {X = X} {Y = ◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤})} (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = ◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤})} (k₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop)) (k₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop).pr₂
+
+-- @generated h₂
+abbrev pub h₂ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {B : Y → ◌̇ {𝓦}} → (f : X → Y) → (g : (x' : X) → B (f x')) → (f_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (B_is_prop : (y : Y) → is-prop {𝓦} (B y)) → (x' : X) → MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y} B
+h₂ {X = X} {Y = Y} {B = B} f g f_emb B_is_prop x' = record { pr₁ = f x' ; pr₂ = g x' }
+
+-- @generated e
+abbrev pub e {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (B : Y → ◌̇ {𝓦}) → (f : X → Y) → (g : (x' : X) → B (f x')) → (f_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (B_is_prop : (y : Y) → is-prop {𝓦} (B y)) → is-embedding {𝓤, 𝓥 ⊔ 𝓦} {X = X} {Y = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y} B} (h₂ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {B = B} f g f_emb B_is_prop)
+e {X = X} {Y = Y} B f g f_emb B_is_prop = ∘-is-embedding {𝓤, 𝓤, 𝓥 ⊔ 𝓦} X (◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤})) (MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y} B) (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = ◌×'◌ {𝓤, 𝓤} X (𝟙 {𝓤})} (k₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop)) (pair-fun {𝓤, 𝓤, 𝓥, 𝓦} {X = X} {A = λ x'. 𝟙 {𝓤}} {Y = Y} {B = B} f (g' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop)) (k-emb {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop) (pair-fun-is-embedding {𝓤, 𝓤, 𝓥, 𝓦} {X = X} {A = λ x'. 𝟙 {𝓤}} {Y = Y} B f (g' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop) f_emb (g'-emb {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop))
+
+-- @generated pair-fun-is-embedding-special
+abbrev pub pair-fun-is-embedding-special {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (B : Y → ◌̇ {𝓦}) → (f : X → Y) → (g : (x' : X) → B (f x')) → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (x'' : (y : Y) → is-prop {𝓦} (B y)) → is-embedding {𝓤, 𝓥 ⊔ 𝓦} {X = X} {Y = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y} B} (λ x'''. record { pr₁ = f x''' ; pr₂ = g x''' })
+pair-fun-is-embedding-special {X = X} {Y = Y} B f g f_emb B_is_prop = e {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} B f g f_emb B_is_prop
 

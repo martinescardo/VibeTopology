@@ -4,28 +4,30 @@
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
-from VibeTopology.MLTT.Pi use id, Π, ◌∘◌
-from VibeTopology.MLTT.Sigma use ◌×'◌
+from VibeTopology.MLTT.Pi use Pi, id, Π, ◌∘◌
+from VibeTopology.MLTT.Sigma use Sigma, uncurry, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.Decimal use Decimal-ℕ-to-ℕ, make-decimal-with-no-constraint, really-no-constraint
-from VibeTopology.Notation.General use each-fiber-of, fiber
-from VibeTopology.UF.Base use happly'
-from VibeTopology.UF.ConnectedTypes use ◌is◌truncated
-from VibeTopology.UF.Equiv use equiv-to-singleton, ◌≃◌
-from VibeTopology.UF.EquivalenceExamples use dprecomp, fiber-of-ap-≃, 𝟙-lneutral
+from VibeTopology.Notation.General use each-fiber-of, fiber, ◌↔◌
+from VibeTopology.UF.Base use happly, happly'
+from VibeTopology.UF.ConnectedTypes use fe', ◌is◌truncated
+from VibeTopology.UF.Equiv use equiv-to-singleton, is-equiv, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
+from VibeTopology.UF.EquivalenceExamples use curry-uncurry', dprecomp, fiber-of-ap-≃, Π-cong, Π-flip', →cong'', 𝟙-lneutral, 𝟙-≃-singleton, 𝟙→
 from VibeTopology.UF.FunExt use Fun-Ext, dfunext
 use VibeTopology.UF.ImageAndSurjection as UF⋅ImageAndSurjection
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
-from VibeTopology.UF.Retracts use has-section, section-equation, section-map
-from VibeTopology.UF.Subsingletons use is-central, is-contr, singletons-are-props
-from VibeTopology.UF.TruncatedTypes use is-prop-implies-is-prop', truncation-levels-are-upper-closed, truncation-levels-closed-under-Id
+from VibeTopology.UF.Retracts use has-section, retract-of-singleton, retract◌of◌, section-equation, section-map
+from VibeTopology.UF.Subsingletons use is-central, is-contr, is-prop, is-singleton, pointed-props-are-singletons, singletons-are-props
+from VibeTopology.UF.Subsingletons-FunExt use being-singleton-is-prop, Π-is-prop
+from VibeTopology.UF.TruncatedTypes use being-truncated-is-prop, is-prop-implies-is-prop', truncation-levels-are-upper-closed, truncation-levels-closed-under-Id
 use VibeTopology.UF.TruncationLevels as UF⋅TruncationLevels
-from VibeTopology.UF.TruncationLevels use Order-ℕ₋₂-ℕ₋₂, subtraction-ℕ₋₂, subtraction-ℕ₋₂-identification, subtraction-ℕ₋₂-term, ℕ₋₂, −1, ◌+◌
+from VibeTopology.UF.TruncationLevels use Order-ℕ₋₂-ℕ₋₂, subtraction-ℕ₋₂, subtraction-ℕ₋₂-identification, subtraction-ℕ₋₂-term, ℕ₋₂, −1, −2, ◌+◌
 from VibeTopology.UF.Truncations use general-truncations-exist₁, general-truncations-exist₂, general-truncations-give-propositional-truncations₁, general-truncations-give-propositional-truncations₂
 use VibeTopology.UF.Truncations.general-truncations-exist
 from VibeTopology.UF.Univalence use is-univalent
+from VibeTopology.UF.Yoneda use Yoneda-equivalence
 
 -- @generated ◌is◌connected
 abbrev pub ◌is◌connected {𝓤} : (te : general-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → (x' : ℕ₋₂) → ◌̇ {𝓤}
@@ -35,13 +37,13 @@ abbrev pub ◌is◌connected {𝓤} : (te : general-truncations-exist₁ {𝓤})
 abbrev pub ◌is◌connected-map {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : ℕ₋₂) → ◌̇ {𝓤 ⊔ 𝓥}
 ◌is◌connected-map te {X = X} {Y = Y} f k = each-fiber-of {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f (λ -'. ◌is◌connected {𝓤 ⊔ 𝓥} te -' k)
 
--- @generated I
-abbrev pub I {𝓤 𝓦} : (te₀ : general-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (n : ℕ₋₂) → (fe : Fun-Ext {𝓤, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓦} te₀) → (P : (te₀).∥◌∥[◌]' X n → ◌̇ {𝓦}) → (P_trunc : (v : (te₀).∥◌∥[◌]' X n) → ◌is◌truncated {𝓦} (P v) n) → (h : (x : X) → P ((te₀).∣◌∣[◌]' X x n)) → ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)} (λ x. (te₁).∥∥ₙ-ind X n P P_trunc h ((te₀).∣◌∣[◌]' X x n)) h
-I te₀ {X = X} n fe te₁ P P_trunc h = dfunext {𝓤, 𝓦} fe X (λ x. P ((te₀).∣◌∣[◌]' X x n)) (λ x. (te₁).∥∥ₙ-ind X n P P_trunc h ((te₀).∣◌∣[◌]' X x n)) h ((te₁).∥∥ₙ-ind-comp X n P P_trunc h)
+-- @generated I₂
+abbrev pub I₂ {𝓤 𝓦} : (te₀ : general-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (n : ℕ₋₂) → (fe : Fun-Ext {𝓤, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓦} te₀) → (P : (te₀).∥◌∥[◌]' X n → ◌̇ {𝓦}) → (P_trunc : (v : (te₀).∥◌∥[◌]' X n) → ◌is◌truncated {𝓦} (P v) n) → (h : (x : X) → P ((te₀).∣◌∣[◌]' X x n)) → ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)} (λ x. (te₁).∥∥ₙ-ind X n P P_trunc h ((te₀).∣◌∣[◌]' X x n)) h
+I₂ te₀ {X = X} n fe te₁ P P_trunc h = dfunext {𝓤, 𝓦} fe X (λ x. P ((te₀).∣◌∣[◌]' X x n)) (λ x. (te₁).∥∥ₙ-ind X n P P_trunc h ((te₀).∣◌∣[◌]' X x n)) h ((te₁).∥∥ₙ-ind-comp X n P P_trunc h)
 
 -- @generated comp-rule
 abbrev pub comp-rule {𝓤 𝓦} : (te₀ : general-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → (fe : Fun-Ext {𝓤, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓦} te₀) → (P : (te₀).∥◌∥[◌]' X n → ◌̇ {𝓦}) → (P_trunc : (v : (te₀).∥◌∥[◌]' X n) → ◌is◌truncated {𝓦} (P v) n) → ◌∼◌ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((x : X) → P ((te₀).∣◌∣[◌]' X x n)) (λ x. Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓤, 𝓦 + 1} {X = X} {Y = (te₀).∥◌∥[◌]' X n} {Z = λ x'. ◌̇ {𝓦}} P (λ section. (te₀).∣◌∣[◌]' X section n))) (◌∘◌ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)} {Y = Π {𝓤, 𝓦} {X = (te₀).∥◌∥[◌]' X n} P} {Z = λ x. Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓤, 𝓦 + 1} {X = X} {Y = (te₀).∥◌∥[◌]' X n} {Z = λ x'. ◌̇ {𝓦}} P (λ section. (te₀).∣◌∣[◌]' X section n))} (dprecomp {𝓤, 𝓤, 𝓦} {X = X} {Y = (te₀).∥◌∥[◌]' X n} P (λ section. (te₀).∣◌∣[◌]' X section n)) ((te₁).∥∥ₙ-ind X n P P_trunc)) (id {𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)})
-comp-rule te₀ X n fe te₁ P P_trunc h = ◌＝⟨◌⟩◌ {𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)} (λ x. (te₁).∥∥ₙ-ind X n P P_trunc h ((te₀).∣◌∣[◌]' X x n)) {y = h} {z = id {𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)} h} (I {𝓤, 𝓦} te₀ {X = X} n fe te₁ P P_trunc h) (refl {x = h})
+comp-rule te₀ X n fe te₁ P P_trunc h = ◌＝⟨◌⟩◌ {𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)} (λ x. (te₁).∥∥ₙ-ind X n P P_trunc h ((te₀).∣◌∣[◌]' X x n)) {y = h} {z = id {𝓤 ⊔ 𝓦} {X = (x : X) → P ((te₀).∣◌∣[◌]' X x n)} h} (I₂ {𝓤, 𝓦} te₀ {X = X} n fe te₁ P P_trunc h) (refl {x = h})
 
 -- @generated has-sec
 abbrev pub has-sec {𝓤 𝓦} : (te₀ : general-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → (fe : Fun-Ext {𝓤, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓦} te₀) → (P : (te₀).∥◌∥[◌]' X n → ◌̇ {𝓦}) → (x : (v : (te₀).∥◌∥[◌]' X n) → ◌is◌truncated {𝓦} (P v) n) → has-section {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓦} {X = (te₀).∥◌∥[◌]' X n} P} {Y = Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓤, 𝓦 + 1} {X = X} {Y = (te₀).∥◌∥[◌]' X n} {Z = λ x'. ◌̇ {𝓦}} P (λ section. (te₀).∣◌∣[◌]' X section n))} (dprecomp {𝓤, 𝓤, 𝓦} {X = X} {Y = (te₀).∥◌∥[◌]' X n} P (λ section. (te₀).∣◌∣[◌]' X section n))
@@ -55,33 +57,33 @@ Q te {X = X} {Y = Y} n f y y' = (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X}
 abbrev pub c' {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (x : (x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n) → (y' : Y) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y') n
 c' te {X = X} {Y = Y} n f sec_from_trunc y = section-map {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (y' : Y) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y') n} {Y = (x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n} (λ section x. section (f x)) (sec_from_trunc (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) (λ -'. (te).∥∥ₙ-is-truncated (fiber {𝓤, 𝓥} {X = X} {Y = Y} f -') n))
 
--- @generated H'
-abbrev pub H' {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → ◌∼◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n) (λ x. Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f)) (◌∘◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n} {Y = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y)} {Z = λ x. Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f) (c' {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y)) (id {𝓤 ⊔ 𝓥} {X = (x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n})
-H' te {X = X} {Y = Y} n f sec_from_trunc y = section-equation {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y)} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f)} (λ section x. section (f x)) (sec_from_trunc (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) (λ -'. (te).∥∥ₙ-is-truncated (fiber {𝓤, 𝓥} {X = X} {Y = Y} f -') n))
+-- @generated H'₁
+abbrev pub H'₁ {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → ◌∼◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n) (λ x. Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f)) (◌∘◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n} {Y = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y)} {Z = λ x. Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f) (c' {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y)) (id {𝓤 ⊔ 𝓥} {X = (x : X) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n})
+H'₁ te {X = X} {Y = Y} n f sec_from_trunc y = section-equation {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y)} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f)} (λ section x. section (f x)) (sec_from_trunc (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) (λ -'. (te).∥∥ₙ-is-truncated (fiber {𝓤, 𝓥} {X = X} {Y = Y} f -') n))
 
--- @generated c
-abbrev pub c {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (y' : Y) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y') n
-c te {X = X} {Y = Y} n f sec_from_trunc y = c' {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n)
+-- @generated c₁
+abbrev pub c₁ {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (y' : Y) → (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y') n
+c₁ te {X = X} {Y = Y} n f sec_from_trunc y = c' {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n)
 
--- @generated H
-abbrev pub H {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (x : X) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n} (c {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (f x)) ((te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') (f x))) record { pr₁ = x ; pr₂ = refl {x = f x} } n)
-H te {X = X} {Y = Y} n f sec_from_trunc y = happly' {𝓤, 𝓤 ⊔ 𝓥} {X = X} {A = ◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f} (λ x. c' {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n) (f x)) (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n) (H' {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n))
+-- @generated H₁
+abbrev pub H₁ {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (x : X) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) n} (c₁ {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (f x)) ((te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') (f x))) record { pr₁ = x ; pr₂ = refl {x = f x} } n)
+H₁ te {X = X} {Y = Y} n f sec_from_trunc y = happly' {𝓤, 𝓤 ⊔ 𝓥} {X = X} {A = ◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓤 ⊔ 𝓥}} (Q {𝓤, 𝓥} te {X = X} {Y = Y} n f y) f} (λ x. c' {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n) (f x)) (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n) (H'₁ {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (λ -'. (te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) (f -'))) record { pr₁ = -' ; pr₂ = refl {x = f -'} } n))
 
 -- @generated C'-split
-abbrev pub C'-split {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (pr₁ : X) → (pr₂ : ◌＝◌ {𝓥} {X = Y} (f pr₁) y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y y) ((te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v. ◌＝◌ {𝓥} {X = Y} (f v) y)) record { pr₁ = pr₁ ; pr₂ = pr₂ } n)
-C'-split te {X = X} {Y = Y} n f sec_from_trunc _ x refl = H {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc (f x) x
+abbrev pub C'-split {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (pr₁ : X) → (pr₂ : ◌＝◌ {𝓥} {X = Y} (f pr₁) y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c₁ {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y y) ((te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v. ◌＝◌ {𝓥} {X = Y} (f v) y)) record { pr₁ = pr₁ ; pr₂ = pr₂ } n)
+C'-split te {X = X} {Y = Y} n f sec_from_trunc _ x refl = H₁ {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc (f x) x
 
--- @generated C'₁
-abbrev pub C'₁ {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (patternInTele0 : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y y) ((te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v. ◌＝◌ {𝓥} {X = Y} (f v) y)) patternInTele0 n)
-C'₁ te {X = X} {Y = Y} n f sec_from_trunc y patternInTele0 = C'-split {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (patternInTele0).pr₁ (patternInTele0).pr₂
+-- @generated C'₂
+abbrev pub C'₂ {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (patternInTele0 : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c₁ {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y y) ((te).∣◌∣[◌]' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v. ◌＝◌ {𝓥} {X = Y} (f v) y)) patternInTele0 n)
+C'₂ te {X = X} {Y = Y} n f sec_from_trunc y patternInTele0 = C'-split {𝓤, 𝓥} te {X = X} {Y = Y} n f sec_from_trunc y (patternInTele0).pr₁ (patternInTele0).pr₂
 
 -- @generated C
-abbrev pub C {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (w : (te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y) w
-C te₀ te₁ {X = X} {Y = Y} n f sec_from_trunc y = (te₁).∥∥ₙ-ind (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n (◌＝◌ {𝓤 ⊔ 𝓥} {X = (te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y)) (truncation-levels-are-upper-closed {𝓤 ⊔ 𝓥} n ((te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n) ((te₀).∥∥ₙ-is-truncated (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n) (c {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y)) (C'₁ {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y)
+abbrev pub C {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → (y : Y) → (w : (te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c₁ {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y) w
+C te₀ te₁ {X = X} {Y = Y} n f sec_from_trunc y = (te₁).∥∥ₙ-ind (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n (◌＝◌ {𝓤 ⊔ 𝓥} {X = (te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n} (c₁ {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y)) (truncation-levels-are-upper-closed {𝓤 ⊔ 𝓥} n ((te₀).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n) ((te₀).∥∥ₙ-is-truncated (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) n) (c₁ {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y)) (C'₂ {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y)
 
 -- @generated map-is-connected-if-dep-precomp-from-truncated-family-has-section
 abbrev pub map-is-connected-if-dep-precomp-from-truncated-family-has-section {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (sec_from_trunc : (P : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ((y : Y) → ◌is◌truncated {𝓤 ⊔ 𝓥} (P y) n) → has-section {𝓥 ⊔ (𝓤 ⊔ 𝓥), 𝓤 ⊔ (𝓤 ⊔ 𝓥)} {X = Π {𝓥, 𝓤 ⊔ 𝓥} {X = Y} P} {Y = Π {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌∘◌ {𝓤, 𝓥, (𝓤 ⊔ 𝓥) + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓤 ⊔ 𝓥}} P f)} (dprecomp {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} P f)) → ◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f n
-map-is-connected-if-dep-precomp-from-truncated-family-has-section te₀ te₁ {X = X} {Y = Y} n f sec_from_trunc y = record { pr₁ = c {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y ; pr₂ = C {𝓤, 𝓥} te₀ te₁ {X = X} {Y = Y} n f sec_from_trunc y }
+map-is-connected-if-dep-precomp-from-truncated-family-has-section te₀ te₁ {X = X} {Y = Y} n f sec_from_trunc y = record { pr₁ = c₁ {𝓤, 𝓥} te₀ {X = X} {Y = Y} n f sec_from_trunc y y ; pr₂ = C {𝓤, 𝓥} te₀ te₁ {X = X} {Y = Y} n f sec_from_trunc y }
 
 -- @generated trunc-map-is-connected
 abbrev pub trunc-map-is-connected {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → ◌is◌connected-map {𝓤, 𝓤} te₀ {X = X} {Y = (te₀).∥◌∥[◌]' X n} (λ section. (te₀).∣◌∣[◌]' X section n) n
@@ -97,7 +99,7 @@ connected-types-are-locally-connected fe te₀ te₁ te₂ X k ua X_conn x y = l
 
 -- @generated connectedness-closed-under-equiv
 abbrev pub connectedness-closed-under-equiv {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (te₂ : general-truncations-exist₁ {𝓥}) → (te₃ : general-truncations-exist₂ {𝓤, 𝓥} te₀) → (te₄ : general-truncations-exist₂ {𝓥, 𝓤} te₂) → (te₅ : general-truncations-exist₂ {𝓥, 𝓥} te₂) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (k : ℕ₋₂) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → (x' : ◌is◌connected {𝓥} te₂ Y k) → ◌is◌connected {𝓤} te₀ X k
-connectedness-closed-under-equiv te₀ te₁ te₂ te₃ te₄ te₅ X Y k e Y_con = equiv-to-singleton {𝓥, 𝓤} ((te₂).∥◌∥[◌]' Y k) ((te₀).∥◌∥[◌]' X k) (general-truncations-exist.truncation-closed-under-equiv {𝓤, 𝓥} te₀ te₁ te₂ te₃ te₄ te₅ X Y k e) Y_con
+connectedness-closed-under-equiv te₀ te₁ te₂ te₃ te₄ te₅ X Y k e' Y_con = equiv-to-singleton {𝓥, 𝓤} ((te₂).∥◌∥[◌]' Y k) ((te₀).∥◌∥[◌]' X k) (general-truncations-exist.truncation-closed-under-equiv {𝓤, 𝓥} te₀ te₁ te₂ te₃ te₄ te₅ X Y k e') Y_con
 
 -- @generated basepoint-map-is-less-connected
 abbrev pub basepoint-map-is-less-connected {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (te₂ : general-truncations-exist₂ {𝓤, 𝓤 + 1} te₀) → {X : ◌̇ {𝓤}} → (n : ℕ₋₂) → (x : is-univalent {𝓤}) → (x₀ : 𝟙 {𝓤} → X) → (x' : ◌is◌connected {𝓤} te₀ X (◌+◌ n (succ zero))) → ◌is◌connected-map {𝓤, 𝓤} te₀ {X = 𝟙 {𝓤}} {Y = X} x₀ n
@@ -107,13 +109,13 @@ basepoint-map-is-less-connected fe te₀ te₁ te₂ {X = X} n ua x₀ X_con x =
 abbrev pub p {𝓤} : (te : general-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → {k : ℕ₋₂} → (l : ℕ₋₂) → (o : (Order-ℕ₋₂-ℕ₋₂).◌≤◌ l k) → (X_con : ◌is◌connected {𝓤} te X k) → ◌＝◌ {0} {X = ℕ₋₂} k (◌+◌ l (subtraction-ℕ₋₂-term l k o))
 p te X {k = k} l o X_con = ◌＝⟨◌⟩◌ {0} {X = ℕ₋₂} k {y = ◌+◌ l (subtraction-ℕ₋₂-term l k o)} {z = ◌+◌ l (subtraction-ℕ₋₂-term l k o)} (◌⁻¹ {0} {X = ℕ₋₂} {x = ◌+◌ l (subtraction-ℕ₋₂-term l k o)} {y = k} (subtraction-ℕ₋₂-identification l k o)) (refl {x = ◌+◌ l (subtraction-ℕ₋₂-term l k o)})
 
--- @generated C'
-abbrev pub C' {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → {X : ◌̇ {𝓤}} → (k : ℕ₋₂) → (c'' : X) → (C'' : is-central {𝓤} X c'') → (s : (te₀).∥◌∥[◌]' X k) → ◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X k} ((te₀).∣◌∣[◌]' X c'' k) s
-C' te₀ te₁ {X = X} k c'' C'' = (te₁).∥∥ₙ-ind X k (◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X k} ((te₀).∣◌∣[◌]' X c'' k)) (truncation-levels-closed-under-Id {𝓤} k {X = (te₀).∥◌∥[◌]' X k} ((te₀).∥∥ₙ-is-truncated X k) ((te₀).∣◌∣[◌]' X c'' k)) (λ x. ap {𝓤, 𝓤} {X = X} {Y = (te₀).∥◌∥[◌]' X k} (λ section. (te₀).∣◌∣[◌]' X section k) {x = c''} {x' = x} (C'' x))
+-- @generated C'₁
+abbrev pub C'₁ {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → {X : ◌̇ {𝓤}} → (k : ℕ₋₂) → (c'' : X) → (C''' : is-central {𝓤} X c'') → (s' : (te₀).∥◌∥[◌]' X k) → ◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X k} ((te₀).∣◌∣[◌]' X c'' k) s'
+C'₁ te₀ te₁ {X = X} k c'' C''' = (te₁).∥∥ₙ-ind X k (◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X k} ((te₀).∣◌∣[◌]' X c'' k)) (truncation-levels-closed-under-Id {𝓤} k {X = (te₀).∥◌∥[◌]' X k} ((te₀).∥∥ₙ-is-truncated X k) ((te₀).∣◌∣[◌]' X c'' k)) (λ x. ap {𝓤, 𝓤} {X = X} {Y = (te₀).∥◌∥[◌]' X k} (λ section. (te₀).∣◌∣[◌]' X section k) {x = c''} {x' = x} (C''' x))
 
 -- @generated contractible-types-are-connected
 abbrev pub contractible-types-are-connected {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (k : ℕ₋₂) → (x : is-contr {𝓤} X) → ◌is◌connected {𝓤} te₀ X k
-contractible-types-are-connected te₀ te₁ X k r = record { pr₁ = (te₀).∣◌∣[◌]' X (r).pr₁ k ; pr₂ = C' {𝓤} te₀ te₁ {X = X} k (r).pr₁ (r).pr₂ }
+contractible-types-are-connected te₀ te₁ X k r = record { pr₁ = (te₀).∣◌∣[◌]' X (r).pr₁ k ; pr₂ = C'₁ {𝓤} te₀ te₁ {X = X} k (r).pr₁ (r).pr₂ }
 
 -- @generated connectedness-is-lower-closed
 abbrev pub connectedness-is-lower-closed {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (k : ℕ₋₂) → (x : ◌is◌connected {𝓤} te₀ X (◌+◌ k (succ zero))) → ◌is◌connected {𝓤} te₀ X k
@@ -159,4 +161,134 @@ pt₂ te₀ te₁ = general-truncations-give-propositional-truncations₂ {𝓤,
 -- @generated ap-is-less-connected
 abbrev pub ap-is-less-connected {𝓤 𝓥} : (fe : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} te₀) → (te₂ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (k : ℕ₋₂) → (ua : is-univalent {𝓤 ⊔ 𝓥}) → (f : X → Y) → (x : ◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f (◌+◌ k (succ zero))) → (x' : X) → (x'' : X) → ◌is◌connected-map {𝓤, 𝓥} te₀ {X = ◌＝◌ {𝓤} {X = X} x' x''} {Y = ◌＝◌ {𝓥} {X = Y} (f x') (f x'')} (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x'} {x' = x''}) k
 ap-is-less-connected fe te₀ te₁ te₂ {X = X} {Y = Y} k ua f f_conn x x' p' = let r = fiber {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X} x x'} {Y = ◌＝◌ {𝓥} {X = Y} (f x) (f x')} (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = x'}) p' in let r' = -Id {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x')) record { pr₁ = x ; pr₂ = p' } record { pr₁ = x' ; pr₂ = refl {x = f x'} } in equiv-to-singleton {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((te₀).∥◌∥[◌]' r' k) ((te₀).∥◌∥[◌]' r k) (general-truncations-exist.truncation-closed-under-equiv {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} te₀ te₁ te₀ te₁ te₁ te₁ r r' k (fiber-of-ap-≃ {𝓤, 𝓥} {A = X} {B = Y} f {x = x} {y = x'} p')) (connected-types-are-locally-connected {𝓤 ⊔ 𝓥} fe te₀ te₁ te₂ (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x')) k ua (f_conn (f x')) record { pr₁ = x ; pr₂ = p' } record { pr₁ = x' ; pr₂ = refl {x = f x'} })
+
+-- @generated being-connected-is-prop
+abbrev pub being-connected-is-prop {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (te : general-truncations-exist₁ {𝓤}) → (k : ℕ₋₂) → (X : ◌̇ {𝓤}) → is-prop {𝓤} (◌is◌connected {𝓤} te X k)
+being-connected-is-prop fe te k X = being-truncated-is-prop {𝓤} fe −2 ((te).∥◌∥[◌]' X k)
+
+-- @generated being-connected-map-is-prop
+abbrev pub being-connected-map-is-prop {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (k : ℕ₋₂) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (f : X → Y) → is-prop {𝓤 ⊔ 𝓥} (◌is◌connected-map {𝓤, 𝓥} te {X = X} {Y = Y} f k)
+being-connected-map-is-prop fe₀ fe₁ te k X Y f = Π-is-prop {𝓥, 𝓤 ⊔ 𝓥} fe₁ {X = Y} (λ x. is-contr {𝓤 ⊔ 𝓥} ((te).∥◌∥[◌]' (fiber {𝓤, 𝓥} {X = X} {Y = Y} f x) k)) (λ y. being-connected-is-prop {𝓤 ⊔ 𝓥} fe₀ te k (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y))
+
+-- @generated inhabited-and-locally-connected-types-are-connected
+abbrev pub inhabited-and-locally-connected-types-are-connected {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (te₂ : general-truncations-exist₂ {𝓤, 𝓤 + 1} te₀) → (X : ◌̇ {𝓤}) → (k : ℕ₋₂) → (x : is-univalent {𝓤}) → (x' : ∥◌∥ {𝓤} te₀ X) → (x'' : ◌is-locally◌connected {𝓤} te₀ X k) → ◌is◌connected {𝓤} te₀ X (◌+◌ k (succ zero))
+inhabited-and-locally-connected-types-are-connected fe te₀ te₁ te₂ X −2 ua anon_x id_conn = pointed-props-are-singletons {𝓤} {X = (te₀).∥◌∥[◌]' X −1} (general-truncations-exist.prop-trunc-to-−1-trunc {𝓤} te₀ (pt₁ {𝓤} te₀) (pt₂ {𝓤, 𝓤} te₀ te₁) X anon_x) (λ x x'. ((te₀).∥∥ₙ-is-truncated X (UF⋅TruncationLevels.succ −2) x x').pr₁)
+inhabited-and-locally-connected-types-are-connected fe te₀ te₁ te₂ X (UF⋅TruncationLevels.succ k) ua anon_x id_conn = (pt₂ {𝓤, 𝓤} te₀ te₁).∥∥-rec X (is-singleton {𝓤} ((te₀).∥◌∥[◌]' X (◌+◌ (◌+◌ k (succ zero)) (succ zero)))) (being-singleton-is-prop {𝓤} fe ((te₀).∥◌∥[◌]' X (◌+◌ (◌+◌ k (succ zero)) (succ zero)))) (λ x. record { pr₁ = (te₀).∣◌∣[◌]' X x (◌+◌ (◌+◌ k (succ zero)) (succ zero)) ; pr₂ = (te₁).∥∥ₙ-ind X (◌+◌ (◌+◌ k (succ zero)) (succ zero)) (◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X (◌+◌ (◌+◌ k (succ zero)) (succ zero))} ((te₀).∣◌∣[◌]' X x (◌+◌ (◌+◌ k (succ zero)) (succ zero)))) (λ v. truncation-levels-are-upper-closed {𝓤} (UF⋅TruncationLevels.succ k) (◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X (UF⋅TruncationLevels.succ (◌+◌ (◌+◌ k (succ zero)) zero))} ((te₀).∣◌∣[◌]' X x (◌+◌ (◌+◌ k (succ zero)) (succ zero))) v) ((te₀).∥∥ₙ-is-truncated X (UF⋅TruncationLevels.succ (◌+◌ (◌+◌ k (succ zero)) zero)) ((te₀).∣◌∣[◌]' X x (◌+◌ (◌+◌ k (succ zero)) (succ zero))) v)) (λ y. general-truncations-exist.forth-trunc-id-char {𝓤} fe te₀ te₁ te₂ X x y (UF⋅TruncationLevels.succ (◌+◌ k zero)) ua (id_conn x y).pr₁) }) anon_x
+
+-- @generated connected-types-are-inhabited
+abbrev pub connected-types-are-inhabited {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (k : ℕ₋₂) → (x : ◌is◌connected {𝓤} te₀ X (◌+◌ k (succ zero))) → ∥◌∥ {𝓤} te₀ X
+connected-types-are-inhabited te₀ te₁ X k X_conn = −1-connected-types-are-inhabited {𝓤} te₀ te₁ X (connectedness-is-lower-closed' {𝓤} te₀ te₁ X (◌+◌ k (succ zero)) −1 record {  } X_conn)
+
+-- @generated connected-types-are-inhabited-and-locally-connected
+abbrev pub connected-types-are-inhabited-and-locally-connected {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (te₂ : general-truncations-exist₂ {𝓤, 𝓤 + 1} te₀) → (X : ◌̇ {𝓤}) → (k : ℕ₋₂) → (x : is-univalent {𝓤}) → (x' : ◌is◌connected {𝓤} te₀ X (◌+◌ k (succ zero))) → ◌×'◌ {𝓤, 𝓤} (∥◌∥ {𝓤} te₀ X) (◌is-locally◌connected {𝓤} te₀ X k)
+connected-types-are-inhabited-and-locally-connected fe te₀ te₁ te₂ X k ua X_conn = record { pr₁ = connected-types-are-inhabited {𝓤} te₀ te₁ X k X_conn ; pr₂ = connected-types-are-locally-connected {𝓤} fe te₀ te₁ te₂ X k ua X_conn }
+
+-- @generated connected-characterization
+abbrev pub connected-characterization {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (te₂ : general-truncations-exist₂ {𝓤, 𝓤 + 1} te₀) → (X : ◌̇ {𝓤}) → (k : ℕ₋₂) → (x : is-univalent {𝓤}) → ◌↔◌ {𝓤, 𝓤} (◌is◌connected {𝓤} te₀ X (◌+◌ k (succ zero))) (◌×'◌ {𝓤, 𝓤} (∥◌∥ {𝓤} te₀ X) (◌is-locally◌connected {𝓤} te₀ X k))
+connected-characterization fe te₀ te₁ te₂ X k ua = record { pr₁ = connected-types-are-inhabited-and-locally-connected {𝓤} fe te₀ te₁ te₂ X k ua ; pr₂ = uncurry {𝓤, 𝓤, 𝓤} {X = ∥◌∥ {𝓤} te₀ X} {Y = λ x. (x' : X) → (y : X) → is-contr {𝓤} ((te₀).∥◌∥[◌]' (◌＝◌ {𝓤} {X = X} x' y) k)} {Z = is-contr {𝓤} ((te₀).∥◌∥[◌]' X (◌+◌ k (succ zero)))} (inhabited-and-locally-connected-types-are-connected {𝓤} fe te₀ te₁ te₂ X k ua) }
+
+-- @generated C''
+abbrev pub C'' {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → {X : ◌̇ {𝓤}} → (k : ℕ₋₂) → (c'' : X) → (C''' : is-central {𝓤} X c'') → (x : X) → ◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X (◌+◌ k (succ zero))} ((te₀).∣◌∣[◌]' X c'' (◌+◌ k (succ zero))) ((te₀).∣◌∣[◌]' X x (◌+◌ k (succ zero)))
+C'' te₀ te₁ {X = X} k c'' C''' x = general-truncations-exist.canonical-identity-trunc-map {𝓤} te₀ te₁ X c'' x k ((te₀).∣◌∣[◌]' (◌＝◌ {𝓤} {X = X} c'' x) (C''' x) k)
+
+-- @generated C'
+abbrev pub C' {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → {X : ◌̇ {𝓤}} → (k : ℕ₋₂) → (c'' : X) → (C''' : is-central {𝓤} X c'') → is-central {𝓤} ((te₀).∥◌∥[◌]' X (◌+◌ k (succ zero))) ((te₀).∣◌∣[◌]' X c'' (◌+◌ k (succ zero)))
+C' te₀ te₁ {X = X} k c'' C''' = (te₁).∥∥ₙ-ind X (◌+◌ k (succ zero)) (◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X (◌+◌ k (succ zero))} ((te₀).∣◌∣[◌]' X c'' (◌+◌ k (succ zero)))) (λ v. truncation-levels-closed-under-Id {𝓤} k {X = ◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X (UF⋅TruncationLevels.succ k)} ((te₀).∣◌∣[◌]' X c'' (UF⋅TruncationLevels.succ k)) v} ((te₀).∥∥ₙ-is-truncated X (UF⋅TruncationLevels.succ k) ((te₀).∣◌∣[◌]' X c'' (UF⋅TruncationLevels.succ k)) v)) (C'' {𝓤} te₀ te₁ {X = X} k c'' C''')
+
+-- @generated connected-if-contr
+abbrev pub connected-if-contr {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (k : ℕ₋₂) → (x : is-contr {𝓤} X) → ◌is◌connected {𝓤} te₀ X k
+connected-if-contr te₀ te₁ X −2 X_is_contr = (te₀).∥∥ₙ-is-truncated X −2
+connected-if-contr te₀ te₁ X (UF⋅TruncationLevels.succ k) r = record { pr₁ = (te₀).∣◌∣[◌]' X (r).pr₁ (◌+◌ k (succ zero)) ; pr₂ = C' {𝓤} te₀ te₁ {X = X} k (r).pr₁ (r).pr₂ }
+
+-- @generated consts
+abbrev pub consts {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : Y) → (x' : X) → Y
+consts X Y y x = y
+
+-- @generated s
+abbrev pub s {𝓤} : (te : general-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (n : ℕ₋₂) → (is_equiv_from_trunc : (Y : ◌̇ {𝓤}) → ◌is◌truncated {𝓤} Y n → is-equiv {𝓤, 𝓤 ⊔ 𝓤} {X = Y} {Y = X → Y} (consts {𝓤, 𝓤} X Y)) → (x : X → (te).∥◌∥[◌]' X n) → (te).∥◌∥[◌]' X n
+s te {X = X} n is_equiv_from_trunc = section-map {𝓤, 𝓤} {X = (te).∥◌∥[◌]' X n} {Y = X → (te).∥◌∥[◌]' X n} (λ y x. y) (is_equiv_from_trunc ((te).∥◌∥[◌]' X n) ((te).∥∥ₙ-is-truncated X n)).pr₁
+
+-- @generated H
+abbrev pub H {𝓤} : (te : general-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → (is_equiv_from_trunc : (Y : ◌̇ {𝓤}) → ◌is◌truncated {𝓤} Y n → is-equiv {𝓤, 𝓤 ⊔ 𝓤} {X = Y} {Y = X → Y} (consts {𝓤, 𝓤} X Y)) → ◌∼◌ {𝓤, 𝓤} (X → (te).∥◌∥[◌]' X n) (λ x. X → (te).∥◌∥[◌]' X n) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X → (te).∥◌∥[◌]' X n} {Y = (te).∥◌∥[◌]' X n} {Z = λ x. X → (te).∥◌∥[◌]' X n} (consts {𝓤, 𝓤} X ((te).∥◌∥[◌]' X n)) (s {𝓤} te {X = X} n is_equiv_from_trunc)) (id {𝓤} {X = X → (te).∥◌∥[◌]' X n})
+H te X n is_equiv_from_trunc = section-equation {𝓤, 𝓤} {X = (te).∥◌∥[◌]' X n} {Y = X → (te).∥◌∥[◌]' X n} (λ y x. y) (is_equiv_from_trunc ((te).∥◌∥[◌]' X n) ((te).∥∥ₙ-is-truncated X n)).pr₁
+
+-- @generated c
+abbrev pub c {𝓤} : (te : general-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → (is_equiv_from_trunc : (Y : ◌̇ {𝓤}) → ◌is◌truncated {𝓤} Y n → is-equiv {𝓤, 𝓤 ⊔ 𝓤} {X = Y} {Y = X → Y} (consts {𝓤, 𝓤} X Y)) → (te).∥◌∥[◌]' X n
+c te X n is_equiv_from_trunc = s {𝓤} te {X = X} n is_equiv_from_trunc (λ section. (te).∣◌∣[◌]' X section n)
+
+-- @generated H'
+abbrev pub H' {𝓤} : (te : general-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (n : ℕ₋₂) → (is_equiv_from_trunc : (Y : ◌̇ {𝓤}) → ◌is◌truncated {𝓤} Y n → is-equiv {𝓤, 𝓤 ⊔ 𝓤} {X = Y} {Y = X → Y} (consts {𝓤, 𝓤} X Y)) → ◌＝◌ {𝓤} {X = X → (te).∥◌∥[◌]' X n} (consts {𝓤, 𝓤} X ((te).∥◌∥[◌]' X n) (c {𝓤} te X n is_equiv_from_trunc)) (λ section. (te).∣◌∣[◌]' X section n)
+H' te {X = X} n is_equiv_from_trunc = H {𝓤} te X n is_equiv_from_trunc (λ section. (te).∣◌∣[◌]' X section n)
+
+-- @generated G
+abbrev pub G {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → (is_equiv_from_trunc : (Y : ◌̇ {𝓤}) → ◌is◌truncated {𝓤} Y n → is-equiv {𝓤, 𝓤 ⊔ 𝓤} {X = Y} {Y = X → Y} (consts {𝓤, 𝓤} X Y)) → (v : (te₀).∥◌∥[◌]' X n) → ◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X n} (c {𝓤} te₀ X n is_equiv_from_trunc) v
+G te₀ te₁ X n is_equiv_from_trunc = (te₁).∥∥ₙ-ind X n (◌＝◌ {𝓤} {X = (te₀).∥◌∥[◌]' X n} (c {𝓤} te₀ X n is_equiv_from_trunc)) (truncation-levels-are-upper-closed {𝓤} n ((te₀).∥◌∥[◌]' X n) ((te₀).∥∥ₙ-is-truncated X n) (c {𝓤} te₀ X n is_equiv_from_trunc)) (happly {𝓤, 𝓤} {X = X} {A = λ x. (te₀).∥◌∥[◌]' X n} {f = λ x. c {𝓤} te₀ X n is_equiv_from_trunc} {g = λ section. (te₀).∣◌∣[◌]' X section n} (H' {𝓤} te₀ {X = X} n is_equiv_from_trunc))
+
+-- @generated connected-when-consts-is-equiv
+abbrev pub connected-when-consts-is-equiv {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → (is_equiv_from_trunc : (Y : ◌̇ {𝓤}) → ◌is◌truncated {𝓤} Y n → is-equiv {𝓤, 𝓤 ⊔ 𝓤} {X = Y} {Y = X → Y} (consts {𝓤, 𝓤} X Y)) → ◌is◌connected {𝓤} te₀ X n
+connected-when-consts-is-equiv te₀ te₁ X n is_equiv_from_trunc = record { pr₁ = c {𝓤} te₀ X n is_equiv_from_trunc ; pr₂ = G {𝓤} te₀ te₁ X n is_equiv_from_trunc }
+
+-- @generated I
+abbrev pub I {𝓤 𝓥} : (te : general-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (n : ℕ₋₂) → (X_conn : ◌is◌connected {𝓤} te X n) → (Y_trunc : ◌is◌truncated {𝓥} Y n) → ◌≃◌ {𝓤, 𝓤} (𝟙 {𝓤}) ((te).∥◌∥[◌]' X n)
+I te X Y n X_conn Y_trunc = 𝟙-≃-singleton {𝓤, 𝓤} ((te).∥◌∥[◌]' X n) X_conn
+
+-- @generated e
+abbrev pub e {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤}) → (fe : Fun-Ext {𝓤, 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓥} te₀) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (n : ℕ₋₂) → (X_conn : ◌is◌connected {𝓤} te₀ X n) → (Y_trunc : ◌is◌truncated {𝓥} Y n) → ◌≃◌ {𝓥, 𝓤 ⊔ 𝓥} Y (X → Y)
+e te₀ fe te₁ X Y n X_conn Y_trunc = ◌≃⟨◌⟩◌ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} Y (𝟙 {𝓤} → Y) (X → Y) (𝟙→ {𝓥, 𝓤} Y fe) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (𝟙 {𝓤} → Y) ((te₀).∥◌∥[◌]' X n → Y) (X → Y) (→cong'' {𝓤, 𝓥, 𝓤} (𝟙 {𝓤}) Y ((te₀).∥◌∥[◌]' X n) fe fe (I {𝓤, 𝓥} te₀ X Y n X_conn Y_trunc)) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((te₀).∥◌∥[◌]' X n → Y) (X → Y) (X → Y) (general-truncations-exist.∥∥ₙ-universal-property {𝓤, 𝓥} te₀ fe te₁ X Y n Y_trunc) (◌■ {𝓤 ⊔ 𝓥} (X → Y))))
+
+-- @generated maps-with-connected-dom-truncated-cod-are-constant
+abbrev pub maps-with-connected-dom-truncated-cod-are-constant {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤}) → (fe : Fun-Ext {𝓤, 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓥} te₀) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (n : ℕ₋₂) → (x : ◌is◌connected {𝓤} te₀ X n) → (x' : ◌is◌truncated {𝓥} Y n) → ◌≃◌ {𝓥, 𝓤 ⊔ 𝓥} Y (X → Y)
+maps-with-connected-dom-truncated-cod-are-constant te₀ fe te₁ X Y n X_conn Y_trunc = e {𝓤, 𝓥} te₀ fe te₁ X Y n X_conn Y_trunc
+
+-- @generated constants-map-from-truncated-type-is-equiv
+abbrev pub constants-map-from-truncated-type-is-equiv {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤}) → (fe : Fun-Ext {𝓤, 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓥} te₀) → (X : ◌̇ {𝓤}) → (n : ℕ₋₂) → (Y : ◌̇ {𝓥}) → (x : ◌is◌connected {𝓤} te₀ X n) → (x' : ◌is◌truncated {𝓥} Y n) → is-equiv {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {Y = X → Y} (consts {𝓤, 𝓥} X Y)
+constants-map-from-truncated-type-is-equiv te₀ fe te₁ X n Y X_conn Y_trunc = (maps-with-connected-dom-truncated-cod-are-constant {𝓤, 𝓥} te₀ fe te₁ X Y n X_conn Y_trunc).pr₂
+
+-- @generated III
+abbrev pub III {𝓤 𝓥 𝓦} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓤, 𝓦}) → (fe₂ : Fun-Ext {𝓥, 𝓥 ⊔ 𝓦}) → (fe₃ : Fun-Ext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (P : Y → ◌̇ {𝓦}) → (P_trunc : (y : Y) → ◌is◌truncated {𝓦} (P y) n) → (f_conn : ◌is◌connected-map {𝓤, 𝓥} te {X = X} {Y = Y} f n) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Π {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x. (y : Y) → ◌＝◌ {𝓥} {X = Y} (f x) y → P y)) (Π {𝓤, 𝓦} {X = X} (λ x. P (f x)))
+III te fe₀ fe₁ fe₂ fe₃ {X = X} {Y = Y} n f P P_trunc f_conn = Π-cong {𝓤, 𝓥 ⊔ 𝓦, 𝓦} fe₀ fe₁ {X = X} (λ x. (y : Y) → ◌＝◌ {𝓥} {X = Y} (f x) y → P y) (λ x. P (f x)) (λ -'. ≃-sym {𝓦, 𝓥 ⊔ 𝓦} (P (f -')) ((y : Y) → ◌＝◌ {𝓥} {X = Y} (f -') y → P y) (Yoneda-equivalence {𝓥, 𝓦} (fe' {𝓥, 𝓥 ⊔ 𝓦} fe₂) (fe' {𝓥, 𝓦} fe₃) {X = Y} (f -') P))
+
+-- @generated II
+abbrev pub II {𝓤 𝓥 𝓦} : (te : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓦}) → (fe₂ : Fun-Ext {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (P : Y → ◌̇ {𝓦}) → (P_trunc : (y : Y) → ◌is◌truncated {𝓦} (P y) n) → (f_conn : ◌is◌connected-map {𝓤, 𝓥} te {X = X} {Y = Y} f n) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Π {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (λ x. Π {𝓤 ⊔ 𝓥, 𝓦} {X = Sigma {𝓤, 𝓥} X (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') x)} (λ x'. P x))) (Π {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (λ x. Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. Pi {𝓥, 𝓦} (◌＝◌ {𝓥} {X = Y} (f x') x) (λ y. P x))))
+II te fe₀ fe₁ fe₂ {X = X} {Y = Y} n f P P_trunc f_conn = Π-cong {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} fe₂ fe₂ {X = Y} (λ x. Π {𝓤 ⊔ 𝓥, 𝓦} {X = Sigma {𝓤, 𝓥} X (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') x)} (λ x'. P x)) (λ x. Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. Pi {𝓥, 𝓦} (◌＝◌ {𝓥} {X = Y} (f x') x) (λ y. P x))) (λ -'. curry-uncurry' {𝓤, 𝓥, 𝓦} fe₀ fe₁ X (λ x. ◌＝◌ {𝓥} {X = Y} (f x) -') (λ x. P -'))
+
+-- @generated I₁
+abbrev pub I₁ {𝓤 𝓥 𝓦} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (fe₀ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓦}) → (fe₁ : Fun-Ext {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₂ : Fun-Ext {𝓥, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (P : Y → ◌̇ {𝓦}) → (P_trunc : (y : Y) → ◌is◌truncated {𝓦} (P y) n) → (f_conn : ◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f n) → ◌≃◌ {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Π {𝓥, 𝓦} {X = Y} P) (Π {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (λ x. fiber {𝓤, 𝓥} {X = X} {Y = Y} f x → P x))
+I₁ te₀ fe₀ fe₁ fe₂ te₁ {X = X} {Y = Y} n f P P_trunc f_conn = Π-cong {𝓥, 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} fe₂ fe₁ {X = Y} P (λ x. fiber {𝓤, 𝓥} {X = X} {Y = Y} f x → P x) (λ -'. maps-with-connected-dom-truncated-cod-are-constant {𝓤 ⊔ 𝓥, 𝓦} te₀ fe₀ te₁ (fiber {𝓤, 𝓥} {X = X} {Y = Y} f -') (P -') n (f_conn -') (P_trunc -'))
+
+-- @generated e₁
+abbrev pub e₁ {𝓤 𝓥 𝓦} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓤, 𝓦}) → (fe₂ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓦}) → (fe₃ : Fun-Ext {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₄ : Fun-Ext {𝓥, 𝓥 ⊔ 𝓦}) → (fe₅ : Fun-Ext {𝓥, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (P : Y → ◌̇ {𝓦}) → (P_trunc : (y : Y) → ◌is◌truncated {𝓦} (P y) n) → (f_conn : ◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f n) → ◌≃◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((y : Y) → P y) ((x : X) → P (f x))
+e₁ te₀ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ te₁ {X = X} {Y = Y} n f P P_trunc f_conn = ◌≃⟨◌⟩◌ {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((y : Y) → P y) (Π {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (λ x. fiber {𝓤, 𝓥} {X = X} {Y = Y} f x → P x)) ((x : X) → P (f x)) (I₁ {𝓤, 𝓥, 𝓦} te₀ fe₂ fe₃ fe₅ te₁ {X = X} {Y = Y} n f P P_trunc f_conn) (◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((y : Y) → fiber {𝓤, 𝓥} {X = X} {Y = Y} f y → P y) (Π {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (λ x. Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. Pi {𝓥, 𝓦} (◌＝◌ {𝓥} {X = Y} (f x') x) (λ y. P x)))) ((x : X) → P (f x)) (II {𝓤, 𝓥, 𝓦} te₀ fe₀ fe₂ fe₃ {X = X} {Y = Y} n f P P_trunc f_conn) (◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((y : Y) → (x : X) → ◌＝◌ {𝓥} {X = Y} (f x) y → P y) ((x : X) → (y : Y) → ◌＝◌ {𝓥} {X = Y} (f x) y → P y) ((x : X) → P (f x)) (Π-flip' {𝓤, 𝓥, 𝓥 ⊔ 𝓦} X Y (λ x x'. ◌＝◌ {𝓥} {X = Y} (f x) x' → P x')) (◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((x : X) → (y : Y) → ◌＝◌ {𝓥} {X = Y} (f x) y → P y) (Π {𝓤, 𝓦} {X = X} (λ x. P (f x))) ((x : X) → P (f x)) (III {𝓤, 𝓥, 𝓦} te₀ fe₀ fe₁ fe₄ fe₅ {X = X} {Y = Y} n f P P_trunc f_conn) (◌■ {𝓤 ⊔ 𝓦} ((x : X) → P (f x))))))
+
+-- @generated dependent-equiv-from-truncated-fam-connected-map
+abbrev pub dependent-equiv-from-truncated-fam-connected-map {𝓤 𝓥 𝓦} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓤, 𝓦}) → (fe₂ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓦}) → (fe₃ : Fun-Ext {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₄ : Fun-Ext {𝓥, 𝓥 ⊔ 𝓦}) → (fe₅ : Fun-Ext {𝓥, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (P : Y → ◌̇ {𝓦}) → (x : (y : Y) → ◌is◌truncated {𝓦} (P y) n) → (x' : ◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f n) → ◌≃◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((y : Y) → P y) ((x'' : X) → P (f x''))
+dependent-equiv-from-truncated-fam-connected-map te₀ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ te₁ {X = X} {Y = Y} n f P P_trunc f_conn = e₁ {𝓤, 𝓥, 𝓦} te₀ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ te₁ {X = X} {Y = Y} n f P P_trunc f_conn
+
+-- @generated dep-precomp-from-truncated-family-is-equiv
+abbrev pub dep-precomp-from-truncated-family-is-equiv {𝓤 𝓥 𝓦} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓤, 𝓦}) → (fe₂ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓦}) → (fe₃ : Fun-Ext {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₄ : Fun-Ext {𝓥, 𝓥 ⊔ 𝓦}) → (fe₅ : Fun-Ext {𝓥, 𝓦}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} te₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (n : ℕ₋₂) → (f : X → Y) → (P : Y → ◌̇ {𝓦}) → (x : (y : Y) → ◌is◌truncated {𝓦} (P y) n) → (x' : ◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f n) → is-equiv {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = Π {𝓥, 𝓦} {X = Y} P} {Y = Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x''. ◌̇ {𝓦}} P f)} (dprecomp {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} P f)
+dep-precomp-from-truncated-family-is-equiv te₀ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ te₁ {X = X} {Y = Y} n f P P_trunc f_conn = (dependent-equiv-from-truncated-fam-connected-map {𝓤, 𝓥, 𝓦} te₀ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ te₁ {X = X} {Y = Y} n f P P_trunc f_conn).pr₂
+
+-- @generated dep-precomp-has-section-if-is-equiv
+abbrev pub dep-precomp-has-section-if-is-equiv {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (P : Y → ◌̇ {𝓦}) → (x : is-equiv {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = Π {𝓥, 𝓦} {X = Y} P} {Y = Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} P f)} (dprecomp {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} P f)) → has-section {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = Π {𝓥, 𝓦} {X = Y} P} {Y = Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} P f)} (dprecomp {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} P f)
+dep-precomp-has-section-if-is-equiv {X = X} {Y = Y} f P = λ r. (r).pr₁
+
+-- @generated inhabited-types-are-−1-connected
+abbrev pub inhabited-types-are-−1-connected {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → (x : ∥◌∥ {𝓤} te₀ X) → ◌is◌connected {𝓤} te₀ X −1
+inhabited-types-are-−1-connected te₀ te₁ X x_anon = pointed-props-are-singletons {𝓤} {X = (te₀).∥◌∥[◌]' X −1} (general-truncations-exist.prop-trunc-to-−1-trunc {𝓤} te₀ (pt₁ {𝓤} te₀) (pt₂ {𝓤, 𝓤} te₀ te₁) X x_anon) (λ x x'. ((te₀).∥∥ₙ-is-truncated X (UF⋅TruncationLevels.succ −2) x x').pr₁)
+
+-- @generated retract-is-connected
+abbrev pub retract-is-connected {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₁ {𝓥}) → (te₂ : general-truncations-exist₂ {𝓤, 𝓥} te₀) → (te₃ : general-truncations-exist₂ {𝓥, 𝓤} te₁) → (te₄ : general-truncations-exist₂ {𝓥, 𝓥} te₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (k : ℕ₋₂) → (x : retract◌of◌ {𝓥, 𝓤} Y X) → (x' : ◌is◌connected {𝓤} te₀ X k) → ◌is◌connected {𝓥} te₁ Y k
+retract-is-connected te₀ te₁ te₂ te₃ te₄ X Y k R X_conn = retract-of-singleton {𝓤, 𝓥} ((te₀).∥◌∥[◌]' X k) ((te₁).∥◌∥[◌]' Y k) (general-truncations-exist.truncation-closed-under-retract {𝓤, 𝓥} te₀ te₁ te₂ te₃ te₄ X Y k R) X_conn
+
+-- @generated surjections-are-−1-connected
+abbrev pub surjections-are-−1-connected {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} te₀) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (f : X → Y) → (x : is-surjection {𝓤, 𝓥} te₀ {X = X} {Y = Y} f) → ◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f −1
+surjections-are-−1-connected te₀ te₁ X Y f f_is_surj y = inhabited-types-are-−1-connected {𝓤 ⊔ 𝓥} te₀ te₁ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) y)) (f_is_surj y)
+
+-- @generated −1-connected-iff-inhabited
+abbrev pub −1-connected-iff-inhabited {𝓤} : (te₀ : general-truncations-exist₁ {𝓤}) → (te₁ : general-truncations-exist₂ {𝓤, 𝓤} te₀) → (X : ◌̇ {𝓤}) → ◌↔◌ {𝓤, 𝓤} (◌is◌connected {𝓤} te₀ X −1) (∥◌∥ {𝓤} te₀ X)
+−1-connected-iff-inhabited te₀ te₁ X = record { pr₁ = −1-connected-types-are-inhabited {𝓤} te₀ te₁ X ; pr₂ = inhabited-types-are-−1-connected {𝓤} te₀ te₁ X }
+
+-- @generated −1-connected-map-iff-surjection
+abbrev pub −1-connected-map-iff-surjection {𝓤 𝓥} : (te₀ : general-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (te₁ : general-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} te₀) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (f : X → Y) → ◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌is◌connected-map {𝓤, 𝓥} te₀ {X = X} {Y = Y} f −1) (is-surjection {𝓤, 𝓥} te₀ {X = X} {Y = Y} f)
+−1-connected-map-iff-surjection te₀ te₁ X Y f = record { pr₁ = −1-connected-maps-are-surjections {𝓤, 𝓥} te₀ te₁ X Y f ; pr₂ = surjections-are-−1-connected {𝓤, 𝓥} te₀ te₁ X Y f }
 

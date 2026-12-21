@@ -3,8 +3,8 @@
 A translation of TypeTopology into AnTT, made mechanically from Agda's
 elaborated syntax by the translator `agda2antt`, and checked by AnTT. It
 holds the modules under `MLTT` and those of `source/TypeTopology`,
-`source/Ordinals`, `source/Groups`, `source/Factorial`, `source/Fin` and
-`source/Various`, with everything they use.
+`source/Ordinals`, `source/Groups`, `source/Factorial`, `source/Fin`,
+`source/Various` and `source/UF`, with everything they use.
 
 ## Contents
 
@@ -44,7 +44,9 @@ holds the modules under `MLTT` and those of `source/TypeTopology`,
 - `translator/` has the changes made to AnTT's translator `agda2antt`
   for this translation, as a patch against the version of AnTT used,
   and `CHANGES.md`, which describes each of them.
-- `docs/` tells how the translation was done: `highlights.md` lists its
+- `docs/` tells how the translation was done: `changes-needed.md` lists
+  in one place every change that was needed, to TypeTopology, to the
+  translator and by hand, `highlights.md` lists the
   important steps, `difficulties-and-decisions.md` the main difficulties
   and the decisions taken, and by whom, `how-it-was-done.md` is the
   account of the work, with
@@ -52,8 +54,8 @@ holds the modules under `MLTT` and those of `source/TypeTopology`,
   which ends with the mistakes made.
 
 The translation of a module includes everything that it uses, so
-`source/` also has parts of `UF`, `Naturals`, `Quotient`, `Groups`,
-`Fin` and other directories: exactly the definitions that the translated modules use,
+`source/` also has parts of `Naturals`, `Quotient`, `Notation` and other
+directories: exactly the definitions that the translated modules use,
 and not those modules whole. The module `Agda.Builtin` holds the types that
 TypeTopology binds to Agda's built-in notions (below).
 
@@ -61,10 +63,11 @@ TypeTopology binds to Agda's built-in notions (below).
 
 Translated from TypeTopology version 949fc5d5, from the modules of
 `MLTT`, of `source/TypeTopology`, `source/Ordinals`, `source/Groups`,
-`source/Factorial`, `source/Fin` and `source/Various` listed in
-`translation/ROOTS`. The first two were complete on 2026-12-20, and the
-next four on 2026-12-21, when `source/Various` was added with all but 64
-of its declarations.
+`source/Factorial`, `source/Fin`, `source/Various` and `source/UF`
+listed in `translation/ROOTS`. The first two were complete on
+2026-12-20, and the next four on 2026-12-21, when `source/Various` was
+added with all but 64 of its declarations and `source/UF` with all but
+15.
 
 | | declared | admitted | refused | holes | blocked |
 |---|---|---|---|---|---|
@@ -75,12 +78,14 @@ of its declarations.
 | the modules of `source/Factorial` | 171 | 171 | 0 | 0 | 0 |
 | the modules of `source/Fin` | 502 | 502 | 0 | 0 | 0 |
 | the modules of `source/Various` | 1,369 | 1,305 | 7 | 1 | 56 |
-| what they use from elsewhere | 4,746 | 4,746 | 0 | 0 | 0 |
+| the modules of `source/UF` | 4,820 | 4,805 | 0 | 1 | 14 |
+| what they use from elsewhere | 2,789 | 2,789 | 0 | 0 | 0 |
 | the built-in types | 5 | 5 | 0 | 0 | 0 |
-| all | 19,579 | 19,515 | 7 | 1 | 56 |
+| all | 22,442 | 22,363 | 7 | 2 | 70 |
 
-`source/` holds the 19,515 declarations that AnTT admits, in 587
-modules. The 64 others belong to two parts of `source/Various`:
+`source/` holds the 22,363 declarations that AnTT admits, in 680
+modules. The 79 others belong to two parts of `source/Various` and one
+of `source/UF`:
 
 - the section on formulas of `Various.RootsOfBooleanFunctions`, 61
   declarations. Its data type `E` is nested: the constructor `𝕗` takes a
@@ -90,7 +95,16 @@ modules. The 64 others belong to two parts of `source/Various`:
 - `global-invariance-under-≃-false` of `Various.LawvereFPT`, with its
   two where-functions. Its hypothesis takes an argument that is itself a
   function of universes, for which AnTT, whose levels are quantified at
-  the head of a signature, has no type.
+  the head of a signature, has no type;
+- `Shulman's-Splitting-Construction` and
+  `retracts-of-small-types-are-small` of `UF.Size`, the second with its
+  13 where-functions. The first is a statement in `𝓤ω` that itself has
+  the hypothesis `Fun-Ext` in `𝓤ω`, and the second takes it as a
+  hypothesis. Rendering it by its instances at fixed levels, as below,
+  would drop its hypothesis `Fun-Ext` and so change the definition.
+  Martin decided on 2026-12-21 to restate it without that hypothesis,
+  since every theorem that uses it assumes `Fun-Ext` itself, and the 15
+  will come with the next stage.
 
 A declaration is refused when AnTT rejects it, it has a hole where the
 translator found nothing to write, and it is blocked when it uses a
@@ -118,7 +132,10 @@ record are translated in the same way: `Definition-2-16`, which names
 becomes `Definition-2-16₂ {𝓤 𝓥}` and `Definition-2-16₃ {𝓤 𝓥 𝓦}`, and
 `set-quotients-from-set-replacement` becomes two definitions, which
 build the fields of the two records over levels that render
-`set-quotients-exist`. Each declaration in `𝓤ω` is rendered by its
+`set-quotients-exist`. A record in `𝓤ω` with a field that is another
+such record, as `Id-Sys` of `UF.IdentitySystems` has the field `sys :
+Has-Id-Sys A a fam`, takes the fields of the inner record in its place:
+`sys-ctr`, `sys-ind` and `sys-ind-β`. Each declaration in `𝓤ω` is rendered by its
 family over levels in this way, and so does not appear under its own
 name.
 
@@ -217,6 +234,18 @@ in a helper on the components. `M-centrality` in `Iterative.Multisets`
 recurses through its where-helper `V`, which matches `refl` on `X ＝ Y`,
 and the repair passes the recursive call to that helper at `φ x`, with
 `X` and `φ` fixed.
+
+For `source/UF` the folder holds six repairs, each of which makes a
+match on `refl` in a helper. `to-＝-is-equiv` in the record module
+`Has-Id-Sys` of `UF.IdentitySystems` and `to-＝ₛ-is-equiv` in
+`UF.SemistrictIdentity` match `refl` in a copattern clause. `𝕋-fiber` in
+`UF.Powerset-MultiUniverse` and the where-function `γ` of
+`pair-fun-is-surjection` in `UF.PairFun` match `refl` inside pairs in
+pattern-matching λs. In the where-function `γ` of
+`Kuratowski-finite-subset-if-in-image-of-κ` in `UF.Powerset-Fin`, and in
+the step `v` of the characterization of equality of type-valued
+preorders in `UF.SIP-Examples`, the match solves an argument by terms
+that come after it, and the helper takes these first.
 
 ## The changes to TypeTopology before translating
 

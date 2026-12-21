@@ -283,6 +283,25 @@ an Apple M6, and there the regeneration was divided: Agda type-checks
 the library once, and several copies of the result are then translated
 at the same time.
 
+### 21 December: `source/UF`
+
+The test runs had long included the closure of UF, and 85 of its 7,835
+declarations were left. Most of them came from two families of records
+in `𝓤ω` that hold other records in `𝓤ω`, the identity systems of
+`UF.IdentitySystems` and `pushouts-exist` of `UF.Pushouts`. A new pass
+of the translator, `inner.rs`, replaces such a field by the fields of
+the inner record, after which `omega.rs` divides the record over levels
+as before. Six proofs that match `refl` where AnTT has no pattern for
+it needed hand repairs. With these, 7,849 of the closure's 7,867
+declarations are admitted, more in number than before because each
+identity system is now given field by field.
+
+Of the 18 others, three are those of `Various.LawvereFPT`, and 15 are in
+`UF.Size`: `Shulman's-Splitting-Construction`, a statement in `𝓤ω` that
+itself has the hypothesis `Fun-Ext`, and
+`retracts-of-small-types-are-small`, which takes it as a hypothesis,
+with its where-functions.
+
 ### The figures
 
 The closure of `source/TypeTopology` with everything it uses, as
@@ -318,15 +337,15 @@ At 10:00 the closure of `Ordinals.index` was complete but for the record
 `source/Groups` names, and the 94 declarations left all lie in
 `source/Groups`, `source/EGroups` and `source/Iterative`.
 
-The library in VibeTopology holds 19,515 declarations in 587 modules,
+The library in VibeTopology holds 22,363 declarations in 680 modules,
 those of the roots and what they use, after pruning and without the
 test runs' scaffolding:
 514 from the MLTT modules, 4,384 from the modules of
 `source/TypeTopology`, 6,250 from the modules of `source/Ordinals`,
 1,638 from those of `source/Groups`, 171 from those of
 `source/Factorial`, 502 from those of `source/Fin`, 1,305 from those of
-`source/Various`, 4,746 that these use from elsewhere, and 5 built-in
-types.
+`source/Various`, 4,805 from those of `source/UF`,
+2,789 that these use from elsewhere, and 5 built-in types.
 
 ### How long it took
 
@@ -357,6 +376,8 @@ record, in GMT.
 | 21 Dec, 17:15 | the library regenerated with the three and installed, 18,212 declarations |
 | 21 Dec, 17:30 | `source/Various` at 3,019 of 3,083, and the work moved to the Mac mini |
 | 21 Dec, 18:35 | the library regenerated with `source/Various` and installed, 19,515 declarations |
+| 21 Dec, 19:15 | the closure of `source/UF` at 7,849 of 7,867 |
+| 21 Dec, 20:05 | the library regenerated with `source/UF` and installed, 22,363 declarations |
 
 So `source/TypeTopology` with everything it uses was translated in 35½
 hours from the first question, of which 8 hours were the pause
@@ -397,7 +418,7 @@ operator `¬◌`.
 
 ### Changes to the translator
 
-The translator grew by about 11,900 lines, to about 50,000, with nine new
+The translator grew by about 12,850 lines, to about 51,000, with ten new
 passes. `translator/CHANGES.md` describes each change with the
 TypeTopology declarations that called for it, in the order in which
 they were made. By theme:
@@ -405,7 +426,8 @@ they were made. By theme:
 - Universes. `omega.rs` renders everything in `𝓤ω` by families over
   levels: hypotheses, type formers, records, records with parameters,
   definitions whose value is a record, names of records, and data types
-  with parameters in `𝓤ω`. `levelfun.rs` copies declarations over a
+  with parameters in `𝓤ω`. `inner.rs` first makes flat the records in
+  `𝓤ω` that hold other such records. `levelfun.rs` copies declarations over a
   function on universes for each function they are applied to.
 - Recursion. Functions that call each other become one mutual block.
   A where-helper's call of the function it belongs to is made in the
@@ -595,23 +617,27 @@ univalence, which refutes axiom K, can be taken as a hypothesis.
 
 ### What it leaves out
 
-Of the modules translated, 64 declarations of `source/Various` are left
-out, with their reasons in `residue/`: the section of
-`Various.RootsOfBooleanFunctions` on formulas, 61 declarations that rest
-on the nested data type `E`, and `global-invariance-under-≃-false` of
-`Various.LawvereFPT` with its two where-functions.
+Of the modules translated, 79 declarations are left out, with their
+reasons in `residue/`: the section of `Various.RootsOfBooleanFunctions`
+on formulas, 61 declarations that rest on the nested data type `E`;
+`global-invariance-under-≃-false` of `Various.LawvereFPT` with its two
+where-functions; and `Shulman's-Splitting-Construction` of `UF.Size`
+with `retracts-of-small-types-are-small`, which takes it as a
+hypothesis, and the 13 where-functions of the latter.
 
 The modules outside `MLTT` and the directories translated, namely
 `source/TypeTopology`, `source/Ordinals`, `source/Groups`,
-`source/Factorial`, `source/Fin` and `source/Various`, are present only
-in part, with the definitions that these use. Of the rest, the closure
-of UF has 7,750 of 7,835 declarations admitted in the test runs. The
-other directories of TypeTopology are still to be tried.
+`source/Factorial`, `source/Fin`, `source/Various` and `source/UF`, are
+present only in part, with the definitions that these use. The other
+directories of TypeTopology are still to be tried.
 
 ## What comes next
 
-The next stage is the rest of UF, where 85 declarations of the closure
-remain, and after it the other directories of TypeTopology. The formulas
+The next stage is `source/InjectiveTypes` with the directories that it
+rests on, and after it the other directories of TypeTopology. Several
+of its theorems assume Shulman's splitting construction, which Martin
+decided to restate for this without its own hypothesis `Fun-Ext`, which
+every theorem that uses the construction assumes. The formulas
 of `Various.RootsOfBooleanFunctions` would come with a translation of
 nested data types into mutually defined ones.
 

@@ -51,3 +51,7 @@ retract-covariance fe X Y Y' = retract-variance {𝓤, 𝓥, 𝓤, 𝓦} X Y X Y
 abbrev pub retract-contravariance {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (X' : ◌̇ {𝓦}) → (x : funext {𝓤, 𝓥}) → (x' : retract◌of◌ {𝓤, 𝓦} X X') → retract◌of◌ {𝓤 ⊔ 𝓥, 𝓥 ⊔ 𝓦} (X → Y) (X' → Y)
 retract-contravariance X Y X' fe rx = retract-variance {𝓤, 𝓥, 𝓦, 𝓥} X Y X' Y fe rx record { pr₁ = λ x. x ; pr₂ = record { pr₁ = λ x. x ; pr₂ = λ x. refl {x = x} } }
 
+-- @generated codomain-is-retract-of-function-space-with-pointed-domain
+abbrev pub codomain-is-retract-of-function-space-with-pointed-domain {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : X) → retract◌of◌ {𝓥, 𝓤 ⊔ 𝓥} Y (X → Y)
+codomain-is-retract-of-function-space-with-pointed-domain {X = X} Y x = record { pr₁ = λ f. f x ; pr₂ = record { pr₁ = λ y x'. y ; pr₂ = λ y. refl {x = y} } }
+

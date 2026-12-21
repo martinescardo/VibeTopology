@@ -5,14 +5,16 @@ use VibeTopology.Agda.Builtin.Nat as Agda⋅Builtin⋅Nat
 from VibeTopology.Agda.Builtin.Nat use zero, ℕ
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.CanonicalMap use Canonical-Map
 from VibeTopology.Notation.Decimal use Decimal, No-Constraint, make-decimal-with-no-constraint, really-no-constraint
 from VibeTopology.Notation.Order use Order
+from VibeTopology.UF.Equiv use qinvs-are-equivs, ◌≃◌
 
 -- @generated ℕ₋₂
 pub data ℕ₋₂ : Type 0 where
@@ -99,4 +101,35 @@ canonical-map-ℕ₋₂-to-ℕ = record { ι = self-ι }
   where
   self-ι : ℕ₋₂ → ℕ
   self-ι = ℕ₋₂-to-ℕ'
+
+-- @generated ℕ-to-ℕ₋₂₁
+abbrev pub ℕ-to-ℕ₋₂₁ : (x : ℕ) → ℕ₋₂
+ℕ-to-ℕ₋₂₁ zero = −2
+ℕ-to-ℕ₋₂₁ (Agda⋅Builtin⋅Nat.succ x) = succ (ℕ-to-ℕ₋₂₁ x)
+
+-- @generated canonical-map-ℕ-to-ℕ₋₂
+abbrev pub canonical-map-ℕ-to-ℕ₋₂ : Canonical-Map {0, 0} ℕ ℕ₋₂
+canonical-map-ℕ-to-ℕ₋₂ = record { ι = self-ι }
+  where
+  self-ι : ℕ → ℕ₋₂
+  self-ι = ℕ-to-ℕ₋₂₁
+
+-- @generated ℕ₋₂-to-ℕ
+abbrev pub ℕ₋₂-to-ℕ : (x : ℕ₋₂) → ℕ
+ℕ₋₂-to-ℕ −2 = (make-decimal-with-no-constraint {0} {A = ℕ} (λ n x. n)).fromℕ zero really-no-constraint
+ℕ₋₂-to-ℕ (succ x) = Agda⋅Builtin⋅Nat.succ (ℕ₋₂-to-ℕ x)
+
+-- @generated G
+abbrev pub G : ◌∼◌ {0, 0} ℕ (λ x. ℕ) (◌∘◌ {0, 0, 0} {X = ℕ} {Y = ℕ₋₂} {Z = λ x. ℕ} ℕ₋₂-to-ℕ ℕ-to-ℕ₋₂₁) (id {0} {X = ℕ})
+G zero = refl {x = ◌∘◌ {0, 0, 0} {X = ℕ} {Y = ℕ₋₂} {Z = λ x. ℕ} ℕ₋₂-to-ℕ ℕ-to-ℕ₋₂₁ zero}
+G (Agda⋅Builtin⋅Nat.succ x) = ap {0, 0} {X = ℕ} {Y = ℕ} Agda⋅Builtin⋅Nat.succ {x = ℕ₋₂-to-ℕ (ℕ-to-ℕ₋₂₁ x)} {x' = x} (G x)
+
+-- @generated H
+abbrev pub H : ◌∼◌ {0, 0} ℕ₋₂ (λ x. ℕ₋₂) (◌∘◌ {0, 0, 0} {X = ℕ₋₂} {Y = ℕ} {Z = λ x. ℕ₋₂} ℕ-to-ℕ₋₂₁ ℕ₋₂-to-ℕ) (id {0} {X = ℕ₋₂})
+H −2 = refl {x = ◌∘◌ {0, 0, 0} {X = ℕ₋₂} {Y = ℕ} {Z = λ x. ℕ₋₂} ℕ-to-ℕ₋₂₁ ℕ₋₂-to-ℕ −2}
+H (succ x) = ap {0, 0} {X = ℕ₋₂} {Y = ℕ₋₂} succ {x = ℕ-to-ℕ₋₂₁ (ℕ₋₂-to-ℕ x)} {x' = x} (H x)
+
+-- @generated ℕ₋₂-ℕ-equivalence
+abbrev pub ℕ₋₂-ℕ-equivalence : ◌≃◌ {0, 0} ℕ₋₂ ℕ
+ℕ₋₂-ℕ-equivalence = record { pr₁ = ℕ₋₂-to-ℕ ; pr₂ = qinvs-are-equivs {0, 0} {X = ℕ₋₂} {Y = ℕ} ℕ₋₂-to-ℕ record { pr₁ = ℕ-to-ℕ₋₂₁ ; pr₂ = record { pr₁ = H ; pr₂ = G } } }
 

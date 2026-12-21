@@ -4,20 +4,25 @@
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Negation use ¬◌
 from VibeTopology.MLTT.Pi use Π
+from VibeTopology.MLTT.Plus-Type use ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚, 𝟚-cases
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use fiber
+from VibeTopology.Notation.General use fiber, ◌↔◌
 from VibeTopology.UF.Base use to-Σ-＝
 from VibeTopology.UF.Embeddings use is-embedding
+from VibeTopology.UF.Equiv use logically-equivalent-props-are-equivalent, ◌≃◌, ◌≃⟨◌⟩◌, ◌■, ◌●◌
+from VibeTopology.UF.EquivalenceExamples use +-cong, alternative-+, ＝-flip
 from VibeTopology.UF.FunExt use funext
 from VibeTopology.UF.Hedberg use Id-collapsibles-are-sets, wconstant
+from VibeTopology.UF.Lower-FunExt use lower-funext
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Subsingletons use is-prop, propext, Σ-is-prop
-from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
-from VibeTopology.UF.SubtypeClassifier use holds-is-prop, Ω, Ω-extensionality, ⊤, ⊥, ⊥-is-not-⊤, ◌holds
+from VibeTopology.UF.Subsingletons use is-prop, propext, ×-is-prop, Σ-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use negations-are-props, Π-is-prop
+from VibeTopology.UF.SubtypeClassifier use equal-⊤-gives-holds, equal-⊥-gives-fails, fails-gives-equal-⊥, holds-gives-equal-⊤, holds-is-prop, to-Ω-＝, Ω, Ω-extensionality, ⊤, ⊥, ⊥-is-not-⊤, ◌holds
 
 -- @generated a
 abbrev pub a {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (x : Ω {𝓤}) → (y : Ω {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (e : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p q) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌holds {𝓤} p) (◌holds {𝓤} q)
@@ -77,4 +82,31 @@ abbrev pub 𝟚-to-Ω-is-embedding-split {𝓤} : (fe : funext {𝓤, 𝓤}) →
 -- @generated 𝟚-to-Ω-is-embedding
 abbrev pub 𝟚-to-Ω-is-embedding {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → is-embedding {0, 𝓤 + 1} {X = 𝟚} {Y = Ω {𝓤}} (𝟚-to-Ω {𝓤})
 𝟚-to-Ω-is-embedding fe pe y x y' = 𝟚-to-Ω-is-embedding-split {𝓤} fe pe y (x).pr₁ (x).pr₂ (y').pr₁ (y').pr₂
+
+-- @generated equal-⊤-≃
+abbrev pub equal-⊤-≃ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (p : Ω {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})) (◌holds {𝓤} p)
+equal-⊤-≃ pe fe p = logically-equivalent-props-are-equivalent {𝓤 + 1, 𝓤} {P = ◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} p (⊤ {𝓤})} {Q = ◌holds {𝓤} p} (Ω-is-set {𝓤} fe pe p (⊤ {𝓤})) (holds-is-prop {𝓤} p) (equal-⊤-gives-holds {𝓤} p) (holds-gives-equal-⊤ {𝓤} pe fe p)
+
+-- @generated equal-⊥-≃
+abbrev pub equal-⊥-≃ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (p : Ω {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊥ {𝓤})) (¬◌ {𝓤} (◌holds {𝓤} p))
+equal-⊥-≃ pe fe p = logically-equivalent-props-are-equivalent {𝓤 + 1, 𝓤} {P = ◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} p (⊥ {𝓤})} {Q = ¬◌ {𝓤} (◌holds {𝓤} p)} (Ω-is-set {𝓤} fe pe p (⊥ {𝓤})) (negations-are-props {𝓤} (lower-funext {𝓤, 0, 𝓤, 𝓤} fe) (◌holds {𝓤} p)) (equal-⊥-gives-fails {𝓤} p) (fails-gives-equal-⊥ {𝓤} pe fe p)
+
+-- @generated Ω-extensionality-≃
+abbrev Ω-extensionality-≃-λ₀ {𝓤} : (p : Ω {𝓤}) → (q : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} p q → ◌×'◌ {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} (λ x'. ◌holds {𝓤} q)) (Π {𝓤, 𝓤} {X = ◌holds {𝓤} q} (λ x'. ◌holds {𝓤} p))
+Ω-extensionality-≃-λ₀ p q (refl {x = p'}) = record { pr₁ = λ x'. x' ; pr₂ = λ x'. x' }
+
+abbrev pub Ω-extensionality-≃ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → ◌≃◌ {𝓤, 𝓤 + 1} (◌↔◌ {𝓤, 𝓤} (◌holds {𝓤} p) (◌holds {𝓤} q)) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p q)
+Ω-extensionality-≃ pe fe p q = logically-equivalent-props-are-equivalent {𝓤, 𝓤 + 1} {P = ◌×'◌ {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} (λ x. ◌holds {𝓤} q)) (Π {𝓤, 𝓤} {X = ◌holds {𝓤} q} (λ x. ◌holds {𝓤} p))} {Q = ◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} p q} (×-is-prop {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} (λ x. ◌holds {𝓤} q)) (Π {𝓤, 𝓤} {X = ◌holds {𝓤} q} (λ x. ◌holds {𝓤} p)) (Π-is-prop {𝓤, 𝓤} fe {X = ◌holds {𝓤} p} (λ x. ◌holds {𝓤} q) (λ x. holds-is-prop {𝓤} q)) (Π-is-prop {𝓤, 𝓤} fe {X = ◌holds {𝓤} q} (λ x. ◌holds {𝓤} p) (λ x. holds-is-prop {𝓤} p))) (Ω-is-set {𝓤} fe pe p q) (λ patternInTele0. to-Ω-＝ {𝓤} fe {P = ◌holds {𝓤} p} {Q = ◌holds {𝓤} q} (p).pr₂ (q).pr₂ (pe (◌holds {𝓤} p) (◌holds {𝓤} q) (holds-is-prop {𝓤} p) (holds-is-prop {𝓤} q) (patternInTele0).pr₁ (patternInTele0).pr₂)) (Ω-extensionality-≃-λ₀ {𝓤} p q)
+
+-- @generated I₁
+abbrev pub I₁ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊥ {𝓤}) p) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊤ {𝓤}) p)) (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p))
+I₁ fe pe p = let r = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊥ {𝓤}) p in let r' = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊤ {𝓤}) p in +-cong {𝓤 + 1, 𝓤 + 1, 𝓤, 𝓤} r r' (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p) (◌●◌ {𝓤 + 1, 𝓤 + 1, 𝓤} r (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊥ {𝓤})) (¬◌ {𝓤} (◌holds {𝓤} p)) (＝-flip {𝓤 + 1} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})) (⊥ {𝓤}) p) (equal-⊥-≃ {𝓤} pe fe p)) (◌●◌ {𝓤 + 1, 𝓤 + 1, 𝓤} r' (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})) (◌holds {𝓤} p) (＝-flip {𝓤 + 1} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})) (⊤ {𝓤}) p) (equal-⊤-≃ {𝓤} pe fe p))
+
+-- @generated I₀
+abbrev pub I₀ {𝓤 𝓤₁} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (A' : 𝟚 → ◌̇ {𝓤₁}) → ◌≃◌ {𝓤₁, 𝓤₁} (Sigma {0, 𝓤₁} 𝟚 A') (◌+◌ {𝓤₁, 𝓤₁} (A' ₀) (A' ₁))
+I₀ fe pe p A' = alternative-+ {𝓤₁} A'
+
+-- @generated 𝟚-to-Ω-fiber
+abbrev pub 𝟚-to-Ω-fiber {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (fiber {0, 𝓤 + 1} {X = 𝟚} {Y = Ω {𝓤}} (𝟚-to-Ω {𝓤}) p) (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p))
+𝟚-to-Ω-fiber fe pe p = ◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤} (Sigma {0, 𝓤 + 1} 𝟚 (λ n. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (𝟚-to-Ω {𝓤} n) p)) (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (𝟚-to-Ω {𝓤} ₀) p) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (𝟚-to-Ω {𝓤} ₁) p)) (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p)) (I₀ {𝓤, 𝓤 + 1} fe pe p (λ n. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (𝟚-to-Ω {𝓤} n) p)) (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤, 𝓤} (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊥ {𝓤}) p) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊤ {𝓤}) p)) (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p)) (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p)) (I₁ {𝓤} fe pe p) (◌■ {𝓤} (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p))))
 

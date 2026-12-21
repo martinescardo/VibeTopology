@@ -2,40 +2,42 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
-from VibeTopology.MLTT.Sigma use Sigma
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use ◌↔◌
 from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.Powerset-MultiUniverse use ◌∈◌
-from VibeTopology.UF.Size use Propositional-Resizing, from-resize, resize-is-prop
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+use VibeTopology.UF.PropTrunc.PropositionalTruncation
+from VibeTopology.UF.Size use Propositional-Resizing, from-resize, resize-is-prop, resizing-truncation₁, resizing-truncation₂
 from VibeTopology.UF.Subsingletons use is-prop
 from VibeTopology.UF.Subsingletons-FunExt use Π₂-is-prop
 from VibeTopology.UF.SubtypeClassifier use holds-is-prop, Ω, ◌holds
 
--- @generated β
-abbrev pub β {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → ◌̇ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}
-β {X = X} 𝓐 x = (A : X → Ω {𝓥}) → ◌holds {𝓦} (𝓐 A) → ◌holds {𝓥} (A x)
+-- @generated β₁
+abbrev pub β₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → ◌̇ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}
+β₁ {X = X} 𝓐 x = (A : X → Ω {𝓥}) → ◌holds {𝓦} (𝓐 A) → ◌holds {𝓥} (A x)
 
--- @generated i
-abbrev pub i {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → is-prop {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} (β {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x)
-i fe₀ fe₁ {X = X} 𝓐 x = Π₂-is-prop {𝓤 ⊔ (𝓥 + 1), 𝓦, 𝓥} fe₀ fe₁ {X = X → MLTT⋅Sigma-Type.Σ {𝓥 + 1, 𝓥} {X = Type 𝓥} (λ X'. (x'' : X') → (y : X') → ◌＝◌ {𝓥} {X = X'} x'' y)} {Y = λ x'. ◌holds {𝓦} (𝓐 x')} (λ x' x''. ◌∈◌ {𝓤, 𝓥} {X = X} x x') (λ A x'. holds-is-prop {𝓥} (A x))
+-- @generated i₁
+abbrev pub i₁ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → is-prop {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} (β₁ {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x)
+i₁ fe₀ fe₁ {X = X} 𝓐 x = Π₂-is-prop {𝓤 ⊔ (𝓥 + 1), 𝓦, 𝓥} fe₀ fe₁ {X = X → MLTT⋅Sigma-Type.Σ {𝓥 + 1, 𝓥} {X = Type 𝓥} (λ X'. (x'' : X') → (y : X') → ◌＝◌ {𝓥} {X = X'} x'' y)} {Y = λ x'. ◌holds {𝓦} (𝓐 x')} (λ x' x''. ◌∈◌ {𝓤, 𝓥} {X = X} x x') (λ A x'. holds-is-prop {𝓥} (A x))
 
--- @generated B
-abbrev pub B {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → Ω {𝓥}
-B fe₀ fe₁ ρ {X = X} 𝓐 x = record { pr₁ = (ρ (β {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x)).pr₁ ; pr₂ = resize-is-prop {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥} ρ (β {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x) }
+-- @generated B₁
+abbrev pub B₁ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → Ω {𝓥}
+B₁ fe₀ fe₁ ρ {X = X} 𝓐 x = record { pr₁ = (ρ (β₁ {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x)).pr₁ ; pr₂ = resize-is-prop {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥} ρ (β₁ {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x) }
 
--- @generated rl
-abbrev pub rl {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : (A : X → Ω {𝓥}) → ◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐 → ◌∈◌ {𝓤, 𝓥} {X = X} x A) → ◌∈◌ {𝓤, 𝓥} {X = X} x (B {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐)
-rl fe₀ fe₁ ρ {X = X} 𝓐 x = (ρ (β {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x)).pr₂.pr₂.pr₁.pr₁
+-- @generated rl₁
+abbrev pub rl₁ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : (A : X → Ω {𝓥}) → ◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐 → ◌∈◌ {𝓤, 𝓥} {X = X} x A) → ◌∈◌ {𝓤, 𝓥} {X = X} x (B₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐)
+rl₁ fe₀ fe₁ ρ {X = X} 𝓐 x = (ρ (β₁ {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x)).pr₂.pr₂.pr₁.pr₁
 
--- @generated lr
-abbrev pub lr {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : ◌∈◌ {𝓤, 𝓥} {X = X} x (B {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐)) → (A : X → Ω {𝓥}) → (x'' : ◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) → ◌∈◌ {𝓤, 𝓥} {X = X} x A
-lr fe₀ fe₁ ρ {X = X} 𝓐 x = from-resize {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥} ρ (β {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x)
+-- @generated lr₁
+abbrev pub lr₁ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : ◌∈◌ {𝓤, 𝓥} {X = X} x (B₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐)) → (A : X → Ω {𝓥}) → (x'' : ◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) → ◌∈◌ {𝓤, 𝓥} {X = X} x A
+lr₁ fe₀ fe₁ ρ {X = X} 𝓐 x = from-resize {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥} ρ (β₁ {𝓤, 𝓥, 𝓦} {X = X} 𝓐 x) (i₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} 𝓐 x)
 
 -- @generated closure-under-intersections
 abbrev pub closure-under-intersections {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → Sigma {𝓤 ⊔ (𝓥 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} (X → Ω {𝓥}) (λ B'. (x : X) → ◌↔◌ {𝓥, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} (◌∈◌ {𝓤, 𝓥} {X = X} x B') ((A : X → Ω {𝓥}) → ◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐 → ◌∈◌ {𝓤, 𝓥} {X = X} x A))
-closure-under-intersections fe₀ fe₁ ρ {X = X} 𝓐 = record { pr₁ = B {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐 ; pr₂ = λ x. record { pr₁ = lr {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐 x ; pr₂ = rl {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐 x } }
+closure-under-intersections fe₀ fe₁ ρ {X = X} 𝓐 = record { pr₁ = B₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐 ; pr₂ = λ x. record { pr₁ = lr₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐 x ; pr₂ = rl₁ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐 x } }
 
 -- @generated ⋂
 abbrev pub ⋂ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (x : (X → Ω {𝓥}) → Ω {𝓦}) → (x' : X) → Ω {𝓥}
@@ -48,4 +50,52 @@ to-⋂ fe₀ fe₁ ρ {X = X} 𝓐 x = ((closure-under-intersections {𝓤, 𝓥
 -- @generated from-⋂
 abbrev pub from-⋂ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : ◌∈◌ {𝓤, 𝓥} {X = X} x (⋂ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐)) → (A : X → Ω {𝓥}) → (x'' : ◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) → ◌∈◌ {𝓤, 𝓥} {X = X} x A
 from-⋂ fe₀ fe₁ ρ {X = X} 𝓐 x = ((closure-under-intersections {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐).pr₂ x).pr₁
+
+-- @generated pt₁
+abbrev pub pt₁ {𝓤} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (ρ : Propositional-Resizing {𝓤 + 1, 𝓤}) → propositional-truncations-exist₁ {𝓤}
+pt₁ fe₀ fe₁ ρ = resizing-truncation₁ {𝓤} fe₀ fe₁ ρ
+
+-- @generated β
+abbrev pub β {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → ◌̇ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}
+β fe₀ fe₁ ρ {X = X} 𝓐 x = PropositionalTruncation.Exists {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} (pt₁ {(𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓥 ⊔ 𝓦)} fe₀ fe₁ ρ) (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌holds {𝓦} (𝓐 A)) (◌holds {𝓥} (A x)))
+
+-- @generated i
+abbrev pub i {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → is-prop {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} (β {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} 𝓐 x)
+i fe₀ fe₁ ρ {X = X} 𝓐 x = PropositionalTruncation.∃-is-prop {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} (pt₁ {(𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓥 ⊔ 𝓦)} fe₀ fe₁ ρ) (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌holds {𝓦} (𝓐 A)) (◌holds {𝓥} (A x)))
+
+-- @generated B
+abbrev pub B {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → Ω {𝓥}
+B fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x = record { pr₁ = (ρ₀ (β {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x)).pr₁ ; pr₂ = resize-is-prop {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥} ρ₀ (β {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x) }
+
+-- @generated Exists
+abbrev pub Exists {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₁ : Fun-Ext {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (ρ : Propositional-Resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+Exists fe₀ fe₁ ρ = PropositionalTruncation.Exists {𝓤, 𝓥} (pt₁ {𝓤 ⊔ 𝓥} fe₀ fe₁ ρ)
+
+-- @generated rl
+abbrev pub rl {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : Exists {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} fe₀ fe₁ ρ₁ (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) (◌∈◌ {𝓤, 𝓥} {X = X} x A))) → ◌∈◌ {𝓤, 𝓥} {X = X} x (B {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐)
+rl fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x = (ρ₀ (β {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x)).pr₂.pr₂.pr₁.pr₁
+
+-- @generated lr
+abbrev pub lr {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : ◌∈◌ {𝓤, 𝓥} {X = X} x (B {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐)) → Exists {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} fe₀ fe₁ ρ₁ (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) (◌∈◌ {𝓤, 𝓥} {X = X} x A))
+lr fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x = from-resize {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥} ρ₀ (β {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x) (i {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₁ {X = X} 𝓐 x)
+
+-- @generated closure-under-unions
+abbrev pub closure-under-unions {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → Sigma {𝓤 ⊔ (𝓥 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} (X → Ω {𝓥}) (λ B'. (x : X) → ◌↔◌ {𝓥, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} (◌∈◌ {𝓤, 𝓥} {X = X} x B') (Exists {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} fe₀ fe₁ ρ₁ (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) (◌∈◌ {𝓤, 𝓥} {X = X} x A))))
+closure-under-unions fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 = record { pr₁ = B {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 ; pr₂ = λ x. record { pr₁ = lr {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x ; pr₂ = rl {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x } }
+
+-- @generated pt₂
+abbrev pub pt₂ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (ρ₀ : Propositional-Resizing {𝓤 + 1, 𝓤}) → (ρ₁ : Propositional-Resizing {𝓥, 𝓤}) → propositional-truncations-exist₂ {𝓤, 𝓥} (pt₁ {𝓤} fe₀ fe₁ ρ₀)
+pt₂ fe₀ fe₁ ρ₀ ρ₁ = resizing-truncation₂ {𝓤, 𝓥} fe₀ fe₁ ρ₀ ρ₁
+
+-- @generated ⋃
+abbrev pub ⋃ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (x : (X → Ω {𝓥}) → Ω {𝓦}) → (x' : X) → Ω {𝓥}
+⋃ fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 = (closure-under-unions {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐).pr₁
+
+-- @generated from-⋃
+abbrev pub from-⋃ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : ◌∈◌ {𝓤, 𝓥} {X = X} x (⋃ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐)) → Exists {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} fe₀ fe₁ ρ₁ (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) (◌∈◌ {𝓤, 𝓥} {X = X} x A))
+from-⋃ fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x = ((closure-under-unions {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐).pr₂ x).pr₁
+
+-- @generated to-⋃
+abbrev pub to-⋃ {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : Exists {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} fe₀ fe₁ ρ₁ (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) (◌∈◌ {𝓤, 𝓥} {X = X} x A))) → ◌∈◌ {𝓤, 𝓥} {X = X} x (⋃ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐)
+to-⋃ fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x = ((closure-under-unions {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐).pr₂ x).pr₂
 

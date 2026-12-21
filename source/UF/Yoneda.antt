@@ -7,145 +7,148 @@ from VibeTopology.MLTT.Pi use Pi, Π
 from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.UF.Base use Nat, cancel-left, from-Σ-＝, happly', to-Σ-＝, ΠΣ-distr
-from VibeTopology.UF.Equiv use is-equiv, is-fiberwise-equiv, ≃-refl, ◌≃◌
-from VibeTopology.UF.EquivalenceExamples use ΠΣ-distr-≃
-from VibeTopology.UF.FunExt use funext
-from VibeTopology.UF.Retracts use has-section, has-section-closed-under-∼', is-section, retract-of-singleton
-from VibeTopology.UF.Subsingletons use existsUnique, is-central, is-singleton, singleton-types-are-singletons, singletons-are-props, ∃!
+from VibeTopology.Notation.General use left-cancellable, ◌↔◌
+from VibeTopology.UF.Base use Nat, NatΣ, cancel-left, from-Σ-＝, happly', to-Σ-＝, ΠΣ-distr
+from VibeTopology.UF.Equiv use equivs-are-vv-equivs, idtoeq, idtofun, is-equiv, is-fiberwise-equiv, is-vv-equiv, maps-of-singletons-are-equivs, qinvs-are-equivs, vv-equivs-are-equivs, ≃-gives-▷, ≃-refl, ◌≃◌
+from VibeTopology.UF.Equiv-FunExt use retractions-have-at-most-one-section, sections-have-at-most-one-retraction
+from VibeTopology.UF.EquivalenceExamples use NatΣ-equiv-gives-fiberwise-equiv, ΠΣ-distr-≃, Σ-cong
+from VibeTopology.UF.FunExt use FunExt, dfunext, funext
+from VibeTopology.UF.Retracts use has-section, has-section-closed-under-∼, has-section-closed-under-∼', is-section, retract-of-singleton, retraction, retraction-has-section, ◌◁◌
+from VibeTopology.UF.Subsingletons use existsUnique, is-central, is-prop, is-singleton, pointed-props-are-singletons, singleton-type, singleton-types-are-singletons, singletons-are-props, ∃!
+from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
 from VibeTopology.UF.Univalence use is-univalent
 
 -- @generated yoneda-nat
 abbrev pub yoneda-nat {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (x' : A' x) → Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'
-yoneda-nat {X = X} x A' a y p = transport {𝓤, 𝓥} {X = X} A' {x = x} {y = y} p a
+yoneda-nat {X = X} x A' a y p' = transport {𝓤, 𝓥} {X = X} A' {x = x} {y = y} p' a
 
 -- @generated is-universal-element-of
 abbrev pub is-universal-element-of {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A') → ◌̇ {𝓤 ⊔ 𝓥}
-is-universal-element-of {X = X} A' r' = (y : X) → (b : A' y) → Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (r').pr₁ y) (λ p. ◌＝◌ {𝓥} {X = A' y} (yoneda-nat {𝓤, 𝓥} {X = X} (r').pr₁ A' (r').pr₂ y p) b)
+is-universal-element-of {X = X} A' r'' = (y : X) → (b : A' y) → Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (r'').pr₁ y) (λ p'. ◌＝◌ {𝓥} {X = A' y} (yoneda-nat {𝓤, 𝓥} {X = X} (r'').pr₁ A' (r'').pr₂ y p') b)
 
 -- @generated central-point-is-universal
 abbrev pub central-point-is-universal {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A') → (x : is-central {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A') σ) → is-universal-element-of {𝓤, 𝓥} {X = X} A' σ
-central-point-is-universal {X = X} A' r' φ = λ y b. from-Σ-＝ {𝓤, 𝓥} {X = X} {Y = A'} {σ = record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ }} {τ = record { pr₁ = y ; pr₂ = b }} (φ record { pr₁ = y ; pr₂ = b })
+central-point-is-universal {X = X} A' r'' φ = λ y b. from-Σ-＝ {𝓤, 𝓥} {X = X} {Y = A'} {σ = record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂ }} {τ = record { pr₁ = y ; pr₂ = b }} (φ record { pr₁ = y ; pr₂ = b })
 
 -- @generated universality-section
 abbrev pub universality-section {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (a : A' x) → (x' : is-universal-element-of {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = a }) → (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (yoneda-nat {𝓤, 𝓥} {X = X} x A' a y)
 universality-section {X = X} A' x a u' y = record { pr₁ = λ b. (u' y b).pr₁ ; pr₂ = λ b. (u' y b).pr₂ }
 
 -- @generated e
-abbrev pub e {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)) → (y : X) → (x' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = X} x y
-e {X = X} A' x η' hs y p = (hs y).pr₁ (η' y p)
+abbrev pub e {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → (x' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = X} x y
+e {X = X} A' x η'' hs y p' = (hs y).pr₁ (η'' y p')
 
 -- @generated idemp
-abbrev pub idemp {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)) → (y : X) → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e {𝓤, 𝓥} {X = X} A' x η' hs y (e {𝓤, 𝓥} {X = X} A' x η' hs y p)) (e {𝓤, 𝓥} {X = X} A' x η' hs y p)
-idemp {X = X} A' x η' hs y p = ap {𝓥, 𝓤} {X = A' y} {Y = ◌＝◌ {𝓤} {X = X} x y} (hs y).pr₁ {x = η' y (e {𝓤, 𝓥} {X = X} A' x η' hs y p)} {x' = η' y p} ((hs y).pr₂ (η' y p))
+abbrev pub idemp {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e {𝓤, 𝓥} {X = X} A' x η'' hs y (e {𝓤, 𝓥} {X = X} A' x η'' hs y p')) (e {𝓤, 𝓥} {X = X} A' x η'' hs y p')
+idemp {X = X} A' x η'' hs y p' = ap {𝓥, 𝓤} {X = A' y} {Y = ◌＝◌ {𝓤} {X = X} x y} (hs y).pr₁ {x = η'' y (e {𝓤, 𝓥} {X = X} A' x η'' hs y p')} {x' = η'' y p'} ((hs y).pr₂ (η'' y p'))
 
 -- @generated yoneda-elem
 abbrev pub yoneda-elem {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (x' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → A' x
-yoneda-elem {X = X} x A' η' = η' x (refl {x = x})
+yoneda-elem {X = X} x A' η'' = η'' x (refl {x = x})
 
 -- @generated ◌≈◌
 abbrev pub ◌≈◌ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : X) → (A' : X → ◌̇ {𝓥}) → (x' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → ◌̇ {𝓤 ⊔ 𝓥}
-◌≈◌ X x A' η' θ = (y : X) → ◌∼◌ {𝓤, 𝓥} (Id {𝓤} {X = X} x y) (λ x'. A' y) (η' y) (θ y)
+◌≈◌ X x A' η'' θ' = (y : X) → ◌∼◌ {𝓤, 𝓥} (Id {𝓤} {X = X} x y) (λ x'. A' y) (η'' y) (θ' y)
 
 -- @generated yoneda-lemma
-abbrev pub yoneda-lemma {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → ◌≈◌ {𝓤, 𝓥} X x A' (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η')) η'
-yoneda-lemma {X = X} x A' η' _ refl = refl {x = yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η') x (refl {x = x})}
+abbrev pub yoneda-lemma {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → ◌≈◌ {𝓤, 𝓥} X x A' (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'')) η''
+yoneda-lemma {X = X} x A' η'' _ refl = refl {x = yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') x (refl {x = x})}
 
 -- @generated Hedberg-lemma
-abbrev pub Hedberg-lemma {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (η' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} x y) → (y : X) → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (η' x (refl {x = x})) p) (η' y p)
+abbrev pub Hedberg-lemma {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (η'' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} x y) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (η'' x (refl {x = x})) p') (η'' y p')
 Hedberg-lemma {X = X} x = yoneda-lemma {𝓤, 𝓤} {X = X} x (Id {𝓤} {X = X} x)
 
 -- @generated idemp-is-id
-abbrev pub idemp-is-id {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → (e' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} x y) → (y : X) → (p : ◌＝◌ {𝓤} {X = X} x y) → (x' : ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y (e' y p)) (e' y p)) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y p) p
-idemp-is-id {X = X} {x = x} e' y p idemp' = let r' = ◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (e' x (refl {x = x})) p in cancel-left {𝓤} {X = X} {x = x} {y = x} {z = y} (e' x (refl {x = x})) {q = e' y p} {r = p} (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (e' x (refl {x = x})) (e' y p)) {y = e' y (e' y p)} {z = r'} (Hedberg-lemma {𝓤} {X = X} x e' y (e' y p)) (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y (e' y p)) {y = e' y p} {z = r'} idemp' (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y p) {y = r'} {z = r'} (◌⁻¹ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} {x = r'} {y = e' y p} (Hedberg-lemma {𝓤} {X = X} x e' y p)) (refl {x = r'}))))
+abbrev pub idemp-is-id {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → (e' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} x y) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → (x' : ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y (e' y p')) (e' y p')) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y p') p'
+idemp-is-id {X = X} {x = x} e' y p' idemp' = let r'' = ◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (e' x (refl {x = x})) p' in cancel-left {𝓤} {X = X} {x = x} {y = x} {z = y} (e' x (refl {x = x})) {q = e' y p'} {r = p'} (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (e' x (refl {x = x})) (e' y p')) {y = e' y (e' y p')} {z = r''} (Hedberg-lemma {𝓤} {X = X} x e' y (e' y p')) (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y (e' y p')) {y = e' y p'} {z = r''} idemp' (◌＝⟨◌⟩◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e' y p') {y = r''} {z = r''} (◌⁻¹ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} {x = r''} {y = e' y p'} (Hedberg-lemma {𝓤} {X = X} x e' y p')) (refl {x = r''}))))
 
 -- @generated i
-abbrev pub i {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)) → (y : X) → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e {𝓤, 𝓥} {X = X} A' x η' hs y p) p
-i {X = X} A' x η' hs y p = idemp-is-id {𝓤} {X = X} {x = x} (e {𝓤, 𝓥} {X = X} A' x η' hs) y p (idemp {𝓤, 𝓥} {X = X} A' x η' hs y p)
+abbrev pub i {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (e {𝓤, 𝓥} {X = X} A' x η'' hs y p') p'
+i {X = X} A' x η'' hs y p' = idemp-is-id {𝓤} {X = X} {x = x} (e {𝓤, 𝓥} {X = X} A' x η'' hs) y p' (idemp {𝓤, 𝓥} {X = X} A' x η'' hs y p')
 
 -- @generated hr
-abbrev pub hr {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)) → (y : X) → is-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)
-hr {X = X} A' x η' hs y = record { pr₁ = (hs y).pr₁ ; pr₂ = i {𝓤, 𝓥} {X = X} A' x η' hs y }
+abbrev pub hr {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (hs : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → is-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)
+hr {X = X} A' x η'' hs y = record { pr₁ = (hs y).pr₁ ; pr₂ = i {𝓤, 𝓥} {X = X} A' x η'' hs y }
 
 -- @generated nat-retraction-is-section
-abbrev pub nat-retraction-is-section {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)) → (y : X) → is-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)
-nat-retraction-is-section {X = X} A' x η' hs = hr {𝓤, 𝓥} {X = X} A' x η' hs
+abbrev pub nat-retraction-is-section {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → is-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)
+nat-retraction-is-section {X = X} A' x η'' hs = hr {𝓤, 𝓥} {X = X} A' x η'' hs
 
 -- @generated nats-with-sections-are-equivs
-abbrev pub nats-with-sections-are-equivs {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)) → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η'
-nats-with-sections-are-equivs {X = X} A' x η' hs y = record { pr₁ = hs y ; pr₂ = nat-retraction-is-section {𝓤, 𝓥} {X = X} A' x η' hs y }
+abbrev pub nats-with-sections-are-equivs {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η''
+nats-with-sections-are-equivs {X = X} A' x η'' hs y = record { pr₁ = hs y ; pr₂ = nat-retraction-is-section {𝓤, 𝓥} {X = X} A' x η'' hs y }
 
 -- @generated universality-equiv
 abbrev pub universality-equiv {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (a : A' x) → (x' : is-universal-element-of {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = a }) → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' (yoneda-nat {𝓤, 𝓥} {X = X} x A' a)
 universality-equiv {X = X} A' x a u' = nats-with-sections-are-equivs {𝓤, 𝓥} {X = X} A' x (yoneda-nat {𝓤, 𝓥} {X = X} x A' a) (universality-section {𝓤, 𝓥} {X = X} A' x a u')
 
--- @generated η
-abbrev pub η {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (y : X) → (b : A y) → (p : ◌＝◌ {𝓤} {X = X} x y) → (q : ◌＝◌ {𝓥} {X = A y} (yoneda-nat {𝓤, 𝓥} {X = X} x A a y p) b) → (y' : X) → (x' : ◌＝◌ {𝓤} {X = X} x y') → MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A
-η {X = X} {A = A'} x a y b p q y' p' = record { pr₁ = y' ; pr₂ = yoneda-nat {𝓤, 𝓥} {X = X} x A' a y' p' }
+-- @generated η₁
+abbrev pub η₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (y : X) → (b : A y) → (p' : ◌＝◌ {𝓤} {X = X} x y) → (q' : ◌＝◌ {𝓥} {X = A y} (yoneda-nat {𝓤, 𝓥} {X = X} x A a y p') b) → (y' : X) → (x' : ◌＝◌ {𝓤} {X = X} x y') → MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A
+η₁ {X = X} {A = A'} x a y b p' q' y' p'' = record { pr₁ = y' ; pr₂ = yoneda-nat {𝓤, 𝓥} {X = X} x A' a y' p'' }
 
 -- @generated yoneda-elem-lc
-abbrev pub yoneda-elem-lc {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : X) → (A' : X → ◌̇ {𝓥}) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (θ : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : ◌＝◌ {𝓥} {X = A' x} (yoneda-elem {𝓤, 𝓥} {X = X} x A' η') (yoneda-elem {𝓤, 𝓥} {X = X} x A' θ)) → ◌≈◌ {𝓤, 𝓥} X x A' η' θ
-yoneda-elem-lc X x A' η' θ q y p = let r' = yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η') y p in let r'' = yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' θ) y p in ◌＝⟨◌⟩◌ {𝓥} {X = A' y} (η' y p) {y = r'} {z = θ y p} (◌⁻¹ {𝓥} {X = A' y} {x = r'} {y = η' y p} (yoneda-lemma {𝓤, 𝓥} {X = X} x A' η' y p)) (◌＝⟨◌⟩◌ {𝓥} {X = A' y} r' {y = r''} {z = θ y p} (ap {𝓥, 𝓥} {X = A' x} {Y = A' y} (λ -'. yoneda-nat {𝓤, 𝓥} {X = X} x A' -' y p) {x = yoneda-elem {𝓤, 𝓥} {X = X} x A' η'} {x' = yoneda-elem {𝓤, 𝓥} {X = X} x A' θ} q) (◌＝⟨◌⟩◌ {𝓥} {X = A' y} r'' {y = θ y p} {z = θ y p} (yoneda-lemma {𝓤, 𝓥} {X = X} x A' θ y p) (refl {x = θ y p})))
+abbrev pub yoneda-elem-lc {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : X) → (A' : X → ◌̇ {𝓥}) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (θ' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : ◌＝◌ {𝓥} {X = A' x} (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') (yoneda-elem {𝓤, 𝓥} {X = X} x A' θ')) → ◌≈◌ {𝓤, 𝓥} X x A' η'' θ'
+yoneda-elem-lc X x A' η'' θ' q' y p' = let r'' = yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') y p' in let r''' = yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' θ') y p' in ◌＝⟨◌⟩◌ {𝓥} {X = A' y} (η'' y p') {y = r''} {z = θ' y p'} (◌⁻¹ {𝓥} {X = A' y} {x = r''} {y = η'' y p'} (yoneda-lemma {𝓤, 𝓥} {X = X} x A' η'' y p')) (◌＝⟨◌⟩◌ {𝓥} {X = A' y} r'' {y = r'''} {z = θ' y p'} (ap {𝓥, 𝓥} {X = A' x} {Y = A' y} (λ -'. yoneda-nat {𝓤, 𝓥} {X = X} x A' -' y p') {x = yoneda-elem {𝓤, 𝓥} {X = X} x A' η''} {x' = yoneda-elem {𝓤, 𝓥} {X = X} x A' θ'} q') (◌＝⟨◌⟩◌ {𝓥} {X = A' y} r''' {y = θ' y p'} {z = θ' y p'} (yoneda-lemma {𝓤, 𝓥} {X = X} x A' θ' y p') (refl {x = θ' y p'})))
 
 -- @generated yoneda-const
-abbrev pub yoneda-const {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {x : X} → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) (λ x'. B)) → (y : X) → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = B} (yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B) η') (η' y p)
-yoneda-const {X = X} {B = B} {x = x} η' = yoneda-elem-lc {𝓤, 𝓥} X x (λ x'. B) (λ y p. yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B) η') η' (refl {x = yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B) (λ y p. yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B) η')})
+abbrev pub yoneda-const {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {x : X} → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) (λ x'. B)) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = B} (yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B) η'') (η'' y p')
+yoneda-const {X = X} {B = B'} {x = x} η'' = yoneda-elem-lc {𝓤, 𝓥} X x (λ x'. B') (λ y p'. yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B') η'') η'' (refl {x = yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B') (λ y p'. yoneda-elem {𝓤, 𝓥} {X = X} x (λ x'. B') η'')})
 
 -- @generated yc
-abbrev pub yc {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (y : X) → (b : A y) → (p : ◌＝◌ {𝓤} {X = X} x y) → (q : ◌＝◌ {𝓥} {X = A y} (yoneda-nat {𝓤, 𝓥} {X = X} x A a y p) b) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = yoneda-nat {𝓤, 𝓥} {X = X} x A a y p }
-yc {X = X} {A = A'} x a y b p q = yoneda-const {𝓤, 𝓤 ⊔ 𝓥} {X = X} {B = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {x = x} (η {𝓤, 𝓥} {X = X} {A = A'} x a y b p q) y p
+abbrev pub yc {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (y : X) → (b : A y) → (p' : ◌＝◌ {𝓤} {X = X} x y) → (q' : ◌＝◌ {𝓥} {X = A y} (yoneda-nat {𝓤, 𝓥} {X = X} x A a y p') b) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = yoneda-nat {𝓤, 𝓥} {X = X} x A a y p' }
+yc {X = X} {A = A'} x a y b p' q' = yoneda-const {𝓤, 𝓤 ⊔ 𝓥} {X = X} {B = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {x = x} (η₁ {𝓤, 𝓥} {X = X} {A = A'} x a y b p' q') y p'
 
 -- @generated r₁
-abbrev pub r₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (y : X) → (b : A y) → (p : ◌＝◌ {𝓤} {X = X} x y) → (q : ◌＝◌ {𝓥} {X = A y} (yoneda-nat {𝓤, 𝓥} {X = X} x A a y p) b) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }
-r₁ {X = X} {A = A'} x a y b p q = yoneda-nat {𝓥, 𝓤 ⊔ 𝓥} {X = A' y} (yoneda-nat {𝓤, 𝓥} {X = X} x A' a y p) (λ b'. ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b' }) (yc {𝓤, 𝓥} {X = X} {A = A'} x a y b p q) b q
+abbrev pub r₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (y : X) → (b : A y) → (p' : ◌＝◌ {𝓤} {X = X} x y) → (q' : ◌＝◌ {𝓥} {X = A y} (yoneda-nat {𝓤, 𝓥} {X = X} x A a y p') b) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }
+r₁ {X = X} {A = A'} x a y b p' q' = yoneda-nat {𝓥, 𝓤 ⊔ 𝓥} {X = A' y} (yoneda-nat {𝓤, 𝓥} {X = X} x A' a y p') (λ b'. ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b' }) (yc {𝓤, 𝓥} {X = X} {A = A'} x a y b p' q') b q'
 
 -- @generated to-Σ-Id
-abbrev pub to-Σ-Id {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {patternInTele1 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ (patternInTele1).pr₁) (λ p. ◌＝◌ {𝓥} {X = A (patternInTele1).pr₁} (yoneda-nat {𝓤, 𝓥} {X = X} (patternInTele0).pr₁ A (patternInTele0).pr₂ (patternInTele1).pr₁ p) (patternInTele1).pr₂)) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 patternInTele1
-to-Σ-Id {X = X} {A = A'} {patternInTele0 = r'} {patternInTele1 = r''} r''' = r₁ {𝓤, 𝓥} {X = X} {A = A'} (r').pr₁ (r').pr₂ (r'').pr₁ (r'').pr₂ (r''').pr₁ (r''').pr₂
+abbrev pub to-Σ-Id {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {patternInTele1 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ (patternInTele1).pr₁) (λ p'. ◌＝◌ {𝓥} {X = A (patternInTele1).pr₁} (yoneda-nat {𝓤, 𝓥} {X = X} (patternInTele0).pr₁ A (patternInTele0).pr₂ (patternInTele1).pr₁ p') (patternInTele1).pr₂)) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 patternInTele1
+to-Σ-Id {X = X} {A = A'} {patternInTele0 = r''} {patternInTele1 = r'''} r'''' = r₁ {𝓤, 𝓥} {X = X} {A = A'} (r'').pr₁ (r'').pr₂ (r''').pr₁ (r''').pr₂ (r'''').pr₁ (r'''').pr₂
 
--- @generated c
-abbrev pub c {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f : Π {𝓤, 𝓥} {X = X} Y) → is-singleton {𝓤 ⊔ 𝓥} (Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f x))))
-c φ X Y f = φ X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f x))) (λ x. singleton-types-are-singletons {𝓥} {X = Y x} (f x))
+-- @generated c₁
+abbrev pub c₁ {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f' : Π {𝓤, 𝓥} {X = X} Y) → is-singleton {𝓤 ⊔ 𝓥} (Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f' x))))
+c₁ φ X Y f' = φ X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f' x))) (λ x. singleton-types-are-singletons {𝓥} {X = Y x} (f' x))
 
 -- @generated A
-abbrev pub A {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f : Π {𝓤, 𝓥} {X = X} Y) → (x : Π {𝓤, 𝓥} {X = X} Y) → ◌̇ {𝓤 ⊔ 𝓥}
-A φ X Y f g' = (x : X) → ◌＝◌ {𝓥} {X = Y x} (f x) (g' x)
+abbrev pub A {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (x : Π {𝓤, 𝓥} {X = X} Y) → ◌̇ {𝓤 ⊔ 𝓥}
+A φ X Y f' g' = (x : X) → ◌＝◌ {𝓥} {X = Y x} (f' x) (g' x)
 
 -- @generated r
-abbrev pub r {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f : Π {𝓤, 𝓥} {X = X} Y) → (x : Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f x)))) → MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f)
-r φ X Y f = ΠΣ-distr {𝓤, 𝓥, 𝓥} X Y (λ x. ◌＝◌ {𝓥} {X = Y x} (f x))
+abbrev pub r {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (x : Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f' x)))) → MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f')
+r φ X Y f' = ΠΣ-distr {𝓤, 𝓥, 𝓥} X Y (λ x. ◌＝◌ {𝓥} {X = Y x} (f' x))
 
 -- @generated r-has-section
-abbrev pub r-has-section {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f : Π {𝓤, 𝓥} {X = X} Y) → has-section {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f x)))} {Y = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f)} (r {𝓤, 𝓥} φ X Y f)
-r-has-section φ X Y f = (ΠΣ-distr-≃ {𝓤, 𝓥, 𝓥} X Y (λ x. ◌＝◌ {𝓥} {X = Y x} (f x))).pr₂.pr₁
+abbrev pub r-has-section {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f' : Π {𝓤, 𝓥} {X = X} Y) → has-section {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f' x)))} {Y = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f')} (r {𝓤, 𝓥} φ X Y f')
+r-has-section φ X Y f' = (ΠΣ-distr-≃ {𝓤, 𝓥, 𝓥} X Y (λ x. ◌＝◌ {𝓥} {X = Y x} (f' x))).pr₂.pr₁
 
 -- @generated d
-abbrev pub d {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f : Π {𝓤, 𝓥} {X = X} Y) → ∃! {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f)
-d φ X Y f = retract-of-singleton {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f x)))) (MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f)) record { pr₁ = r {𝓤, 𝓥} φ X Y f ; pr₂ = r-has-section {𝓤, 𝓥} φ X Y f } (c {𝓤, 𝓥} φ X Y f)
+abbrev pub d {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f' : Π {𝓤, 𝓥} {X = X} Y) → ∃! {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f')
+d φ X Y f' = retract-of-singleton {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Pi {𝓤, 𝓥} X (λ x. Sigma {𝓥, 𝓥} (Y x) (◌＝◌ {𝓥} {X = Y x} (f' x)))) (MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Π {𝓤, 𝓥} {X = X} Y} (A {𝓤, 𝓥} φ X Y f')) record { pr₁ = r {𝓤, 𝓥} φ X Y f' ; pr₂ = r-has-section {𝓤, 𝓥} φ X Y f' } (c₁ {𝓤, 𝓥} φ X Y f')
 
 -- @generated u
-abbrev pub u {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (i' : ∃! {𝓤, 𝓥} {X = X} A') → (y : X) → is-universal-element-of {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η' }
-u {X = X} A' x η' i' y = central-point-is-universal {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η' } (singletons-are-props {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A') i' record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η' })
+abbrev pub u {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (i' : ∃! {𝓤, 𝓥} {X = X} A') → (y : X) → is-universal-element-of {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η'' }
+u {X = X} A' x η'' i' y = central-point-is-universal {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η'' } (singletons-are-props {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A') i' record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η'' })
 
 -- @generated g
-abbrev pub g {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (i' : ∃! {𝓤, 𝓥} {X = X} A') → (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)
-g {X = X} A' x η' i' y = has-section-closed-under-∼' {𝓤, 𝓥} (Id {𝓤} {X = X} x y) (A' y) (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η') y) (η' y) (universality-section {𝓤, 𝓥} {X = X} A' x (yoneda-elem {𝓤, 𝓥} {X = X} x A' η') (u {𝓤, 𝓥} {X = X} A' x η' i' y) y) (yoneda-lemma {𝓤, 𝓥} {X = X} x A' η' y)
+abbrev pub g {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (i' : ∃! {𝓤, 𝓥} {X = X} A') → (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)
+g {X = X} A' x η'' i' y = has-section-closed-under-∼' {𝓤, 𝓥} (Id {𝓤} {X = X} x y) (A' y) (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') y) (η'' y) (universality-section {𝓤, 𝓥} {X = X} A' x (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') (u {𝓤, 𝓥} {X = X} A' x η'' i' y) y) (yoneda-lemma {𝓤, 𝓥} {X = X} x A' η'' y)
 
 -- @generated Yoneda-section-forth
-abbrev pub Yoneda-section-forth {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : ∃! {𝓤, 𝓥} {X = X} A') → (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η' y)
-Yoneda-section-forth {X = X} A' x η' i' y = g {𝓤, 𝓥} {X = X} A' x η' i' y
+abbrev pub Yoneda-section-forth {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : ∃! {𝓤, 𝓥} {X = X} A') → (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)
+Yoneda-section-forth {X = X} A' x η'' i' y = g {𝓤, 𝓥} {X = X} A' x η'' i' y
 
 -- @generated Yoneda-Theorem-forth
-abbrev pub Yoneda-Theorem-forth {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : ∃! {𝓤, 𝓥} {X = X} A') → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η'
-Yoneda-Theorem-forth {X = X} A' x η' i' = nats-with-sections-are-equivs {𝓤, 𝓥} {X = X} A' x η' (Yoneda-section-forth {𝓤, 𝓥} {X = X} A' x η' i')
+abbrev pub Yoneda-Theorem-forth {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : ∃! {𝓤, 𝓥} {X = X} A') → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η''
+Yoneda-Theorem-forth {X = X} A' x η'' i' = nats-with-sections-are-equivs {𝓤, 𝓥} {X = X} A' x η'' (Yoneda-section-forth {𝓤, 𝓥} {X = X} A' x η'' i')
 
--- @generated γ
-abbrev pub γ {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → is-equiv {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x : X) → Y x} f g'} {Y = ◌∼◌ {𝓤, 𝓥} X Y f g'} (happly' {𝓤, 𝓥} {X = X} {A = Y} f g')
-γ φ X Y f = Yoneda-Theorem-forth {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (x : X) → Y x} (A {𝓤, 𝓥} φ X Y f) f (happly' {𝓤, 𝓥} {X = X} {A = Y} f) (d {𝓤, 𝓥} φ X Y f)
+-- @generated γ₃
+abbrev pub γ₃ {𝓤 𝓥} : (φ : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (f' : Π {𝓤, 𝓥} {X = X} Y) → (g' : Π {𝓤, 𝓥} {X = X} Y) → is-equiv {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x : X) → Y x} f' g'} {Y = ◌∼◌ {𝓤, 𝓥} X Y f' g'} (happly' {𝓤, 𝓥} {X = X} {A = Y} f' g')
+γ₃ φ X Y f' = Yoneda-Theorem-forth {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (x : X) → Y x} (A {𝓤, 𝓥} φ X Y f') f' (happly' {𝓤, 𝓥} {X = X} {A = Y} f') (d {𝓤, 𝓥} φ X Y f')
 
 -- @generated funext-via-singletons
 abbrev pub funext-via-singletons {𝓤 𝓥} : (x : (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ((x : X) → is-singleton {𝓥} (Y x)) → is-singleton {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)) → funext {𝓤, 𝓥}
-funext-via-singletons φ X Y f = γ {𝓤, 𝓥} φ X Y f
+funext-via-singletons φ X Y f' = γ₃ {𝓤, 𝓥} φ X Y f'
 
 -- @generated section-universality
 abbrev pub section-universality {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (a : A' x) → (x' : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (yoneda-nat {𝓤, 𝓥} {X = X} x A' a y)) → is-universal-element-of {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = a }
@@ -157,9 +160,333 @@ equiv-universality {X = X} A' x a φ = section-universality {𝓤, 𝓥} {X = X}
 
 -- @generated universal-element-is-central
 abbrev pub universal-element-is-central {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (x : is-universal-element-of {𝓤, 𝓥} {X = X} A σ) → is-central {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) σ
-universal-element-is-central {X = X} {A = A'} r' u' r'' = to-Σ-＝ {𝓤, 𝓥} {X = X} {A = A'} {σ = record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ }} {τ = record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂ }} (u' (r'').pr₁ (r'').pr₂)
+universal-element-is-central {X = X} {A = A'} r'' u' r''' = to-Σ-＝ {𝓤, 𝓥} {X = X} {A = A'} {σ = record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂ }} {τ = record { pr₁ = (r''').pr₁ ; pr₂ = (r''').pr₂ }} (u' (r''').pr₁ (r''').pr₂)
 
 -- @generated univalence-via-singletons←
 abbrev pub univalence-via-singletons← {𝓤} : (x : (X : ◌̇ {𝓤}) → existsUnique {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (◌≃◌ {𝓤, 𝓤} X)) → is-univalent {𝓤}
 univalence-via-singletons← φ X = universality-equiv {𝓤 + 1, 𝓤} {X = Type 𝓤} (◌≃◌ {𝓤, 𝓤} X) X (≃-refl {𝓤} X) (central-point-is-universal {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (◌≃◌ {𝓤, 𝓤} X) record { pr₁ = X ; pr₂ = ≃-refl {𝓤} X } (singletons-are-props {𝓤 + 1} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (◌≃◌ {𝓤, 𝓤} X)) (φ X) record { pr₁ = X ; pr₂ = ≃-refl {𝓤} X }))
+
+-- @generated g₁
+abbrev pub g₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (φ : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') y)
+g₁ {X = X} A' x η'' φ y = has-section-closed-under-∼ {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y) (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') y) (φ y) (yoneda-lemma {𝓤, 𝓥} {X = X} x A' η'' y)
+
+-- @generated u₁
+abbrev pub u₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (φ : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → is-universal-element-of {𝓤, 𝓥} {X = X} A' record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η'' }
+u₁ {X = X} A' x η'' φ = section-universality {𝓤, 𝓥} {X = X} A' x (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') (g₁ {𝓤, 𝓥} {X = X} A' x η'' φ)
+
+-- @generated c
+abbrev pub c {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (φ : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → ∃! {𝓤, 𝓥} {X = X} A'
+c {X = X} A' x η'' φ = record { pr₁ = record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η'' } ; pr₂ = universal-element-is-central {𝓤, 𝓥} {X = X} {A = A'} record { pr₁ = x ; pr₂ = yoneda-elem {𝓤, 𝓥} {X = X} x A' η'' } (u₁ {𝓤, 𝓥} {X = X} A' x η'' φ) }
+
+-- @generated Yoneda-section-back
+abbrev pub Yoneda-section-back {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → ∃! {𝓤, 𝓥} {X = X} A'
+Yoneda-section-back {X = X} A' x η'' φ = c {𝓤, 𝓥} {X = X} A' x η'' φ
+
+-- @generated Yoneda-Theorem-back
+abbrev pub Yoneda-Theorem-back {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η'') → ∃! {𝓤, 𝓥} {X = X} A'
+Yoneda-Theorem-back {X = X} A' x η'' φ = Yoneda-section-back {𝓤, 𝓥} {X = X} A' x η'' (λ y. (φ y).pr₁)
+
+-- @generated ◌≊◌
+abbrev pub ◌≊◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (x : X → ◌̇ {𝓥}) → (x' : X → ◌̇ {𝓦}) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
+◌≊◌ {X = X} A' B' = Sigma {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Nat {𝓤, 𝓥, 𝓦} {X = X} A' B') (is-fiberwise-equiv {𝓤, 𝓥, 𝓦} X A' B')
+
+-- @generated is-representable
+abbrev pub is-representable {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+is-representable {X = X} A' = Sigma {𝓤, 𝓤 ⊔ 𝓥} X (λ x. ◌≊◌ {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A')
+
+-- @generated representable-singleton
+abbrev pub representable-singleton {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓥}) → (x : is-representable {𝓤, 𝓥} {X = X} A') → ∃! {𝓤, 𝓥} {X = X} A'
+representable-singleton X A' r'' = Yoneda-Theorem-back {𝓤, 𝓥} {X = X} A' (r'').pr₁ (r'').pr₂.pr₁ (r'').pr₂.pr₂
+
+-- @generated univalence-via-singletons→
+abbrev pub univalence-via-singletons→ {𝓤} : (x : is-univalent {𝓤}) → (X : ◌̇ {𝓤}) → existsUnique {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (◌≃◌ {𝓤, 𝓤} X)
+univalence-via-singletons→ ua X = representable-singleton {𝓤 + 1, 𝓤} (Type 𝓤) (◌≃◌ {𝓤, 𝓤} X) record { pr₁ = X ; pr₂ = record { pr₁ = idtoeq {𝓤} X ; pr₂ = ua X } }
+
+-- @generated yoneda-lemma'
+abbrev pub yoneda-lemma' {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x' : X) → Id {𝓤} {X = X} x x' → A' x'} (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'')) η''
+yoneda-lemma' fe₀ fe₁ {X = X} x A' η'' = dfunext {𝓤, 𝓤 ⊔ 𝓥} fe₀ X (λ x'. Id {𝓤} {X = X} x x' → A' x') (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'')) η'' (λ y. dfunext {𝓤, 𝓥} fe₁ (Id {𝓤} {X = X} x y) (λ x'. A' y) (yoneda-nat {𝓤, 𝓥} {X = X} x A' (yoneda-elem {𝓤, 𝓥} {X = X} x A' η'') y) (η'' y) (yoneda-lemma {𝓤, 𝓥} {X = X} x A' η'' y))
+
+-- @generated Yoneda-computation
+abbrev pub Yoneda-computation {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (a : A' x) → ◌＝◌ {𝓥} {X = A' x} (transport {𝓤, 𝓥} {X = X} A' {x = x} {y = x} (refl {x = x}) a) a
+Yoneda-computation {X = X} x A' a = refl {x = transport {𝓤, 𝓥} {X = X} A' {x = x} {y = x} (refl {x = x}) a}
+
+-- @generated yoneda-computation
+abbrev pub yoneda-computation {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (a : A' x) → ◌＝◌ {𝓥} {X = A' x} (yoneda-elem {𝓤, 𝓥} {X = X} x A' (yoneda-nat {𝓤, 𝓥} {X = X} x A' a)) a
+yoneda-computation {X = X} x A' = Yoneda-computation {𝓤, 𝓥} {X = X} x A'
+
+-- @generated yoneda-nat-is-equiv
+abbrev pub yoneda-nat-is-equiv {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → is-equiv {𝓥, 𝓤 ⊔ 𝓥} {X = A' x} {Y = Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'} (yoneda-nat {𝓤, 𝓥} {X = X} x A')
+yoneda-nat-is-equiv fe₀ fe₁ {X = X} x A' = qinvs-are-equivs {𝓥, 𝓤 ⊔ 𝓥} {X = A' x} {Y = Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'} (yoneda-nat {𝓤, 𝓥} {X = X} x A') record { pr₁ = yoneda-elem {𝓤, 𝓥} {X = X} x A' ; pr₂ = record { pr₁ = yoneda-computation {𝓤, 𝓥} {X = X} x A' ; pr₂ = yoneda-lemma' {𝓤, 𝓥} fe₀ fe₁ {X = X} x A' } }
+
+-- @generated yoneda-equivalence
+abbrev pub yoneda-equivalence {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → ◌≃◌ {𝓥, 𝓤 ⊔ 𝓥} (A' x) (Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A')
+yoneda-equivalence fe₀ fe₁ {X = X} x A' = record { pr₁ = yoneda-nat {𝓤, 𝓥} {X = X} x A' ; pr₂ = yoneda-nat-is-equiv {𝓤, 𝓥} fe₀ fe₁ {X = X} x A' }
+
+-- @generated Yoneda-equivalence
+abbrev pub Yoneda-equivalence {𝓤 𝓥} : (-₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (-₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → ◌≃◌ {𝓥, 𝓤 ⊔ 𝓥} (A' x) ((y : X) → ◌＝◌ {𝓤} {X = X} x y → A' y)
+Yoneda-equivalence -₀ -₁ = yoneda-equivalence {𝓤, 𝓥} -₀ -₁
+
+-- @generated fiberwise-equiv-criterion
+abbrev pub fiberwise-equiv-criterion {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (x' : (y : X) → ◌◁◌ {𝓥, 𝓤} (A' y) (◌＝◌ {𝓤} {X = X} x y)) → (τ : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' τ
+fiberwise-equiv-criterion {X = X} A' x ρ τ = Yoneda-Theorem-forth {𝓤, 𝓥} {X = X} A' x τ (Yoneda-section-back {𝓤, 𝓥} {X = X} A' x (λ x'. retraction {𝓥, 𝓤} {X = A' x'} {Y = Id {𝓤} {X = X} x x'} (ρ x')) (λ x'. retraction-has-section {𝓥, 𝓤} (A' x') (◌＝◌ {𝓤} {X = X} x x') (ρ x')))
+
+-- @generated fiberwise-equiv-criterion'
+abbrev pub fiberwise-equiv-criterion' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (x' : (y : X) → ◌≃◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (A' y)) → (τ : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' τ
+fiberwise-equiv-criterion' {X = X} A' x e' = fiberwise-equiv-criterion {𝓤, 𝓥} {X = X} A' x (λ y. ≃-gives-▷ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (A' y) (e' y))
+
+-- @generated Id-charac
+abbrev pub Id-charac {𝓤} : (fe : FunExt {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (y : X) → ◌≃◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (Nat {𝓤, 𝓤, 𝓤} {X = X} (Id {𝓤} {X = X} y) (Id {𝓤} {X = X} x))
+Id-charac fe {X = X} x y = yoneda-equivalence {𝓤, 𝓤} fe fe {X = X} y (Id {𝓤} {X = X} x)
+
+-- @generated Idtofun'
+abbrev pub Idtofun' {𝓤} : (X : ◌̇ {𝓤}) → Nat {𝓤 + 1, 𝓤 + 1, 𝓤} {X = Type 𝓤} (Id {𝓤 + 1} {X = Type 𝓤} X) (λ Y. X → Y)
+Idtofun' X = yoneda-nat {𝓤 + 1, 𝓤} {X = Type 𝓤} X (λ Y. X → Y) (λ x. x)
+
+-- @generated B
+abbrev pub B {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (x : X) → (a : A x) → (τ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (τ' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → ◌̇ {𝓤 ⊔ 𝓥}
+B {X = X} {A = A'} x a τ r'' = Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x (r'').pr₁) (λ p'. ◌＝◌ {𝓥} {X = A' (r'').pr₁} (yoneda-nat {𝓤, 𝓥} {X = X} x A' a (r'').pr₁ p') (r'').pr₂)
+
+-- @generated from-Σ-Id
+abbrev pub from-Σ-Id {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {patternInTele1 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 patternInTele1) → Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ (patternInTele1).pr₁) (λ p'. ◌＝◌ {𝓥} {X = A (patternInTele1).pr₁} (yoneda-nat {𝓤, 𝓥} {X = X} (patternInTele0).pr₁ A (patternInTele0).pr₂ (patternInTele1).pr₁ p') (patternInTele1).pr₂)
+from-Σ-Id {X = X} {A = A'} {patternInTele0 = r''} {patternInTele1 = τ} = let r''' = yoneda-nat {𝓤, 𝓥} {X = X} (r'').pr₁ A' (r'').pr₂ (r'').pr₁ (refl {x = (r'').pr₁}) in yoneda-nat {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} record { pr₁ = (r'').pr₁ ; pr₂ = r''' } (B {𝓤, 𝓥} {X = X} {A = A'} (r'').pr₁ (r'').pr₂ τ) record { pr₁ = refl {x = (r'').pr₁} ; pr₂ = refl {x = r'''} } τ
+
+-- @generated p
+abbrev pub p {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → ◌＝◌ {𝓤} {X = X} x y
+p {X = X} A' {B = B'} ζ ζ_lc x a y b pq = (from-Σ-Id {𝓤, 𝓦} {X = X} {A = B'} {patternInTele0 = NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} ζ record { pr₁ = x ; pr₂ = a }} {patternInTele1 = NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} ζ record { pr₁ = y ; pr₂ = b }} pq).pr₁
+
+-- @generated η₂
+abbrev pub η₂ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → Nat {𝓤, 𝓤, 𝓦} {X = X} (Id {𝓤} {X = X} x) B
+η₂ {X = X} A' {B = B'} ζ ζ_lc x a y b pq = yoneda-nat {𝓤, 𝓦} {X = X} x B' (ζ x a)
+
+-- @generated q
+abbrev pub q {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → ◌＝◌ {𝓦} {X = B y} (η₂ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq)) (ζ y b)
+q {X = X} A' {B = B'} ζ ζ_lc x a y b pq = (from-Σ-Id {𝓤, 𝓦} {X = X} {A = B'} {patternInTele0 = NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} ζ record { pr₁ = x ; pr₂ = a }} {patternInTele1 = NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} ζ record { pr₁ = y ; pr₂ = b }} pq).pr₂
+
+-- @generated η'
+abbrev pub η' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → Nat {𝓤, 𝓤, 𝓦} {X = X} (Id {𝓤} {X = X} x) B
+η' {X = X} A' {B = B'} ζ ζ_lc x a y b pq y' p' = ζ y' (yoneda-nat {𝓤, 𝓥} {X = X} x A' a y' p')
+
+-- @generated r₂
+abbrev pub r₂ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → ◌≈◌ {𝓤, 𝓦} X x B (η' {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq) (η₂ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq)
+r₂ {X = X} A' {B = B'} ζ ζ_lc x a y b pq = yoneda-elem-lc {𝓤, 𝓦} X x B' (η' {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq) (η₂ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq) (refl {x = yoneda-elem {𝓤, 𝓦} {X = X} x B' (η' {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq)})
+
+-- @generated θ
+abbrev pub θ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'
+θ {X = X} A' {B = B'} ζ ζ_lc x a y b pq = yoneda-nat {𝓤, 𝓥} {X = X} x A' a
+
+-- @generated r'
+abbrev pub r' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → ◌＝◌ {𝓦} {X = B y} (ζ y (θ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq))) (η₂ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq))
+r' {X = X} A' {B = B'} ζ ζ_lc x a y b pq = r₂ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq)
+
+-- @generated s
+abbrev pub s {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → ◌＝◌ {𝓦} {X = B y} (ζ y (θ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq))) (ζ y b)
+s {X = X} A' {B = B'} ζ ζ_lc x a y b pq = ◌∙◌ {𝓦} {X = B' y} {x = ζ y (θ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq))} {y = η₂ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq)} {z = ζ y b} (r' {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq) (q {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq)
+
+-- @generated t
+abbrev pub t {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B x} (ζ x)) → (x : X) → (a : A' x) → (y : X) → (b : A' y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → ◌＝◌ {𝓥} {X = A' y} (θ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B} ζ ζ_lc x a y b pq)) b
+t {X = X} A' {B = B'} ζ ζ_lc x a y b pq = ζ_lc y (θ {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq y (p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq)) b (s {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq)
+
+-- @generated g₃
+abbrev pub g₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {B : X → ◌̇ {𝓦}} → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (ζ_lc : (x : X) → left-cancellable {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x)) → (x : X) → (a : A x) → (y : X) → (b : A y) → (pq : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ record { pr₁ = x ; pr₂ = a }) (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ record { pr₁ = y ; pr₂ = b })) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }
+g₃ {X = X} {A = A'} {B = B'} ζ ζ_lc x a y b pq = to-Σ-Id {𝓤, 𝓥} {X = X} {A = A'} {patternInTele0 = record { pr₁ = x ; pr₂ = a }} {patternInTele1 = record { pr₁ = y ; pr₂ = b }} record { pr₁ = p {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq ; pr₂ = t {𝓤, 𝓥, 𝓦} {X = X} A' {B = B'} ζ ζ_lc x a y b pq }
+
+-- @generated NatΣ-lc'
+abbrev pub NatΣ-lc' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (B' : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A' B') → (x : (x : X) → left-cancellable {𝓥, 𝓦} {X = A' x} {Y = B' x} (ζ x)) → left-cancellable {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B'} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} ζ)
+NatΣ-lc' {X = X} A' B' ζ ζ_lc r'' r''' = λ pq. g₃ {𝓤, 𝓥, 𝓦} {X = X} {A = A'} {B = B'} ζ ζ_lc (r'').pr₁ (r'').pr₂ (r''').pr₁ (r''').pr₂ pq
+
+-- @generated g₂
+abbrev pub g₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (u' : ∃! {𝓤, 𝓥} {X = X} A') → (x' : singleton-type {𝓤} {X = X} x) → MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'
+g₂ {X = X} A' x η'' u' = NatΣ {𝓤, 𝓤, 𝓥} {X = X} {A = ◌＝◌ {𝓤} {X = X} x} {B = A'} η''
+
+-- @generated e₁
+abbrev pub e₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (u' : ∃! {𝓤, 𝓥} {X = X} A') → is-equiv {𝓤, 𝓤 ⊔ 𝓥} {X = singleton-type {𝓤} {X = X} x} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} (g₂ {𝓤, 𝓥} {X = X} A' x η'' u')
+e₁ {X = X} A' x η'' u' = maps-of-singletons-are-equivs {𝓤, 𝓤 ⊔ 𝓥} {X = singleton-type {𝓤} {X = X} x} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} (g₂ {𝓤, 𝓥} {X = X} A' x η'' u') (singleton-types-are-singletons {𝓤} {X = X} x) u'
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (u' : ∃! {𝓤, 𝓥} {X = X} A') → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η''
+γ₁ {X = X} A' x η'' u' = NatΣ-equiv-gives-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η'' (e₁ {𝓤, 𝓥} {X = X} A' x η'' u')
+
+-- @generated Yoneda-Theorem-forth'
+abbrev pub Yoneda-Theorem-forth' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : ∃! {𝓤, 𝓥} {X = X} A') → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' η''
+Yoneda-Theorem-forth' {X = X} A' x η'' u' = γ₁ {𝓤, 𝓥} {X = X} A' x η'' u'
+
+-- @generated Yoneda-const
+abbrev pub Yoneda-const {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {x : X} → (η'' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → B) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = B} (η'' x (refl {x = x})) (η'' y p')
+Yoneda-const {X = X} {B = B'} {x = x} = yoneda-const {𝓤, 𝓥} {X = X} {B = B'} {x = x}
+
+-- @generated Yoneda-elem
+abbrev pub Yoneda-elem {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (x' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → A' y) → A' x
+Yoneda-elem {X = X} = yoneda-elem {𝓤, 𝓥} {X = X}
+
+-- @generated yoneda-elem-Id
+abbrev pub yoneda-elem-Id {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (y : X) → (x' : Nat {𝓤, 𝓤, 𝓤} {X = X} (Id {𝓤} {X = X} y) (Id {𝓤} {X = X} x)) → Id {𝓤} {X = X} x y
+yoneda-elem-Id {X = X} x y = yoneda-elem {𝓤, 𝓤} {X = X} y (Id {𝓤} {X = X} x)
+
+-- @generated Yoneda-elem-Id
+abbrev pub Yoneda-elem-Id {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → {y : X} → (x' : (z : X) → ◌＝◌ {𝓤} {X = X} y z → ◌＝◌ {𝓤} {X = X} x z) → ◌＝◌ {𝓤} {X = X} x y
+Yoneda-elem-Id {X = X} x {y = y} x' = yoneda-elem-Id {𝓤} {X = X} x y x'
+
+-- @generated Yoneda-elem-lc
+abbrev pub Yoneda-elem-lc {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {x : X} → {A : X → ◌̇ {𝓥}} → (η'' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → A y) → (θ' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → A y) → (x' : ◌＝◌ {𝓥} {X = A x} (η'' x (refl {x = x})) (θ' x (refl {x = x}))) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = A y} (η'' y p') (θ' y p')
+Yoneda-elem-lc {X = X} {x = x} {A = A'} = yoneda-elem-lc {𝓤, 𝓥} X x A'
+
+-- @generated Yoneda-lemma
+abbrev pub Yoneda-lemma {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (η'' : (y : X) → ◌＝◌ {𝓤} {X = X} x y → A' y) → (y : X) → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = A' y} (transport {𝓤, 𝓥} {X = X} A' {x = x} {y = y} p' (η'' x (refl {x = x}))) (η'' y p')
+Yoneda-lemma {X = X} = yoneda-lemma {𝓤, 𝓥} {X = X}
+
+-- @generated yoneda-lemma-Id
+abbrev pub yoneda-lemma-Id {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → {y : X} → (η'' : Nat {𝓤, 𝓤, 𝓤} {X = X} (Id {𝓤} {X = X} y) (Id {𝓤} {X = X} x)) → (z : X) → (p' : ◌＝◌ {𝓤} {X = X} y z) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x z} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} (yoneda-elem-Id {𝓤} {X = X} x y η'') p') (η'' z p')
+yoneda-lemma-Id {X = X} x {y = y} = yoneda-lemma {𝓤, 𝓤} {X = X} y (Id {𝓤} {X = X} x)
+
+-- @generated Yoneda-lemma-Id
+abbrev pub Yoneda-lemma-Id {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → {y : X} → (η'' : (z : X) → ◌＝◌ {𝓤} {X = X} y z → ◌＝◌ {𝓤} {X = X} x z) → (z : X) → (p' : ◌＝◌ {𝓤} {X = X} y z) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x z} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} (η'' y (refl {x = y})) p') (η'' z p')
+Yoneda-lemma-Id {X = X} = yoneda-lemma-Id {𝓤} {X = X}
+
+-- @generated Yoneda-nat
+abbrev pub Yoneda-nat {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (x' : A' x) → (y : X) → (x'' : ◌＝◌ {𝓤} {X = X} x y) → A' y
+Yoneda-nat {X = X} = yoneda-nat {𝓤, 𝓥} {X = X}
+
+-- @generated yoneda-nat-Id
+abbrev pub yoneda-nat-Id {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (y : X) → (x' : Id {𝓤} {X = X} x y) → Nat {𝓤, 𝓤, 𝓤} {X = X} (Id {𝓤} {X = X} y) (Id {𝓤} {X = X} x)
+yoneda-nat-Id {X = X} x y = yoneda-nat {𝓤, 𝓤} {X = X} y (Id {𝓤} {X = X} x)
+
+-- @generated Yoneda-nat-Id
+abbrev pub Yoneda-nat-Id {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → {y : X} → (x' : ◌＝◌ {𝓤} {X = X} x y) → (z : X) → (x'' : ◌＝◌ {𝓤} {X = X} y z) → ◌＝◌ {𝓤} {X = X} x z
+Yoneda-nat-Id {X = X} = yoneda-nat-Id {𝓤} {X = X}
+
+-- @generated Yoneda-section
+abbrev pub Yoneda-section {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → ◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (∃! {𝓤, 𝓥} {X = X} A') ((y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y))
+Yoneda-section {X = X} A' x η'' = record { pr₁ = Yoneda-section-forth {𝓤, 𝓥} {X = X} A' x η'' ; pr₂ = Yoneda-section-back {𝓤, 𝓥} {X = X} A' x η'' }
+
+-- @generated nats-are-uniquely-transports
+abbrev pub nats-are-uniquely-transports {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → existsUnique {𝓥, 𝓤 ⊔ 𝓥} (A' x) (λ a. ◌＝◌ {𝓤 ⊔ 𝓥} {X = (y : X) → ◌＝◌ {𝓤} {X = X} x y → A' y} (λ y p'. transport {𝓤, 𝓥} {X = X} A' {x = x} {y = y} p' a) η'')
+nats-are-uniquely-transports fe₀ fe₁ {X = X} x A' = equivs-are-vv-equivs {𝓥, 𝓤 ⊔ 𝓥} {X = A' x} {Y = Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'} (yoneda-nat {𝓤, 𝓥} {X = X} x A') (yoneda-nat-is-equiv {𝓤, 𝓥} fe₀ fe₁ {X = X} x A')
+
+-- @generated adj-obs
+abbrev pub adj-obs {𝓤 𝓥} : (fe₀ : FunExt {𝓥, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : Y → X) → (x : X) → (η'' : (y : Y) → ◌＝◌ {𝓥} {X = Y} (f' x) y → ◌＝◌ {𝓤} {X = X} (g' y) x) → existsUnique {𝓤, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤} {X = X} (g' (f' x)) x) (λ q'. ◌＝◌ {𝓤 ⊔ 𝓥} {X = (y : Y) → ◌＝◌ {𝓥} {X = Y} (f' x) y → ◌＝◌ {𝓤} {X = X} (g' y) x} (λ y p'. transport {𝓥, 𝓤} {X = Y} (λ -'. ◌＝◌ {𝓤} {X = X} (g' -') x) {x = f' x} {y = y} p' q') η'')
+adj-obs fe₀ fe₁ {X = X} {Y = Y} f' g' x = nats-are-uniquely-transports {𝓥, 𝓤} fe₁ fe₀ {X = Y} (f' x) (λ y. ◌＝◌ {𝓤} {X = X} (g' y) x)
+
+-- @generated ext-assoc
+abbrev pub ext-assoc {𝓤} : {X : ◌̇ {𝓤}} → {z : X} → {t : X} → (r'' : ◌＝◌ {𝓤} {X = X} z t) → ◌＝◌ {𝓤} {X = (x : X) → (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} y z → ◌＝◌ {𝓤} {X = X} x t} (λ x y p' q'. ◌∙◌ {𝓤} {X = X} {x = x} {y = z} {z = t} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p' q') r'') (λ x y p' q'. ◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = t} p' (◌∙◌ {𝓤} {X = X} {x = y} {y = z} {z = t} q' r''))
+ext-assoc {X = X} {z = z} {t = t'} = yoneda-elem-lc {𝓤, 𝓤} X z (λ -'. (x : X) → (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} y z → ◌＝◌ {𝓤} {X = X} x -') (λ z' r'' x y p' q'. ◌∙◌ {𝓤} {X = X} {x = x} {y = z} {z = z'} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p' q') r'') (λ z' r'' x y p' q'. ◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z'} p' (◌∙◌ {𝓤} {X = X} {x = y} {y = z} {z = z'} q' r'')) (refl {x = yoneda-elem {𝓤, 𝓤} {X = X} z (λ -'. (x : X) → (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} y z → ◌＝◌ {𝓤} {X = X} x -') (λ z' r'' x y p' q'. ◌∙◌ {𝓤} {X = X} {x = x} {y = z} {z = z'} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p' q') r'')}) t'
+
+-- @generated assoc-bis
+abbrev pub assoc-bis {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → {z : X} → {t : X} → (p' : ◌＝◌ {𝓤} {X = X} x y) → (q' : ◌＝◌ {𝓤} {X = X} y z) → (r'' : ◌＝◌ {𝓤} {X = X} z t) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x t} (◌∙◌ {𝓤} {X = X} {x = x} {y = z} {z = t} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p' q') r'') (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = t} p' (◌∙◌ {𝓤} {X = X} {x = y} {y = z} {z = t} q' r''))
+assoc-bis {X = X} {x = x} {y = y} {z = z} {t = t'} p' q' r'' = ap {𝓤, 𝓤} {X = (x' : X) → (y' : X) → ◌＝◌ {𝓤} {X = X} x' y' → ◌＝◌ {𝓤} {X = X} y' z → ◌＝◌ {𝓤} {X = X} x' t'} {Y = ◌＝◌ {𝓤} {X = X} x t'} (λ -'. -' x y p' q') {x = λ x' y' p'' q''. ◌∙◌ {𝓤} {X = X} {x = x'} {y = z} {z = t'} (◌∙◌ {𝓤} {X = X} {x = x'} {y = y'} {z = z} p'' q'') r''} {x' = λ x' y' p'' q''. ◌∙◌ {𝓤} {X = X} {x = x'} {y = y'} {z = t'} p'' (◌∙◌ {𝓤} {X = X} {x = y'} {y = z} {z = t'} q'' r'')} (ext-assoc {𝓤} {X = X} {z = z} {t = t'} r'')
+
+-- @generated equiv-adj
+abbrev pub equiv-adj {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : Y → X) → (η'' : (x : X) → (y : Y) → ◌＝◌ {𝓥} {X = Y} (f' x) y → ◌＝◌ {𝓤} {X = X} (g' y) x) → ◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((x : X) → (y : Y) → has-section {𝓥, 𝓤} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} {Y = ◌＝◌ {𝓤} {X = X} (g' y) x} (η'' x y)) (is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g')
+equiv-adj {X = X} {Y = Y} f' g' η'' = record { pr₁ = λ i' x. Yoneda-section-back {𝓥, 𝓤} {X = Y} (λ x'. ◌＝◌ {𝓤} {X = X} (g' x') x) (f' x) (η'' x) (i' x) ; pr₂ = λ φ x. Yoneda-section-forth {𝓥, 𝓤} {X = Y} (λ x'. ◌＝◌ {𝓤} {X = X} (g' x') x) (f' x) (η'' x) (φ x) }
+
+-- @generated from-Σ-Id'
+abbrev pub from-Σ-Id' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {patternInTele1 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 patternInTele1) → Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ (patternInTele1).pr₁) (λ p'. ◌＝◌ {𝓥} {X = A (patternInTele1).pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (patternInTele0).pr₁} {y = (patternInTele1).pr₁} p' (patternInTele0).pr₂) (patternInTele1).pr₂)
+from-Σ-Id' {X = X} {A = A'} {patternInTele0 = patternInTele0} {patternInTele1 = patternInTele1} = from-Σ-Id {𝓤, 𝓥} {X = X} {A = A'} {patternInTele0 = patternInTele0} {patternInTele1 = patternInTele1}
+
+-- @generated has-adj
+abbrev pub has-adj {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : Y → X) → ◌̇ {𝓤 ⊔ 𝓥}
+has-adj {X = X} {Y = Y} g' = Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (X → Y) (λ f'. Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((x : X) → (y : Y) → ◌＝◌ {𝓥} {X = Y} (f' x) y → ◌＝◌ {𝓤} {X = X} (g' y) x) (λ η''. (x : X) → (y : Y) → has-section {𝓥, 𝓤} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} {Y = ◌＝◌ {𝓤} {X = X} (g' y) x} (η'' x y)))
+
+-- @generated has-adj-is-vv-equiv
+abbrev pub has-adj-is-vv-equiv {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (x : has-adj {𝓤, 𝓥} {X = X} {Y = Y} g') → is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g'
+has-adj-is-vv-equiv {X = X} {Y = Y} g' r'' = λ x. Yoneda-section-back {𝓥, 𝓤} {X = Y} (λ x'. ◌＝◌ {𝓤} {X = X} (g' x') x) ((r'').pr₁ x) ((r'').pr₂.pr₁ x) ((r'').pr₂.pr₂ x)
+
+-- @generated has-adj-is-vv-equiv'
+abbrev pub has-adj-is-vv-equiv' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (x : Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (X → Y) (λ f'. (x : X) → (y : Y) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f' x) y) (◌＝◌ {𝓤} {X = X} (g' y) x))) → is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g'
+has-adj-is-vv-equiv' {X = X} {Y = Y} g' r'' = has-adj-is-vv-equiv {𝓤, 𝓥} {X = X} {Y = Y} g' record { pr₁ = (r'').pr₁ ; pr₂ = record { pr₁ = λ x y. ((r'').pr₂ x y).pr₁ ; pr₂ = λ x y. ((r'').pr₂ x y).pr₂.pr₁ } }
+
+-- @generated idtoeq-bis
+abbrev pub idtoeq-bis {𝓤} : (X : ◌̇ {𝓤}) → Nat {𝓤 + 1, 𝓤 + 1, 𝓤} {X = Type 𝓤} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X) (◌≃◌ {𝓤, 𝓤} X)
+idtoeq-bis X = yoneda-nat {𝓤 + 1, 𝓤} {X = Type 𝓤} X (◌≃◌ {𝓤, 𝓤} X) (≃-refl {𝓤} X)
+
+-- @generated idtofun-agree'
+abbrev pub idtofun-agree' {𝓤} : (X : ◌̇ {𝓤}) → ◌≈◌ {𝓤 + 1, 𝓤} (◌̇ {𝓤}) X (λ x. X → x) (idtofun {𝓤} X) (Idtofun' {𝓤} X)
+idtofun-agree' X = yoneda-elem-lc {𝓤 + 1, 𝓤} (◌̇ {𝓤}) X (λ x. X → x) (idtofun {𝓤} X) (Idtofun' {𝓤} X) (refl {x = yoneda-elem {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} X (λ x. X → x) (idtofun {𝓤} X)})
+
+-- @generated f
+abbrev pub f {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (isv : is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g') → (x : X) → Y
+f {X = X} {Y = Y} g' isv = (vv-equivs-are-equivs {𝓥, 𝓤} {X = Y} {Y = X} g' isv).pr₁.pr₁
+
+-- @generated gf
+abbrev pub gf {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (isv : is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g') → (x : X) → ◌＝◌ {𝓤} {X = X} (g' (f {𝓤, 𝓥} {X = X} {Y = Y} g' isv x)) x
+gf {X = X} {Y = Y} g' isv = (vv-equivs-are-equivs {𝓥, 𝓤} {X = Y} {Y = X} g' isv).pr₁.pr₂
+
+-- @generated η
+abbrev pub η {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (isv : is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g') → (x : X) → (y : Y) → (x' : ◌＝◌ {𝓥} {X = Y} (f {𝓤, 𝓥} {X = X} {Y = Y} g' isv x) y) → ◌＝◌ {𝓤} {X = X} (g' y) x
+η {X = X} {Y = Y} g' isv x y p' = transport {𝓥, 𝓤} {X = Y} (λ -'. ◌＝◌ {𝓤} {X = X} (g' -') x) {x = f {𝓤, 𝓥} {X = X} {Y = Y} g' isv x} {y = y} p' (gf {𝓤, 𝓥} {X = X} {Y = Y} g' isv x)
+
+-- @generated hass
+abbrev pub hass {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (isv : is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g') → (x : X) → (y : Y) → has-section {𝓥, 𝓤} {X = ◌＝◌ {𝓥} {X = Y} (f {𝓤, 𝓥} {X = X} {Y = Y} g' isv x) y} {Y = ◌＝◌ {𝓤} {X = X} (g' y) x} (η {𝓤, 𝓥} {X = X} {Y = Y} g' isv x y)
+hass {X = X} {Y = Y} g' isv x = Yoneda-section-forth {𝓥, 𝓤} {X = Y} (λ x'. ◌＝◌ {𝓤} {X = X} (g' x') x) (f {𝓤, 𝓥} {X = X} {Y = Y} g' isv x) (η {𝓤, 𝓥} {X = X} {Y = Y} g' isv x) (isv x)
+
+-- @generated is-vv-equiv-has-adj
+abbrev pub is-vv-equiv-has-adj {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (x : is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g') → has-adj {𝓤, 𝓥} {X = X} {Y = Y} g'
+is-vv-equiv-has-adj {X = X} {Y = Y} g' isv = record { pr₁ = f {𝓤, 𝓥} {X = X} {Y = Y} g' isv ; pr₂ = record { pr₁ = η {𝓤, 𝓥} {X = X} {Y = Y} g' isv ; pr₂ = hass {𝓤, 𝓥} {X = X} {Y = Y} g' isv } }
+
+-- @generated γ₂
+abbrev pub γ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (φ : is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g') → has-adj {𝓤, 𝓥} {X = X} {Y = Y} g'
+γ₂ {X = X} {Y = Y} g' φ = is-vv-equiv-has-adj {𝓤, 𝓥} {X = X} {Y = Y} g' φ
+
+-- @generated is-vv-equiv-has-adj'
+abbrev pub is-vv-equiv-has-adj' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (g' : Y → X) → (x : is-vv-equiv {𝓥, 𝓤} {X = Y} {Y = X} g') → Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (X → Y) (λ f'. (x' : X) → (y : Y) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f' x') y) (◌＝◌ {𝓤} {X = X} (g' y) x'))
+is-vv-equiv-has-adj' {X = X} {Y = Y} g' φ = record { pr₁ = (γ₂ {𝓤, 𝓥} {X = X} {Y = Y} g' φ).pr₁ ; pr₂ = λ x y. record { pr₁ = (γ₂ {𝓤, 𝓥} {X = X} {Y = Y} g' φ).pr₂.pr₁ x y ; pr₂ = nats-with-sections-are-equivs {𝓥, 𝓤} {X = Y} (λ x'. ◌＝◌ {𝓤} {X = X} (g' x') x) ((γ₂ {𝓤, 𝓥} {X = X} {Y = Y} g' φ).pr₁ x) ((γ₂ {𝓤, 𝓥} {X = X} {Y = Y} g' φ).pr₂.pr₁ x) ((γ₂ {𝓤, 𝓥} {X = X} {Y = Y} g' φ).pr₂.pr₂ x) y } }
+
+-- @generated left-inverse-bis
+abbrev pub left-inverse-bis {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y y} (◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = y} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p') p') (refl {x = y})
+left-inverse-bis {X = X} {x = x} {y = y} = yoneda-elem-lc {𝓤, 𝓤} X x (λ x'. ◌＝◌ {𝓤} {X = X} x' x') (λ x' p'. ◌∙◌ {𝓤} {X = X} {x = x'} {y = x} {z = x'} (◌⁻¹ {𝓤} {X = X} {x = x} {y = x'} p') p') (λ x' p'. refl {x = x'}) (refl {x = yoneda-elem {𝓤, 𝓤} {X = X} x (λ x'. ◌＝◌ {𝓤} {X = X} x' x') (λ x' p'. ◌∙◌ {𝓤} {X = X} {x = x'} {y = x} {z = x'} (◌⁻¹ {𝓤} {X = X} {x = x} {y = x'} p') p')}) y
+
+-- @generated γ
+abbrev pub γ {𝓤 𝓥} : (fe₀ : FunExt {𝓥, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓥}) → {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (φ : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → is-prop {𝓤 ⊔ 𝓥} (has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y))
+γ fe₀ fe₁ {X = X} A' x η'' φ y = retractions-have-at-most-one-section {𝓤, 𝓥} fe₀ fe₁ {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y) (nat-retraction-is-section {𝓤, 𝓥} {X = X} A' x η'' φ y)
+
+-- @generated nat-having-section-is-prop
+abbrev pub nat-having-section-is-prop {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓥, 𝓤}) → (fe₂ : FunExt {𝓥, 𝓥}) → {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → is-prop {𝓤 ⊔ 𝓥} ((y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y))
+nat-having-section-is-prop fe₀ fe₁ fe₂ {X = X} A' x η'' φ = Π-is-prop {𝓤, 𝓤 ⊔ 𝓥} fe₀ {X = X} (λ x'. has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x x'} {Y = A' x'} (η'' x')) (γ {𝓤, 𝓥} fe₁ fe₂ {X = X} A' x η'' φ) φ
+
+-- @generated nat-retraction-is-section-uniquely
+abbrev pub nat-retraction-is-section-uniquely {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓤}) → {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (η'' : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → (x' : (y : X) → has-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y)) → (y : X) → is-singleton {𝓤 ⊔ 𝓥} (is-section {𝓤, 𝓥} {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y))
+nat-retraction-is-section-uniquely fe₀ fe₁ {X = X} A' x η'' hs y = pointed-props-are-singletons {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤} {X = A' y → Id {𝓤} {X = X} x y} (λ r''. ◌∼◌ {𝓤, 𝓤} (Id {𝓤} {X = X} x y) (λ x'. Id {𝓤} {X = X} x y) (λ x'. r'' (η'' y x')) (λ x'. x'))} (nat-retraction-is-section {𝓤, 𝓥} {X = X} A' x η'' hs y) (sections-have-at-most-one-retraction {𝓤, 𝓥} fe₀ fe₁ {X = Id {𝓤} {X = X} x y} {Y = A' y} (η'' y) (hs y))
+
+-- @generated refl-left-neutral-bis
+abbrev pub refl-left-neutral-bis {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → {p : ◌＝◌ {𝓤} {X = X} x y} → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (refl {x = x}) p) p
+refl-left-neutral-bis {X = X} {x = x} {y = y} {p = p'} = yoneda-lemma {𝓤, 𝓤} {X = X} x (Id {𝓤} {X = X} x) (λ y' x'. x') y p'
+
+-- @generated right-inverse-bis
+abbrev pub right-inverse-bis {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x} (refl {x = x}) (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = x} p' (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p'))
+right-inverse-bis {X = X} {x = x} {y = y} = yoneda-const {𝓤, 𝓤} {X = X} {B = ◌＝◌ {𝓤} {X = X} x x} {x = x} (λ x' p'. ◌∙◌ {𝓤} {X = X} {x = x} {y = x'} {z = x} p' (◌⁻¹ {𝓤} {X = X} {x = x} {y = x'} p')) y
+
+-- @generated singleton-representable
+abbrev pub singleton-representable {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓥}) → (x : ∃! {𝓤, 𝓥} {X = X} A') → is-representable {𝓤, 𝓥} {X = X} A'
+singleton-representable X A' r'' = record { pr₁ = (r'').pr₁.pr₁ ; pr₂ = record { pr₁ = yoneda-nat {𝓤, 𝓥} {X = X} (r'').pr₁.pr₁ A' (r'').pr₁.pr₂ ; pr₂ = Yoneda-Theorem-forth {𝓤, 𝓥} {X = X} A' (r'').pr₁.pr₁ (yoneda-nat {𝓤, 𝓥} {X = X} (r'').pr₁.pr₁ A' (r'').pr₁.pr₂) record { pr₁ = record { pr₁ = (r'').pr₁.pr₁ ; pr₂ = (r'').pr₁.pr₂ } ; pr₂ = (r'').pr₂ } } }
+
+-- @generated singleton-types-are-singletons-bis
+abbrev pub singleton-types-are-singletons-bis {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → is-central {𝓤} (singleton-type {𝓤} {X = X} x) record { pr₁ = x ; pr₂ = refl {x = x} }
+singleton-types-are-singletons-bis {X = X} x r'' = yoneda-const {𝓤, 𝓤} {X = X} {B = singleton-type {𝓤} {X = X} x} {x = x} (λ y p'. record { pr₁ = y ; pr₂ = p' }) (r'').pr₁ (r'').pr₂
+
+-- @generated to-Σ-Id'
+abbrev pub to-Σ-Id' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (τ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {patternInTele1 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : Sigma {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ (patternInTele1).pr₁) (λ p'. ◌＝◌ {𝓥} {X = A (patternInTele1).pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (patternInTele0).pr₁} {y = (patternInTele1).pr₁} p' (patternInTele0).pr₂) (patternInTele1).pr₂)) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 patternInTele1
+to-Σ-Id' {X = X} {A = A'} σ τ {patternInTele0 = patternInTele0} {patternInTele1 = patternInTele1} = to-Σ-Id {𝓤, 𝓥} {X = X} {A = A'} {patternInTele0 = patternInTele0} {patternInTele1 = patternInTele1}
+
+-- @generated univalence-via-singletons
+abbrev pub univalence-via-singletons {𝓤} : ◌↔◌ {𝓤 + 1, 𝓤 + 1} (is-univalent {𝓤}) ((X : ◌̇ {𝓤}) → existsUnique {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (◌≃◌ {𝓤, 𝓤} X))
+univalence-via-singletons = record { pr₁ = univalence-via-singletons→ {𝓤} ; pr₂ = univalence-via-singletons← {𝓤} }
+
+-- @generated yoneda-elem-is-equiv
+abbrev pub yoneda-elem-is-equiv {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → is-equiv {𝓤 ⊔ 𝓥, 𝓥} {X = Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'} {Y = A' x} (yoneda-elem {𝓤, 𝓥} {X = X} x A')
+yoneda-elem-is-equiv fe₀ fe₁ {X = X} x A' = qinvs-are-equivs {𝓤 ⊔ 𝓥, 𝓥} {X = Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'} {Y = A' x} (yoneda-elem {𝓤, 𝓥} {X = X} x A') record { pr₁ = yoneda-nat {𝓤, 𝓥} {X = X} x A' ; pr₂ = record { pr₁ = yoneda-lemma' {𝓤, 𝓥} fe₀ fe₁ {X = X} x A' ; pr₂ = yoneda-computation {𝓤, 𝓥} {X = X} x A' } }
+
+-- @generated yoneda-equivalence-Σ
+abbrev pub yoneda-equivalence-Σ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A') (Sigma {𝓤, 𝓤 ⊔ 𝓥} X (λ x. Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A'))
+yoneda-equivalence-Σ fe₀ fe₁ {X = X} A' = Σ-cong {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} A' (λ x. Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') (λ x. yoneda-equivalence {𝓤, 𝓥} fe₀ fe₁ {X = X} x A')
+
+-- @generated yoneda-nat-Eq
+abbrev pub yoneda-nat-Eq {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (x : ◌≃◌ {𝓤, 𝓤} X Y) → Nat {𝓤 + 1, 𝓤 + 1, 𝓤} {X = Type 𝓤} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} Y) (◌≃◌ {𝓤, 𝓤} X)
+yoneda-nat-Eq X Y = yoneda-nat {𝓤 + 1, 𝓤} {X = Type 𝓤} Y (◌≃◌ {𝓤, 𝓤} X)
+
+-- @generated ⁻¹-contravariant-bis
+abbrev pub ⁻¹-contravariant-bis {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p' : ◌＝◌ {𝓤} {X = X} x y) → {z : X} → (q' : ◌＝◌ {𝓤} {X = X} y z) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} z x} (◌∙◌ {𝓤} {X = X} {x = z} {y = y} {z = x} (◌⁻¹ {𝓤} {X = X} {x = y} {y = z} q') (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p')) (◌⁻¹ {𝓤} {X = X} {x = x} {y = z} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p' q'))
+⁻¹-contravariant-bis {X = X} {x = x} {y = y} p' {z = z} = yoneda-elem-lc {𝓤, 𝓤} X y (λ x'. ◌＝◌ {𝓤} {X = X} x' x) (λ z' q'. ◌∙◌ {𝓤} {X = X} {x = z'} {y = y} {z = x} (◌⁻¹ {𝓤} {X = X} {x = y} {y = z'} q') (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p')) (λ z' q'. ◌⁻¹ {𝓤} {X = X} {x = x} {y = z'} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z'} p' q')) (refl-left-neutral-bis {𝓤} {X = X} {x = y} {y = x} {p = yoneda-elem {𝓤, 𝓤} {X = X} y (λ x'. ◌＝◌ {𝓤} {X = X} x' x) (λ z' q'. ◌⁻¹ {𝓤} {X = X} {x = x} {y = z'} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z'} p' q'))}) z
+
+-- @generated ⁻¹-involutive-bis
+abbrev pub ⁻¹-involutive-bis {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌⁻¹ {𝓤} {X = X} {x = y} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p')) p'
+⁻¹-involutive-bis {X = X} {x = x} {y = y} = yoneda-elem-lc {𝓤, 𝓤} X x (◌＝◌ {𝓤} {X = X} x) (λ x' p'. ◌⁻¹ {𝓤} {X = X} {x = x'} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = x'} p')) (λ x' p'. p') (refl {x = yoneda-elem {𝓤, 𝓤} {X = X} x (◌＝◌ {𝓤} {X = X} x) (λ x' p'. ◌⁻¹ {𝓤} {X = X} {x = x'} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = x'} p'))}) y
 

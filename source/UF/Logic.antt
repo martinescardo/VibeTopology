@@ -4,47 +4,41 @@
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
 from VibeTopology.MLTT.Negation use ◌≠◌
-from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.UF.FunExt use Fun-Ext
-from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁
-from VibeTopology.UF.Subsingletons use is-prop, ×-is-prop, 𝟘-is-prop
+from VibeTopology.UF.FunExt use Fun-Ext, funext
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.Subsingletons use 𝟘-is-prop
 from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
-from VibeTopology.UF.SubtypeClassifier use holds-is-prop, Ω, ◌holds
+from VibeTopology.UF.SubtypeClassifier use holds-is-prop, not, Ω, ◌holds
+pub mod AllCombinators
+pub mod Conjunction
+pub mod Disjunction
+pub mod Existential
+pub mod Implication
+pub mod Universal
 
 -- @generated Truncation-∥◌∥Ω
 abbrev pub Truncation-∥◌∥Ω {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → Ω {𝓤}
 Truncation-∥◌∥Ω pt A = record { pr₁ = (pt).∥◌∥ A ; pr₂ = (pt).∥∥-is-prop A }
 
--- @generated Existential-∃[꞉]-syntax
-abbrev pub Existential-∃[꞉]-syntax {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → ◌̇ {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-Existential-∃[꞉]-syntax pt I A = Truncation-∥◌∥Ω {𝓤 ⊔ 𝓥} pt (Sigma {𝓤, 𝓥} I A)
-
--- @generated Universal-γ
-abbrev pub Universal-γ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (I : ◌̇ {𝓤}) → (P : I → Ω {𝓥}) → is-prop {𝓤 ⊔ 𝓥} ((i : I) → ◌holds {𝓥} (P i))
-Universal-γ fe I P = Π-is-prop {𝓤, 𝓥} fe {X = I} (λ x. ◌holds {𝓥} (P x)) (λ x. holds-is-prop {𝓥} (P x))
-
--- @generated Universal-∀[꞉]-syntax
-abbrev pub Universal-∀[꞉]-syntax {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-Universal-∀[꞉]-syntax fe I P = record { pr₁ = (i : I) → ◌holds {𝓥} (P i) ; pr₂ = Universal-γ {𝓤, 𝓥} fe I P }
-
--- @generated Conjunction-γ
-abbrev pub Conjunction-γ {𝓤 𝓥} : (P : Ω {𝓤}) → (Q : Ω {𝓥}) → is-prop {𝓤 ⊔ 𝓥} (◌×'◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q))
-Conjunction-γ P Q = ×-is-prop {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q) (holds-is-prop {𝓤} P) (holds-is-prop {𝓥} Q)
-
--- @generated Conjunction-◌∧'◌
-abbrev pub Conjunction-◌∧'◌ {𝓤 𝓥} : (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-Conjunction-◌∧'◌ P Q = record { pr₁ = ◌×'◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q) ; pr₂ = Conjunction-γ {𝓤, 𝓥} P Q }
-
 -- @generated Negation-of-equality-◌≢◌
 abbrev pub Negation-of-equality-◌≢◌ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : X) → Ω {𝓤}
 Negation-of-equality-◌≢◌ fe {X = X} x y = record { pr₁ = ◌≠◌ {𝓤} {X = X} x y ; pr₂ = Π-is-prop {𝓤, 0} fe {X = ◌＝◌ {𝓤} {X = X} x y} (λ x'. 𝟘 {0}) (λ x'. 𝟘-is-prop {0}) }
 
--- @generated Implication-γ
-abbrev pub Implication-γ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → is-prop {𝓤 ⊔ 𝓥} (◌holds {𝓤} P → ◌holds {𝓥} Q)
-Implication-γ fe P Q = Π-is-prop {𝓤, 𝓥} fe {X = ◌holds {𝓤} P} (λ x. ◌holds {𝓥} Q) (λ x. holds-is-prop {𝓥} Q)
+-- @generated Truncation-∥∥Ω-rec
+abbrev pub Truncation-∥∥Ω-rec {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : Ω {𝓥}) → (x : X → ◌holds {𝓥} P) → (x' : (pt₀).∥◌∥ X) → ◌holds {𝓥} P
+Truncation-∥∥Ω-rec pt₀ pt₁ {X = X} P = (pt₁).∥∥-rec X (◌holds {𝓥} P) (holds-is-prop {𝓥} P)
 
--- @generated Implication-◌⇒◌
-abbrev pub Implication-◌⇒◌ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-Implication-◌⇒◌ fe P Q = record { pr₁ = ◌holds {𝓤} P → ◌holds {𝓥} Q ; pr₂ = Implication-γ {𝓤, 𝓥} fe P Q }
+-- @generated Negation-⇁◌
+abbrev pub Negation-⇁◌ {𝓤} : (fe : funext {𝓤, 0}) → (x : Ω {𝓤}) → Ω {𝓤}
+Negation-⇁◌ fe = not {𝓤} fe
+
+-- @generated Negation-⇁⇁◌
+abbrev pub Negation-⇁⇁◌ {𝓤} : (fe : funext {𝓤, 0}) → (x : Ω {𝓤}) → Ω {𝓤}
+Negation-⇁⇁◌ fe p = Negation-⇁◌ {𝓤} fe (Negation-⇁◌ {𝓤} fe p)
+
+-- @generated Equality-◌＝ₚ◌
+abbrev pub Equality-◌＝ₚ◌ {𝓤} : {X : ◌̇ {𝓤}} → (s : is-set {𝓤} X) → (x : X) → (x' : X) → Ω {𝓤}
+Equality-◌＝ₚ◌ {X = X} s x y = record { pr₁ = ◌＝◌ {𝓤} {X = X} x y ; pr₂ = s x y }
 

@@ -3,190 +3,203 @@
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Negation use is-decidable, ¬◌
+from VibeTopology.MLTT.Negation use is-decidable, ¬¬¬◌, ¬¬◌, ¬◌, ◌≠◌
+from VibeTopology.MLTT.Pi use id, Π, ◌∘◌
+from VibeTopology.MLTT.Plus use Cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+from VibeTopology.MLTT.Two use 𝟚
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use fiber
-from VibeTopology.UF.ClassicalLogic use EM
-from VibeTopology.UF.Embeddings use ap-is-equiv, to-subtype-＝-≃
-from VibeTopology.UF.Equiv use equiv-to-prop, equivs-are-vv-equivs, is-equiv, logically-equivalent-props-are-equivalent, ≃-refl, ≃-sym, ⌜⌝⁻¹-is-equiv, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
+from VibeTopology.Notation.General use fiber, fix, ◌↔◌
+from VibeTopology.UF.Base use to-Σ-＝
+from VibeTopology.UF.ClassicalLogic use EM, EM-gives-LEM, typal-WEM
+from VibeTopology.UF.Embeddings use ap-is-equiv, embeddings-are-lc, equivs-are-embeddings, is-embedding, to-subtype-＝-≃, ∘-is-embedding
+from VibeTopology.UF.Equiv use eqtofun, equiv-to-prop, equivs-are-lc, equivs-are-vv-equivs, idtofun, inverses-are-equivs, inverses-are-sections, is-equiv, logically-equivalent-props-are-equivalent, qinveq, ≃-comp, ≃-refl, ≃-sym, ⌜⌝⁻¹-is-equiv, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
 from VibeTopology.UF.Equiv-FunExt use prop-univalent-≃, ≃-cong
-from VibeTopology.UF.EquivalenceExamples use total-fiber-is-domain, Σ-change-of-variable, Σ-cong, 𝟙-≃-singleton
-from VibeTopology.UF.FunExt use FunExt
+from VibeTopology.UF.EquivalenceExamples use empty-≃-𝟘, pr₁-fiber-equiv, total-fiber-is-domain, Σ-change-of-variable, Σ-change-of-variable-≃, Σ-cong, 𝟙-≃-singleton
+from VibeTopology.UF.ExitPropTrunc use to-fix
+from VibeTopology.UF.FunExt use FunExt, funext
 from VibeTopology.UF.ImageAndSurjection use image
-from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁
+from VibeTopology.UF.KrausLemma use fix-is-prop
+from VibeTopology.UF.PropIndexedPiSigma use prop-indexed-product
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+from VibeTopology.UF.Retracts use is-section, retract◌of◌, section
+from VibeTopology.UF.Section-Embedding use section-embedding-gives-collapsible
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Subsingletons use PropExt, is-prop, is-singleton, 𝟘-is-prop, 𝟙-is-prop
-from VibeTopology.UF.SubtypeClassifier use Ω
+from VibeTopology.UF.Sets-Properties use equiv-to-set
+from VibeTopology.UF.Subsingletons use PropExt, is-prop, is-singleton, pointed-props-are-singletons, propext, Σ-is-prop, 𝟘-is-prop, 𝟙-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, negations-are-props, Π-is-prop, Π₂-is-prop
+from VibeTopology.UF.SubtypeClassifier use false-gives-equal-⊥, holds-is-prop, true-gives-equal-⊤, Ω, Ω-extensionality, ⊤, ⊥, ◌holds
+from VibeTopology.UF.SubtypeClassifier-Properties use Ω-extensionality-≃, Ω-is-set, 𝟚-to-Ω, 𝟚-to-Ω-fiber
 from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
 from VibeTopology.UF.Univalence use Univalence, is-univalent, univalence-≃
 from VibeTopology.UF.UniverseEmbedding use Lift, Lift-is-embedding, Lift-is-universe-embedding, prop-fiber-Lift
 use VibeTopology.Various.LawvereFPT.generalized-Coquand
+pub mod Image
 
 -- @generated ◌is◌small
 abbrev pub ◌is◌small {𝓤 𝓥} : (x : ◌̇ {𝓤}) → ◌̇ {(𝓥 + 1) ⊔ 𝓤}
-◌is◌small X = Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X)
+◌is◌small X'' = Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X'')
 
 -- @generated ◌is-locally◌small
 abbrev pub ◌is-locally◌small {𝓤 𝓥} : (x : ◌̇ {𝓤}) → ◌̇ {(𝓥 + 1) ⊔ 𝓤}
-◌is-locally◌small X = (x : X) → (y : X) → ◌is◌small {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y)
+◌is-locally◌small X'' = (x : X'') → (y : X'') → ◌is◌small {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X''} x y)
 
 -- @generated Set-Replacement
 abbrev pub Set-Replacement {𝓦 𝓣 𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓦 ⊔ 𝓣}) → Type _
-Set-Replacement pt = (X : ◌̇ {𝓣}) → (Y : ◌̇ {𝓦}) → (f' : X → Y) → ◌is◌small {𝓣, 𝓤} X → ◌is-locally◌small {𝓦, 𝓥} Y → is-set {𝓦} Y → ◌is◌small {𝓦 ⊔ 𝓣, 𝓤 ⊔ 𝓥} (image {𝓣, 𝓦} pt {X = X} {Y = Y} f')
+Set-Replacement pt = (X'' : ◌̇ {𝓣}) → (Y : ◌̇ {𝓦}) → (f' : X'' → Y) → ◌is◌small {𝓣, 𝓤} X'' → ◌is-locally◌small {𝓦, 𝓥} Y → is-set {𝓦} Y → ◌is◌small {𝓦 ⊔ 𝓣, 𝓤 ⊔ 𝓥} (image {𝓣, 𝓦} pt {X = X''} {Y = Y} f')
 
 -- @generated is-small
 abbrev pub is-small {𝓤} : (x : ◌̇ {𝓤 + 1}) → ◌̇ {𝓤 + 1}
-is-small X = ◌is◌small {𝓤 + 1, 𝓤} X
+is-small X'' = ◌is◌small {𝓤 + 1, 𝓤} X''
 
 -- @generated is-locally-small
 abbrev pub is-locally-small {𝓤} : (x : ◌̇ {𝓤 + 1}) → ◌̇ {𝓤 + 1}
-is-locally-small X = (x : X) → (y : X) → is-small {𝓤} (◌＝◌ {𝓤 + 1} {X = X} x y)
+is-locally-small X'' = (x : X'') → (y : X'') → is-small {𝓤} (◌＝◌ {𝓤 + 1} {X = X''} x y)
 
 -- @generated a₁
-abbrev pub a₁ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (ua : Univalence {𝓤 ⊔ 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X)) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X))
-a₁ X ua Y = ≃-sym {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X)) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X)) (univalence-≃ {𝓤 ⊔ 𝓥} ua (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X))
+abbrev pub a₁ {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ua : Univalence {𝓤 ⊔ 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'')) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X''))
+a₁ X'' ua Y = ≃-sym {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'')) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'')) (univalence-≃ {𝓤 ⊔ 𝓥} ua (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X''))
 
 -- @generated a₀
-abbrev pub a₀ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌≃◌ {𝓥, 𝓤} Y X) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X))
-a₀ ua₀ X ua₁ ua₂ Y = ≃-cong {𝓥, 𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua₂ ua₂) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) Y X (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X) (≃-sym {𝓤 ⊔ 𝓥, 𝓥} (Lift {𝓥, 𝓤} Y) Y (Lift-is-universe-embedding {𝓥, 𝓤} Y)) (≃-sym {𝓤 ⊔ 𝓥, 𝓤} (Lift {𝓤, 𝓥} X) X (Lift-is-universe-embedding {𝓤, 𝓥} X))
+abbrev pub a₀ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X'' : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌≃◌ {𝓥, 𝓤} Y X'') (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X''))
+a₀ ua₀ X'' ua₁ ua₂ Y = ≃-cong {𝓥, 𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua₂ ua₂) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) Y X'' (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'') (≃-sym {𝓤 ⊔ 𝓥, 𝓥} (Lift {𝓥, 𝓤} Y) Y (Lift-is-universe-embedding {𝓥, 𝓤} Y)) (≃-sym {𝓤 ⊔ 𝓥, 𝓤} (Lift {𝓤, 𝓥} X'') X'' (Lift-is-universe-embedding {𝓤, 𝓥} X''))
 
 -- @generated a
-abbrev pub a {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y X) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X))
-a ua₀ X ua₁ ua₂ Y = let r = ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X) in ◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y X) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X)) r (a₀ {𝓤, 𝓥} ua₀ X ua₁ ua₂ Y) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X)) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X)) r (a₁ {𝓤, 𝓥} X ua₁ Y) (◌■ {(𝓤 + 1) ⊔ (𝓥 + 1)} r))
+abbrev pub a {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X'' : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y X'') (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X''))
+a ua₀ X'' ua₁ ua₂ Y = let r'' = ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'') in ◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y X'') (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'')) r'' (a₀ {𝓤, 𝓥} ua₀ X'' ua₁ ua₂ Y) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'')) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'')) r'' (a₁ {𝓤, 𝓥} X'' ua₁ Y) (◌■ {(𝓤 + 1) ⊔ (𝓥 + 1)} r''))
 
 -- @generated b
-abbrev pub b {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → ◌≃◌ {𝓤 ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X)) (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X)))
-b ua₀ X ua₁ ua₂ = Σ-cong {𝓥 + 1, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓥}} (λ x. ◌≃◌ {𝓥, 𝓤} x X) (λ x. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} x) (Lift {𝓤, 𝓥} X)) (a {𝓤, 𝓥} ua₀ X ua₁ ua₂)
+abbrev pub b {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X'' : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → ◌≃◌ {𝓤 ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X'')) (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X'')))
+b ua₀ X'' ua₁ ua₂ = Σ-cong {𝓥 + 1, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓥}} (λ x. ◌≃◌ {𝓥, 𝓤} x X'') (λ x. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} x) (Lift {𝓤, 𝓥} X'')) (a {𝓤, 𝓥} ua₀ X'' ua₁ ua₂)
 
 -- @generated c
-abbrev pub c {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → is-prop {𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X))
-c ua₀ X ua₁ ua₂ = equiv-to-prop {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X))) (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X)) (b {𝓤, 𝓥} ua₀ X ua₁ ua₂) (Lift-is-embedding {𝓥, 𝓤} ua₂ ua₁ (Lift {𝓤, 𝓥} X))
+abbrev pub c {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X'' : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → is-prop {𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X''))
+c ua₀ X'' ua₁ ua₂ = equiv-to-prop {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} X''))) (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y X'')) (b {𝓤, 𝓥} ua₀ X'' ua₁ ua₂) (Lift-is-embedding {𝓥, 𝓤} ua₂ ua₁ (Lift {𝓤, 𝓥} X''))
 
 -- @generated being-small-is-prop
-abbrev pub being-small-is-prop {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → is-prop {𝓤 ⊔ (𝓥 + 1)} (◌is◌small {𝓤, 𝓥} X)
-being-small-is-prop ua₀ X ua₁ ua₂ = c {𝓤, 𝓥} ua₀ X ua₁ ua₂
+abbrev pub being-small-is-prop {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (X'' : ◌̇ {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → is-prop {𝓤 ⊔ (𝓥 + 1)} (◌is◌small {𝓤, 𝓥} X'')
+being-small-is-prop ua₀ X'' ua₁ ua₂ = c {𝓤, 𝓥} ua₀ X'' ua₁ ua₂
 
 -- @generated is-large
 abbrev pub is-large {𝓤} : (x : ◌̇ {𝓤 + 1}) → ◌̇ {𝓤 + 1}
-is-large X = ¬◌ {𝓤 + 1} (is-small {𝓤} X)
+is-large X'' = ¬◌ {𝓤 + 1} (is-small {𝓤} X'')
 
 -- @generated ◌＝⟦◌⟧◌
 abbrev pub ◌＝⟦◌⟧◌ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (x' : ◌is-locally◌small {𝓤, 𝓥} X) → (x'' : X) → ◌̇ {𝓥}
-◌＝⟦◌⟧◌ {X = X} x ls y = (ls x y).pr₁
+◌＝⟦◌⟧◌ {X = X''} x ls y = (ls x y).pr₁
 
 -- @generated ＝⟦◌⟧-gives-＝
 abbrev pub ＝⟦◌⟧-gives-＝ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (ls : ◌is-locally◌small {𝓤, 𝓥} X) → {x : X} → {y : X} → (x' : ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X} x ls y) → ◌＝◌ {𝓤} {X = X} x y
-＝⟦◌⟧-gives-＝ {X = X} ls {x = x} {y = y} = ⌜◌⌝ {𝓥, 𝓤} {X = ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X} x ls y} {Y = ◌＝◌ {𝓤} {X = X} x y} (ls x y).pr₂
+＝⟦◌⟧-gives-＝ {X = X''} ls {x = x} {y = y} = ⌜◌⌝ {𝓥, 𝓤} {X = ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls y} {Y = ◌＝◌ {𝓤} {X = X''} x y} (ls x y).pr₂
 
 -- @generated resized
-abbrev pub resized {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : ◌is◌small {𝓤, 𝓥} X) → ◌̇ {𝓥}
-resized X = λ r. (r).pr₁
+abbrev pub resized {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (x : ◌is◌small {𝓤, 𝓥} X'') → ◌̇ {𝓥}
+resized X'' = λ r''. (r'').pr₁
 
 -- @generated ＝⟦◌⟧-refl
-abbrev pub ＝⟦◌⟧-refl {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X) → (x : X) → ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X} x ls x
-＝⟦◌⟧-refl X ls x = ⌜◌⌝ {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X} x x} {Y = resized {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x x) (ls x x)} (≃-sym {𝓥, 𝓤} (resized {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x x) (ls x x)) (◌＝◌ {𝓤} {X = X} x x) (ls x x).pr₂) (refl {x = x})
+abbrev pub ＝⟦◌⟧-refl {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X'') → (x : X'') → ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls x
+＝⟦◌⟧-refl X'' ls x = ⌜◌⌝ {𝓤, 𝓥} {X = ◌＝◌ {𝓤} {X = X''} x x} {Y = resized {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X''} x x) (ls x x)} (≃-sym {𝓥, 𝓤} (resized {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X''} x x) (ls x x)) (◌＝◌ {𝓤} {X = X''} x x) (ls x x).pr₂) (refl {x = x})
 
 -- @generated singletons-have-any-size
-abbrev pub singletons-have-any-size {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X) → ◌is◌small {𝓤, 𝓥} X
-singletons-have-any-size X i = record { pr₁ = 𝟙 {𝓥} ; pr₂ = 𝟙-≃-singleton {𝓤, 𝓥} X i }
+abbrev pub singletons-have-any-size {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X'') → ◌is◌small {𝓤, 𝓥} X''
+singletons-have-any-size X'' i' = record { pr₁ = 𝟙 {𝓥} ; pr₂ = 𝟙-≃-singleton {𝓤, 𝓥} X'' i' }
 
 -- @generated ◌is◌small-map
 abbrev pub ◌is◌small-map {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓦 + 1)}
-◌is◌small-map {X = X} {Y = Y} f' = (y : Y) → ◌is◌small {𝓤 ⊔ 𝓥, 𝓦} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f' y)
+◌is◌small-map {X = X''} {Y = Y} f' = (y : Y) → ◌is◌small {𝓤 ⊔ 𝓥, 𝓦} (fiber {𝓤, 𝓥} {X = X''} {Y = Y} f' y)
 
 -- @generated equivs-have-any-size
 abbrev pub equivs-have-any-size {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'
-equivs-have-any-size {X = X} {Y = Y} f' e' y = singletons-have-any-size {𝓤 ⊔ 𝓥, 𝓦} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f' y) (equivs-are-vv-equivs {𝓤, 𝓥} {X = X} {Y = Y} f' e' y)
+equivs-have-any-size {X = X''} {Y = Y} f' e' y = singletons-have-any-size {𝓤 ⊔ 𝓥, 𝓦} (fiber {𝓤, 𝓥} {X = X''} {Y = Y} f' y) (equivs-are-vv-equivs {𝓤, 𝓥} {X = X''} {Y = Y} f' e' y)
 
 -- @generated equivs-have-any-size'
-abbrev pub equivs-have-any-size' {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (𝕗 : ◌≃◌ {𝓤, 𝓥} X Y) → ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} (⌜◌⌝ {𝓤, 𝓥} {X = X} {Y = Y} 𝕗)
-equivs-have-any-size' X Y r = equivs-have-any-size {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} (r).pr₁ (r).pr₂
+abbrev pub equivs-have-any-size' {𝓤 𝓥 𝓦} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (𝕗 : ◌≃◌ {𝓤, 𝓥} X'' Y) → ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} (⌜◌⌝ {𝓤, 𝓥} {X = X''} {Y = Y} 𝕗)
+equivs-have-any-size' X'' Y r'' = equivs-have-any-size {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} (r'').pr₁ (r'').pr₂
 
 -- @generated Q
-abbrev pub Q {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (d : is-decidable {𝓤} P) → (x : is-decidable {𝓤} P) → ◌̇ {𝓥}
-Q P i d (inl p) = 𝟙 {𝓥}
-Q P i d (inr n) = 𝟘 {𝓥}
+abbrev pub Q {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (d' : is-decidable {𝓤} P) → (x : is-decidable {𝓤} P) → ◌̇ {𝓥}
+Q P i' d' (inl p) = 𝟙 {𝓥}
+Q P i' d' (inr n) = 𝟘 {𝓥}
 
 -- @generated f
-abbrev pub f {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (d : is-decidable {𝓤} P) → (d' : is-decidable {𝓤} P) → (x : P) → Q {𝓤, 𝓥} P i d d'
-f P i d (inl p) p' = record {  }
-f P i d (inr n) p = 𝟘-elim {𝓥, 0} {A = Q {𝓤, 𝓥} P i d (inr n)} (n p)
+abbrev pub f {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (d' : is-decidable {𝓤} P) → (d'' : is-decidable {𝓤} P) → (x : P) → Q {𝓤, 𝓥} P i' d' d''
+f P i' d' (inl p) p' = record {  }
+f P i' d' (inr n) p = 𝟘-elim {𝓥, 0} {A = Q {𝓤, 𝓥} P i' d' (inr n)} (n p)
 
 -- @generated g
-abbrev pub g {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (d : is-decidable {𝓤} P) → (d' : is-decidable {𝓤} P) → (x : Q {𝓤, 𝓥} P i d d') → P
-g P i d (inl p) q = p
-g P i d (inr n) q = 𝟘-elim {𝓤, 𝓥} {A = P} q
+abbrev pub g {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (d' : is-decidable {𝓤} P) → (d'' : is-decidable {𝓤} P) → (x : Q {𝓤, 𝓥} P i' d' d'') → P
+g P i' d' (inl p) q = p
+g P i' d' (inr n) q = 𝟘-elim {𝓤, 𝓥} {A = P} q
 
 -- @generated j
-abbrev pub j {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (d : is-decidable {𝓤} P) → (d' : is-decidable {𝓤} P) → is-prop {𝓥} (Q {𝓤, 𝓥} P i d d')
-j P i d (inl p) = 𝟙-is-prop {𝓥}
-j P i d (inr n) = 𝟘-is-prop {𝓥}
+abbrev pub j {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (d' : is-decidable {𝓤} P) → (d'' : is-decidable {𝓤} P) → is-prop {𝓥} (Q {𝓤, 𝓥} P i' d' d'')
+j P i' d' (inl p) = 𝟙-is-prop {𝓥}
+j P i' d' (inr n) = 𝟘-is-prop {𝓥}
 
 -- @generated e
-abbrev pub e {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (d : is-decidable {𝓤} P) → (d' : is-decidable {𝓤} P) → ◌≃◌ {𝓥, 𝓤} (Q {𝓤, 𝓥} P i d d') P
-e P i d d' = logically-equivalent-props-are-equivalent {𝓥, 𝓤} {P = Q {𝓤, 𝓥} P i d d'} {Q = P} (j {𝓤, 𝓥} P i d d') i (g {𝓤, 𝓥} P i d d') (f {𝓤, 𝓥} P i d d')
+abbrev pub e {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (d' : is-decidable {𝓤} P) → (d'' : is-decidable {𝓤} P) → ◌≃◌ {𝓥, 𝓤} (Q {𝓤, 𝓥} P i' d' d'') P
+e P i' d' d'' = logically-equivalent-props-are-equivalent {𝓥, 𝓤} {P = Q {𝓤, 𝓥} P i' d' d''} {Q = P} (j {𝓤, 𝓥} P i' d' d'') i' (g {𝓤, 𝓥} P i' d' d'') (f {𝓤, 𝓥} P i' d' d'')
 
 -- @generated decidable-propositions-have-any-size
 abbrev pub decidable-propositions-have-any-size {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (x : is-prop {𝓤} P) → (x' : is-decidable {𝓤} P) → ◌is◌small {𝓤, 𝓥} P
-decidable-propositions-have-any-size P i d = record { pr₁ = Q {𝓤, 𝓥} P i d d ; pr₂ = e {𝓤, 𝓥} P i d d }
+decidable-propositions-have-any-size P i' d' = record { pr₁ = Q {𝓤, 𝓥} P i' d' d' ; pr₂ = e {𝓤, 𝓥} P i' d' d' }
 
 -- @generated native-size
-abbrev pub native-size {𝓤} : (X : ◌̇ {𝓤}) → ◌is◌small {𝓤, 𝓤} X
-native-size X = record { pr₁ = X ; pr₂ = ≃-refl {𝓤} X }
+abbrev pub native-size {𝓤} : (X'' : ◌̇ {𝓤}) → ◌is◌small {𝓤, 𝓤} X''
+native-size X'' = record { pr₁ = X'' ; pr₂ = ≃-refl {𝓤} X'' }
 
 -- @generated j₁
-abbrev pub j₁ {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → is-prop {𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} P)
-j₁ P i = equiv-to-prop {𝓤, 𝓤 ⊔ 𝓥} P (Lift {𝓤, 𝓥} P) (Lift-is-universe-embedding {𝓤, 𝓥} P) i
+abbrev pub j₁ {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → is-prop {𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} P)
+j₁ P i' = equiv-to-prop {𝓤, 𝓤 ⊔ 𝓥} P (Lift {𝓤, 𝓥} P) (Lift-is-universe-embedding {𝓤, 𝓥} P) i'
 
 -- @generated a₁₁
-abbrev pub a₁₁ {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (pe : PropExt {𝓤 ⊔ 𝓥}) → (fe : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))
-a₁₁ P i pe fe Y = ≃-sym {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (prop-univalent-≃ {𝓤 ⊔ 𝓥} pe fe (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P) (j₁ {𝓤, 𝓥} P i))
+abbrev pub a₁₁ {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (pe : PropExt {𝓤 ⊔ 𝓥}) → (fe : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))
+a₁₁ P i' pe fe Y = ≃-sym {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (prop-univalent-≃ {𝓤 ⊔ 𝓥} pe fe (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P) (j₁ {𝓤, 𝓥} P i'))
 
 -- @generated a₀₁
-abbrev pub a₀₁ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓥, 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌≃◌ {𝓥, 𝓤} Y P) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))
-a₀₁ fe₀ P i fe₁ fe₂ fe₃ fe₄ fe₅ Y = ≃-cong {𝓥, 𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} fe₅ fe₂ fe₀ fe₁ fe₃ fe₄ fe₄ fe₄ fe₄ Y P (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P) (≃-sym {𝓤 ⊔ 𝓥, 𝓥} (Lift {𝓥, 𝓤} Y) Y (Lift-is-universe-embedding {𝓥, 𝓤} Y)) (≃-sym {𝓤 ⊔ 𝓥, 𝓤} (Lift {𝓤, 𝓥} P) P (Lift-is-universe-embedding {𝓤, 𝓥} P))
+abbrev pub a₀₁ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓥, 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌≃◌ {𝓥, 𝓤} Y P) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))
+a₀₁ fe₀ P i' fe₁ fe₂ fe₃ fe₄ fe₅ Y = ≃-cong {𝓥, 𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} fe₅ fe₂ fe₀ fe₁ fe₃ fe₄ fe₄ fe₄ fe₄ Y P (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P) (≃-sym {𝓤 ⊔ 𝓥, 𝓥} (Lift {𝓥, 𝓤} Y) Y (Lift-is-universe-embedding {𝓥, 𝓤} Y)) (≃-sym {𝓤 ⊔ 𝓥, 𝓤} (Lift {𝓤, 𝓥} P) P (Lift-is-universe-embedding {𝓤, 𝓥} P))
 
 -- @generated a₂
-abbrev pub a₂ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (pe : PropExt {𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓥, 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y P) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))
-a₂ fe₀ P i pe fe₁ fe₂ fe₃ fe₄ fe₅ Y = let r = ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P) in ◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y P) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) r (a₀₁ {𝓤, 𝓥} fe₀ P i fe₁ fe₂ fe₃ fe₄ fe₅ Y) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) r (a₁₁ {𝓤, 𝓥} P i pe fe₄ Y) (◌■ {(𝓤 + 1) ⊔ (𝓥 + 1)} r))
+abbrev pub a₂ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (pe : PropExt {𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓥, 𝓥}) → (Y : ◌̇ {𝓥}) → ◌≃◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y P) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))
+a₂ fe₀ P i' pe fe₁ fe₂ fe₃ fe₄ fe₅ Y = let r'' = ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P) in ◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓥, 𝓤} Y P) (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) r'' (a₀₁ {𝓤, 𝓥} fe₀ P i' fe₁ fe₂ fe₃ fe₄ fe₅ Y) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)) r'' (a₁₁ {𝓤, 𝓥} P i' pe fe₄ Y) (◌■ {(𝓤 + 1) ⊔ (𝓥 + 1)} r''))
 
 -- @generated b₁
-abbrev pub b₁ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (pe : PropExt {𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓥, 𝓥}) → ◌≃◌ {𝓤 ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y P)) (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)))
-b₁ fe₀ P i pe fe₁ fe₂ fe₃ fe₄ fe₅ = Σ-cong {𝓥 + 1, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓥}} (λ x. ◌≃◌ {𝓥, 𝓤} x P) (λ x. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} x) (Lift {𝓤, 𝓥} P)) (a₂ {𝓤, 𝓥} fe₀ P i pe fe₁ fe₂ fe₃ fe₄ fe₅)
+abbrev pub b₁ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (pe : PropExt {𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓥, 𝓥}) → ◌≃◌ {𝓤 ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y P)) (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P)))
+b₁ fe₀ P i' pe fe₁ fe₂ fe₃ fe₄ fe₅ = Σ-cong {𝓥 + 1, 𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓥}} (λ x. ◌≃◌ {𝓥, 𝓤} x P) (λ x. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} x) (Lift {𝓤, 𝓥} P)) (a₂ {𝓤, 𝓥} fe₀ P i' pe fe₁ fe₂ fe₃ fe₄ fe₅)
 
 -- @generated c₁
-abbrev pub c₁ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (pe₀ : PropExt {𝓤 ⊔ 𝓥}) → (pe₁ : PropExt {𝓥}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓤 ⊔ 𝓥, 𝓥}) → (fe₆ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (fe₇ : FunExt {𝓥, 𝓥}) → is-prop {𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y P))
-c₁ fe₀ P i pe₀ pe₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ = equiv-to-prop {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))) (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y P)) (b₁ {𝓤, 𝓥} fe₀ P i pe₀ fe₁ fe₂ fe₃ fe₄ fe₇) (prop-fiber-Lift {𝓥, 𝓤} pe₁ pe₀ fe₇ fe₆ fe₅ fe₄ (Lift {𝓤, 𝓥} P) (j₁ {𝓤, 𝓥} P i))
+abbrev pub c₁ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (pe₀ : PropExt {𝓤 ⊔ 𝓥}) → (pe₁ : PropExt {𝓥}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓤 ⊔ 𝓥, 𝓥}) → (fe₆ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (fe₇ : FunExt {𝓥, 𝓥}) → is-prop {𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y P))
+c₁ fe₀ P i' pe₀ pe₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ = equiv-to-prop {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (Sigma {𝓥 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓥}) (λ Y. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓥 ⊔ 𝓤)} (Lift {𝓥, 𝓤} Y) (Lift {𝓤, 𝓥} P))) (Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Y. ◌≃◌ {𝓥, 𝓤} Y P)) (b₁ {𝓤, 𝓥} fe₀ P i' pe₀ fe₁ fe₂ fe₃ fe₄ fe₇) (prop-fiber-Lift {𝓥, 𝓤} pe₁ pe₀ fe₇ fe₆ fe₅ fe₄ (Lift {𝓤, 𝓥} P) (j₁ {𝓤, 𝓥} P i'))
 
 -- @generated prop-being-small-is-prop
 abbrev pub prop-being-small-is-prop {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (x : is-prop {𝓤} P) → (pe₀ : PropExt {𝓤 ⊔ 𝓥}) → (pe₁ : PropExt {𝓥}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓤 ⊔ 𝓥, 𝓥}) → (fe₆ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (fe₇ : FunExt {𝓥, 𝓥}) → is-prop {𝓤 ⊔ (𝓥 + 1)} (◌is◌small {𝓤, 𝓥} P)
-prop-being-small-is-prop fe₀ P i pe₀ pe₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ = c₁ {𝓤, 𝓥} fe₀ P i pe₀ pe₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇
+prop-being-small-is-prop fe₀ P i' pe₀ pe₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ = c₁ {𝓤, 𝓥} fe₀ P i' pe₀ pe₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇
 
--- @generated F
-abbrev pub F {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘 : ◌≃◌ {𝓦, 𝓥} Y' Y) → (x : Y) → ◌̇ {𝓦}
-F {X = X} {Y = Y} f' f_size Y' 𝕘 y = (f_size y).pr₁
+-- @generated F₁
+abbrev pub F₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘' : ◌≃◌ {𝓦, 𝓥} Y' Y) → (x : Y) → ◌̇ {𝓦}
+F₁ {X = X''} {Y = Y} f' f_size Y' 𝕘' y = (f_size y).pr₁
 
--- @generated X'
-abbrev pub X' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘 : ◌≃◌ {𝓦, 𝓥} Y' Y) → ◌̇ {𝓦}
-X' {X = X} {Y = Y} f' f_size Y' 𝕘 = Sigma {𝓦, 𝓦} Y' (λ y'. (f_size (⌜◌⌝ {𝓦, 𝓥} {X = Y'} {Y = Y} 𝕘 y')).pr₁)
+-- @generated X'₂
+abbrev pub X'₂ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘' : ◌≃◌ {𝓦, 𝓥} Y' Y) → ◌̇ {𝓦}
+X'₂ {X = X''} {Y = Y} f' f_size Y' 𝕘' = Sigma {𝓦, 𝓦} Y' (λ y'. (f_size (⌜◌⌝ {𝓦, 𝓥} {X = Y'} {Y = Y} 𝕘' y')).pr₁)
 
 -- @generated e₁
-abbrev pub e₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘 : ◌≃◌ {𝓦, 𝓥} Y' Y) → ◌≃◌ {𝓦, 𝓤} (X' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f' f_size Y' 𝕘) X
-e₁ {X = X} {Y = Y} f' f_size Y' 𝕘 = ◌≃⟨◌⟩◌ {𝓦, 𝓥 ⊔ 𝓦, 𝓤} (X' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f' f_size Y' 𝕘) (Sigma {𝓥, 𝓦} Y (λ y. (f_size y).pr₁)) X (Σ-change-of-variable {𝓥, 𝓦, 𝓦} {X = Y} {Y = Y'} (λ y. (f_size y).pr₁) (⌜◌⌝ {𝓦, 𝓥} {X = Y'} {Y = Y} 𝕘) (𝕘).pr₂) (◌≃⟨◌⟩◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥, 𝓤} (Sigma {𝓥, 𝓦} Y (λ y. (f_size y).pr₁)) (MLTT⋅Sigma-Type.Σ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f')) X (Σ-cong {𝓥, 𝓦, 𝓤 ⊔ 𝓥} {X = Y} (F {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f' f_size Y' 𝕘) (fiber {𝓤, 𝓥} {X = X} {Y = Y} f') (λ y. (f_size y).pr₂)) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤, 𝓤} (Sigma {𝓥, 𝓤 ⊔ 𝓥} Y (fiber {𝓤, 𝓥} {X = X} {Y = Y} f')) X X (total-fiber-is-domain {𝓤, 𝓥} {X = X} {Y = Y} f') (◌■ {𝓤} X)))
+abbrev pub e₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘' : ◌≃◌ {𝓦, 𝓥} Y' Y) → ◌≃◌ {𝓦, 𝓤} (X'₂ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f' f_size Y' 𝕘') X
+e₁ {X = X''} {Y = Y} f' f_size Y' 𝕘' = ◌≃⟨◌⟩◌ {𝓦, 𝓥 ⊔ 𝓦, 𝓤} (X'₂ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} f' f_size Y' 𝕘') (Sigma {𝓥, 𝓦} Y (λ y. (f_size y).pr₁)) X'' (Σ-change-of-variable {𝓥, 𝓦, 𝓦} {X = Y} {Y = Y'} (λ y. (f_size y).pr₁) (⌜◌⌝ {𝓦, 𝓥} {X = Y'} {Y = Y} 𝕘') (𝕘').pr₂) (◌≃⟨◌⟩◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥, 𝓤} (Sigma {𝓥, 𝓦} Y (λ y. (f_size y).pr₁)) (MLTT⋅Sigma-Type.Σ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (fiber {𝓤, 𝓥} {X = X''} {Y = Y} f')) X'' (Σ-cong {𝓥, 𝓦, 𝓤 ⊔ 𝓥} {X = Y} (F₁ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} f' f_size Y' 𝕘') (fiber {𝓤, 𝓥} {X = X''} {Y = Y} f') (λ y. (f_size y).pr₂)) (◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤, 𝓤} (Sigma {𝓥, 𝓤 ⊔ 𝓥} Y (fiber {𝓤, 𝓥} {X = X''} {Y = Y} f')) X'' X'' (total-fiber-is-domain {𝓤, 𝓥} {X = X''} {Y = Y} f') (◌■ {𝓤} X'')))
 
--- @generated γ
-abbrev pub γ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘 : ◌≃◌ {𝓦, 𝓥} Y' Y) → ◌is◌small {𝓤, 𝓦} X
-γ {X = X} {Y = Y} f' f_size Y' 𝕘 = record { pr₁ = X' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f' f_size Y' 𝕘 ; pr₂ = e₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f' f_size Y' 𝕘 }
+-- @generated γ₆
+abbrev pub γ₆ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (f_size : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (Y' : ◌̇ {𝓦}) → (𝕘' : ◌≃◌ {𝓦, 𝓥} Y' Y) → ◌is◌small {𝓤, 𝓦} X
+γ₆ {X = X''} {Y = Y} f' f_size Y' 𝕘' = record { pr₁ = X'₂ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} f' f_size Y' 𝕘' ; pr₂ = e₁ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} f' f_size Y' 𝕘' }
 
 -- @generated size-contravariance
 abbrev pub size-contravariance {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (x' : ◌is◌small {𝓥, 𝓦} Y) → ◌is◌small {𝓤, 𝓦} X
-size-contravariance {X = X} {Y = Y} f' f_size r = γ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f' f_size (r).pr₁ (r).pr₂
+size-contravariance {X = X''} {Y = Y} f' f_size r'' = γ₆ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} f' f_size (r'').pr₁ (r'').pr₂
 
 -- @generated Ω-resizing
 abbrev pub Ω-resizing {𝓤} : ◌̇ {𝓤 + 1}
@@ -198,57 +211,543 @@ propositional-resizing = (P : ◌̇ {𝓤}) → is-prop {𝓤} P → ◌is◌sma
 
 -- @generated EM-gives-PR
 abbrev pub EM-gives-PR {𝓤 𝓥} : (x : EM {𝓤}) → propositional-resizing {𝓤, 𝓥}
-EM-gives-PR em P i = decidable-propositions-have-any-size {𝓤, 𝓥} P i (em P i)
+EM-gives-PR em P i' = decidable-propositions-have-any-size {𝓤, 𝓥} P i' (em P i')
 
 -- @generated Propositional-Resizing
 abbrev pub Propositional-Resizing {𝓤 𝓥} : Type _
 Propositional-Resizing = propositional-resizing {𝓤, 𝓥}
 
 -- @generated resize
-abbrev pub resize {𝓤 𝓥} : (x : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌̇ {𝓥}
-resize ρ P i = (ρ P i).pr₁
+abbrev pub resize {𝓤 𝓥} : (x : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → ◌̇ {𝓥}
+resize ρ'' P i' = (ρ'' P i').pr₁
 
 -- @generated from-resize
-abbrev pub from-resize {𝓤 𝓥} : (ρ : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x : resize {𝓤, 𝓥} ρ P i) → P
-from-resize ρ P i = ⌜◌⌝ {𝓥, 𝓤} {X = resize {𝓤, 𝓥} ρ P i} {Y = P} (ρ P i).pr₂
+abbrev pub from-resize {𝓤 𝓥} : (ρ'' : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (x : resize {𝓤, 𝓥} ρ'' P i') → P
+from-resize ρ'' P i' = ⌜◌⌝ {𝓥, 𝓤} {X = resize {𝓤, 𝓥} ρ'' P i'} {Y = P} (ρ'' P i').pr₂
 
 -- @generated native-size-of-map
 abbrev pub native-size-of-map {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → ◌is◌small-map {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f'
-native-size-of-map {X = X} {Y = Y} f' y = native-size {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f' y)
+native-size-of-map {X = X''} {Y = Y} f' y = native-size {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X''} {Y = Y} f' y)
 
 -- @generated II
-abbrev pub II {𝓤 𝓤₁} : ¬◌ {𝓤₁ + 1} (Sigma {𝓤₁ + 1, 𝓤₁ + 1} (◌̇ {𝓤₁}) (λ X. ◌≃◌ {𝓤₁, 𝓤₁ + 1} X (◌̇ {𝓤₁})))
+abbrev pub II {𝓤 𝓤₁} : ¬◌ {𝓤₁ + 1} (Sigma {𝓤₁ + 1, 𝓤₁ + 1} (◌̇ {𝓤₁}) (λ X''. ◌≃◌ {𝓤₁, 𝓤₁ + 1} X'' (◌̇ {𝓤₁})))
 II = λ x. generalized-Coquand.Theorem {𝓤₁} record { pr₁ = (x).pr₁ ; pr₂ = ≃-sym {𝓤₁, 𝓤₁ + 1} (x).pr₁ (◌̇ {𝓤₁}) (x).pr₂ }
 
 -- @generated universes-are-large
 abbrev pub universes-are-large {𝓤} : is-large {𝓤} (◌̇ {𝓤})
 universes-are-large = II {𝓤, 𝓤}
 
--- @generated γ₁
-abbrev pub γ₁ {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A : X → ◌̇ {𝓤 + 1}) → (A_is_prop_valued : (x : X) → is-prop {𝓤 + 1} (A x)) → (X_is_ls : is-locally-small {𝓤} X) → (x : X) → (a' : A x) → (y : X) → (b' : A y) → is-small {𝓤} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' })
-γ₁ {X = X} A A_is_prop_valued X_is_ls x a' y b' = let r = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' } in record { pr₁ = (X_is_ls x y).pr₁ ; pr₂ = ◌≃⟨◌⟩◌ {𝓤, 𝓤 + 1, 𝓤 + 1} (X_is_ls x y).pr₁ (◌＝◌ {𝓤 + 1} {X = X} x y) r (X_is_ls x y).pr₂ (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = X} x y) r r (to-subtype-＝-≃ {𝓤 + 1, 𝓤 + 1} {X = X} A A_is_prop_valued x y a' b') (◌■ {𝓤 + 1} r)) }
+-- @generated γ₉
+abbrev pub γ₉ {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A' : X → ◌̇ {𝓤 + 1}) → (A_is_prop_valued : (x : X) → is-prop {𝓤 + 1} (A' x)) → (X_is_ls : is-locally-small {𝓤} X) → (x : X) → (a' : A' x) → (y : X) → (b' : A' y) → is-small {𝓤} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A'} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' })
+γ₉ {X = X''} A' A_is_prop_valued X_is_ls x a' y b' = let r'' = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X''} A'} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' } in record { pr₁ = (X_is_ls x y).pr₁ ; pr₂ = ◌≃⟨◌⟩◌ {𝓤, 𝓤 + 1, 𝓤 + 1} (X_is_ls x y).pr₁ (◌＝◌ {𝓤 + 1} {X = X''} x y) r'' (X_is_ls x y).pr₂ (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = X''} x y) r'' r'' (to-subtype-＝-≃ {𝓤 + 1, 𝓤 + 1} {X = X''} A' A_is_prop_valued x y a' b') (◌■ {𝓤 + 1} r'')) }
 
 -- @generated subtype-is-locally-small
-abbrev pub subtype-is-locally-small {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A : X → ◌̇ {𝓤 + 1}) → (x : (x : X) → is-prop {𝓤 + 1} (A x)) → (x' : is-locally-small {𝓤} X) → is-locally-small {𝓤} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A)
-subtype-is-locally-small {X = X} A A_is_prop_valued X_is_ls r r' = γ₁ {𝓤} {X = X} A A_is_prop_valued X_is_ls (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂
+abbrev pub subtype-is-locally-small {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A' : X → ◌̇ {𝓤 + 1}) → (x : (x : X) → is-prop {𝓤 + 1} (A' x)) → (x' : is-locally-small {𝓤} X) → is-locally-small {𝓤} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = X} A')
+subtype-is-locally-small {X = X''} A' A_is_prop_valued X_is_ls r'' r''' = γ₉ {𝓤} {X = X''} A' A_is_prop_valued X_is_ls (r'').pr₁ (r'').pr₂ (r''').pr₁ (r''').pr₂
 
 -- @generated universes-are-locally-small
 abbrev pub universes-are-locally-small {𝓤} : (x : is-univalent {𝓤}) → is-locally-small {𝓤} (◌̇ {𝓤})
-universes-are-locally-small ua X Y = record { pr₁ = ◌≃◌ {𝓤, 𝓤} X Y ; pr₂ = ≃-sym {𝓤 + 1, 𝓤} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) (◌≃◌ {𝓤, 𝓤} X Y) (univalence-≃ {𝓤} ua X Y) }
+universes-are-locally-small ua X'' Y = record { pr₁ = ◌≃◌ {𝓤, 𝓤} X'' Y ; pr₂ = ≃-sym {𝓤 + 1, 𝓤} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X'' Y) (◌≃◌ {𝓤, 𝓤} X'' Y) (univalence-≃ {𝓤} ua X'' Y) }
 
 -- @generated path-resized
-abbrev pub path-resized {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤} Y X) → (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (⌜◌⌝⁻¹ {𝓥, 𝓤} {X = Y} {Y = X} e' x) (⌜◌⌝⁻¹ {𝓥, 𝓤} {X = Y} {Y = X} e' x')) (◌＝◌ {𝓤} {X = X} x x')
-path-resized X Y e' x x' = ≃-sym {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x x') (◌＝◌ {𝓥} {X = Y} ((e').pr₂.pr₁.pr₁ x) ((e').pr₂.pr₁.pr₁ x')) record { pr₁ = ap {𝓤, 𝓥} {X = X} {Y = Y} (e').pr₂.pr₁.pr₁ {x = x} {x' = x'} ; pr₂ = ap-is-equiv {𝓤, 𝓥} {X = X} {Y = Y} (e').pr₂.pr₁.pr₁ (⌜⌝⁻¹-is-equiv {𝓥, 𝓤} Y X e') x x' }
+abbrev pub path-resized {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤} Y X'') → (x : X'') → (x' : X'') → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (⌜◌⌝⁻¹ {𝓥, 𝓤} {X = Y} {Y = X''} e' x) (⌜◌⌝⁻¹ {𝓥, 𝓤} {X = Y} {Y = X''} e' x')) (◌＝◌ {𝓤} {X = X''} x x')
+path-resized X'' Y e' x x' = ≃-sym {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X''} x x') (◌＝◌ {𝓥} {X = Y} ((e').pr₂.pr₁.pr₁ x) ((e').pr₂.pr₁.pr₁ x')) record { pr₁ = ap {𝓤, 𝓥} {X = X''} {Y = Y} (e').pr₂.pr₁.pr₁ {x = x} {x' = x'} ; pr₂ = ap-is-equiv {𝓤, 𝓥} {X = X''} {Y = Y} (e').pr₂.pr₁.pr₁ (⌜⌝⁻¹-is-equiv {𝓥, 𝓤} Y X'' e') x x' }
 
 -- @generated small-implies-locally-small
-abbrev pub small-implies-locally-small {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : ◌is◌small {𝓤, 𝓥} X) → ◌is-locally◌small {𝓤, 𝓥} X
-small-implies-locally-small X r = λ x x'. record { pr₁ = ◌＝◌ {𝓥} {X = (r).pr₁} (((r).pr₂).pr₂.pr₁.pr₁ x) (((r).pr₂).pr₂.pr₁.pr₁ x') ; pr₂ = path-resized {𝓤, 𝓥} X (r).pr₁ (r).pr₂ x x' }
+abbrev pub small-implies-locally-small {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (x : ◌is◌small {𝓤, 𝓥} X'') → ◌is-locally◌small {𝓤, 𝓥} X''
+small-implies-locally-small X'' r'' = λ x x'. record { pr₁ = ◌＝◌ {𝓥} {X = (r'').pr₁} (((r'').pr₂).pr₂.pr₁.pr₁ x) (((r'').pr₂).pr₂.pr₁.pr₁ x') ; pr₂ = path-resized {𝓤, 𝓥} X'' (r'').pr₁ (r'').pr₂ x x' }
 
 -- @generated propositional-resizing-gives-that-sets-are-locally-small
-abbrev pub propositional-resizing-gives-that-sets-are-locally-small {𝓤 𝓥} : (x : propositional-resizing {𝓤, 𝓥}) → (X : ◌̇ {𝓤}) → (x' : is-set {𝓤} X) → ◌is-locally◌small {𝓤, 𝓥} X
-propositional-resizing-gives-that-sets-are-locally-small ρ X X_is_set x y = ρ (◌＝◌ {𝓤} {X = X} x y) (X_is_set x y)
+abbrev pub propositional-resizing-gives-that-sets-are-locally-small {𝓤 𝓥} : (x : propositional-resizing {𝓤, 𝓥}) → (X'' : ◌̇ {𝓤}) → (x' : is-set {𝓤} X'') → ◌is-locally◌small {𝓤, 𝓥} X''
+propositional-resizing-gives-that-sets-are-locally-small ρ'' X'' X_is_set x y = ρ'' (◌＝◌ {𝓤} {X = X''} x y) (X_is_set x y)
 
 -- @generated resize-is-prop
-abbrev pub resize-is-prop {𝓤 𝓥} : (ρ : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → is-prop {𝓥} (resize {𝓤, 𝓥} ρ P i)
-resize-is-prop ρ P i = equiv-to-prop {𝓤, 𝓥} P (resized {𝓤, 𝓥} P (ρ P i)) (ρ P i).pr₂ i
+abbrev pub resize-is-prop {𝓤 𝓥} : (ρ'' : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → is-prop {𝓥} (resize {𝓤, 𝓥} ρ'' P i')
+resize-is-prop ρ'' P i' = equiv-to-prop {𝓤, 𝓥} P (resized {𝓤, 𝓥} P (ρ'' P i')) (ρ'' P i').pr₂ i'
+
+-- @generated ∥◌∥⁺
+abbrev pub ∥◌∥⁺ {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤 + 1}
+∥◌∥⁺ X'' = (P : ◌̇ {𝓤}) → is-prop {𝓤} P → (X'' → P) → P
+
+-- @generated ∥∥⁺-is-prop
+abbrev pub ∥∥⁺-is-prop {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤 + 1, 𝓤}) → (X'' : ◌̇ {𝓤}) → is-prop {𝓤 + 1} (∥◌∥⁺ {𝓤} X'')
+∥∥⁺-is-prop fe₀ fe₁ X'' = Π-is-prop {𝓤 + 1, 𝓤} fe₁ {X = ◌̇ {𝓤}} (λ x. Π {𝓤, 𝓤} {X = (x' : x) → (y : x) → ◌＝◌ {𝓤} {X = x} x' y} (λ x'. Π {𝓤, 𝓤} {X = X'' → x} (λ v'. x))) (λ P. Π-is-prop {𝓤, 𝓤} fe₀ {X = (x : P) → (y : P) → ◌＝◌ {𝓤} {X = P} x y} (λ x. Π {𝓤, 𝓤} {X = X'' → P} (λ v'. P)) (λ i'. Π-is-prop {𝓤, 𝓤} fe₀ {X = X'' → P} (λ v'. P) (λ u'. i')))
+
+-- @generated Propositional-resizing
+abbrev pub Propositional-resizing {𝓤 𝓥} : Type _
+Propositional-resizing = propositional-resizing {𝓤, 𝓥}
+
+-- @generated resizing-truncation₁
+abbrev pub resizing-truncation₁ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤 + 1, 𝓤}) → (R : Propositional-resizing {𝓤 + 1, 𝓤}) → propositional-truncations-exist₁ {𝓤}
+resizing-truncation₁ fe₀ fe₁ R = record { ∥◌∥ = λ X''. (R (∥◌∥⁺ {𝓤} X'') (∥∥⁺-is-prop {𝓤} fe₀ fe₁ X'')).pr₁ ; ∥∥-is-prop = λ X''. resize-is-prop {𝓤 + 1, 𝓤} R (∥◌∥⁺ {𝓤} X'') (∥∥⁺-is-prop {𝓤} fe₀ fe₁ X'') ; ∣◌∣ = λ X'' x. (R (∥◌∥⁺ {𝓤} X'') (∥∥⁺-is-prop {𝓤} fe₀ fe₁ X'')).pr₂.pr₂.pr₁.pr₁ (λ P i' u'. u' x) }
+
+-- @generated resizing-truncation₂
+abbrev pub resizing-truncation₂ {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤 + 1, 𝓤}) → (R₀ : Propositional-resizing {𝓤 + 1, 𝓤}) → (R₁ : Propositional-resizing {𝓥, 𝓤}) → propositional-truncations-exist₂ {𝓤, 𝓥} (resizing-truncation₁ {𝓤} fe₀ fe₁ R₀)
+resizing-truncation₂ fe₀ fe₁ R₀ R₁ = record { ∥∥-rec = λ X'' P i' u' s''. from-resize {𝓥, 𝓤} R₁ P i' (from-resize {𝓤 + 1, 𝓤} R₀ (∥◌∥⁺ {𝓤} X'') (∥∥⁺-is-prop {𝓤} fe₀ fe₁ X'') s'' (resize {𝓥, 𝓤} R₁ P i') (resize-is-prop {𝓥, 𝓤} R₁ P i') (λ x. (R₁ P i').pr₂.pr₂.pr₁.pr₁ (u' x))) }
+
+-- @generated γ₁₁
+abbrev pub γ₁₁ {𝓤 𝓥 𝓤'} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (X_is_ls : ◌is-locally◌small {𝓤, 𝓤'} X) → (A_is_prop_valued : (x : X) → is-prop {𝓥} (A' x)) → (x : X) → (a' : A' x) → (y : X) → (b' : A' y) → ◌is◌small {𝓤 ⊔ 𝓥, 𝓤'} (◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A'} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' })
+γ₁₁ {X = X''} A' X_is_ls A_is_prop_valued x a' y b' = let r'' = ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X''} A'} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' } in record { pr₁ = (X_is_ls x y).pr₁ ; pr₂ = ◌≃⟨◌⟩◌ {𝓤', 𝓤, 𝓤 ⊔ 𝓥} (X_is_ls x y).pr₁ (◌＝◌ {𝓤} {X = X''} x y) r'' (X_is_ls x y).pr₂ (◌≃⟨◌⟩◌ {𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤} {X = X''} x y) r'' r'' (to-subtype-＝-≃ {𝓤, 𝓥} {X = X''} A' A_is_prop_valued x y a' b') (◌■ {𝓤 ⊔ 𝓥} r'')) }
+
+-- @generated subtype-is-locally-small'
+abbrev pub subtype-is-locally-small' {𝓤 𝓥 𝓤'} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : ◌is-locally◌small {𝓤, 𝓤'} X) → (x' : (x' : X) → is-prop {𝓥} (A' x')) → ◌is-locally◌small {𝓤 ⊔ 𝓥, 𝓤'} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A')
+subtype-is-locally-small' {X = X''} A' X_is_ls A_is_prop_valued r'' r''' = γ₁₁ {𝓤, 𝓥, 𝓤'} {X = X''} A' X_is_ls A_is_prop_valued (r'').pr₁ (r'').pr₂ (r''').pr₁ (r''').pr₂
+
+-- @generated ◌is-small-map
+abbrev pub ◌is-small-map {𝓤} : {X : ◌̇ {𝓤 + 1}} → {Y : ◌̇ {𝓤 + 1}} → (x : X → Y) → ◌̇ {𝓤 + 1}
+◌is-small-map {X = X''} {Y = Y} f' = ◌is◌small-map {𝓤 + 1, 𝓤 + 1, 𝓤} {X = X''} {Y = Y} f'
+
+-- @generated ◌≠⟦◌⟧◌
+abbrev pub ◌≠⟦◌⟧◌ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (x' : ◌is-locally◌small {𝓤, 𝓥} X) → (x'' : X) → ◌̇ {𝓥}
+◌≠⟦◌⟧◌ {X = X''} x ls y = ¬◌ {𝓥} (ls x y).pr₁
+
+-- @generated Id⟦◌⟧
+abbrev pub Id⟦◌⟧ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : ◌is-locally◌small {𝓤, 𝓥} X) → (x' : X) → (x'' : X) → ◌̇ {𝓥}
+Id⟦◌⟧ {X = X''} ls x y = (ls x y).pr₁
+
+-- @generated F
+abbrev pub F {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (x : ◌̇ {𝓤 ⊔ 𝓥}) → ◌̇ {𝓤}
+F ua₀ ua₁ R Y = (R (fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥}) Y) (Lift-is-embedding {𝓤, 𝓥} ua₀ ua₁ Y)).pr₁
+
+-- @generated i
+abbrev pub i {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤 ⊔ 𝓥}) → is-prop {𝓤} (F {𝓤, 𝓥} ua₀ ua₁ R Y)
+i ua₀ ua₁ R X'' Y = resize-is-prop {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤} R (fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥}) Y) (Lift-is-embedding {𝓤, 𝓥} ua₀ ua₁ Y)
+
+-- @generated s
+abbrev pub s {𝓤 𝓥} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤 ⊔ 𝓥}
+s = Lift {𝓤, 𝓥}
+
+-- @generated g₁
+abbrev pub g₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤 ⊔ 𝓥}) → (x : fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (s {𝓤, 𝓥}) Y) → F {𝓤, 𝓥} ua₀ ua₁ R Y
+g₁ ua₀ ua₁ R X'' Y = (R (fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥}) Y) (Lift-is-embedding {𝓤, 𝓥} ua₀ ua₁ Y)).pr₂.pr₂.pr₁.pr₁
+
+-- @generated u
+abbrev pub u {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → F {𝓤, 𝓥} ua₀ ua₁ R (s {𝓤, 𝓥} X'')
+u ua₀ ua₁ R X'' = g₁ {𝓤, 𝓥} ua₀ ua₁ R X'' (Lift {𝓤, 𝓥} X'') record { pr₁ = X'' ; pr₂ = refl {x = s {𝓤, 𝓥} X''} }
+
+-- @generated f₁
+abbrev pub f₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (Y : ◌̇ {𝓤 ⊔ 𝓥}) → (x : F {𝓤, 𝓥} ua₀ ua₁ R Y) → fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (s {𝓤, 𝓥}) Y
+f₁ ua₀ ua₁ R Y = from-resize {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤} R (fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥}) Y) (Lift-is-embedding {𝓤, 𝓥} ua₀ ua₁ Y)
+
+-- @generated v
+abbrev pub v {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (s {𝓤, 𝓥}) (s {𝓤, 𝓥} X'')
+v ua₀ ua₁ R X'' = f₁ {𝓤, 𝓥} ua₀ ua₁ R (Lift {𝓤, 𝓥} X'') (u {𝓤, 𝓥} ua₀ ua₁ R X'')
+
+-- @generated X'
+abbrev pub X' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → ◌̇ {𝓤}
+X' ua₀ ua₁ R X'' = (v {𝓤, 𝓥} ua₀ ua₁ R X'').pr₁
+
+-- @generated r
+abbrev pub r {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (x : ◌̇ {𝓤 ⊔ 𝓥}) → ◌̇ {𝓤}
+r ua₀ ua₁ R Y = (p : F {𝓤, 𝓥} ua₀ ua₁ R Y) → (f₁ {𝓤, 𝓥} ua₀ ua₁ R Y p).pr₁
+
+-- @generated a₃
+abbrev pub a₃ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} (r {𝓤, 𝓥} ua₀ ua₁ R (s {𝓤, 𝓥} X'')) (X' {𝓤, 𝓥} ua₀ ua₁ R X'')
+a₃ ua₀ ua₁ R X'' = prop-indexed-product {𝓤, 𝓤} {X = (R (fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥}) (s {𝓤, 𝓥} X'')) (Lift-is-embedding {𝓤, 𝓥} ua₀ ua₁ (s {𝓤, 𝓥} X''))).pr₁} (λ x. (f₁ {𝓤, 𝓥} ua₀ ua₁ R (s {𝓤, 𝓥} X'') x).pr₁) (u {𝓤, 𝓥} ua₀ ua₁ R X'') (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (i {𝓤, 𝓥} ua₀ ua₁ R X'' (Lift {𝓤, 𝓥} X''))
+
+-- @generated b₂
+abbrev pub b₂ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (s {𝓤, 𝓥} (X' {𝓤, 𝓥} ua₀ ua₁ R X'')) (s {𝓤, 𝓥} X'')
+b₂ ua₀ ua₁ R X'' = (v {𝓤, 𝓥} ua₀ ua₁ R X'').pr₂
+
+-- @generated c₂
+abbrev pub c₂ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (X' {𝓤, 𝓥} ua₀ ua₁ R X'') X''
+c₂ ua₀ ua₁ R X'' = embeddings-are-lc {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥}) (Lift-is-embedding {𝓤, 𝓥} ua₀ ua₁) (X' {𝓤, 𝓥} ua₀ ua₁ R X'') X'' (b₂ {𝓤, 𝓥} ua₀ ua₁ R X'')
+
+-- @generated d
+abbrev pub d {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} (r {𝓤, 𝓥} ua₀ ua₁ R (s {𝓤, 𝓥} X'')) X''
+d ua₀ ua₁ R X'' = transport {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (◌≃◌ {𝓤, 𝓤} (r {𝓤, 𝓥} ua₀ ua₁ R (Lift {𝓤, 𝓥} X''))) {x = X' {𝓤, 𝓥} ua₀ ua₁ R X''} {y = X''} (c₂ {𝓤, 𝓥} ua₀ ua₁ R X'') (a₃ {𝓤, 𝓥} ua₀ ua₁ R X'')
+
+-- @generated γ₃
+abbrev pub γ₃ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (r {𝓤, 𝓥} ua₀ ua₁ R (s {𝓤, 𝓥} X'')) X''
+γ₃ ua₀ ua₁ R X'' = (ua₀ (r {𝓤, 𝓥} ua₀ ua₁ R (Lift {𝓤, 𝓥} X'')) X'').pr₁.pr₁ (d {𝓤, 𝓥} ua₀ ua₁ R X'')
+
+-- @generated rs
+abbrev pub rs {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → (X'' : ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (r {𝓤, 𝓥} ua₀ ua₁ R (s {𝓤, 𝓥} X'')) X''
+rs ua₀ ua₁ R X'' = γ₃ {𝓤, 𝓥} ua₀ ua₁ R X''
+
+-- @generated Lift-is-section
+abbrev pub Lift-is-section {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → is-section {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥})
+Lift-is-section ua₀ ua₁ R = record { pr₁ = r {𝓤, 𝓥} ua₀ ua₁ R ; pr₂ = rs {𝓤, 𝓥} ua₀ ua₁ R }
+
+-- @generated g₃
+abbrev pub g₃ {𝓤 𝓥} : (fe : funext {𝓤, 0}) → (wem : typal-WEM {𝓤}) → (X'' : ◌̇ {𝓤}) → (x : ¬¬¬◌ {𝓤} X'') → ◌is◌small {𝓤, 𝓥} (¬◌ {𝓤} X'')
+g₃ fe wem X'' h = record { pr₁ = 𝟙 {𝓥} ; pr₂ = 𝟙-≃-singleton {𝓤, 𝓥} (X'' → 𝟘 {0}) (pointed-props-are-singletons {𝓤} {X = X'' → 𝟘 {0}} (λ x. h (λ u'. u' x)) (negations-are-props {𝓤} fe X'')) }
+
+-- @generated f₄
+abbrev pub f₄ {𝓤 𝓥} : (fe : funext {𝓤, 0}) → (wem : typal-WEM {𝓤}) → (X'' : ◌̇ {𝓤}) → (x : ¬¬◌ {𝓤} X'') → ◌is◌small {𝓤, 𝓥} (¬◌ {𝓤} X'')
+f₄ fe wem X'' h = record { pr₁ = 𝟘 {𝓥} ; pr₂ = ≃-sym {𝓤, 𝓥} (¬◌ {𝓤} X'') (𝟘 {𝓥}) (empty-≃-𝟘 {𝓤, 0, 𝓥} {X = ¬◌ {𝓤} X''} h) }
+
+-- @generated WEM-gives-that-negated-types-are-small
+abbrev pub WEM-gives-that-negated-types-are-small {𝓤 𝓥} : (x : funext {𝓤, 0}) → (x' : typal-WEM {𝓤}) → (X'' : ◌̇ {𝓤}) → ◌is◌small {𝓤, 𝓥} (¬◌ {𝓤} X'')
+WEM-gives-that-negated-types-are-small fe wem X'' = Cases {𝓤, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {X = ¬◌ {𝓤} (¬◌ {𝓤} X'')} {Y = ¬¬◌ {𝓤} (¬◌ {𝓤} X'')} {A = ◌is◌small {𝓤, 𝓥} (¬◌ {𝓤} X'')} (wem (¬◌ {𝓤} X'')) (f₄ {𝓤, 𝓥} fe wem X'') (g₃ {𝓤, 𝓥} fe wem X'')
+
+-- @generated X'₁
+abbrev pub X'₁ {𝓤 𝓥} : (Y : ◌̇ {𝓤}) → (i' : is-prop {𝓤} Y) → (H : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} H (◌is◌small {𝓤, 𝓥} Y)) → ◌̇ {(𝓥 + 1) ⊔ 𝓤}
+X'₁ Y i' H e' = Sigma {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y) (λ h. (h).pr₁)
+
+-- @generated g₂
+abbrev pub g₂ {𝓤 𝓥} : (Y : ◌̇ {𝓤}) → (i' : is-prop {𝓤} Y) → (H : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} H (◌is◌small {𝓤, 𝓥} Y)) → (x : Y) → X'₁ {𝓤, 𝓥} Y i' H e'
+g₂ Y i' H e' y = record { pr₁ = record { pr₁ = 𝟙 {𝓥} ; pr₂ = 𝟙-≃-singleton {𝓤, 𝓥} Y (pointed-props-are-singletons {𝓤} {X = Y} y i') } ; pr₂ = record {  } }
+
+-- @generated f₂
+abbrev pub f₂ {𝓤 𝓥} : (Y : ◌̇ {𝓤}) → (i' : is-prop {𝓤} Y) → (H : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} H (◌is◌small {𝓤, 𝓥} Y)) → (x : X'₁ {𝓤, 𝓥} Y i' H e') → Y
+f₂ Y i' H e' r'' = eqtofun {𝓥, 𝓤} {X = resized {𝓤, 𝓥} Y (r'').pr₁} {Y = Y} ((r'').pr₁).pr₂ (r'').pr₂
+
+-- @generated j₃
+abbrev pub j₃ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (i' : is-prop {𝓤} Y) → (H : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} H (◌is◌small {𝓤, 𝓥} Y)) → is-prop {𝓤 ⊔ (𝓥 + 1)} (X'₁ {𝓤, 𝓥} Y i' H e')
+j₃ ua₀ ua₁ ua₂ Y i' H e' = Σ-is-prop {𝓤 ⊔ (𝓥 + 1), 𝓥} {X = ◌is◌small {𝓤, 𝓥} Y} (resized {𝓤, 𝓥} Y) (being-small-is-prop {𝓤, 𝓥} ua₀ Y ua₁ ua₂) (λ h. equiv-to-prop {𝓤, 𝓥} Y (resized {𝓤, 𝓥} Y h) (h).pr₂ i')
+
+-- @generated ϕ
+abbrev pub ϕ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (i' : is-prop {𝓤} Y) → (H : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} H (◌is◌small {𝓤, 𝓥} Y)) → MLTT⋅Sigma-Type.Σ {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} {X = X'₁ {𝓤, 𝓥} Y i' H e' → Y} (is-equiv {𝓤 ⊔ (𝓥 + 1), 𝓤} {X = X'₁ {𝓤, 𝓥} Y i' H e'} {Y = Y})
+ϕ ua₀ ua₁ ua₂ Y i' H e' = logically-equivalent-props-are-equivalent {𝓤 ⊔ (𝓥 + 1), 𝓤} {P = X'₁ {𝓤, 𝓥} Y i' H e'} {Q = Y} (j₃ {𝓤, 𝓥} ua₀ ua₁ ua₂ Y i' H e') i' (f₂ {𝓤, 𝓥} Y i' H e') (g₂ {𝓤, 𝓥} Y i' H e')
+
+-- @generated X
+abbrev pub X {𝓤 𝓥} : (Y : ◌̇ {𝓤}) → (i' : is-prop {𝓤} Y) → (H : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} H (◌is◌small {𝓤, 𝓥} Y)) → ◌̇ {𝓥}
+X Y i' H e' = Sigma {𝓥, 𝓥} H (λ h. (eqtofun {𝓥, 𝓤 ⊔ (𝓥 + 1)} {X = H} {Y = ◌is◌small {𝓤, 𝓥} Y} e' h).pr₁)
+
+-- @generated γ₄
+abbrev pub γ₄ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (i' : is-prop {𝓤} Y) → (H : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} H (◌is◌small {𝓤, 𝓥} Y)) → MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = X {𝓤, 𝓥} Y i' H e' → Y} (is-equiv {𝓥, 𝓤} {X = X {𝓤, 𝓥} Y i' H e'} {Y = Y})
+γ₄ ua₀ ua₁ ua₂ Y i' H e' = ◌≃⟨◌⟩◌ {𝓥, 𝓤 ⊔ (𝓥 + 1), 𝓤} (X {𝓤, 𝓥} Y i' H e') (Sigma {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y) (λ r''. (r'').pr₁)) Y (Σ-change-of-variable {𝓤 ⊔ (𝓥 + 1), 𝓥, 𝓥} {X = ◌is◌small {𝓤, 𝓥} Y} {Y = H} (λ r''. (r'').pr₁) (eqtofun {𝓥, 𝓤 ⊔ (𝓥 + 1)} {X = H} {Y = ◌is◌small {𝓤, 𝓥} Y} e') (e').pr₂) (◌≃⟨◌⟩◌ {𝓤 ⊔ (𝓥 + 1), 𝓤, 𝓤} (X'₁ {𝓤, 𝓥} Y i' H e') Y Y (ϕ {𝓤, 𝓥} ua₀ ua₁ ua₂ Y i' H e') (◌■ {𝓤} Y))
+
+-- @generated being-small-is-idempotent
+abbrev pub being-small-is-idempotent {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (x : is-prop {𝓤} Y) → (x' : ◌is◌small {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y)) → ◌is◌small {𝓤, 𝓥} Y
+being-small-is-idempotent ua₀ ua₁ ua₂ Y i' r'' = record { pr₁ = X {𝓤, 𝓥} Y i' (r'').pr₁ (r'').pr₂ ; pr₂ = γ₄ {𝓤, 𝓥} ua₀ ua₁ ua₂ Y i' (r'').pr₁ (r'').pr₂ }
+
+-- @generated γ₅
+abbrev pub γ₅ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (r'' : ◌is◌small {𝓤, 𝓥} Y) → ◌≃◌ {𝓥, 𝓤 ⊔ (𝓥 + 1)} (𝟙 {𝓥}) (◌is◌small {𝓤, 𝓥} Y)
+γ₅ ua₀ ua₁ ua₂ Y r'' = let r''' = MLTT⋅Sigma-Type.Σ {𝓥 + 1, 𝓤 ⊔ 𝓥} {X = ◌̇ {𝓥}} (λ Y'. ◌≃◌ {𝓥, 𝓤} Y' Y) in 𝟙-≃-singleton {𝓤 ⊔ (𝓥 + 1), 𝓥} r''' (pointed-props-are-singletons {𝓤 ⊔ (𝓥 + 1)} {X = r'''} r'' (being-small-is-prop {𝓤, 𝓥} ua₀ Y ua₁ ua₂))
+
+-- @generated being-small-is-idempotent-converse
+abbrev pub being-small-is-idempotent-converse {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (x : ◌is◌small {𝓤, 𝓥} Y) → ◌is◌small {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y)
+being-small-is-idempotent-converse ua₀ ua₁ ua₂ Y r'' = record { pr₁ = 𝟙 {𝓥} ; pr₂ = γ₅ {𝓤, 𝓥} ua₀ ua₁ ua₂ Y r'' }
+
+-- @generated being-small-is-idempotent-≃
+abbrev pub being-small-is-idempotent-≃ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓤 ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (x : is-prop {𝓤} Y) → ◌≃◌ {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (◌is◌small {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y)) (◌is◌small {𝓤, 𝓥} Y)
+being-small-is-idempotent-≃ ua₀ ua₁ ua₂ ua₃ Y i' = logically-equivalent-props-are-equivalent {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} {P = ◌is◌small {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y)} {Q = ◌is◌small {𝓤, 𝓥} Y} (being-small-is-prop {𝓤 ⊔ (𝓥 + 1), 𝓥} ua₂ (◌is◌small {𝓤, 𝓥} Y) ua₂ ua₃) (being-small-is-prop {𝓤, 𝓥} ua₀ Y ua₁ ua₃) (being-small-is-idempotent {𝓤, 𝓥} ua₀ ua₁ ua₃ Y i') (being-small-is-idempotent-converse {𝓤, 𝓥} ua₀ ua₁ ua₃ Y)
+
+-- @generated being-small-is-idempotent-＝
+abbrev pub being-small-is-idempotent-＝ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓤 ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (Y : ◌̇ {𝓤}) → (x : is-prop {𝓤} Y) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 2)} {X = Type ((𝓥 + 1) ⊔ (𝓤 ⊔ (𝓥 + 1)))} (◌is◌small {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y)) (◌is◌small {𝓤, 𝓥} Y)
+being-small-is-idempotent-＝ ua₀ ua₁ ua₂ ua₃ Y i' = (ua₂ (◌is◌small {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y)) (◌is◌small {𝓤, 𝓥} Y)).pr₁.pr₁ (being-small-is-idempotent-≃ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ Y i')
+
+-- @generated deJong-resizing
+abbrev pub deJong-resizing {𝓤 𝓥} : ◌̇ {(𝓤 + 1) ⊔ (𝓥 + 1)}
+deJong-resizing = (Y : ◌̇ {𝓤}) → ◌is◌small {𝓤 ⊔ (𝓥 + 1), 𝓥} (◌is◌small {𝓤, 𝓥} Y)
+
+-- @generated deJong-resizing-implies-propositional-resizing
+abbrev pub deJong-resizing-implies-propositional-resizing {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (x : deJong-resizing {𝓤, 𝓥}) → propositional-resizing {𝓤, 𝓥}
+deJong-resizing-implies-propositional-resizing ua₀ ua₁ ua₂ r'' P i' = being-small-is-idempotent {𝓤, 𝓥} ua₀ ua₁ ua₂ P i' (r'' P)
+
+-- @generated η'
+abbrev pub η' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (g' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (s'' x)) (λ x. x)) → (Y' : ◌̇ {𝓦}) → (h : Y' → Y) → (i' : is-equiv {𝓦, 𝓥} {X = Y'} {Y = Y} h) → (x : X) → ◌＝◌ {𝓤} {X = X} (g' (h ((i').pr₁.pr₁ (s'' x)))) x
+η' {X = X''} {Y = Y} s'' e' g' η Y' h i' = λ x. ◌＝⟨◌⟩◌ {𝓤} {X = X''} (g' (h ((i').pr₁.pr₁ (s'' x)))) {y = g' (id {𝓥} {X = Y} (s'' x))} {z = x} (ap {𝓥, 𝓤} {X = Y} {Y = X''} g' {x = h ((i').pr₁.pr₁ (s'' x))} {x' = id {𝓥} {X = Y} (s'' x)} (inverses-are-sections {𝓦, 𝓥} {X = Y'} {Y = Y} h i' (s'' x))) (◌＝⟨◌⟩◌ {𝓤} {X = X''} (g' (s'' x)) {y = x} {z = x} (η x) (refl {x = x}))
+
+-- @generated κ
+abbrev pub κ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (r'' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r'' (s'' x)) (λ x. x)) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (y : Y) → (x : ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y) → ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y
+κ {X = X''} {Y = Y} s'' r'' η e' y = (section-embedding-gives-collapsible {𝓥, 𝓤} {X = Y} {A = X''} r'' s'' η e' y).pr₁
+
+-- @generated κ-constant
+abbrev pub κ-constant {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (r'' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r'' (s'' x)) (λ x. x)) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (y : Y) → (p : ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y) → (p' : ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y) → ◌＝◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y} (κ {𝓤, 𝓥} {X = X} {Y = Y} s'' r'' η e' y p) (κ {𝓤, 𝓥} {X = X} {Y = Y} s'' r'' η e' y p')
+κ-constant {X = X''} {Y = Y} s'' r'' η e' y = (section-embedding-gives-collapsible {𝓥, 𝓤} {X = Y} {A = X''} r'' s'' η e' y).pr₂
+
+-- @generated B
+abbrev pub B {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (r'' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r'' (s'' x)) (λ x. x)) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (y : Y) → ◌̇ {𝓥}
+B {X = X''} {Y = Y} s'' r'' η e' y = fix {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y} (κ {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y)
+
+-- @generated β
+abbrev pub β {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (r'' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r'' (s'' x)) (λ x. x)) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (y : Y) → (x : fiber {𝓤, 𝓥} {X = X} {Y = Y} s'' y) → B {𝓤, 𝓥} {X = X} {Y = Y} s'' r'' η e' y
+β {X = X''} {Y = Y} s'' r'' η e' y = λ x. to-fix {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y} (κ {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y) (κ-constant {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y) (◌＝⟨◌⟩◌ {𝓥} {X = Y} (s'' (r'' y)) {y = s'' (r'' (s'' (x).pr₁))} {z = y} (ap {𝓥, 𝓥} {X = Y} {Y = Y} (λ x'. s'' (r'' x')) {x = y} {x' = s'' (x).pr₁} (◌⁻¹ {𝓥} {X = Y} {x = s'' (x).pr₁} {y = y} (x).pr₂)) (◌＝⟨◌⟩◌ {𝓥} {X = Y} (s'' (r'' (s'' (x).pr₁))) {y = s'' (x).pr₁} {z = y} (ap {𝓤, 𝓥} {X = X''} {Y = Y} s'' {x = r'' (s'' (x).pr₁)} {x' = (x).pr₁} (η (x).pr₁)) (◌＝⟨◌⟩◌ {𝓥} {X = Y} (s'' (x).pr₁) {y = y} {z = y} (x).pr₂ (refl {x = y}))))
+
+-- @generated B-is-prop
+abbrev pub B-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (r'' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r'' (s'' x)) (λ x. x)) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (y : Y) → is-prop {𝓥} (B {𝓤, 𝓥} {X = X} {Y = Y} s'' r'' η e' y)
+B-is-prop {X = X''} {Y = Y} s'' r'' η e' y = fix-is-prop {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (s'' (r'' y)) y} (κ {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y) (κ-constant {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y)
+
+-- @generated δ
+abbrev pub δ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (r'' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r'' (s'' x)) (λ x. x)) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (y : Y) → ◌≃◌ {𝓥, 𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} {Y = Y} s'' r'' η e' y) (fiber {𝓤, 𝓥} {X = X} {Y = Y} s'' y)
+δ {X = X''} {Y = Y} s'' r'' η e' y = logically-equivalent-props-are-equivalent {𝓥, 𝓤 ⊔ 𝓥} {P = B {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y} {Q = fiber {𝓤, 𝓥} {X = X''} {Y = Y} s'' y} (B-is-prop {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y) (e' y) (λ x. record { pr₁ = r'' y ; pr₂ = (x).pr₁ }) (β {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y)
+
+-- @generated γ₇
+abbrev pub γ₇ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (r'' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. r'' (s'' x)) (λ x. x)) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (y : Y) → ◌is◌small {𝓤 ⊔ 𝓥, 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} s'' y)
+γ₇ {X = X''} {Y = Y} s'' r'' η e' y = record { pr₁ = B {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y ; pr₂ = δ {𝓤, 𝓥} {X = X''} {Y = Y} s'' r'' η e' y }
+
+-- @generated size-of-section-embedding
+abbrev pub size-of-section-embedding {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (x : is-section {𝓤, 𝓥} {X = X} {Y = Y} s'') → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → ◌is◌small-map {𝓤, 𝓥, 𝓥} {X = X} {Y = Y} s''
+size-of-section-embedding {X = X''} {Y = Y} s'' r'' e' = λ y. γ₇ {𝓤, 𝓥} {X = X''} {Y = Y} s'' (r'').pr₁ (r'').pr₂ e' y
+
+-- @generated s'
+abbrev pub s' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (g' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (s'' x)) (λ x. x)) → (Y' : ◌̇ {𝓦}) → (h : Y' → Y) → (i' : is-equiv {𝓦, 𝓥} {X = Y'} {Y = Y} h) → (x : X) → Y'
+s' {X = X''} {Y = Y} s'' e' g' η Y' h i' = λ x. (i').pr₁.pr₁ (s'' x)
+
+-- @generated δ₁
+abbrev pub δ₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (g' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (s'' x)) (λ x. x)) → (Y' : ◌̇ {𝓦}) → (h : Y' → Y) → (i' : is-equiv {𝓦, 𝓥} {X = Y'} {Y = Y} h) → ◌is◌small-map {𝓤, 𝓦, 𝓦} {X = X} {Y = Y'} (s' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} s'' e' g' η Y' h i')
+δ₁ {X = X''} {Y = Y} s'' e' g' η Y' h i' = size-of-section-embedding {𝓤, 𝓦} {X = X''} {Y = Y'} (λ x. (i').pr₁.pr₁ (s'' x)) record { pr₁ = λ x. g' (h x) ; pr₂ = η' {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} s'' e' g' η Y' h i' } (∘-is-embedding {𝓤, 𝓥, 𝓦} X'' Y Y' s'' (i').pr₁.pr₁ e' (equivs-are-embeddings {𝓥, 𝓦} {X = Y} {Y = Y'} (i').pr₁.pr₁ (inverses-are-equivs {𝓦, 𝓥} {X = Y'} {Y = Y} h i')))
+
+-- @generated γ₈
+abbrev pub γ₈ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (g' : Y → X) → (η : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (s'' x)) (λ x. x)) → (Y' : ◌̇ {𝓦}) → (h : Y' → Y) → (i' : is-equiv {𝓦, 𝓥} {X = Y'} {Y = Y} h) → ◌is◌small {𝓤, 𝓦} X
+γ₈ {X = X''} {Y = Y} s'' e' g' η Y' h i' = size-contravariance {𝓤, 𝓦, 𝓦} {X = X''} {Y = Y'} (λ x. (i').pr₁.pr₁ (s'' x)) (δ₁ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} s'' e' g' η Y' h i') record { pr₁ = Y' ; pr₂ = ≃-refl {𝓦} Y' }
+
+-- @generated section-embedding-size-contravariance
+abbrev pub section-embedding-size-contravariance {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (s'' : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} s'') → (x' : is-section {𝓤, 𝓥} {X = X} {Y = Y} s'') → (x'' : ◌is◌small {𝓥, 𝓦} Y) → ◌is◌small {𝓤, 𝓦} X
+section-embedding-size-contravariance {X = X''} {Y = Y} s'' e' r'' r''' = γ₈ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} s'' e' (r'').pr₁ (r'').pr₂ (r''').pr₁ (r''').pr₂.pr₁ (r''').pr₂.pr₂
+
+-- @generated embedded-retract-is-small
+abbrev pub embedded-retract-is-small {𝓤 𝓥 𝓦} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (ρ'' : retract◌of◌ {𝓤, 𝓥} X'' Y) → (x : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} (section {𝓤, 𝓥} {X = X''} {Y = Y} ρ'')) → (x' : ◌is◌small {𝓥, 𝓦} Y) → ◌is◌small {𝓤, 𝓦} X''
+embedded-retract-is-small X'' Y r'' s_is_embedding Y_is_small = section-embedding-size-contravariance {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} (r'').pr₂.pr₁ s_is_embedding record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂.pr₂ } Y_is_small
+
+-- @generated from-resize-is-equiv
+abbrev pub from-resize-is-equiv {𝓤 𝓥} : (ρ'' : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → is-equiv {𝓥, 𝓤} {X = resize {𝓤, 𝓥} ρ'' P i'} {Y = P} (from-resize {𝓤, 𝓥} ρ'' P i')
+from-resize-is-equiv ρ'' P i' = (ρ'' P i').pr₂.pr₂
+
+-- @generated e₂
+abbrev pub e₂ {𝓥 𝓤} : {X : ◌̇ {𝓥}} → (X'' : ◌̇ {𝓤}) → (𝕖 : ◌≃◌ {𝓤, 𝓥} X'' X) → (x : X) → (y : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = X} x y) (◌＝◌ {𝓤} {X = X''} (⌜◌⌝⁻¹ {𝓤, 𝓥} {X = X''} {Y = X} 𝕖 x) (⌜◌⌝⁻¹ {𝓤, 𝓥} {X = X''} {Y = X} 𝕖 y))
+e₂ {X = X''} X''' 𝕖 x y = record { pr₁ = ap {𝓥, 𝓤} {X = X''} {Y = X'''} (⌜◌⌝ {𝓥, 𝓤} {X = X''} {Y = X'''} (≃-sym {𝓤, 𝓥} X''' X'' 𝕖)) {x = x} {x' = y} ; pr₂ = ap-is-equiv {𝓥, 𝓤} {X = X''} {Y = X'''} (⌜◌⌝ {𝓥, 𝓤} {X = X''} {Y = X'''} (≃-sym {𝓤, 𝓥} X''' X'' 𝕖)) (≃-sym {𝓤, 𝓥} X''' X'' 𝕖).pr₂ x y }
+
+-- @generated ≃-size-contravariance
+abbrev pub ≃-size-contravariance {𝓤 𝓥 𝓦} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X'' Y) → (x' : ◌is◌small {𝓥, 𝓦} Y) → ◌is◌small {𝓤, 𝓦} X''
+≃-size-contravariance X'' Y e' r'' = record { pr₁ = (r'').pr₁ ; pr₂ = ≃-comp {𝓦, 𝓥, 𝓤} (r'').pr₁ Y X'' (r'').pr₂ (≃-sym {𝓤, 𝓥} X'' Y e') }
+
+-- @generated identity-types-of-small-types-are-small
+abbrev pub identity-types-of-small-types-are-small {𝓥 𝓤} : {X : ◌̇ {𝓥}} → (x : ◌is◌small {𝓥, 𝓤} X) → (x' : X) → (y : X) → ◌is◌small {𝓥, 𝓤} (◌＝◌ {𝓥} {X = X} x' y)
+identity-types-of-small-types-are-small {X = X''} r'' x y = ≃-size-contravariance {𝓥, 𝓤, 𝓤} (◌＝◌ {𝓥} {X = X''} x y) (◌＝◌ {𝓤} {X = (r'').pr₁} (⌜◌⌝⁻¹ {𝓤, 𝓥} {X = (r'').pr₁} {Y = X''} (r'').pr₂ x) (⌜◌⌝⁻¹ {𝓤, 𝓥} {X = (r'').pr₁} {Y = X''} (r'').pr₂ y)) (e₂ {𝓥, 𝓤} {X = X''} (r'').pr₁ (r'').pr₂ x y) (native-size {𝓤} (◌＝◌ {𝓤} {X = (r'').pr₁} (((r'').pr₂).pr₂.pr₁.pr₁ x) (((r'').pr₂).pr₂.pr₁.pr₁ y)))
+
+-- @generated size-covariance
+abbrev pub size-covariance {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : ◌is◌small-map {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f') → (x' : ¬◌ {𝓤 ⊔ (𝓦 + 1)} (◌is◌small {𝓤, 𝓦} X)) → ¬◌ {𝓥 ⊔ (𝓦 + 1)} (◌is◌small {𝓥, 𝓦} Y)
+size-covariance {X = X''} {Y = Y} f' ϕ' = λ p x. p (size-contravariance {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} f' ϕ' x)
+
+-- @generated large-covariance
+abbrev pub large-covariance {𝓤} : {X : ◌̇ {𝓤 + 1}} → {Y : ◌̇ {𝓤 + 1}} → (f' : X → Y) → (x : ◌is-small-map {𝓤} {X = X} {Y = Y} f') → (x' : is-large {𝓤} X) → is-large {𝓤} Y
+large-covariance {X = X''} {Y = Y} = size-covariance {𝓤 + 1, 𝓤 + 1, 𝓤} {X = X''} {Y = Y}
+
+-- @generated propositional-resizing-is-prop
+abbrev pub propositional-resizing-is-prop {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓤 ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓤 + 1}) → (ua₄ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₅ : Univalence {𝓥}) → is-prop {(𝓤 + 1) ⊔ (𝓥 + 1)} (propositional-resizing {𝓤, 𝓥})
+propositional-resizing-is-prop ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ = Π-is-prop {𝓤 + 1, 𝓤 ⊔ (𝓥 + 1)} (Univalence-gives-FunExt {𝓤 + 1, (𝓥 + 1) ⊔ 𝓤} ua₃ ua₄) {X = ◌̇ {𝓤}} (λ x. Π {𝓤, 𝓤 ⊔ (𝓥 + 1)} {X = is-prop {𝓤} x} (λ x'. ◌is◌small {𝓤, 𝓥} x)) (λ P. Π-is-prop {𝓤, 𝓤 ⊔ (𝓥 + 1)} (Univalence-gives-FunExt {𝓤, (𝓥 + 1) ⊔ 𝓤} ua₀ ua₂) {X = is-prop {𝓤} P} (λ x. ◌is◌small {𝓤, 𝓥} P) (λ i'. being-small-is-prop {𝓤, 𝓥} ua₀ P ua₁ ua₅))
+
+-- @generated propositional-resizing-is-prop'
+abbrev pub propositional-resizing-is-prop' {𝓤 𝓥} : (pe₀ : PropExt {𝓤 ⊔ 𝓥}) → (pe₁ : PropExt {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓤 ⊔ (𝓥 + 1)}) → (fe₃ : FunExt {𝓤, 𝓥}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₅ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₆ : FunExt {𝓤 ⊔ 𝓥, 𝓥}) → (fe₇ : FunExt {𝓤 + 1, 𝓤 ⊔ (𝓥 + 1)}) → (fe₈ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (fe₉ : FunExt {𝓥, 𝓥}) → is-prop {(𝓤 + 1) ⊔ (𝓥 + 1)} (propositional-resizing {𝓤, 𝓥})
+propositional-resizing-is-prop' pe₀ pe₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ fe₈ fe₉ = Π₂-is-prop {𝓤 + 1, 𝓤, 𝓤 ⊔ (𝓥 + 1)} fe₇ fe₂ {X = ◌̇ {𝓤}} {Y = is-prop {𝓤}} (λ x x'. ◌is◌small {𝓤, 𝓥} x) (λ P i'. prop-being-small-is-prop {𝓤, 𝓥} fe₀ P i' pe₀ pe₁ fe₁ fe₃ fe₄ fe₅ fe₆ fe₈ fe₉)
+
+-- @generated pr₁-is-small-map
+abbrev pub pr₁-is-small-map {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (Y : X'' → ◌̇ {𝓥}) → ◌is◌small-map {𝓤 ⊔ 𝓥, 𝓤, 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X''} Y} {Y = X''} (λ σ. (σ).pr₁)
+pr₁-is-small-map X'' Y x = record { pr₁ = Y x ; pr₂ = ≃-sym {𝓤 ⊔ 𝓥, 𝓥} (fiber {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X''} Y} {Y = X''} (λ r''. (r'').pr₁) x) (Y x) (pr₁-fiber-equiv {𝓤, 𝓥} {X = X''} Y x) }
+
+-- @generated resize-up
+abbrev pub resize-up {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → ◌is◌small {𝓤, 𝓤 ⊔ 𝓥} X''
+resize-up X'' = record { pr₁ = Lift {𝓤, 𝓥} X'' ; pr₂ = Lift-is-universe-embedding {𝓤, 𝓥} X'' }
+
+-- @generated resize-up-proposition
+abbrev pub resize-up-proposition {𝓤 𝓥} : propositional-resizing {𝓤, 𝓤 ⊔ 𝓥}
+resize-up-proposition P i' = resize-up {𝓤, 𝓥} P
+
+-- @generated resizing-condition
+abbrev pub resizing-condition {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (s'' : ◌is◌small {𝓤, 𝓥} X'') → ◌≃◌ {𝓥, 𝓤} (resized {𝓤, 𝓥} X'' s'') X''
+resizing-condition X'' = λ r''. (r'').pr₂
+
+-- @generated small-contravariance
+abbrev pub small-contravariance {𝓤} : {X : ◌̇ {𝓤 + 1}} → {Y : ◌̇ {𝓤 + 1}} → (f' : X → Y) → (x : ◌is-small-map {𝓤} {X = X} {Y = Y} f') → (x' : is-small {𝓤} Y) → is-small {𝓤} X
+small-contravariance {X = X''} {Y = Y} = size-contravariance {𝓤 + 1, 𝓤 + 1, 𝓤} {X = X''} {Y = Y}
+
+-- @generated small-types-are-locally-small
+abbrev pub small-types-are-locally-small {𝓤} : (X'' : ◌̇ {𝓤 + 1}) → (x : is-small {𝓤} X'') → is-locally-small {𝓤} X''
+small-types-are-locally-small X'' = identity-types-of-small-types-are-small {𝓤 + 1, 𝓤} {X = X''}
+
+-- @generated γ₁₀
+abbrev pub γ₁₀ {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A' : X → ◌̇ {𝓤}) → (A_is_prop_valued : (x : X) → is-prop {𝓤} (A' x)) → (X_is_ls : is-locally-small {𝓤} X) → (x : X) → (a' : A' x) → (y : X) → (b' : A' y) → is-small {𝓤} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = X} A'} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' })
+γ₁₀ {X = X''} A' A_is_prop_valued X_is_ls x a' y b' = let r'' = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = X''} A'} record { pr₁ = x ; pr₂ = a' } record { pr₁ = y ; pr₂ = b' } in record { pr₁ = (X_is_ls x y).pr₁ ; pr₂ = ◌≃⟨◌⟩◌ {𝓤, 𝓤 + 1, 𝓤 + 1} (X_is_ls x y).pr₁ (◌＝◌ {𝓤 + 1} {X = X''} x y) r'' (X_is_ls x y).pr₂ (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = X''} x y) r'' r'' (to-subtype-＝-≃ {𝓤 + 1, 𝓤} {X = X''} A' A_is_prop_valued x y a' b') (◌■ {𝓤 + 1} r'')) }
+
+-- @generated subtype-is-locally-small⁻
+abbrev pub subtype-is-locally-small⁻ {𝓤} : {X : ◌̇ {𝓤 + 1}} → (A' : X → ◌̇ {𝓤}) → (x : (x : X) → is-prop {𝓤} (A' x)) → (x' : is-locally-small {𝓤} X) → is-locally-small {𝓤} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = X} A')
+subtype-is-locally-small⁻ {X = X''} A' A_is_prop_valued X_is_ls r'' r''' = γ₁₀ {𝓤} {X = X''} A' A_is_prop_valued X_is_ls (r'').pr₁ (r'').pr₂ (r''').pr₁ (r''').pr₂
+
+-- @generated 𝕘
+abbrev pub 𝕘 {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (A_is_prop_valued : (x : X) → is-prop {𝓥} (A' x)) → (X'' : ◌̇ {𝓦}) → (𝕗 : ◌≃◌ {𝓦, 𝓤} X'' X) → ◌≃◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (Sigma {𝓦, 𝓥} X'' (λ x'. A' (⌜◌⌝ {𝓦, 𝓤} {X = X''} {Y = X} 𝕗 x'))) (Sigma {𝓤, 𝓥} X A')
+𝕘 {X = X''} A' A_is_prop_valued X''' 𝕗 = ◌≃⟨◌⟩◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Sigma {𝓦, 𝓥} X''' (λ x'. A' (⌜◌⌝ {𝓦, 𝓤} {X = X'''} {Y = X''} 𝕗 x'))) (Sigma {𝓤, 𝓥} X'' A') (Sigma {𝓤, 𝓥} X'' A') (Σ-change-of-variable-≃ {𝓤, 𝓦, 𝓥} {X = X''} X''' A' 𝕗) (◌■ {𝓤 ⊔ 𝓥} (Sigma {𝓤, 𝓥} X'' A'))
+
+-- @generated S
+abbrev pub S {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (A_is_prop_valued : (x : X) → is-prop {𝓥} (A' x)) → (X'' : ◌̇ {𝓦}) → (𝕗 : ◌≃◌ {𝓦, 𝓤} X'' X) → ◌̇ {𝓥 ⊔ 𝓦}
+S {X = X''} A' A_is_prop_valued X''' 𝕗 = Sigma {𝓦, 𝓥} X''' (λ x'. A' (⌜◌⌝ {𝓦, 𝓤} {X = X'''} {Y = X''} 𝕗 x'))
+
+-- @generated subtype-is-small
+abbrev pub subtype-is-small {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : (x : X) → is-prop {𝓥} (A' x)) → (x' : ◌is◌small {𝓤, 𝓦} X) → ◌is◌small {𝓤 ⊔ 𝓥, 𝓥 ⊔ 𝓦} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A')
+subtype-is-small {X = X''} A' A_is_prop_valued r'' = record { pr₁ = S {𝓤, 𝓥, 𝓦} {X = X''} A' A_is_prop_valued (r'').pr₁ (r'').pr₂ ; pr₂ = 𝕘 {𝓤, 𝓥, 𝓦} {X = X''} A' A_is_prop_valued (r'').pr₁ (r'').pr₂ }
+
+-- @generated to-resize
+abbrev pub to-resize {𝓤 𝓥} : (ρ'' : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (x : P) → resize {𝓤, 𝓥} ρ'' P i'
+to-resize ρ'' P i' = (ρ'' P i').pr₂.pr₂.pr₁.pr₁
+
+-- @generated to-resize-is-equiv
+abbrev pub to-resize-is-equiv {𝓤 𝓥} : (ρ'' : propositional-resizing {𝓤, 𝓥}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → is-equiv {𝓤, 𝓥} {X = P} {Y = resize {𝓤, 𝓥} ρ'' P i'} (to-resize {𝓤, 𝓥} ρ'' P i')
+to-resize-is-equiv ρ'' P i' = ⌜⌝⁻¹-is-equiv {𝓥, 𝓤} (resized {𝓤, 𝓥} P (ρ'' P i')) P (ρ'' P i').pr₂
+
+-- @generated a₄
+abbrev pub a₄ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → Sigma {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 + 1} (◌̇ {𝓤 ⊔ 𝓥} → ◌̇ {𝓤}) (λ lower. ◌∼◌ {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ x. ◌̇ {𝓤}) (◌∘◌ {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} {Z = λ x. ◌̇ {𝓤}} lower (Lift {𝓤, 𝓥})) (id {𝓤 + 1} {X = ◌̇ {𝓤}}))
+a₄ ua₀ ua₁ R = Lift-is-section {𝓤, 𝓥} ua₀ ua₁ R
+
+-- @generated universe-retract'
+abbrev pub universe-retract' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → Sigma {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (retract◌of◌ {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓤}) (◌̇ {𝓤 ⊔ 𝓥})) (λ patternInTele0. is-embedding {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (patternInTele0).pr₂.pr₁)
+universe-retract' ua₀ ua₁ R = record { pr₁ = record { pr₁ = (a₄ {𝓤, 𝓥} ua₀ ua₁ R).pr₁ ; pr₂ = record { pr₁ = Lift {𝓤, 𝓥} ; pr₂ = (a₄ {𝓤, 𝓥} ua₀ ua₁ R).pr₂ } } ; pr₂ = Lift-is-embedding {𝓤, 𝓥} ua₀ ua₁ }
+
+-- @generated Ω-Resizing
+abbrev pub Ω-Resizing {𝓤 𝓥} : ◌̇ {(𝓤 ⊔ 𝓥) + 1}
+Ω-Resizing = ◌is◌small {𝓤 + 1, 𝓥} (Ω {𝓤})
+
+-- @generated ψ₁
+abbrev pub ψ₁ {𝓤 𝓥} : (lem : EM {𝓤}) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (p : Ω {𝓤}) → (x : is-decidable {𝓤} (◌holds {𝓤} p)) → ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})
+ψ₁ lem pe fe p (inl h) = inr record {  }
+ψ₁ lem pe fe p (inr n) = inl record {  }
+
+-- @generated φ₁
+abbrev pub φ₁ {𝓤 𝓥} : (lem : EM {𝓤}) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (x : ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})) → Ω {𝓤}
+φ₁ lem pe fe (inl x) = ⊥ {𝓤}
+φ₁ lem pe fe (inr y) = ⊤ {𝓤}
+
+-- @generated φψ₁
+abbrev pub φψ₁ {𝓤 𝓥} : (lem : EM {𝓤}) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (p : Ω {𝓤}) → (d' : is-decidable {𝓤} (◌holds {𝓤} p)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (φ₁ {𝓤, 𝓥} lem pe fe (ψ₁ {𝓤, 𝓥} lem pe fe p d')) p
+φψ₁ lem pe fe p (inl h) = ◌⁻¹ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} {x = p} {y = φ₁ {𝓤, 𝓥} lem pe fe (ψ₁ {𝓤, 𝓥} lem pe fe p (inl h))} (true-gives-equal-⊤ {𝓤} pe fe (◌holds {𝓤} p) (holds-is-prop {𝓤} p) h)
+φψ₁ lem pe fe p (inr n) = ◌⁻¹ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} {x = p} {y = φ₁ {𝓤, 𝓥} lem pe fe (ψ₁ {𝓤, 𝓥} lem pe fe p (inr n))} (false-gives-equal-⊥ {𝓤} pe fe (◌holds {𝓤} p) (holds-is-prop {𝓤} p) n)
+
+-- @generated ψφ₁
+abbrev pub ψφ₁ {𝓤 𝓥} : (lem : EM {𝓤}) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (z : ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})) → (d' : is-decidable {𝓤} (◌holds {𝓤} (φ₁ {𝓤, 𝓥} lem pe fe z))) → ◌＝◌ {𝓥} {X = ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})} (ψ₁ {𝓤, 𝓥} lem pe fe (φ₁ {𝓤, 𝓥} lem pe fe z) d') z
+ψφ₁ lem pe fe (inl x) (inl h) = 𝟘-elim {𝓥, 𝓤} {A = ◌＝◌ {𝓥} {X = ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})} (ψ₁ {𝓤, 𝓥} lem pe fe (φ₁ {𝓤, 𝓥} lem pe fe (inl x)) (inl h)) (inl x)} h
+ψφ₁ lem pe fe (inl x) (inr n) = ap {𝓥, 𝓥} {X = 𝟙 {𝓥}} {Y = ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})} inl {x = record {  }} {x' = record {  }} (𝟙-is-prop {𝓥} record {  } x)
+ψφ₁ lem pe fe (inr y) (inl h) = ap {𝓥, 𝓥} {X = 𝟙 {𝓥}} {Y = ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})} inr {x = record {  }} {x' = record {  }} (𝟙-is-prop {𝓥} record {  } y)
+ψφ₁ lem pe fe (inr y) (inr n) = 𝟘-elim {𝓥, 0} {A = ◌＝◌ {𝓥} {X = ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})} (ψ₁ {𝓤, 𝓥} lem pe fe (φ₁ {𝓤, 𝓥} lem pe fe (inr y)) (inr n)) (inr y)} (n record {  })
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤 𝓥} : (lem : EM {𝓤}) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → Ω-Resizing {𝓤, 𝓥}
+γ₁ lem pe fe = record { pr₁ = ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥}) ; pr₂ = qinveq {𝓥, 𝓤 + 1} {X = ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})} {Y = Ω {𝓤}} (φ₁ {𝓤, 𝓥} lem pe fe) record { pr₁ = λ p. ψ₁ {𝓤, 𝓥} lem pe fe p (EM-gives-LEM {𝓤} lem p) ; pr₂ = record { pr₁ = λ z. ψφ₁ {𝓤, 𝓥} lem pe fe z (EM-gives-LEM {𝓤} lem (φ₁ {𝓤, 𝓥} lem pe fe z)) ; pr₂ = λ p. φψ₁ {𝓤, 𝓥} lem pe fe p (EM-gives-LEM {𝓤} lem p) } } }
+
+-- @generated Ω-global-resizing-from-em-pe-fe
+abbrev pub Ω-global-resizing-from-em-pe-fe {𝓤 𝓥} : (x : EM {𝓤}) → (x' : propext {𝓤}) → (x'' : funext {𝓤, 𝓤}) → Ω-Resizing {𝓤, 𝓥}
+Ω-global-resizing-from-em-pe-fe lem pe fe = γ₁ {𝓤, 𝓥} lem pe fe
+
+-- @generated Ω-is-locally-small
+abbrev pub Ω-is-locally-small {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → is-locally-small {𝓤} (Ω {𝓤})
+Ω-is-locally-small pe fe p q = record { pr₁ = ◌↔◌ {𝓤, 𝓤} (◌holds {𝓤} p) (◌holds {𝓤} q) ; pr₂ = Ω-extensionality-≃ {𝓤} pe fe p q }
+
+-- @generated down
+abbrev pub down {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (x : Ω {𝓤}) → O
+down O e' pe fe P i' = ⌜◌⌝ {𝓤 + 1, 𝓥} {X = Ω {𝓤}} {Y = O} (≃-sym {𝓥, 𝓤 + 1} O (Ω {𝓤}) e')
+
+-- @generated Q₁
+abbrev pub Q₁ {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → ◌̇ {𝓥}
+Q₁ O e' pe fe P i' = ◌＝◌ {𝓥} {X = O} (down {𝓤, 𝓥} O e' pe fe P i' (⊤ {𝓤})) (down {𝓤, 𝓥} O e' pe fe P i' record { pr₁ = P ; pr₂ = i' })
+
+-- @generated ψ₂
+abbrev pub ψ₂ {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (x : P) → Q₁ {𝓤, 𝓥} O e' pe fe P i'
+ψ₂ O e' pe fe P i' p = let r'' = pe (⊤ {𝓤}).pr₁ P (𝟙-is-prop {𝓤}) i' (λ x. p) (λ x. record {  }) in ap {𝓤 + 1, 𝓥} {X = Ω {𝓤}} {Y = O} (down {𝓤, 𝓥} O e' pe fe P i') {x = ⊤ {𝓤}} {x' = record { pr₁ = P ; pr₂ = i' }} (to-Σ-＝ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} {A = is-prop {𝓤}} {σ = ⊤ {𝓤}} {τ = record { pr₁ = P ; pr₂ = i' }} record { pr₁ = r'' ; pr₂ = being-prop-is-prop {𝓤} P fe (transport {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤}) {x = (⊤ {𝓤}).pr₁} {y = P} r'' (⊤ {𝓤}).pr₂) i' })
+
+-- @generated φ₂
+abbrev pub φ₂ {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → (x : Q₁ {𝓤, 𝓥} O e' pe fe P i') → P
+φ₂ O e' pe fe P i' q = idtofun {𝓤} (𝟙 {𝓤}) P (ap {𝓤 + 1, 𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (is-prop {𝓤})} {Y = Type 𝓤} (λ r''. (r'').pr₁) {x = record { pr₁ = 𝟙 {𝓤} ; pr₂ = 𝟙-is-prop {𝓤} }} {x' = record { pr₁ = P ; pr₂ = i' }} (equivs-are-lc {𝓤 + 1, 𝓥} {X = Ω {𝓤}} {Y = O} (down {𝓤, 𝓥} O e' pe fe P i') (≃-sym {𝓥, 𝓤 + 1} O (Ω {𝓤}) e').pr₂ record { pr₁ = 𝟙 {𝓤} ; pr₂ = 𝟙-is-prop {𝓤} } record { pr₁ = P ; pr₂ = i' } q)) record {  }
+
+-- @generated O-is-set
+abbrev pub O-is-set {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → is-set {𝓥} O
+O-is-set O e' pe fe P i' x y = equiv-to-set {𝓥, 𝓤 + 1} O (Ω {𝓤}) e' (Ω-is-set {𝓤} fe pe) x y
+
+-- @generated j₂
+abbrev pub j₂ {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → is-prop {𝓥} (Q₁ {𝓤, 𝓥} O e' pe fe P i')
+j₂ O e' pe fe P i' = O-is-set {𝓤, 𝓥} O e' pe fe P i' (down {𝓤, 𝓥} O e' pe fe P i' (⊤ {𝓤})) (down {𝓤, 𝓥} O e' pe fe P i' record { pr₁ = P ; pr₂ = i' })
+
+-- @generated ε
+abbrev pub ε {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → ◌≃◌ {𝓥, 𝓤} (Q₁ {𝓤, 𝓥} O e' pe fe P i') P
+ε O e' pe fe P i' = logically-equivalent-props-are-equivalent {𝓥, 𝓤} {P = Q₁ {𝓤, 𝓥} O e' pe fe P i'} {Q = P} (j₂ {𝓤, 𝓥} O e' pe fe P i') i' (φ₂ {𝓤, 𝓥} O e' pe fe P i') (ψ₂ {𝓤, 𝓥} O e' pe fe P i')
+
+-- @generated γ₂
+abbrev pub γ₂ {𝓤 𝓥} : (O : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓥, 𝓤 + 1} O (Ω {𝓤})) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i' : is-prop {𝓤} P) → Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (◌̇ {𝓥}) (λ Q'. ◌≃◌ {𝓥, 𝓤} Q' P)
+γ₂ O e' pe fe P i' = record { pr₁ = Q₁ {𝓤, 𝓥} O e' pe fe P i' ; pr₂ = ε {𝓤, 𝓥} O e' pe fe P i' }
+
+-- @generated Ω-resizing-gives-propositional-resizing
+abbrev pub Ω-resizing-gives-propositional-resizing {𝓤 𝓥} : (x : Ω-Resizing {𝓤, 𝓥}) → (x' : propext {𝓤}) → (x'' : funext {𝓤, 𝓤}) → propositional-resizing {𝓤, 𝓥}
+Ω-resizing-gives-propositional-resizing r'' pe fe = λ P i'. γ₂ {𝓤, 𝓥} (r'').pr₁ (r'').pr₂ pe fe P i'
+
+-- @generated ψ
+abbrev pub ψ {𝓤 𝓥} : (ρ'' : Propositional-resizing {𝓤, 𝓥}) → (x : Ω {𝓤}) → Ω {𝓥}
+ψ ρ'' r'' = record { pr₁ = (ρ'' (r'').pr₁ (r'').pr₂).pr₁ ; pr₂ = resize-is-prop {𝓤, 𝓥} ρ'' (r'').pr₁ (r'').pr₂ }
+
+-- @generated φ
+abbrev pub φ {𝓤 𝓥} : (ρ'' : Propositional-resizing {𝓥, 𝓤}) → (x : Ω {𝓥}) → Ω {𝓤}
+φ ρ'' r'' = record { pr₁ = (ρ'' (r'').pr₁ (r'').pr₂).pr₁ ; pr₂ = resize-is-prop {𝓥, 𝓤} ρ'' (r'').pr₁ (r'').pr₂ }
+
+-- @generated φψ
+abbrev pub φψ {𝓤 𝓥} : (pe : PropExt {𝓤}) → (fe : FunExt {𝓤, 𝓤}) → (ρ₀ : Propositional-resizing {𝓤, 𝓥}) → (ρ₁ : Propositional-resizing {𝓥, 𝓤}) → (p : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (φ {𝓤, 𝓥} ρ₁ (ψ {𝓤, 𝓥} ρ₀ p)) p
+φψ pe fe ρ₀ ρ₁ r'' = Ω-extensionality {𝓤} pe fe {p = φ {𝓤, 𝓥} ρ₁ (ψ {𝓤, 𝓥} ρ₀ record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂ })} {q = record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂ }} (λ x. from-resize {𝓤, 𝓥} ρ₀ (r'').pr₁ (r'').pr₂ (from-resize {𝓥, 𝓤} ρ₁ (ρ₀ (r'').pr₁ (r'').pr₂).pr₁ (resize-is-prop {𝓤, 𝓥} ρ₀ (r'').pr₁ (r'').pr₂) x)) (λ x. (ρ₁ (ρ₀ (r'').pr₁ (r'').pr₂).pr₁ (resize-is-prop {𝓤, 𝓥} ρ₀ (r'').pr₁ (r'').pr₂)).pr₂.pr₂.pr₁.pr₁ ((ρ₀ (r'').pr₁ (r'').pr₂).pr₂.pr₂.pr₁.pr₁ x))
+
+-- @generated ψφ
+abbrev pub ψφ {𝓤 𝓥} : (ρ₀ : Propositional-resizing {𝓤, 𝓥}) → (ρ₁ : Propositional-resizing {𝓥, 𝓤}) → (pe : PropExt {𝓥}) → (fe : FunExt {𝓥, 𝓥}) → (q : Ω {𝓥}) → ◌＝◌ {𝓥 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓥 + 1, 𝓥} {X = ◌̇ {𝓥}} (is-prop {𝓥})} (ψ {𝓤, 𝓥} ρ₀ (φ {𝓤, 𝓥} ρ₁ q)) q
+ψφ ρ₀ ρ₁ pe fe r'' = Ω-extensionality {𝓥} pe fe {p = ψ {𝓤, 𝓥} ρ₀ (φ {𝓤, 𝓥} ρ₁ record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂ })} {q = record { pr₁ = (r'').pr₁ ; pr₂ = (r'').pr₂ }} (λ x. from-resize {𝓥, 𝓤} ρ₁ (r'').pr₁ (r'').pr₂ (from-resize {𝓤, 𝓥} ρ₀ (ρ₁ (r'').pr₁ (r'').pr₂).pr₁ (resize-is-prop {𝓥, 𝓤} ρ₁ (r'').pr₁ (r'').pr₂) x)) (λ x. (ρ₀ (ρ₁ (r'').pr₁ (r'').pr₂).pr₁ (resize-is-prop {𝓥, 𝓤} ρ₁ (r'').pr₁ (r'').pr₂)).pr₂.pr₂.pr₁.pr₁ ((ρ₁ (r'').pr₁ (r'').pr₂).pr₂.pr₂.pr₁.pr₁ x))
+
+-- @generated γ
+abbrev pub γ {𝓤 𝓥} : (pe₀ : PropExt {𝓤}) → (fe₀ : FunExt {𝓤, 𝓤}) → (ρ₀ : Propositional-resizing {𝓤, 𝓥}) → (ρ₁ : Propositional-resizing {𝓥, 𝓤}) → (pe₁ : PropExt {𝓥}) → (fe₁ : FunExt {𝓥, 𝓥}) → ◌is◌small {𝓤 + 1, 𝓥 + 1} (Ω {𝓤})
+γ pe₀ fe₀ ρ₀ ρ₁ pe₁ fe₁ = record { pr₁ = Ω {𝓥} ; pr₂ = qinveq {𝓥 + 1, 𝓤 + 1} {X = Ω {𝓥}} {Y = Ω {𝓤}} (φ {𝓤, 𝓥} ρ₁) record { pr₁ = ψ {𝓤, 𝓥} ρ₀ ; pr₂ = record { pr₁ = ψφ {𝓤, 𝓥} ρ₀ ρ₁ pe₁ fe₁ ; pr₂ = φψ {𝓤, 𝓥} pe₀ fe₀ ρ₀ ρ₁ } } }
+
+-- @generated Ω⁺-resizing
+abbrev pub Ω⁺-resizing {𝓤 𝓥} : Type _
+Ω⁺-resizing = ◌is◌small {𝓤 + 1, 𝓥 + 1} (Ω {𝓤})
+
+-- @generated Ω⁺-resizing-from-pr-pe-fe
+abbrev pub Ω⁺-resizing-from-pr-pe-fe {𝓤 𝓥} : (pe₀ : PropExt {𝓤}) → (fe₀ : FunExt {𝓤, 𝓤}) → (ρ₀ : Propositional-resizing {𝓤, 𝓥}) → (ρ₁ : Propositional-resizing {𝓥, 𝓤}) → (pe₁ : PropExt {𝓥}) → (fe₁ : FunExt {𝓥, 𝓥}) → Ω⁺-resizing {𝓤, 𝓥}
+Ω⁺-resizing-from-pr-pe-fe pe₀ fe₀ ρ₀ ρ₁ pe₁ fe₁ = γ {𝓤, 𝓥} pe₀ fe₀ ρ₀ ρ₁ pe₁ fe₁
+
+-- @generated Ω-resizing⁺-from-pr-pe-fe
+abbrev pub Ω-resizing⁺-from-pr-pe-fe {𝓤} : (ρ₀ : Propositional-resizing {𝓤, 𝓤 + 1}) → (ρ₁ : Propositional-resizing {𝓤 + 1, 𝓤}) → (pe₀ : PropExt {𝓤}) → (pe₁ : PropExt {𝓤 + 1}) → (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤 + 1, 𝓤 + 1}) → Ω-resizing {𝓤 + 1}
+Ω-resizing⁺-from-pr-pe-fe ρ₀ ρ₁ pe₀ pe₁ fe₀ fe₁ = Ω⁺-resizing-from-pr-pe-fe {𝓤 + 1, 𝓤} pe₁ fe₁ ρ₁ ρ₀ pe₀ fe₀
+
+-- @generated Ω-resizing₀
+abbrev pub Ω-resizing₀ {𝓤} : ◌̇ {𝓤 + 1}
+Ω-resizing₀ = ◌is◌small {𝓤 + 1, 0} (Ω {𝓤})
+
+-- @generated Ω-resizing₀-from-em-pe-fe₀
+abbrev pub Ω-resizing₀-from-em-pe-fe₀ {𝓤} : (x : EM {𝓤}) → (x' : propext {𝓤}) → (x'' : funext {𝓤, 𝓤}) → Ω-resizing₀ {𝓤}
+Ω-resizing₀-from-em-pe-fe₀ em pe fe = Ω-global-resizing-from-em-pe-fe {𝓤, 0} em pe fe
+
+-- @generated Ω-resizing₁
+abbrev pub Ω-resizing₁ {𝓤} : ◌̇ {(𝓤 + 1) ⊔ 2}
+Ω-resizing₁ = ◌is◌small {𝓤 + 1, 1} (Ω {𝓤})
+
+-- @generated Ω-resizing₁-from-pr-pe-fe
+abbrev pub Ω-resizing₁-from-pr-pe-fe {𝓤} : (ρ₀ : Propositional-resizing {0, 𝓤}) → (ρ₁ : Propositional-resizing {𝓤, 0}) → (pe₀ : PropExt {0}) → (pe₁ : PropExt {𝓤}) → (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → Ω-resizing₁ {𝓤}
+Ω-resizing₁-from-pr-pe-fe ρ₀ ρ₁ pe₀ pe₁ fe₀ fe₁ = Ω⁺-resizing-from-pr-pe-fe {𝓤, 0} pe₁ fe₁ ρ₁ ρ₀ pe₀ fe₀
+
+-- @generated Ω-resizing₁-≃-from-pr-pe-fe
+abbrev pub Ω-resizing₁-≃-from-pr-pe-fe {𝓤} : (ρ₀ : Propositional-resizing {0, 𝓤}) → (ρ₁ : Propositional-resizing {𝓤, 0}) → (pe₀ : PropExt {0}) → (pe₁ : PropExt {𝓤}) → (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → ◌≃◌ {𝓤 + 1, 1} (Ω {𝓤}) (Ω {0})
+Ω-resizing₁-≃-from-pr-pe-fe ρ₀ ρ₁ pe₀ pe₁ fe₀ fe₁ = ≃-sym {1, 𝓤 + 1} (resized {𝓤 + 1, 1} (Ω {𝓤}) (Ω-resizing₁-from-pr-pe-fe {𝓤} ρ₀ ρ₁ pe₀ pe₁ fe₀ fe₁)) (Ω {𝓤}) (Ω-resizing₁-from-pr-pe-fe {𝓤} ρ₀ ρ₁ pe₀ pe₁ fe₀ fe₁).pr₂
+
+-- @generated ∣◌∣⁺
+abbrev pub ∣◌∣⁺ {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → ∥◌∥⁺ {𝓤} X
+∣◌∣⁺ {X = X''} x = λ P i' u'. u' x
+
+-- @generated ∥∥⁺-rec
+abbrev pub ∥∥⁺-rec {𝓤} : {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓤}} → (x : is-prop {𝓤} P) → (x' : X → P) → (x'' : ∥◌∥⁺ {𝓤} X) → P
+∥∥⁺-rec {X = X''} {P = P} i' u' s'' = s'' P i' u'
+
+-- @generated ≠-gives-≠⟦◌⟧
+abbrev pub ≠-gives-≠⟦◌⟧ {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X'') → (x : X'') → (y : X'') → (x' : ◌≠◌ {𝓤} {X = X''} x y) → ◌≠⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls y
+≠-gives-≠⟦◌⟧ X'' ls x y = λ p x'. p (＝⟦◌⟧-gives-＝ {𝓤, 𝓥} {X = X''} ls {x = x} {y = y} x')
+
+-- @generated ≠⟦◌⟧-gives-≠
+abbrev pub ≠⟦◌⟧-gives-≠ {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X'') → (x : X'') → (y : X'') → (x' : ◌≠⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls y) → ◌≠◌ {𝓤} {X = X''} x y
+≠⟦◌⟧-gives-≠ X'' ls x y = λ p x'. p ((ls x y).pr₂.pr₂.pr₁.pr₁ x')
+
+-- @generated ≠⟦◌⟧-irrefl
+abbrev pub ≠⟦◌⟧-irrefl {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X'') → (x : X'') → ¬◌ {𝓥} (◌≠⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls x)
+≠⟦◌⟧-irrefl X'' ls x ν = ν (＝⟦◌⟧-refl {𝓤, 𝓥} X'' ls x)
+
+-- @generated ＝⟦◌⟧-sym
+abbrev pub ＝⟦◌⟧-sym {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X'') → (x : X'') → (y : X'') → (x' : ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls y) → ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X''} y ls x
+＝⟦◌⟧-sym X'' ls x y p = (ls y x).pr₂.pr₂.pr₁.pr₁ (◌⁻¹ {𝓤} {X = X''} {x = x} {y = y} (＝⟦◌⟧-gives-＝ {𝓤, 𝓥} {X = X''} ls {x = x} {y = y} p))
+
+-- @generated ≠⟦◌⟧-sym
+abbrev pub ≠⟦◌⟧-sym {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X'') → (x : X'') → (y : X'') → (x' : ◌≠⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls y) → ◌≠⟦◌⟧◌ {𝓤, 𝓥} {X = X''} y ls x
+≠⟦◌⟧-sym X'' ls x y n = λ p. n (＝⟦◌⟧-sym {𝓤, 𝓥} X'' ls y x p)
+
+-- @generated ＝-gives-＝⟦◌⟧
+abbrev pub ＝-gives-＝⟦◌⟧ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (ls : ◌is-locally◌small {𝓤, 𝓥} X) → {x : X} → {y : X} → (x' : ◌＝◌ {𝓤} {X = X} x y) → ◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X} x ls y
+＝-gives-＝⟦◌⟧ {X = X''} ls {x = x} {y = y} = (ls x y).pr₂.pr₂.pr₁.pr₁
+
+-- @generated ＝⟦◌⟧-≃-＝
+abbrev pub ＝⟦◌⟧-≃-＝ {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (ls : ◌is-locally◌small {𝓤, 𝓥} X'') → (x : X'') → (y : X'') → ◌≃◌ {𝓥, 𝓤} (◌＝⟦◌⟧◌ {𝓤, 𝓥} {X = X''} x ls y) (◌＝◌ {𝓤} {X = X''} x y)
+＝⟦◌⟧-≃-＝ X'' ls x y = (ls x y).pr₂
+
+-- @generated 𝟚-to-Ω-is-small-map
+abbrev pub 𝟚-to-Ω-is-small-map {𝓤} : (x : funext {𝓤, 𝓤}) → (x' : propext {𝓤}) → ◌is◌small-map {0, 𝓤 + 1, 𝓤} {X = 𝟚} {Y = Ω {𝓤}} (𝟚-to-Ω {𝓤})
+𝟚-to-Ω-is-small-map fe pe p = record { pr₁ = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p) ; pr₂ = ≃-sym {𝓤 + 1, 𝓤} (fiber {0, 𝓤 + 1} {X = 𝟚} {Y = Ω {𝓤}} (𝟚-to-Ω {𝓤}) p) (◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} (◌holds {𝓤} p)) (◌holds {𝓤} p)) (𝟚-to-Ω-fiber {𝓤} fe pe p) }
 

@@ -9,8 +9,9 @@ which asks AnTT, by `antt tokens`, for the tokens of every module in
 source/, each with its kind and the place where it is defined, and writes
 one page per module into html/, named as TypeTopology names its pages,
 together with an index. `--antt` says where the program antt is, and
-`--tokens DIR` reads the tokens from DIR, written by an earlier run,
-rather than asking AnTT again.
+`--tokens DIR` keeps the tokens in DIR, in a folder for each version of
+the library, and reads them from there when an earlier run has rendered
+the same version.
 
 The pages follow TypeTopology's own, made by Agda's --html backend and
 admin-utilities/agda-html.py: the same stylesheet and colors, the same
@@ -47,7 +48,7 @@ MLTT.Universes keeps its universes as they are, that being where the
 notation is defined.
 """
 
-import argparse, concurrent.futures, html, json, os, re, shutil, subprocess
+import argparse, concurrent.futures, hashlib, html, json, os, re, shutil, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -1003,7 +1004,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--antt", default="antt")
     ap.add_argument("--tokens", default=None,
-                    help="a folder for the tokens, read when there")
+                    help="a folder for the tokens, kept for each version "
+                    "of the library and read when there")
     ap.add_argument("--out", default=os.path.join(ROOT, "html"))
     ap.add_argument("--originals", default=None,
                     help="a list of TypeTopology's pages, one per line")
@@ -1016,6 +1018,14 @@ def main():
                                                                "source")))
     tokdir = args.tokens
     if tokdir:
+        # the tokens of one version of the library, whose links lead into
+        # other modules, so every module's text counts
+        digest = hashlib.sha256()
+        for m in modules:
+            digest.update(m.encode() + b"\0")
+            digest.update(open(os.path.join(ROOT, "source", m + ".antt"),
+                               "rb").read() + b"\0")
+        tokdir = os.path.join(tokdir, digest.hexdigest()[:16])
         os.makedirs(tokdir, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         data = dict(zip(modules, ex.map(

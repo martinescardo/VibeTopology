@@ -177,3 +177,19 @@ abbrev pub ∨-flip {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {�
 abbrev pub ∨-functor {𝓤 𝓥 𝓦 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓦 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} pt₀) → {P : ◌̇ {𝓤}} → {Q : ◌̇ {𝓥}} → {R : ◌̇ {𝓦}} → {S : ◌̇ {𝓣}} → (x : P → R) → (x' : Q → S) → (x'' : ◌∨'◌ {𝓤, 𝓥} pt₀ P Q) → ◌∨'◌ {𝓦, 𝓣} pt₁ R S
 ∨-functor pt₀ pt₁ pt₂ {P = P} {Q = Q} {R = R} {S = S} f' g' = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} pt₀ pt₁ pt₂ {X = ◌+◌ {𝓤, 𝓥} P Q} {Y = ◌+◌ {𝓦, 𝓣} R S} (+functor {𝓤, 𝓥, 𝓦, 𝓣} {X = P} {Y = Q} {A = R} {B = S} f' g')
 
+-- @generated ∣◌∣
+abbrev pub ∣◌∣ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (pt).∥◌∥ X
+∣◌∣ pt {X = X} x = (pt).∣◌∣ X x
+
+-- @generated ∥◌∥
+abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+∥◌∥ pt = (pt).∥◌∥
+
+-- @generated ∥∥-is-prop
+abbrev pub ∥∥-is-prop {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} ((pt).∥◌∥ X)
+∥∥-is-prop pt = (pt).∥∥-is-prop
+
+-- @generated ∥∥-rec
+abbrev pub ∥∥-rec {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓥}} → (x : is-prop {𝓥} P) → (x' : X → P) → (x'' : (pt₀).∥◌∥ X) → P
+∥∥-rec pt₀ pt₁ {X = X} {P = P} x x' x'' = (pt₁).∥∥-rec X P x x' x''
+

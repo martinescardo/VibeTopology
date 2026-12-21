@@ -7,11 +7,13 @@ from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use -id
-from VibeTopology.UF.Equiv use equiv-closed-under-∼, id-is-equiv, is-equiv, ≃-refl, ◌≃◌
+from VibeTopology.UF.Equiv use equiv-closed-under-∼, id-is-equiv, is-equiv, ≃-refl, ◌≃◌, ◌●◌
+from VibeTopology.UF.EquivalenceExamples use ×-cong, Σ-cong, ≃-funext₂
 use VibeTopology.UF.SIP.sip
 use VibeTopology.UF.SIP.sip-with-axioms
 from VibeTopology.UF.Subsingletons use is-prop
-from VibeTopology.UF.Univalence use is-univalent
+from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
+from VibeTopology.UF.Univalence use Univalence, is-univalent
 
 -- @generated S
 abbrev pub S {𝓤 𝓥 𝓦} : (R : ◌̇ {𝓥}) → (axioms : (X : ◌̇ {𝓤}) → (X → X → R) → ◌̇ {𝓦}) → (axiomss : (X : ◌̇ {𝓤}) → (d : X → X → R) → is-prop {𝓦} (axioms X d)) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -48,4 +50,12 @@ abbrev pub ◌≅◌ {𝓤 𝓥 𝓦} : (R : ◌̇ {𝓥}) → (axioms : (X : �
 -- @generated characterization-of-M-＝
 abbrev pub characterization-of-M-＝ {𝓤 𝓥 𝓦} : (R : ◌̇ {𝓥}) → (axioms : (X : ◌̇ {𝓤}) → (X → X → R) → ◌̇ {𝓦}) → (axiomss : (X : ◌̇ {𝓤}) → (d : X → X → R) → is-prop {𝓦} (axioms X d)) → (x : is-univalent {𝓤}) → (A : M {𝓤, 𝓥, 𝓦} R axioms axiomss) → (B : M {𝓤, 𝓥, 𝓦} R axioms axiomss) → ◌≃◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓥} (◌＝◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = ◌̇ {𝓤}} (λ X. Sigma {𝓤 ⊔ 𝓥, 𝓦} (X → X → R) (axioms X))} A B) (◌≅◌ {𝓤, 𝓥, 𝓦} R axioms axiomss A B)
 characterization-of-M-＝ R axioms axiomss ua = sip-with-axioms.characterization-of-＝-with-axioms {𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓦} ua {S = S {𝓤, 𝓥, 𝓦} R axioms axiomss} (sns-data {𝓤, 𝓥, 𝓦} R axioms axiomss) axioms axiomss
+
+-- @generated ◌≅'◌
+abbrev pub ◌≅'◌ {𝓤 𝓥 𝓦} : (R : ◌̇ {𝓥}) → (axioms : (X : ◌̇ {𝓤}) → (X → X → R) → ◌̇ {𝓦}) → (axiomss : (X : ◌̇ {𝓤}) → (d : X → X → R) → is-prop {𝓦} (axioms X d)) → (x : M {𝓤, 𝓥, 𝓦} R axioms axiomss) → (x' : M {𝓤, 𝓥, 𝓦} R axioms axiomss) → ◌̇ {𝓤 ⊔ 𝓥}
+◌≅'◌ R axioms axiomss r r' = Sigma {𝓤, 𝓤 ⊔ 𝓥} ((r).pr₁ → (r').pr₁) (λ f. ◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓤} {X = (r).pr₁} {Y = (r').pr₁} f) ((x : (r).pr₁) → (x' : (r).pr₁) → ◌＝◌ {𝓥} {X = R} ((r).pr₂.pr₁ x x') ((r').pr₂.pr₁ (f x) (f x'))))
+
+-- @generated characterization-of-M-＝'
+abbrev pub characterization-of-M-＝' {𝓤 𝓥 𝓦} : (R : ◌̇ {𝓥}) → (axioms : (X : ◌̇ {𝓤}) → (X → X → R) → ◌̇ {𝓦}) → (axiomss : (X : ◌̇ {𝓤}) → (d : X → X → R) → is-prop {𝓦} (axioms X d)) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (patternInTele0 : M {𝓤, 𝓥, 𝓦} R axioms axiomss) → (patternInTele1 : M {𝓤, 𝓥, 𝓦} R axioms axiomss) → ◌≃◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓥} (◌＝◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Type 𝓤} (λ v. Sigma {𝓤 ⊔ 𝓥, 𝓦} (v → v → R) (axioms v))} patternInTele0 patternInTele1) (Sigma {𝓤, 𝓤 ⊔ 𝓥} ((patternInTele0).pr₁ → (patternInTele1).pr₁) (λ f. ◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓤} {X = (patternInTele0).pr₁} {Y = (patternInTele1).pr₁} f) ((x : (patternInTele0).pr₁) → (x' : (patternInTele0).pr₁) → ◌＝◌ {𝓥} {X = R} ((patternInTele0).pr₂.pr₁ x x') ((patternInTele1).pr₂.pr₁ (f x) (f x')))))
+characterization-of-M-＝' R axioms axiomss ua₀ ua₁ r r' = ◌●◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {((𝓤 + 1) ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = ◌̇ {𝓤}} (λ X. Sigma {𝓤 ⊔ 𝓥, 𝓦} (X → X → R) (axioms X))} record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } } record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } }) (◌≅◌ {𝓤, 𝓥, 𝓦} R axioms axiomss record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } } record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } }) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓥} {X = (r).pr₁ → (r').pr₁} (λ x. ◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓤} {X = (r).pr₁} {Y = (r').pr₁} x) ((x' : (r).pr₁) → (y : (r).pr₁) → ◌＝◌ {𝓥} {X = R} ((r).pr₂.pr₁ x' y) ((r').pr₂.pr₁ (x x') (x y))))) (characterization-of-M-＝ {𝓤, 𝓥, 𝓦} R axioms axiomss ua₀ record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } } record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } }) (Σ-cong {𝓤, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (r).pr₁ → (r').pr₁} (λ x. ◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓤} {X = (r).pr₁} {Y = (r').pr₁} x) (◌＝◌ {𝓤 ⊔ 𝓥} {X = (r).pr₁ → (r).pr₁ → R} (r).pr₂.pr₁ (λ x' x''. (r').pr₂.pr₁ (x x') (x x'')))) (λ x. ◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓤} {X = (r).pr₁} {Y = (r').pr₁} x) ((x' : (r).pr₁) → (y : (r).pr₁) → ◌＝◌ {𝓥} {X = R} ((r).pr₂.pr₁ x' y) ((r').pr₂.pr₁ (x x') (x y)))) (λ f. ×-cong {𝓤, 𝓤 ⊔ 𝓥, 𝓤, 𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓤} {X = (r).pr₁} {Y = (r').pr₁} f) (◌＝◌ {𝓤 ⊔ 𝓥} {X = (r).pr₁ → (r).pr₁ → R} (r).pr₂.pr₁ (λ x x'. (r').pr₂.pr₁ (f x) (f x'))) (is-equiv {𝓤, 𝓤} {X = (r).pr₁} {Y = (r').pr₁} f) ((x : (r).pr₁) → (y : (r).pr₁) → ◌＝◌ {𝓥} {X = R} ((r).pr₂.pr₁ x y) ((r').pr₂.pr₁ (f x) (f y))) (≃-refl {𝓤} (is-equiv {𝓤, 𝓤} {X = (r).pr₁} {Y = (r').pr₁} f)) (≃-funext₂ {𝓤, 𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) {X = (r).pr₁} {Y = λ x. (r).pr₁} {A = λ x x'. R} (r).pr₂.pr₁ (λ x x'. (r').pr₂.pr₁ (f x) (f x')))))
 

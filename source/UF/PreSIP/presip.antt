@@ -7,7 +7,7 @@ from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Embeddings use NatΣ-embedding, is-embedding, ≃-gives-↪, ◌↪◌, ◌↪⟨◌⟩◌, ◌□
-from VibeTopology.UF.Equiv use idtoeq, is-equiv, ≃-refl, ◌≃◌
+from VibeTopology.UF.Equiv use id-is-equiv, idtoeq, is-equiv, ≃-refl, ◌≃◌
 from VibeTopology.UF.EquivalenceExamples use Σ-assoc, Σ-＝-≃
 from VibeTopology.UF.PairFun use Σ-change-of-variable-embedding
 from VibeTopology.UF.PreUnivalence use is-preunivalent
@@ -67,4 +67,8 @@ i pua {S = S} σ A B = ≃-gives-↪ {(𝓤 + 1) ⊔ 𝓥, (𝓤 + 1) ⊔ 𝓥} 
 -- @generated ＝-embedding
 abbrev pub ＝-embedding {𝓤 𝓥 𝓦} : (x : is-preunivalent {𝓤}) → {S : ◌̇ {𝓤} → ◌̇ {𝓥}} → (σ : SNS {𝓤, 𝓥, 𝓦} S) → (A : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S) → (B : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S) → ◌↪◌ {(𝓤 + 1) ⊔ 𝓥, 𝓤 ⊔ 𝓦} (◌＝◌ {(𝓤 + 1) ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S} A B) (◌≃[◌]'◌ {𝓤, 𝓥, 𝓦} {S = S} A σ B)
 ＝-embedding pua {S = S} σ A B = let r = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (⟨◌⟩ {𝓤, 𝓥} {S = S} A) (⟨◌⟩ {𝓤, 𝓥} {S = S} B) in let r' = Sigma {𝓤, 𝓦} (◌≃◌ {𝓤, 𝓤} (⟨◌⟩ {𝓤, 𝓥} {S = S} A) (⟨◌⟩ {𝓤, 𝓥} {S = S} B)) (ι {𝓤, 𝓥, 𝓦} pua {S = S} σ A B A B) in ◌↪⟨◌⟩◌ {(𝓤 + 1) ⊔ 𝓥, (𝓤 + 1) ⊔ 𝓥, 𝓤 ⊔ 𝓦} (◌＝◌ {(𝓤 + 1) ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S} A B) (Sigma {𝓤 + 1, 𝓥} (◌＝◌ {𝓤 + 1} {X = ◌̇ {𝓤}} (A).pr₁ (B).pr₁) (λ p. ◌＝◌ {𝓥} {X = S (B).pr₁} (transport {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S {x = (A).pr₁} {y = (B).pr₁} p (A).pr₂) (B).pr₂)) (◌≃[◌]'◌ {𝓤, 𝓥, 𝓦} {S = S} A σ B) (i {𝓤, 𝓥, 𝓦} pua {S = S} σ A B) (◌↪⟨◌⟩◌ {(𝓤 + 1) ⊔ 𝓥, (𝓤 + 1) ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Sigma {𝓤 + 1, 𝓥} r (λ p. ◌＝◌ {𝓥} {X = S (⟨◌⟩ {𝓤, 𝓥} {S = S} B)} (transport {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S {x = ⟨◌⟩ {𝓤, 𝓥} {S = S} A} {y = ⟨◌⟩ {𝓤, 𝓥} {S = S} B} p (structure {𝓤, 𝓥} {S = S} A)) (structure {𝓤, 𝓥} {S = S} B))) (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓦} {X = r} (λ x. homomorphic {𝓤, 𝓥, 𝓦} {S = S} σ A B (idtoeq {𝓤} (⟨◌⟩ {𝓤, 𝓥} {S = S} A) (⟨◌⟩ {𝓤, 𝓥} {S = S} B) x))) (◌≃[◌]'◌ {𝓤, 𝓥, 𝓦} {S = S} A σ B) (ii {𝓤, 𝓥, 𝓦} pua {S = S} σ A B) (◌↪⟨◌⟩◌ {(𝓤 + 1) ⊔ 𝓦, 𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Sigma {𝓤 + 1, 𝓦} r (λ p. ι {𝓤, 𝓥, 𝓦} pua {S = S} σ A B A B (idtoeq {𝓤} (⟨◌⟩ {𝓤, 𝓥} {S = S} A) (⟨◌⟩ {𝓤, 𝓥} {S = S} B) p))) r' (◌≃[◌]'◌ {𝓤, 𝓥, 𝓦} {S = S} A σ B) (iii {𝓤, 𝓥, 𝓦} pua {S = S} σ A B) (◌↪⟨◌⟩◌ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} r' (Sigma {𝓤, 𝓤 ⊔ 𝓦} (⟨◌⟩ {𝓤, 𝓥} {S = S} A → ⟨◌⟩ {𝓤, 𝓥} {S = S} B) (λ x. Sigma {𝓤, 𝓦} (is-equiv {𝓤, 𝓤} {X = ⟨◌⟩ {𝓤, 𝓥} {S = S} A} {Y = ⟨◌⟩ {𝓤, 𝓥} {S = S} B} x) (λ y. ι {𝓤, 𝓥, 𝓦} pua {S = S} σ A B A B record { pr₁ = x ; pr₂ = y }))) (◌≃[◌]'◌ {𝓤, 𝓥, 𝓦} {S = S} A σ B) (iv {𝓤, 𝓥, 𝓦} pua {S = S} σ A B) (◌□ {𝓤 ⊔ 𝓦} (◌≃[◌]'◌ {𝓤, 𝓥, 𝓦} {S = S} A σ B)))))
+
+-- @generated Id→homEq
+abbrev pub Id→homEq {𝓤 𝓥 𝓦} : {S : ◌̇ {𝓤} → ◌̇ {𝓥}} → (σ : SNS {𝓤, 𝓥, 𝓦} S) → (A : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S) → (B : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S) → (x : ◌＝◌ {(𝓤 + 1) ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S} A B) → ◌≃[◌]'◌ {𝓤, 𝓥, 𝓦} {S = S} A σ B
+Id→homEq {S = S} r A _ refl = record { pr₁ = λ x. x ; pr₂ = record { pr₁ = id-is-equiv {𝓤} (⟨◌⟩ {𝓤, 𝓥} {S = S} A) ; pr₂ = (r).pr₂.pr₁ A } }
 

@@ -7,9 +7,9 @@ checker and its libraries were used as they come, and the translator was
 extended for TypeTopology.
 
 - `agda2antt-changes.patch` holds those extensions, as differences from
-  the translator of that version: about 12,050 lines added to its
-  38,500, among them nine new passes (`omega.rs`, `levelfun.rs`,
-  `nested.rs`, `tuple.rs`, `dots.rs`, `generalize.rs`, `implicit.rs`,
+  the translator of that version: about 12,850 lines added to its
+  38,500, among them ten new passes (`omega.rs`, `inner.rs`,
+  `levelfun.rs`, `nested.rs`, `tuple.rs`, `dots.rs`, `generalize.rs`, `implicit.rs`,
   `undot.rs` and `unfold.rs`), and three new test fixtures. The
   translator is Anthropic's code, under the Apache License 2.0, and the
   changes were written by Claude in the course of this translation.
