@@ -153,8 +153,9 @@ of its own.
 
 The folder also holds the repairs made so far for `source/Ordinals`,
 whose translation is in progress, in
-`Ordinals.Exponentiation.DecreasingList` and
-`Ordinals.Exponentiation.DecreasingListProperties-Concrete`. Most of
+`Ordinals.Exponentiation.DecreasingList`,
+`Ordinals.Exponentiation.DecreasingListProperties-Concrete` and
+`Ordinals.Exponentiation.Taboos`. Most of
 them concern clauses that match `refl` inside a pair under the
 constructors of the lexicographic order on lists, which the repairs
 replace by transport along each identification. The lemmas
@@ -163,6 +164,20 @@ replace by transport along each identification. The lemmas
 one for each of the functions into which the translator splits the
 lemma: the first defines the lemma by recursion on the list as a helper,
 and each of the four calls it with its exact generated statement.
+`forward-is-order-preserving` recurses on the lexicographic order in a
+helper on the lists, and helpers without recursion split the cases of
+the heads, the one for a shared head taking the recursive result as an
+argument. Agda accepts `backward-is-order-preserving'` by size-change
+termination, its recursive calls shrinking one pair of lists in some
+cases and the other pair in the rest, and the repair proves it from
+three lemmas on lists, each by structural recursion, since the order
+compares the lists alone.
+In `Ordinals.Exponentiation.Taboos`, `f'-initial-seg` and
+`g-initial-segment` show that two maps between small concrete ordinals
+are initial segments, and Agda matches `refl` inside a pair in the case
+of a point below the image. The repairs go by cases on the points, with
+a lemma that nothing lies below the least element, and identify the
+points by `to-×-＝`.
 
 ## The changes to TypeTopology before translating
 

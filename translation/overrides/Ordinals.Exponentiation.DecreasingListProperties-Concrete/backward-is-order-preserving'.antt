@@ -1,0 +1,38 @@
+from VibeTopology.Ordinals.Exponentiation.DecreasingList use lex-for-ordinal
+from VibeTopology.MLTT.Id use transport
+
+-- OVERRIDE (hand-written). Agda's proof has 35 clauses whose recursive calls shrink the
+-- second pair of lists in some cases and the first pair in others, which Agda accepts by
+-- size-change termination; it also matches refl inside pairs. The order of the exponential
+-- compares the lists alone, so the proof here goes through three lemmas on lists, each by
+-- structural recursion: backward-is-order-preserving-inl for lists that are all β-part,
+-- backward-is-order-preserving-same for two lists with the same γ-part in front, and
+-- backward-is-order-preserving-inr for γ-parts in the order. The lemma is the last in the case
+-- inl, and in the case inr the second, transported along the identification of the γ-parts.
+abbrev backward-is-order-preserving-inl {𝓤 𝓥} : (ua₁ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (l₁' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (q : lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β) l₁ l₁') → lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α (◌+ₒ◌ {𝓥} β γ')) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁ []) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁' [])
+backward-is-order-preserving-inl ua₁ α β γ' [] [] q = elim q [ ]
+backward-is-order-preserving-inl ua₁ α β γ' (◌∷◌ x l₁) [] q = elim q [ ]
+backward-is-order-preserving-inl ua₁ α β γ' [] (◌∷◌ y l₁') q = xlex
+backward-is-order-preserving-inl ua₁ α β γ' (◌∷◌ x l₁) (◌∷◌ y l₁') (head-lex (inl p)) = head-lex (inl p)
+backward-is-order-preserving-inl ua₁ α β γ' (◌∷◌ x l₁) (◌∷◌ y l₁') (head-lex (inr v)) = head-lex (inr record { pr₁ = ap (λ b. inl b) (v).pr₁ ; pr₂ = (v).pr₂ })
+backward-is-order-preserving-inl ua₁ α β γ' (◌∷◌ x l₁) (◌∷◌ y l₁') (tail-lex e q) = tail-lex (ap (λ t. record { pr₁ = (t).pr₁ ; pr₂ = inl (t).pr₂ }) e) (backward-is-order-preserving-inl {𝓤, 𝓥} ua₁ α β γ' l₁ l₁' q)
+
+abbrev backward-is-order-preserving-same {𝓤 𝓥} : (ua₁ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (l₂ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ'))) → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (l₁' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (q : lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β) l₁ l₁') → lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α (◌+ₒ◌ {𝓥} β γ')) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁ l₂) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁' l₂)
+backward-is-order-preserving-same ua₁ α β γ' [] l₁ l₁' q = backward-is-order-preserving-inl {𝓤, 𝓥} ua₁ α β γ' l₁ l₁' q
+backward-is-order-preserving-same ua₁ α β γ' (◌∷◌ z l₂) l₁ l₁' q = tail-lex refl (backward-is-order-preserving-same {𝓤, 𝓥} ua₁ α β γ' l₂ l₁ l₁' q)
+
+abbrev backward-is-order-preserving-inr-nil {𝓤 𝓥} : (ua₁ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (l₁' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (y : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ')) → (l₂' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ'))) → lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α (◌+ₒ◌ {𝓥} β γ')) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁ []) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁' (◌∷◌ y l₂'))
+backward-is-order-preserving-inr-nil ua₁ α β γ' [] l₁' y l₂' = xlex
+backward-is-order-preserving-inr-nil ua₁ α β γ' (◌∷◌ x l₁) l₁' y l₂' = head-lex (inl record { })
+
+abbrev backward-is-order-preserving-inr {𝓤 𝓥} : (ua₁ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (l₂ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ'))) → (l₂' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ'))) → (q : lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ') l₂ l₂') → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (l₁' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α (◌+ₒ◌ {𝓥} β γ')) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁ l₂) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁' l₂')
+backward-is-order-preserving-inr ua₁ α β γ' [] [] q l₁ l₁' = elim q [ ]
+backward-is-order-preserving-inr ua₁ α β γ' (◌∷◌ z l₂) [] q l₁ l₁' = elim q [ ]
+backward-is-order-preserving-inr ua₁ α β γ' [] (◌∷◌ y l₂') q l₁ l₁' = backward-is-order-preserving-inr-nil {𝓤, 𝓥} ua₁ α β γ' l₁ l₁' y l₂'
+backward-is-order-preserving-inr ua₁ α β γ' (◌∷◌ z l₂) (◌∷◌ y l₂') (head-lex (inl p)) l₁ l₁' = head-lex (inl p)
+backward-is-order-preserving-inr ua₁ α β γ' (◌∷◌ z l₂) (◌∷◌ y l₂') (head-lex (inr v)) l₁ l₁' = head-lex (inr record { pr₁ = ap (λ c. inr c) (v).pr₁ ; pr₂ = (v).pr₂ })
+backward-is-order-preserving-inr ua₁ α β γ' (◌∷◌ z l₂) (◌∷◌ y l₂') (tail-lex e q) l₁ l₁' = tail-lex (ap (λ t. record { pr₁ = (t).pr₁ ; pr₂ = inr (t).pr₂ }) e) (backward-is-order-preserving-inr {𝓤, 𝓥} ua₁ α β γ' l₂ l₂' q l₁ l₁')
+
+abbrev pub backward-is-order-preserving' {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (l₁ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (l₁' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α β))) → (l₂ : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ'))) → (l₂' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua₁ α γ'))) → (δ₁ : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β l₁) → (δ₁' : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α β l₁') → (δ₂ : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α γ' l₂) → (δ₂' : is-decreasing-pr₂ {𝓤, 𝓥} ua₁ α γ' l₂') → (x' : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌×ₒ◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₀ (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁ α β) (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁ α γ')) record { pr₁ = record { pr₁ = l₁ ; pr₂ = δ₁ } ; pr₂ = record { pr₁ = l₂ ; pr₂ = δ₂ } } record { pr₁ = record { pr₁ = l₁' ; pr₂ = δ₁' } ; pr₂ = record { pr₁ = l₂' ; pr₂ = δ₂' } }) → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁ α (◌+ₒ◌ {𝓥} β γ')) (backward {𝓤, 𝓥} ua₀ ua₁ α β γ' record { pr₁ = record { pr₁ = l₁ ; pr₂ = δ₁ } ; pr₂ = record { pr₁ = l₂ ; pr₂ = δ₂ } }) (backward {𝓤, 𝓥} ua₀ ua₁ α β γ' record { pr₁ = record { pr₁ = l₁' ; pr₂ = δ₁' } ; pr₂ = record { pr₁ = l₂' ; pr₂ = δ₂' } })
+backward-is-order-preserving' ua₀ ua₁ α β γ' l₁ l₁' l₂ l₂' δ₁ δ₁' δ₂ δ₂' (inl q) = backward-is-order-preserving-inr {𝓤, 𝓥} ua₁ α β γ' l₂ l₂' q l₁ l₁'
+backward-is-order-preserving' ua₀ ua₁ α β γ' l₁ l₁' l₂ l₂' δ₁ δ₁' δ₂ δ₂' (inr r) = transport (λ t. lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua₁ α (◌+ₒ◌ {𝓥} β γ')) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁ l₂) (backward-on-lists {𝓤, 𝓥} ua₁ α β γ' l₁' t)) (ap (λ s. (s).pr₁) (r).pr₁) (backward-is-order-preserving-same {𝓤, 𝓥} ua₁ α β γ' l₂ l₁ l₁' (r).pr₂)

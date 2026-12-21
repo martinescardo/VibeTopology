@@ -414,6 +414,50 @@ and the rest from six roots inside Ordinals.
   og31 11,900 admitted (+14: f₀, f₀-decreasing and what waits on them);
   ttir15 11,432 of 11,432, uf36 7,743, mltt-s30 660; cargo test 176.
   Installed, patch regenerated.
+- emit/term.rs: a record value whose fields are the variables of a
+  record pattern nested under a constructor's pattern was already
+  printed as that pattern's variable, one level deep; now at any depth
+  (pattern_path), so Grayson's `g₀-decreasing`, whose recursive call
+  rebuilds `((a' , p') , b') ∷ l`, calls itself at `r' ∷ l`, which AnTT
+  reads as a part of its pattern. (A first attempt contracted such
+  values in uncurry.rs and changed nothing, since the variable `r'` is
+  the emitter's spelling of the pattern; reverted.) Grayson complete:
+  og32 11,919 admitted (+19); ttir16, uf37, mltt-s31 unchanged; cargo
+  test 176. Installed, patch regenerated.
+- Two hand repairs in DecreasingListProperties-Concrete, which is now
+  complete. forward-is-order-preserving: Agda matches refl inside pairs
+  and recurses through a where-helper; the repair recurses on the lex
+  proof in a helper on the lists, and three helpers that do not recurse
+  split the heads' summands, the one for tail-lex taking the recursive
+  result as an argument; refl becomes ap along the identification, with
+  inl-lc, inr-lc and to-×-＝. backward-is-order-preserving': Agda's 35
+  clauses recurse on the γ-lists in some cases and on the β-lists in
+  others (size-change termination); since the order compares lists
+  only, the repair proves three lemmas on lists by structural recursion
+  (β-parts alone; a common γ-part in front; γ-parts in the order) and
+  gets the case inr by transport along the γ-parts' identification.
+  Both admitted at the first run. og34 11,941 admitted (+22 over og32),
+  nothing lost; the Ordinals closure's residue is down from 86 to 53.
+  Generators scratchpad fop/gen.py and bop/gen.py.
+- Two hand repairs in Ordinals.Exponentiation.Taboos, which is now
+  complete: the blocks of f'-initial-seg and g-initial-segment, whose
+  translator-made functions (…-split-split, …-split) were holes because
+  Agda matches refl inside a pair under inr. Both are case analyses on
+  the points of small concrete ordinals ([ 2 ]ₒ ×ₒ [ 2 ]ₒ, and
+  (𝟙ₒ +ₒ Pₒ) +ₒ 𝟙ₒ): lemmas that nothing lies below the least element
+  dispose of the impossible orders, a helper for each point above the
+  least splits the first component, and the identification Agda gets
+  by refl is to-×-＝ refl (e ⁻¹). Both admitted at the first check; one
+  rerun was needed because the repaired blocks no longer brought in
+  is-initial-segment, which a repair must import itself. og37 11,980
+  admitted (+39 over og34), nothing lost. Generators scratchpad
+  tab/fgen.py, tab/ggen.py.
+- The Ordinals closure now has 22 declarations left: 20 in the free
+  groups and the quotients, waiting on the generic records
+  propositional-truncations-exist and general-set-quotients-exist⁼
+  (Setω records used whole) and on good-freely-generated-group-exists
+  (a record with a level quantifier in a field), and σ in
+  BrouwerCodesVariationInterpretations, a hole of its own.
 - Audit. lostcheck.py had read the list of lost names from cmpruns.py,
   which prints at most 15. Recomputed in full, og27 → og31 shows 174
   declarations no longer admitted under their old names: 165 have both

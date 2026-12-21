@@ -387,3 +387,9 @@ The changes made since, for `source/Ordinals`:
   now has the variable read as the record's pattern of variables, one
   for each field, and its uses as the constructor applied to them, so
   that the record is taken apart as in the other clauses (2026-12-21).
+- A record value whose fields are the variables of a record pattern
+  that stands under a constructor's pattern is printed as that
+  pattern's variable, as before, now also where the record pattern is
+  nested, as `((a' , p') , b')` in `Ordinals.Exponentiation.Grayson`.
+  A recursive call at `((a' , p') , b') ∷ l` is then a call at `r' ∷ l`,
+  which AnTT reads as a part of the clause's pattern (2026-12-21).

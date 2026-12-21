@@ -1765,7 +1765,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/mod.rs b/tools/agda2antt/
              let _ = writeln!(text, "-- SKIPPED {}: {}\n", d.name.text, why);
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt/src/emit/term.rs
 --- a/tools/agda2antt/src/emit/term.rs	2026-12-19 10:04:48
-+++ b/tools/agda2antt/src/emit/term.rs	2026-12-20 18:52:48
++++ b/tools/agda2antt/src/emit/term.rs	2026-12-21 07:54:36
 @@ -200,6 +200,8 @@
  
      fn sort(&self, s: &Sort, cx: &Cx) -> Ex {
@@ -1824,7 +1824,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
              other => self.hole(format!("the literal {other:?}")),
          }
      }
-@@ -716,6 +742,77 @@
+@@ -716,6 +742,101 @@
          Some(Rc::new(crate::syntax::db::shift(&t, delta as isize, 0)))
      }
  
@@ -1876,33 +1876,57 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
 +        if fields.is_empty() || fields.len() != rec.fields.len() {
 +            return None;
 +        }
++        let s = self.pattern_path(rec, fields, cx)?;
++        let r = s.strip_prefix('(')?.strip_suffix(')')?;
++        cx.nested_records.contains(r).then(|| r.to_string())
++    }
++
++    /// The spelling '(r).f…' that the fields of a record value are the projections of, one
++    /// field further each, where every field is a variable of a record pattern or, for a record
++    /// pattern nested in it, such a record value in turn ('((a , p) , b)' gives '(r)').
++    fn pattern_path(
++        &self,
++        rec: &super::RecordInfo,
++        fields: &[Arg<Rc<Term>>],
++        cx: &Cx,
++    ) -> Option<String> {
++        if fields.is_empty() || fields.len() != rec.fields.len() {
++            return None;
++        }
 +        let mut subject: Option<String> = None;
 +        for (a, f) in fields.iter().zip(&rec.fields) {
-+            let Term::Var(x, es) = &*a.value else {
-+                return None;
++            let full: String = match &*a.value {
++                Term::Var(x, es) => {
++                    let local = cx.lookup(*x)?;
++                    if !es.is_empty() || !matches!(local.kind, LocalKind::Term(_)) {
++                        return None;
++                    }
++                    local.name.clone()
++                }
++                Term::Con(c, xs) => {
++                    let (owner, npars) = self.ctors.get(c)?;
++                    let inner = self.records.get(owner)?;
++                    if xs.len() != npars + inner.fields.len() {
++                        return None;
++                    }
++                    self.pattern_path(inner, &xs[*npars..], cx)?
++                }
++                _ => return None,
 +            };
-+            let local = cx.lookup(*x)?;
-+            if !es.is_empty() || !matches!(local.kind, LocalKind::Term(_)) {
-+                return None;
-+            }
-+            let p = local
-+                .name
-+                .strip_suffix(&format!(".{}", self.field_local(f)))?;
++            let p = full.strip_suffix(&format!(".{}", self.field_local(f)))?;
 +            // (only the spelling of a record pattern's variable begins so)
 +            if !p.starts_with('(') || subject.as_deref().is_some_and(|s| s != p) {
 +                return None;
 +            }
 +            subject = Some(p.to_string());
 +        }
-+        let s = subject?;
-+        let r = s.strip_prefix('(')?.strip_suffix(')')?;
-+        cx.nested_records.contains(r).then(|| r.to_string())
++        subject
 +    }
 +
      /// A constructor's or a record literal's field. With its type 'ty' (the stated type gave the
      /// parameters) it is rendered at that type, so that a literal inside it has its type in
      /// turn, and a lemma given η-contracted is expanded (eta_hidden), under the λs of a λ value
-@@ -790,6 +887,20 @@
+@@ -790,6 +911,20 @@
              _ => None,
          });
          if let Some(rec) = self.records.get(&owner) {
@@ -1923,7 +1947,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
              // a record constructor: tuple for Σ, literal otherwise; short of its fields,
              // η-expanded over the missing ones (below)
              let explicit: Vec<&Arg<Rc<Term>>> = fields.iter().collect();
-@@ -1524,6 +1635,8 @@
+@@ -1524,6 +1659,8 @@
          m: &str,
      ) -> (Ex, bool) {
          use crate::syntax::Pattern;
@@ -1932,7 +1956,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          let live: Vec<&crate::syntax::Clause> =
              clauses.iter().filter(|c| c.body.is_some()).collect();
          if live.is_empty() {
-@@ -1758,7 +1871,8 @@
+@@ -1758,7 +1895,8 @@
                      return Some("_".into());
                  }
                  if let Some(vars) = super::decl::record_pattern_vars(em, p) {
@@ -1942,7 +1966,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
                          return None;
                      }
                      return match vars.first() {
-@@ -1900,6 +2014,9 @@
+@@ -1900,6 +2038,9 @@
              cx.reserved.insert(o.clone());
          }
          let mut cases = Vec::new();
@@ -1952,7 +1976,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          for cl in &live {
              let depth = cx.locals.len();
              // push the clause telescope, then rename position-j variables to the outer names
-@@ -1929,6 +2046,14 @@
+@@ -1929,6 +2070,14 @@
              let body = self.term(cl.body.as_ref().unwrap(), cx, m);
              cx.pop(cx.locals.len() - depth);
              cases.push(format!("{pat} ↦ {}", crate::antt::show(&body)));
@@ -1967,7 +1991,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          }
          if applied {
              let elim = Ex::name(format!("(elim {} [ {} ])", outer[k], cases.join(" | ")));
-@@ -1939,7 +2064,21 @@
+@@ -1939,7 +2088,21 @@
          let mut binders = outer;
          let elim = if k + 1 == binders.len() {
              binders.pop();
@@ -1989,7 +2013,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          } else {
              Ex::name(format!("(elim {} [ {} ])", binders[k], cases.join(" | ")))
          };
-@@ -2236,8 +2375,11 @@
+@@ -2236,8 +2399,11 @@
      e
  }
  
@@ -2003,7 +2027,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
  fn assemble(
      head: &Ex,
      nlev: usize,
-@@ -2246,6 +2388,9 @@
+@@ -2246,6 +2412,9 @@
      rest: Vec<EArg>,
  ) -> Ex {
      let mut args = Vec::new();
@@ -10776,7 +10800,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/tuple.rs b/tools/agda2antt/src
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/src/uncurry.rs
 --- a/tools/agda2antt/src/uncurry.rs	2026-12-19 10:04:48
-+++ b/tools/agda2antt/src/uncurry.rs	2026-12-21 07:22:42
++++ b/tools/agda2antt/src/uncurry.rs	2026-12-21 07:54:36
 @@ -100,6 +100,45 @@
      }
  }
