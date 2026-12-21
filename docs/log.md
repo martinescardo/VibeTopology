@@ -507,6 +507,18 @@ and the rest from six roots inside Ordinals.
   it; its two records over levels stand for it everywhere else. In the
   closure of Ordinals and Groups, 94 declarations remain, in Groups,
   EGroups and Iterative.
+- Installed in VibeTopology: the 76 modules of source/Ordinals added to
+  translation/ROOTS, regenerated from scratch with regen.sh (94 minutes,
+  almost all Agda) and installed: 15,569 declarations in 474 modules,
+  all admitted, no holes; the Setω record good-freely-generated-group-
+  exists does not arise, since only Groups.MoreGroupsArticle names it.
+  MLTT 514, source/TypeTopology 4,384 (two fewer helpers than on
+  20 December: h' and i in GenericConvergentSequence2 now take both
+  pairs in one clause, after levelfun's short-clause change), Ordinals
+  6,250, elsewhere 4,416, built-in 5. render-html.py needed a fix (it
+  failed without --tokens); html/ re-rendered, 474 pages. README,
+  how-it-was-done.md, highlights.md and difficulties-and-decisions.md
+  updated.
 
 ## My mistakes
 
@@ -596,3 +608,10 @@ are listed only where the mistake was mine rather than the code's.
   read out of order, and the copy in VibeTopology's docs/log.md was
   pushed that way in 1a17a46. Found when adding the next entry;
   reordered, and the docs copy is refreshed with the next version.
+
+- 2026-12-21: To install Ordinals in VibeTopology I added only
+  Ordinals.index to translation/ROOTS. A root contributes its own
+  declarations with what they use, and the index declares nothing, so
+  the 32-minute regeneration added 28 declarations. ROOTS already
+  listed the MLTT and TypeTopology modules one by one, which should
+  have told me. The 76 modules of source/Ordinals are now listed.

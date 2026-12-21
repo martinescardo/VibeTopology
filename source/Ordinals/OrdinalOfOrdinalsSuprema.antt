@@ -3,12 +3,20 @@
 
 unfoldable pub from VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.Defs use *
 pub use VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.Defs.construction-using-image
+pub use VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.Defs.construction-using-quotient
+from VibeTopology.MLTT.Pi use Π
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
 use VibeTopology.Ordinals.OrdinalOfOrdinals as Ordinals⋅OrdinalOfOrdinals
-from VibeTopology.Ordinals.Type' use Ordinal, underlying-type-of-ordinal
+from VibeTopology.Ordinals.OrdinalOfOrdinals use ⊴-antisym, ⊴-is-prop-valued
+from VibeTopology.Ordinals.Type' use Ordinal
+from VibeTopology.Quotient.GivesPropTrunc use propositional-truncations-from-set-quotients₁, propositional-truncations-from-set-quotients₂
+from VibeTopology.Quotient.GivesSetReplacement use set-replacement-from-set-quotients-and-prop-trunc
+from VibeTopology.Quotient.Type' use general-set-quotients-exist⁼₂, general-set-quotients-exist⁼₃
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 from VibeTopology.UF.Size use Set-Replacement
+from VibeTopology.UF.Subsingletons use is-prop, to-subtype-＝, ×-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop, Π₂-is-prop
 from VibeTopology.UF.Univalence use Univalence
 mod Defs
 pub mod suprema
@@ -18,10 +26,34 @@ abbrev pub Ordinal-Of-Ordinals-Has-Small-Suprema {𝓤} : ◌̇ {𝓤 + 1}
 Ordinal-Of-Ordinals-Has-Small-Suprema = (I : ◌̇ {𝓤}) → (α : I → Ordinal {𝓤}) → Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ β. ◌×'◌ {𝓤, 𝓤 + 1} ((i : I) → Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓤} (α i) β) ((γ : Ordinal {𝓤}) → ((i : I) → Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓤} (α i) γ) → Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓤} β γ))
 
 -- @generated ordinal-of-ordinals-has-small-suprema'
-abbrev pub ordinal-of-ordinals-has-small-suprema' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (R : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → Ordinal-Of-Ordinals-Has-Small-Suprema {𝓤}
-ordinal-of-ordinals-has-small-suprema' ua₀ ua₁ pt₀ pt₁ pt₂ R I α = record { pr₁ = construction-using-image.α⁻-Ord {𝓤} ua₀ ua₁ pt₀ pt₂ {I = I} α R ; pr₂ = record { pr₁ = construction-using-image.α⁻-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₂ {I = I} α R ; pr₂ = construction-using-image.α⁻-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ {I = I} α R } }
+abbrev pub ordinal-of-ordinals-has-small-suprema' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁' : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂' : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (R' : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → Ordinal-Of-Ordinals-Has-Small-Suprema {𝓤}
+ordinal-of-ordinals-has-small-suprema' ua₀ ua₁ pt₀ pt₁' pt₂' R' I α = record { pr₁ = construction-using-image.α⁻-Ord {𝓤} ua₀ ua₁ pt₀ pt₂' {I = I} α R' ; pr₂ = record { pr₁ = construction-using-image.α⁻-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₂' {I = I} α R' ; pr₂ = construction-using-image.α⁻-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁' pt₂' {I = I} α R' } }
 
--- @generated -'◌-◌-⟨◌⟩
-abbrev pub -'◌-◌-⟨◌⟩ {𝓤 𝓥} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (x : Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} α β) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β
--'◌-◌-⟨◌⟩ = Ordinals⋅OrdinalOfOrdinals.-'◌-◌-⟨◌⟩
+-- @generated ordinal-of-ordinals-has-small-suprema
+abbrev pub ordinal-of-ordinals-has-small-suprema {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₂ {𝓤, 𝓤 + 1}) → (sq₂ : general-set-quotients-exist⁼₂ {𝓤 + 1, 0}) → (sq₃ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (sq₄ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤 + 1} sq₀) → (sq₅ : general-set-quotients-exist⁼₃ {𝓤, 𝓤 + 1, 𝓤} sq₁) → (sq₆ : general-set-quotients-exist⁼₃ {𝓤, 𝓤 + 1, 𝓤 + 1} sq₁) → (sq₇ : general-set-quotients-exist⁼₃ {𝓤, 𝓤 + 1, 𝓤 + 2} sq₁) → (sq₈ : general-set-quotients-exist⁼₃ {𝓤 + 1, 0, 𝓤} sq₂) → (sq₉ : general-set-quotients-exist⁼₃ {𝓤 + 1, 0, 𝓤 + 1} sq₂) → Ordinal-Of-Ordinals-Has-Small-Suprema {𝓤}
+ordinal-of-ordinals-has-small-suprema ua₀ ua₁ ua₂ sq₀ sq₁ sq₂ sq₃ sq₄ sq₅ sq₆ sq₇ sq₈ sq₉ I α = record { pr₁ = construction-using-quotient.α/⁻-Ord {𝓤} ua₀ ua₁ ua₂ sq₀ sq₁ sq₃ sq₄ sq₅ sq₆ sq₇ {I = I} α ; pr₂ = record { pr₁ = construction-using-quotient.α/⁻-is-upper-bound {𝓤} ua₀ ua₁ ua₂ sq₀ sq₁ sq₂ sq₃ sq₄ sq₅ sq₆ sq₇ sq₈ sq₉ {I = I} α ; pr₂ = construction-using-quotient.α/⁻-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ ua₂ sq₀ sq₁ sq₂ sq₃ sq₄ sq₅ sq₆ sq₇ sq₉ {I = I} α } }
+
+-- @generated h
+abbrev pub h {𝓤 𝓤₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ + 1}) → (I : ◌̇ {𝓤₁}) → (α : I → Ordinal {𝓤₁}) → is-prop {𝓤₁ + 1} (Sigma {𝓤₁ + 1, 𝓤₁ + 1} (Ordinal {𝓤₁}) (λ β. ◌×'◌ {𝓤₁, 𝓤₁ + 1} ((i : I) → ◌⊴◌ {𝓤₁, 𝓤₁} (α i) β) ((γ : Ordinal {𝓤₁}) → ((i : I) → ◌⊴◌ {𝓤₁, 𝓤₁} (α i) γ) → ◌⊴◌ {𝓤₁, 𝓤₁} β γ)))
+h ua₀ ua₁ I α r r' = to-subtype-＝ {𝓤₁ + 1, 𝓤₁ + 1} {X = Ordinal {𝓤₁}} {A = λ β. ◌×'◌ {𝓤₁, 𝓤₁ + 1} ((i : I) → ◌⊴◌ {𝓤₁, 𝓤₁} (α i) β) ((γ : Ordinal {𝓤₁}) → ((i : I) → ◌⊴◌ {𝓤₁, 𝓤₁} (α i) γ) → ◌⊴◌ {𝓤₁, 𝓤₁} β γ)} {x = (r).pr₁} {y = (r').pr₁} {a = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ }} {b = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ }} (λ β. ×-is-prop {𝓤₁, 𝓤₁ + 1} (Π {𝓤₁, 𝓤₁} {X = I} (λ x. Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤₁, 𝓤₁} (α x) β)) ((x : Ordinal {𝓤₁}) → ((i : I) → ◌⊴◌ {𝓤₁, 𝓤₁} (α i) x) → Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤₁, 𝓤₁} β x) (Π-is-prop {𝓤₁, 𝓤₁} (fe' {𝓤₁, 𝓤₁} ua₀ ua₀) {X = I} (λ x. Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤₁, 𝓤₁} (α x) β) (λ i. ⊴-is-prop-valued {𝓤₁, 𝓤₁} ua₀ ua₀ ua₀ (α i) β)) (Π₂-is-prop {𝓤₁ + 1, 𝓤₁, 𝓤₁} (fe' {𝓤₁ + 1, 𝓤₁ ⊔ 𝓤₁} ua₁ ua₁) (fe' {𝓤₁, 𝓤₁} ua₀ ua₀) {X = Ordinal {𝓤₁}} {Y = λ x. (i : I) → ◌⊴◌ {𝓤₁, 𝓤₁} (α i) x} (λ x x'. Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤₁, 𝓤₁} β x) (λ γ x. ⊴-is-prop-valued {𝓤₁, 𝓤₁} ua₀ ua₀ ua₀ β γ))) (⊴-antisym {𝓤₁} ua₀ ua₁ (r).pr₁ (r').pr₁ ((r).pr₂.pr₂ (r').pr₁ (r').pr₂.pr₁) ((r').pr₂.pr₂ (r).pr₁ (r).pr₂.pr₁))
+
+-- @generated Ordinal-Of-Ordinals-Has-Small-Suprema-is-prop
+abbrev pub Ordinal-Of-Ordinals-Has-Small-Suprema-is-prop {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → is-prop {𝓤 + 1} (Ordinal-Of-Ordinals-Has-Small-Suprema {𝓤})
+Ordinal-Of-Ordinals-Has-Small-Suprema-is-prop ua₀ ua₁ = Π₂-is-prop {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (fe' {𝓤 + 1, (𝓤 + 1) ⊔ (𝓤 + 1)} ua₁ ua₁) (fe' {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) {X = ◌̇ {𝓤}} {Y = λ x. x → Ordinal {𝓤}} (λ x x'. Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ β. ◌×'◌ {𝓤, 𝓤 + 1} ((i : x) → ◌⊴◌ {𝓤, 𝓤} (x' i) β) ((γ : Ordinal {𝓤}) → ((i : x) → ◌⊴◌ {𝓤, 𝓤} (x' i) γ) → ◌⊴◌ {𝓤, 𝓤} β γ))) (h {𝓤, 𝓤} ua₀ ua₁)
+
+-- @generated pt₁
+abbrev pub pt₁ {𝓤 𝓤₁} : (ua : Univalence {𝓤₁}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤₁, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤₁, 0, 𝓤₁} sq₀) → propositional-truncations-exist₁ {𝓤₁}
+pt₁ ua sq₀ sq₁ = propositional-truncations-from-set-quotients₁ {𝓤₁} sq₀ sq₁ (fe' {𝓤₁, 𝓤₁} ua ua)
+
+-- @generated R
+abbrev pub R {𝓤 𝓦 𝓣 𝓤₁ 𝓥} : (ua₀ : Univalence {𝓦 ⊔ 𝓣}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓦 ⊔ 𝓣, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓣, 0, 𝓦 ⊔ 𝓣} sq₀) → (ua₁ : Univalence {𝓦 ⊔ 𝓤₁}) → (sq₂ : general-set-quotients-exist⁼₂ {𝓦 ⊔ 𝓤₁, 0}) → (sq₃ : general-set-quotients-exist⁼₂ {𝓤₁, 𝓦}) → (sq₄ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓣, 0, 𝓦 ⊔ 𝓤₁} sq₀) → (sq₅ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓤₁, 0, 𝓦 ⊔ 𝓣} sq₂) → (sq₆ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓤₁, 0, 𝓦 ⊔ 𝓤₁} sq₂) → (sq₇ : general-set-quotients-exist⁼₃ {𝓤₁, 𝓦, 𝓦 ⊔ 𝓤₁} sq₃) → (sq₈ : general-set-quotients-exist⁼₂ {𝓤₁, 𝓥}) → (sq₉ : general-set-quotients-exist⁼₃ {𝓤₁, 𝓦, 𝓤₁ ⊔ 𝓥} sq₃) → (sq₁₀ : general-set-quotients-exist⁼₃ {𝓤₁, 𝓥, 𝓦 ⊔ 𝓤₁} sq₈) → (sq₁₁ : general-set-quotients-exist⁼₃ {𝓤₁, 𝓥, 𝓤₁ ⊔ 𝓥} sq₈) → Set-Replacement {𝓦, 𝓣, 𝓤₁, 𝓥} (pt₁ {𝓤, 𝓦 ⊔ 𝓣} ua₀ sq₀ sq₁)
+R ua₀ sq₀ sq₁ ua₁ sq₂ sq₃ sq₄ sq₅ sq₆ sq₇ sq₈ sq₉ sq₁₀ sq₁₁ X Y = set-replacement-from-set-quotients-and-prop-trunc {𝓦, 𝓣, 𝓤₁, 𝓥} (propositional-truncations-from-set-quotients₁ {𝓦 ⊔ 𝓣} sq₀ sq₁ (fe' {𝓦 ⊔ 𝓣, 𝓦 ⊔ 𝓣} ua₀ ua₀)) sq₃ sq₇ (propositional-truncations-from-set-quotients₁ {𝓦 ⊔ 𝓤₁} sq₂ sq₆ (fe' {𝓦 ⊔ 𝓤₁, 𝓦 ⊔ 𝓤₁} ua₁ ua₁)) (propositional-truncations-from-set-quotients₂ {𝓦 ⊔ 𝓣, 𝓦 ⊔ 𝓤₁} sq₀ sq₁ (fe' {𝓦 ⊔ 𝓣, 𝓦 ⊔ 𝓣} ua₀ ua₀) sq₄) (propositional-truncations-from-set-quotients₂ {𝓦 ⊔ 𝓤₁, 𝓦 ⊔ 𝓣} sq₂ sq₆ (fe' {𝓦 ⊔ 𝓤₁, 𝓦 ⊔ 𝓤₁} ua₁ ua₁) sq₅) (propositional-truncations-from-set-quotients₂ {𝓦 ⊔ 𝓤₁, 𝓦 ⊔ 𝓤₁} sq₂ sq₆ (fe' {𝓦 ⊔ 𝓤₁, 𝓦 ⊔ 𝓤₁} ua₁ ua₁) sq₆) sq₈ sq₉ sq₁₀ sq₁₁ X Y
+
+-- @generated ordinal-of-ordinals-has-small-suprema''
+abbrev pub ordinal-of-ordinals-has-small-suprema'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₂ {𝓤, 𝓤 + 1}) → (sq₂ : general-set-quotients-exist⁼₂ {𝓤 + 1, 0}) → (sq₃ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (sq₄ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤 + 1} sq₀) → (sq₅ : general-set-quotients-exist⁼₃ {𝓤, 𝓤 + 1, 𝓤} sq₁) → (sq₆ : general-set-quotients-exist⁼₃ {𝓤, 𝓤 + 1, 𝓤 + 1} sq₁) → (sq₇ : general-set-quotients-exist⁼₃ {𝓤 + 1, 0, 𝓤} sq₂) → (sq₈ : general-set-quotients-exist⁼₃ {𝓤 + 1, 0, 𝓤 + 1} sq₂) → Ordinal-Of-Ordinals-Has-Small-Suprema {𝓤}
+ordinal-of-ordinals-has-small-suprema'' ua₀ ua₁ sq₀ sq₁ sq₂ sq₃ sq₄ sq₅ sq₆ sq₇ sq₈ = ordinal-of-ordinals-has-small-suprema' {𝓤} ua₀ ua₁ (propositional-truncations-from-set-quotients₁ {𝓤 + 1} sq₂ sq₈ (fe' {𝓤 + 1, 𝓤 + 1} ua₁ ua₁)) (propositional-truncations-from-set-quotients₂ {𝓤 + 1, 𝓤} sq₂ sq₈ (fe' {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) sq₇) (propositional-truncations-from-set-quotients₂ {𝓤 + 1, 𝓤 + 1} sq₂ sq₈ (fe' {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) sq₈) (R {𝓤, 𝓤 + 1, 𝓤, 𝓤, 𝓤} ua₁ sq₂ sq₈ ua₁ sq₂ sq₁ sq₈ sq₈ sq₈ sq₆ sq₀ sq₅ sq₄ sq₃)
+
+-- @generated pt₂
+abbrev pub pt₂ {𝓤 𝓤₁ 𝓥} : (ua : Univalence {𝓤₁}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤₁, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤₁, 0, 𝓤₁} sq₀) → (sq₂ : general-set-quotients-exist⁼₃ {𝓤₁, 0, 𝓥} sq₀) → propositional-truncations-exist₂ {𝓤₁, 𝓥} (pt₁ {𝓤, 𝓤₁} ua sq₀ sq₁)
+pt₂ ua sq₀ sq₁ sq₂ = propositional-truncations-from-set-quotients₂ {𝓤₁, 𝓥} sq₀ sq₁ (fe' {𝓤₁, 𝓤₁} ua ua) sq₂
 

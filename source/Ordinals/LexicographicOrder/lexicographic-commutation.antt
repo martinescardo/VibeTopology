@@ -45,3 +45,7 @@ abbrev pub back {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ 
 back {X = X} {Y = Y} -<- -≺- R x x' y y' x14 (inl w1) = back-inl {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- R x x' y y' x14 w1
 back {X = X} {Y = Y} -<- -≺- R x x' y y' x14 (inr w1) = back-inr {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- R x x' y y' (x14).pr₁ (x14).pr₂ (w1).pr₁ (w1).pr₂
 
+-- @generated ◌≤◌
+abbrev pub ◌≤◌ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : (x : X) → Y x → Y x → ◌̇ {𝓣}) → (R : ◌̇ {𝓣}) → (x : X) → (x' : X) → ◌̇ {𝓦 ⊔ 𝓣}
+◌≤◌ {X = X} {Y = Y} -<- -≺- R x x' = -<- x' x → R
+

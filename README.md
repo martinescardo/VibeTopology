@@ -2,8 +2,8 @@
 
 A translation of TypeTopology into AnTT, made mechanically from Agda's
 elaborated syntax by the translator `agda2antt`, and checked by AnTT. It
-holds the modules under `MLTT` and those of `source/TypeTopology`,
-with everything they use.
+holds the modules under `MLTT`, those of `source/TypeTopology` and those
+of `source/Ordinals`, with everything they use.
 
 ## Contents
 
@@ -25,9 +25,10 @@ with everything they use.
     ones (below), and `retired/`, those that the translator has since
     learned to write itself;
   - `regen.sh`, which regenerates `source/` and `residue/` from scratch
-    in about a minute.
+    in about an hour and a half, almost all of it Agda's type checking
+    of TypeTopology;
   - `render-html.py`, which writes `html/` from `source/`, with AnTT's
-    `antt tokens`, in about a minute, and `FIXITIES.tsv`, the fixities
+    `antt tokens`, in a few minutes, and `FIXITIES.tsv`, the fixities
     of TypeTopology's operators, which it uses for brackets, and
     `Agda.css`, the stylesheet.
 - `html/` renders the library for reading, one page per module, named
@@ -50,27 +51,29 @@ with everything they use.
   which ends with the mistakes made.
 
 The translation of a module includes everything that it uses, so
-`source/` also has parts of `UF`, `Notation`, `Naturals`, `Fin` and
-`Ordinals`: exactly the definitions that the translated modules use,
+`source/` also has parts of `UF`, `Naturals`, `Quotient`, `Groups`,
+`Fin` and other directories: exactly the definitions that the translated modules use,
 and not those modules whole. The module `Agda.Builtin` holds the types that
 TypeTopology binds to Agda's built-in notions (below).
 
 ## Where it stands
 
-Translated from TypeTopology version 949fc5d5 on 2026-12-20, from the
-modules of `MLTT` and of `source/TypeTopology` listed in
-`translation/ROOTS`.
+Translated from TypeTopology version 949fc5d5, from the modules of
+`MLTT`, of `source/TypeTopology` and of `source/Ordinals` listed in
+`translation/ROOTS`. The first two were complete on 2026-12-20, and
+`source/Ordinals` on 2026-12-21.
 
 | | declared | admitted | refused | holes | blocked |
 |---|---|---|---|---|---|
 | the MLTT modules | 514 | 514 | 0 | 0 | 0 |
-| the modules of `source/TypeTopology` | 4,386 | 4,386 | 0 | 0 | 0 |
-| what they use from elsewhere | 5,129 | 5,129 | 0 | 0 | 0 |
+| the modules of `source/TypeTopology` | 4,384 | 4,384 | 0 | 0 | 0 |
+| the modules of `source/Ordinals` | 6,250 | 6,250 | 0 | 0 | 0 |
+| what they use from elsewhere | 4,416 | 4,416 | 0 | 0 | 0 |
 | the built-in types | 5 | 5 | 0 | 0 | 0 |
-| all | 10,034 | 10,034 | 0 | 0 | 0 |
+| all | 15,569 | 15,569 | 0 | 0 | 0 |
 
 Every declaration of the translation is admitted, and `source/` holds
-all 10,034 of them, in 336 modules.
+all 15,569 of them, in 474 modules.
 
 A declaration is refused when AnTT rejects it, it has a hole where the
 translator found nothing to write, and it is blocked when it uses a
@@ -78,6 +81,10 @@ declaration that is refused or has a hole. The declarations counted are
 those of the translation, so they include the helpers of the hand
 repairs below and leave out the where-helpers that those repairs
 replace.
+The modules of `source/TypeTopology` count two declarations fewer than
+on 2026-12-20, because the where-helpers `h'` and `i` of
+`TypeTopology.GenericConvergentSequence2` now take both of their pairs
+in one clause, and so need one helper each where they needed two.
 
 Hypotheses and types in the universe `𝓤ω`, such as `FunExt` and
 `propositional-truncations-exist`, are translated at the levels at which
@@ -151,8 +158,7 @@ of its own.
   `id-is-vv-equiv-γ` defined by clauses, which takes the two components
   of the pair as arguments.
 
-The folder also holds the repairs made so far for `source/Ordinals`,
-whose translation is in progress, in
+The folder also holds the repairs for `source/Ordinals`, in
 `Ordinals.Exponentiation.DecreasingList`,
 `Ordinals.Exponentiation.DecreasingListProperties-Concrete` and
 `Ordinals.Exponentiation.Taboos`. Most of

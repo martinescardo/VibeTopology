@@ -198,6 +198,35 @@ since their families stand for them. The closure of `source/TypeTopology`
 reached 11,389 admitted of 11,389, and the regenerated library, 10,034
 declarations, went into VibeTopology.
 
+### 21 December: the closure of `source/Ordinals`
+
+Martin then asked to continue with `source/Ordinals`. Within the
+closure of `Ordinals.index`, 343 declarations were left: about 250 in
+the free groups and the quotients, which `Ordinals.BuraliForti` uses
+through `Groups.Large`, and the rest from six roots inside
+`source/Ordinals`.
+
+The translator copies a declaration that takes a function on universes
+once for each function that the library applies it to, and it now
+completes these families, so that such a declaration has a copy at
+every function at which its family is used. It reads the type of a
+dotted argument through the fields of record values, takes a record
+apart at a clause that has a plain variable where the other clauses
+match a pair, and splits a where-helper first at the argument that
+makes the type of its record compute. Four hand repairs in the
+exponentiation of ordinals, in
+`Ordinals.Exponentiation.DecreasingListProperties-Concrete` and
+`Ordinals.Exponentiation.Taboos`, replace matches on `refl` inside
+pairs by case analyses and transport. Last, a definition whose value is
+a record in `𝓤ω`, which the translator renders by its parts, one for
+each record over levels, now stands for its parts everywhere, and with
+it the free groups, the quotients, `Groups.Large` and
+`Ordinals.BuraliForti` came in.
+
+The 76 modules of `source/Ordinals` then joined the roots, and the
+regenerated library, 15,569 declarations in 474 modules, every one of
+them admitted, went into VibeTopology.
+
 ### The figures
 
 The closure of `source/TypeTopology` with everything it uses, as
@@ -211,10 +240,28 @@ measured in the test runs:
 | 20 Dec, 16:54 | 11,388 | 11,380 | types read by computation, recursive calls at other values |
 | 20 Dec, 21:53 | 11,389 | 11,389 | names and partial definitions of records in `𝓤ω` |
 
-The library in VibeTopology holds the same declarations after pruning
-and without the test runs' scaffolding: 514 from the MLTT modules,
-4,386 from the modules of `source/TypeTopology`, 5,129 that these use
-from elsewhere, and 5 built-in types.
+The closure of `source/Ordinals` and `source/Groups` with everything
+they use, in the same way:
+
+| when | declarations | admitted | what made the difference |
+|---|---|---|---|
+| 20 Dec, 22:03 | 12,170 | 11,673 | the translator of 20 December |
+| 21 Dec, 00:30 | 12,101 | 11,872 | families over functions on universes completed |
+| 21 Dec, 07:58 | 12,098 | 11,919 | records read through definitions and taken apart at variables |
+| 21 Dec, 08:27 | 12,114 | 11,980 | the hand repairs of the exponentiation of ordinals |
+| 21 Dec, 09:06 | 12,118 | 11,985 | a where-helper split where the type of its record computes |
+| 21 Dec, 10:00 | 12,119 | 12,025 | definitions in `𝓤ω` standing for their parts |
+
+At 10:00 the closure of `Ordinals.index` was complete but for the record
+`good-freely-generated-group-exists` in `𝓤ω`, which only a module of
+`source/Groups` names, and the 94 declarations left all lie in
+`source/Groups`, `source/EGroups` and `source/Iterative`.
+
+The library in VibeTopology holds the declarations of the roots and
+what they use, after pruning and without the test runs' scaffolding:
+514 from the MLTT modules, 4,384 from the modules of
+`source/TypeTopology`, 6,250 from the modules of `source/Ordinals`,
+4,416 that these use from elsewhere, and 5 built-in types.
 
 ### How long it took
 
@@ -234,6 +281,10 @@ record, in GMT.
 | 20 Dec, 21:53 | the closure of `source/TypeTopology`, 11,389 of 11,389 admitted |
 | 20 Dec, 22:18 | the library regenerated and installed, 10,034 declarations |
 | 20 Dec, 22:55 to 23:58 | the repository, this account and the html rendering |
+| 21 Dec, 00:05 | `source/Ordinals` resumed |
+| 21 Dec, 00:33 to 07:14 | a pause overnight |
+| 21 Dec, 10:00 | the closure of `source/Ordinals` complete but for one record |
+| 21 Dec, 12:34 | the library regenerated with `source/Ordinals` and installed, 15,569 declarations |
 
 So `source/TypeTopology` with everything it uses was translated in 35½
 hours from the first question, of which 8 hours were the pause
@@ -241,6 +292,11 @@ overnight, about 27½ hours of work. The working hours include Martin's
 pauses during the day and the time taken by Agda and by the full test
 runs after each change. The estimate given at the start foresaw a few
 months.
+
+`source/Ordinals` took about 7 hours of work, 3½ in the evening of 20
+December and 3¼ on 21 December, and its installation two more hours,
+most of them Agda's type checking of TypeTopology, which ran twice
+because the first list of roots named only `Ordinals.index`.
 
 ## What the translation needed
 
@@ -460,23 +516,19 @@ univalence, which refutes axiom K, can be taken as a hypothesis.
 
 ### What it leaves out
 
-The modules outside `source/TypeTopology` are present only in part,
-with the definitions that `source/TypeTopology` uses: the library has
-336 modules, of the 984 in the safe part of TypeTopology. Of the rest,
-`source/Ordinals` and `source/Groups` are in progress, with 11,673 of
-the 12,170 declarations of their closure admitted, and the closure of
-UF has 7,560 of 7,737 admitted. The other directories of TypeTopology
-are still to be tried.
+The modules outside `MLTT`, `source/TypeTopology` and
+`source/Ordinals` are present only in part, with the definitions that
+these use: the library has 474 modules, of the 984 in the safe part of
+TypeTopology. Of the rest, `source/Groups` is in progress, with 12,025
+of the 12,119 declarations of its closure with `source/Ordinals`
+admitted, and the closure of UF has 7,750 of 7,835 admitted. The other
+directories of TypeTopology are still to be tried.
 
 ## What comes next
 
-The next stage is `source/Ordinals`. The largest groups of what
-remains in its closure and that of `source/Groups` are the quotients
-and the propositional truncation used whole in modules outside
-`source/TypeTopology`, matches on `refl` inside pairs in the
-exponentiation of ordinals, and a few recursions that are not yet
-structural for AnTT. After that come `source/Groups` and the rest of
-UF.
+The next stage is `source/Groups`, whose 94 remaining declarations lie
+mostly in the modular group and in group actions, and after it the rest
+of UF.
 
 ## Reproducing the translation
 
@@ -486,5 +538,6 @@ from scratch: it copies TypeTopology at the version in
 2.8.0 and the translator with the spellings and the hand repairs, has
 AnTT check the result, writes the residue and prunes. It needs AnTT at
 the version named in `translator/README.md`, with the patch applied.
-On a MacBook Air with an Apple M4 the translation and the check take
-about a minute, after Agda's own type checking of TypeTopology.
+On a MacBook Air with an Apple M4 the whole regeneration takes about an
+hour and a half, almost all of it Agda's own type checking of
+TypeTopology.

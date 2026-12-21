@@ -3,16 +3,18 @@
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
+from VibeTopology.MLTT.Id use ◌⁻¹, ◌∙◌
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Notation.General use ◌↔◌
 use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
-from VibeTopology.Ordinals.Equivalence use eqtoidₒ, ◌≃ₒ◌
+from VibeTopology.Ordinals.Equivalence use eqtoidₒ, ≃ₒ-sym, ◌≃ₒ◌
 use VibeTopology.Ordinals.OrdinalOfOrdinals as Ordinals⋅OrdinalOfOrdinals
-from VibeTopology.Ordinals.OrdinalOfOrdinals use bisimilarity-gives-ordinal-equiv
-from VibeTopology.Ordinals.Type' use Ordinal, OrdinalStructure, underlying-type-of-ordinal
+from VibeTopology.Ordinals.OrdinalOfOrdinals use bisimilarity-gives-ordinal-equiv, simulations-preserve-↓, to-⊴, ⊲-is-equivalent-to-⊲⁻, ⊴-trans
+from VibeTopology.Ordinals.Type' use Ordinal, OrdinalStructure, is-least, underlying-type-of-ordinal
 from VibeTopology.UF.FunExt use Fun-Ext, FunExt
 from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop, 𝟙-is-prop
 from VibeTopology.UF.UA-FunExt use Univalence-gives-Fun-Ext, Univalence-gives-FunExt
@@ -65,4 +67,80 @@ abbrev pub 𝟙ₒ-↓ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univale
 -- @generated fe
 abbrev pub fe {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → FunExt {𝓤, 𝓥}
 fe ua₀ ua₁ = Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁
+
+-- @generated prop-ordinal-least
+abbrev pub prop-ordinal-least {𝓤} : {P : ◌̇ {𝓤}} → (i : is-prop {𝓤} P) → (p : P) → is-least {𝓤} (prop-ordinal {𝓤} P i) p
+prop-ordinal-least {P = P} i p p' p'' l = 𝟘-elim {𝓤, 𝓤} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (prop-ordinal {𝓤} P i) p'' p'} l
+
+-- @generated 𝟙ₒ-least
+abbrev pub 𝟙ₒ-least {𝓤} : (x : 𝟙 {𝓤}) → is-least {𝓤} (𝟙ₒ {𝓤}) x
+𝟙ₒ-least x = prop-ordinal-least {𝓤} {P = 𝟙 {𝓤}} (𝟙-is-prop {𝓤}) record {  }
+
+-- @generated prop-ordinal-⊴-𝟙ₒ
+abbrev pub prop-ordinal-⊴-𝟙ₒ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌⊴◌ {𝓤, 𝓤} (prop-ordinal {𝓤} P i) (𝟙ₒ {𝓤})
+prop-ordinal-⊴-𝟙ₒ P i = prop-ordinal-⊴ {𝓤, 𝓤} {P = P} {Q = 𝟙 {𝓤}} i (𝟙-is-prop {𝓤}) (λ x. record {  })
+
+-- @generated prop-ordinal-＝
+abbrev pub prop-ordinal-＝ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {P : ◌̇ {𝓤}} → {Q : ◌̇ {𝓤}} → (i : is-prop {𝓤} P) → (j : is-prop {𝓤} Q) → (x : P → Q) → (x' : Q → P) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (prop-ordinal {𝓤} P i) (prop-ordinal {𝓤} Q j)
+prop-ordinal-＝ ua₀ ua₁ {P = P} {Q = Q} i j f g = eqtoidₒ {𝓤} ua₀ (fe' {𝓤, 𝓤} ua₀ ua₀) (fe' {𝓤, 𝓤 + 1} ua₀ ua₁) (Ordinals⋅Arithmetic.prop-ordinal {𝓤} P i) (Ordinals⋅Arithmetic.prop-ordinal {𝓤} Q j) (prop-ordinal-≃ₒ {𝓤, 𝓤} {P = P} {Q = Q} i j f g)
+
+-- @generated holds-gives-equal-𝟙ₒ
+abbrev pub holds-gives-equal-𝟙ₒ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {P : ◌̇ {𝓤}} → (i : is-prop {𝓤} P) → (x : P) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (prop-ordinal {𝓤} P i) (𝟙ₒ {𝓤})
+holds-gives-equal-𝟙ₒ ua₀ ua₁ {P = P} i p = prop-ordinal-＝ {𝓤} ua₀ ua₁ {P = P} {Q = 𝟙 {𝓤}} i (𝟙-is-prop {𝓤}) (λ x. record {  }) (λ x. p)
+
+-- @generated ◌⊲◌
+abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
+◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+
+-- @generated h
+abbrev pub h {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (⊥ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (p : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (𝟘ₒ {𝓤}) (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α ⊥)) → (x : 𝟙 {𝓤}) → ◌⊲◌ {𝓤} (◌↓◌ {𝓤} (𝟙ₒ {𝓤}) x) α
+h ua₀ ua₁ α ⊥ p _ = record { pr₁ = ⊥ ; pr₂ = ◌∙◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} {x = ◌↓◌ {𝓤} (𝟙ₒ {𝓤}) record {  }} {y = 𝟘ₒ {𝓤}} {z = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α ⊥} (𝟙ₒ-↓ {𝓤} ua₀ ua₁ record {  }) p }
+
+-- @generated left
+abbrev pub left {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (x : ◌⊲◌ {𝓤} (𝟘ₒ {𝓤}) α) → ◌⊴◌ {𝓤, 𝓤} (𝟙ₒ {𝓤}) α
+left ua₀ ua₁ α r = to-⊴ {𝓤} ua₀ ua₁ (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) α (h {𝓤} ua₀ ua₁ α (r).pr₁ (r).pr₂)
+
+-- @generated right
+abbrev pub right {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (x : ◌⊴◌ {𝓤, 𝓤} (𝟙ₒ {𝓤}) α) → ◌⊲◌ {𝓤} (𝟘ₒ {𝓤}) α
+right ua₀ ua₁ α r = let r' = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤}) in record { pr₁ = (r).pr₁ record {  } ; pr₂ = ◌∙◌ {𝓤 + 1} {X = r'} {x = 𝟘ₒ {𝓤}} {y = ◌↓◌ {𝓤} (𝟙ₒ {𝓤}) record {  }} {z = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α ((r).pr₁ record {  })} (◌⁻¹ {𝓤 + 1} {X = r'} {x = ◌↓◌ {𝓤} (𝟙ₒ {𝓤}) record {  }} {y = 𝟘ₒ {𝓤}} (𝟙ₒ-↓ {𝓤} ua₀ ua₁ record {  })) (simulations-preserve-↓ {𝓤} ua₀ ua₁ (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) α record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } record {  }) }
+
+-- @generated at-least-𝟙₀-iff-greater-than-𝟘ₒ
+abbrev pub at-least-𝟙₀-iff-greater-than-𝟘ₒ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → ◌↔◌ {𝓤, 𝓤 + 1} (◌⊴◌ {𝓤, 𝓤} (𝟙ₒ {𝓤}) α) (◌⊲◌ {𝓤} (𝟘ₒ {𝓤}) α)
+at-least-𝟙₀-iff-greater-than-𝟘ₒ ua₀ ua₁ α = record { pr₁ = right {𝓤} ua₀ ua₁ α ; pr₂ = left {𝓤} ua₀ ua₁ α }
+
+-- @generated only-one-𝟙ₒ-⊴
+abbrev pub only-one-𝟙ₒ-⊴ {𝓤 𝓥} : ◌⊴◌ {𝓤, 𝓥} (𝟙ₒ {𝓤}) (𝟙ₒ {𝓥})
+only-one-𝟙ₒ-⊴ = prop-ordinal-⊴ {𝓤, 𝓥} {P = 𝟙 {𝓤}} {Q = 𝟙 {𝓥}} (𝟙-is-prop {𝓤}) (𝟙-is-prop {𝓥}) (λ x. record {  })
+
+-- @generated 𝟙ₒ-⊴-shift
+abbrev pub 𝟙ₒ-⊴-shift {𝓦 𝓤 𝓥} : (α : Ordinal {𝓦}) → (x : ◌⊴◌ {𝓤, 𝓦} (𝟙ₒ {𝓤}) α) → ◌⊴◌ {𝓥, 𝓦} (𝟙ₒ {𝓥}) α
+𝟙ₒ-⊴-shift α = ⊴-trans {𝓥, 𝓤, 𝓦} (Ordinals⋅Arithmetic.𝟙ₒ {𝓥}) (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) α (only-one-𝟙ₒ-⊴ {𝓥, 𝓤})
+
+-- @generated only-one-𝟘ₒ-⊴
+abbrev pub only-one-𝟘ₒ-⊴ {𝓤 𝓥} : ◌⊴◌ {𝓤, 𝓥} (𝟘ₒ {𝓤}) (𝟘ₒ {𝓥})
+only-one-𝟘ₒ-⊴ = prop-ordinal-⊴ {𝓤, 𝓥} {P = 𝟘 {𝓤}} {Q = 𝟘 {𝓥}} (𝟘-is-prop {𝓤}) (𝟘-is-prop {𝓥}) (𝟘-elim {𝓥, 𝓤} {A = 𝟘 {𝓥}})
+
+-- @generated only-one-𝟘ₒ
+abbrev pub only-one-𝟘ₒ {𝓤 𝓥} : ◌≃ₒ◌ {𝓤, 𝓥} (𝟘ₒ {𝓤}) (𝟘ₒ {𝓥})
+only-one-𝟘ₒ = bisimilarity-gives-ordinal-equiv {𝓤, 𝓥} (Ordinals⋅Arithmetic.𝟘ₒ {𝓤}) (Ordinals⋅Arithmetic.𝟘ₒ {𝓥}) (only-one-𝟘ₒ-⊴ {𝓤, 𝓥}) (only-one-𝟘ₒ-⊴ {𝓥, 𝓤})
+
+-- @generated ◌⊲⁻◌
+abbrev pub ◌⊲⁻◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+◌⊲⁻◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲⁻◌
+
+-- @generated 𝟘ₒ-⊲⁻-𝟙ₒ
+abbrev pub 𝟘ₒ-⊲⁻-𝟙ₒ {𝓤 𝓥} : ◌⊲⁻◌ {𝓤, 𝓥} (𝟘ₒ {𝓤}) (𝟙ₒ {𝓥})
+𝟘ₒ-⊲⁻-𝟙ₒ = record { pr₁ = record {  } ; pr₂ = ≃ₒ-sym {𝓥, 𝓤} (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓥} (Ordinals⋅Arithmetic.𝟙ₒ {𝓥}) record {  }) (Ordinals⋅Arithmetic.𝟘ₒ {𝓤}) (prop-ordinal-↓-≃ₒ {𝓥, 𝓤} {P = 𝟙 {𝓥}} (𝟙-is-prop {𝓥}) record {  }) }
+
+-- @generated 𝟘ₒ-⊲-𝟙ₒ
+abbrev pub 𝟘ₒ-⊲-𝟙ₒ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → ◌⊲◌ {𝓤} (𝟘ₒ {𝓤}) (𝟙ₒ {𝓤})
+𝟘ₒ-⊲-𝟙ₒ ua₀ ua₁ = (⊲-is-equivalent-to-⊲⁻ {𝓤} ua₀ ua₁ (Ordinals⋅Arithmetic.𝟘ₒ {𝓤}) (Ordinals⋅Arithmetic.𝟙ₒ {𝓤})).pr₂.pr₁.pr₁ (𝟘ₒ-⊲⁻-𝟙ₒ {𝓤, 𝓤})
+
+-- @generated only-one-𝟙ₒ
+abbrev pub only-one-𝟙ₒ {𝓤 𝓥} : ◌≃ₒ◌ {𝓤, 𝓥} (𝟙ₒ {𝓤}) (𝟙ₒ {𝓥})
+only-one-𝟙ₒ = bisimilarity-gives-ordinal-equiv {𝓤, 𝓥} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) (Ordinals⋅Arithmetic.𝟙ₒ {𝓥}) (only-one-𝟙ₒ-⊴ {𝓤, 𝓥}) (only-one-𝟙ₒ-⊴ {𝓥, 𝓤})
+
+-- @generated 𝟙ₒ-↓-≃ₒ
+abbrev pub 𝟙ₒ-↓-≃ₒ {𝓤 𝓥} : (x : 𝟙 {𝓤}) → ◌≃ₒ◌ {𝓤, 𝓥} (◌↓◌ {𝓤} (𝟙ₒ {𝓤}) x) (𝟘ₒ {𝓥})
+𝟙ₒ-↓-≃ₒ x = prop-ordinal-↓-≃ₒ {𝓤, 𝓥} {P = 𝟙 {𝓤}} (𝟙-is-prop {𝓤}) x
 

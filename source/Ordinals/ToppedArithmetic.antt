@@ -4,7 +4,7 @@
 from VibeTopology.Agda.Builtin.Nat use ℕ
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use ¬◌
 from VibeTopology.MLTT.Plus use cases, dep-cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
@@ -22,7 +22,7 @@ use VibeTopology.Ordinals.ShulmanTaboo as Ordinals⋅ShulmanTaboo
 from VibeTopology.Ordinals.ShulmanTaboo use shulmans-taboo
 use VibeTopology.Ordinals.ToppedType as Ordinals⋅ToppedType
 from VibeTopology.Ordinals.ToppedType use tis-well-ordered, top, top-is-top
-from VibeTopology.Ordinals.Type' use Ordinal, is-trichotomous, underlying-type-of-ordinal
+from VibeTopology.Ordinals.Type' use Ordinal, OrdinalStructure, is-trichotomous, underlying-type-of-ordinal
 from VibeTopology.Ordinals.Underlying use Underlying
 use VibeTopology.Ordinals.WellOrderArithmetic.plus
 use VibeTopology.Ordinals.WellOrderArithmetic.sum
@@ -35,6 +35,7 @@ from VibeTopology.UF.FunExt use FunExt, funext
 from VibeTopology.UF.Subsingletons use is-prop, propext
 from VibeTopology.UF.Subsingletons-FunExt use negations-are-props
 from VibeTopology.UF.SubtypeClassifier use ⊥
+pub mod Omega
 
 -- @generated fe₀
 abbrev pub fe₀ : (fe : FunExt {0, 0}) → funext {0, 0}
@@ -160,4 +161,8 @@ abbrev pub +ᵒ-is-trichotomous {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (τ : Or
 -- @generated ×ᵒ-is-trichotomous
 abbrev pub ×ᵒ-is-trichotomous {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (τ : Ordinalᵀ {𝓤}) → (υ' : Ordinalᵀ {𝓤}) → (x : is-trichotomous {𝓤} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) τ)) → (x' : is-trichotomous {𝓤} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) υ')) → is-trichotomous {𝓤} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) (◌×ᵒ◌ {𝓤} fe τ υ'))
 ×ᵒ-is-trichotomous fe τ υ' t u = ∑-is-trichotomous {𝓤} fe τ (λ x. υ') t (λ x. u)
+
+-- @generated ∑-is-∑ₒ
+abbrev pub ∑-is-∑ₒ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (τ : Ordinalᵀ {𝓤}) → (υ' : (τ).pr₁.pr₁ → Ordinalᵀ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) (∑ {𝓤} fe τ υ')) (∑ₒ {𝓤} fe (-'◌-' record { ι = λ x. (x).pr₁ } τ) υ')
+∑-is-∑ₒ fe τ υ' = refl {x = (canonical-map-Ordinalᵀ-Ordinal {𝓤}).ι (∑ {𝓤} fe τ υ')}
 

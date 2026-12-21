@@ -1,3 +1,5 @@
 pub mod ordinals-injectivity
 pub mod ordinals-injectivity-order
+pub mod ordinals-injectivity-using-suprema
 pub mod topped-ordinals-injectivity
+pub mod topped-ordinals-injectivity-order

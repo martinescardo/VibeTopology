@@ -3,7 +3,7 @@
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Pi use Pi, codomain, domain, id, Π, ◌∘◌
 from VibeTopology.MLTT.Plus use cases
@@ -14,9 +14,9 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚, 𝟚-cases
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use fiber
-from VibeTopology.UF.Base use apd, back-and-forth-transport, from-Σ-＝, to-×-＝, to-Σ-＝, to-Σ-＝', transport-ap, ΠΣ-distr, ΠΣ-distr⁻¹, ⁻¹-involutive
-from VibeTopology.UF.Equiv use equivs-are-haes, half-adjoint-condition, inverse, inverses-are-retractions, inverses-are-sections, is-equiv, is-hae, logically-equivalent-props-are-equivalent, maps-of-singletons-are-equivs, qinv, qinveq, qinvs-are-equivs, ≃-refl, ≃-sym, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
+from VibeTopology.Notation.General use fiber, fiber-point
+from VibeTopology.UF.Base use Nat, NatΠ, NatΣ, apd, back-and-forth-transport, from-Σ-＝, left-inverse, refl-left-neutral, right-inverse, to-×-＝, to-Σ-＝, to-Σ-＝', transport-ap, ΠΣ-distr, ΠΣ-distr⁻¹, ⁻¹-involutive, ∙assoc
+from VibeTopology.UF.Equiv use equiv-to-singleton, equivs-are-haes, equivs-are-vv-equivs, half-adjoint-condition, inverse, inverses-are-retractions, inverses-are-sections, is-equiv, is-hae, is-vv-equiv, logically-equivalent-props-are-equivalent, maps-of-singletons-are-equivs, qinv, qinveq, qinvs-are-equivs, vv-equivs-are-equivs, ≃-refl, ≃-sym, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
 from VibeTopology.UF.FunExt use FunExt, dfunext, funext, ≃-funext
 from VibeTopology.UF.Lower-FunExt use lower-funext
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
@@ -104,40 +104,40 @@ abbrev pub →cong' {𝓤 𝓥 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥})
 →cong' X Y B fe fe' = →cong {𝓤, 𝓥, 𝓤, 𝓣} X Y X B fe fe' (≃-refl {𝓤} X)
 
 -- @generated p
-abbrev pub p {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (x : X) → (a' : A x) → ◌＝◌ {𝓦} {X = A x} (transport {𝓤, 𝓦} {X = X} A {x = g' (f' x)} {y = x} (ε' x) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' x)} {y = x} (ε' x) a')) a'
-p {X = X} {Y = Y} A g' f' η' ε' α x a' = back-and-forth-transport {𝓤, 𝓦} {X = X} A {x = x} {y = g' (f' x)} (ε' x) {a = a'}
+abbrev pub p {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (x : X) → (a' : A x) → ◌＝◌ {𝓦} {X = A x} (transport {𝓤, 𝓦} {X = X} A {x = g' (f' x)} {y = x} (ε' x) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' x)} {y = x} (ε' x) a')) a'
+p {X = X} {Y = Y} A g' f' η' ε' α' x a' = back-and-forth-transport {𝓤, 𝓦} {X = X} A {x = x} {y = g' (f' x)} (ε' x) {a = a'}
 
 -- @generated φ
-abbrev pub φ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (x : MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A) → Sigma {𝓥, 𝓦} Y (λ y. A (g' y))
-φ {X = X} {Y = Y} A g' f' η' ε' α r = record { pr₁ = f' (r).pr₁ ; pr₂ = transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (r).pr₁)} {y = (r).pr₁} (ε' (r).pr₁) (r).pr₂ }
+abbrev pub φ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (x : MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A) → Sigma {𝓥, 𝓦} Y (λ y. A (g' y))
+φ {X = X} {Y = Y} A g' f' η' ε' α' r = record { pr₁ = f' (r).pr₁ ; pr₂ = transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (r).pr₁)} {y = (r).pr₁} (ε' (r).pr₁) (r).pr₂ }
 
 -- @generated γ₃
-abbrev pub γ₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (x : Sigma {𝓥, 𝓦} Y (λ y. A (g' y))) → MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A
-γ₃ {X = X} {Y = Y} A g' f' η' ε' α r = record { pr₁ = g' (r).pr₁ ; pr₂ = (r).pr₂ }
+abbrev pub γ₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (x : Sigma {𝓥, 𝓦} Y (λ y. A (g' y))) → MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A
+γ₃ {X = X} {Y = Y} A g' f' η' ε' α' r = record { pr₁ = g' (r).pr₁ ; pr₂ = (r).pr₂ }
 
 -- @generated γφ
-abbrev pub γφ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A} (γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α (φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α σ)) σ
-γφ {X = X} {Y = Y} A g' f' η' ε' α r = to-Σ-＝ {𝓤, 𝓦} {X = X} {A = A} {σ = γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α (φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })} {τ = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }} record { pr₁ = ε' (r).pr₁ ; pr₂ = p {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α (r).pr₁ (r).pr₂ }
+abbrev pub γφ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A) → ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A} (γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' (φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' σ)) σ
+γφ {X = X} {Y = Y} A g' f' η' ε' α' r = to-Σ-＝ {𝓤, 𝓦} {X = X} {A = A} {σ = γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' (φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })} {τ = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }} record { pr₁ = ε' (r).pr₁ ; pr₂ = p {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' (r).pr₁ (r).pr₂ }
 
 -- @generated iii
-abbrev pub iii {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → (a'' : A (g' y)) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a'')) a''
-iii {X = X} {Y = Y} A g' f' η' ε' α y a' a'' = back-and-forth-transport {𝓤, 𝓦} {X = X} A {x = g' y} {y = g' (f' (g' y))} (ε' (g' y)) {a = a''}
+abbrev pub iii {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → (a'' : A (g' y)) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a'')) a''
+iii {X = X} {Y = Y} A g' f' η' ε' α' y a' a'' = back-and-forth-transport {𝓤, 𝓦} {X = X} A {x = g' y} {y = g' (f' (g' y))} (ε' (g' y)) {a = a''}
 
 -- @generated ii
-abbrev pub ii {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a')) (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a'))
-ii {X = X} {Y = Y} A g' f' η' ε' α y a' = ap {𝓤, 𝓦} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' y))) (g' y)} {Y = A (g' y)} (λ -'. transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} -' (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a')) {x = ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)} {x' = ε' (g' y)} (α y)
+abbrev pub ii {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a')) (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a'))
+ii {X = X} {Y = Y} A g' f' η' ε' α' y a' = ap {𝓤, 𝓦} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' y))) (g' y)} {Y = A (g' y)} (λ -'. transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} -' (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a')) {x = ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)} {x' = ε' (g' y)} (α' y)
 
 -- @generated i
-abbrev pub i {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → (a'' : A (g' (f' (g' y)))) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓥, 𝓦} {X = Y} (◌∘◌ {𝓥, 𝓤, 𝓦 + 1} {X = Y} {Y = X} {Z = λ x. ◌̇ {𝓦}} A g') {x = f' (g' y)} {y = y} (η' y) a'') (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)) a'')
-i {X = X} {Y = Y} A g' f' η' ε' α y a' = transport-ap {𝓥, 𝓤, 𝓦} {X = Y} {Y = X} A g' {x = f' (g' y)} {x' = y} (η' y)
+abbrev pub i {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → (a'' : A (g' (f' (g' y)))) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓥, 𝓦} {X = Y} (◌∘◌ {𝓥, 𝓤, 𝓦 + 1} {X = Y} {Y = X} {Z = λ x. ◌̇ {𝓦}} A g') {x = f' (g' y)} {y = y} (η' y) a'') (transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)) a'')
+i {X = X} {Y = Y} A g' f' η' ε' α' y a' = transport-ap {𝓥, 𝓤, 𝓦} {X = Y} {Y = X} A g' {x = f' (g' y)} {x' = y} (η' y)
 
 -- @generated q
-abbrev pub q {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓥, 𝓦} {X = Y} (λ -'. A (g' -')) {x = f' (g' y)} {y = y} (η' y) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a')) a'
-q {X = X} {Y = Y} A g' f' η' ε' α y a' = let r = transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a' in let r' = transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)) r in let r'' = transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) r in ◌＝⟨◌⟩◌ {𝓦} {X = A (g' y)} (transport {𝓥, 𝓦} {X = Y} (λ -'. A (g' -')) {x = f' (g' y)} {y = y} (η' y) r) {y = r'} {z = a'} (i {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α y a' r) (◌＝⟨◌⟩◌ {𝓦} {X = A (g' y)} r' {y = r''} {z = a'} (ii {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α y a') (◌＝⟨◌⟩◌ {𝓦} {X = A (g' y)} r'' {y = a'} {z = a'} (iii {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α y a' a') (refl {x = a'})))
+abbrev pub q {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (y : Y) → (a' : A (g' y)) → ◌＝◌ {𝓦} {X = A (g' y)} (transport {𝓥, 𝓦} {X = Y} (λ -'. A (g' -')) {x = f' (g' y)} {y = y} (η' y) (transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a')) a'
+q {X = X} {Y = Y} A g' f' η' ε' α' y a' = let r = transport⁻¹ {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) a' in let r' = transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' y)} {x' = y} (η' y)) r in let r'' = transport {𝓤, 𝓦} {X = X} A {x = g' (f' (g' y))} {y = g' y} (ε' (g' y)) r in ◌＝⟨◌⟩◌ {𝓦} {X = A (g' y)} (transport {𝓥, 𝓦} {X = Y} (λ -'. A (g' -')) {x = f' (g' y)} {y = y} (η' y) r) {y = r'} {z = a'} (i {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' y a' r) (◌＝⟨◌⟩◌ {𝓦} {X = A (g' y)} r' {y = r''} {z = a'} (ii {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' y a') (◌＝⟨◌⟩◌ {𝓦} {X = A (g' y)} r'' {y = a'} {z = a'} (iii {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' y a' a') (refl {x = a'})))
 
 -- @generated φγ
-abbrev pub φγ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (τ : Sigma {𝓥, 𝓦} Y (λ y. A (g' y))) → ◌＝◌ {𝓥 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y} (λ y. A (g' y))} (φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α (γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α τ)) τ
-φγ {X = X} {Y = Y} A g' f' η' ε' α r = to-Σ-＝ {𝓥, 𝓦} {X = Y} {A = λ y. A (g' y)} {σ = φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α (γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })} {τ = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }} record { pr₁ = η' (r).pr₁ ; pr₂ = q {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α (r).pr₁ (r).pr₂ }
+abbrev pub φγ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (f' : X → Y) → (η' : ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (λ x. f' (g' x)) (λ x. x)) → (ε' : ◌∼◌ {𝓤, 𝓤} X (λ x. X) (λ x. g' (f' x)) (λ x. x)) → (α' : Pi {𝓥, 𝓤} Y (λ x. ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (g' (f' (g' x))) (g' x)} (ap {𝓥, 𝓤} {X = Y} {Y = X} g' {x = f' (g' x)} {x' = x} (η' x)) (ε' (g' x)))) → (τ : Sigma {𝓥, 𝓦} Y (λ y. A (g' y))) → ◌＝◌ {𝓥 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y} (λ y. A (g' y))} (φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' (γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' τ)) τ
+φγ {X = X} {Y = Y} A g' f' η' ε' α' r = to-Σ-＝ {𝓥, 𝓦} {X = Y} {A = λ y. A (g' y)} {σ = φ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' (γ₃ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })} {τ = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }} record { pr₁ = η' (r).pr₁ ; pr₂ = q {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A g' f' η' ε' α' (r).pr₁ (r).pr₂ }
 
 -- @generated Σ-change-of-variable'
 abbrev pub Σ-change-of-variable' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g' : Y → X) → (x : is-hae {𝓥, 𝓤} {X = Y} {Y = X} g') → Sigma {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓥, 𝓦} Y (λ y. A (g' y)) → MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A) (qinv {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = Sigma {𝓥, 𝓦} Y (λ y. A (g' y))} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A})
@@ -287,37 +287,37 @@ uc fe fe' X Y {Z = Z} f' = dfunext {𝓤 ⊔ 𝓥, 𝓦} fe' (Sigma {𝓤, 𝓥}
 abbrev pub curry-uncurry' {𝓤 𝓥 𝓦} : (x : funext {𝓤, 𝓥 ⊔ 𝓦}) → (x' : funext {𝓤 ⊔ 𝓥, 𝓦}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (Z : Sigma {𝓤, 𝓥} X Y → ◌̇ {𝓦}) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Π {𝓤 ⊔ 𝓥, 𝓦} {X = Sigma {𝓤, 𝓥} X Y} Z) (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x''. Pi {𝓥, 𝓦} (Y x'') (λ y. Z record { pr₁ = x'' ; pr₂ = y })))
 curry-uncurry' fe fe' X Y Z = qinveq {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Π {𝓤 ⊔ 𝓥, 𝓦} {X = Sigma {𝓤, 𝓥} X Y} Z} {Y = (x : X) → (y : Y x) → Z record { pr₁ = x ; pr₂ = y }} (λ f' x y. f' record { pr₁ = x ; pr₂ = y }) record { pr₁ = u {𝓤, 𝓥, 𝓦} fe fe' {X = X} {Y = Y} Z ; pr₂ = record { pr₁ = uc {𝓤, 𝓥, 𝓦} fe fe' X Y {Z = Z} ; pr₂ = cu {𝓤, 𝓥, 𝓦} fe fe' {X = X} {Y = Y} Z } }
 
--- @generated η₁₄
-abbrev pub η₁₄ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f') (id {𝓤} {X = X})
-η₁₄ fe fe' {X = X} {Y = Y} A f' i' = inverses-are-retractions {𝓤, 𝓥} {X = X} {Y = Y} f' i'
+-- @generated η₁₅
+abbrev pub η₁₅ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f') (id {𝓤} {X = X})
+η₁₅ fe fe' {X = X} {Y = Y} A f' i' = inverses-are-retractions {𝓤, 𝓥} {X = X} {Y = Y} f' i'
 
 -- @generated c₂
-abbrev pub c₂ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = ◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f' (id {𝓤} {X = X} x)} (transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {y = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x))) (k (id {𝓤} {X = X} x))
-c₂ fe fe' {X = X} {Y = Y} A f' i' k x = apd {𝓤, 𝓦} {X = X} {A = ◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f'} k {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {y = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)
+abbrev pub c₂ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = ◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f' (id {𝓤} {X = X} x)} (transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {y = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x))) (k (id {𝓤} {X = X} x))
+c₂ fe fe' {X = X} {Y = Y} A f' i' k x = apd {𝓤, 𝓦} {X = X} {A = ◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f'} k {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {y = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)
 
--- @generated g₁₃
-abbrev pub g₁₃ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (x : Y) → X
-g₁₃ fe fe' {X = X} {Y = Y} A f' i' = (i').pr₁.pr₁
+-- @generated g₁₄
+abbrev pub g₁₄ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (x : Y) → X
+g₁₄ fe fe' {X = X} {Y = Y} A f' i' = (i').pr₁.pr₁
 
 -- @generated b
-abbrev pub b {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓥, 𝓦} {X = Y} A {x = f' (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x)} {y = f' (id {𝓤} {X = X} x)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {x' = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) (transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {y = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))))
-b fe fe' {X = X} {Y = Y} A f' i' k x = let r = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x in ◌⁻¹ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} {x = transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = r} {y = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} {y = transport {𝓥, 𝓦} {X = Y} A {x = f' r} {y = f' (id {𝓤} {X = X} x)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = r} {x' = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} (transport-ap {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A f' {x = r} {x' = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))))
+abbrev pub b {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓥, 𝓦} {X = Y} A {x = f' (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x)} {y = f' (id {𝓤} {X = X} x)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {x' = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) (transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {y = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))))
+b fe fe' {X = X} {Y = Y} A f' i' k x = let r = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x in ◌⁻¹ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} {x = transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = r} {y = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} {y = transport {𝓥, 𝓦} {X = Y} A {x = f' r} {y = f' (id {𝓤} {X = X} x)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = r} {x' = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} (transport-ap {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} A f' {x = r} {x' = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))))
 
--- @generated ε₁₄
-abbrev pub ε₁₄ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i')) (id {𝓥} {X = Y})
-ε₁₄ fe fe' {X = X} {Y = Y} A f' i' = inverses-are-sections {𝓤, 𝓥} {X = X} {Y = Y} f' i'
+-- @generated ε₁₅
+abbrev pub ε₁₅ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → ◌∼◌ {𝓥, 𝓥} Y (λ x. Y) (◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i')) (id {𝓥} {X = Y})
+ε₁₅ fe fe' {X = X} {Y = Y} A f' i' = inverses-are-sections {𝓤, 𝓥} {X = X} {Y = Y} f' i'
 
 -- @generated a
-abbrev pub a {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} (ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) (transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {x' = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))))
-a fe fe' {X = X} {Y = Y} A f' i' k x = let r = ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {x' = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) in let r' = ◌＝◌ {𝓥} {X = Y} (f' (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))) (f' (id {𝓤} {X = X} x)) in ap {𝓥, 𝓦} {X = r'} {Y = A (f' (id {𝓤} {X = X} x))} (λ -'. transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} -' (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {x = ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)} {x' = r} (◌⁻¹ {𝓥} {X = r'} {x = r} {y = ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)} (half-adjoint-condition {𝓤, 𝓥} {X = X} {Y = Y} f' i' x))
+abbrev pub a {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} (ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) (transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {x' = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x)) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))))
+a fe fe' {X = X} {Y = Y} A f' i' k x = let r = ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x} {x' = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) in let r' = ◌＝◌ {𝓥} {X = Y} (f' (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))) (f' (id {𝓤} {X = X} x)) in ap {𝓥, 𝓦} {X = r'} {Y = A (f' (id {𝓤} {X = X} x))} (λ -'. transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} -' (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {x = ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)} {x' = r} (◌⁻¹ {𝓥} {X = r'} {x = r} {y = ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)} (half-adjoint-condition {𝓤, 𝓥} {X = X} {Y = Y} f' i' x))
 
 -- @generated φψ₀
-abbrev pub φψ₀ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = A (id {𝓥} {X = Y} (f' x))} (transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x'. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') (f' x)} {y = id {𝓥} {X = Y} (f' x)} (ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) (k x)
-φψ₀ fe fe' {X = X} {Y = Y} A f' i' k x = let r = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x in let r' = ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = r} {x' = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) in ◌＝⟨◌⟩◌ {𝓦} {X = A (id {𝓥} {X = Y} (f' x))} (transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x'. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') (f' x)} {y = id {𝓥} {X = Y} (f' x)} (ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {y = transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} r' (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} {z = k x} (a {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' k x) (◌＝⟨◌⟩◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓥, 𝓦} {X = Y} A {x = f' r} {y = f' (id {𝓤} {X = X} x)} r' (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {y = transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = r} {y = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} {z = k x} (b {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' k x) (◌＝⟨◌⟩◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓤, 𝓦} {X = X} (λ x'. A (f' x')) {x = r} {y = id {𝓤} {X = X} x} (η₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {y = k (id {𝓤} {X = X} x)} {z = k x} (c₂ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' k x) (refl {x = k x})))
+abbrev pub φψ₀ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (k : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → (x : X) → ◌＝◌ {𝓦} {X = A (id {𝓥} {X = Y} (f' x))} (transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x'. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') (f' x)} {y = id {𝓥} {X = Y} (f' x)} (ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) (k x)
+φψ₀ fe fe' {X = X} {Y = Y} A f' i' k x = let r = ◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ v. X} (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') f' x in let r' = ap {𝓤, 𝓥} {X = X} {Y = Y} f' {x = r} {x' = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) in ◌＝⟨◌⟩◌ {𝓦} {X = A (id {𝓥} {X = Y} (f' x))} (transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x'. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') (f' x)} {y = id {𝓥} {X = Y} (f' x)} (ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {y = transport {𝓥, 𝓦} {X = Y} A {x = f' (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x))} {y = f' (id {𝓤} {X = X} x)} r' (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} {z = k x} (a {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' k x) (◌＝⟨◌⟩◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓥, 𝓦} {X = Y} A {x = f' r} {y = f' (id {𝓤} {X = X} x)} r' (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {y = transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f') {x = r} {y = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))} {z = k x} (b {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' k x) (◌＝⟨◌⟩◌ {𝓦} {X = A (f' (id {𝓤} {X = X} x))} (transport {𝓤, 𝓦} {X = X} (λ x'. A (f' x')) {x = r} {y = id {𝓤} {X = X} x} (η₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' x) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' (f' x)))) {y = k (id {𝓤} {X = X} x)} {z = k x} (c₂ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' k x) (refl {x = k x})))
 
 -- @generated ψ
 abbrev pub ψ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (x : Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')) → Π {𝓥, 𝓦} {X = Y} A
-ψ fe fe' {X = X} {Y = Y} A f' i' k y = transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') y} {y = id {𝓥} {X = Y} y} (ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y) (k (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y))
+ψ fe fe' {X = X} {Y = Y} A f' i' k y = transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') y} {y = id {𝓥} {X = Y} y} (ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y) (k (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y))
 
 -- @generated φ₁
 abbrev pub φ₁ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (x : Π {𝓥, 𝓦} {X = Y} A) → Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f')
@@ -328,8 +328,8 @@ abbrev pub φψ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext 
 φψ fe fe' {X = X} {Y = Y} A f' i' k = let r = Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f') in dfunext {𝓤, 𝓦} fe X (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f') (◌∘◌ {𝓤 ⊔ 𝓦, 𝓦 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = r} {Y = Π {𝓥, 𝓦} {X = Y} A} {Z = λ x. Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {𝓦}} A f')} (φ₁ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i') (ψ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i') k) (id {𝓤 ⊔ 𝓦} {X = r} k) (φψ₀ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' k)
 
 -- @generated ψφ₀
-abbrev pub ψφ₀ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (h : Π {𝓥, 𝓦} {X = Y} A) → (y : Y) → ◌＝◌ {𝓦} {X = A (id {𝓥} {X = Y} y)} (transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') y} {y = id {𝓥} {X = Y} y} (ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y) (h (f' (g₁₃ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y)))) (h y)
-ψφ₀ fe fe' {X = X} {Y = Y} A f' i' h y = apd {𝓥, 𝓦} {X = Y} {A = A} h {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') y} {y = id {𝓥} {X = Y} y} (ε₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y)
+abbrev pub ψφ₀ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (h : Π {𝓥, 𝓦} {X = Y} A) → (y : Y) → ◌＝◌ {𝓦} {X = A (id {𝓥} {X = Y} y)} (transport {𝓥, 𝓦} {X = Y} A {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') y} {y = id {𝓥} {X = Y} y} (ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y) (h (f' (g₁₄ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y)))) (h y)
+ψφ₀ fe fe' {X = X} {Y = Y} A f' i' h y = apd {𝓥, 𝓦} {X = Y} {A = A} h {x = ◌∘◌ {𝓥, 𝓤, 𝓥} {X = Y} {Y = X} {Z = λ x. Y} f' (inverse {𝓤, 𝓥} {X = X} {Y = Y} f' i') y} {y = id {𝓥} {X = Y} y} (ε₁₅ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i' y)
 
 -- @generated ψφ
 abbrev pub ψφ {𝓤 𝓦 𝓥} : (fe : funext {𝓤, 𝓦}) → (fe' : funext {𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f' : X → Y) → (i' : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → ◌∼◌ {𝓦 ⊔ 𝓥, 𝓦 ⊔ 𝓥} (Π {𝓥, 𝓦} {X = Y} A) (λ x. Π {𝓥, 𝓦} {X = Y} A) (◌∘◌ {𝓦 ⊔ 𝓥, 𝓤 ⊔ 𝓦, 𝓦 ⊔ 𝓥} {X = Π {𝓥, 𝓦} {X = Y} A} {Y = Π {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓦}} A f')} {Z = λ x. Π {𝓥, 𝓦} {X = Y} A} (ψ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i') (φ₁ {𝓤, 𝓦, 𝓥} fe fe' {X = X} {Y = Y} A f' i')) (id {𝓦 ⊔ 𝓥} {X = Π {𝓥, 𝓦} {X = Y} A})
@@ -467,14 +467,14 @@ abbrev pub ε₉ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥
 abbrev pub +-cong {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : ◌̇ {𝓦}) → (B : ◌̇ {𝓣}) → (x : ◌≃◌ {𝓤, 𝓦} X A) → (x' : ◌≃◌ {𝓥, 𝓣} Y B) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} (◌+◌ {𝓤, 𝓥} X Y) (◌+◌ {𝓦, 𝓣} A B)
 +-cong X Y A B f' g' = qinveq {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = ◌+◌ {𝓤, 𝓥} X Y} {Y = ◌+◌ {𝓦, 𝓣} A B} (+functor {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} {A = A} {B = B} (⌜◌⌝ {𝓤, 𝓦} {X = X} {Y = A} f') (⌜◌⌝ {𝓥, 𝓣} {X = Y} {Y = B} g')) record { pr₁ = +functor {𝓦, 𝓣, 𝓤, 𝓥} {X = A} {Y = B} {A = X} {B = Y} (f').pr₂.pr₁.pr₁ (g').pr₂.pr₁.pr₁ ; pr₂ = record { pr₁ = ε₉ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B f' g' ; pr₂ = η₉ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B f' g' } }
 
--- @generated g-split
-abbrev pub g-split {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : ◌+◌ {𝓤, 𝓥} X Y → ◌̇ {𝓦}) → (pr₁ : ◌+◌ {𝓤, 𝓥} X Y) → (pr₂ : A pr₁) → ◌+◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X (λ x. A (inl x))) (Sigma {𝓥, 𝓦} Y (λ y. A (inr y)))
-g-split X Y A (inl x) a' = inl record { pr₁ = x ; pr₂ = a' }
-g-split X Y A (inr y) a' = inr record { pr₁ = y ; pr₂ = a' }
+-- @generated g-split₁
+abbrev pub g-split₁ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : ◌+◌ {𝓤, 𝓥} X Y → ◌̇ {𝓦}) → (pr₁ : ◌+◌ {𝓤, 𝓥} X Y) → (pr₂ : A pr₁) → ◌+◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X (λ x. A (inl x))) (Sigma {𝓥, 𝓦} Y (λ y. A (inr y)))
+g-split₁ X Y A (inl x) a' = inl record { pr₁ = x ; pr₂ = a' }
+g-split₁ X Y A (inr y) a' = inr record { pr₁ = y ; pr₂ = a' }
 
 -- @generated g₃
 abbrev pub g₃ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : ◌+◌ {𝓤, 𝓥} X Y → ◌̇ {𝓦}) → (x : Sigma {𝓤 ⊔ 𝓥, 𝓦} (◌+◌ {𝓤, 𝓥} X Y) A) → ◌+◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X (λ x'. A (inl x'))) (Sigma {𝓥, 𝓦} Y (λ y. A (inr y)))
-g₃ X Y A x7 = g-split {𝓤, 𝓥, 𝓦} X Y A (x7).pr₁ (x7).pr₂
+g₃ X Y A x7 = g-split₁ {𝓤, 𝓥, 𝓦} X Y A (x7).pr₁ (x7).pr₂
 
 -- @generated f₃
 abbrev pub f₃ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : ◌+◌ {𝓤, 𝓥} X Y → ◌̇ {𝓦}) → (x : ◌+◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X (λ x. A (inl x))) (Sigma {𝓥, 𝓦} Y (λ y. A (inr y)))) → Sigma {𝓤 ⊔ 𝓥, 𝓦} (◌+◌ {𝓤, 𝓥} X Y) A
@@ -617,29 +617,169 @@ abbrev pub ≃-funext₂ {𝓤 𝓥 𝓦} : (x : funext {𝓤, 𝓥 ⊔ 𝓦}) �
 abbrev pub Π-change-of-variable-≃ {𝓤 𝓥 𝓦} : (fe₀ : FunExt {𝓤, 𝓦}) → (fe₁ : FunExt {𝓥, 𝓦}) → (X : ◌̇ {𝓤}) → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (𝕗 : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Pi {𝓤, 𝓦} X (λ x. A (⌜◌⌝ {𝓤, 𝓥} {X = X} {Y = Y} 𝕗 x))) (Pi {𝓥, 𝓦} Y A)
 Π-change-of-variable-≃ fe₀ fe₁ X {Y = Y} A r = ≃-sym {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Pi {𝓥, 𝓦} Y A) (Pi {𝓤, 𝓦} X (λ x. A ((r).pr₁ x))) (Π-change-of-variable {𝓤, 𝓦, 𝓥} fe₀ fe₁ {X = X} {Y = Y} A (r).pr₁ (r).pr₂)
 
--- @generated g₁₄
-abbrev pub g₁₄ {𝓤} : (x : ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})) → 𝟚
-g₁₄ = cases {𝓤, 𝓤, 0} {X = 𝟙 {𝓤}} {Y = 𝟙 {𝓤}} {A = 𝟚} (λ x. ₀) (λ x. ₁)
+-- @generated g₁₅
+abbrev pub g₁₅ {𝓤} : (x : ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})) → 𝟚
+g₁₅ = cases {𝓤, 𝓤, 0} {X = 𝟙 {𝓤}} {Y = 𝟙 {𝓤}} {A = 𝟚} (λ x. ₀) (λ x. ₁)
 
--- @generated f₁₃
-abbrev pub f₁₃ {𝓤} : (x : 𝟚) → ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})
-f₁₃ = 𝟚-cases {𝓤} {A = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (inl record {  }) (inr record {  })
+-- @generated f₁₄
+abbrev pub f₁₄ {𝓤} : (x : 𝟚) → ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})
+f₁₄ = 𝟚-cases {𝓤} {A = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (inl record {  }) (inr record {  })
 
 -- @generated fg₂
-abbrev pub fg₂ {𝓤} : (x : ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (f₁₃ {𝓤} (g₁₄ {𝓤} x)) x
-fg₂ (inl _) = refl {x = f₁₃ {𝓤} (g₁₄ {𝓤} (inl record {  }))}
-fg₂ (inr _) = refl {x = f₁₃ {𝓤} (g₁₄ {𝓤} (inr record {  }))}
+abbrev pub fg₂ {𝓤} : (x : ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})) → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (f₁₄ {𝓤} (g₁₅ {𝓤} x)) x
+fg₂ (inl _) = refl {x = f₁₄ {𝓤} (g₁₅ {𝓤} (inl record {  }))}
+fg₂ (inr _) = refl {x = f₁₄ {𝓤} (g₁₅ {𝓤} (inr record {  }))}
 
 -- @generated gf₂
-abbrev pub gf₂ {𝓤} : (x : 𝟚) → ◌＝◌ {0} {X = 𝟚} (g₁₄ {𝓤} (f₁₃ {𝓤} x)) x
-gf₂ ₀ = refl {x = g₁₄ {𝓤} (f₁₃ {𝓤} ₀)}
-gf₂ ₁ = refl {x = g₁₄ {𝓤} (f₁₃ {𝓤} ₁)}
+abbrev pub gf₂ {𝓤} : (x : 𝟚) → ◌＝◌ {0} {X = 𝟚} (g₁₅ {𝓤} (f₁₄ {𝓤} x)) x
+gf₂ ₀ = refl {x = g₁₅ {𝓤} (f₁₄ {𝓤} ₀)}
+gf₂ ₁ = refl {x = g₁₅ {𝓤} (f₁₄ {𝓤} ₁)}
 
 -- @generated 𝟚-≃-𝟙+𝟙
 abbrev pub 𝟚-≃-𝟙+𝟙 {𝓤} : ◌≃◌ {0, 𝓤} 𝟚 (◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤}))
-𝟚-≃-𝟙+𝟙 = record { pr₁ = f₁₃ {𝓤} ; pr₂ = qinvs-are-equivs {0, 𝓤} {X = 𝟚} {Y = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (f₁₃ {𝓤}) record { pr₁ = g₁₄ {𝓤} ; pr₂ = record { pr₁ = gf₂ {𝓤} ; pr₂ = fg₂ {𝓤} } } }
+𝟚-≃-𝟙+𝟙 = record { pr₁ = f₁₄ {𝓤} ; pr₂ = qinvs-are-equivs {0, 𝓤} {X = 𝟚} {Y = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (f₁₄ {𝓤}) record { pr₁ = g₁₅ {𝓤} ; pr₂ = record { pr₁ = gf₂ {𝓤} ; pr₂ = fg₂ {𝓤} } } }
 
 -- @generated empty-≃-𝟘
 abbrev pub empty-≃-𝟘 {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (x : X → 𝟘 {𝓥}) → ◌≃◌ {𝓤, 𝓦} X (𝟘 {𝓦})
 empty-≃-𝟘 {X = X} i' = qinveq {𝓤, 𝓦} {X = X} {Y = 𝟘 {𝓦}} (λ x. 𝟘-elim {𝓦, 𝓥} {A = 𝟘 {𝓦}} (i' x)) record { pr₁ = 𝟘-elim {𝓤, 𝓦} {A = X} ; pr₂ = record { pr₁ = λ x. 𝟘-elim {𝓤, 𝓥} {A = ◌＝◌ {𝓤} {X = X} (𝟘-elim {𝓤, 𝓦} {A = X} (𝟘-elim {𝓦, 𝓥} {A = 𝟘 {𝓦}} (i' x))) x} (i' x) ; pr₂ = λ x. 𝟘-elim {𝓦, 𝓦} {A = ◌＝◌ {𝓦} {X = 𝟘 {𝓦}} (𝟘-elim {𝓦, 𝓥} {A = 𝟘 {𝓦}} (i' (𝟘-elim {𝓤, 𝓦} {A = X} x))) x} x } }
+
+-- @generated 𝟙-≃-singleton
+abbrev pub 𝟙-≃-singleton {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X) → ◌≃◌ {𝓥, 𝓤} (𝟙 {𝓥}) X
+𝟙-≃-singleton X = singleton-≃ {𝓥, 𝓤} (𝟙 {𝓥}) X (𝟙-is-singleton {𝓥})
+
+-- @generated ψ₁
+abbrev pub ψ₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g' : Y → Z) → (z : Z) → (x : Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g' z) (λ w. fiber {𝓤, 𝓥} {X = X} {Y = Y} f' (fiber-point {𝓥, 𝓦} {X = Y} Z g' z w))) → fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g' f') z
+ψ₁ {X = X} {Y = Y} {Z = Z} f' g' z r = let r' = fiber-point {𝓥, 𝓦} {X = Y} Z g' z record { pr₁ = (r).pr₁.pr₁ ; pr₂ = (r).pr₁.pr₂ } in record { pr₁ = (r).pr₂.pr₁ ; pr₂ = ◌∙◌ {𝓦} {X = Z} {x = ◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g' f' (r).pr₂.pr₁} {y = g' r'} {z = z} (ap {𝓥, 𝓦} {X = Y} {Y = Z} g' {x = f' (r).pr₂.pr₁} {x' = r'} (r).pr₂.pr₂) (r).pr₁.pr₂ }
+
+-- @generated ϕ₁
+abbrev pub ϕ₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g' : Y → Z) → (z : Z) → (x : fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g' f') z) → Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g' z) (λ w. fiber {𝓤, 𝓥} {X = X} {Y = Y} f' (fiber-point {𝓥, 𝓦} {X = Y} Z g' z w))
+ϕ₁ {X = X} {Y = Y} {Z = Z} f' g' z r = record { pr₁ = record { pr₁ = f' (r).pr₁ ; pr₂ = (r).pr₂ } ; pr₂ = record { pr₁ = (r).pr₁ ; pr₂ = refl {x = f' (r).pr₁} } }
+
+-- @generated ϕψ-split
+abbrev pub ϕψ-split {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g' : Y → Z) → (z : Z) → (pr₁ : Y) → (pr₂ : ◌＝◌ {𝓦} {X = Z} (g' pr₁) z) → (pr₁' : X) → (pr₂' : ◌＝◌ {𝓥} {X = Y} (f' pr₁') (fiber-point {𝓥, 𝓦} {X = Y} Z g' z record { pr₁ = pr₁ ; pr₂ = pr₂ })) → ◌＝◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g' z} (λ w. fiber {𝓤, 𝓥} {X = X} {Y = Y} f' (fiber-point {𝓥, 𝓦} {X = Y} Z g' z w))} (ϕ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z (ψ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = record { pr₁ = pr₁' ; pr₂ = pr₂' } })) record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = record { pr₁ = pr₁' ; pr₂ = pr₂' } }
+ϕψ-split {X = X} {Y = Y} {Z = Z} f' g' _ _ refl x refl = refl {x = ϕ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' (g' (f' x)) (ψ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' (g' (f' x)) record { pr₁ = record { pr₁ = f' x ; pr₂ = refl {x = g' (f' x)} } ; pr₂ = record { pr₁ = x ; pr₂ = refl {x = fiber-point {𝓥, 𝓦} {X = Y} Z g' (g' (f' x)) record { pr₁ = f' x ; pr₂ = refl {x = g' (f' x)} }} } })}
+
+-- @generated ϕψ
+abbrev pub ϕψ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g' : Y → Z) → (z : Z) → (w : Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g' z) (λ w. fiber {𝓤, 𝓥} {X = X} {Y = Y} f' (fiber-point {𝓥, 𝓦} {X = Y} Z g' z w))) → ◌＝◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = fiber {𝓥, 𝓦} {X = Y} {Y = Z} g' z} (λ w'. fiber {𝓤, 𝓥} {X = X} {Y = Y} f' (fiber-point {𝓥, 𝓦} {X = Y} Z g' z w'))} (ϕ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z (ψ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z w)) w
+ϕψ {X = X} {Y = Y} {Z = Z} f' g' z w = ϕψ-split {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z (w).pr₁.pr₁ (w).pr₁.pr₂ (w).pr₂.pr₁ (w).pr₂.pr₂
+
+-- @generated ψϕ-split
+abbrev pub ψϕ-split {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g' : Y → Z) → (z : Z) → (pr₁ : X) → (pr₂ : ◌＝◌ {𝓦} {X = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g' f' pr₁) z) → ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} (λ x. ◌＝◌ {𝓦} {X = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g' f' x) z)} (ψ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z (ϕ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z record { pr₁ = pr₁ ; pr₂ = pr₂ })) record { pr₁ = pr₁ ; pr₂ = pr₂ }
+ψϕ-split {X = X} {Y = Y} {Z = Z} f' g' _ x refl = refl {x = ψ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g' f' x) (ϕ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g' f' x) record { pr₁ = x ; pr₂ = refl {x = ◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g' f' x} })}
+
+-- @generated ψϕ
+abbrev pub ψϕ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g' : Y → Z) → (z : Z) → (w : fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g' f') z) → ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} (λ x. ◌＝◌ {𝓦} {X = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g' f' x) z)} (ψ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z (ϕ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z w)) w
+ψϕ {X = X} {Y = Y} {Z = Z} f' g' z w = ψϕ-split {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z (w).pr₁ (w).pr₂
+
+-- @generated fiber-of-composite
+abbrev pub fiber-of-composite {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f' : X → Y) → (g' : Y → Z) → (z : Z) → ◌≃◌ {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g' f') z) (Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g' z) (λ patternInTele0. fiber {𝓤, 𝓥} {X = X} {Y = Y} f' (patternInTele0).pr₁))
+fiber-of-composite {X = X} {Y = Y} {Z = Z} f' g' z = qinveq {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = fiber {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} g' f') z} {Y = Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (fiber {𝓥, 𝓦} {X = Y} {Y = Z} g' z) (λ w. fiber {𝓤, 𝓥} {X = X} {Y = Y} f' (fiber-point {𝓥, 𝓦} {X = Y} Z g' z w))} (ϕ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z) record { pr₁ = ψ₁ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z ; pr₂ = record { pr₁ = ψϕ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z ; pr₂ = ϕψ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = Z} f' g' z } }
+
+-- @generated ∃
+abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+
+-- @generated ∃-cong
+abbrev pub ∃-cong {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} pt₁) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (Y' : X → ◌̇ {𝓦}) → (x : (x : X) → ◌≃◌ {𝓥, 𝓦} (Y x) (Y' x)) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (∃ {𝓤, 𝓥} pt₀ {X = X} Y) (∃ {𝓤, 𝓦} pt₁ {X = X} Y')
+∃-cong pt₀ pt₁ pt₂ pt₃ {X = X} Y Y' e = ∥∥-cong {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀ pt₁ pt₂ pt₃ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} Y') (Σ-cong {𝓤, 𝓥, 𝓦} {X = X} Y Y' e)
+
+-- @generated iv
+abbrev pub iv {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (fe : funext {𝓤, 𝓦}) → (g' : Π {𝓤, 𝓦} {X = X} B) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Π {𝓤, 𝓥} {X = X} A) (λ f'. ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x : X) → B x} (λ x. ζ x (f' x)) g')) (Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Π {𝓤, 𝓥} {X = X} A) (λ f'. ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x : X) → B x} (λ x. ζ x (f' x)) g'))
+iv {X = X} A B ζ fe g' = ≃-refl {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Π {𝓤, 𝓥} {X = X} A) (λ f'. ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x : X) → B x} (λ x. ζ x (f' x)) g'))
+
+-- @generated iii₁
+abbrev pub iii₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (fe : funext {𝓤, 𝓦}) → (g' : Π {𝓤, 𝓦} {X = X} B) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓥} {X = X} A} (λ x. ◌∼◌ {𝓤, 𝓦} X B (λ x'. ζ x' (x x')) g')) (MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓥} {X = X} A} (λ x. ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x' : X) → B x'} (λ x'. ζ x' (x x')) g'))
+iii₁ {X = X} A B ζ fe g' = Σ-cong {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓥} {X = X} A} (λ x. ◌∼◌ {𝓤, 𝓦} X B (λ x'. ζ x' (x x')) g') (λ x. ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x' : X) → B x'} (λ x'. ζ x' (x x')) g') (λ f'. ≃-sym {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (◌＝◌ {𝓤 ⊔ 𝓦} {X = (x : X) → B x} (λ x. ζ x (f' x)) g') (◌∼◌ {𝓤, 𝓦} X B (λ x. ζ x (f' x)) g') (≃-funext {𝓤, 𝓦} fe X B (λ x. ζ x (f' x)) g'))
+
+-- @generated ii₁
+abbrev pub ii₁ {𝓤 𝓥 𝓦 𝓤₁ 𝓥₁ 𝓦₁} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (fe : funext {𝓤, 𝓦}) → (g' : Π {𝓤, 𝓦} {X = X} B) → (X' : ◌̇ {𝓤₁}) → (A' : X' → ◌̇ {𝓥₁}) → (P : (x : X') → A' x → ◌̇ {𝓦₁}) → ◌≃◌ {(𝓤₁ ⊔ 𝓥₁) ⊔ 𝓦₁, (𝓤₁ ⊔ 𝓥₁) ⊔ 𝓦₁} (Pi {𝓤₁, 𝓥₁ ⊔ 𝓦₁} X' (λ x. Sigma {𝓥₁, 𝓦₁} (A' x) (P x))) (Sigma {𝓤₁ ⊔ 𝓥₁, 𝓤₁ ⊔ 𝓦₁} (Π {𝓤₁, 𝓥₁} {X = X'} A') (λ f'. Pi {𝓤₁, 𝓦₁} X' (λ x. P x (f' x))))
+ii₁ X A B ζ fe g' X' A' P = ΠΣ-distr-≃ {𝓤₁, 𝓥₁, 𝓦₁} X' A' P
+
+-- @generated i₁
+abbrev pub i₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (fe : funext {𝓤, 𝓦}) → (g' : Π {𝓤, 𝓦} {X = X} B) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) (g' x))) (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) (g' x)))
+i₁ {X = X} A B ζ fe g' = ≃-refl {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) (g' x)))
+
+-- @generated NatΠ-fiber-equiv
+abbrev pub NatΠ-fiber-equiv {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : funext {𝓤, 𝓦}) → (g' : Π {𝓤, 𝓦} {X = X} B) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. fiber {𝓥, 𝓦} {X = A x'} {Y = B x'} (ζ x') (g' x'))) (fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓥} {X = X} A} {Y = Π {𝓤, 𝓦} {X = X} B} (NatΠ {𝓤, 𝓥, 𝓦} X A B ζ) g')
+NatΠ-fiber-equiv {X = X} A B ζ fe g' = let r = fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓥} {X = X} A} {Y = Π {𝓤, 𝓦} {X = X} B} (NatΠ {𝓤, 𝓥, 𝓦} X A B ζ) g' in let r' = Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Π {𝓤, 𝓥} {X = X} A) (λ f'. Pi {𝓤, 𝓦} X (λ x. ◌＝◌ {𝓦} {X = B x} (ζ x (f' x)) (g' x))) in let r'' = Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Π {𝓤, 𝓥} {X = X} A) (λ f'. ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x : X) → B x} (λ x. ζ x (f' x)) g') in let r''' = Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) (g' x)) in ◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r''' r''' r (i₁ {𝓤, 𝓥, 𝓦} {X = X} A B ζ fe g') (◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. Sigma {𝓥, 𝓦} (A x) (λ a'. ◌＝◌ {𝓦} {X = B x} (ζ x a') (g' x)))) r' r (ii₁ {𝓤, 𝓥, 𝓦, 𝓤, 𝓥, 𝓦} X A B ζ fe g' X A (λ x a'. ◌＝◌ {𝓦} {X = B x} (ζ x a') (g' x))) (◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r' (MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓥} {X = X} A} (λ x. ◌＝◌ {𝓤 ⊔ 𝓦} {X = (x' : X) → B x'} (λ x'. ζ x' (x x')) g')) r (iii₁ {𝓤, 𝓥, 𝓦} {X = X} A B ζ fe g') (◌≃⟨◌⟩◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r'' r'' r (iv {𝓤, 𝓥, 𝓦} {X = X} A B ζ fe g') (◌■ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} r))))
+
+-- @generated g-split
+abbrev pub g-split {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (pr₁ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (pr₂ : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ pr₁) record { pr₁ = x ; pr₂ = b'' }) → fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) b''
+g-split {X = X} A B ζ _ b' _ r refl = record { pr₁ = (r).pr₂ ; pr₂ = refl {x = ζ (r).pr₁ (r).pr₂} }
+
+-- @generated g₁₃
+abbrev pub g₁₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (x' : fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) record { pr₁ = x ; pr₂ = b'' }) → fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) b''
+g₁₃ {X = X} A B ζ x b' b'' x11 = g-split {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (x11).pr₁ (x11).pr₂
+
+-- @generated f-split
+abbrev pub f-split {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (pr₁ : A x) → (pr₂ : ◌＝◌ {𝓦} {X = B x} (ζ x pr₁) b'') → fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) record { pr₁ = x ; pr₂ = b'' }
+f-split {X = X} A B ζ x b' _ a' refl = record { pr₁ = record { pr₁ = x ; pr₂ = a' } ; pr₂ = refl {x = NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ record { pr₁ = x ; pr₂ = a' }} }
+
+-- @generated f₁₃
+abbrev pub f₁₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (x' : fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) b'') → fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) record { pr₁ = x ; pr₂ = b'' }
+f₁₃ {X = X} A B ζ x b' b'' x11 = f-split {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (x11).pr₁ (x11).pr₂
+
+-- @generated η-split₁
+abbrev pub η-split₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (pr₁ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) → (pr₂ : ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ pr₁) record { pr₁ = x ; pr₂ = b'' }) → ◌＝◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (λ x'. ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ x') record { pr₁ = x ; pr₂ = b'' })} (f₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (g₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' record { pr₁ = pr₁ ; pr₂ = pr₂ })) record { pr₁ = pr₁ ; pr₂ = pr₂ }
+η-split₁ {X = X} A B ζ _ b' _ a' refl = refl {x = f₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ (a').pr₁ b' (ζ (a').pr₁ (a').pr₂) (g₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ (a').pr₁ b' (ζ (a').pr₁ (a').pr₂) record { pr₁ = a' ; pr₂ = refl {x = record { pr₁ = (a').pr₁ ; pr₂ = ζ (a').pr₁ (a').pr₂ }} })}
+
+-- @generated η₁₄
+abbrev pub η₁₄ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (t : fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) record { pr₁ = x ; pr₂ = b'' }) → ◌＝◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (λ x'. ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ x') record { pr₁ = x ; pr₂ = b'' })} (f₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (g₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' t)) t
+η₁₄ {X = X} A B ζ x b' b'' t = η-split₁ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (t).pr₁ (t).pr₂
+
+-- @generated ε-split₁
+abbrev pub ε-split₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (pr₁ : A x) → (pr₂ : ◌＝◌ {𝓦} {X = B x} (ζ x pr₁) b'') → ◌＝◌ {𝓥 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = A x} (λ x'. ◌＝◌ {𝓦} {X = B x} (ζ x x') b'')} (g₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (f₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' record { pr₁ = pr₁ ; pr₂ = pr₂ })) record { pr₁ = pr₁ ; pr₂ = pr₂ }
+ε-split₁ {X = X} A B ζ x b' _ a' refl = refl {x = g₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' (ζ x a') (f₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' (ζ x a') record { pr₁ = a' ; pr₂ = refl {x = ζ x a'} })}
+
+-- @generated ε₁₄
+abbrev pub ε₁₄ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → (b'' : B x) → (w : fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) b'') → ◌＝◌ {𝓥 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = A x} (λ x'. ◌＝◌ {𝓦} {X = B x} (ζ x x') b'')} (g₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (f₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' w)) w
+ε₁₄ {X = X} A B ζ x b' b'' w = ε-split₁ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b'' (w).pr₁ (w).pr₂
+
+-- @generated NatΣ-fiber-equiv
+abbrev pub NatΣ-fiber-equiv {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : X) → (b' : B x) → ◌≃◌ {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) b') (fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) record { pr₁ = x ; pr₂ = b' })
+NatΣ-fiber-equiv {X = X} A B ζ x b' = qinveq {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = fiber {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) b'} {Y = fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) record { pr₁ = x ; pr₂ = b' }} (f₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b') record { pr₁ = g₁₃ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b' ; pr₂ = record { pr₁ = ε₁₄ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b' ; pr₂ = η₁₄ {𝓤, 𝓥, 𝓦} {X = X} A B ζ x b' b' } }
+
+-- @generated β
+abbrev pub β {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : X → Y) → (H' : ◌∼◌ {𝓤, 𝓥} X (λ x. Y) f' g') → (y : Y) → (x : X) → (x' : ◌＝◌ {𝓥} {X = Y} (g' x) y) → ◌＝◌ {𝓥} {X = Y} (f' x) y
+β {X = X} {Y = Y} f' g' H' y x q' = ◌∙◌ {𝓥} {X = Y} {x = f' x} {y = g' x} {z = y} (H' x) q'
+
+-- @generated α
+abbrev pub α {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : X → Y) → (H' : ◌∼◌ {𝓤, 𝓥} X (λ x. Y) f' g') → (y : Y) → (x : X) → (x' : ◌＝◌ {𝓥} {X = Y} (f' x) y) → ◌＝◌ {𝓥} {X = Y} (g' x) y
+α {X = X} {Y = Y} f' g' H' y x p' = ◌∙◌ {𝓥} {X = Y} {x = g' x} {y = f' x} {z = y} (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) p'
+
+-- @generated αβ
+abbrev pub αβ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : X → Y) → (H' : ◌∼◌ {𝓤, 𝓥} X (λ x. Y) f' g') → (y : Y) → (x : X) → (q' : ◌＝◌ {𝓥} {X = Y} (g' x) y) → ◌＝◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (g' x) y} (α {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x (β {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x q')) q'
+αβ {X = X} {Y = Y} f' g' H' y x q' = let r = ◌∙◌ {𝓥} {X = Y} {x = g' x} {y = g' x} {z = y} (◌∙◌ {𝓥} {X = Y} {x = g' x} {y = f' x} {z = g' x} (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) (H' x)) q' in let r' = ◌∙◌ {𝓥} {X = Y} {x = g' x} {y = f' x} {z = y} (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) (◌∙◌ {𝓥} {X = Y} {x = f' x} {y = g' x} {z = y} (H' x) q') in let r'' = ◌∙◌ {𝓥} {X = Y} {x = g' x} {y = g' x} {z = y} (refl {x = g' x}) q' in ◌＝⟨◌⟩◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (g' x) y} r' {y = r} {z = q'} (◌⁻¹ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (g' x) y} {x = r} {y = r'} (∙assoc {𝓥} {X = Y} {x = g' x} {y = f' x} {z = g' x} {t = y} (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) (H' x) q')) (◌＝⟨◌⟩◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (g' x) y} r {y = r''} {z = q'} (ap {𝓥, 𝓥} {X = ◌＝◌ {𝓥} {X = Y} (g' x) (g' x)} {Y = ◌＝◌ {𝓥} {X = Y} (g' x) y} (λ -'. ◌∙◌ {𝓥} {X = Y} {x = g' x} {y = g' x} {z = y} -' q') {x = ◌∙◌ {𝓥} {X = Y} {x = g' x} {y = f' x} {z = g' x} (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) (H' x)} {x' = refl {x = g' x}} (left-inverse {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x))) (◌＝⟨◌⟩◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (g' x) y} r'' {y = q'} {z = q'} (refl-left-neutral {𝓥} {X = Y} {x = g' x} {y = y} {p = q'}) (refl {x = q'})))
+
+-- @generated βα
+abbrev pub βα {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : X → Y) → (H' : ◌∼◌ {𝓤, 𝓥} X (λ x. Y) f' g') → (y : Y) → (x : X) → (p' : ◌＝◌ {𝓥} {X = Y} (f' x) y) → ◌＝◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} (β {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x (α {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x p')) p'
+βα {X = X} {Y = Y} f' g' H' y x p' = let r = ◌∙◌ {𝓥} {X = Y} {x = f' x} {y = g' x} {z = f' x} (H' x) (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) in let r' = ◌∙◌ {𝓥} {X = Y} {x = f' x} {y = g' x} {z = y} (H' x) (◌∙◌ {𝓥} {X = Y} {x = g' x} {y = f' x} {z = y} (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) p') in let r'' = ◌∙◌ {𝓥} {X = Y} {x = f' x} {y = f' x} {z = y} (refl {x = f' x}) p' in ◌＝⟨◌⟩◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} r' {y = ◌∙◌ {𝓥} {X = Y} {x = f' x} {y = f' x} {z = y} r p'} {z = p'} (◌⁻¹ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} {x = ◌∙◌ {𝓥} {X = Y} {x = f' x} {y = f' x} {z = y} r p'} {y = r'} (∙assoc {𝓥} {X = Y} {x = f' x} {y = g' x} {z = f' x} {t = y} (H' x) (◌⁻¹ {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)) p')) (◌＝⟨◌⟩◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} (◌∙◌ {𝓥} {X = Y} {x = f' x} {y = f' x} {z = y} r p') {y = r''} {z = p'} (ap {𝓥, 𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) (f' x)} {Y = ◌＝◌ {𝓥} {X = Y} (f' x) y} (λ -'. ◌∙◌ {𝓥} {X = Y} {x = f' x} {y = f' x} {z = y} -' p') {x = r} {x' = refl {x = f' x}} (◌⁻¹ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) (f' x)} {x = refl {x = f' x}} {y = r} (right-inverse {𝓥} {X = Y} {x = f' x} {y = g' x} (H' x)))) (◌＝⟨◌⟩◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} r'' {y = p'} {z = p'} (refl-left-neutral {𝓥} {X = Y} {x = f' x} {y = y} {p = p'}) (refl {x = p'})))
+
+-- @generated ∼-fiber-identifications-≃
+abbrev pub ∼-fiber-identifications-≃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : X → Y) → (x : ◌∼◌ {𝓤, 𝓥} X (λ x. Y) f' g') → (y : Y) → (x' : X) → ◌≃◌ {𝓥, 𝓥} (◌＝◌ {𝓥} {X = Y} (f' x') y) (◌＝◌ {𝓥} {X = Y} (g' x') y)
+∼-fiber-identifications-≃ {X = X} {Y = Y} f' g' H' y x = qinveq {𝓥, 𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f' x) y} {Y = ◌＝◌ {𝓥} {X = Y} (g' x) y} (α {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x) record { pr₁ = β {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x ; pr₂ = record { pr₁ = βα {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x ; pr₂ = αβ {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y x } }
+
+-- @generated ∼-fiber-≃
+abbrev pub ∼-fiber-≃ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : X → Y) → (x : ◌∼◌ {𝓤, 𝓥} X (λ x. Y) f' g') → (y : Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f' y) (fiber {𝓤, 𝓥} {X = X} {Y = Y} g' y)
+∼-fiber-≃ X {Y = Y} f' g' H' y = Σ-cong {𝓤, 𝓥, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y) (λ x. ◌＝◌ {𝓥} {X = Y} (g' x) y) (∼-fiber-identifications-≃ {𝓤, 𝓥} {X = X} {Y = Y} f' g' H' y)
+
+-- @generated Π×-distr₂
+abbrev pub Π×-distr₂ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : X → Y → ◌̇ {𝓦}) → (B : X → Y → ◌̇ {𝓣}) → ◌≃◌ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (Pi {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} X (λ x. Pi {𝓥, 𝓦 ⊔ 𝓣} Y (λ y. ◌×'◌ {𝓦, 𝓣} (A x y) (B x y)))) (◌×'◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓣} (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. Pi {𝓥, 𝓦} Y (A x))) (Pi {𝓤, 𝓥 ⊔ 𝓣} X (λ x. Pi {𝓥, 𝓣} Y (B x))))
+Π×-distr₂ X Y A B = qinveq {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = (x : X) → (y : Y) → MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = A x y} (λ v. B x y)} {Y = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓣} {X = (x : X) → (y : Y) → A x y} (λ v. Pi {𝓤, 𝓥 ⊔ 𝓣} X (λ x. Pi {𝓥, 𝓣} Y (B x)))} (λ f'. record { pr₁ = λ x y. (f' x y).pr₁ ; pr₂ = λ x y. (f' x y).pr₂ }) record { pr₁ = λ patternInTele0 x y. record { pr₁ = (patternInTele0).pr₁ x y ; pr₂ = (patternInTele0).pr₂ x y } ; pr₂ = record { pr₁ = λ x. refl {x = x} ; pr₂ = λ x. refl {x = x} } }
+
+-- @generated Π×-distr
+abbrev pub Π×-distr {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. ◌×'◌ {𝓥, 𝓦} (A x) (B x))) (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Pi {𝓤, 𝓥} X A) (Pi {𝓤, 𝓦} X B))
+Π×-distr X A B = ΠΣ-distr-≃ {𝓤, 𝓥, 𝓦} X A (λ x x'. B x)
+
+-- @generated ＝-cong
+abbrev pub ＝-cong {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (y : X) → {x' : X} → {y' : X} → (x'' : ◌＝◌ {𝓤} {X = X} x x') → (x''' : ◌＝◌ {𝓤} {X = X} y y') → ◌≃◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x y) (◌＝◌ {𝓤} {X = X} x' y')
+＝-cong {X = X} x y refl refl = ≃-refl {𝓤} (◌＝◌ {𝓤} {X = X} x y)
+
+-- @generated NatΣ-vv-equiv
+abbrev pub NatΣ-vv-equiv {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : (x : X) → is-vv-equiv {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x)) → is-vv-equiv {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ)
+NatΣ-vv-equiv {X = X} A B ζ i' r = let r' = fiber {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } in let r'' = fiber {𝓥, 𝓦} {X = A (r).pr₁} {Y = B (r).pr₁} (ζ (r).pr₁) (r).pr₂ in equiv-to-singleton {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r'' r' (≃-sym {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} r'' r' (NatΣ-fiber-equiv {𝓤, 𝓥, 𝓦} {X = X} A B ζ (r).pr₁ (r).pr₂)) (i' (r).pr₁ (r).pr₂)
+
+-- @generated NatΣ-is-equiv
+abbrev pub NatΣ-is-equiv {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x : (x : X) → is-equiv {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x)) → is-equiv {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ)
+NatΣ-is-equiv {X = X} A B ζ i' = vv-equivs-are-equivs {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) (NatΣ-vv-equiv {𝓤, 𝓥, 𝓦} {X = X} A B ζ (λ x. equivs-are-vv-equivs {𝓥, 𝓦} {X = A x} {Y = B x} (ζ x) (i' x)))
 

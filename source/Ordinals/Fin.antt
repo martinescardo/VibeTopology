@@ -7,7 +7,7 @@ from VibeTopology.Fin.Order use Strict-Order-Fin-Fin
 from VibeTopology.Fin.Type' use Fin
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, transport⁻¹, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Plus-Properties use +-commutative
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
@@ -16,6 +16,8 @@ from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 use VibeTopology.Naturals.Addition as Naturals⋅Addition
 from VibeTopology.Naturals.Addition use succ-left, zero-left-neutral
+from VibeTopology.Naturals.Exponentiation use ◌^◌
+from VibeTopology.Naturals.Multiplication use mult-commutativity, ◌*◌
 use VibeTopology.Naturals.Order as Naturals⋅Order
 from VibeTopology.Naturals.Order use Order-ℕ-ℕ, Strict-Order-ℕ-ℕ
 use VibeTopology.Ordinals.AdditionProperties as Ordinals⋅AdditionProperties
@@ -23,13 +25,19 @@ from VibeTopology.Ordinals.AdditionProperties use +ₒ-assoc, +ₒ-right-monoton
 use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
 from VibeTopology.Ordinals.Arithmetic use 𝟙₀
 from VibeTopology.Ordinals.Equivalence use eqtoidₒ, is-order-equiv, order-preserving-reflecting-equivs-are-order-equivs
+use VibeTopology.Ordinals.Exponentiation.Supremum as Ordinals⋅Exponentiation⋅Supremum
+from VibeTopology.Ordinals.Exponentiation.Supremum use ^ₒ-satisfies-succ-specification, ^ₒ-satisfies-zero-specification
 from VibeTopology.Ordinals.Maps use is-order-preserving, is-order-reflecting
+use VibeTopology.Ordinals.MultiplicationProperties as Ordinals⋅MultiplicationProperties
+from VibeTopology.Ordinals.MultiplicationProperties use ×ₒ-distributes-+ₒ-right, ×ₒ-𝟘ₒ-right, 𝟙ₒ-right-neutral-×ₒ
 from VibeTopology.Ordinals.Notions use acc, is-accessible, is-extensional, is-prop-valued, is-transitive, is-well-founded, is-well-order
 use VibeTopology.Ordinals.OrdinalOfOrdinals as Ordinals⋅OrdinalOfOrdinals
 from VibeTopology.Ordinals.Type' use Ord, Ordinal, OrdinalStructure, underlying-type-of-ordinal
 from VibeTopology.UF.Base use transport₂⁻¹
 from VibeTopology.UF.Equiv use id-is-equiv, is-equiv, qinvs-are-equivs
 from VibeTopology.UF.FunExt use Fun-Ext, FunExt
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+from VibeTopology.UF.Size use Set-Replacement
 from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
 from VibeTopology.UF.Univalence use Univalence
 
@@ -83,16 +91,16 @@ abbrev pub β : (n : ℕ) → Ordinal {0}
 
 -- @generated f-order-reflecting
 abbrev pub f-order-reflecting : (n : ℕ) → is-order-reflecting {0, 0} (α n) (β n) (f n)
-f-order-reflecting n (inl n') (inl m) = λ l. l
+f-order-reflecting n (inl n'') (inl m) = λ l. l
 f-order-reflecting n (inr _) (inl m) = λ l. l
-f-order-reflecting n (inl n') (inr _) = λ l. 𝟘-elim {0, 0} {A = (underlying-type-of-ordinal {0}).underlying-order (α n) (inl n') (inr record {  })} l
+f-order-reflecting n (inl n'') (inr _) = λ l. 𝟘-elim {0, 0} {A = (underlying-type-of-ordinal {0}).underlying-order (α n) (inl n'') (inr record {  })} l
 f-order-reflecting n (inr _) (inr _) = λ l. 𝟘-elim {0, 0} {A = (underlying-type-of-ordinal {0}).underlying-order (α n) (inr record {  }) (inr record {  })} l
 
 -- @generated f-order-preserving
 abbrev pub f-order-preserving : (n : ℕ) → is-order-preserving {0, 0} (α n) (β n) (f n)
-f-order-preserving n (inl n') (inl m) = λ l. l
+f-order-preserving n (inl n'') (inl m) = λ l. l
 f-order-preserving n (inr _) (inl m) = λ l. l
-f-order-preserving n (inl n') (inr _) = λ l. 𝟘-elim {0, 0} {A = (underlying-type-of-ordinal {0}).underlying-order (β n) (f n (inl n')) (f n (inr record {  }))} l
+f-order-preserving n (inl n'') (inr _) = λ l. 𝟘-elim {0, 0} {A = (underlying-type-of-ordinal {0}).underlying-order (β n) (f n (inl n'')) (f n (inr record {  }))} l
 f-order-preserving n (inr _) (inr _) = λ l. 𝟘-elim {0, 0} {A = (underlying-type-of-ordinal {0}).underlying-order (β n) (f n (inr record {  })) (f n (inr record {  }))} l
 
 -- @generated g
@@ -160,7 +168,7 @@ abbrev pub Fin-ordinal-one : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1
 Fin-ordinal-one ua₀ ua₁ = let r = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0}) in ◌＝⟨◌⟩◌ {1} {X = r} (Fin-ordinal (succ zero)) {y = ◌+ₒ◌ {0} (𝟙ₒ {0}) (Fin-ordinal zero)} {z = 𝟙ₒ {0}} (Fin-ordinal-succ ua₀ ua₁ zero) (◌＝⟨◌⟩◌ {1} {X = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅Arithmetic.𝟙ₒ {0}) (Fin-ordinal zero)) {y = Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅Arithmetic.𝟙ₒ {0}) (𝟘ₒ {0})} {z = 𝟙ₒ {0}} (ap {1, 1} {X = Ordinal {0}} {Y = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅Arithmetic.𝟙ₒ {0})) {x = Fin-ordinal zero} {x' = 𝟘ₒ {0}} (Fin-ordinal-zero ua₀ ua₁)) (◌＝⟨◌⟩◌ {1} {X = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅Arithmetic.𝟙ₒ {0}) (Ordinals⋅Arithmetic.𝟘ₒ {0})) {y = 𝟙₀} {z = 𝟙ₒ {0}} (𝟘ₒ-right-neutral {0} ua₀ ua₁ 𝟙₀) (refl {x = Ordinals⋅Arithmetic.𝟙ₒ {0}})))
 
 -- @generated F₁
-abbrev pub F₁ : (n : ℕ) → (m : ℕ) → (n' : ℕ) → Ord
+abbrev pub F₁ : (n : ℕ) → (m : ℕ) → (n'' : ℕ) → Ord
 F₁ n m = Fin-ordinal
 
 -- @generated F
@@ -175,4 +183,82 @@ Fin-ordinal-+ₒ ua₀ ua₁ (succ n) m = let r = MLTT⋅Sigma-Type.Σ {1, 1} {X
 -- @generated Fin-ordinal-succ'
 abbrev pub Fin-ordinal-succ' : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (succ n)) (◌+ₒ◌ {0} (Fin-ordinal n) (𝟙ₒ {0}))
 Fin-ordinal-succ' ua₀ ua₁ n = let r = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0}) in ◌＝⟨◌⟩◌ {1} {X = r} (Fin-ordinal (Naturals⋅Addition.◌+◌ n (succ zero))) {y = ◌+ₒ◌ {0} (Fin-ordinal n) (Fin-ordinal (succ zero))} {z = ◌+ₒ◌ {0} (Fin-ordinal n) (𝟙ₒ {0})} (Fin-ordinal-+ₒ ua₀ ua₁ n (succ zero)) (◌＝⟨◌⟩◌ {1} {X = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal n) (Fin-ordinal (succ zero))) {y = Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal n) (𝟙ₒ {0})} {z = ◌+ₒ◌ {0} (Fin-ordinal n) (𝟙ₒ {0})} (ap {1, 1} {X = Ordinal {0}} {Y = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal n)) {x = Fin-ordinal (succ zero)} {x' = 𝟙ₒ {0}} (Fin-ordinal-one ua₀ ua₁)) (refl {x = Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal n) (Ordinals⋅Arithmetic.𝟙ₒ {0})}))
+
+-- @generated n'
+abbrev pub n' : (n : ℕ) → (m : ℕ) → ℕ
+n' n m = succ n
+
+-- @generated V'
+abbrev pub V' : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (◌+ₒ◌ {0} (Fin-ordinal m) (𝟙ₒ {0}))) (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Fin-ordinal (succ m)))
+V' ua₀ ua₁ pt₀ pt₁ pt₂ sr n m = ap {1, 1} {X = Ordinal {0}} {Y = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m))) {x = ◌+ₒ◌ {0} (Fin-ordinal m) (𝟙ₒ {0})} {x' = Fin-ordinal (succ m)} (◌⁻¹ {1} {X = Ordinal {0}} {x = Fin-ordinal (succ m)} {y = ◌+ₒ◌ {0} (Fin-ordinal m) (𝟙ₒ {0})} (Fin-ordinal-succ' ua₀ ua₁ m))
+
+-- @generated ◌^ₒ◌
+abbrev pub ◌^ₒ◌ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (ua₄ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₁ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₀) → (pt₂ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} pt₀) → (sr : Set-Replacement {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
+◌^ₒ◌ ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr
+
+-- @generated Fin-ordinal-succ-positive
+abbrev pub Fin-ordinal-succ-positive : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → ◌⊴◌ {0, 0} (𝟙ₒ {0}) (Fin-ordinal (succ n))
+Fin-ordinal-succ-positive ua₀ ua₁ n = transport {1, 0} {X = Ordinal {0}} (λ section. Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {0, 0} section (Fin-ordinal (succ n))) {x = Fin-ordinal (succ zero)} {y = 𝟙ₒ {0}} (Fin-ordinal-one ua₀ ua₁) (Fin-ordinal-preserves-≤ ua₀ ua₁ (succ zero) (succ n) record {  })
+
+-- @generated IV
+abbrev pub IV : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Fin-ordinal m)) (Fin-ordinal (n' n m))) (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal m) (Ordinals⋅Arithmetic.𝟙ₒ {0})))
+IV ua₀ ua₁ pt₀ pt₁ pt₂ sr n m = ◌⁻¹ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} {x = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal m) (Ordinals⋅Arithmetic.𝟙ₒ {0}))} {y = Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Fin-ordinal m)) (Fin-ordinal (n' n m))} (^ₒ-satisfies-succ-specification {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Fin-ordinal-succ-positive ua₀ ua₁ n) (Fin-ordinal m))
+
+-- @generated III
+abbrev pub III : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (n : ℕ) → (m : ℕ) → (rec : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (◌^◌ (succ n) m)) (◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal m))) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (Fin-ordinal (◌^◌ (succ n) m)) (Fin-ordinal (n' n m))) (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal m)) (Fin-ordinal (n' n m)))
+III ua₀ ua₁ pt₀ pt₁ pt₂ sr n m rec = ap {1, 1} {X = Ordinal {0}} {Y = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (λ section. Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) section (Fin-ordinal (n' n m))) {x = Fin-ordinal (◌^◌ (succ n) m)} {x' = ◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal m)} rec
+
+-- @generated F₂
+abbrev pub F₂ : (n : ℕ) → (m : ℕ) → (n'' : ℕ) → Ord
+F₂ n m = Fin-ordinal
+
+-- @generated ◌×ₒ◌
+abbrev pub ◌×ₒ◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
+◌×ₒ◌ ua = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (fe {𝓥, 𝓥} ua ua)
+
+-- @generated I
+abbrev pub I : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (F₂ n m n) (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (F₂ n m m))) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅MultiplicationProperties.◌×ₒ◌ {0, 0} ua₀ (F₂ n m n) (Ordinals⋅MultiplicationProperties.𝟙ₒ {0})) (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (F₂ n m m)))
+I ua₀ ua₁ n m = let r = Ordinals⋅MultiplicationProperties.◌×ₒ◌ {0, 0} ua₀ (F₂ n m n) (Ordinals⋅MultiplicationProperties.𝟙ₒ {0}) in ap {1, 1} {X = Ordinal {0}} {Y = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (λ section. Ordinals⋅Arithmetic.◌+ₒ◌ {0} section (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (F₂ n m m))) {x = F₂ n m n} {x' = r} (◌⁻¹ {1} {X = Ordinal {0}} {x = r} {y = F₂ n m n} (𝟙ₒ-right-neutral-×ₒ {0} ua₀ ua₁ (F₂ n m n)))
+
+-- @generated Fin-ordinal-×ₒ
+abbrev pub Fin-ordinal-×ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (◌*◌ n m)) (◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal m))
+Fin-ordinal-×ₒ ua₀ ua₁ n zero = transport⁻¹ {1, 1} {X = Ordinal {0}} (λ -'. ◌＝◌ {1} {X = Ordinal {0}} -' (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (Fin-ordinal n) -')) {x = Fin-ordinal (◌*◌ n zero)} {y = 𝟘ₒ {0}} (Fin-ordinal-zero ua₀ ua₁) (◌⁻¹ {1} {X = Ordinal {0}} {x = Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (Fin-ordinal n) (𝟘ₒ {0})} {y = 𝟘ₒ {0}} (×ₒ-𝟘ₒ-right {0, 0} ua₀ ua₁ ua₀ (Fin-ordinal n)))
+Fin-ordinal-×ₒ ua₀ ua₁ n (succ m) = let r = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0}) in let r' = Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (F₂ n m m) in let r'' = Ordinals⋅MultiplicationProperties.◌×ₒ◌ {0, 0} ua₀ (F₂ n m n) (Ordinals⋅MultiplicationProperties.◌+ₒ◌ {0} (Ordinals⋅Arithmetic.𝟙ₒ {0}) (F₂ n m m)) in let r''' = Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) 𝟙₀) r' in let r'''' = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0}) in ◌＝⟨◌⟩◌ {1} {X = r} (F₂ n m (Naturals⋅Addition.◌+◌ n (◌*◌ n m))) {y = ◌+ₒ◌ {0} (Fin-ordinal n) (Fin-ordinal (◌*◌ n m))} {z = ◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal (succ m))} (Fin-ordinal-+ₒ ua₀ ua₁ n (◌*◌ n m)) (◌＝⟨◌⟩◌ {1} {X = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (F₂ n m n) (F₂ n m (◌*◌ n m))) {y = Ordinals⋅Arithmetic.◌+ₒ◌ {0} (F₂ n m n) (◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal m))} {z = ◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal (succ m))} (ap {1, 1} {X = Ordinal {0}} {Y = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (F₂ n m n)) {x = F₂ n m (◌*◌ n m)} {x' = ◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal m)} (Fin-ordinal-×ₒ ua₀ ua₁ n m)) (◌＝⟨◌⟩◌ {1} {X = r} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (F₂ n m n) r') {y = Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅MultiplicationProperties.◌×ₒ◌ {0, 0} ua₀ (F₂ n m n) (Ordinals⋅MultiplicationProperties.𝟙ₒ {0})) r'} {z = ◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal (succ m))} (I ua₀ ua₁ n m) (◌＝⟨◌⟩◌ {1} {X = r} r''' {y = r''} {z = ◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal (succ m))} (◌⁻¹ {1} {X = r} {x = r''} {y = r'''} (×ₒ-distributes-+ₒ-right {0, 0} ua₀ ua₁ ua₀ (F₂ n m n) (Ordinals⋅Arithmetic.𝟙ₒ {0}) (F₂ n m m))) (◌＝⟨◌⟩◌ {1} {X = r''''} (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} 𝟙₀ (F₂ n m m))) {y = Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (Fin-ordinal (succ m))} {z = ◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal n) (Fin-ordinal (succ m))} (ap {1, 1} {X = Ordinal {0}} {Y = r''''} (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n)) {x = Ordinals⋅Arithmetic.◌+ₒ◌ {0} 𝟙₀ (F₂ n m m)} {x' = Fin-ordinal (succ m)} (◌⁻¹ {1} {X = Ordinal {0}} {x = Fin-ordinal (succ m)} {y = Ordinals⋅Arithmetic.◌+ₒ◌ {0} 𝟙₀ (F₂ n m m)} (Fin-ordinal-succ ua₀ ua₁ m))) (refl {x = Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (F₂ n m (succ m))})))))
+
+-- @generated II₁
+abbrev pub II₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (◌*◌ (◌^◌ (n' n m) m) (n' n m))) (◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal (◌^◌ (n' n m) m)) (Fin-ordinal (n' n m)))
+II₁ ua₀ ua₁ n m = Fin-ordinal-×ₒ ua₀ ua₁ (◌^◌ (n' n m) m) (n' n m)
+
+-- @generated I₂
+abbrev pub I₂ : (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = Ord} (Fin-ordinal (◌*◌ (n' n m) (◌^◌ (n' n m) m))) (Fin-ordinal (◌*◌ (◌^◌ (n' n m) m) (n' n m)))
+I₂ n m = ap {0, 1} {X = ℕ} {Y = Ord} Fin-ordinal {x = ◌*◌ (n' n m) (◌^◌ (n' n m) m)} {x' = ◌*◌ (◌^◌ (n' n m) m) (n' n m)} (mult-commutativity (n' n m) (◌^◌ (n' n m) m))
+
+-- @generated II
+abbrev pub II : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (n : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (𝟘ₒ {0})) (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal zero))
+II ua₀ ua₁ pt₀ pt₁ pt₂ sr n = ap {1, 1} {X = Ordinal {0}} {Y = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n))) {x = 𝟘ₒ {0}} {x' = Fin-ordinal zero} (◌⁻¹ {1} {X = Ordinal {0}} {x = Fin-ordinal zero} {y = 𝟘ₒ {0}} (Fin-ordinal-zero ua₀ ua₁))
+
+-- @generated I₁
+abbrev pub I₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (n : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} (Ordinals⋅Arithmetic.𝟙ₒ {0}) (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Ordinals⋅Arithmetic.𝟘ₒ {0}))
+I₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr n = ◌⁻¹ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} {x = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Ordinals⋅Arithmetic.𝟘ₒ {0})} {y = Ordinals⋅Arithmetic.𝟙ₒ {0}} (^ₒ-satisfies-zero-specification {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)))
+
+-- @generated Fin-ordinal-^ₒ
+abbrev pub Fin-ordinal-^ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (◌^◌ (succ n) m)) (◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal m))
+Fin-ordinal-^ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr n zero = let r = ◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal zero) in let r' = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Ordinals⋅Arithmetic.𝟘ₒ {0}) in let r'' = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal zero) in let r''' = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0}) in ◌＝⟨◌⟩◌ {1} {X = r'''} (Fin-ordinal (succ zero)) {y = 𝟙ₒ {0}} {z = r} (Fin-ordinal-one ua₀ ua₁) (◌＝⟨◌⟩◌ {1} {X = r'''} 𝟙₀ {y = r'} {z = r} (I₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr n) (◌＝⟨◌⟩◌ {1} {X = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0})} r' {y = r''} {z = r} (II ua₀ ua₁ pt₀ pt₁ pt₂ sr n) (refl {x = r''})))
+Fin-ordinal-^ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr n (succ m) = let r = ◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal (succ m)) in let r' = MLTT⋅Sigma-Type.Σ {(0 ⊔ 0) + 1, (0 ⊔ 0) + 1} {X = ◌̇ {0 ⊔ 0}} (OrdinalStructure {0 ⊔ 0}) in let r'' = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Fin-ordinal (succ m)) in let r''' = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0}) in ◌＝⟨◌⟩◌ {1} {X = r'''} (Fin-ordinal (◌*◌ (n' n m) (◌^◌ (n' n m) m))) {y = Fin-ordinal (◌*◌ (◌^◌ (n' n m) m) (n' n m))} {z = r} (I₂ n m) (◌＝⟨◌⟩◌ {1} {X = r'''} (Fin-ordinal (◌*◌ (◌^◌ (n' n m) m) (n' n m))) {y = ◌×ₒ◌ {0, 0} ua₀ (Fin-ordinal (◌^◌ (n' n m) m)) (Fin-ordinal (n' n m))} {z = r} (II₁ ua₀ ua₁ n m) (◌＝⟨◌⟩◌ {1} {X = r'} (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (Fin-ordinal (◌^◌ (n' n m) m)) (Fin-ordinal (n' n m))) {y = Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (succ n)) (Fin-ordinal m)) (Fin-ordinal (n' n m))} {z = r} (III ua₀ ua₁ pt₀ pt₁ pt₂ sr n m (Fin-ordinal-^ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr n m)) (◌＝⟨◌⟩◌ {1} {X = r'} (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Fin-ordinal m)) (Fin-ordinal (n' n m))) {y = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal m) (Ordinals⋅Arithmetic.𝟙ₒ {0}))} {z = r} (IV ua₀ ua₁ pt₀ pt₁ pt₂ sr n m) (◌＝⟨◌⟩◌ {1} {X = r'} (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {0, 0} ua₀ ua₀ ua₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr (Fin-ordinal (n' n m)) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Fin-ordinal m) 𝟙₀)) {y = r''} {z = r} (V' ua₀ ua₁ pt₀ pt₁ pt₂ sr n m) (refl {x = r''})))))
+
+-- @generated 𝟚ₒ
+abbrev pub 𝟚ₒ {𝓤} : Ordinal {𝓤}
+𝟚ₒ = Ordinals⋅Arithmetic.𝟚ₒ {𝓤}
+
+-- @generated Fin-ordinal-two
+abbrev pub Fin-ordinal-two : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (succ (succ zero))) (𝟚ₒ {0})
+Fin-ordinal-two ua₀ ua₁ = let r = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0}) in ◌∙◌ {1} {X = r} {x = Fin-ordinal (succ (succ zero))} {y = ◌+ₒ◌ {0} (Fin-ordinal (succ zero)) (𝟙ₒ {0})} {z = 𝟚ₒ {0}} (Fin-ordinal-succ' ua₀ ua₁ (succ zero)) (ap {1, 1} {X = Ordinal {0}} {Y = r} (λ section. Ordinals⋅Arithmetic.◌+ₒ◌ {0} section (Ordinals⋅Arithmetic.𝟙ₒ {0})) {x = record { pr₁ = ◌+◌ {0, 0} (Fin zero) (𝟙 {0}) ; pr₂ = (Fin-ordinal (succ zero)).pr₂ }} {x' = record { pr₁ = 𝟙 {0} ; pr₂ = (Ordinals⋅Arithmetic.𝟙ₒ {0}).pr₂ }} (Fin-ordinal-one ua₀ ua₁))
+
+-- @generated 𝟛ₒ
+abbrev pub 𝟛ₒ {𝓤} : Ordinal {𝓤}
+𝟛ₒ = Ordinals⋅Arithmetic.𝟛ₒ {𝓤}
+
+-- @generated Fin-ordinal-three
+abbrev pub Fin-ordinal-three : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (succ (succ (succ zero)))) (𝟛ₒ {0})
+Fin-ordinal-three ua₀ ua₁ = let r = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0}) in ◌∙◌ {1} {X = r} {x = Fin-ordinal (succ (succ (succ zero)))} {y = ◌+ₒ◌ {0} (Fin-ordinal (succ (succ zero))) (𝟙ₒ {0})} {z = 𝟛ₒ {0}} (Fin-ordinal-succ' ua₀ ua₁ (succ (succ zero))) (ap {1, 1} {X = Ordinal {0}} {Y = r} (λ section. Ordinals⋅Arithmetic.◌+ₒ◌ {0} section (Ordinals⋅Arithmetic.𝟙ₒ {0})) {x = record { pr₁ = ◌+◌ {0, 0} (Fin (succ zero)) (𝟙 {0}) ; pr₂ = (Fin-ordinal (succ (succ zero))).pr₂ }} {x' = record { pr₁ = ◌+◌ {0, 0} (Ordinals⋅Arithmetic.𝟙ₒ {0}).pr₁ (Ordinals⋅Arithmetic.𝟙ₒ {0}).pr₁ ; pr₂ = (Ordinals⋅Arithmetic.𝟚ₒ {0}).pr₂ }} (Fin-ordinal-two ua₀ ua₁))
 

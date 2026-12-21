@@ -349,3 +349,7 @@ fe' ua₀ ua₁ X A = fe {𝓤, 𝓥} ua₀ ua₁ X A
 abbrev pub alternative-plus {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (τ₀ : Ordinalᵀ {𝓤}) → (τ₁ : Ordinalᵀ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) (◌+ᵒ◌ {𝓤} ua₀ τ₀ τ₁)) (◌+ₒ◌ {𝓤} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) τ₀) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) τ₁))
 alternative-plus ua₀ ua₁ τ₀ τ₁ = eqtoidₒ {𝓤} ua₀ (fe' {𝓤, 𝓤} ua₀ ua₀) (fe' {𝓤, 𝓤 + 1} ua₀ ua₁) ((canonical-map-Ordinalᵀ-Ordinal {𝓤}).ι (◌+ᵒ◌ {𝓤} ua₀ τ₀ τ₁)) (◌+ₒ◌ {𝓤} ((canonical-map-Ordinalᵀ-Ordinal {𝓤}).ι τ₀) ((canonical-map-Ordinalᵀ-Ordinal {𝓤}).ι τ₁)) (alternative-plusₒ {𝓤} ua₀ τ₀ τ₁)
 
+-- @generated ∑₁-is-successor
+abbrev pub ∑₁-is-successor : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (τ : ℕ → Ordᵀ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (∑₁ ua₀ τ)) (◌+ₒ◌ {0} (∑ₒ {0} ua₀ ω τ) (𝟙ₒ {0}))
+∑₁-is-successor ua₀ ua₁ τ = eqtoidₒ {0} ua₀ (fe' {0, 0} ua₀ ua₀) (fe' {0, 1} ua₀ ua₁) ((Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}).ι (∑₁ ua₀ τ)) (◌+ₒ◌ {0} (∑ₒ {0} ua₀ ω τ) (𝟙ₒ {0})) (∑₁-is-successorₒ ua₀ τ)
+

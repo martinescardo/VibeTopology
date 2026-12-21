@@ -8,6 +8,7 @@ from VibeTopology.Ordinals.Notions use acc, is-accessible, is-well-founded, tran
 pub mod pip
 pub mod plus
 pub mod prop
+pub mod successor
 pub mod sum
 pub mod sum-cotransitive
 pub mod sum-top

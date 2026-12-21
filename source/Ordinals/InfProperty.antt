@@ -11,7 +11,7 @@ from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use different-from-₀-equal-₁, equal-₁-different-from-₀, zero-is-not-one
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.TypeTopology.CompactTypes use compact∙-types-are-compact, is-compact, is-compact∙
+from VibeTopology.TypeTopology.CompactTypes use compact-types-are-Compact, compact∙-types-are-compact, is-Compact, is-compact, is-compact∙
 
 -- @generated is-roots-lower-bound
 abbrev pub is-roots-lower-bound {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-≤- : X → X → ◌̇ {𝓥}) → (x : X → 𝟚) → (x' : X) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -77,4 +77,8 @@ has-least-roots {X = X} -≤- = (p : X → 𝟚) → ¬¬◌ {𝓤} (Sigma {𝓤
 -- @generated has-inf-gives-least-roots
 abbrev pub has-inf-gives-least-roots {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-≤- : X → X → ◌̇ {𝓥}) → (x : has-inf {𝓤, 𝓥} {X = X} -≤-) → has-least-roots {𝓤, 𝓥} {X = X} -≤-
 has-inf-gives-least-roots {X = X} -≤- = has-inf-gives-least-root {𝓤, 𝓥} {X = X} -≤-
+
+-- @generated has-inf-gives-Compact
+abbrev pub has-inf-gives-Compact {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-≤- : X → X → ◌̇ {𝓥}) → (x : has-inf {𝓤, 𝓥} {X = X} -≤-) → is-Compact {𝓤, 𝓦} X
+has-inf-gives-Compact {X = X} -≤- = λ x. compact-types-are-Compact {𝓤, 𝓦} X (has-inf-gives-compact {𝓤, 𝓥} {X = X} -≤- x)
 

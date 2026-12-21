@@ -1,7 +1,9 @@
 pub mod Addition
 pub mod Binary
 pub mod Division
+pub mod Double
 pub mod ExitTruncation
+pub mod Exponentiation
 pub mod HCF
 pub mod Multiplication
 pub mod Order

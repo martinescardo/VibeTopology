@@ -51,3 +51,7 @@ abbrev pub ◌×₃◌ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (x : Ordinal₃ {
 abbrev pub ω₃ : Ordinal₃ {0}
 ω₃ = record { pr₁ = record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } } ; pr₂ = <-trichotomous }
 
+-- @generated 𝟚₃
+abbrev pub 𝟚₃ {𝓤} : Ordinal₃ {𝓤}
+𝟚₃ = ◌+₃◌ {𝓤} (𝟙₃ {𝓤}) (𝟙₃ {𝓤})
+

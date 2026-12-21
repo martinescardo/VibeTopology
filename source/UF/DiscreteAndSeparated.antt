@@ -23,7 +23,7 @@ from VibeTopology.NotionsOfDecidability.Complemented use characteristic-function
 from VibeTopology.NotionsOfDecidability.Decidable use ¬¬-elim
 from VibeTopology.UF.Base use to-Σ-＝
 from VibeTopology.UF.Embeddings use embeddings-are-lc, equivs-are-embeddings, is-embedding
-from VibeTopology.UF.Equiv use equivs-are-qinvs, inverses-are-retractions', inverses-are-sections', is-equiv, qinv, ≃-sym, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌
+from VibeTopology.UF.Equiv use equivs-are-lc, equivs-are-qinvs, inverses-are-equivs, inverses-are-retractions', inverses-are-sections', is-equiv, qinv, ≃-sym, ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌
 from VibeTopology.UF.FunExt use FunExt, dfunext, funext, funext₀
 from VibeTopology.UF.Hedberg use Id-collapsible, Id-collapsibles-are-sets, collapsible, local-hedberg, local-hedberg', wconstant
 from VibeTopology.UF.HedbergApplications use empty-types-are-collapsible, pointed-types-are-collapsible
@@ -413,4 +413,25 @@ abbrev pub γ₃ {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 
 -- @generated being-isolated'-is-prop
 abbrev pub being-isolated'-is-prop {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → is-prop {𝓤} (is-isolated' {𝓤} {X = X} x)
 being-isolated'-is-prop fe₀ fe₁ {X = X} x = prop-criterion {𝓤} {X = is-isolated' {𝓤} {X = X} x} (γ₃ {𝓤} fe₀ fe₁ {X = X} x)
+
+-- @generated h₁
+abbrev pub h₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (y : ◌+◌ {𝓤, 𝓥} X (𝟙 {𝓥})) → is-decidable {𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X (𝟙 {𝓥})} (inr record {  }) y)
+h₁ {X = X} (inl x) = inr (+disjoint' {𝓤, 𝓥} X (𝟙 {𝓥}) x record {  })
+h₁ {X = X} (inr _) = inl (refl {x = inr record {  }})
+
+-- @generated new-point-is-isolated
+abbrev pub new-point-is-isolated {𝓤 𝓥} : (X : ◌̇ {𝓤}) → is-isolated {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} X (𝟙 {𝓥})} (inr record {  })
+new-point-is-isolated X = h₁ {𝓤, 𝓥} {X = X}
+
+-- @generated equivs-preserve-discreteness
+abbrev pub equivs-preserve-discreteness {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') → (x' : is-discrete {𝓤} X) → is-discrete {𝓥} Y
+equivs-preserve-discreteness {X = X} {Y = Y} f' e = lc-maps-reflect-discreteness {𝓥, 𝓤} {X = Y} {Y = X} (e).pr₁.pr₁ (equivs-are-lc {𝓥, 𝓤} {X = Y} {Y = X} (e).pr₁.pr₁ (inverses-are-equivs {𝓤, 𝓥} {X = X} {Y = Y} f' e))
+
+-- @generated equiv-to-discrete
+abbrev pub equiv-to-discrete {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → (x' : is-discrete {𝓤} X) → is-discrete {𝓥} Y
+equiv-to-discrete X Y r' = equivs-preserve-discreteness {𝓤, 𝓥} {X = X} {Y = Y} (r').pr₁ (r').pr₂
+
+-- @generated is-discrete'
+pub record is-discrete' {𝓤} (X : ◌̇ {𝓤}) : Type 𝓤 where
+  pub discrete'-gives-discrete : is-discrete {𝓤} X
 

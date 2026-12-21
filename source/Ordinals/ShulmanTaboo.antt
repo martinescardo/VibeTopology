@@ -14,7 +14,7 @@ from VibeTopology.Ordinals.OrdinalOfTruthValues use Ωₒ
 from VibeTopology.Ordinals.Type' use underlying-type-of-ordinal
 from VibeTopology.UF.Base use Idtofun
 from VibeTopology.UF.ClassicalLogic use DNE-gives-EM, EM
-from VibeTopology.UF.FunExt use FunExt
+from VibeTopology.UF.FunExt use FunExt, funext
 from VibeTopology.UF.Subsingletons use is-prop, propext, 𝟘-is-prop
 from VibeTopology.UF.Subsingletons-FunExt use negations-are-props
 from VibeTopology.UF.SubtypeClassifier use ⊥
@@ -62,4 +62,8 @@ abbrev pub δ : (fe : FunExt {0, 0}) → (pe : propext {0}) → (e : is-extensio
 -- @generated shulmans-taboo
 abbrev pub shulmans-taboo : (fe : FunExt {0, 0}) → (pe : propext {0}) → (x : is-extensional {1, 1} {X = X fe pe} (◌≺◌ fe pe)) → EM {0}
 shulmans-taboo fe pe e = DNE-gives-EM {0} fe (δ fe pe e)
+
+-- @generated fe₀
+abbrev pub fe₀ : (fe : FunExt {0, 0}) → (pe : propext {0}) → funext {0, 0}
+fe₀ fe pe X' A = fe X' A
 

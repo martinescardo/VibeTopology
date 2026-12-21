@@ -1,7 +1,7 @@
 # Highlights
 
-The important steps of the translation of TypeTopology into AnTT, 19 and
-20 December 2026. The full account is `how-it-was-done.md`.
+The important steps of the translation of TypeTopology into AnTT, 19 to
+21 December 2026. The full account is `how-it-was-done.md`.
 
 1. **Built-in types.** TypeTopology binds Agda's built-in notions to
    its own `ℕ`, `Bool`, `List`, `Maybe` and `ℤ`, and the translator's
@@ -60,3 +60,14 @@ The important steps of the translation of TypeTopology into AnTT, 19 and
     20 December at 21:53.
 15. **The repository.** VibeTopology was put in a private GitHub
     repository, with the translator changes and this documentation.
+16. **Definitions in `𝓤ω` stand for their parts.** A definition whose
+    value is a record in `𝓤ω` is rendered by its parts, one for each
+    record over levels, and these now take its place in every call and
+    projection. This brought in the free groups, the quotients and
+    `Ordinals.BuraliForti`.
+17. **`source/Ordinals` complete.** With families over functions on
+    universes completed, four more hand repairs in the exponentiation of
+    ordinals and two more splits of pairs, the 76 modules of
+    `source/Ordinals` joined the library on 21 December: 15,569
+    declarations in 474 modules, all admitted, with 28 files of hand
+    repairs.

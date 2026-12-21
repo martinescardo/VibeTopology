@@ -5,7 +5,8 @@ from VibeTopology.MLTT.Empty use unique-from-𝟘, 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
-from VibeTopology.MLTT.Negation use ¬¬◌, ¬◌, ◌≠◌
+from VibeTopology.MLTT.Negation use is-decidable, ¬¬◌, ¬◌, ◌≠◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
@@ -13,7 +14,7 @@ from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Base use to-Σ-＝
 from VibeTopology.UF.FunExt use funext
 from VibeTopology.UF.Subsingletons use is-prop, propext, to-subtype-＝, 𝟘-is-not-𝟙, 𝟘-is-prop, 𝟙-is-prop
-from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, holds-gives-equal-𝟙, negations-are-props-statement
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, equal-𝟙-gives-holds, holds-gives-equal-𝟙, negations-are-props-statement
 
 -- @generated Ω
 abbrev pub Ω {𝓤} : ◌̇ {𝓤 + 1}
@@ -32,7 +33,7 @@ abbrev pub ⊥ {𝓤} : Ω {𝓤}
 ⊥ = record { pr₁ = 𝟘 {𝓤} ; pr₂ = 𝟘-is-prop {𝓤} }
 
 -- @generated holds-is-prop
-abbrev pub holds-is-prop {𝓤} : (p : Ω {𝓤}) → is-prop {𝓤} (◌holds {𝓤} p)
+abbrev pub holds-is-prop {𝓤} : (p' : Ω {𝓤}) → is-prop {𝓤} (◌holds {𝓤} p')
 holds-is-prop r = (r).pr₂
 
 -- @generated to-Ω-＝
@@ -41,18 +42,18 @@ to-Ω-＝ fe {P = P} {Q = Q} i j = to-subtype-＝ {𝓤 + 1, 𝓤} {X = Type �
 
 -- @generated Ω-extensionality
 abbrev pub Ω-extensionality {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → {p : Ω {𝓤}} → {q : Ω {𝓤}} → (x'' : ◌holds {𝓤} p → ◌holds {𝓤} q) → (x''' : ◌holds {𝓤} q → ◌holds {𝓤} p) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p q
-Ω-extensionality pe fe {p = p} {q = q} f' g = to-Ω-＝ {𝓤} fe {P = ◌holds {𝓤} p} {Q = ◌holds {𝓤} q} (p).pr₂ (q).pr₂ (pe (◌holds {𝓤} p) (◌holds {𝓤} q) (holds-is-prop {𝓤} p) (holds-is-prop {𝓤} q) f' g)
+Ω-extensionality pe fe {p = p'} {q = q'} f' g = to-Ω-＝ {𝓤} fe {P = ◌holds {𝓤} p'} {Q = ◌holds {𝓤} q'} (p').pr₂ (q').pr₂ (pe (◌holds {𝓤} p') (◌holds {𝓤} q') (holds-is-prop {𝓤} p') (holds-is-prop {𝓤} q') f' g)
 
 -- @generated true-gives-equal-⊤
 abbrev pub true-gives-equal-⊤ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x'' : P) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (is-prop {𝓤})} record { pr₁ = P ; pr₂ = i } (⊤ {𝓤})
-true-gives-equal-⊤ pe fe P i p = to-Σ-＝ {𝓤 + 1, 𝓤} {X = Type 𝓤} {A = is-prop {𝓤}} {σ = record { pr₁ = P ; pr₂ = i }} {τ = ⊤ {𝓤}} record { pr₁ = holds-gives-equal-𝟙 {𝓤} pe P i p ; pr₂ = being-prop-is-prop {𝓤} (⊤ {𝓤}).pr₁ fe (transport {𝓤 + 1, 𝓤} {X = Type 𝓤} (is-prop {𝓤}) {x = P} {y = (⊤ {𝓤}).pr₁} (holds-gives-equal-𝟙 {𝓤} pe P i p) i) (⊤ {𝓤}).pr₂ }
+true-gives-equal-⊤ pe fe P i p' = to-Σ-＝ {𝓤 + 1, 𝓤} {X = Type 𝓤} {A = is-prop {𝓤}} {σ = record { pr₁ = P ; pr₂ = i }} {τ = ⊤ {𝓤}} record { pr₁ = holds-gives-equal-𝟙 {𝓤} pe P i p' ; pr₂ = being-prop-is-prop {𝓤} (⊤ {𝓤}).pr₁ fe (transport {𝓤 + 1, 𝓤} {X = Type 𝓤} (is-prop {𝓤}) {x = P} {y = (⊤ {𝓤}).pr₁} (holds-gives-equal-𝟙 {𝓤} pe P i p') i) (⊤ {𝓤}).pr₂ }
 
 -- @generated holds-gives-equal-⊤
-abbrev pub holds-gives-equal-⊤ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (p : Ω {𝓤}) → (x'' : ◌holds {𝓤} p) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})
+abbrev pub holds-gives-equal-⊤ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (p' : Ω {𝓤}) → (x'' : ◌holds {𝓤} p') → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊤ {𝓤})
 holds-gives-equal-⊤ pe fe r = true-gives-equal-⊤ {𝓤} pe fe (r).pr₁ (r).pr₂
 
 -- @generated equal-⊤-gives-holds
-abbrev pub equal-⊤-gives-holds {𝓤} : (p : Ω {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})) → ◌holds {𝓤} p
+abbrev pub equal-⊤-gives-holds {𝓤} : (p' : Ω {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊤ {𝓤})) → ◌holds {𝓤} p'
 equal-⊤-gives-holds _ refl = record {  }
 
 -- @generated l
@@ -65,14 +66,14 @@ u fe pe P i f' g h = g (l {𝓤} fe pe P i f' g h)
 
 -- @generated l₁
 abbrev pub l₁ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (f' : ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} record { pr₁ = P ; pr₂ = i } (⊥ {𝓤})) → (g : ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} record { pr₁ = P ; pr₂ = i } (⊤ {𝓤})) → (u' : ¬◌ {𝓤} P) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (is-prop {𝓤})} record { pr₁ = P ; pr₂ = i } (⊥ {𝓤})
-l₁ fe pe P i f' g u' = Ω-extensionality {𝓤} pe fe {p = record { pr₁ = P ; pr₂ = i }} {q = ⊥ {𝓤}} (λ p. 𝟘-elim {𝓤, 0} {A = ◌holds {𝓤} (⊥ {𝓤})} (u' p)) (unique-from-𝟘 {𝓤, 𝓤} {A = ◌holds {𝓤} record { pr₁ = P ; pr₂ = i }})
+l₁ fe pe P i f' g u' = Ω-extensionality {𝓤} pe fe {p = record { pr₁ = P ; pr₂ = i }} {q = ⊥ {𝓤}} (λ p'. 𝟘-elim {𝓤, 0} {A = ◌holds {𝓤} (⊥ {𝓤})} (u' p')) (unique-from-𝟘 {𝓤, 𝓤} {A = ◌holds {𝓤} record { pr₁ = P ; pr₂ = i }})
 
 -- @generated φ
 abbrev pub φ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (f' : ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} record { pr₁ = P ; pr₂ = i } (⊥ {𝓤})) → (g : ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} record { pr₁ = P ; pr₂ = i } (⊤ {𝓤})) → ¬¬◌ {𝓤} P
 φ fe pe P i f' g u' = f' (l₁ {𝓤} fe pe P i f' g u')
 
 -- @generated no-truth-values-other-than-⊥-or-⊤
-abbrev pub no-truth-values-other-than-⊥-or-⊤ {𝓤} : (x : funext {𝓤, 𝓤}) → (x' : propext {𝓤}) → ¬◌ {𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (Ω {𝓤}) (λ p. ◌×'◌ {𝓤 + 1, 𝓤 + 1} (◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊥ {𝓤})) (◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤}))))
+abbrev pub no-truth-values-other-than-⊥-or-⊤ {𝓤} : (x : funext {𝓤, 𝓤}) → (x' : propext {𝓤}) → ¬◌ {𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (Ω {𝓤}) (λ p'. ◌×'◌ {𝓤 + 1, 𝓤 + 1} (◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊥ {𝓤})) (◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊤ {𝓤}))))
 no-truth-values-other-than-⊥-or-⊤ fe pe r = φ {𝓤} fe pe (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂ (u {𝓤} fe pe (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂)
 
 -- @generated s
@@ -110,4 +111,33 @@ abbrev pub ⊥-is-not-⊤ {𝓤} : ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.�
 -- @generated not'
 abbrev pub not' {𝓤} : (x : negations-are-props-statement {𝓤}) → (x' : Ω {𝓤}) → Ω {𝓤}
 not' ne r = record { pr₁ = ¬◌ {𝓤} (r).pr₁ ; pr₂ = ne (r).pr₁ }
+
+-- @generated q
+abbrev pub q {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (δ : (p' : Ω {𝓤}) → (q' : Ω {𝓤}) → is-decidable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' q')) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → Ω {𝓤}
+q fe pe δ P i = record { pr₁ = 𝟙 {𝓤} ; pr₂ = 𝟙-is-prop {𝓤} }
+
+-- @generated p
+abbrev pub p {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (δ : (p' : Ω {𝓤}) → (q' : Ω {𝓤}) → is-decidable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' q')) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → Ω {𝓤}
+p fe pe δ P i = record { pr₁ = P ; pr₂ = i }
+
+-- @generated f₁
+abbrev pub f₁ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (δ : (p' : Ω {𝓤}) → (q' : Ω {𝓤}) → is-decidable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' q')) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x : is-decidable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (p {𝓤} fe pe δ P i) (q {𝓤} fe pe δ P i))) → ◌+◌ {𝓤, 𝓤} P (¬◌ {𝓤} P)
+f₁ fe pe δ P i (inl e) = inl (equal-𝟙-gives-holds {𝓤} P (ap {𝓤 + 1, 𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (is-prop {𝓤})} {Y = Type 𝓤} (λ r. (r).pr₁) {x = record { pr₁ = P ; pr₂ = i }} {x' = record { pr₁ = 𝟙 {𝓤} ; pr₂ = 𝟙-is-prop {𝓤} }} e))
+f₁ fe pe δ P i (inr ν) = inr (λ x. ν (to-subtype-＝ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} {A = is-prop {𝓤}} {x = P} {y = 𝟙 {𝓤}} {a = i} {b = 𝟙-is-prop {𝓤}} (λ x'. being-prop-is-prop {𝓤} x' fe) (holds-gives-equal-𝟙 {𝓤} pe P i x)))
+
+-- @generated Ω-discrete-gives-EM
+abbrev pub Ω-discrete-gives-EM {𝓤} : (x : funext {𝓤, 𝓤}) → (x' : propext {𝓤}) → (x'' : (p' : Ω {𝓤}) → (q' : Ω {𝓤}) → is-decidable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' q')) → (P : ◌̇ {𝓤}) → (x''' : is-prop {𝓤} P) → ◌+◌ {𝓤, 𝓤} P (¬◌ {𝓤} P)
+Ω-discrete-gives-EM fe pe δ P i = f₁ {𝓤} fe pe δ P i (δ record { pr₁ = P ; pr₂ = i } (q {𝓤} fe pe δ P i))
+
+-- @generated false-gives-equal-⊥
+abbrev pub false-gives-equal-⊥ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x'' : ¬◌ {𝓤} P) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type 𝓤} (is-prop {𝓤})} record { pr₁ = P ; pr₂ = i } (⊥ {𝓤})
+false-gives-equal-⊥ pe fe P i f' = to-Ω-＝ {𝓤} fe {P = P} {Q = 𝟘 {𝓤}} i (𝟘-is-prop {𝓤}) (pe P (𝟘 {𝓤}) i (𝟘-is-prop {𝓤}) (λ p'. 𝟘-elim {𝓤, 0} {A = 𝟘 {𝓤}} (f' p')) (𝟘-elim {𝓤, 𝓤} {A = P}))
+
+-- @generated fails-gives-equal-⊥
+abbrev pub fails-gives-equal-⊥ {𝓤} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (p' : Ω {𝓤}) → (x'' : ¬◌ {𝓤} (◌holds {𝓤} p')) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊥ {𝓤})
+fails-gives-equal-⊥ pe fe r = false-gives-equal-⊥ {𝓤} pe fe (r).pr₁ (r).pr₂
+
+-- @generated equal-⊥-gives-fails
+abbrev pub equal-⊥-gives-fails {𝓤} : (p' : Ω {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊥ {𝓤})) → ¬◌ {𝓤} (◌holds {𝓤} p')
+equal-⊥-gives-fails _ refl = 𝟘-elim {0, 𝓤} {A = 𝟘 {0}}
 

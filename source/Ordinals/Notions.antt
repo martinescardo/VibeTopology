@@ -6,20 +6,26 @@ from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use is-decidable, is-empty, is-nonempty, ¬¬◌, ¬◌, ≠-sym, ◌≠◌
-from VibeTopology.MLTT.Plus use Cases
+from VibeTopology.MLTT.Pi use Pi
+from VibeTopology.MLTT.Plus use Cases, cases
+from VibeTopology.MLTT.Plus-Properties use +-commutative
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
-from VibeTopology.MLTT.Two use ₁, 𝟚
-from VibeTopology.MLTT.Two-Properties use ◌<₂◌, ◌≤₂◌
+from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
+from VibeTopology.MLTT.Two-Properties use Lemma-a<b→c≠₀→a<c-, Lemma-a＝₀→b<c→a<c-, ◌<₂◌, ◌≤₂◌
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.UF.ClassicalLogic use EM-gives-DNE, excluded-middle, lower-EM
-from VibeTopology.UF.DiscreteAndSeparated use is-discrete
-from VibeTopology.UF.FunExt use FunExt, dfunext, funext
+from VibeTopology.Notation.General use ◌↔◌
+use VibeTopology.UF.ClassicalLogic as UF⋅ClassicalLogic
+from VibeTopology.UF.ClassicalLogic use EM, EM-gives-DNE, Excluded-Middle, excluded-middle, fe-and-em-give-propositional-truncations₁, fe-and-em-give-propositional-truncations₂, lower-EM, ∃-not+Π
+from VibeTopology.UF.DiscreteAndSeparated use is-discrete, 𝟚-is-discrete, 𝟚-is-set
+from VibeTopology.UF.FunExt use Fun-Ext, FunExt, dfunext, funext
 from VibeTopology.UF.HedbergApplications use type-with-prop-valued-refl-antisym-rel-is-set
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Subsingletons use is-prop, prop-criterion, ×₄-is-prop
-from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, negations-are-props, Π-is-prop, Π₂-is-prop, Π₅-is-prop
+from VibeTopology.UF.Subsingletons use is-prop, prop-criterion, sum-of-contradictory-props, to-subtype-＝, ×-is-prop, ×₄-is-prop, 𝟘-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, negations-are-props, Π-is-prop, Π₂-is-prop, Π₃-is-prop, Π₅-is-prop
 
 -- @generated is-accessible
 pub data is-accessible {𝓤 𝓥} {X : ◌̇ {𝓤}} (-<- : X → X → ◌̇ {𝓥}) : (x : X) → Type (𝓤 ⊔ 𝓥) where
@@ -103,7 +109,7 @@ extensionally-ordered-types-are-sets {X = X} -<- fe₀ fe₁ isp = type-with-pro
 
 -- @generated extensionality-is-prop
 abbrev pub extensionality-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → (fe₂ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₄ : FunExt {𝓥, 𝓥}) → (x : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → is-prop {𝓤 ⊔ 𝓥} (is-extensional {𝓤, 𝓥} {X = X} -<-)
-extensionality-is-prop {X = X} -<- fe₀ fe₁ fe₂ fe₃ fe₄ isp e e' = dfunext {𝓤, 𝓤 ⊔ 𝓥} fe₀ X (λ x. (y : X) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x → ◌＝◌ {𝓤} {X = X} x y) e e' (λ x. dfunext {𝓤, 𝓤 ⊔ 𝓥} fe₀ X (λ x'. ◌≼◌ {𝓤, 𝓥} {X = X} -<- x x' → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x' x → ◌＝◌ {𝓤} {X = X} x x') (e x) (e' x) (λ y. Π₂-is-prop {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤} fe₃ fe₂ {X = ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y} {Y = λ x'. ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x} (λ x' x''. ◌＝◌ {𝓤} {X = X} x y) (λ l m. extensionally-ordered-types-are-sets {𝓤, 𝓥} {X = X} -<- fe₁ fe₄ isp e x y) (e x y) (e' x y)))
+extensionality-is-prop {X = X} -<- fe₀ fe₁ fe₂ fe₃ fe₄ isp e' e'' = dfunext {𝓤, 𝓤 ⊔ 𝓥} fe₀ X (λ x. (y : X) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x → ◌＝◌ {𝓤} {X = X} x y) e' e'' (λ x. dfunext {𝓤, 𝓤 ⊔ 𝓥} fe₀ X (λ x'. ◌≼◌ {𝓤, 𝓥} {X = X} -<- x x' → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x' x → ◌＝◌ {𝓤} {X = X} x x') (e' x) (e'' x) (λ y. Π₂-is-prop {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤} fe₃ fe₂ {X = ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y} {Y = λ x'. ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x} (λ x' x''. ◌＝◌ {𝓤} {X = X} x y) (λ l m. extensionally-ordered-types-are-sets {𝓤, 𝓥} {X = X} -<- fe₁ fe₄ isp e' x y) (e' x y) (e'' x y)))
 
 -- @generated prev-behaviour
 abbrev pub prev-behaviour {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (a' : is-accessible {𝓤, 𝓥} {X = X} -<- x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = is-accessible {𝓤, 𝓥} {X = X} -<- x} (acc {x = x} (prev {𝓤, 𝓥} {X = X} -<- {x = x} a')) a'
@@ -193,11 +199,11 @@ is-trichotomous-element {X = X} -<- x = (y : X) → in-trichotomy {𝓤, 𝓥} {
 abbrev pub is-trichotomous-order {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
 is-trichotomous-order {X = X} -<- = (x : X) → is-trichotomous-element {𝓤, 𝓥} {X = X} -<- x
 
--- @generated γ₅
-abbrev pub γ₅ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (tra : is-transitive {𝓤, 𝓥} {X = X} -<-) → (tri : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (z : X) → (l : -<- x y) → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- z y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} z y) (-<- y z))) → ◌+◌ {𝓥, 𝓥} (-<- x z) (-<- z y)
-γ₅ {X = X} -<- tra tri x y z l (inl m) = inr m
-γ₅ {X = X} -<- tra tri x _ _ l (inr (inl (refl {x = y}))) = inl l
-γ₅ {X = X} -<- tra tri x y z l (inr (inr m)) = inl (tra x y z l m)
+-- @generated γ₁₀
+abbrev pub γ₁₀ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (tra : is-transitive {𝓤, 𝓥} {X = X} -<-) → (tri : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (z : X) → (l : -<- x y) → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- z y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} z y) (-<- y z))) → ◌+◌ {𝓥, 𝓥} (-<- x z) (-<- z y)
+γ₁₀ {X = X} -<- tra tri x y z l (inl m) = inr m
+γ₁₀ {X = X} -<- tra tri x _ _ l (inr (inl (refl {x = y}))) = inl l
+γ₁₀ {X = X} -<- tra tri x y z l (inr (inr m)) = inl (tra x y z l m)
 
 -- @generated cotransitive
 abbrev pub cotransitive {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -205,7 +211,7 @@ cotransitive {X = X} -<- = (x : X) → (y : X) → (z : X) → -<- x y → ◌+�
 
 -- @generated tricho-gives-cotrans
 abbrev pub tricho-gives-cotrans {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x' : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → cotransitive {𝓤, 𝓥} {X = X} -<-
-tricho-gives-cotrans {X = X} -<- tra tri x y z l = γ₅ {𝓤, 𝓥} {X = X} -<- tra tri x y z l (tri z y)
+tricho-gives-cotrans {X = X} -<- tra tri x y z l = γ₁₀ {𝓤, 𝓥} {X = X} -<- tra tri x y z l (tri z y)
 
 -- @generated transfinite-induction-converse
 abbrev pub transfinite-induction-converse {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-Well-founded {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<-) → is-well-founded {𝓤, 𝓥} {X = X} -<-
@@ -234,178 +240,178 @@ abbrev pub is-decidable-order {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → 
 is-decidable-order {X = X} -<- = (x : X) → (y : X) → is-decidable {𝓥} (-<- x y)
 
 -- @generated T
-abbrev pub T {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (x' : X) → ◌̇ {𝓤 ⊔ 𝓥}
-T {X = X} -<- t e w d' x y = ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
+abbrev pub T {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (x' : X) → ◌̇ {𝓤 ⊔ 𝓥}
+T {X = X} -<- t e' w d' x y = ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
 
 -- @generated f₂
-abbrev pub f₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e w d' a' y) → (ν : ¬◌ {𝓥} (-<- a' b')) → (y : X) → (l : -<- y b') → (x : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- a' y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} a' y) (-<- y a'))) → -<- y a'
-f₂ {X = X} -<- t e w d' a' IH_a b' IH_b ν y l (inl m) = 𝟘-elim {𝓥, 0} {A = -<- y a'} (ν (t a' y b' m l))
-f₂ {X = X} -<- t e w d' a' IH_a b' IH_b ν y l (inr (inl p)) = 𝟘-elim {𝓥, 0} {A = -<- y a'} (ν (transport {𝓤, 𝓥} {X = X} (λ section. -<- section b') {x = y} {y = a'} (◌⁻¹ {𝓤} {X = X} {x = a'} {y = y} p) l))
-f₂ {X = X} -<- t e w d' a' IH_a b' IH_b ν y l (inr (inr m)) = m
+abbrev pub f₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' y) → (ν' : ¬◌ {𝓥} (-<- a' b')) → (y : X) → (l : -<- y b') → (x : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- a' y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} a' y) (-<- y a'))) → -<- y a'
+f₂ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' y l (inl m) = 𝟘-elim {𝓥, 0} {A = -<- y a'} (ν' (t a' y b' m l))
+f₂ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' y l (inr (inl p)) = 𝟘-elim {𝓥, 0} {A = -<- y a'} (ν' (transport {𝓤, 𝓥} {X = X} (λ section. -<- section b') {x = y} {y = a'} (◌⁻¹ {𝓤} {X = X} {x = a'} {y = y} p) l))
+f₂ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' y l (inr (inr m)) = m
 
--- @generated I
-abbrev pub I {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e w d' a' y) → (x : ¬◌ {𝓥} (-<- a' b')) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- b' a'
-I {X = X} -<- t e w d' a' IH_a b' IH_b ν y l = f₂ {𝓤, 𝓥} {X = X} -<- t e w d' a' IH_a b' IH_b ν y l (IH_b y l)
+-- @generated I₁
+abbrev pub I₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' y) → (x : ¬◌ {𝓥} (-<- a' b')) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- b' a'
+I₁ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' y l = f₂ {𝓤, 𝓥} {X = X} -<- t e' w d' a' IH_a b' IH_b ν' y l (IH_b y l)
 
 -- @generated g₁
-abbrev pub g₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e w d' a' y) → (ν : ¬◌ {𝓥} (-<- b' a')) → (x : X) → (l : -<- x a') → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x b') (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x b') (-<- b' x))) → -<- x b'
-g₁ {X = X} -<- t e w d' a' IH_a b' IH_b ν x l (inl m) = m
-g₁ {X = X} -<- t e w d' a' IH_a b' IH_b ν x l (inr (inl p)) = 𝟘-elim {𝓥, 0} {A = -<- x b'} (ν (transport {𝓤, 𝓥} {X = X} (λ section. -<- section a') {x = x} {y = b'} p l))
-g₁ {X = X} -<- t e w d' a' IH_a b' IH_b ν x l (inr (inr m)) = 𝟘-elim {𝓥, 0} {A = -<- x b'} (ν (t b' x a' m l))
+abbrev pub g₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' y) → (ν' : ¬◌ {𝓥} (-<- b' a')) → (x : X) → (l : -<- x a') → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x b') (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x b') (-<- b' x))) → -<- x b'
+g₁ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' x l (inl m) = m
+g₁ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' x l (inr (inl p)) = 𝟘-elim {𝓥, 0} {A = -<- x b'} (ν' (transport {𝓤, 𝓥} {X = X} (λ section. -<- section a') {x = x} {y = b'} p l))
+g₁ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' x l (inr (inr m)) = 𝟘-elim {𝓥, 0} {A = -<- x b'} (ν' (t b' x a' m l))
 
--- @generated II
-abbrev pub II {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e w d' a' y) → (x : ¬◌ {𝓥} (-<- b' a')) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- a' b'
-II {X = X} -<- t e w d' a' IH_a b' IH_b ν x l = g₁ {𝓤, 𝓥} {X = X} -<- t e w d' a' IH_a b' IH_b ν x l (IH_a x l b')
+-- @generated II₁
+abbrev pub II₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' y) → (x : ¬◌ {𝓥} (-<- b' a')) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- a' b'
+II₁ {X = X} -<- t e' w d' a' IH_a b' IH_b ν' x l = g₁ {𝓤, 𝓥} {X = X} -<- t e' w d' a' IH_a b' IH_b ν' x l (IH_a x l b')
 
 -- @generated h₂
-abbrev pub h₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e w d' a' y) → (x : ◌+◌ {𝓥, 𝓥} (-<- a' b') (¬◌ {𝓥} (-<- a' b'))) → (x' : ◌+◌ {𝓥, 𝓥} (-<- b' a') (¬◌ {𝓥} (-<- b' a'))) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- a' b') (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} a' b') (-<- b' a'))
-h₂ {X = X} -<- t e w d' a' IH_a b' IH_b (inl l) x = inl l
-h₂ {X = X} -<- t e w d' a' IH_a b' IH_b (inr α) (inl l) = inr (inr l)
-h₂ {X = X} -<- t e w d' a' IH_a b' IH_b (inr α) (inr β) = inr (inl (e a' b' (II {𝓤, 𝓥} {X = X} -<- t e w d' a' IH_a b' IH_b β) (I {𝓤, 𝓥} {X = X} -<- t e w d' a' IH_a b' IH_b α)))
+abbrev pub h₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' y) → (x : ◌+◌ {𝓥, 𝓥} (-<- a' b') (¬◌ {𝓥} (-<- a' b'))) → (x' : ◌+◌ {𝓥, 𝓥} (-<- b' a') (¬◌ {𝓥} (-<- b' a'))) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- a' b') (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} a' b') (-<- b' a'))
+h₂ {X = X} -<- t e' w d' a' IH_a b' IH_b (inl l) x = inl l
+h₂ {X = X} -<- t e' w d' a' IH_a b' IH_b (inr α) (inl l) = inr (inr l)
+h₂ {X = X} -<- t e' w d' a' IH_a b' IH_b (inr α) (inr β) = inr (inl (e' a' b' (II₁ {𝓤, 𝓥} {X = X} -<- t e' w d' a' IH_a b' IH_b β) (I₁ {𝓤, 𝓥} {X = X} -<- t e' w d' a' IH_a b' IH_b α)))
 
 -- @generated III
-abbrev pub III {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e w d' a' y) → T {𝓤, 𝓥} {X = X} -<- t e w d' a' b'
-III {X = X} -<- t e w d' a' IH_a b' IH_b = h₂ {𝓤, 𝓥} {X = X} -<- t e w d' a' IH_a b' IH_b (d' a' b') (d' b' a')
+abbrev pub III {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → (IH_b : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' y) → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' b'
+III {X = X} -<- t e' w d' a' IH_a b' IH_b = h₂ {𝓤, 𝓥} {X = X} -<- t e' w d' a' IH_a b' IH_b (d' a' b') (d' b' a')
 
 -- @generated ψ₁
-abbrev pub ψ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → (x : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e w d' a' y) → T {𝓤, 𝓥} {X = X} -<- t e w d' a' b'
-ψ₁ {X = X} -<- t e w d' a' IH_a b' IH_b = III {𝓤, 𝓥} {X = X} -<- t e w d' a' IH_a b' IH_b
+abbrev pub ψ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (IH_a : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → (x : (y : X) → -<- y b' → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' y) → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' b'
+ψ₁ {X = X} -<- t e' w d' a' IH_a b' IH_b = III {𝓤, 𝓥} {X = X} -<- t e' w d' a' IH_a b' IH_b
 
--- @generated ϕ₁
-abbrev pub ϕ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (x : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' x b') → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' a' b'
-ϕ₁ {X = X} -<- t e w d' a' IH_a = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (T {𝓤, 𝓥} {X = X} -<- t e w d' a') (ψ₁ {𝓤, 𝓥} {X = X} -<- t e w d' a' IH_a)
+-- @generated ϕ₂
+abbrev pub ϕ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (x : (x : X) → -<- x a' → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' x b') → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' b'
+ϕ₂ {X = X} -<- t e' w d' a' IH_a = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (T {𝓤, 𝓥} {X = X} -<- t e' w d' a') (ψ₁ {𝓤, 𝓥} {X = X} -<- t e' w d' a' IH_a)
 
 -- @generated γ₃
-abbrev pub γ₃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' a' b'
-γ₃ {X = X} -<- t e w d' = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (λ a'. (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e w d' a' b') (ϕ₁ {𝓤, 𝓥} {X = X} -<- t e w d')
+abbrev pub γ₃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (d' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' b'
+γ₃ {X = X} -<- t e' w d' = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (λ a'. (b' : X) → T {𝓤, 𝓥} {X = X} -<- t e' w d' a' b') (ϕ₂ {𝓤, 𝓥} {X = X} -<- t e' w d')
 
 -- @generated trichotomy-from-decidable-order
 abbrev pub trichotomy-from-decidable-order {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (x'' : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (x''' : is-decidable-order {𝓤, 𝓥} {X = X} -<-) → is-trichotomous-order {𝓤, 𝓥} {X = X} -<-
-trichotomy-from-decidable-order {X = X} -<- t e w d' = γ₃ {𝓤, 𝓥} {X = X} -<- t e w d'
+trichotomy-from-decidable-order {X = X} -<- t e' w d' = γ₃ {𝓤, 𝓥} {X = X} -<- t e' w d'
 
 -- @generated trichotomy₃
 abbrev pub trichotomy₃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : excluded-middle {𝓥}) → (x' : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-trichotomous-order {𝓤, 𝓥} {X = X} -<-
 trichotomy₃ {X = X} -<- em r = trichotomy-from-decidable-order {𝓤, 𝓥} {X = X} -<- (r).pr₂.pr₂.pr₂ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₁ (λ x y. em (-<- x y) ((r).pr₁ x y))
 
 -- @generated P₁
-abbrev pub P₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (x' : X) → ◌̇ {𝓤 ⊔ 𝓥}
-P₁ {X = X} -<- fe em p w e t x y = ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
+abbrev pub P₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (x' : X) → ◌̇ {𝓤 ⊔ 𝓥}
+P₁ {X = X} -<- fe em p w e' t x y = ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
 
 -- @generated a
-abbrev pub a {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (pr₁ : X) → (pr₁' : -<- pr₁ x) → (pr₂ : ◌+◌ {𝓥, 𝓤} (-<- y pr₁) (◌＝◌ {𝓤} {X = X} pr₁ y)) → -<- y x
-a {X = X} -<- fe em p w e t x IH_x y IH_y x' l (inl m) = t y x' x m l
-a {X = X} -<- fe em p w e t x IH_x y IH_y x' l (inr p') = transport {𝓤, 𝓥} {X = X} (λ section. -<- section x) {x = x'} {y = y} p' l
+abbrev pub a {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (pr₁ : X) → (pr₁' : -<- pr₁ x) → (pr₂ : ◌+◌ {𝓥, 𝓤} (-<- y pr₁) (◌＝◌ {𝓤} {X = X} pr₁ y)) → -<- y x
+a {X = X} -<- fe em p w e' t x IH_x y IH_y x' l (inl m) = t y x' x m l
+a {X = X} -<- fe em p w e' t x IH_x y IH_y x' l (inr p') = transport {𝓤, 𝓥} {X = X} (λ section. -<- section x) {x = x'} {y = y} p' l
 
 -- @generated A
-abbrev pub A {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → ◌̇ {𝓤 ⊔ (𝓤 ⊔ 𝓥)}
-A {X = X} -<- fe em p w e t x IH_x y IH_y = Sigma {𝓤, 𝓤 ⊔ 𝓥} X (λ x'. ◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x' x) (◌+◌ {𝓥, 𝓤} (-<- y x') (◌＝◌ {𝓤} {X = X} x' y)))
+abbrev pub A {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → ◌̇ {𝓤 ⊔ (𝓤 ⊔ 𝓥)}
+A {X = X} -<- fe em p w e' t x IH_x y IH_y = Sigma {𝓤, 𝓤 ⊔ 𝓥} X (λ x'. ◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x' x) (◌+◌ {𝓥, 𝓤} (-<- y x') (◌＝◌ {𝓤} {X = X} x' y)))
 
 -- @generated b
-abbrev pub b {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
-b {X = X} -<- fe em p w e t x IH_x y IH_y = λ x'. inr (inr (EM-gives-DNE {𝓥} (lower-EM {𝓥, 𝓤} em) (-<- y x) (p y x) (λ x''. x' (λ x'''. x'' (a {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y (x''').pr₁ (x''').pr₂.pr₁ (x''').pr₂.pr₂)))))
+abbrev pub b {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
+b {X = X} -<- fe em p w e' t x IH_x y IH_y = λ x'. inr (inr (EM-gives-DNE {𝓥} (lower-EM {𝓥, 𝓤} em) (-<- y x) (p y x) (λ x''. x' (λ x'''. x'' (a {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y (x''').pr₁ (x''').pr₂.pr₁ (x''').pr₂.pr₂)))))
 
 -- @generated ¬¬A-gives-P
-abbrev pub ¬¬A-gives-P {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y
-¬¬A-gives-P {X = X} -<- fe em p w e t x IH_x y IH_y = b {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y
+abbrev pub ¬¬A-gives-P {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y
+¬¬A-gives-P {X = X} -<- fe em p w e' t x IH_x y IH_y = b {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y
 
 -- @generated a₁
-abbrev pub a₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (pr₁ : X) → (pr₁' : -<- pr₁ y) → (pr₂ : ◌+◌ {𝓥, 𝓤} (-<- x pr₁) (◌＝◌ {𝓤} {X = X} x pr₁)) → -<- x y
-a₁ {X = X} -<- fe em p w e t x IH_x y IH_y y' l (inl m) = t x y' y m l
-a₁ {X = X} -<- fe em p w e t x IH_x y IH_y y' l (inr p') = transport {𝓤, 𝓥} {X = X} (λ section. -<- section y) {x = y'} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y'} p') l
+abbrev pub a₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (pr₁ : X) → (pr₁' : -<- pr₁ y) → (pr₂ : ◌+◌ {𝓥, 𝓤} (-<- x pr₁) (◌＝◌ {𝓤} {X = X} x pr₁)) → -<- x y
+a₁ {X = X} -<- fe em p w e' t x IH_x y IH_y y' l (inl m) = t x y' y m l
+a₁ {X = X} -<- fe em p w e' t x IH_x y IH_y y' l (inr p') = transport {𝓤, 𝓥} {X = X} (λ section. -<- section y) {x = y'} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y'} p') l
 
 -- @generated B
-abbrev pub B {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → ◌̇ {𝓤 ⊔ (𝓤 ⊔ 𝓥)}
-B {X = X} -<- fe em p w e t x IH_x y IH_y = Sigma {𝓤, 𝓤 ⊔ 𝓥} X (λ y'. ◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- y' y) (◌+◌ {𝓥, 𝓤} (-<- x y') (◌＝◌ {𝓤} {X = X} x y')))
+abbrev pub B {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → ◌̇ {𝓤 ⊔ (𝓤 ⊔ 𝓥)}
+B {X = X} -<- fe em p w e' t x IH_x y IH_y = Sigma {𝓤, 𝓤 ⊔ 𝓥} X (λ y'. ◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- y' y) (◌+◌ {𝓥, 𝓤} (-<- x y') (◌＝◌ {𝓤} {X = X} x y')))
 
 -- @generated b₁
-abbrev pub b₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
-b₁ {X = X} -<- fe em p w e t x IH_x y IH_y = λ x'. inl (EM-gives-DNE {𝓥} (lower-EM {𝓥, 𝓤} em) (-<- x y) (p x y) (λ x''. x' (λ x'''. x'' (a₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y (x''').pr₁ (x''').pr₂.pr₁ (x''').pr₂.pr₂))))
+abbrev pub b₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
+b₁ {X = X} -<- fe em p w e' t x IH_x y IH_y = λ x'. inl (EM-gives-DNE {𝓥} (lower-EM {𝓥, 𝓤} em) (-<- x y) (p x y) (λ x''. x' (λ x'''. x'' (a₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y (x''').pr₁ (x''').pr₂.pr₁ (x''').pr₂.pr₂))))
 
 -- @generated ¬¬B-gives-P
-abbrev pub ¬¬B-gives-P {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y
-¬¬B-gives-P {X = X} -<- fe em p w e t x IH_x y IH_y = b₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y
+abbrev pub ¬¬B-gives-P {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (x' : ¬¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y
+¬¬B-gives-P {X = X} -<- fe em p w e' t x IH_x y IH_y = b₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y
 
 -- @generated c₁
-abbrev pub c₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (ν : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (y' : X) → (l : -<- y' y) → (x' : ¬◌ {𝓤 ⊔ 𝓥} (◌+◌ {𝓥, 𝓤} (-<- x y') (◌＝◌ {𝓤} {X = X} x y'))) → (x'' : P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → -<- y' x
-c₁ {X = X} -<- fe em p w e t x IH_x y IH_y ν y' l g' (inl i') = 𝟘-elim {𝓥, 0} {A = -<- y' x} (g' (inl i'))
-c₁ {X = X} -<- fe em p w e t x IH_x y IH_y ν y' l g' (inr (inl ii)) = 𝟘-elim {𝓥, 0} {A = -<- y' x} (g' (inr ii))
-c₁ {X = X} -<- fe em p w e t x IH_x y IH_y ν y' l g' (inr (inr iii)) = iii
+abbrev pub c₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (y' : X) → (l : -<- y' y) → (x' : ¬◌ {𝓤 ⊔ 𝓥} (◌+◌ {𝓥, 𝓤} (-<- x y') (◌＝◌ {𝓤} {X = X} x y'))) → (x'' : P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → -<- y' x
+c₁ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' y' l g' (inl i') = 𝟘-elim {𝓥, 0} {A = -<- y' x} (g' (inl i'))
+c₁ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' y' l g' (inr (inl ii)) = 𝟘-elim {𝓥, 0} {A = -<- y' x} (g' (inr ii))
+c₁ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' y' l g' (inr (inr iii)) = iii
 
 -- @generated d₁
-abbrev pub d₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (ν : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (y' : X) → (l : -<- y' y) → -<- y' x
-d₁ {X = X} -<- fe em p w e t x IH_x y IH_y ν y' l = c₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν y' l (λ f'. ν record { pr₁ = y' ; pr₂ = record { pr₁ = l ; pr₂ = f' } }) (IH_y y' l)
+abbrev pub d₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (y' : X) → (l : -<- y' y) → -<- y' x
+d₁ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' y' l = c₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν' y' l (λ f'. ν' record { pr₁ = y' ; pr₂ = record { pr₁ = l ; pr₂ = f' } }) (IH_y y' l)
 
 -- @generated ¬B-gives-≼
-abbrev pub ¬B-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (x' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x
-¬B-gives-≼ {X = X} -<- fe em p w e t x IH_x y IH_y ν y' l = d₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν y' l
+abbrev pub ¬B-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (x' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x
+¬B-gives-≼ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' y' l = d₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν' y' l
 
 -- @generated c
-abbrev pub c {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (ν : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (x' : X) → (l : -<- x' x) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} (◌+◌ {𝓥, 𝓤} (-<- y x') (◌＝◌ {𝓤} {X = X} x' y))) → (x''' : P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → -<- x' y
-c {X = X} -<- fe em p w e t x IH_x y IH_y ν x' l g' (inl i') = i'
-c {X = X} -<- fe em p w e t x IH_x y IH_y ν x' l g' (inr (inl ii)) = 𝟘-elim {𝓥, 0} {A = -<- x' y} (g' (inr ii))
-c {X = X} -<- fe em p w e t x IH_x y IH_y ν x' l g' (inr (inr iii)) = 𝟘-elim {𝓥, 0} {A = -<- x' y} (g' (inl iii))
+abbrev pub c {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (x' : X) → (l : -<- x' x) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} (◌+◌ {𝓥, 𝓤} (-<- y x') (◌＝◌ {𝓤} {X = X} x' y))) → (x''' : P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → -<- x' y
+c {X = X} -<- fe em p w e' t x IH_x y IH_y ν' x' l g' (inl i') = i'
+c {X = X} -<- fe em p w e' t x IH_x y IH_y ν' x' l g' (inr (inl ii)) = 𝟘-elim {𝓥, 0} {A = -<- x' y} (g' (inr ii))
+c {X = X} -<- fe em p w e' t x IH_x y IH_y ν' x' l g' (inr (inr iii)) = 𝟘-elim {𝓥, 0} {A = -<- x' y} (g' (inl iii))
 
 -- @generated d
-abbrev pub d {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (ν : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (x' : X) → (l : -<- x' x) → -<- x' y
-d {X = X} -<- fe em p w e t x IH_x y IH_y ν x' l = c {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν x' l (λ f'. ν record { pr₁ = x' ; pr₂ = record { pr₁ = l ; pr₂ = f' } }) (IH_x x' l y)
+abbrev pub d {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (x' : X) → (l : -<- x' x) → -<- x' y
+d {X = X} -<- fe em p w e' t x IH_x y IH_y ν' x' l = c {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν' x' l (λ f'. ν' record { pr₁ = x' ; pr₂ = record { pr₁ = l ; pr₂ = f' } }) (IH_x x' l y)
 
 -- @generated ¬A-gives-≼
-abbrev pub ¬A-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (x' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y
-¬A-gives-≼ {X = X} -<- fe em p w e t x IH_x y IH_y ν x' l = d {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν x' l
+abbrev pub ¬A-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (x' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y
+¬A-gives-≼ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' x' l = d {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν' x' l
 
 -- @generated a₂
-abbrev pub a₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (ν : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (x' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → ◌＝◌ {𝓤} {X = X} x y
-a₂ {X = X} -<- fe em p w e t x IH_x y IH_y ν ν' ν'' ν''' = e x y (¬A-gives-≼ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν'') (¬B-gives-≼ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν''')
+abbrev pub a₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (ν'' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (x' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → ◌＝◌ {𝓤} {X = X} x y
+a₂ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' ν'' ν''' ν'''' = e' x y (¬A-gives-≼ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν''') (¬B-gives-≼ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν'''')
 
 -- @generated b₂
-abbrev pub b₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (ν : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
-b₂ {X = X} -<- fe em p w e t x IH_x y IH_y ν ν' = inr (inl (a₂ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν ν' ν ν'))
+abbrev pub b₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (ν' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (ν'' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))
+b₂ {X = X} -<- fe em p w e' t x IH_x y IH_y ν' ν'' = inr (inl (a₂ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν' ν'' ν' ν''))
 
 -- @generated ¬A-and-¬B-give-P
-abbrev pub ¬A-and-¬B-give-P {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → (x' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y
-¬A-and-¬B-give-P {X = X} -<- fe em p w e t x IH_x y IH_y ν ν' = b₂ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν ν'
+abbrev pub ¬A-and-¬B-give-P {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → (x' : ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y
+¬A-and-¬B-give-P {X = X} -<- fe em p w e' t x IH_x y IH_y ν' ν'' = b₂ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν' ν''
 
 -- @generated δ₁
-abbrev pub δ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y
-δ₁ {X = X} -<- fe em p w e t x IH_x y IH_y = let r = ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y) in let r' = ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y) in Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = r'} {Y = ¬◌ {𝓤 ⊔ 𝓥} r'} {A = ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))} (em r' (negations-are-props {𝓤 ⊔ 𝓥} fe (A {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y))) (λ ν. Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = r} {Y = ¬◌ {𝓤 ⊔ 𝓥} r} {A = P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y} (em r (negations-are-props {𝓤 ⊔ 𝓥} fe (B {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y))) (¬A-and-¬B-give-P {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y ν) (¬¬B-gives-P {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)) (¬¬A-gives-P {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y)
+abbrev pub δ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (IH_y : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y
+δ₁ {X = X} -<- fe em p w e' t x IH_x y IH_y = let r = ¬◌ {𝓤 ⊔ 𝓥} (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y) in let r' = ¬◌ {𝓤 ⊔ 𝓥} (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y) in Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = r'} {Y = ¬◌ {𝓤 ⊔ 𝓥} r'} {A = ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))} (em r' (negations-are-props {𝓤 ⊔ 𝓥} fe (A {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y))) (λ ν'. Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = r} {Y = ¬◌ {𝓤 ⊔ 𝓥} r} {A = P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y} (em r (negations-are-props {𝓤 ⊔ 𝓥} fe (B {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y))) (¬A-and-¬B-give-P {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y ν') (¬¬B-gives-P {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)) (¬¬A-gives-P {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y)
 
 -- @generated ψ
-abbrev pub ψ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → (x' : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y') → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y
-ψ {X = X} -<- fe em p w e t x IH_x y IH_y = δ₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x y IH_y
+abbrev pub ψ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (IH_x : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → (x' : (y' : X) → -<- y' y → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y') → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y
+ψ {X = X} -<- fe em p w e' t x IH_x y IH_y = δ₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x y IH_y
 
 -- @generated ϕ
-abbrev pub ϕ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (x' : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x' y) → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y
-ϕ {X = X} -<- fe em p w e t x IH_x = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x) (ψ {𝓤, 𝓥} {X = X} -<- fe em p w e t x IH_x)
+abbrev pub ϕ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (x' : (x' : X) → -<- x' x → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x' y) → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y
+ϕ {X = X} -<- fe em p w e' t x IH_x = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x) (ψ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x IH_x)
 
 -- @generated γ₂
-abbrev pub γ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y
-γ₂ {X = X} -<- fe em p w e t = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (λ x. (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e t x y) (ϕ {𝓤, 𝓥} {X = X} -<- fe em p w e t)
+abbrev pub γ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y
+γ₂ {X = X} -<- fe em p w e' t = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (λ x. (y : X) → P₁ {𝓤, 𝓥} {X = X} -<- fe em p w e' t x y) (ϕ {𝓤, 𝓥} {X = X} -<- fe em p w e' t)
 
 -- @generated trichotomy
 abbrev pub trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : funext {𝓤 ⊔ 𝓥, 0}) → (x' : excluded-middle {𝓤 ⊔ 𝓥}) → (x'' : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-trichotomous-order {𝓤, 𝓥} {X = X} -<-
 trichotomy {X = X} -<- fe em r = γ₂ {𝓤, 𝓥} {X = X} -<- fe em (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂
 
--- @generated γ₄
-abbrev pub γ₄ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓥} (◌≼◌ {𝓤, 𝓥} {X = X} -<- x y) (-<- y x)
-γ₄ {X = X} -<- fe em p w e t x y (inl l) = inl (λ u m. t u x y m l)
-γ₄ {X = X} -<- fe em p w e t x y (inr (inl e')) = inl (transport {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌≼◌ {𝓤, 𝓥} {X = X} -<- x) {x = x} {y = y} e' (λ u l. l))
-γ₄ {X = X} -<- fe em p w e t x y (inr (inr m)) = inr m
+-- @generated γ₆
+abbrev pub γ₆ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓥} (◌≼◌ {𝓤, 𝓥} {X = X} -<- x y) (-<- y x)
+γ₆ {X = X} -<- fe em p w e' t x y (inl l) = inl (λ u m. t u x y m l)
+γ₆ {X = X} -<- fe em p w e' t x y (inr (inl e'')) = inl (transport {𝓤, 𝓤 ⊔ 𝓥} {X = X} (◌≼◌ {𝓤, 𝓥} {X = X} -<- x) {x = x} {y = y} e'' (λ u l. l))
+γ₆ {X = X} -<- fe em p w e' t x y (inr (inr m)) = inr m
 
 -- @generated ≼-or->
 abbrev pub ≼-or-> {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : funext {𝓤 ⊔ 𝓥, 0}) → (x' : excluded-middle {𝓥}) → (x'' : is-well-order {𝓤, 𝓥} {X = X} -<-) → (x''' : X) → (y : X) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓥} (◌≼◌ {𝓤, 𝓥} {X = X} -<- x''' y) (-<- y x''')
-≼-or-> {X = X} -<- fe em r x y = γ₄ {𝓤, 𝓥} {X = X} -<- fe em (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ x y (trichotomy₃ {𝓤, 𝓥} {X = X} -<- em record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } } } x y)
+≼-or-> {X = X} -<- fe em r x y = γ₆ {𝓤, 𝓥} {X = X} -<- fe em (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ x y (trichotomy₃ {𝓤, 𝓥} {X = X} -<- em record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } } } x y)
 
 -- @generated k
-abbrev pub k {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (s : (x : X) → A' x → is-nonempty {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))) → (x : X) → (a₀ : A' x) → (x' : X) → (σ : (y : X) → -<- y x' → is-accessible {𝓤, 𝓥} {X = X} -<- y) → (ν : A' x') → (rec : (y : X) → -<- y x' → A' y → 𝟘 {0}) → ¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x') (A' y)))
-k {X = X} -<- w A' s x a₀ x' σ ν rec r = rec (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂
+abbrev pub k {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (s : (x : X) → A' x → is-nonempty {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))) → (x : X) → (a₀ : A' x) → (x' : X) → (σ : (y : X) → -<- y x' → is-accessible {𝓤, 𝓥} {X = X} -<- y) → (ν' : A' x') → (rec : (y : X) → -<- y x' → A' y → 𝟘 {0}) → ¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x') (A' y)))
+k {X = X} -<- w A' s x a₀ x' σ ν' rec r = rec (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂
 
 -- @generated δ
-abbrev pub δ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (s : (x : X) → A' x → is-nonempty {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))) → (x : X) → (a₀ : A' x) → (x' : X) → (σ : (y : X) → -<- y x' → is-accessible {𝓤, 𝓥} {X = X} -<- y) → (ν : A' x') → (rec : (y : X) → -<- y x' → A' y → 𝟘 {0}) → 𝟘 {0}
-δ {X = X} -<- w A' s x a₀ x' σ ν rec = s x' ν (k {𝓤, 𝓥, 𝓦} {X = X} -<- w A' s x a₀ x' σ ν rec)
+abbrev pub δ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (s : (x : X) → A' x → is-nonempty {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))) → (x : X) → (a₀ : A' x) → (x' : X) → (σ : (y : X) → -<- y x' → is-accessible {𝓤, 𝓥} {X = X} -<- y) → (ν' : A' x') → (rec : (y : X) → -<- y x' → A' y → 𝟘 {0}) → 𝟘 {0}
+δ {X = X} -<- w A' s x a₀ x' σ ν' rec = s x' ν' (k {𝓤, 𝓥, 𝓦} {X = X} -<- w A' s x a₀ x' σ ν' rec)
 
 -- @generated g
 abbrev pub g {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (s : (x : X) → A' x → is-nonempty {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))) → (x : X) → (a₀ : A' x) → (x' : X) → (x'' : is-accessible {𝓤, 𝓥} {X = X} -<- x') → ¬◌ {𝓦} (A' x')
-g {X = X} -<- w A' s x a₀ x' (acc σ) = λ ν. δ {𝓤, 𝓥, 𝓦} {X = X} -<- w A' s x a₀ x' σ ν (λ y l a'. g {𝓤, 𝓥, 𝓦} {X = X} -<- w A' s x a₀ y (σ y l) a')
+g {X = X} -<- w A' s x a₀ x' (acc σ) = λ ν'. δ {𝓤, 𝓥, 𝓦} {X = X} -<- w A' s x a₀ x' σ ν' (λ y l a'. g {𝓤, 𝓥, 𝓦} {X = X} -<- w A' s x a₀ y (σ y l) a')
 
 -- @generated f
 abbrev pub f {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (s : (x : X) → A' x → is-nonempty {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))) → (x : X) → (a₀ : A' x) → (x' : (x' : X) → A' x' → ¬¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x') (A' y)))) → (x'' : X) → ¬◌ {𝓦} (A' x'')
@@ -438,4 +444,351 @@ abbrev pub ◌≺₂◌ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → 
 -- @generated 𝟚-order-separated
 abbrev pub 𝟚-order-separated {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
 𝟚-order-separated {X = X} -<- = (x : X) → (y : X) → -<- x y → ◌≺₂◌ {𝓤, 𝓥} {X = X} -<- x y
+
+-- @generated em-gives-cotrans
+abbrev pub em-gives-cotrans {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : FunExt {𝓤 ⊔ 𝓥, 0}) → (x : EM {𝓤 ⊔ 𝓥}) → (x' : is-well-order {𝓤, 𝓥} {X = X} -<-) → cotransitive {𝓤, 𝓥} {X = X} -<-
+em-gives-cotrans {X = X} -<- fe em r = tricho-gives-cotrans {𝓤, 𝓥} {X = X} -<- (r).pr₂.pr₂.pr₂ (trichotomy {𝓤, 𝓥} {X = X} -<- fe em record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } } })
+
+-- @generated e
+abbrev pub e {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (P' : X → ◌̇ {𝓦}) → (f' : (x : X) → ((y : X) → -<- y x → P' y) → P' x) → (x : X) → (y : X) → (l : -<- y x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = is-accessible {𝓤, 𝓥} {X = X} -<- y} (prev _ (w x) y l) (w y)
+e {X = X} -<- fe₀ fe₁ w P' f' x y l = accessibility-is-prop {𝓤, 𝓥} {X = X} -<- fe₀ fe₁ y (prev _ (w x) y l) (w y)
+
+-- @generated II
+abbrev pub II {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (fe₂ : FunExt {𝓤, 𝓥 ⊔ 𝓦}) → (fe₃ : FunExt {𝓥, 𝓦}) → (P' : X → ◌̇ {𝓦}) → (f' : (x : X) → ((y : X) → -<- y x → P' y) → P' x) → (x : X) → ◌＝◌ {𝓦} {X = P' x} (f' x (λ y x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev _ (w x) y x'))) (f' x (λ y x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (w y)))
+II {X = X} -<- fe₀ fe₁ w fe₂ fe₃ P' f' x = ap {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} {X = (y : X) → -<- y x → P' y} {Y = P' x} (f' x) {x = λ y x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev _ (w x) y x')} {x' = λ y x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (w y)} (dfunext {𝓤, 𝓥 ⊔ 𝓦} fe₂ X (λ x'. -<- x' x → P' x') (λ y x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev _ (w x) y x')) (λ y x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (w y)) (λ y. dfunext {𝓥, 𝓦} fe₃ (-<- y x) (λ x'. P' y) (λ x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev _ (w x) y x')) (λ x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (w y)) (λ l. ap {𝓤 ⊔ 𝓥, 𝓦} {X = is-accessible {𝓤, 𝓥} {X = X} -<- y} {Y = P' y} (transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y) {x = prev _ (w x) y l} {x' = w y} (e {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ fe₁ w P' f' x y l))))
+
+-- @generated transfinite-induction'-behaviour
+abbrev pub transfinite-induction'-behaviour {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (P' : X → ◌̇ {𝓦}) → (f' : (x : X) → ((y : X) → -<- y x → P' y) → P' x) → (x : X) → (a' : is-accessible {𝓤, 𝓥} {X = X} -<- x) → ◌＝◌ {𝓦} {X = P' x} (transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' x a') (f' x (λ y l. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev {𝓤, 𝓥} {X = X} -<- {x = x} a' y l)))
+transfinite-induction'-behaviour {X = X} -<- P' f' x (acc σ) = refl {x = transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' x (acc {x = x} σ)}
+
+-- @generated I
+abbrev pub I {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (P' : X → ◌̇ {𝓦}) → (f' : (x : X) → ((y : X) → -<- y x → P' y) → P' x) → (x : X) → ◌＝◌ {𝓦} {X = P' x} (transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' x (w x)) (f' x (λ y l. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev _ (w x) y l)))
+I {X = X} -<- w P' f' x = transfinite-induction'-behaviour {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' x (w x)
+
+-- @generated transfinite-induction-behaviour
+abbrev pub transfinite-induction-behaviour {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (fe₂ : FunExt {𝓤, 𝓥 ⊔ 𝓦}) → (fe₃ : FunExt {𝓥, 𝓦}) → (P' : X → ◌̇ {𝓦}) → (f' : (x : X) → ((y : X) → -<- y x → P' y) → P' x) → (x : X) → ◌＝◌ {𝓦} {X = P' x} (transfinite-induction {𝓤, 𝓥, 𝓦} {X = X} -<- w P' f' x) (f' x (λ y l. transfinite-induction {𝓤, 𝓥, 𝓦} {X = X} -<- w P' f' y))
+transfinite-induction-behaviour {X = X} -<- fe₀ fe₁ w fe₂ fe₃ P' f' x = let r = f' x (λ y l. transfinite-induction {𝓤, 𝓥, 𝓦} {X = X} -<- w P' f' y) in ◌＝⟨◌⟩◌ {𝓦} {X = P' x} (transfinite-induction {𝓤, 𝓥, 𝓦} {X = X} -<- w P' f' x) {y = f' x (λ y l. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev _ (w x) y l))} {z = r} (I {𝓤, 𝓥, 𝓦} {X = X} -<- w P' f' x) (◌＝⟨◌⟩◌ {𝓦} {X = P' x} (f' x (λ y l. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (prev _ (w x) y l))) {y = f' x (λ y x'. transfinite-induction' {𝓤, 𝓥, 𝓦} {X = X} -<- P' f' y (w y))} {z = r} (II {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ fe₁ w fe₂ fe₃ P' f' x) (refl {x = r}))
+
+-- @generated is-bot
+abbrev pub is-bot {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → ◌̇ {𝓤 ⊔ 𝓥}
+is-bot {X = X} -<- x = (y : X) → ¬◌ {𝓥} (-<- y x)
+
+-- @generated is-irreflexive'
+abbrev pub is-irreflexive' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+is-irreflexive' {X = X} -<- = (x : X) → (y : X) → ◌＝◌ {𝓤} {X = X} x y → ¬◌ {𝓥} (-<- x y)
+
+-- @generated is-irreflexive'-if-irreflexive
+abbrev pub is-irreflexive'-if-irreflexive {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-irreflexive {𝓤, 𝓥} {X = X} -<-) → is-irreflexive' {𝓤, 𝓥} {X = X} -<-
+is-irreflexive'-if-irreflexive {X = X} -<- ir x _ refl = ir x
+
+-- @generated is-extensional'
+abbrev pub is-extensional' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+is-extensional' {X = X} -<- = (x : X) → (y : X) → ((u : X) → ◌↔◌ {𝓥, 𝓥} (-<- u x) (-<- u y)) → ◌＝◌ {𝓤} {X = X} x y
+
+-- @generated extensional-gives-extensional'
+abbrev pub extensional-gives-extensional' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-extensional {𝓤, 𝓥} {X = X} -<-) → is-extensional' {𝓤, 𝓥} {X = X} -<-
+extensional-gives-extensional' {X = X} -<- e' x y f' = e' x y (λ u. (f' u).pr₁) (λ u. (f' u).pr₂)
+
+-- @generated ◌≧◌
+abbrev pub ◌≧◌ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → ◌̇ {𝓤 ⊔ 𝓥}
+◌≧◌ {X = X} -<- x y = ◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x)
+
+-- @generated ≧->-transitive
+abbrev pub ≧->-transitive {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x' : is-well-order {𝓤, 𝓥} {X = X} -<-) → {x : X} → {y : X} → {z : X} → (x'' : ◌≧◌ {𝓤, 𝓥} {X = X} -<- x y) → (x''' : -<- z y) → -<- z x
+≧->-transitive {X = X} -<- wo {x = x} {z = z} (inl refl) y_gt_z = y_gt_z
+≧->-transitive {X = X} -<- r {x = x} {y = y} {z = z} (inr x_gt_y) y_gt_z = (r).pr₂.pr₂.pr₂ z y x y_gt_z x_gt_y
+
+-- @generated ≧-is-prop
+abbrev pub ≧-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓥, 𝓥}) → (wo : is-well-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → is-prop {𝓤 ⊔ 𝓥} (◌≧◌ {𝓤, 𝓥} {X = X} -<- x y)
+≧-is-prop {X = X} -<- fe₀ fe₁ wo x y = sum-of-contradictory-props {𝓤, 𝓥, 0} {P = ◌＝◌ {𝓤} {X = X} x y} {Q = -<- y x} (well-ordered-types-are-sets {𝓤, 𝓥} {X = X} -<- fe₀ fe₁ wo x y) (prop-valuedness {𝓤, 𝓥} {X = X} -<- wo y x) (λ x_equals_y x_gt_y. irreflexive {𝓤, 𝓥} {X = X} -<- x (well-foundedness {𝓤, 𝓥} {X = X} -<- wo x) (transport {𝓤, 𝓥} {X = X} (λ section. -<- section x) {x = y} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} x_equals_y) x_gt_y))
+
+-- @generated in-trichotomy-is-prop
+abbrev pub in-trichotomy-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓥, 𝓥}) → (wo : is-well-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → is-prop {𝓤 ⊔ 𝓥} (in-trichotomy {𝓤, 𝓥} {X = X} -<- x y)
+in-trichotomy-is-prop {X = X} -<- fe₀ fe₁ wo x y = sum-of-contradictory-props {𝓥, 𝓤 ⊔ 𝓥, 0} {P = -<- x y} {Q = ◌≧◌ {𝓤, 𝓥} {X = X} -<- x y} (prop-valuedness {𝓤, 𝓥} {X = X} -<- wo x y) (≧-is-prop {𝓤, 𝓥} {X = X} -<- fe₀ fe₁ wo x y) (λ x_lt_y x_geq_y. irreflexive {𝓤, 𝓥} {X = X} -<- x (well-foundedness {𝓤, 𝓥} {X = X} -<- wo x) (≧->-transitive {𝓤, 𝓥} {X = X} -<- wo {x = x} {y = y} {z = x} x_geq_y x_lt_y))
+
+-- @generated ◌>◌
+abbrev pub ◌>◌ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → ◌̇ {𝓥}
+◌>◌ {X = X} -<- x y = -<- y x
+
+-- @generated ◌≦◌
+abbrev pub ◌≦◌ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → ◌̇ {𝓤 ⊔ 𝓥}
+◌≦◌ {X = X} -<- x y = ◌+◌ {𝓥, 𝓤} (-<- x y) (◌＝◌ {𝓤} {X = X} y x)
+
+-- @generated <-gives-≼
+abbrev pub <-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x' : is-transitive {𝓤, 𝓥} {X = X} -<-) → {x : X} → {y : X} → (x'' : -<- x y) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y
+<-gives-≼ {X = X} -<- t {x = x} {y = y} l u m = t u x y m l
+
+-- @generated <-implies-in-trichotomy
+abbrev pub <-implies-in-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → {x : X} → {y : X} → (x' : -<- y x) → in-trichotomy {𝓤, 𝓥} {X = X} -<- x y
+<-implies-in-trichotomy {X = X} -<- {x = x} {y = y} = λ x'. inr (inr x')
+
+-- @generated >-implies-in-trichotomy
+abbrev pub >-implies-in-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → {x : X} → {y : X} → (x' : -<- x y) → in-trichotomy {𝓤, 𝓥} {X = X} -<- x y
+>-implies-in-trichotomy {X = X} -<- {x = x} {y = y} = inl
+
+-- @generated >-≧-transitive
+abbrev pub >-≧-transitive {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x' : is-well-order {𝓤, 𝓥} {X = X} -<-) → {x : X} → {y : X} → {z : X} → (x'' : -<- y x) → (x''' : ◌≧◌ {𝓤, 𝓥} {X = X} -<- y z) → -<- z x
+>-≧-transitive {X = X} -<- wo {x = x} {y = y} x_gt_y (inl refl) = x_gt_y
+>-≧-transitive {X = X} -<- r {x = x} {y = y} {z = z} x_gt_y (inr y_gt_z) = (r).pr₂.pr₂.pr₂ z y x y_gt_z x_gt_y
+
+-- @generated being-trichotomous-element-is-prop
+abbrev pub being-trichotomous-element-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → (fe₂ : FunExt {𝓥, 𝓥}) → (wo : is-well-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → is-prop {𝓤 ⊔ 𝓥} (is-trichotomous-element {𝓤, 𝓥} {X = X} -<- x)
+being-trichotomous-element-is-prop {X = X} -<- fe₀ fe₁ fe₂ wo x = Π-is-prop {𝓤, 𝓤 ⊔ 𝓥} fe₀ {X = X} (in-trichotomy {𝓤, 𝓥} {X = X} -<- x) (in-trichotomy-is-prop {𝓤, 𝓥} {X = X} -<- fe₁ fe₂ wo x)
+
+-- @generated being-well-founded₂-is-prop
+abbrev pub being-well-founded₂-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → is-prop {𝓤 ⊔ 𝓥} (is-well-founded₂ {𝓤, 𝓥} {X = X} -<-)
+being-well-founded₂-is-prop {X = X} -<- fe₀ fe₁ fe₂ = Π₃-is-prop {𝓤, 𝓤 ⊔ 𝓥, 𝓤, 0} fe₁ fe₂ fe₀ {X = X → 𝟚} {Y = λ x. (x' : X) → ((y : X) → -<- y x' → ◌＝◌ {0} {X = 𝟚} (x y) ₁) → ◌＝◌ {0} {X = 𝟚} (x x') ₁} {Z = λ x x'. X} (λ x y x'. ◌＝◌ {0} {X = 𝟚} (x x') ₁) (λ p s x. 𝟚-is-set (p x) ₁)
+
+-- @generated being-well-order₂-is-prop
+abbrev pub being-well-order₂-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : FunExt {𝓥, 𝓥}) → (x : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → is-prop {𝓤 ⊔ 𝓥} (is-well-order₂ {𝓤, 𝓥} {X = X} -<-)
+being-well-order₂-is-prop {X = X} -<- fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ isp = ×₄-is-prop {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((x : X) → (y : X) → is-prop {𝓥} (-<- x y)) (is-well-founded₂ {𝓤, 𝓥} {X = X} -<-) (is-extensional {𝓤, 𝓥} {X = X} -<-) (is-transitive {𝓤, 𝓥} {X = X} -<-) (Π₂-is-prop {𝓤, 𝓤, 𝓥} fe₁ fe₂ {X = X} {Y = λ x. X} (λ x x'. is-prop {𝓥} (-<- x x')) (λ x y. being-prop-is-prop {𝓥} (-<- x y) fe₅)) (being-well-founded₂-is-prop {𝓤, 𝓥} {X = X} -<- fe₀ fe₁ fe₃) (extensionality-is-prop {𝓤, 𝓥} {X = X} -<- fe₁ fe₂ fe₃ fe₄ fe₅ isp) (transitivity-is-prop {𝓤, 𝓥} {X = X} -<- fe₁ fe₂ fe₅ isp)
+
+-- @generated γ₉
+abbrev pub γ₉ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (c' : cotransitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (n : ◌≾◌ {𝓤, 𝓥} {X = X} -<- x y) → (u : X) → (l : -<- u x) → (x' : ◌+◌ {𝓥, 𝓥} (-<- u y) (-<- y x)) → -<- u y
+γ₉ {X = X} -<- c' x y n u l (inl l') = l'
+γ₉ {X = X} -<- c' x y n u l (inr l') = 𝟘-elim {𝓥, 0} {A = -<- u y} (n l')
+
+-- @generated cotransitive-≾-gives-≼
+abbrev pub cotransitive-≾-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : cotransitive {𝓤, 𝓥} {X = X} -<-) → (x' : X) → (y : X) → (x'' : ◌≾◌ {𝓤, 𝓥} {X = X} -<- x' y) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x' y
+cotransitive-≾-gives-≼ {X = X} -<- c' x y n u l = γ₉ {𝓤, 𝓥} {X = X} -<- c' x y n u l (c' u x y l)
+
+-- @generated f₃
+abbrev pub f₃ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (τ' : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))) → ◌+◌ {𝓥, 𝓥} (-<- x y) (¬◌ {𝓥} (-<- x y))
+f₃ {X = X} -<- t w τ' x y (inl l) = inl l
+f₃ {X = X} -<- t w τ' x y (inr (inl p)) = inr (λ m. irreflexive {𝓤, 𝓥} {X = X} -<- x (w x) (transport {𝓤, 𝓥} {X = X} (-<- x) {x = y} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p) m))
+f₃ {X = X} -<- t w τ' x y (inr (inr l)) = inr (λ m. irreflexive {𝓤, 𝓥} {X = X} -<- x (w x) (t x y x m l))
+
+-- @generated γ₄
+abbrev pub γ₄ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (τ' : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → is-decidable {𝓥} (-<- x y)
+γ₄ {X = X} -<- t w τ' x y = f₃ {𝓤, 𝓥} {X = X} -<- t w τ' x y (τ' x y)
+
+-- @generated decidable-order-from-trichotomy
+abbrev pub decidable-order-from-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x' : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (x'' : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → is-decidable-order {𝓤, 𝓥} {X = X} -<-
+decidable-order-from-trichotomy {X = X} -<- t w τ' = γ₄ {𝓤, 𝓥} {X = X} -<- t w τ'
+
+-- @generated decidable-order-iff-trichotomy
+abbrev pub decidable-order-iff-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → ◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) (is-decidable-order {𝓤, 𝓥} {X = X} -<-)
+decidable-order-iff-trichotomy {X = X} -<- r = record { pr₁ = decidable-order-from-trichotomy {𝓤, 𝓥} {X = X} -<- (r).pr₂.pr₂.pr₂ (r).pr₂.pr₁ ; pr₂ = trichotomy-from-decidable-order {𝓤, 𝓥} {X = X} -<- (r).pr₂.pr₂.pr₂ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₁ }
+
+-- @generated extensional'-gives-extensional
+abbrev pub extensional'-gives-extensional {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-extensional' {𝓤, 𝓥} {X = X} -<-) → is-extensional {𝓤, 𝓥} {X = X} -<-
+extensional'-gives-extensional {X = X} -<- e' x y g' h' = e' x y (λ u. record { pr₁ = g' u ; pr₂ = h' u })
+
+-- @generated in-trichotomy-not->-implies-≦
+abbrev pub in-trichotomy-not->-implies-≦ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : in-trichotomy {𝓤, 𝓥} {X = X} -<- x y) → (x'' : ¬◌ {𝓥} (-<- y x)) → ◌≦◌ {𝓤, 𝓥} {X = X} -<- x y
+in-trichotomy-not->-implies-≦ {X = X} -<- x y (inl x_lt_y) y_not_lt_x = inl x_lt_y
+in-trichotomy-not->-implies-≦ {X = X} -<- x y (inr (inl x_equals_y)) y_not_lt_x = inr (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} x_equals_y)
+in-trichotomy-not->-implies-≦ {X = X} -<- x y (inr (inr y_lt_x)) y_not_lt_x = 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = ◌≦◌ {𝓤, 𝓥} {X = X} -<- x y} (y_not_lt_x y_lt_x)
+
+-- @generated in-trichotomy-symm
+abbrev pub in-trichotomy-symm {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : in-trichotomy {𝓤, 𝓥} {X = X} -<- x y) → in-trichotomy {𝓤, 𝓥} {X = X} -<- y x
+in-trichotomy-symm {X = X} -<- x y (inl x_lt_y) = inr (inr x_lt_y)
+in-trichotomy-symm {X = X} -<- x y (inr (inl x_equiv_y)) = inr (inl (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} x_equiv_y))
+in-trichotomy-symm {X = X} -<- x y (inr (inr y_lt_x)) = inl y_lt_x
+
+-- @generated ≦-implies-≧
+abbrev pub ≦-implies-≧ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : ◌≦◌ {𝓤, 𝓥} {X = X} -<- x y) → ◌≧◌ {𝓤, 𝓥} {X = X} -<- y x
+≦-implies-≧ {X = X} -<- x y x_leq_y = +-commutative {𝓥, 𝓤} {A = -<- x y} {B = ◌＝◌ {𝓤} {X = X} y x} x_leq_y
+
+-- @generated in-trichotomy-not->-implies-≧
+abbrev pub in-trichotomy-not->-implies-≧ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : in-trichotomy {𝓤, 𝓥} {X = X} -<- x y) → (x'' : ¬◌ {𝓥} (-<- x y)) → ◌≧◌ {𝓤, 𝓥} {X = X} -<- x y
+in-trichotomy-not->-implies-≧ {X = X} -<- x y x_in_trichotomy_y y_not_lt_x = ≦-implies-≧ {𝓤, 𝓥} {X = X} -<- y x (in-trichotomy-not->-implies-≦ {𝓤, 𝓥} {X = X} -<- y x (in-trichotomy-symm {𝓤, 𝓥} {X = X} -<- x y x_in_trichotomy_y) y_not_lt_x)
+
+-- @generated induction-hypothesis
+abbrev pub induction-hypothesis {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (P' : X → ◌̇ {𝓦}) → (x : X) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
+induction-hypothesis {X = X} -<- P' x = (y : X) → -<- y x → P' y
+
+-- @generated is-bot'
+abbrev pub is-bot' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → ◌̇ {𝓤 ⊔ 𝓥}
+is-bot' {X = X} -<- x = (y : X) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y
+
+-- @generated ≼-coarser-than-≾
+abbrev pub ≼-coarser-than-≾ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (y : X) → (x : is-accessible {𝓤, 𝓥} {X = X} -<- y) → (x' : X) → (x'' : ◌≼◌ {𝓤, 𝓥} {X = X} -<- x' y) → ◌≾◌ {𝓤, 𝓥} {X = X} -<- x' y
+≼-coarser-than-≾ {X = X} -<- y a' x f' l = ≾-refl {𝓤, 𝓥} {X = X} -<- y a' (f' y l)
+
+-- @generated is-bot'-gives-is-bot
+abbrev pub is-bot'-gives-is-bot {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (x' : X) → (x'' : is-bot' {𝓤, 𝓥} {X = X} -<- x') → is-bot {𝓤, 𝓥} {X = X} -<- x'
+is-bot'-gives-is-bot {X = X} -<- w x i' y = ≼-coarser-than-≾ {𝓤, 𝓥} {X = X} -<- y (w y) x (i' y)
+
+-- @generated is-bot-gives-is-bot'
+abbrev pub is-bot-gives-is-bot' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (x' : is-bot {𝓤, 𝓥} {X = X} -<- x) → is-bot' {𝓤, 𝓥} {X = X} -<- x
+is-bot-gives-is-bot' {X = X} -<- x i' y z l = 𝟘-elim {𝓥, 0} {A = -<- z y} (i' z l)
+
+-- @generated is-top'
+abbrev pub is-top' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → ◌̇ {𝓤 ⊔ 𝓥}
+is-top' {X = X} -<- x = (y : X) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x
+
+-- @generated is-top'-gives-is-top
+abbrev pub is-top'-gives-is-top {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (x' : X) → (x'' : is-top' {𝓤, 𝓥} {X = X} -<- x') → is-top {𝓤, 𝓥} {X = X} -<- x'
+is-top'-gives-is-top {X = X} -<- w x i' y = ≼-coarser-than-≾ {𝓤, 𝓥} {X = X} -<- x (w x) y (i' y)
+
+-- @generated well-founded-Wellfounded₂
+abbrev pub well-founded-Wellfounded₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-founded {𝓤, 𝓥} {X = X} -<-) → is-well-founded₂ {𝓤, 𝓥} {X = X} -<-
+well-founded-Wellfounded₂ {X = X} -<- w p = transfinite-induction {𝓤, 𝓥, 0} {X = X} -<- w (λ x. ◌＝◌ {0} {X = 𝟚} (p x) ₁)
+
+-- @generated is-well-order-gives-is-well-order₂
+abbrev pub is-well-order-gives-is-well-order₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-well-order₂ {𝓤, 𝓥} {X = X} -<-
+is-well-order-gives-is-well-order₂ {X = X} -<- r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = well-founded-Wellfounded₂ {𝓤, 𝓥} {X = X} -<- (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } } }
+
+-- @generated ϕ₃
+abbrev pub ϕ₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (em : Excluded-Middle {𝓦}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → (x : X) → (x' : ¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x → ¬¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y))))) → ◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x) ((y : X) → A' y → ◌≾◌ {𝓤, 𝓥} {X = X} -<- x y)
+ϕ₃ {X = X} -<- em p w e' t A' A_is_prop_valued f' x ψ' = record { pr₁ = EM-gives-DNE {𝓦} em (A' x) (A_is_prop_valued x) (λ ν'. ψ' (λ a' x'. ν' a')) ; pr₂ = λ y a' l. ψ' (λ x' ν'. ν' record { pr₁ = y ; pr₂ = record { pr₁ = l ; pr₂ = a' } }) }
+
+-- @generated h₃
+abbrev pub h₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 0}) → (fe₁ : Fun-Ext {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (em : Excluded-Middle {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → ¬¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} X (λ x. ¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x → ¬¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y))))))
+h₃ {X = X} -<- fe₀ fe₁ em p w e' t A' A_is_prop_valued f' = λ h'. f' (no-minimal-is-empty {𝓤, 𝓥, 𝓦} {X = X} -<- w A' (λ x. EM-gives-DNE {(𝓤 ⊔ 𝓥) ⊔ 𝓦} em (A' x → ¬¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))) (Π₂-is-prop {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 0} fe₁ fe₀ {X = A' x} {Y = λ x'. ¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ y. ◌×'◌ {𝓥, 𝓦} (-<- y x) (A' y)))} (λ x' x''. 𝟘 {0}) (λ x' x''. 𝟘-is-prop {0})) (λ u. h' record { pr₁ = x ; pr₂ = u })))
+
+-- @generated Δ
+abbrev pub Δ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
+Δ {X = X} -<- p w e' t A' A_is_prop_valued f' = Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} X (λ x. ◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x) ((y : X) → A' y → ¬◌ {𝓥} (-<- y x)))
+
+-- @generated ν
+abbrev pub ν {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 0}) → (fe₁ : Fun-Ext {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (em₀ : Excluded-Middle {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (em₁ : Excluded-Middle {𝓦}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → ¬¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Δ {𝓤, 𝓥, 𝓦} {X = X} -<- p w e' t A' A_is_prop_valued f')
+ν {X = X} -<- fe₀ fe₁ em₀ em₁ p w e' t A' A_is_prop_valued f' = λ x. h₃ {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ fe₁ em₀ p w e' t A' A_is_prop_valued f' (λ x'. x record { pr₁ = (x').pr₁ ; pr₂ = ϕ₃ {𝓤, 𝓥, 𝓦} {X = X} -<- em₁ p w e' t A' A_is_prop_valued f' (x').pr₁ (x').pr₂ })
+
+-- @generated τ₁
+abbrev pub τ₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (em : Excluded-Middle {𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → is-trichotomous-order {𝓤, 𝓥} {X = X} -<-
+τ₁ {X = X} -<- em p w e' t A' A_is_prop_valued f' = trichotomy₃ {𝓤, 𝓥} {X = X} -<- em record { pr₁ = p ; pr₂ = record { pr₁ = w ; pr₂ = record { pr₁ = e' ; pr₂ = t } } }
+
+-- @generated k₁
+abbrev pub k₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → (x : X) → (a' : A' x) → (f'' : (y : X) → A' y → ¬◌ {𝓥} (-<- y x)) → (x' : X) → (a'' : A' x') → (f''' : (y : X) → A' y → ¬◌ {𝓥} (-<- y x')) → (x'' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x x') (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x x') (-<- x' x))) → ◌＝◌ {𝓤} {X = X} x x'
+k₁ {X = X} -<- p w e' t A' A_is_prop_valued f' x a' f'' x' a'' f''' (inl l) = 𝟘-elim {𝓤, 0} {A = ◌＝◌ {𝓤} {X = X} x x'} (f''' x a' l)
+k₁ {X = X} -<- p w e' t A' A_is_prop_valued f' x a' f'' x' a'' f''' (inr (inl p')) = p'
+k₁ {X = X} -<- p w e' t A' A_is_prop_valued f' x a' f'' x' a'' f''' (inr (inr l)) = 𝟘-elim {𝓤, 0} {A = ◌＝◌ {𝓤} {X = X} x x'} (f'' x' a'' l)
+
+-- @generated q
+abbrev pub q {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (em : Excluded-Middle {𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → (x : X) → (a' : A' x) → (f'' : (y : X) → A' y → ¬◌ {𝓥} (-<- y x)) → (x' : X) → (a'' : A' x') → (f''' : (y : X) → A' y → ¬◌ {𝓥} (-<- y x')) → ◌＝◌ {𝓤} {X = X} x x'
+q {X = X} -<- em p w e' t A' A_is_prop_valued f' x a' f'' x' a'' f''' = k₁ {𝓤, 𝓥, 𝓦} {X = X} -<- p w e' t A' A_is_prop_valued f' x a' f'' x' a'' f''' (τ₁ {𝓤, 𝓥, 𝓦} {X = X} -<- em p w e' t A' A_is_prop_valued f' x x')
+
+-- @generated i₁
+abbrev pub i₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {𝓥, 0}) → (fe₁ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₂ : Fun-Ext {𝓦, 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → (x : X) → is-prop {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x) ((y : X) → A' y → ◌≾◌ {𝓤, 𝓥} {X = X} -<- x y))
+i₁ {X = X} -<- fe₀ fe₁ fe₂ p w e' t A' A_is_prop_valued f' x = ×-is-prop {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x) ((y : X) → A' y → ◌≾◌ {𝓤, 𝓥} {X = X} -<- x y) (A_is_prop_valued x) (Π₃-is-prop {𝓤, 𝓦, 𝓥, 0} fe₁ fe₂ fe₀ {X = X} {Y = A'} {Z = λ x' x''. -<- x' x} (λ x' y x''. 𝟘 {0}) (λ y a' l. 𝟘-is-prop {0}))
+
+-- @generated Δ-is-prop
+abbrev pub Δ-is-prop {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {𝓥, 0}) → (em : Excluded-Middle {𝓥}) → (fe₁ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₂ : Fun-Ext {𝓦, 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → is-prop {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Δ {𝓤, 𝓥, 𝓦} {X = X} -<- p w e' t A' A_is_prop_valued f')
+Δ-is-prop {X = X} -<- fe₀ em fe₁ fe₂ p w e' t A' A_is_prop_valued f' r r' = to-subtype-＝ {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = X} {A = λ x. ◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x) ((y : X) → A' y → ¬◌ {𝓥} (-<- y x))} {x = (r).pr₁} {y = (r').pr₁} {a = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ }} {b = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ }} (i₁ {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ fe₁ fe₂ p w e' t A' A_is_prop_valued f') (q {𝓤, 𝓥, 𝓦} {X = X} -<- em p w e' t A' A_is_prop_valued f' (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂)
+
+-- @generated δ₂
+abbrev pub δ₂ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {𝓥, 0}) → (em₀ : Excluded-Middle {𝓥}) → (fe₁ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 0}) → (fe₃ : Fun-Ext {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₄ : Fun-Ext {𝓦, 𝓥}) → (em₁ : Excluded-Middle {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (em₂ : Excluded-Middle {𝓦}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → Δ {𝓤, 𝓥, 𝓦} {X = X} -<- p w e' t A' A_is_prop_valued f'
+δ₂ {X = X} -<- fe₀ em₀ fe₁ fe₂ fe₃ fe₄ em₁ em₂ p w e' t A' A_is_prop_valued f' = EM-gives-DNE {(𝓤 ⊔ 𝓥) ⊔ 𝓦} em₁ (Δ {𝓤, 𝓥, 𝓦} {X = X} -<- p w e' t A' A_is_prop_valued f') (Δ-is-prop {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ em₀ fe₁ fe₄ p w e' t A' A_is_prop_valued f') (ν {𝓤, 𝓥, 𝓦} {X = X} -<- fe₂ fe₃ em₁ em₂ p w e' t A' A_is_prop_valued f')
+
+-- @generated γ₇
+abbrev pub γ₇ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → {a : X} → {b : X} → (τ' : (x : X) → in-trichotomy {𝓤, 𝓥} {X = X} -<- x b) → (ν' : ◌≾◌ {𝓤, 𝓥} {X = X} -<- a b) → (x : X) → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x b) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x b) (-<- b x))) → (x'' : -<- x a) → -<- x b
+γ₇ {X = X} -<- t {a = a'} {b = b'} τ' ν' x (inl m) l = m
+γ₇ {X = X} -<- t {a = a'} {b = b'} τ' ν' x (inr (inl p)) l = 𝟘-elim {𝓥, 0} {A = -<- x b'} (ν' (transport {𝓤, 𝓥} {X = X} (λ section. -<- section a') {x = x} {y = b'} p l))
+γ₇ {X = X} -<- t {a = a'} {b = b'} τ' ν' x (inr (inr m)) l = 𝟘-elim {𝓥, 0} {A = -<- x b'} (ν' (t b' x a' m l))
+
+-- @generated ≾-gives-≼-under-trichotomy
+abbrev pub ≾-gives-≼-under-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-transitive {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (b' : X) → (x' : (x' : X) → in-trichotomy {𝓤, 𝓥} {X = X} -<- x' b') → (x'' : ◌≾◌ {𝓤, 𝓥} {X = X} -<- a' b') → ◌≼◌ {𝓤, 𝓥} {X = X} -<- a' b'
+≾-gives-≼-under-trichotomy {X = X} -<- t a' b' τ' ν' x = γ₇ {𝓤, 𝓥} {X = X} -<- t {a = a'} {b = b'} τ' ν' x (τ' x)
+
+-- @generated ≾-gives-≼-under-trichotomy'
+abbrev pub ≾-gives-≼-under-trichotomy' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x' : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → (a' : X) → (b' : X) → (x'' : ◌≾◌ {𝓤, 𝓥} {X = X} -<- a' b') → ◌≼◌ {𝓤, 𝓥} {X = X} -<- a' b'
+≾-gives-≼-under-trichotomy' {X = X} -<- t τ' a' b' = ≾-gives-≼-under-trichotomy {𝓤, 𝓥} {X = X} -<- t a' b' (λ x. τ' x b')
+
+-- @generated γ₈
+abbrev pub γ₈ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (em : Excluded-Middle {𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (A_is_prop_valued : (x : X) → is-prop {𝓦} (A' x)) → (f' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → (x : Δ {𝓤, 𝓥, 𝓦} {X = X} -<- p w e' t A' A_is_prop_valued f') → Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} X (λ x'. ◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x') ((y : X) → A' y → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x' y))
+γ₈ {X = X} -<- em p w e' t A' A_is_prop_valued f' r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = λ y a'. ≾-gives-≼-under-trichotomy' {𝓤, 𝓥} {X = X} -<- t (τ₁ {𝓤, 𝓥, 𝓦} {X = X} -<- em p w e' t A' A_is_prop_valued f') (r).pr₁ y ((r).pr₂.pr₂ y a') } }
+
+-- @generated nonempty-has-minimal'
+abbrev pub nonempty-has-minimal' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {𝓥, 0}) → (em₀ : Excluded-Middle {𝓥}) → (fe₁ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 0}) → (fe₃ : Fun-Ext {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₄ : Fun-Ext {𝓦, 𝓥}) → (em₁ : Excluded-Middle {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (em₂ : Excluded-Middle {𝓦}) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (x' : (x' : X) → is-prop {𝓦} (A' x')) → (x'' : ¬¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X A')) → Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} X (λ x'''. ◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x''') ((y : X) → A' y → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x''' y))
+nonempty-has-minimal' {X = X} -<- fe₀ em₀ fe₁ fe₂ fe₃ fe₄ em₁ em₂ r A' A_is_prop_valued f' = γ₈ {𝓤, 𝓥, 𝓦} {X = X} -<- em₀ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ A' A_is_prop_valued f' (δ₂ {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ em₀ fe₁ fe₂ fe₃ fe₄ em₁ em₂ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ A' A_is_prop_valued f')
+
+-- @generated Exists₁
+abbrev pub Exists₁ {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓥}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥₁}) → (X' : ◌̇ {𝓤₁}) → (Y : X' → ◌̇ {𝓥₁}) → ◌̇ {𝓤₁ ⊔ 𝓥₁}
+Exists₁ X -<- pt = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} pt
+
+-- @generated nonempty-has-minimal
+abbrev pub nonempty-has-minimal {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {𝓥, 0}) → (em₀ : Excluded-Middle {𝓥}) → (fe₁ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 0}) → (fe₃ : Fun-Ext {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₄ : Fun-Ext {𝓦, 𝓥}) → (em₁ : Excluded-Middle {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (em₂ : Excluded-Middle {𝓦}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 0} pt₀) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (x' : (x' : X) → is-prop {𝓦} (A' x')) → (x'' : Exists₁ {𝓤, 𝓥, 𝓤, 𝓦} X -<- pt₀ X A') → Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} X (λ x'''. ◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x''') ((y : X) → A' y → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x''' y))
+nonempty-has-minimal {X = X} -<- fe₀ em₀ fe₁ fe₂ fe₃ fe₄ em₁ em₂ pt₀ pt₁ w A' i' e' = nonempty-has-minimal' {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ em₀ fe₁ fe₂ fe₃ fe₄ em₁ em₂ w A' i' (PropositionalTruncation.inhabited-is-nonempty {𝓤 ⊔ 𝓦} pt₀ pt₁ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} A') e')
+
+-- @generated γ₅
+abbrev pub γ₅ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe : funext {𝓤 ⊔ 𝓥, 0}) → (em : excluded-middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (x' : ◌+◌ {𝓥, 𝓤 ⊔ 𝓥} (-<- x y) (◌+◌ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} x y) (-<- y x))) → (x'' : ¬◌ {𝓥} (-<- x y)) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x
+γ₅ {X = X} -<- fe em p w e' t x y (inl l) ν' = 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x} (ν' l)
+γ₅ {X = X} -<- fe em p w e' t x y (inr (inl e'')) ν' = transport {𝓤, 𝓤 ⊔ 𝓥} {X = X} (λ section. ◌≼◌ {𝓤, 𝓥} {X = X} -<- section x) {x = x} {y = y} e'' (λ u l. l)
+γ₅ {X = X} -<- fe em p w e' t x y (inr (inr m)) ν' = λ u m'. t u y x m' m
+
+-- @generated not-<-gives-≼
+abbrev pub not-<-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : funext {𝓤 ⊔ 𝓥, 0}) → (x' : excluded-middle {𝓤 ⊔ 𝓥}) → (x'' : is-well-order {𝓤, 𝓥} {X = X} -<-) → (x''' : X) → (y : X) → (x'''' : ¬◌ {𝓥} (-<- x''' y)) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x'''
+not-<-gives-≼ {X = X} -<- fe em r x y = γ₅ {𝓤, 𝓥} {X = X} -<- fe em (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ x y (trichotomy {𝓤, 𝓥} {X = X} -<- fe em record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } } } x y)
+
+-- @generated transfinite-recursion
+abbrev pub transfinite-recursion {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-founded {𝓤, 𝓥} {X = X} -<-) → {Y : ◌̇ {𝓦}} → (x' : (x' : X) → ((x'' : X) → -<- x'' x' → Y) → Y) → (x'' : X) → Y
+transfinite-recursion {X = X} -<- w {Y = Y} = transfinite-induction {𝓤, 𝓥, 𝓦} {X = X} -<- w (λ x. Y)
+
+-- @generated transfinite-recursion-behaviour
+abbrev pub transfinite-recursion-behaviour {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (fe₂ : FunExt {𝓤, 𝓥 ⊔ 𝓦}) → (fe₃ : FunExt {𝓥, 𝓦}) → {Y : ◌̇ {𝓦}} → (f' : (x : X) → ((y : X) → -<- y x → Y) → Y) → (x : X) → ◌＝◌ {𝓦} {X = Y} (transfinite-recursion {𝓤, 𝓥, 𝓦} {X = X} -<- w {Y = Y} f' x) (f' x (λ y x'. transfinite-recursion {𝓤, 𝓥, 𝓦} {X = X} -<- w {Y = Y} f' y))
+transfinite-recursion-behaviour {X = X} -<- fe₀ fe₁ w fe₂ fe₃ {Y = Y} = transfinite-induction-behaviour {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ fe₁ w fe₂ fe₃ (λ x. Y)
+
+-- @generated trichotomy-is-prop
+abbrev pub trichotomy-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → (fe₂ : FunExt {𝓥, 𝓥}) → (wo : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-prop {𝓤 ⊔ 𝓥} (is-trichotomous-order {𝓤, 𝓥} {X = X} -<-)
+trichotomy-is-prop {X = X} -<- fe₀ fe₁ fe₂ wo = Π-is-prop {𝓤, 𝓤 ⊔ 𝓥} fe₀ {X = X} (is-trichotomous-element {𝓤, 𝓥} {X = X} -<-) (being-trichotomous-element-is-prop {𝓤, 𝓥} {X = X} -<- fe₀ fe₁ fe₂ wo)
+
+-- @generated X-is-set
+abbrev pub X-is-set {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓥, 𝓥}) → (wo : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-set {𝓤} X
+X-is-set {X = X} -<- fe₀ fe₁ wo x y = well-ordered-types-are-sets {𝓤, 𝓥} {X = X} -<- fe₀ fe₁ wo x y
+
+-- @generated ≦-is-prop
+abbrev pub ≦-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓥, 𝓥}) → (wo : is-well-order {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → is-prop {𝓤 ⊔ 𝓥} (◌≦◌ {𝓤, 𝓥} {X = X} -<- x y)
+≦-is-prop {X = X} -<- fe₀ fe₁ wo x y = sum-of-contradictory-props {𝓥, 𝓤, 0} {P = -<- x y} {Q = ◌＝◌ {𝓤} {X = X} y x} (prop-valuedness {𝓤, 𝓥} {X = X} -<- wo x y) (X-is-set {𝓤, 𝓥} {X = X} -<- fe₀ fe₁ wo y x) (λ x_lt_y x_equals_y. irreflexive {𝓤, 𝓥} {X = X} -<- y (well-foundedness {𝓤, 𝓥} {X = X} -<- wo y) (transport {𝓤, 𝓥} {X = X} (λ section. -<- section y) {x = x} {y = y} (◌⁻¹ {𝓤} {X = X} {x = y} {y = x} x_equals_y) x_lt_y))
+
+-- @generated Exists
+abbrev pub Exists {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓥}) → (f_e : Fun-Ext {𝓤₁ ⊔ 𝓥₁, 0}) → (X' : ◌̇ {𝓤₁}) → (Y : X' → ◌̇ {𝓥₁}) → ◌̇ {𝓤₁ ⊔ 𝓥₁}
+Exists X -<- f_e = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} (fe-and-em-give-propositional-truncations₁ {𝓤₁ ⊔ 𝓥₁} f_e)
+
+-- @generated lem-consequence
+abbrev pub lem-consequence {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (f_e : Fun-Ext {𝓤 ⊔ 𝓥, 0}) → (em : Excluded-Middle {𝓤 ⊔ 𝓥}) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → (u : X) → (v : X) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Exists {𝓤, 𝓥, 𝓤, 𝓥} X -<- f_e X (λ i'. ◌×'◌ {𝓥, 𝓥} (-<- i' u) (¬◌ {𝓥} (-<- i' v)))) (◌≼◌ {𝓤, 𝓥} {X = X} -<- u v)
+lem-consequence {X = X} -<- f_e em r u v = let r' = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v'. MLTT⋅Sigma-Type.Σ {𝓥, 𝓥} {X = -<- v' u} (λ v''. -<- v' v → 𝟘 {0})) in Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = UF⋅ClassicalLogic.Exists {𝓤 ⊔ 𝓥, 𝓥} (fe-and-em-give-propositional-truncations₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓥} f_e) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ i'. -<- i' u)) (λ x. ¬◌ {𝓥} (-<- (x).pr₁ v))} {Y = Pi {𝓤 ⊔ 𝓥, 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ i'. -<- i' u)) (λ patternInTele0. -<- (patternInTele0).pr₁ v)} {A = ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((r' → 𝟘 {0}) → 𝟘 {0}) ((i' : X) → -<- i' u → -<- i' v)} (∃-not+Π {𝓤 ⊔ 𝓥, 𝓥} (fe-and-em-give-propositional-truncations₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓥} f_e) em {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ i'. -<- i' u)} (λ patternInTele0. -<- (patternInTele0).pr₁ v) (λ patternInTele0. (r).pr₁ (patternInTele0).pr₁ v)) (λ witness. inl (PropositionalTruncation.∥∥-induction {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (fe-and-em-give-propositional-truncations₁ {𝓤 ⊔ 𝓥} f_e) (fe-and-em-give-propositional-truncations₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} f_e em) {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ i'. -<- i' u)} (λ x. ¬◌ {𝓥} (-<- (x).pr₁ v))} (λ x. PropositionalTruncation.∃ {𝓤, 𝓥} (fe-and-em-give-propositional-truncations₁ {𝓤 ⊔ 𝓥} f_e) {X = X} (λ v'. MLTT⋅Sigma-Type.Σ {𝓥, 𝓥} {X = -<- v' u} (λ v''. -<- v' v → 𝟘 {0}))) (λ s. PropositionalTruncation.∃-is-prop {𝓤, 𝓥} (fe-and-em-give-propositional-truncations₁ {𝓤 ⊔ 𝓥} f_e) X (λ v'. MLTT⋅Sigma-Type.Σ {𝓥, 𝓥} {X = -<- v' u} (λ v''. -<- v' v → 𝟘 {0}))) (λ patternInTele0. (fe-and-em-give-propositional-truncations₁ {𝓤 ⊔ 𝓥} f_e).∣◌∣ r' record { pr₁ = (patternInTele0).pr₁.pr₁ ; pr₂ = record { pr₁ = (patternInTele0).pr₁.pr₂ ; pr₂ = (patternInTele0).pr₂ } }) witness)) (λ prf. inr (λ i' i_lt_u. prf record { pr₁ = i' ; pr₂ = i_lt_u }))
+
+-- @generated lemma
+abbrev pub lemma {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (f_e₀ : Fun-Ext {𝓤, 𝓥}) → (f_e₁ : Fun-Ext {𝓤 ⊔ 𝓥, 0}) → (f_e₂ : Fun-Ext {𝓥, 𝓥}) → (em : Excluded-Middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (u : X) → (ih : induction-hypothesis {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- (is-trichotomous-element {𝓤, 𝓥} {X = X} -<-) u) → (x : X) → (x' : ◌≼◌ {𝓤, 𝓥} {X = X} -<- x u) → ◌≦◌ {𝓤, 𝓥} {X = X} -<- x u
+lemma {X = X} -<- f_e₀ f_e₁ f_e₂ em p w e' t u ih x x_below_u = Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Exists {𝓤, 𝓥, 𝓤, 𝓥} X -<- f_e₁ X (λ i'. ◌×'◌ {𝓥, 𝓥} (-<- i' u) (¬◌ {𝓥} (-<- i' x)))} {Y = ◌≼◌ {𝓤, 𝓥} {X = X} -<- u x} {A = ◌≦◌ {𝓤, 𝓥} {X = X} -<- x u} (lem-consequence {𝓤, 𝓥} {X = X} -<- f_e₁ em record { pr₁ = p ; pr₂ = record { pr₁ = w ; pr₂ = record { pr₁ = e' ; pr₂ = t } } } u x) (PropositionalTruncation.∥∥-induction {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (fe-and-em-give-propositional-truncations₁ {𝓤 ⊔ 𝓥} f_e₁) (fe-and-em-give-propositional-truncations₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} f_e₁ em) {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ i'. ◌×'◌ {𝓥, 𝓥} (-<- i' u) (¬◌ {𝓥} (-<- i' x)))} (λ x'. ◌≦◌ {𝓤, 𝓥} {X = X} -<- x u) (λ s. ≦-is-prop {𝓤, 𝓥} {X = X} -<- f_e₀ f_e₂ record { pr₁ = p ; pr₂ = record { pr₁ = w ; pr₂ = record { pr₁ = e' ; pr₂ = t } } } x u) (λ patternInTele0. inl (>-≧-transitive {𝓤, 𝓥} {X = X} -<- record { pr₁ = p ; pr₂ = record { pr₁ = w ; pr₂ = record { pr₁ = e' ; pr₂ = t } } } {x = u} {y = (patternInTele0).pr₁} {z = x} (patternInTele0).pr₂.pr₁ (in-trichotomy-not->-implies-≧ {𝓤, 𝓥} {X = X} -<- (patternInTele0).pr₁ x (ih (patternInTele0).pr₁ (patternInTele0).pr₂.pr₁ x) (patternInTele0).pr₂.pr₂)))) (λ u_below_x. inr (◌⁻¹ {𝓤} {X = X} {x = x} {y = u} (e' x u x_below_u u_below_x)))
+
+-- @generated ≦-implies-in-trichotomy
+abbrev pub ≦-implies-in-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : ◌≦◌ {𝓤, 𝓥} {X = X} -<- x y) → in-trichotomy {𝓤, 𝓥} {X = X} -<- x y
+≦-implies-in-trichotomy {X = X} -<- x y = cases {𝓥, 𝓤, 𝓤 ⊔ 𝓥} {X = -<- x y} {Y = ◌＝◌ {𝓤} {X = X} y x} {A = in-trichotomy {𝓤, 𝓥} {X = X} -<- x y} inl (λ x'. inr (inl (◌⁻¹ {𝓤} {X = X} {x = y} {y = x} x')))
+
+-- @generated ϕ₁
+abbrev pub ϕ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (f_e₀ : Fun-Ext {𝓤, 𝓥}) → (f_e₁ : Fun-Ext {𝓤 ⊔ 𝓥, 0}) → (f_e₂ : Fun-Ext {𝓥, 𝓥}) → (em : Excluded-Middle {𝓤 ⊔ 𝓥}) → (p : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (e' : is-extensional {𝓤, 𝓥} {X = X} -<-) → (t : is-transitive {𝓤, 𝓥} {X = X} -<-) → (x : X) → (x' : induction-hypothesis {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- (is-trichotomous-element {𝓤, 𝓥} {X = X} -<-) x) → is-trichotomous-element {𝓤, 𝓥} {X = X} -<- x
+ϕ₁ {X = X} -<- f_e₀ f_e₁ f_e₂ em p w e' t u ih = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- w (in-trichotomy {𝓤, 𝓥} {X = X} -<- u) (λ v innerIH. Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Exists {𝓤, 𝓥, 𝓤, 𝓥} X -<- f_e₁ X (λ i'. ◌×'◌ {𝓥, 𝓥} (-<- i' v) (¬◌ {𝓥} (-<- i' u)))} {Y = ◌≼◌ {𝓤, 𝓥} {X = X} -<- v u} {A = in-trichotomy {𝓤, 𝓥} {X = X} -<- u v} (lem-consequence {𝓤, 𝓥} {X = X} -<- f_e₁ em record { pr₁ = p ; pr₂ = record { pr₁ = w ; pr₂ = record { pr₁ = e' ; pr₂ = t } } } v u) (PropositionalTruncation.∥∥-induction {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (fe-and-em-give-propositional-truncations₁ {𝓤 ⊔ 𝓥} f_e₁) (fe-and-em-give-propositional-truncations₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} f_e₁ em) {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ i'. ◌×'◌ {𝓥, 𝓥} (-<- i' v) (¬◌ {𝓥} (-<- i' u)))} (λ x. in-trichotomy {𝓤, 𝓥} {X = X} -<- u v) (λ s. in-trichotomy-is-prop {𝓤, 𝓥} {X = X} -<- f_e₀ f_e₂ record { pr₁ = p ; pr₂ = record { pr₁ = w ; pr₂ = record { pr₁ = e' ; pr₂ = t } } } u v) (λ patternInTele0. inl (>-≧-transitive {𝓤, 𝓥} {X = X} -<- record { pr₁ = p ; pr₂ = record { pr₁ = w ; pr₂ = record { pr₁ = e' ; pr₂ = t } } } {x = v} {y = (patternInTele0).pr₁} {z = u} (patternInTele0).pr₂.pr₁ (≦-implies-≧ {𝓤, 𝓥} {X = X} -<- u (patternInTele0).pr₁ (in-trichotomy-not->-implies-≦ {𝓤, 𝓥} {X = X} -<- u (patternInTele0).pr₁ (innerIH (patternInTele0).pr₁ (patternInTele0).pr₂.pr₁) (patternInTele0).pr₂.pr₂))))) (λ v_below_u. in-trichotomy-symm {𝓤, 𝓥} {X = X} -<- v u (≦-implies-in-trichotomy {𝓤, 𝓥} {X = X} -<- v u (lemma {𝓤, 𝓥} {X = X} -<- f_e₀ f_e₁ f_e₂ em p w e' t u ih v v_below_u))))
+
+-- @generated trichotomy₂
+abbrev pub trichotomy₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (f_e₀ : Fun-Ext {𝓤, 𝓥}) → (f_e₁ : Fun-Ext {𝓤 ⊔ 𝓥, 0}) → (f_e₂ : Fun-Ext {𝓥, 𝓥}) → (em : Excluded-Middle {𝓤 ⊔ 𝓥}) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-trichotomous-order {𝓤, 𝓥} {X = X} -<-
+trichotomy₂ {X = X} -<- f_e₀ f_e₁ f_e₂ em r = transfinite-induction {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} -<- (r).pr₂.pr₁ (is-trichotomous-element {𝓤, 𝓥} {X = X} -<-) (ϕ₁ {𝓤, 𝓥} {X = X} -<- f_e₀ f_e₁ f_e₂ em (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂)
+
+-- @generated ≧-implies-in-trichotomy
+abbrev pub ≧-implies-in-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : ◌≧◌ {𝓤, 𝓥} {X = X} -<- x y) → in-trichotomy {𝓤, 𝓥} {X = X} -<- x y
+≧-implies-in-trichotomy {X = X} -<- x y = inr
+
+-- @generated ≧-implies-≦
+abbrev pub ≧-implies-≦ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : ◌≧◌ {𝓤, 𝓥} {X = X} -<- x y) → ◌≦◌ {𝓤, 𝓥} {X = X} -<- y x
+≧-implies-≦ {X = X} -<- x y x_geq_y = +-commutative {𝓤, 𝓥} {A = ◌＝◌ {𝓤} {X = X} x y} {B = -<- y x} x_geq_y
+
+-- @generated ≺₂-courser-than-<
+abbrev pub ≺₂-courser-than-< {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → (y : X) → (x' : ◌≺₂◌ {𝓤, 𝓥} {X = X} -<- x y) → -<- x y
+≺₂-courser-than-< {X = X} -<- x y r = ((r).pr₂.pr₂ x y).pr₂ (r).pr₂.pr₁
+
+-- @generated ≼-refl
+abbrev pub ≼-refl {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : X) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x x
+≼-refl {X = X} -<- x u l = l
+
+-- @generated ≼-refl-＝
+abbrev pub ≼-refl-＝ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → {x : X} → {y : X} → (x' : ◌＝◌ {𝓤} {X = X} x y) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x y
+≼-refl-＝ {X = X} -<- {x = x} refl = λ u l. l
+
+-- @generated ≾-is-prop-valued
+abbrev pub ≾-is-prop-valued {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : funext {𝓥, 0}) → (x' : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (x'' : X) → (y : X) → is-prop {𝓥} (◌≾◌ {𝓤, 𝓥} {X = X} -<- x'' y)
+≾-is-prop-valued {X = X} -<- fe p x y = negations-are-props {𝓥} fe (-<- y x)
+
+-- @generated ＝-implies-in-trichotomy
+abbrev pub ＝-implies-in-trichotomy {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → {x : X} → {y : X} → (x' : ◌＝◌ {𝓤} {X = X} x y) → in-trichotomy {𝓤, 𝓥} {X = X} -<- x y
+＝-implies-in-trichotomy {X = X} -<- {x = x} {y = y} = λ x'. inr (inl x')
+
+-- @generated g₂
+abbrev pub g₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (s : 𝟚-order-separated {𝓤, 𝓥} {X = X} -<-) → (x : X) → (y : X) → (z : X) → (l : -<- x y) → (x' : Sigma {𝓤, 𝓤 ⊔ 𝓥} (X → 𝟚) (λ p. ◌×'◌ {0, 𝓤 ⊔ 𝓥} (◌<₂◌ (p x) (p y)) ((u : X) → (v : X) → ◌×'◌ {𝓥, 𝓥} (-<- u v → ◌≤₂◌ (p u) (p v)) (◌<₂◌ (p u) (p v) → -<- u v)))) → ◌+◌ {𝓥, 𝓥} (-<- x z) (-<- z y)
+g₂ {X = X} -<- s x y z l r = Cases {0, 0, 𝓥} {X = ◌＝◌ {0} {X = 𝟚} ((r).pr₁ z) ₀} {Y = ¬◌ {0} (◌＝◌ {0} {X = 𝟚} ((r).pr₁ z) ₀)} {A = ◌+◌ {𝓥, 𝓥} (-<- x z) (-<- z y)} (𝟚-is-discrete ((r).pr₁ z) ₀) (λ t. inr (((r).pr₂.pr₂ z y).pr₂ (Lemma-a＝₀→b<c→a<c- {a = (r).pr₁ z} ((r).pr₁ x) ((r).pr₁ y) t (r).pr₂.pr₁))) (λ t. inl (((r).pr₂.pr₂ x z).pr₂ (Lemma-a<b→c≠₀→a<c- ((r).pr₁ x) ((r).pr₁ y) ((r).pr₁ z) (r).pr₂.pr₁ t)))
+
+-- @generated 𝟚-order-separated-gives-cotransitive
+abbrev pub 𝟚-order-separated-gives-cotransitive {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : 𝟚-order-separated {𝓤, 𝓥} {X = X} -<-) → cotransitive {𝓤, 𝓥} {X = X} -<-
+𝟚-order-separated-gives-cotransitive {X = X} -<- s x y z l = g₂ {𝓤, 𝓥} {X = X} -<- s x y z l (s x y l)
 

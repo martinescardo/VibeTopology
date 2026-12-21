@@ -3,8 +3,9 @@
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
+from VibeTopology.MLTT.Plus-Type use inl, inr
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Ordinals.Notions use acc, is-accessible, is-transitive, is-well-founded, is-well-order
+from VibeTopology.Ordinals.Notions use acc, has-top, is-accessible, is-extensional, is-prop-valued, is-transitive, is-trichotomous-order, is-well-founded, is-well-order
 from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop
 
 -- @generated ◌<◌
@@ -26,4 +27,20 @@ well-order P isp = record { pr₁ = λ x y. 𝟘-is-prop {𝓥} ; pr₂ = record
 -- @generated order
 abbrev pub order {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (isp : is-prop {𝓤} P) → (x : P) → (x' : P) → ◌̇ {𝓥}
 order P isp = λ x y. 𝟘 {𝓥}
+
+-- @generated extensional
+abbrev pub extensional {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (isp : is-prop {𝓤} P) → is-extensional {𝓤, 𝓥} {X = P} (◌<◌ {𝓤, 𝓥} P isp)
+extensional P isp x y f g = isp x y
+
+-- @generated prop-valued
+abbrev pub prop-valued {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (isp : is-prop {𝓤} P) → is-prop-valued {𝓤, 𝓥} {X = P} (◌<◌ {𝓤, 𝓥} P isp)
+prop-valued P isp x y = 𝟘-is-prop {𝓥}
+
+-- @generated topped
+abbrev pub topped {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (isp : is-prop {𝓤} P) → (x : P) → has-top {𝓤, 𝓥} {X = P} (◌<◌ {𝓤, 𝓥} P isp)
+topped P isp p = record { pr₁ = p ; pr₂ = λ q. 𝟘-elim {0, 𝓥} {A = 𝟘 {0}} }
+
+-- @generated trichotomous
+abbrev pub trichotomous {𝓤 𝓥} : (P : ◌̇ {𝓤}) → (isp : is-prop {𝓤} P) → is-trichotomous-order {𝓤, 𝓥} {X = P} (◌<◌ {𝓤, 𝓥} P isp)
+trichotomous P isp x y = inr (inl (isp x y))
 

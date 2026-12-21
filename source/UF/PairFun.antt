@@ -10,7 +10,7 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use fiber
 from VibeTopology.TypeTopology.Density use is-dense
-from VibeTopology.UF.Embeddings use equivs-are-embeddings, is-embedding
+from VibeTopology.UF.Embeddings use equivs-are-embeddings, id-is-embedding, is-embedding, ◌↪◌
 from VibeTopology.UF.Equiv use equiv-to-prop, equivs-are-vv-equivs, is-equiv, is-vv-equiv, qinveq, vv-equivs-are-equivs, ⌜◌⌝, ◌≃◌
 from VibeTopology.UF.Subsingletons use is-prop, is-singleton, pointed-props-are-singletons, pr₁-lc, subtypes-of-props-are-props'
 
@@ -121,4 +121,8 @@ abbrev pub γ₁ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇
 -- @generated pair-fun-dense
 abbrev pub pair-fun-dense {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x' : X) → A x' → B (f x')) → (x' : is-dense {𝓤, 𝓦} {X = X} {Y = Y} f) → (x'' : (x'' : X) → is-dense {𝓥, 𝓣} {X = A x''} {Y = B (f x'')} (g x'')) → is-dense {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = Y} B} (pair-fun {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} {B = B} f g)
 pair-fun-dense {X = X} {A = A} {Y = Y} B f g i' j = λ x'. i' (γ₁ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {A = A} {Y = Y} B f g i' j x')
+
+-- @generated Σ-change-of-variable-embedding
+abbrev pub Σ-change-of-variable-embedding {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (g : Y → X) → (x' : is-embedding {𝓥, 𝓤} {X = Y} {Y = X} g) → ◌↪◌ {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Sigma {𝓥, 𝓦} Y (λ y. A (g y))) (Sigma {𝓤, 𝓦} X A)
+Σ-change-of-variable-embedding {X = X} {Y = Y} A g e = record { pr₁ = pair-fun {𝓥, 𝓦, 𝓤, 𝓦} {X = Y} {A = λ y. A (g y)} {Y = X} {B = A} g (λ x' x''. x'') ; pr₂ = pair-fun-is-embedding {𝓥, 𝓦, 𝓤, 𝓦} {X = Y} {A = λ x'. A (g x')} {Y = X} A g (λ x' x''. x'') e (λ x'. id-is-embedding {𝓦} (A (g x'))) }
 

@@ -2,66 +2,175 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Empty-Type use 𝟘
+from VibeTopology.MLTT.Id use ◌⁻¹, ◌∙◌, ◌∼◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Sigma use ◌×'◌
+from VibeTopology.MLTT.Negation use ¬¬◌
+from VibeTopology.MLTT.Pi use id, ◌∘◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
+use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
+from VibeTopology.Ordinals.Equivalence use ◌≃ₒ◌
+from VibeTopology.Ordinals.Maps use is-initial-segment, is-order-preserving
 from VibeTopology.Ordinals.Notions use acc, is-accessible, is-extensional, is-prop-valued, is-transitive, is-well-founded, ◌≼◌
-from VibeTopology.Ordinals.Type' use Ordinal
+use VibeTopology.Ordinals.OrdinalOfOrdinals as Ordinals⋅OrdinalOfOrdinals
+from VibeTopology.Ordinals.Type' use Ordinal, OrdinalStructure, is-largest, is-least, underlying-type-of-ordinal
+from VibeTopology.Ordinals.Underlying use underlying-weak-order₁
+from VibeTopology.UF.Equiv use qinvs-are-equivs
 from VibeTopology.UF.FunExt use FunExt
-from VibeTopology.UF.Subsingletons use is-prop, propext, ×-is-prop
-from VibeTopology.UF.SubtypeClassifier use Ω, Ω-ext, ⊤, ⊥, ⊥-is-not-⊤
+from VibeTopology.UF.Subsingletons use is-prop, propext, to-subtype-＝, ×-is-prop, 𝟘-is-prop
+from VibeTopology.UF.SubtypeClassifier use equal-⊤-gives-holds, equal-⊤-gives-true, holds-gives-equal-⊤, holds-is-prop, Ω, Ω-ext, ⊤, ⊥, ⊥-is-not-⊤, ◌holds
 from VibeTopology.UF.SubtypeClassifier-Properties use Ω-is-set
 
 -- @generated ◌≺◌
 abbrev pub ◌≺◌ {𝓤} : (pe : propext {𝓤}) → (x : Ω {𝓤}) → (x' : Ω {𝓤}) → ◌̇ {𝓤 + 1}
-◌≺◌ pe p q = ◌×'◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊤ {𝓤}))
+◌≺◌ pe p' q = ◌×'◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊤ {𝓤}))
 
 -- @generated t₁
 abbrev pub t₁ {𝓤} : (pe : propext {𝓤}) → is-transitive {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe)
-t₁ pe p q r r' r'' = record { pr₁ = (r').pr₁ ; pr₂ = (r'').pr₂ }
+t₁ pe p' q r r' r'' = record { pr₁ = (r').pr₁ ; pr₂ = (r'').pr₂ }
 
 -- @generated ψ
-abbrev pub ψ {𝓤} : (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (f : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) p q) → (g : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q p) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})
-ψ pe p q f g b = (g (⊥ {𝓤}) record { pr₁ = refl {x = ⊥ {𝓤}} ; pr₂ = b }).pr₂
+abbrev pub ψ {𝓤} : (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (f' : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) p' q) → (g : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q p') → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊤ {𝓤})
+ψ pe p' q f' g b = (g (⊥ {𝓤}) record { pr₁ = refl {x = ⊥ {𝓤}} ; pr₂ = b }).pr₂
 
 -- @generated φ
-abbrev pub φ {𝓤} : (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (f : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) p q) → (g : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q p) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊤ {𝓤})
-φ pe p q f g a = (f (⊥ {𝓤}) record { pr₁ = refl {x = ⊥ {𝓤}} ; pr₂ = a }).pr₂
+abbrev pub φ {𝓤} : (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (f' : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) p' q) → (g : ◌≼◌ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q p') → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊤ {𝓤})
+φ pe p' q f' g a = (f' (⊥ {𝓤}) record { pr₁ = refl {x = ⊥ {𝓤}} ; pr₂ = a }).pr₂
 
 -- @generated e
 abbrev pub e {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → is-extensional {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe)
-e fe pe p q f g = Ω-ext {𝓤} pe fe {p = p} {q = q} (φ {𝓤} pe p q f g) (ψ {𝓤} pe p q f g)
+e fe pe p' q f' g = Ω-ext {𝓤} pe fe {p = p'} {q = q} (φ {𝓤} pe p' q f' g) (ψ {𝓤} pe p' q f' g)
 
 -- @generated t-split
-abbrev pub t-split {𝓤} : (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (pr₁ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊥ {𝓤})) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊥ {𝓤}) (⊤ {𝓤})) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
-t-split pe p _ refl b = 𝟘-elim {𝓤 + 1, 0} {A = is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) (⊥ {𝓤})} (⊥-is-not-⊤ {𝓤} b)
+abbrev pub t-split {𝓤} : (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (pr₁ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊥ {𝓤})) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊥ {𝓤}) (⊤ {𝓤})) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
+t-split pe p' _ refl b = 𝟘-elim {𝓤 + 1, 0} {A = is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) (⊥ {𝓤})} (⊥-is-not-⊤ {𝓤} b)
 
 -- @generated t
-abbrev pub t {𝓤} : (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ◌≺◌ {𝓤} pe q (⊥ {𝓤})) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
-t pe p q x5 = t-split {𝓤} pe p q (x5).pr₁ (x5).pr₂
+abbrev pub t {𝓤} : (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ◌≺◌ {𝓤} pe q (⊥ {𝓤})) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
+t pe p' q x5 = t-split {𝓤} pe p' q (x5).pr₁ (x5).pr₂
 
 -- @generated ⊥-accessible
-abbrev pub ⊥-accessible {𝓤} : (pe : propext {𝓤}) → (p : Ω {𝓤}) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) (⊥ {𝓤})
-⊥-accessible pe p = acc {x = ⊥ {𝓤}} (t {𝓤} pe p)
+abbrev pub ⊥-accessible {𝓤} : (pe : propext {𝓤}) → (p' : Ω {𝓤}) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) (⊥ {𝓤})
+⊥-accessible pe p' = acc {x = ⊥ {𝓤}} (t {𝓤} pe p')
 
 -- @generated s-split
-abbrev pub s-split {𝓤} : (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (pr₁ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊥ {𝓤})) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
-s-split pe p _ refl b = ⊥-accessible {𝓤} pe p
+abbrev pub s-split {𝓤} : (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (pr₁ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊥ {𝓤})) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊤ {𝓤})) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
+s-split pe p' _ refl b = ⊥-accessible {𝓤} pe p'
 
 -- @generated s
-abbrev pub s {𝓤} : (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ◌≺◌ {𝓤} pe q p) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
-s pe p q x5 = s-split {𝓤} pe p q (x5).pr₁ (x5).pr₂
+abbrev pub s {𝓤} : (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ◌≺◌ {𝓤} pe q p') → is-accessible {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe) q
+s pe p' q x5 = s-split {𝓤} pe p' q (x5).pr₁ (x5).pr₂
 
 -- @generated w
 abbrev pub w {𝓤} : (pe : propext {𝓤}) → is-well-founded {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe)
-w pe p = acc {x = p} (s {𝓤} pe p)
+w pe p' = acc {x = p'} (s {𝓤} pe p')
 
 -- @generated pv
 abbrev pub pv {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → is-prop-valued {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤}} (◌≺◌ {𝓤} pe)
-pv fe pe p q = ×-is-prop {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} p (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} q (⊤ {𝓤})) (Ω-is-set {𝓤} fe pe p (⊥ {𝓤})) (Ω-is-set {𝓤} fe pe q (⊤ {𝓤}))
+pv fe pe p' q = ×-is-prop {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} p' (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} q (⊤ {𝓤})) (Ω-is-set {𝓤} fe pe p' (⊥ {𝓤})) (Ω-is-set {𝓤} fe pe q (⊤ {𝓤}))
 
 -- @generated Ωₒ
 abbrev pub Ωₒ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → Ordinal {𝓤 + 1}
 Ωₒ fe pe = record { pr₁ = Ω {𝓤} ; pr₂ = record { pr₁ = ◌≺◌ {𝓤} pe ; pr₂ = record { pr₁ = pv {𝓤} fe pe ; pr₂ = record { pr₁ = w {𝓤} pe ; pr₂ = record { pr₁ = e {𝓤} fe pe ; pr₂ = t₁ {𝓤} pe } } } } }
+
+-- @generated ⊥-is-least-split
+abbrev pub ⊥-is-least-split {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (pr₁ : ◌̇ {𝓤}) → (pr₂ : is-prop {𝓤} pr₁) → (pr₁' : ◌̇ {𝓤}) → (pr₂' : is-prop {𝓤} pr₁') → (pr₁'' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} record { pr₁ = pr₁' ; pr₂ = pr₂' } (⊥ {𝓤})) → (pr₂'' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (⊥ {𝓤}) (⊤ {𝓤})) → (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (Ωₒ {𝓤} fe pe) record { pr₁ = pr₁' ; pr₂ = pr₂' } record { pr₁ = pr₁ ; pr₂ = pr₂ }
+⊥-is-least-split fe pe P i' _ _ refl q = 𝟘-elim {𝓤 + 1, 𝓤} {A = (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (Ωₒ {𝓤} fe pe) record { pr₁ = 𝟘 {𝓤} ; pr₂ = 𝟘-is-prop {𝓤} } record { pr₁ = P ; pr₂ = i' }} (equal-⊤-gives-true {𝓤} (𝟘 {𝓤}) (𝟘-is-prop {𝓤}) q)
+
+-- @generated ⊥-is-least
+abbrev pub ⊥-is-least {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → is-least {𝓤 + 1} (Ωₒ {𝓤} fe pe) (⊥ {𝓤})
+⊥-is-least fe pe y u x6 = ⊥-is-least-split {𝓤} fe pe (y).pr₁ (y).pr₂ (u).pr₁ (u).pr₂ (x6).pr₁ (x6).pr₂
+
+-- @generated f
+abbrev pub f {𝓤 𝓥} : (pe : propext {𝓤}) → (x : ◌+◌ {𝓥, 𝓥} (𝟙 {𝓥}) (𝟙 {𝓥})) → Ω {𝓤}
+f pe (inl _) = ⊥ {𝓤}
+f pe (inr _) = ⊤ {𝓤}
+
+-- @generated 𝟚ₒ
+abbrev pub 𝟚ₒ {𝓤 𝓤₁} : (pe : propext {𝓤}) → Ordinal {𝓤₁}
+𝟚ₒ pe = Ordinals⋅Arithmetic.𝟚ₒ {𝓤₁}
+
+-- @generated p
+abbrev pub p {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → is-order-preserving {𝓥, 𝓤 + 1} (𝟚ₒ {𝓤, 𝓥} pe) (Ωₒ {𝓤} fe pe) (f {𝓤, 𝓥} pe)
+p fe pe (inl _) (inl x) l = 𝟘-elim {𝓤 + 1, 𝓥} {A = (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (Ωₒ {𝓤} fe pe) (f {𝓤, 𝓥} pe (inl record {  })) (f {𝓤, 𝓥} pe (inl x))} l
+p fe pe (inl _) (inr x) _ = record { pr₁ = refl {x = f {𝓤, 𝓥} pe (inl record {  })} ; pr₂ = refl {x = f {𝓤, 𝓥} pe (inr x)} }
+p fe pe (inr _) (inl x) l = 𝟘-elim {𝓤 + 1, 𝓥} {A = (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (Ωₒ {𝓤} fe pe) (f {𝓤, 𝓥} pe (inr record {  })) (f {𝓤, 𝓥} pe (inl x))} l
+p fe pe (inr _) (inr x) l = 𝟘-elim {𝓤 + 1, 𝓥} {A = (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (Ωₒ {𝓤} fe pe) (f {𝓤, 𝓥} pe (inr record {  })) (f {𝓤, 𝓥} pe (inr x))} l
+
+-- @generated i-split
+abbrev pub i-split {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (x : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ (𝟚ₒ {𝓤, 𝓥} pe)) → (y : (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (Ωₒ {𝓤} fe pe)) → (pr₁ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} y (⊥ {𝓤})) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f {𝓤, 𝓥} pe x) (⊤ {𝓤})) → Sigma {𝓥, 𝓥 ⊔ (𝓤 + 1)} ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ (𝟚ₒ {𝓤, 𝓥} pe)) (λ x'. ◌×'◌ {𝓥, 𝓤 + 1} ((underlying-type-of-ordinal {𝓥}).underlying-order (𝟚ₒ {𝓤, 𝓥} pe) x' x) (◌＝◌ {𝓤 + 1} {X = (Ωₒ {𝓤} fe pe).pr₁} (f {𝓤, 𝓥} pe x') y))
+i-split fe pe (inl _) _ refl e' = 𝟘-elim {(𝓤 + 1) ⊔ 𝓥, 0} {A = Sigma {𝓥, (𝓤 + 1) ⊔ 𝓥} ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ (𝟚ₒ {𝓤, 𝓥} pe)) (λ x'. ◌×'◌ {𝓥, 𝓤 + 1} ((underlying-type-of-ordinal {𝓥}).underlying-order (𝟚ₒ {𝓤, 𝓥} pe) x' (inl record {  })) (◌＝◌ {𝓤 + 1} {X = (Ωₒ {𝓤} fe pe).pr₁} (f {𝓤, 𝓥} pe x') (⊥ {𝓤})))} (⊥-is-not-⊤ {𝓤} e')
+i-split fe pe (inr _) _ refl pr₂ = record { pr₁ = inl record {  } ; pr₂ = record { pr₁ = record {  } ; pr₂ = refl {x = f {𝓤, 𝓥} pe (inl record {  })} } }
+
+-- @generated i
+abbrev pub i {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → is-initial-segment {𝓥, 𝓤 + 1} (𝟚ₒ {𝓤, 𝓥} pe) (Ωₒ {𝓤} fe pe) (f {𝓤, 𝓥} pe)
+i fe pe x y x7 = i-split {𝓤, 𝓥} fe pe x y (x7).pr₁ (x7).pr₂
+
+-- @generated ◌⊴◌
+abbrev pub ◌⊴◌ {𝓤 𝓤₁ 𝓥} : (pe : propext {𝓤}) → (x : Ordinal {𝓤₁}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
+◌⊴◌ pe = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+
+-- @generated 𝟚ₒ-leq-Ωₒ
+abbrev pub 𝟚ₒ-leq-Ωₒ {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → ◌⊴◌ {𝓤, 𝓥, 𝓤 + 1} pe (𝟚ₒ {𝓤, 𝓥} pe) (Ωₒ {𝓤} fe pe)
+𝟚ₒ-leq-Ωₒ fe pe = record { pr₁ = f {𝓤, 𝓥} pe ; pr₂ = record { pr₁ = i {𝓤, 𝓥} fe pe ; pr₂ = p {𝓤, 𝓥} fe pe } }
+
+-- @generated ◌↓◌
+abbrev pub ◌↓◌ {𝓤 𝓤₁} : (pe : propext {𝓤}) → (α : Ordinal {𝓤₁}) → (x : (underlying-type-of-ordinal {𝓤₁}).⟨◌⟩ α) → Ordinal {𝓤₁}
+◌↓◌ pe = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+
+-- @generated e⁻¹
+abbrev pub e⁻¹ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → (x : ◌holds {𝓤} P) → (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)
+e⁻¹ fe pe P p' = record { pr₁ = ⊥ {𝓤} ; pr₂ = record { pr₁ = refl {x = ⊥ {𝓤}} ; pr₂ = holds-gives-equal-⊤ {𝓤} pe fe P p' } }
+
+-- @generated Pₒ
+abbrev pub Pₒ {𝓤} : (pe : propext {𝓤}) → (P : Ω {𝓤}) → Ordinal {𝓤}
+Pₒ pe P = Ordinals⋅Arithmetic.prop-ordinal {𝓤} (◌holds {𝓤} P) (holds-is-prop {𝓤} P)
+
+-- @generated e⁻¹-order-preserving
+abbrev pub e⁻¹-order-preserving {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → is-order-preserving {𝓤, 𝓤 + 1} (Pₒ {𝓤} pe P) (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P) (e⁻¹ {𝓤} fe pe P)
+e⁻¹-order-preserving fe pe P p' p'' = 𝟘-elim {𝓤 + 1, 𝓤} {A = (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P) (e⁻¹ {𝓤} fe pe P p') (e⁻¹ {𝓤} fe pe P p'')}
+
+-- @generated e₁
+abbrev pub e₁ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → (x : (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)) → ◌holds {𝓤} P
+e₁ fe pe P r = equal-⊤-gives-holds {𝓤} P (r).pr₂.pr₂
+
+-- @generated ϵ
+abbrev pub ϵ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → ◌∼◌ {𝓤, 𝓤} (◌holds {𝓤} P) (λ x. ◌holds {𝓤} P) (◌∘◌ {𝓤, 𝓤 + 1, 𝓤} {X = ◌holds {𝓤} P} {Y = (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)} {Z = λ x. ◌holds {𝓤} P} (e₁ {𝓤} fe pe P) (e⁻¹ {𝓤} fe pe P)) (id {𝓤} {X = ◌holds {𝓤} P})
+ϵ fe pe P p' = holds-is-prop {𝓤} P (e₁ {𝓤} fe pe P (e⁻¹ {𝓤} fe pe P p')) p'
+
+-- @generated η
+abbrev pub η {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → ◌∼◌ {𝓤 + 1, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)) (λ x. (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)) (◌∘◌ {𝓤 + 1, 𝓤, 𝓤 + 1} {X = (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)} {Y = ◌holds {𝓤} P} {Z = λ x. (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)} (e⁻¹ {𝓤} fe pe P) (e₁ {𝓤} fe pe P)) (id {𝓤 + 1} {X = (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)})
+η fe pe P r' = to-subtype-＝ {𝓤 + 1, 𝓤 + 1} {X = (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (Ωₒ {𝓤} fe pe)} {A = λ x. (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (Ωₒ {𝓤} fe pe) x P} {x = ⊥ {𝓤}} {y = (r').pr₁} {a = record { pr₁ = refl {x = ⊥ {𝓤}} ; pr₂ = holds-gives-equal-⊤ {𝓤} pe fe P (e₁ {𝓤} fe pe P record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } }) }} {b = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ }} (λ R. ×-is-prop {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} R (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊤ {𝓤})) (Ω-is-set {𝓤} fe pe R (⊥ {𝓤})) (Ω-is-set {𝓤} fe pe P (⊤ {𝓤}))) (◌⁻¹ {𝓤 + 1} {X = (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (Ωₒ {𝓤} fe pe)} {x = (r').pr₁} {y = ⊥ {𝓤}} (r').pr₂.pr₁)
+
+-- @generated e-order-preserving
+abbrev pub e-order-preserving {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → is-order-preserving {𝓤 + 1, 𝓤} (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P) (Pₒ {𝓤} pe P) (e₁ {𝓤} fe pe P)
+e-order-preserving fe pe P x r r' = 𝟘-elim {𝓤, 0} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (Pₒ {𝓤} pe P) (e₁ {𝓤} fe pe P x) (e₁ {𝓤} fe pe P record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } })} (⊥-is-not-⊤ {𝓤} (◌∙◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} {x = ⊥ {𝓤}} {y = (r).pr₁} {z = ⊤ {𝓤}} (◌⁻¹ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} {x = (r).pr₁} {y = ⊥ {𝓤}} (r).pr₂.pr₁) (r').pr₂))
+
+-- @generated prop-ordinal
+abbrev pub prop-ordinal {𝓤 𝓤₁} : (pe : propext {𝓤}) → (P : ◌̇ {𝓤₁}) → (x : is-prop {𝓤₁} P) → Ordinal {𝓤₁}
+prop-ordinal pe = Ordinals⋅Arithmetic.prop-ordinal
+
+-- @generated Ωₒ↓-is-id
+abbrev pub Ωₒ↓-is-id {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → ◌≃ₒ◌ {𝓤 + 1, 𝓤} (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P) (prop-ordinal {𝓤, 𝓤} pe (◌holds {𝓤} P) (holds-is-prop {𝓤} P))
+Ωₒ↓-is-id fe pe P = record { pr₁ = e₁ {𝓤} fe pe P ; pr₂ = record { pr₁ = e-order-preserving {𝓤} fe pe P ; pr₂ = record { pr₁ = qinvs-are-equivs {𝓤 + 1, 𝓤} {X = (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)} {Y = ◌holds {𝓤} P} (e₁ {𝓤} fe pe P) record { pr₁ = e⁻¹ {𝓤} fe pe P ; pr₂ = record { pr₁ = η {𝓤} fe pe P ; pr₂ = ϵ {𝓤} fe pe P } } ; pr₂ = e⁻¹-order-preserving {𝓤} fe pe P } } }
+
+-- @generated ¬¬-dense-is-largest'-split
+abbrev pub ¬¬-dense-is-largest'-split {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ¬¬◌ {𝓤} (◌holds {𝓤} p')) → (pr₁ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p' (⊥ {𝓤})) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} q (⊤ {𝓤})) → 𝟘 {0}
+¬¬-dense-is-largest'-split fe pe _ _ f' refl refl = f' (𝟘-elim {0, 𝓤} {A = 𝟘 {0}})
+
+-- @generated ¬¬-dense-is-largest'
+abbrev pub ¬¬-dense-is-largest' {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p' : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ¬¬◌ {𝓤} (◌holds {𝓤} p')) → underlying-weak-order₁ {𝓤 + 1} {O = MLTT⋅Sigma-Type.Σ {𝓤 + 2, 𝓤 + 2} {X = ◌̇ {𝓤 + 1}} (OrdinalStructure {𝓤 + 1})} (underlying-type-of-ordinal {𝓤 + 1}) (Ωₒ {𝓤} fe pe) q p'
+¬¬-dense-is-largest' fe pe p' q x6 x7 = ¬¬-dense-is-largest'-split {𝓤} fe pe p' q x6 (x7).pr₁ (x7).pr₂
+
+-- @generated ⊤-is-largest-split
+abbrev pub ⊤-is-largest-split {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (pr₁ : ◌̇ {𝓤}) → (pr₂ : is-prop {𝓤} pr₁) → (pr₁' : ◌̇ {𝓤}) → (pr₂' : is-prop {𝓤} pr₁') → (pr₁'' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} record { pr₁ = pr₁' ; pr₂ = pr₂' } (⊥ {𝓤})) → (pr₂'' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} record { pr₁ = pr₁ ; pr₂ = pr₂ } (⊤ {𝓤})) → (underlying-type-of-ordinal {𝓤 + 1}).underlying-order (Ωₒ {𝓤} fe pe) record { pr₁ = pr₁' ; pr₂ = pr₂' } (⊤ {𝓤})
+⊤-is-largest-split fe pe _ _ _ _ refl refl = record { pr₁ = refl {x = record { pr₁ = 𝟘 {𝓤} ; pr₂ = 𝟘-is-prop {𝓤} }} ; pr₂ = refl {x = ⊤ {𝓤}} }
+
+-- @generated ⊤-is-largest
+abbrev pub ⊤-is-largest {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → is-largest {𝓤 + 1} (Ωₒ {𝓤} fe pe) (⊤ {𝓤})
+⊤-is-largest fe pe y u x6 = ⊤-is-largest-split {𝓤} fe pe (y).pr₁ (y).pr₂ (u).pr₁ (u).pr₂ (x6).pr₁ (x6).pr₂
 

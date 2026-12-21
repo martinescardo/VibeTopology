@@ -15,6 +15,10 @@ leaves about 27½ hours of work, including Martin's pauses during the day
 and the runs of Agda and of the full tests. The MLTT modules took the
 first 9 hours. The estimate given at the start foresaw a few months.
 
+`source/Ordinals` took about 7 hours of work more, over the evening of
+20 December and the morning of 21 December, and its installation two
+hours, most of them Agda's type checking of TypeTopology.
+
 ## Difficulties
 
 1. **Universes.** AnTT's levels are prenex, so it has nothing like
@@ -103,3 +107,12 @@ first 9 hours. The estimate given at the start foresaw a few months.
 8. **The html rendering.** It follows TypeTopology's own pages and shows
    the code as TypeTopology writes it, by hiding and showing rather than
    rewriting, so that each page still holds the text that AnTT checked.
+9. **Definitions in `𝓤ω` stand for their parts.** A definition whose
+   value is a record in `𝓤ω` is replaced by its parts in every call and
+   projection, so that the hypotheses of everything that calls it are
+   rendered by their instances, and its own value, which AnTT has no
+   type for, is left out.
+10. **All of `source/Ordinals` as roots.** The 76 modules of
+    `source/Ordinals` are listed one by one, as those of
+    `source/TypeTopology` are, since a module contributes its own
+    declarations and what they use.

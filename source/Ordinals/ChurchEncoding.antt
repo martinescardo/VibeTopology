@@ -4,7 +4,7 @@
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.MLTT.NaturalNumbers use rec
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Ordinals.BrouwerCodes use B, L, S, Z
+from VibeTopology.Ordinals.BrouwerCodes use B, B-rec, L, S, Z
 
 -- @generated O
 abbrev pub O : (x : ◌̇ {0}) → ◌̇ {0}
@@ -50,4 +50,154 @@ O↦B u = u Z S L
 -- @generated B-ε₀
 abbrev pub B-ε₀ : B
 B-ε₀ = O↦B (ε₀ B)
+
+-- @generated ◌≣◌
+pub data ◌≣◌ : (x : B) → (x' : B) → Type 0 where
+  ≣-Z : ◌≣◌ Z Z
+  ≣-S : (u : B) → (v : B) → (x : ◌≣◌ u v) → ◌≣◌ (S u) (S v)
+  ≣-L : (us : ℕ → B) → (vs : ℕ → B) → (x : (i : ℕ) → ◌≣◌ (us i) (vs i)) → ◌≣◌ (L us) (L vs)
+
+-- @generated B-add
+abbrev pub B-add : (x : B) → (x' : B) → B
+B-add u = B-rec {0} {X = B} u S L
+
+-- @generated B-mul
+abbrev pub B-mul : (x : B) → (x' : B) → B
+B-mul u = B-rec {0} {X = B} Z (λ r. B-add r u) L
+
+-- @generated B-exp
+abbrev pub B-exp : (x : B) → (x' : B) → B
+B-exp u = B-rec {0} {X = B} (S Z) (λ r. B-mul r u) L
+
+-- @generated B-finite
+abbrev pub B-finite : (x : ℕ) → B
+B-finite = rec {0} {X = B} Z S
+
+-- @generated B-ω
+abbrev pub B-ω : B
+B-ω = L B-finite
+
+-- @generated B-ω-tower
+abbrev pub B-ω-tower : (x : ℕ) → B
+B-ω-tower = rec {0} {X = B} B-ω (B-exp B-ω)
+
+-- @generated B-ε₀-alternative
+abbrev pub B-ε₀-alternative : B
+B-ε₀-alternative = L B-ω-tower
+
+-- @generated B↦O
+abbrev pub B↦O : (X : ◌̇ {0}) → (x : B) → O X
+B↦O X u s z l = B-rec {0} {X = X} s z l u
+
+-- @generated B↦O'
+abbrev pub B↦O' : (X : ◌̇ {0}) → (x : B) → O' X
+B↦O' X u = λ n. B↦O (rec₁ X O n) u
+
+-- @generated Exercise₀
+abbrev pub Exercise₀ : Type 0
+Exercise₀ = ◌≣◌ B-ε₀ B-ε₀-alternative
+
+-- @generated Exercise₁
+abbrev pub Exercise₁ : Type 0
+Exercise₁ = (u : B) → (v : B) → ◌≣◌ (B-add u v) (O↦B (λ z s l. B↦O B u (B↦O B v z s l) s l))
+
+-- @generated O'↦B
+abbrev pub O'↦B : (x : O' B) → B
+O'↦B a = O↦B (a zero)
+
+-- @generated Exercise₁'
+abbrev pub Exercise₁' : Type 0
+Exercise₁' = (u : B) → (v : B) → ◌≣◌ (B-add u v) (O'↦B (λ n z s l. B↦O' B u n (B↦O' B v n z s l) s l))
+
+-- @generated Exercise₂
+abbrev pub Exercise₂ : Type 0
+Exercise₂ = (u : B) → (v : B) → ◌≣◌ (B-mul u v) (O↦B (B↦O (O B) v (λ z s l. z) (λ r z s l. r (B↦O B u z s l) s l) (λ as' z s l. l (λ i. as' i z s l))))
+
+-- @generated Exercise₂'
+abbrev pub Exercise₂' : Type 0
+Exercise₂' = (u : B) → (v : B) → ◌≣◌ (B-mul u v) (O'↦B (λ n. B↦O' B v (succ n) (λ z s l. z) (λ r z s l. r (B↦O' B u n z s l) s l) (λ as' z s l. l (λ i. as' i z s l))))
+
+-- @generated Exercise₃
+abbrev pub Exercise₃ : Type 0
+Exercise₃ = (u : B) → (v : B) → ◌≣◌ (B-exp u v) (O↦B (B↦O (O B) v (λ z s l. s z) (λ r. B↦O (O B) u (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))))
+
+-- @generated Exercise₃'
+abbrev pub Exercise₃' : Type 0
+Exercise₃' = (u : B) → (v : B) → ◌≣◌ (B-exp u v) (O'↦B (λ n. B↦O' B v (succ n) (λ z s l. s z) (λ r. B↦O' B u (succ n) (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))))
+
+-- @generated O'↦O
+abbrev pub O'↦O : (X : ◌̇ {0}) → (x : O' X) → O X
+O'↦O X a = a zero
+
+-- @generated O-rec
+abbrev pub O-rec : {X : ◌̇ {0}} → (x : X) → (x' : X → X) → (x'' : (ℕ → X) → X) → (x''' : O X) → X
+O-rec {X = X} z s l a = a z s l
+
+-- @generated add
+abbrev pub add : (X : ◌̇ {0}) → (x : O X) → (x' : O X) → O X
+add X a b = λ z s l. a (b z s l) s l
+
+-- @generated add'
+abbrev pub add' : (X : ◌̇ {0}) → (x : O' X) → (x' : O' X) → O' X
+add' X a b = λ n z s l. a n (b n z s l) s l
+
+-- @generated down
+abbrev pub down : (X : ◌̇ {0}) → (x : O (O X)) → O X
+down X = λ a. a (λ z s l. z) (λ a' z s l. s (a' z s l)) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated exp
+abbrev pub exp : (X : ◌̇ {0}) → (x : O (O X)) → (x' : O (O X)) → O X
+exp X a = λ a'. a' (λ z s l. s z) (λ r. a (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated exp'
+abbrev pub exp' : (X : ◌̇ {0}) → (x : O' X) → (x' : O' X) → O' X
+exp' X a b = λ n. b (succ n) (λ z s l. s z) (λ r. a (succ n) (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated lim
+abbrev pub lim : (X : ◌̇ {0}) → (x : ℕ → O X) → O X
+lim X as' = λ z s l. l (λ i. as' i z s l)
+
+-- @generated lim'
+abbrev pub lim' : (X : ◌̇ {0}) → (x : ℕ → O' X) → O' X
+lim' X as' = λ n z s l. l (λ i. as' i n z s l)
+
+-- @generated mul
+abbrev pub mul : (X : ◌̇ {0}) → (x : O X) → (x' : O (O X)) → O X
+mul X a = λ a'. a' (λ z s l. z) (λ r z s l. r (a z s l) s l) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated mul'
+abbrev pub mul' : (X : ◌̇ {0}) → (x : O' X) → (x' : O' X) → O' X
+mul' X a b = λ n. b (succ n) (λ z s l. z) (λ r z s l. r (a n z s l) s l) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated step
+abbrev pub step : (X : ◌̇ {0}) → (x : O (O X)) → O X
+step X = λ a. a (λ z s l. s z) (λ r. ω (O X) (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated suc
+abbrev pub suc : (X : ◌̇ {0}) → (x : O X) → O X
+suc X a = λ z s l. s (a z s l)
+
+-- @generated suc'
+abbrev pub suc' : (X : ◌̇ {0}) → (x : O' X) → O' X
+suc' X a = λ n z s l. s (a n z s l)
+
+-- @generated zer
+abbrev pub zer : (X : ◌̇ {0}) → O X
+zer X = λ z s l. z
+
+-- @generated zer'
+abbrev pub zer' : (X : ◌̇ {0}) → O' X
+zer' X = λ n z s l. z
+
+-- @generated ω^ω
+abbrev pub ω^ω : (X : ◌̇ {0}) → O X
+ω^ω X = ω (O X) (λ z s l. s z) (λ r. ω (O X) (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated ω^ω^ω
+abbrev pub ω^ω^ω : (X : ◌̇ {0}) → O X
+ω^ω^ω X = ω^ω (O X) (λ z s l. s z) (λ r. ω (O X) (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))
+
+-- @generated ω^ω^ω^ω
+abbrev pub ω^ω^ω^ω : (X : ◌̇ {0}) → O X
+ω^ω^ω^ω X = ω^ω^ω (O X) (λ z s l. s z) (λ r. ω (O X) (λ z s l. z) (λ r' z s l. r' (r z s l) s l) (λ as' z s l. l (λ i. as' i z s l))) (λ as' z s l. l (λ i. as' i z s l))
 

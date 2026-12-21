@@ -18,3 +18,11 @@ h {X = X} z s l x = elim x as (λ t. X) [ Z ↦ z | S (b → bᴰ) ↦ s bᴰ | 
 abbrev pub B-rec {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (x' : X → X) → (x'' : (ℕ → X) → X) → (x''' : B) → X
 B-rec {X = X} z s l = h {𝓤} {X = X} z s l
 
+-- @generated h₁
+abbrev pub h₁ {𝓤} : {P : B → ◌̇ {𝓤}} → (z : P Z) → (s : (b : B) → P b → P (S b)) → (l : (bs : ℕ → B) → ((i : ℕ) → P (bs i)) → P (L bs)) → (b : B) → P b
+h₁ {P = P} z s l x = elim x as (λ t. P t) [ Z ↦ z | S (b → bᴰ) ↦ s b bᴰ | L (bs → bsᴰ) ↦ l bs (λ i. bsᴰ i) ]
+
+-- @generated B-induction
+abbrev pub B-induction {𝓤} : {P : B → ◌̇ {𝓤}} → (x : P Z) → (x' : (b : B) → P b → P (S b)) → (x'' : (bs : ℕ → B) → ((i : ℕ) → P (bs i)) → P (L bs)) → (b : B) → P b
+B-induction {P = P} z s l = h₁ {𝓤} {P = P} z s l
+

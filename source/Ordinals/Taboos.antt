@@ -2,14 +2,28 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 unfoldable pub from VibeTopology.Ordinals.Taboos.Defs use *
+pub use VibeTopology.Ordinals.Taboos.Defs.discrete-sup-taboo-construction-II
 pub use VibeTopology.Ordinals.Taboos.Defs.discrete-trichotomous-taboo-construction
+from VibeTopology.MLTT.Id use ◌∼◌
+from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Pi use ◌∘◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Ordinals.Notions use is-trichotomous-order
-from VibeTopology.Ordinals.Type' use Ordinal, underlying-type-of-ordinal
+use VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema as Ordinals⋅OrdinalOfOrdinalsSuprema
+from VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema use -'◌-◌-⟨◌⟩, ◌⊴◌
+use VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema
+from VibeTopology.Ordinals.Type' use Ordinal, OrdinalStructure, underlying-type-of-ordinal
 from VibeTopology.UF.ClassicalLogic use DNE, DNE-gives-EM, EM
 from VibeTopology.UF.DiscreteAndSeparated use +-is-discrete, is-discrete, 𝟙-is-discrete
+from VibeTopology.UF.Equiv use ◌≃◌
 from VibeTopology.UF.FunExt use funext
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+from VibeTopology.UF.Size use Set-Replacement
+from VibeTopology.UF.Subsingletons use is-prop
+from VibeTopology.UF.Univalence use Univalence
 mod Defs
 
 -- @generated 𝟚-is-discrete
@@ -18,7 +32,7 @@ abbrev pub 𝟚-is-discrete {𝓤} : is-discrete {𝓤} (𝟚 {𝓤})
 
 -- @generated Every-Discrete-Ordinal-Is-Trichotomous
 abbrev pub Every-Discrete-Ordinal-Is-Trichotomous {𝓤} : ◌̇ {𝓤 + 1}
-Every-Discrete-Ordinal-Is-Trichotomous = (α : Ordinal {𝓤}) → is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → is-trichotomous-order {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α)
+Every-Discrete-Ordinal-Is-Trichotomous = (α' : Ordinal {𝓤}) → is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → is-trichotomous-order {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α'} ((underlying-type-of-ordinal {𝓤}).underlying-order α')
 
 -- @generated DNE-if-Every-Discrete-Ordinal-Is-Trichotomous
 abbrev pub DNE-if-Every-Discrete-Ordinal-Is-Trichotomous {𝓤} : (x : Every-Discrete-Ordinal-Is-Trichotomous {𝓤}) → DNE {𝓤}
@@ -27,4 +41,152 @@ DNE-if-Every-Discrete-Ordinal-Is-Trichotomous h P P_is_prop not_not_P = (discret
 -- @generated EM-if-Every-Discrete-Ordinal-Is-Trichotomous
 abbrev pub EM-if-Every-Discrete-Ordinal-Is-Trichotomous {𝓤} : (x : funext {𝓤, 0}) → (x' : Every-Discrete-Ordinal-Is-Trichotomous {𝓤}) → EM {𝓤}
 EM-if-Every-Discrete-Ordinal-Is-Trichotomous fe h = DNE-gives-EM {𝓤} fe (DNE-if-Every-Discrete-Ordinal-Is-Trichotomous {𝓤} h)
+
+-- @generated suprema-of-ordinals-assumptions-Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete
+abbrev pub suprema-of-ordinals-assumptions-Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → ◌̇ {𝓤 + 1}
+suprema-of-ordinals-assumptions-Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete pt₀ pt₁ pt₂ sr ua₀ ua₁ = (I : ◌̇ {𝓤}) → is-discrete {𝓤} I → (α' : I → Ordinal {𝓤}) → ((i : I) → is-trichotomous-order {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)} ((underlying-type-of-ordinal {𝓤}).underlying-order (α' i))) → is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α'))
+
+-- @generated Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete
+abbrev pub Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → ◌̇ {𝓤 + 1}
+Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁
+
+-- @generated α
+abbrev pub α {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (h : Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x : discrete-sup-taboo-construction-II.I {𝓤} P i) → Ordinal {𝓤}
+α pt₀ pt₁ pt₂ sr ua₀ ua₁ h P i = discrete-sup-taboo-construction-II.α {𝓤} P i
+
+-- @generated γ
+abbrev pub γ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (h : Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁ {I = discrete-sup-taboo-construction-II.I {𝓤} P i} (α {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁ h P i)))
+γ pt₀ pt₁ pt₂ sr ua₀ ua₁ h P i = h (𝟚 {𝓤}) (𝟚-is-discrete {𝓤}) (discrete-sup-taboo-construction-II.α {𝓤} P i) (discrete-sup-taboo-construction-II.α-is-trichotomous {𝓤} P i)
+
+-- @generated EM-if-Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete
+abbrev pub EM-if-Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁) → EM {𝓤}
+EM-if-Sups-Of-Discretely-Indexed-Trichotomous-Ordinals-Are-Discrete pt₀ pt₁ pt₂ sr ua₀ ua₁ h P i = discrete-sup-taboo-construction-II.decidability-if-sup-of-α-discrete {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁ P i (γ {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁ h P i)
+
+-- @generated suprema-of-ordinals-assumptions-suprema-induced-simulation-from-sup-is-surjection
+abbrev pub suprema-of-ordinals-assumptions-suprema-induced-simulation-from-sup-is-surjection {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (f : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → (x : (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → suprema.Exists {𝓤, 𝓤} pt₀ I (λ i. Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) (λ x. ◌＝◌ {𝓤} {X = (β).pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) β (f i) x) y))) → suprema.is-surjection {𝓤, 𝓤} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α') β (suprema.sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α' β f))
+suprema-of-ordinals-assumptions-suprema-induced-simulation-from-sup-is-surjection ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = suprema.induced-simulation-from-sup-is-surjection {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+
+-- @generated suprema-of-ordinals-assumptions-induced-simulation-from-sup-is-surjection
+abbrev pub suprema-of-ordinals-assumptions-induced-simulation-from-sup-is-surjection {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (f : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → (x : (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → suprema.Exists {𝓤, 𝓤} pt₀ I (λ i. Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) (λ x. ◌＝◌ {𝓤} {X = (β).pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) β (f i) x) y))) → suprema.is-surjection {𝓤, 𝓤} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α') β (suprema.sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α' β f))
+suprema-of-ordinals-assumptions-induced-simulation-from-sup-is-surjection pt₀ pt₁ pt₂ pt₃ pt₄ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-induced-simulation-from-sup-is-surjection {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-at-component
+abbrev pub suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-at-component {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (i : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α' i) x)) (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (α' i) x)
+suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-at-component ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.initial-segment-of-sup-at-component {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-initial-segment-of-sup-at-component
+abbrev pub suprema-of-ordinals-assumptions-initial-segment-of-sup-at-component {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (i : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α' i) x)) (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (α' i) x)
+suprema-of-ordinals-assumptions-initial-segment-of-sup-at-component pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-at-component {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-is-initial-segment-of-some-component
+abbrev pub suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-is-initial-segment-of-some-component {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α')) → suprema.∥◌∥ {𝓤 + 1} pt₁ (Sigma {𝓤, 𝓤 + 1} I (λ i. Sigma {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) (λ x. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α') y) (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (α' i) x))))
+suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-is-initial-segment-of-some-component ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = suprema.initial-segment-of-sup-is-initial-segment-of-some-component {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+
+-- @generated suprema-of-ordinals-assumptions-initial-segment-of-sup-is-initial-segment-of-some-component
+abbrev pub suprema-of-ordinals-assumptions-initial-segment-of-sup-is-initial-segment-of-some-component {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α')) → suprema.∥◌∥ {𝓤 + 1} pt₁ (Sigma {𝓤, 𝓤 + 1} I (λ i. Sigma {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) (λ x. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α') y) (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (α' i) x))))
+suprema-of-ordinals-assumptions-initial-segment-of-sup-is-initial-segment-of-some-component pt₀ pt₁ pt₂ pt₃ pt₄ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-initial-segment-of-sup-is-initial-segment-of-some-component {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sum-to-sup
+abbrev pub suprema-of-ordinals-assumptions-suprema-sum-to-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i))) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')
+suprema-of-ordinals-assumptions-suprema-sum-to-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sum-to-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sum-to-sup
+abbrev pub suprema-of-ordinals-assumptions-sum-to-sup {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i))) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')
+suprema-of-ordinals-assumptions-sum-to-sup pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sum-to-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sum-to-sup-is-surjection
+abbrev pub suprema-of-ordinals-assumptions-suprema-sum-to-sup-is-surjection {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → suprema.is-surjection {𝓤, 𝓤} pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i))} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')} (suprema.sum-to-sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')
+suprema-of-ordinals-assumptions-suprema-sum-to-sup-is-surjection ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr = suprema.sum-to-sup-is-surjection {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr
+
+-- @generated suprema-of-ordinals-assumptions-sum-to-sup-is-surjection
+abbrev pub suprema-of-ordinals-assumptions-sum-to-sup-is-surjection {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → suprema.is-surjection {𝓤, 𝓤} pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i))} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')} (suprema.sum-to-sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')
+suprema-of-ordinals-assumptions-sum-to-sup-is-surjection pt₀ pt₁ pt₂ pt₃ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sum-to-sup-is-surjection {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-composition-⊴
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-composition-⊴ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓤}} → (ρ : I → J) → (α' : J → Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = I} {Y = J} {Z = λ x. Ordinal {𝓤}} α' ρ)) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = J} α')
+suprema-of-ordinals-assumptions-suprema-sup-composition-⊴ ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-composition-⊴ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-composition-⊴
+abbrev pub suprema-of-ordinals-assumptions-sup-composition-⊴ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓤}} → (ρ : I → J) → (α' : J → Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = I} {Y = J} {Z = λ x. Ordinal {𝓤}} α' ρ)) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = J} α')
+suprema-of-ordinals-assumptions-sup-composition-⊴ pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-composition-⊴ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → suprema.◌is-image-of◌ {𝓤, 𝓤} pt₀ ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')) (Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)))
+suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr = suprema.sup-is-image-of-sum {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-is-image-of-sum
+abbrev pub suprema-of-ordinals-assumptions-sup-is-image-of-sum {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → suprema.◌is-image-of◌ {𝓤, 𝓤} pt₀ ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')) (Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)))
+suprema-of-ordinals-assumptions-sup-is-image-of-sum pt₀ pt₁ pt₂ pt₃ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum-to-ordinals
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum-to-ordinals {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → ◌≃◌ {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')) (suprema.image {𝓤, 𝓤 + 1} pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i))} {Y = Ordinal {𝓤}} (suprema.sum-to-ordinals {𝓤} {I = I} α'))
+suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum-to-ordinals ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-is-image-of-sum-to-ordinals {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-is-image-of-sum-to-ordinals
+abbrev pub suprema-of-ordinals-assumptions-sup-is-image-of-sum-to-ordinals {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → ◌≃◌ {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')) (suprema.image {𝓤, 𝓤 + 1} pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i))} {Y = Ordinal {𝓤}} (suprema.sum-to-ordinals {𝓤} {I = I} α'))
+suprema-of-ordinals-assumptions-sup-is-image-of-sum-to-ordinals pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-is-image-of-sum-to-ordinals {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-is-least-upper-bound
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-is-least-upper-bound {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → ◌×'◌ {𝓤, 𝓤 + 1} ((i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')) ((β : Ordinal {𝓤}) → ((i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') β)
+suprema-of-ordinals-assumptions-suprema-sup-is-least-upper-bound ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-is-least-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-is-least-upper-bound
+abbrev pub suprema-of-ordinals-assumptions-sup-is-least-upper-bound {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → ◌×'◌ {𝓤, 𝓤 + 1} ((i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')) ((β : Ordinal {𝓤}) → ((i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') β)
+suprema-of-ordinals-assumptions-sup-is-least-upper-bound pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-is-least-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') β
+suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-is-lower-bound-of-upper-bounds
+abbrev pub suprema-of-ordinals-assumptions-sup-is-lower-bound-of-upper-bounds {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') β
+suprema-of-ordinals-assumptions-sup-is-lower-bound-of-upper-bounds pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds-behaviour
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds-behaviour {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (f : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → (i : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) → ◌＝◌ {𝓤} {X = (β).pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') β (suprema.sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α' β f) (suprema.q {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α' i x)) (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) β (f i) x)
+suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds-behaviour ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-is-lower-bound-of-upper-bounds-behaviour {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-is-lower-bound-of-upper-bounds-behaviour
+abbrev pub suprema-of-ordinals-assumptions-sup-is-lower-bound-of-upper-bounds-behaviour {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (f : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) β) → (i : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) → ◌＝◌ {𝓤} {X = (β).pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') β (suprema.sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α' β f) (suprema.q {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α' i x)) (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) β (f i) x)
+suprema-of-ordinals-assumptions-sup-is-lower-bound-of-upper-bounds-behaviour pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-is-lower-bound-of-upper-bounds-behaviour {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')
+suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-is-upper-bound
+abbrev pub suprema-of-ordinals-assumptions-sup-is-upper-bound {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α')
+suprema-of-ordinals-assumptions-sup-is-upper-bound pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound-jointly-surjective
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound-jointly-surjective {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')) → suprema.Exists {𝓤, 𝓤} pt₀ I (λ i. Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) (λ x. ◌＝◌ {𝓤} {X = (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α').pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α') (suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α' i) x) y))
+suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound-jointly-surjective ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr = suprema.sup-is-upper-bound-jointly-surjective {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-is-upper-bound-jointly-surjective
+abbrev pub suprema-of-ordinals-assumptions-sup-is-upper-bound-jointly-surjective {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α')) → suprema.Exists {𝓤, 𝓤} pt₀ I (λ i. Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α' i)) (λ x. ◌＝◌ {𝓤} {X = (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α').pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α' i) (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α') (suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α' i) x) y))
+suprema-of-ordinals-assumptions-sup-is-upper-bound-jointly-surjective pt₀ pt₁ pt₂ pt₃ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-is-upper-bound-jointly-surjective {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-monotone
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-monotone {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : I → Ordinal {𝓤}) → (x : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) (β i)) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β)
+suprema-of-ordinals-assumptions-suprema-sup-monotone ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-monotone {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-monotone
+abbrev pub suprema-of-ordinals-assumptions-sup-monotone {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : I → Ordinal {𝓤}) → (x : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α' i) (β i)) → ◌⊴◌ {𝓤, 𝓤} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β)
+suprema-of-ordinals-assumptions-sup-monotone pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-monotone {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-of-constant-family
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-of-constant-family {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (I : ◌̇ {𝓤}) → (γ' : Ordinal {𝓤}) → (x : suprema.∥◌∥ {𝓤} pt₀ I) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} (λ x'. γ')) γ'
+suprema-of-ordinals-assumptions-suprema-sup-of-constant-family ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = suprema.sup-of-constant-family {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-of-constant-family
+abbrev pub suprema-of-ordinals-assumptions-sup-of-constant-family {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (I : ◌̇ {𝓤}) → (γ' : Ordinal {𝓤}) → (x : suprema.∥◌∥ {𝓤} pt₀ I) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} (λ x'. γ')) γ'
+suprema-of-ordinals-assumptions-sup-of-constant-family pt₀ pt₁ pt₂ pt₃ pt₄ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-of-constant-family {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+
+-- @generated suprema-of-ordinals-assumptions-suprema-sup-pointwise-equal
+abbrev pub suprema-of-ordinals-assumptions-suprema-sup-pointwise-equal {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : I → Ordinal {𝓤}) → (x : ◌∼◌ {𝓤, 𝓤 + 1} I (λ x. Ordinal {𝓤}) α' β) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β)
+suprema-of-ordinals-assumptions-suprema-sup-pointwise-equal ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-pointwise-equal {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+
+-- @generated suprema-of-ordinals-assumptions-sup-pointwise-equal
+abbrev pub suprema-of-ordinals-assumptions-sup-pointwise-equal {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → (β : I → Ordinal {𝓤}) → (x : ◌∼◌ {𝓤, 𝓤 + 1} I (λ x. Ordinal {𝓤}) α' β) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α') (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β)
+suprema-of-ordinals-assumptions-sup-pointwise-equal pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup-pointwise-equal {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
 

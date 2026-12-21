@@ -2,9 +2,9 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Id use transport, ◌⁻¹, ◌∙◌
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
-from VibeTopology.MLTT.Negation use ¬◌
+from VibeTopology.MLTT.Negation use ¬¬◌, ¬◌
 from VibeTopology.MLTT.Plus-Type use ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
@@ -12,6 +12,7 @@ from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use different-from-₀-equal-₁, zero-is-not-one
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use ◌↔◌
+from VibeTopology.UF.Base use Nat, NatΣ
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 from VibeTopology.UF.Subsingletons use is-prop, is-singleton, singletons-are-props, 𝟘-is-prop
 
@@ -74,4 +75,32 @@ abbrev pub ∨-is-prop {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {�
 -- @generated empty-is-uninhabited
 abbrev pub empty-is-uninhabited {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → (x : ¬◌ {𝓤} X) → ¬◌ {𝓤} ((pt₀).∥◌∥ X)
 empty-is-uninhabited pt₀ pt₁ X v = (pt₁).∥∥-rec X (𝟘 {0}) (𝟘-is-prop {0}) v
+
+-- @generated ∥∥-functor₂
+abbrev pub ∥∥-functor₂ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓦}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓦} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓥, 𝓦} pt₁) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (x : X → Y → Z) → (x' : (pt₀).∥◌∥ X) → (x'' : (pt₁).∥◌∥ Y) → (pt₂).∥◌∥ Z
+∥∥-functor₂ pt₀ pt₁ pt₂ pt₃ pt₄ {X = X} {Y = Y} {Z = Z} f' s t = (pt₃).∥∥-rec X ((pt₂).∥◌∥ Z) ((pt₂).∥∥-is-prop Z) (λ x. ∥∥-functor {𝓥, 𝓦} pt₁ pt₂ pt₄ {X = Y} {Y = Z} (f' x) t) s
+
+-- @generated pt-gdn
+abbrev pub pt-gdn {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : (pt₀).∥◌∥ X) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → (P : ◌̇ {𝓥}) → (x' : is-prop {𝓥} P) → (x'' : X → P) → P
+pt-gdn pt₀ {X = X} s pt₁ P isp u = (pt₁).∥∥-rec X P isp u s
+
+-- @generated inhabited-is-nonempty
+abbrev pub inhabited-is-nonempty {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → (x : (pt₀).∥◌∥ X) → ¬¬◌ {𝓤} X
+inhabited-is-nonempty pt₀ pt₁ X s = pt-gdn {𝓤, 0} pt₀ {X = X} s pt₁ (𝟘 {0}) (𝟘-is-prop {0})
+
+-- @generated φ
+abbrev pub φ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (P : (pt).∥◌∥ X → ◌̇ {𝓥}) → (i : (s : (pt).∥◌∥ X) → is-prop {𝓥} (P s)) → (f' : (x : X) → P ((pt).∣◌∣ X x)) → (s : (pt).∥◌∥ X) → (x : X) → P s
+φ pt {X = X} P i f' s x = transport {𝓤, 𝓥} {X = (pt).∥◌∥ X} P {x = (pt).∣◌∣ X x} {y = s} ((pt).∥∥-is-prop X ((pt).∣◌∣ X x) s) (f' x)
+
+-- @generated φ'
+abbrev pub φ' {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : (pt₀).∥◌∥ X → ◌̇ {𝓥}) → (i : (s : (pt₀).∥◌∥ X) → is-prop {𝓥} (P s)) → (f' : (x : X) → P ((pt₀).∣◌∣ X x)) → (s : (pt₀).∥◌∥ X) → (x : (pt₀).∥◌∥ X) → P s
+φ' pt₀ pt₁ {X = X} P i f' s = (pt₁).∥∥-rec X (P s) (i s) (φ {𝓤, 𝓥} pt₀ {X = X} P i f' s)
+
+-- @generated ∥∥-induction
+abbrev pub ∥∥-induction {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : (pt₀).∥◌∥ X → ◌̇ {𝓥}) → (x : (s : (pt₀).∥◌∥ X) → is-prop {𝓥} (P s)) → (x' : (x' : X) → P ((pt₀).∣◌∣ X x')) → (s : (pt₀).∥◌∥ X) → P s
+∥∥-induction pt₀ pt₁ {X = X} P i f' s = φ' {𝓤, 𝓥} pt₀ pt₁ {X = X} P i f' s s
+
+-- @generated Nat∃
+abbrev pub Nat∃ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (x : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x' : ∃ {𝓤, 𝓥} pt₀ {X = X} A) → ∃ {𝓤, 𝓦} pt₁ {X = X} B
+Nat∃ pt₀ pt₁ pt₂ X A B ζ = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀ pt₁ pt₂ {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ)
 

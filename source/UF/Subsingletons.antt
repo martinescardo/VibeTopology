@@ -5,7 +5,7 @@ from VibeTopology.MLTT.Empty use unique-from-𝟘, 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use J, ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
-from VibeTopology.MLTT.Negation use ◌≠◌
+from VibeTopology.MLTT.Negation use ¬◌, ◌≠◌
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
@@ -169,4 +169,12 @@ abbrev pub ∃!-uniqueness' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌�
 -- @generated ∃!-uniqueness
 abbrev pub ∃!-uniqueness {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (u : ∃! {𝓤, 𝓥} {X = X} A) → (x : X) → (a : A x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (description {𝓤, 𝓥} {X = X} {A = A} u) record { pr₁ = x ; pr₂ = a }
 ∃!-uniqueness {X = X} {A = A'} u x a = ∃!-uniqueness' {𝓤, 𝓥} {X = X} {A = A'} u record { pr₁ = x ; pr₂ = a }
+
+-- @generated ×-𝟘-is-prop
+abbrev pub ×-𝟘-is-prop {𝓤 𝓥} : (X : ◌̇ {𝓤}) → is-prop {𝓤 ⊔ 𝓥} (◌×'◌ {𝓤, 𝓥} X (𝟘 {𝓥}))
+×-𝟘-is-prop X r = λ y. 𝟘-elim {𝓤 ⊔ 𝓥, 𝓥} {A = ◌＝◌ {𝓤 ⊔ 𝓥} {X = ◌×'◌ {𝓤, 𝓥} X (𝟘 {𝓥})} record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } y} (r).pr₂
+
+-- @generated +-is-prop
+abbrev pub +-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : is-prop {𝓤} X) → (x' : is-prop {𝓥} Y) → (x'' : X → ¬◌ {𝓥} Y) → is-prop {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} X Y)
++-is-prop {X = X} Y = sum-of-contradictory-props {𝓤, 𝓥, 0} {P = X} {Q = Y}
 

@@ -3,7 +3,11 @@ pub mod Apartness
 pub mod CantorSchroederBernstein
 pub mod CoNaturals
 pub mod DedekindReals
+pub mod DiscreteGraphicMonoids
+pub mod DomainTheory
+pub mod Factorial
 pub mod Fin
+pub mod Groups
 pub mod InjectiveTypes
 pub mod Integers
 pub mod MGS
@@ -12,9 +16,11 @@ pub mod Modal
 pub mod Naturals
 pub mod Notation
 pub mod NotionsOfDecidability
+pub mod OrderedTypes
 pub mod Ordinals
 pub mod Quotient
 pub mod Rationals
+pub mod Relations
 pub mod Slice
 pub mod SyntheticHomotopyTheory
 pub mod TWA

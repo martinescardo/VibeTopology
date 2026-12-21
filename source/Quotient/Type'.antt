@@ -69,3 +69,11 @@ large-set-quotients-exist₃ r = general-set-quotients-exist⁺₃ {𝓤, 𝓥, 
 abbrev pub ◌≈[◌]'◌ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (x' : EqRel {𝓤, 𝓥} X) → (x'' : X) → ◌̇ {𝓥}
 ◌≈[◌]'◌ {X = X} x r y = (r).pr₁ x y
 
+-- @generated are-effective⁼
+abbrev pub are-effective⁼ {𝓤 𝓥} : (sq : general-set-quotients-exist⁼₂ {𝓤, 𝓥}) → Type _
+are-effective⁼ sq = (X : ◌̇ {𝓤}) → (R : EqRel {𝓤, 𝓥} X) → (x : X) → (y : X) → ◌＝◌ {𝓥 ⊔ 𝓤} {X = (sq).◌/◌ X R} ((sq).η/ X R x) ((sq).η/ X R y) → ◌≈[◌]'◌ {𝓤, 𝓥} {X = X} x R y
+
+-- @generated are-effective⁺
+abbrev pub are-effective⁺ {𝓤 𝓥} : (sq : general-set-quotients-exist⁺₂ {𝓤, 𝓥}) → Type _
+are-effective⁺ sq = (X : ◌̇ {𝓤}) → (R : EqRel {𝓤, 𝓥} X) → (x : X) → (y : X) → ◌＝◌ {(𝓥 + 1) ⊔ 𝓤} {X = (sq).◌/◌ X R} ((sq).η/ X R x) ((sq).η/ X R y) → ◌≈[◌]'◌ {𝓤, 𝓥} {X = X} x R y
+

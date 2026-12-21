@@ -44,17 +44,15 @@ to-T-＝ α' {n = n} {n' = n'} p e e' = to-subtype-＝ {0, 0} {X = ℕ} {A = λ 
 abbrev pub has-at-most-one-₁ : (x : ℕ → 𝟚) → ◌̇ {0}
 has-at-most-one-₁ α' = is-prop {0} (T α')
 
+-- @generated h'-split
+abbrev pub h'-split : (α' : ℕ → 𝟚) → (h'' : has-at-most-one-₁ α') → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = 𝟚} (cons ₀ α' pr₁) ₁) → (pr₁' : ℕ) → (pr₂' : ◌＝◌ {0} {X = 𝟚} (cons ₀ α' pr₁') ₁) → ◌＝◌ {0} {X = T (cons ₀ α')} record { pr₁ = pr₁ ; pr₂ = pr₂ } record { pr₁ = pr₁' ; pr₂ = pr₂' }
+h'-split α' h'' zero e pr₁ pr₂ = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T (cons ₀ α')} record { pr₁ = zero ; pr₂ = e } record { pr₁ = pr₁ ; pr₂ = pr₂ }} e
+h'-split α' h'' (succ n) e zero e' = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T (cons ₀ α')} record { pr₁ = succ n ; pr₂ = e } record { pr₁ = zero ; pr₂ = e' }} e'
+h'-split α' h'' (succ n) e (succ n') e' = to-T-＝ (cons ₀ α') {n = succ n} {n' = succ n'} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = n} {x' = n'} (index-uniqueness α' h'' {n = n} {n' = n'} e e')) e e'
+
 -- @generated h'
-abbrev h'-split-split : (α' : ℕ → 𝟚) → (h'' : has-at-most-one-₁ α') → (x₁ : ℕ) → (x₂ : ◌＝◌ {0} {X = 𝟚} (cons ₀ α' x₁) ₁) → (y₁ : ℕ) → (y₂ : ◌＝◌ {0} {X = 𝟚} (cons ₀ α' y₁) ₁) → ◌＝◌ {0} {X = T (cons ₀ α')} record { pr₁ = x₁ ; pr₂ = x₂ } record { pr₁ = y₁ ; pr₂ = y₂ }
-h'-split-split α' h'' zero e y₁ y₂ = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T (cons ₀ α')} record { pr₁ = zero ; pr₂ = e } record { pr₁ = y₁ ; pr₂ = y₂ }} e
-h'-split-split α' h'' (succ n) e zero e' = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T (cons ₀ α')} record { pr₁ = succ n ; pr₂ = e } record { pr₁ = zero ; pr₂ = e' }} e'
-h'-split-split α' h'' (succ n) e (succ n') e' = to-T-＝ (cons ₀ α') {n = succ n} {n' = succ n'} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = n} {x' = n'} (index-uniqueness α' h'' {n = n} {n' = n'} e e')) e e'
-
-abbrev h'-split : (α' : ℕ → 𝟚) → (h'' : has-at-most-one-₁ α') → (x₁ : ℕ) → (x₂ : ◌＝◌ {0} {X = 𝟚} (cons ₀ α' x₁) ₁) → (y : T (cons ₀ α')) → ◌＝◌ {0} {X = T (cons ₀ α')} record { pr₁ = x₁ ; pr₂ = x₂ } y
-h'-split α' h'' x₁ x₂ y = h'-split-split α' h'' x₁ x₂ (y).pr₁ (y).pr₂
-
 abbrev pub h' : (α' : ℕ → 𝟚) → (h'' : has-at-most-one-₁ α') → has-at-most-one-₁ (cons ₀ α')
-h' α' h'' = λ x y. h'-split α' h'' (x).pr₁ (x).pr₂ y
+h' α' h'' x y = h'-split α' h'' (x).pr₁ (x).pr₂ (y).pr₁ (y).pr₂
 
 -- @generated ℕ∞'
 abbrev pub ℕ∞' : ◌̇ {0}
@@ -69,17 +67,15 @@ abbrev pub α : (x : ℕ) → 𝟚
 α zero = ₁
 α (succ n) = ₀
 
+-- @generated i-split
+abbrev pub i-split : (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = 𝟚} (α pr₁) ₁) → (pr₁' : ℕ) → (pr₂' : ◌＝◌ {0} {X = 𝟚} (α pr₁') ₁) → ◌＝◌ {0} {X = T α} record { pr₁ = pr₁ ; pr₂ = pr₂ } record { pr₁ = pr₁' ; pr₂ = pr₂' }
+i-split zero e zero e' = to-T-＝ α {n = zero} {n' = zero} (refl {x = zero}) e e'
+i-split zero e (succ n') e' = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T α} record { pr₁ = zero ; pr₂ = e } record { pr₁ = succ n' ; pr₂ = e' }} e'
+i-split (succ n) e pr₁ pr₂ = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T α} record { pr₁ = succ n ; pr₂ = e } record { pr₁ = pr₁ ; pr₂ = pr₂ }} e
+
 -- @generated i
-abbrev i-split-split : (x₁ : ℕ) → (x₂ : ◌＝◌ {0} {X = 𝟚} (α x₁) ₁) → (y₁ : ℕ) → (y₂ : ◌＝◌ {0} {X = 𝟚} (α y₁) ₁) → ◌＝◌ {0} {X = T α} record { pr₁ = x₁ ; pr₂ = x₂ } record { pr₁ = y₁ ; pr₂ = y₂ }
-i-split-split zero e zero e' = to-T-＝ α {n = zero} {n' = zero} (refl {x = zero}) e e'
-i-split-split zero e (succ n') e' = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T α} record { pr₁ = zero ; pr₂ = e } record { pr₁ = succ n' ; pr₂ = e' }} e'
-i-split-split (succ n) e y₁ y₂ = zero-is-one-elim {0} {A = ◌＝◌ {0} {X = T α} record { pr₁ = succ n ; pr₂ = e } record { pr₁ = y₁ ; pr₂ = y₂ }} e
-
-abbrev i-split : (x₁ : ℕ) → (x₂ : ◌＝◌ {0} {X = 𝟚} (α x₁) ₁) → (y : T α) → ◌＝◌ {0} {X = T α} record { pr₁ = x₁ ; pr₂ = x₂ } y
-i-split x₁ x₂ y = i-split-split x₁ x₂ (y).pr₁ (y).pr₂
-
 abbrev pub i : is-prop {0} (T α)
-i = λ x y. i-split (x).pr₁ (x).pr₂ y
+i x y = i-split (x).pr₁ (x).pr₂ (y).pr₁ (y).pr₂
 
 -- @generated h
 abbrev pub h : has-at-most-one-₁ α

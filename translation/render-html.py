@@ -986,8 +986,8 @@ def index_page(modules, originals):
 
 
 def tokens(module, antt, tokdir):
-    path = os.path.join(tokdir, page_of(module) + ".json")
-    if os.path.exists(path):
+    path = tokdir and os.path.join(tokdir, page_of(module) + ".json")
+    if path and os.path.exists(path):
         raw = open(path, "rb").read()
     else:
         r = subprocess.run([antt, "tokens", "--type-limit", "4096",

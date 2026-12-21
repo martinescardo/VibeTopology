@@ -200,3 +200,19 @@ transport-along-→' {A = A} B {a₁ = a₁} refl {X = X} f = refl {x = transpor
 abbrev pub sym-is-inverse' {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x} (refl {x = x}) (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = x} p (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p))
 sym-is-inverse' {X = X} {x = x} refl = refl {x = refl {x = x}}
 
+-- @generated transport-const
+abbrev pub transport-const {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {x : X} → {x' : X} → {y : Y} → (p : ◌＝◌ {𝓤} {X = X} x x') → ◌＝◌ {𝓥} {X = Y} (transport {𝓤, 𝓥} {X = X} (λ x''. Y) {x = x} {y = x'} p y) y
+transport-const {X = X} {Y = Y} {x = x} {y = y} refl = refl {x = transport {𝓤, 𝓥} {X = X} (λ x'. Y) {x = x} {y = x} (refl {x = x}) y}
+
+-- @generated Idtofun⁻¹
+abbrev pub Idtofun⁻¹ {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (x : ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) → (x' : Y) → X
+Idtofun⁻¹ {X = X} {Y = Y} = transport⁻¹ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (λ x. x) {x = X} {y = Y}
+
+-- @generated NatΠ
+abbrev pub NatΠ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (x : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x' : Π {𝓤, 𝓥} {X = X} A) → Π {𝓤, 𝓦} {X = X} B
+NatΠ X A B f g x = f x (g x)
+
+-- @generated transport₃
+abbrev pub transport₃ {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (A : X → Y → Z → ◌̇ {𝓣}) → {x : X} → {x' : X} → {y : Y} → {y' : Y} → {z : Z} → {z' : Z} → (x'' : ◌＝◌ {𝓤} {X = X} x x') → (x''' : ◌＝◌ {𝓥} {X = Y} y y') → (x'''' : ◌＝◌ {𝓦} {X = Z} z z') → (x''''' : A x y z) → A x' y' z'
+transport₃ {X = X} {Y = Y} {Z = Z} A {x = x} {y = y} {z = z} refl refl refl = λ x'. x'
+

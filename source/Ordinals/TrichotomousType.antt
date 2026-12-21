@@ -2,11 +2,15 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Sigma use Sigma
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.CanonicalMap use Canonical-Map
-from VibeTopology.Ordinals.Notions use is-trichotomous-order, is-well-order
-from VibeTopology.Ordinals.Type' use Ordinal, underlying-type-of-ordinal
-from VibeTopology.Ordinals.Underlying use Underlying
+from VibeTopology.Ordinals.Notions use extensional-po-is-prop-valued, is-trichotomous-order, is-well-order
+from VibeTopology.Ordinals.Type' use Ordinal, Prop-valuedness, underlying-type-is-set, underlying-type-of-ordinal
+from VibeTopology.Ordinals.Underlying use Underlying, underlying-porder₁
+from VibeTopology.UF.FunExt use FunExt
+from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.Subsingletons use is-prop
 
 -- @generated Ordinal₃
 abbrev pub Ordinal₃ {𝓤} : ◌̇ {𝓤 + 1}
@@ -35,4 +39,12 @@ canonical-map-Ordinal₃-Ordinal = record { ι = self-ι }
   where
   self-ι : Ordinal₃ {𝓤} → Ordinal {𝓤}
   self-ι r = (r).pr₁
+
+-- @generated underlying-type-is-set₃
+abbrev pub underlying-type-is-set₃ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (β : Ordinal₃ {𝓤}) → is-set {𝓤} ((underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ β)
+underlying-type-is-set₃ fe r = λ x y. underlying-type-is-set {𝓤} fe (r).pr₁ x y
+
+-- @generated ≼-prop-valued
+abbrev pub ≼-prop-valued {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (τ : Ordinal₃ {𝓤}) → (x : (underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ) → (y : (underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ) → is-prop {𝓤} (underlying-porder₁ {𝓤} {O = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} (λ α. is-trichotomous-order {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α))} record { ⟨◌⟩ = λ v. (v).pr₁.pr₁ ; underlying-order = (underlying-type-of-3-ordinal {𝓤}).underlying-order } τ x y)
+≼-prop-valued fe τ = extensional-po-is-prop-valued {𝓤, 𝓤} {X = (underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ} ((underlying-type-of-3-ordinal {𝓤}).underlying-order τ) fe fe (Prop-valuedness {𝓤} ((canonical-map-Ordinal₃-Ordinal {𝓤}).ι τ))
 

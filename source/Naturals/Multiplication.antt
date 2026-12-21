@@ -12,6 +12,7 @@ from VibeTopology.MLTT.NaturalNumbers use ℕ-induction
 from VibeTopology.MLTT.Negation use ¬◌
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.Naturals.Addition use addition-associativity, addition-commutativity, addition-left-cancellable, succ-left, ◌+◌
+from VibeTopology.Naturals.Order use <-+, <-adding, Strict-Order-ℕ-ℕ
 from VibeTopology.Naturals.Properties use positive-not-zero, pred, succ-pred'
 
 -- @generated ◌*◌
@@ -156,4 +157,22 @@ abbrev pub γ₅ : (x : ℕ) → (y : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = ℕ
 -- @generated succ-pred-multiplication
 abbrev pub succ-pred-multiplication : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ y)) (succ (pred (◌*◌ (succ x) (succ y))))
 succ-pred-multiplication x y = ◌⁻¹ {0} {X = ℕ} {x = succ (pred (◌*◌ (succ x) (succ y)))} {y = ◌*◌ (succ x) (succ y)} (succ-pred' (◌*◌ (succ x) (succ y)) (γ₅ x y))
+
+-- @generated less-than-pos-mult
+abbrev pub less-than-pos-mult : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (Strict-Order-ℕ-ℕ).◌<◌ x (◌*◌ y (succ z))
+less-than-pos-mult x y z l = <-+ x y (◌*◌ y z) l
+
+-- @generated γ₆
+abbrev pub γ₆ : (m : ℕ) → (n : ℕ) → (k : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (rec : (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ k)) (◌*◌ n (succ k))) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ (succ k))) (◌*◌ n (succ (succ k)))
+γ₆ m n k l rec = <-adding m n (◌*◌ m (succ k)) (◌*◌ n (succ k)) l rec
+
+-- @generated multiplication-preserves-strict-order
+abbrev pub multiplication-preserves-strict-order : (m : ℕ) → (n : ℕ) → (k : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ k)) (◌*◌ n (succ k))
+multiplication-preserves-strict-order m n zero l = l
+multiplication-preserves-strict-order m n (succ k) l = γ₆ m n k l (multiplication-preserves-strict-order m n k l)
+
+-- @generated multiplication-preserves-strict-order'
+abbrev pub multiplication-preserves-strict-order' : (m : ℕ) → (n : ℕ) → (k : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ zero k) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m k) (◌*◌ n k)
+multiplication-preserves-strict-order' m n zero l p = 𝟘-elim {0, 0} {A = (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m zero) (◌*◌ n zero)} p
+multiplication-preserves-strict-order' m n (succ k) l p = multiplication-preserves-strict-order m n k l
 

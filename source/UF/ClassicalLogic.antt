@@ -5,15 +5,21 @@ from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
 from VibeTopology.MLTT.Negation use is-empty, is-nonempty, ¬¬◌, ¬◌
-from VibeTopology.MLTT.Plus use cases
+from VibeTopology.MLTT.Pi use Pi
+from VibeTopology.MLTT.Plus use Cases, cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Sigma use Sigma
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Notation.General use ◌↔◌
 from VibeTopology.UF.DiscreteAndSeparated use discrete-types-are-sets, is-discrete
 from VibeTopology.UF.Equiv use equiv-to-prop
-from VibeTopology.UF.FunExt use funext
+from VibeTopology.UF.FunExt use FunExt, funext
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Subsingletons use is-prop
-from VibeTopology.UF.Subsingletons-FunExt use decidability-of-prop-is-prop
+from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use decidability-of-prop-is-prop, negations-are-props, Π-is-prop
 from VibeTopology.UF.Univalence use is-univalent
 from VibeTopology.UF.UniverseEmbedding use Lift, Lift-is-universe-embedding, lower
 from VibeTopology.UF.Universes use universes-are-not-sets
@@ -90,4 +96,60 @@ EM-gives-DNE em P i φ = cases {𝓤, 𝓤, 𝓤} {X = P} {Y = ¬◌ {𝓤} P} {
 -- @generated Excluded-Middle
 abbrev pub Excluded-Middle {𝓤} : Type _
 Excluded-Middle = EM {𝓤}
+
+-- @generated typal-WEM
+abbrev pub typal-WEM {𝓤} : ◌̇ {𝓤 + 1}
+typal-WEM = (A : ◌̇ {𝓤}) → ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬¬◌ {𝓤} A)
+
+-- @generated WEM-gives-typal-WEM
+abbrev pub WEM-gives-typal-WEM {𝓤} : (x : funext {𝓤, 0}) → (x' : WEM {𝓤}) → typal-WEM {𝓤}
+WEM-gives-typal-WEM fe wem' A = Cases {𝓤, 𝓤, 𝓤} {X = ¬◌ {𝓤} (¬◌ {𝓤} A)} {Y = ¬¬◌ {𝓤} (¬◌ {𝓤} A)} {A = ◌+◌ {𝓤, 𝓤} (¬◌ {𝓤} A) (¬◌ {𝓤} (¬◌ {𝓤} A))} (wem' (¬◌ {𝓤} A) (negations-are-props {𝓤} fe A)) inr (λ x. inl (λ x'. x (λ u. u x')))
+
+-- @generated ∃
+abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+
+-- @generated γ
+abbrev pub γ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (em : EM {𝓤 ⊔ 𝓥}) → (f' : ¬◌ {𝓤 ⊔ 𝓥} ((x : X) → ¬◌ {𝓥} (A x))) → ¬¬◌ {𝓤 ⊔ 𝓥} (∃ {𝓤, 𝓥} pt {X = X} A)
+γ pt X A em f' g = f' (λ x a. g ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) record { pr₁ = x ; pr₂ = a }))
+
+-- @generated Exists
+abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+
+-- @generated not-Π-not-implies-∃
+abbrev pub not-Π-not-implies-∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (x : EM {𝓤 ⊔ 𝓥}) → (x' : ¬◌ {𝓤 ⊔ 𝓥} ((x' : X) → ¬◌ {𝓥} (A x'))) → Exists {𝓤, 𝓥} pt X A
+not-Π-not-implies-∃ pt X A em f' = EM-gives-DNE {𝓤 ⊔ 𝓥} em (PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} A) ((pt).∥∥-is-prop (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A)) (γ {𝓤, 𝓥} pt X A em f')
+
+-- @generated I
+abbrev pub I {𝓤} : (fe : funext {𝓤, 0}) → (ϕ : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ Q. ◌↔◌ {𝓤, 𝓤} P (¬◌ {𝓤} Q))) → (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (x : Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ Q. ◌↔◌ {𝓤, 𝓤} P (¬◌ {𝓤} Q))) → (x' : ¬¬◌ {𝓤} P) → P
+I fe ϕ P P_is_prop r ν = (r).pr₂.pr₂ (λ x. ν (λ x'. (r).pr₂.pr₁ x' x))
+
+-- @generated all-props-negative-gives-DNE
+abbrev pub all-props-negative-gives-DNE {𝓤} : (x : funext {𝓤, 0}) → (x' : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ Q. ◌↔◌ {𝓤, 𝓤} P (¬◌ {𝓤} Q))) → DNE {𝓤}
+all-props-negative-gives-DNE fe ϕ P P_is_prop = I {𝓤} fe ϕ P P_is_prop (ϕ P P_is_prop)
+
+-- @generated all-props-negative-gives-EM
+abbrev pub all-props-negative-gives-EM {𝓤} : (x : funext {𝓤, 0}) → (x' : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ Q. ◌↔◌ {𝓤, 𝓤} P (¬◌ {𝓤} Q))) → EM {𝓤}
+all-props-negative-gives-EM fe ϕ = DNE-gives-EM {𝓤} fe (all-props-negative-gives-DNE {𝓤} fe ϕ)
+
+-- @generated fe-and-em-give-propositional-truncations₁
+abbrev pub fe-and-em-give-propositional-truncations₁ {𝓤} : (fe : FunExt {𝓤, 0}) → propositional-truncations-exist₁ {𝓤}
+fe-and-em-give-propositional-truncations₁ fe = record { ∥◌∥ = ¬¬◌ {𝓤} ; ∥∥-is-prop = λ X. Π-is-prop {𝓤, 0} fe {X = ¬◌ {𝓤} X} (λ x. 𝟘 {0}) (λ x. 𝟘-is-prop {0}) ; ∣◌∣ = λ X x u. u x }
+
+-- @generated fe-and-em-give-propositional-truncations₂
+abbrev pub fe-and-em-give-propositional-truncations₂ {𝓤 𝓥} : (fe : FunExt {𝓤, 0}) → (em : Excluded-Middle {𝓥}) → propositional-truncations-exist₂ {𝓤, 𝓥} (fe-and-em-give-propositional-truncations₁ {𝓤} fe)
+fe-and-em-give-propositional-truncations₂ fe em = record { ∥∥-rec = λ X P i u φ. EM-gives-DNE {𝓥} em P i (λ x. φ (λ x'. x (u x'))) }
+
+-- @generated ∃-not+Π
+abbrev pub ∃-not+Π {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : EM {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x' : (x' : X) → is-prop {𝓥} (A x')) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Exists {𝓤, 𝓥} pt X (λ x''. ¬◌ {𝓥} (A x''))) (Pi {𝓤, 𝓥} X A)
+∃-not+Π pt em {X = X} A is_prop_valued = let r = PropositionalTruncation.Exists {𝓤, 𝓥} pt X (λ x. ¬◌ {𝓥} (A x)) in Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = r} {Y = ¬◌ {𝓤 ⊔ 𝓥} r} {A = ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} r ((x : X) → A x)} (em r (PropositionalTruncation.∃-is-prop {𝓤, 𝓥} pt X (λ x. ¬◌ {𝓥} (A x)))) inl (λ u. inr (λ x. EM-gives-DNE {𝓥} (lower-EM {𝓥, 𝓤 ⊔ 𝓥} em) (A x) (is_prop_valued x) (λ v. u ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v'. ¬◌ {𝓥} (A v'))) record { pr₁ = x ; pr₂ = v }))))
+
+-- @generated E
+abbrev pub E {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (em : EM {𝓤 ⊔ 𝓥}) → (i : (x : X) → is-prop {𝓥} (A x)) → (f' : ¬◌ {𝓤 ⊔ 𝓥} ((x : X) → A x)) → ◌̇ {𝓤 ⊔ 𝓥}
+E pt {X = X} A em i f' = PropositionalTruncation.Exists {𝓤, 𝓥} pt X (λ x. ¬◌ {𝓥} (A x))
+
+-- @generated not-Π-implies-∃-not
+abbrev pub not-Π-implies-∃-not {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (x : EM {𝓤 ⊔ 𝓥}) → (x' : (x' : X) → is-prop {𝓥} (A x')) → (x'' : ¬◌ {𝓤 ⊔ 𝓥} ((x'' : X) → A x'')) → Exists {𝓤, 𝓥} pt X (λ x'''. ¬◌ {𝓥} (A x'''))
+not-Π-implies-∃-not pt {X = X} A em i f' = Cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = E {𝓤, 𝓥} pt {X = X} A em i f'} {Y = ¬◌ {𝓤 ⊔ 𝓥} (E {𝓤, 𝓥} pt {X = X} A em i f')} {A = E {𝓤, 𝓥} pt {X = X} A em i f'} (em (E {𝓤, 𝓥} pt {X = X} A em i f') (PropositionalTruncation.∃-is-prop {𝓤, 𝓥} pt X (λ x. ¬◌ {𝓥} (A x)))) (λ x. x) (λ u. 𝟘-elim {𝓤 ⊔ 𝓥, 0} {A = E {𝓤, 𝓥} pt {X = X} A em i f'} (f' (λ x. EM-gives-DNE {𝓥} (lower-EM {𝓥, 𝓤} em) (A x) (i x) (λ v. u ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v'. ¬◌ {𝓥} (A v'))) record { pr₁ = x ; pr₂ = v })))))
 

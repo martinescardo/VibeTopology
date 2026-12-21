@@ -3,18 +3,25 @@
 
 from VibeTopology.Agda.Builtin.Nat use ℕ
 from VibeTopology.MLTT.Empty use 𝟘-elim
-from VibeTopology.MLTT.Id use ◌⁻¹
-from VibeTopology.MLTT.Identity-Type use ◌＝◌
-from VibeTopology.MLTT.Plus-Type use inl, inr
+from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Negation use is-decidable, ¬◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use 𝟚
+from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Naturals.Order use ℕ-ordinal, ◌<ℕ◌
 use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
+from VibeTopology.Ordinals.Equivalence use eqtoidₒ, ≃ₒ-gives-≃, ◌≃ₒ◌
 use VibeTopology.Ordinals.OrdinalOfOrdinals as Ordinals⋅OrdinalOfOrdinals
-from VibeTopology.Ordinals.Type' use Ord, Ordinal, underlying-type-of-ordinal
-from VibeTopology.TypeTopology.GenericConvergentSequence use is-decreasing, ι𝟙, ℕ-to-ℕ∞-order-preserving, ∞-≺-largest, ⊏-gives-<
-from VibeTopology.UF.FunExt use FunExt
+from VibeTopology.Ordinals.OrdinalOfOrdinals use bisimilarity-gives-ordinal-equiv
+from VibeTopology.Ordinals.Type' use Ord, Ordinal, OrdinalStructure, underlying-type-of-ordinal
+from VibeTopology.Taboos.LPO use LPO, ι𝟙-has-section-gives-LPO, ι𝟙-inverse
+from VibeTopology.TypeTopology.GenericConvergentSequence use Canonical-Map-ℕ-ℕ∞, is-decreasing, not-finite-is-∞, ι𝟙, ℕ-to-ℕ∞-lc, ℕ-to-ℕ∞-order-preserving, ℕ∞, ∞, ∞-is-not-finite, ∞-≺-largest, ⊏-gives-<
+from VibeTopology.UF.Equiv use is-equiv, ◌≃◌
+from VibeTopology.UF.FunExt use Fun-Ext, FunExt
 from VibeTopology.UF.UA-FunExt use Univalence-gives-FunExt
 from VibeTopology.UF.Univalence use Univalence
 
@@ -57,4 +64,110 @@ abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}
 -- @generated ω+𝟙-is-⊴-ℕ∞
 abbrev pub ω+𝟙-is-⊴-ℕ∞ : (ua : Univalence {0}) → ◌⊴◌ {0, 0} (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ℕ∞ₒ ua)
 ω+𝟙-is-⊴-ℕ∞ ua = record { pr₁ = ι𝟙 ; pr₂ = record { pr₁ = i ua ; pr₂ = p ua } }
+
+-- @generated p-inr
+abbrev pub p-inr : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (y : ℕ∞) → (w1 : ¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι n)))) → (e' : is-decidable {0} (Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} y ((Canonical-Map-ℕ-ℕ∞).ι m)))) → (x' : (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x y) → (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x (inr w1)) (ι𝟙-inverse y e')
+p-inr ua lpo x y f e' r' = 𝟘-elim {0, 0} {A = (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x (inr f)) (ι𝟙-inverse y e')} (∞-is-not-finite (r').pr₁ (◌∙◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} {x = ∞} {y = x} {z = (Canonical-Map-ℕ-ℕ∞).ι (r').pr₁} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} {x = x} {y = ∞} (not-finite-is-∞ (fe {0, 0} ua ua) {u = x} (λ x' y'. f record { pr₁ = x' ; pr₂ = y' }))) (r').pr₂.pr₁))
+
+-- @generated p-inl-inr-reordered
+abbrev pub p-inl-inr-reordered : (ua : Univalence {0}) → (lpo : LPO) → (y : ℕ∞) → (pr₁ : ℕ) → (x : ℕ∞) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (w1 : ¬◌ {0} (Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} y ((Canonical-Map-ℕ-ℕ∞).ι m)))) → (x' : (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x y) → (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x (inl record { pr₁ = pr₁ ; pr₂ = pr₂ })) (ι𝟙-inverse y (inr w1))
+p-inl-inr-reordered ua lpo y n _ refl f l = record {  }
+
+-- @generated p-inl-inr
+abbrev pub p-inl-inr : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (y : ℕ∞) → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (w1 : ¬◌ {0} (Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} y ((Canonical-Map-ℕ-ℕ∞).ι m)))) → (x' : (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x y) → (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x (inl record { pr₁ = pr₁ ; pr₂ = pr₂ })) (ι𝟙-inverse y (inr w1))
+p-inl-inr ua lpo x y pr₁ pr₂ w1 x8 = p-inl-inr-reordered ua lpo y pr₁ x pr₂ w1 x8
+
+-- @generated p-inl-inl-reordered
+abbrev pub p-inl-inl-reordered : (ua : Univalence {0}) → (lpo : LPO) → (pr₁ : ℕ) → (x : ℕ∞) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (pr₁' : ℕ) → (y : ℕ∞) → (pr₂' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} y ((Canonical-Map-ℕ-ℕ∞).ι pr₁')) → (x' : (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x y) → (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x (inl record { pr₁ = pr₁ ; pr₂ = pr₂ })) (ι𝟙-inverse y (inl record { pr₁ = pr₁' ; pr₂ = pr₂' }))
+p-inl-inl-reordered ua lpo n _ refl m _ refl r' = transport⁻¹ {0, 0} {X = ℕ} (λ -'. ◌<ℕ◌ -' m) {x = n} {y = (r').pr₁} (ℕ-to-ℕ∞-lc n (r').pr₁ (r').pr₂.pr₁) (⊏-gives-< (r').pr₁ m (r').pr₂.pr₂)
+
+-- @generated p-inl-inl
+abbrev pub p-inl-inl : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (y : ℕ∞) → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (pr₁' : ℕ) → (pr₂' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} y ((Canonical-Map-ℕ-ℕ∞).ι pr₁')) → (x' : (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x y) → (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x (inl record { pr₁ = pr₁ ; pr₂ = pr₂ })) (ι𝟙-inverse y (inl record { pr₁ = pr₁' ; pr₂ = pr₂' }))
+p-inl-inl ua lpo x y pr₁ pr₂ pr₁' pr₂' x9 = p-inl-inl-reordered ua lpo pr₁ x pr₂ pr₁' y pr₂' x9
+
+-- @generated p-inl
+abbrev pub p-inl : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (y : ℕ∞) → (w1 : Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι n))) → (e' : is-decidable {0} (Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} y ((Canonical-Map-ℕ-ℕ∞).ι m)))) → (x' : (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x y) → (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x (inl w1)) (ι𝟙-inverse y e')
+p-inl ua lpo x y w1 (inl w1') x7 = p-inl-inl ua lpo x y (w1).pr₁ (w1).pr₂ (w1').pr₁ (w1').pr₂ x7
+p-inl ua lpo x y w1 (inr w1') x7 = p-inl-inr ua lpo x y (w1).pr₁ (w1).pr₂ w1' x7
+
+-- @generated p₁
+abbrev pub p₁ : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (y : ℕ∞) → (d : is-decidable {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι n)))) → (e' : is-decidable {0} (Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} y ((Canonical-Map-ℕ-ℕ∞).ι m)))) → (x' : (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x y) → (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ι𝟙-inverse x d) (ι𝟙-inverse y e')
+p₁ ua lpo x y (inl w1) e' x7 = p-inl ua lpo x y w1 e' x7
+p₁ ua lpo x y (inr w1) e' x7 = p-inr ua lpo x y w1 e' x7
+
+-- @generated ι𝟙-inverse-inl-inr
+abbrev pub ι𝟙-inverse-inl-inr : (lpo : LPO) → (u : ℕ∞) → (w1 : ¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι n)))) → (m : ℕ) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι m)) → ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse u (inr w1)) (inl m)
+ι𝟙-inverse-inl-inr lpo u g m q = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse u (inr g)) (inl m)} (g record { pr₁ = m ; pr₂ = q })
+
+-- @generated ι𝟙-inverse-inl-inl-reordered
+abbrev pub ι𝟙-inverse-inl-inl-reordered : (lpo : LPO) → (pr₁ : ℕ) → (u : ℕ∞) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (m : ℕ) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι m)) → ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse u (inl record { pr₁ = pr₁ ; pr₂ = pr₂ })) (inl m)
+ι𝟙-inverse-inl-inl-reordered lpo n _ refl m q = ap {0, 0} {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} inl {x = n} {x' = m} (ℕ-to-ℕ∞-lc n m q)
+
+-- @generated ι𝟙-inverse-inl-inl
+abbrev pub ι𝟙-inverse-inl-inl : (lpo : LPO) → (u : ℕ∞) → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (m : ℕ) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι m)) → ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse u (inl record { pr₁ = pr₁ ; pr₂ = pr₂ })) (inl m)
+ι𝟙-inverse-inl-inl lpo u pr₁ pr₂ m x6 = ι𝟙-inverse-inl-inl-reordered lpo pr₁ u pr₂ m x6
+
+-- @generated ι𝟙-inverse-inl
+abbrev pub ι𝟙-inverse-inl : (lpo : LPO) → (u : ℕ∞) → (d : is-decidable {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι n)))) → (m : ℕ) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ((Canonical-Map-ℕ-ℕ∞).ι m)) → ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse u d) (inl m)
+ι𝟙-inverse-inl lpo u (inl w1) m x5 = ι𝟙-inverse-inl-inl lpo u (w1).pr₁ (w1).pr₂ m x5
+ι𝟙-inverse-inl lpo u (inr w1) m x5 = ι𝟙-inverse-inl-inr lpo u w1 m x5
+
+-- @generated i-inr
+abbrev pub i-inr : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (w1 : ¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι n)))) → (y : ◌+◌ {0, 0} ℕ (𝟙 {0})) → (x' : (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) y (ι𝟙-inverse x (inr w1))) → Sigma {0, 0} ℕ∞ (λ x''. ◌×'◌ {0, 0} ((underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x'' x) (◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse x'' (lpo x'')) y))
+i-inr ua lpo x g (inl n) * = record { pr₁ = (Canonical-Map-ℕ-ℕ∞).ι n ; pr₂ = record { pr₁ = transport {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua ua))} ((underlying-type-of-ordinal {0}).underlying-order (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua ua)) ((Canonical-Map-ℕ-ℕ∞).ι n)) {x = ∞} {y = x} (◌⁻¹ {0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua ua))} {x = x} {y = ∞} (not-finite-is-∞ (fe {0, 0} ua ua) {u = x} (λ x' y. g record { pr₁ = x' ; pr₂ = y }))) (∞-≺-largest n) ; pr₂ = ι𝟙-inverse-inl lpo ((Canonical-Map-ℕ-ℕ∞).ι n) (lpo ((Canonical-Map-ℕ-ℕ∞).ι n)) n (refl {x = (Canonical-Map-ℕ-ℕ∞).ι n}) } }
+i-inr ua lpo x g (inr *) l = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ∞ (λ x'. ◌×'◌ {0, 0} ((underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x' x) (◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse x' (lpo x')) (inr *)))} l
+
+-- @generated i-inl-reordered
+abbrev pub i-inl-reordered : (ua : Univalence {0}) → (lpo : LPO) → (pr₁ : ℕ) → (x : ℕ∞) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (y : ◌+◌ {0, 0} ℕ (𝟙 {0})) → (x' : (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) y (ι𝟙-inverse x (inl record { pr₁ = pr₁ ; pr₂ = pr₂ }))) → Sigma {0, 0} ℕ∞ (λ x''. ◌×'◌ {0, 0} ((underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x'' x) (◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse x'' (lpo x'')) y))
+i-inl-reordered ua lpo n _ refl (inl m) l = record { pr₁ = (Canonical-Map-ℕ-ℕ∞).ι m ; pr₂ = record { pr₁ = ℕ-to-ℕ∞-order-preserving m n l ; pr₂ = ι𝟙-inverse-inl lpo ((Canonical-Map-ℕ-ℕ∞).ι m) (lpo ((Canonical-Map-ℕ-ℕ∞).ι m)) m (refl {x = (Canonical-Map-ℕ-ℕ∞).ι m}) } }
+i-inl-reordered ua lpo n _ refl (inr *) l = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ∞ (λ x'. ◌×'◌ {0, 0} ((underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x' ((Canonical-Map-ℕ-ℕ∞).ι n)) (◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse x' (lpo x')) (inr *)))} l
+
+-- @generated i-inl
+abbrev pub i-inl : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι pr₁)) → (y : ◌+◌ {0, 0} ℕ (𝟙 {0})) → (x' : (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) y (ι𝟙-inverse x (inl record { pr₁ = pr₁ ; pr₂ = pr₂ }))) → Sigma {0, 0} ℕ∞ (λ x''. ◌×'◌ {0, 0} ((underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x'' x) (◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse x'' (lpo x'')) y))
+i-inl ua lpo x pr₁ pr₂ y x7 = i-inl-reordered ua lpo pr₁ x pr₂ y x7
+
+-- @generated i₁
+abbrev pub i₁ : (ua : Univalence {0}) → (lpo : LPO) → (x : ℕ∞) → (d : is-decidable {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} x ((Canonical-Map-ℕ-ℕ∞).ι n)))) → (y : ◌+◌ {0, 0} ℕ (𝟙 {0})) → (x' : (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) y (ι𝟙-inverse x d)) → Sigma {0, 0} ℕ∞ (λ x''. ◌×'◌ {0, 0} ((underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) x'' x) (◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (ι𝟙-inverse x'' (lpo x'')) y))
+i₁ ua lpo x (inl w1) y x6 = i-inl ua lpo x (w1).pr₁ (w1).pr₂ y x6
+i₁ ua lpo x (inr w1) y x6 = i-inr ua lpo x w1 y x6
+
+-- @generated LPO-gives-ℕ∞-⊴-ω+𝟙-gives
+abbrev pub LPO-gives-ℕ∞-⊴-ω+𝟙-gives : (ua : Univalence {0}) → (x : LPO) → ◌⊴◌ {0, 0} (ℕ∞ₒ ua) (◌+ₒ◌ {0} ω (𝟙ₒ {0}))
+LPO-gives-ℕ∞-⊴-ω+𝟙-gives ua lpo = record { pr₁ = λ x. ι𝟙-inverse x (lpo x) ; pr₂ = record { pr₁ = λ x. i₁ ua lpo x (lpo x) ; pr₂ = λ x y. p₁ ua lpo x y (lpo x) (lpo y) } }
+
+-- @generated ℕ∞-is-successor₁
+abbrev pub ℕ∞-is-successor₁ : (ua : Univalence {0}) → (x : LPO) → ◌≃ₒ◌ {0, 0} (ℕ∞ₒ ua) (◌+ₒ◌ {0} ω (𝟙ₒ {0}))
+ℕ∞-is-successor₁ ua lpo = bisimilarity-gives-ordinal-equiv {0, 0} (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua ua)) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } } (Ordinals⋅Arithmetic.𝟙ₒ {0})) (LPO-gives-ℕ∞-⊴-ω+𝟙-gives ua lpo) (ω+𝟙-is-⊴-ℕ∞ ua)
+
+-- @generated ℕ∞-is-successor₂
+abbrev pub ℕ∞-is-successor₂ : (ua : Univalence {0}) → (x : LPO) → ◌≃◌ {0, 0} ℕ∞ (◌+◌ {0, 0} ℕ (𝟙 {0}))
+ℕ∞-is-successor₂ ua lpo = ≃ₒ-gives-≃ {0, 0} (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua ua)) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } } (Ordinals⋅Arithmetic.𝟙ₒ {0})) (ℕ∞-is-successor₁ ua lpo)
+
+-- @generated fe'
+abbrev pub fe' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → Fun-Ext {𝓤, 𝓥}
+fe' ua₀ ua₁ X A = fe {𝓤, 𝓥} ua₀ ua₁ X A
+
+-- @generated ℕ∞-is-successor₃
+abbrev pub ℕ∞-is-successor₃ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : LPO) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (ℕ∞ₒ ua₀) (◌+ₒ◌ {0} ω (𝟙ₒ {0}))
+ℕ∞-is-successor₃ ua₀ ua₁ lpo = eqtoidₒ {0} ua₀ (fe' {0, 0} ua₀ ua₀) (fe' {0, 1} ua₀ ua₁) (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua₀ ua₀)) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } } (Ordinals⋅Arithmetic.𝟙ₒ {0})) (ℕ∞-is-successor₁ ua₀ lpo)
+
+-- @generated ℕ∞-is-successor₄
+abbrev pub ℕ∞-is-successor₄ : (ua : Univalence {0}) → (x : LPO) → ◌＝◌ {1} {X = Type 0} ℕ∞ (◌+◌ {0, 0} ℕ (𝟙 {0}))
+ℕ∞-is-successor₄ ua lpo = (ua ℕ∞ (◌+◌ {0, 0} ℕ (𝟙 {0}))).pr₁.pr₁ (ℕ∞-is-successor₂ ua lpo)
+
+-- @generated b
+abbrev pub b : (ua : Univalence {0}) → (l : ◌⊴◌ {0, 0} (ℕ∞ₒ ua) (◌+ₒ◌ {0} ω (𝟙ₒ {0}))) → ◌≃ₒ◌ {0, 0} (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ℕ∞ₒ ua)
+b ua l = bisimilarity-gives-ordinal-equiv {0, 0} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } } (Ordinals⋅Arithmetic.𝟙ₒ {0})) (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua ua)) (ω+𝟙-is-⊴-ℕ∞ ua) l
+
+-- @generated e
+abbrev pub e : (ua : Univalence {0}) → (l : ◌⊴◌ {0, 0} (ℕ∞ₒ ua) (◌+ₒ◌ {0} ω (𝟙ₒ {0}))) → is-equiv {0, 0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Y = ℕ∞} ι𝟙
+e ua l = (≃ₒ-gives-≃ {0, 0} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } } (Ordinals⋅Arithmetic.𝟙ₒ {0})) (Ordinals⋅Arithmetic.ℕ∞ₒ (fe {0, 0} ua ua)) (b ua l)).pr₂
+
+-- @generated γ
+abbrev pub γ : (ua : Univalence {0}) → (l : ◌⊴◌ {0, 0} (ℕ∞ₒ ua) (◌+ₒ◌ {0} ω (𝟙ₒ {0}))) → LPO
+γ ua l = ι𝟙-has-section-gives-LPO (e ua l).pr₁
+
+-- @generated ℕ∞-⊴-ω+𝟙-gives-LPO
+abbrev pub ℕ∞-⊴-ω+𝟙-gives-LPO : (ua : Univalence {0}) → (x : ◌⊴◌ {0, 0} (ℕ∞ₒ ua) (◌+ₒ◌ {0} ω (𝟙ₒ {0}))) → LPO
+ℕ∞-⊴-ω+𝟙-gives-LPO ua l = γ ua l
 

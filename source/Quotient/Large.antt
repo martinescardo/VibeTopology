@@ -3,7 +3,7 @@
 
 unfoldable pub from VibeTopology.Quotient.Large.Defs use *
 pub use VibeTopology.Quotient.Large.Defs.large-quotient
-from VibeTopology.Quotient.Type' use general-set-quotients-exist⁺₂, general-set-quotients-exist⁺₃
+from VibeTopology.Quotient.Type' use are-effective⁺, general-set-quotients-exist⁺₂, general-set-quotients-exist⁺₃
 from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 from VibeTopology.UF.Subsingletons use Prop-Ext
@@ -16,4 +16,8 @@ large-set-quotients₂ pt fe₀ fe₁ pe = record { ◌/◌ = large-quotient.X/�
 -- @generated large-set-quotients₃
 abbrev pub large-set-quotients₃ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ (𝓥 + 1)}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} pt₀) → (fe₀ : Fun-Ext {𝓤, 𝓥 + 1}) → (fe₁ : Fun-Ext {𝓥, 𝓥}) → (pe : Prop-Ext {𝓥}) → (pt₂ : propositional-truncations-exist₁ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), 𝓦} pt₀) → (pt₅ : propositional-truncations-exist₂ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓦} pt₂) → (fe₂ : Fun-Ext {𝓤, 𝓦}) → (fe₃ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓦}) → (fe₄ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → general-set-quotients-exist⁺₃ {𝓤, 𝓥, 𝓦} (large-set-quotients₂ {𝓤, 𝓥} pt₀ fe₀ fe₁ pe)
 large-set-quotients₃ pt₀ pt₁ fe₀ fe₁ pe pt₂ pt₃ pt₄ pt₅ fe₂ fe₃ fe₄ = record { /-universality = λ X ≋ Y x f x'. large-quotient.universal-property {𝓤, 𝓥, 𝓦} pt₀ pt₁ X ≋ pt₂ pt₃ pt₄ pt₅ fe₂ fe₃ fe₄ Y x f x' }
+
+-- @generated large-effective-set-quotients
+abbrev pub large-effective-set-quotients {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ (𝓥 + 1)}) → (fe₀ : Fun-Ext {𝓤, 𝓥 + 1}) → (fe₁ : Fun-Ext {𝓥, 𝓥}) → (pe : Prop-Ext {𝓥}) → are-effective⁺ {𝓤, 𝓥} (large-set-quotients₂ {𝓤, 𝓥} pt fe₀ fe₁ pe)
+large-effective-set-quotients pt fe₀ fe₁ pe X ≋ x y = large-quotient.η-relates-identified-points {𝓤, 𝓥} pt X ≋ x y
 

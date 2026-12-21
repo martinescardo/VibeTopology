@@ -9,6 +9,7 @@ from VibeTopology.MLTT.Plus-Type use inl, inr
 from VibeTopology.MLTT.Sigma use ◌×'◌
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use one-is-zero-elim, zero-is-not-one, zero-is-one-elim
+from VibeTopology.MLTT.Universes use ◌̇
 use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
 from VibeTopology.Ordinals.Equivalence use ◌≃ₒ◌
 from VibeTopology.Ordinals.Maps use is-order-preserving
@@ -65,16 +66,37 @@ abbrev pub gf {𝓤} : ◌∼◌ {0, 0} ((underlying-type-of-ordinal {0}).⟨◌
 gf ₀ = refl {x = ◌∘◌ {0, 𝓤, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (𝟚ₒ₁ {𝓤})} {Z = λ x. (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ} (g {𝓤}) (f {𝓤}) ₀}
 gf ₁ = refl {x = ◌∘◌ {0, 𝓤, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (𝟚ₒ₁ {𝓤})} {Z = λ x. (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ} (g {𝓤}) (f {𝓤}) ₁}
 
--- @generated f-is-order-preserving
-abbrev f-is-order-preserving-split {𝓤} : (x : (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ) → (y : (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ) → (x₁ : ◌＝◌ {0} {X = 𝟚} x ₀) → (x₂ : ◌＝◌ {0} {X = 𝟚} y ₁) → (underlying-type-of-ordinal {𝓤}).underlying-order (𝟚ₒ₁ {𝓤}) (f {𝓤} x) (f {𝓤} y)
-f-is-order-preserving-split ₀ ₀ l₁ l₂ = zero-is-one-elim {𝓤} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (𝟚ₒ₁ {𝓤}) (f {𝓤} ₀) (f {𝓤} ₀)} l₂
-f-is-order-preserving-split ₀ ₁ refl refl = record {  }
-f-is-order-preserving-split ₁ y l₁ l₂ = one-is-zero-elim {𝓤} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (𝟚ₒ₁ {𝓤}) (f {𝓤} ₁) (f {𝓤} y)} l₁
+-- @generated f-is-order-preserving-₁
+abbrev pub f-is-order-preserving-₁ {𝓤} : (y : (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ) → (x : (underlying-type-of-ordinal {0}).underlying-order 𝟚ₒ ₁ y) → (underlying-type-of-ordinal {𝓤}).underlying-order (𝟚ₒ₁ {𝓤}) (f {𝓤} ₁) (f {𝓤} y)
+f-is-order-preserving-₁ y l = one-is-zero-elim {𝓤} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (𝟚ₒ₁ {𝓤}) (f {𝓤} ₁) (f {𝓤} y)} (l).pr₁
 
+-- @generated f-is-order-preserving-₀
+abbrev pub f-is-order-preserving-₀ {𝓤} : (y : (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ) → (pr₁ : ◌＝◌ {0} {X = 𝟚} ₀ ₀) → (pr₂ : ◌＝◌ {0} {X = 𝟚} y ₁) → (underlying-type-of-ordinal {𝓤}).underlying-order (𝟚ₒ₁ {𝓤}) (f {𝓤} ₀) (f {𝓤} y)
+f-is-order-preserving-₀ ₀ pr₁ pr₂ = zero-is-one-elim {𝓤} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (𝟚ₒ₁ {𝓤}) (f {𝓤} ₀) (f {𝓤} ₀)} pr₂
+f-is-order-preserving-₀ ₁ refl refl = record {  }
+
+-- @generated f-is-order-preserving
 abbrev pub f-is-order-preserving {𝓤} : is-order-preserving {0, 𝓤} 𝟚ₒ (𝟚ₒ₁ {𝓤}) (f {𝓤})
-f-is-order-preserving = λ x y x'. f-is-order-preserving-split {𝓤} x y (x').pr₁ (x').pr₂
+f-is-order-preserving ₀ = λ y x3. f-is-order-preserving-₀ {𝓤} y (x3).pr₁ (x3).pr₂
+f-is-order-preserving ₁ = λ y x3. f-is-order-preserving-₁ {𝓤} y x3
 
 -- @generated 𝟚₀-agrees-with-𝟚₀-standard
 abbrev pub 𝟚₀-agrees-with-𝟚₀-standard {𝓤} : ◌≃ₒ◌ {0, 𝓤} 𝟚ₒ (𝟚ₒ₁ {𝓤})
 𝟚₀-agrees-with-𝟚₀-standard = record { pr₁ = f {𝓤} ; pr₂ = record { pr₁ = f-is-order-preserving {𝓤} ; pr₂ = record { pr₁ = qinvs-are-equivs {0, 𝓤} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ 𝟚ₒ} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (𝟚ₒ₁ {𝓤})} (f {𝓤}) record { pr₁ = g {𝓤} ; pr₂ = record { pr₁ = gf {𝓤} ; pr₂ = fg {𝓤} } } ; pr₂ = g-is-order-preserving {𝓤} } } }
+
+-- @generated ◌≺₂◌
+abbrev pub ◌≺₂◌ : (x : 𝟚) → (x' : 𝟚) → ◌̇ {0}
+◌≺₂◌ b c = ◌×'◌ {0, 0} (◌＝◌ {0} {X = 𝟚} b ₀) (◌＝◌ {0} {X = 𝟚} c ₁)
+
+-- @generated ≺₂-left
+abbrev pub ≺₂-left : {x : 𝟚} → (y : 𝟚) → (x' : ◌≺₂◌ x y) → ◌＝◌ {0} {X = 𝟚} x ₀
+≺₂-left {x = x} y = λ r. (r).pr₁
+
+-- @generated ≺₂-left-right
+abbrev pub ≺₂-left-right : {x : 𝟚} → {y : 𝟚} → (x' : ◌＝◌ {0} {X = 𝟚} x ₀) → (x'' : ◌＝◌ {0} {X = 𝟚} y ₁) → ◌≺₂◌ x y
+≺₂-left-right {x = x} {y = y} = λ pr₁ pr₂. record { pr₁ = pr₁ ; pr₂ = pr₂ }
+
+-- @generated ≺₂-right
+abbrev pub ≺₂-right : (x : 𝟚) → {y : 𝟚} → (x' : ◌≺₂◌ x y) → ◌＝◌ {0} {X = 𝟚} y ₁
+≺₂-right x {y = y} = λ r. (r).pr₂
 

@@ -3,16 +3,18 @@
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ◌⁻¹
+from VibeTopology.MLTT.Id use transport, ◌⁻¹
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use is-decidable, ¬¬-stable, ¬¬◌, ¬◌
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use one-is-zero-elim, zero-is-one-elim
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use ◌↔◌
+from VibeTopology.UF.Equiv use ⌜◌⌝, ◌≃◌
 from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop, 𝟙-is-prop
 
 -- @generated 𝟘-is-decidable
@@ -35,21 +37,21 @@ which-of {A = A} {B = B} (inl a) = record { pr₁ = ₀ ; pr₂ = record { pr₁
 which-of {A = A} {B = B} (inr b) = record { pr₁ = ₁ ; pr₂ = record { pr₁ = λ p. zero-is-one-elim {𝓤} {A = A} (◌⁻¹ {0} {X = 𝟚} {x = ₁} {y = ₀} p) ; pr₂ = λ r. b } }
 
 -- @generated lemma₀
-abbrev pub lemma₀ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → (x' : ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → Sigma {0, 𝓥 ⊔ 𝓦} 𝟚 (λ b. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} b ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} b ₁ → A₁ x))
-lemma₀ {X = X} {A₀ = A₀} {A₁ = A₁} h x = which-of {𝓥, 𝓦} {A = A₀ x} {B = A₁ x}
+abbrev pub lemma₀ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h' : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → (x' : ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → Sigma {0, 𝓥 ⊔ 𝓦} 𝟚 (λ b. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} b ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} b ₁ → A₁ x))
+lemma₀ {X = X} {A₀ = A₀} {A₁ = A₁} h' x = which-of {𝓥, 𝓦} {A = A₀ x} {B = A₁ x}
 
 -- @generated lemma₁
-abbrev pub lemma₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → Sigma {0, 𝓥 ⊔ 𝓦} 𝟚 (λ b. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} b ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} b ₁ → A₁ x))
-lemma₁ {X = X} {A₀ = A₀} {A₁ = A₁} h x = lemma₀ {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h x (h x)
+abbrev pub lemma₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h' : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → Sigma {0, 𝓥 ⊔ 𝓦} 𝟚 (λ b. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} b ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} b ₁ → A₁ x))
+lemma₁ {X = X} {A₀ = A₀} {A₁ = A₁} h' x = lemma₀ {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x (h' x)
 
 -- @generated indicator
-abbrev pub indicator {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (X → 𝟚) (λ p. (x : X) → ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} (p x) ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} (p x) ₁ → A₁ x))
-indicator {X = X} {A₀ = A₀} {A₁ = A₁} h = record { pr₁ = λ x. (lemma₁ {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h x).pr₁ ; pr₂ = λ x. (lemma₁ {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h x).pr₂ }
+abbrev pub indicator {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h' : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (X → 𝟚) (λ p. (x : X) → ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} (p x) ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} (p x) ₁ → A₁ x))
+indicator {X = X} {A₀ = A₀} {A₁ = A₁} h' = record { pr₁ = λ x. (lemma₁ {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x).pr₁ ; pr₂ = λ x. (lemma₁ {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x).pr₂ }
 
 -- @generated ¬¬-elim
 abbrev pub ¬¬-elim {𝓤} : {A : ◌̇ {𝓤}} → (x : is-decidable {𝓤} A) → (x' : ¬¬◌ {𝓤} A) → A
 ¬¬-elim {A = A} (inl a) f' = a
-¬¬-elim {A = A} (inr g) f' = 𝟘-elim {𝓤, 0} {A = A} (f' g)
+¬¬-elim {A = A} (inr g') f' = 𝟘-elim {𝓤, 0} {A = A} (f' g')
 
 -- @generated f
 abbrev pub f {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (δ : (x : X) → ◌+◌ {𝓥, 𝓥} (A x) (¬◌ {𝓥} (A x))) → (x : X) → (x' : is-decidable {𝓥} (A x)) → 𝟚
@@ -84,8 +86,8 @@ characteristic-map-property₀ {X = X} A δ x = f₀ {𝓤, 𝓥} {X = X} A δ x
 
 -- @generated map-decidable
 abbrev pub map-decidable {𝓤 𝓥} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (x : A → B) → (x' : B → A) → (x'' : is-decidable {𝓤} A) → is-decidable {𝓥} B
-map-decidable {A = A} {B = B} f' g (inl x) = inl (f' x)
-map-decidable {A = A} {B = B} f' g (inr h) = inr (λ y. h (g y))
+map-decidable {A = A} {B = B} f' g' (inl x) = inl (f' x)
+map-decidable {A = A} {B = B} f' g' (inr h') = inr (λ y. h' (g' y))
 
 -- @generated decidable-↔
 abbrev pub decidable-↔ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌↔◌ {𝓤, 𝓥} X Y) → (x' : is-decidable {𝓤} X) → is-decidable {𝓥} Y
@@ -135,12 +137,12 @@ abbrev pub ∣∣⟨◌⟩-exit {𝓤} : {X : ◌̇ {𝓤}} → (δ : is-decidab
 ∣∣⟨◌⟩-exit {X = X} δ = ∥∥⟨◌⟩-rec {𝓤, 𝓤} {X = X} δ {A = X} (λ x. x)
 
 -- @generated indicator-map
-abbrev pub indicator-map {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → 𝟚
-indicator-map {X = X} {A₀ = A₀} {A₁ = A₁} h = (indicator {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h).pr₁
+abbrev pub indicator-map {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h' : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → 𝟚
+indicator-map {X = X} {A₀ = A₀} {A₁ = A₁} h' = (indicator {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h').pr₁
 
 -- @generated indicator-property
-abbrev pub indicator-property {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} (indicator-map {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h x) ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} (indicator-map {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h x) ₁ → A₁ x)
-indicator-property {X = X} {A₀ = A₀} {A₁ = A₁} h = (indicator {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h).pr₂
+abbrev pub indicator-property {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h' : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → ◌×'◌ {𝓥, 𝓦} (◌＝◌ {0} {X = 𝟚} (indicator-map {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x) ₀ → A₀ x) (◌＝◌ {0} {X = 𝟚} (indicator-map {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x) ₁ → A₁ x)
+indicator-property {X = X} {A₀ = A₀} {A₁ = A₁} h' = (indicator {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h').pr₂
 
 -- @generated decidable-types-are-closed-under-negations
 abbrev pub decidable-types-are-closed-under-negations {𝓤} : (X : ◌̇ {𝓤}) → (x : is-decidable {𝓤} X) → is-decidable {𝓤} (¬◌ {𝓤} X)
@@ -165,4 +167,30 @@ abbrev pub ×-preserves-decidability {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (B : �
 ×-preserves-decidability A B (inl a) (inl b) = inl record { pr₁ = a ; pr₂ = b }
 ×-preserves-decidability A B (inl a) (inr v) = inr (λ c. v (c).pr₂)
 ×-preserves-decidability A B (inr u) x = inr (λ c. u (c).pr₁)
+
+-- @generated φ
+abbrev pub φ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (isp : is-prop {𝓤} X) → (d : is-decidable {𝓤} X) → (e : (x : X) → is-decidable {𝓥} (Y x)) → (x : X) → (x' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) → Y x
+φ {X = X} {Y = Y} isp d e x r = transport {𝓤, 𝓥} {X = X} Y {x = (r).pr₁} {y = x} (isp (r).pr₁ x) (r).pr₂
+
+-- @generated h
+abbrev pub h {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (isp : is-prop {𝓤} X) → (d : is-decidable {𝓤} X) → (e : (x : X) → is-decidable {𝓥} (Y x)) → (x : X) → (x' : is-decidable {𝓥} (Y x)) → is-decidable {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y)
+h {X = X} Y isp d e x (inl y) = inl record { pr₁ = x ; pr₂ = y }
+h {X = X} Y isp d e x (inr v) = inr (λ x'. v (φ {𝓤, 𝓥} {X = X} {Y = Y} isp d e x x'))
+
+-- @generated g
+abbrev pub g {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (isp : is-prop {𝓤} X) → (d : is-decidable {𝓤} X) → (e : (x : X) → is-decidable {𝓥} (Y x)) → (x : is-decidable {𝓤} X) → is-decidable {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y)
+g {X = X} Y isp d e (inl x) = h {𝓤, 𝓥} {X = X} Y isp d e x (e x)
+g {X = X} Y isp d e (inr u) = inr (λ x. u (x).pr₁)
+
+-- @generated decidable-closed-under-Σ
+abbrev pub decidable-closed-under-Σ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (x : is-prop {𝓤} X) → (x' : is-decidable {𝓤} X) → (x'' : (x'' : X) → is-decidable {𝓥} (Y x'')) → is-decidable {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y)
+decidable-closed-under-Σ {X = X} Y isp d e = g {𝓤, 𝓥} {X = X} Y isp d e d
+
+-- @generated decidability-is-closed-under-≃
+abbrev pub decidability-is-closed-under-≃ {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} A B) → (x' : is-decidable {𝓤} A) → is-decidable {𝓥} B
+decidability-is-closed-under-≃ A B r = map-decidable {𝓤, 𝓥} {A = A} {B = B} (r).pr₁ ((r).pr₂).pr₁.pr₁
+
+-- @generated decidable-cong
+abbrev pub decidable-cong {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → (x' : is-decidable {𝓤} X) → is-decidable {𝓥} Y
+decidable-cong X Y e = decidable-↔ {𝓤, 𝓥} X Y record { pr₁ = ⌜◌⌝ {𝓤, 𝓥} {X = X} {Y = Y} e ; pr₂ = (e).pr₂.pr₁.pr₁ }
 

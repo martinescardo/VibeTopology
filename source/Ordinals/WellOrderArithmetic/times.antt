@@ -2,14 +2,15 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Empty use 𝟘-elim
-from VibeTopology.MLTT.Id use ap, transport, transport⁻¹
+from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Plus use Cases
+from VibeTopology.MLTT.Negation use ¬◌
+from VibeTopology.MLTT.Plus use Cases, cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Ordinals.Notions use acc, irreflexive, is-accessible, is-extensional, is-irreflexive, is-prop-valued, is-transitive, is-well-founded, is-well-order, transfinite-induction, well-ordered-types-are-sets, ◌≼◌
+from VibeTopology.Ordinals.Notions use acc, has-top, irreflexive, is-accessible, is-extensional, is-irreflexive, is-prop-valued, is-top, is-transitive, is-trichotomous-element, is-trichotomous-order, is-well-founded, is-well-order, transfinite-induction, well-ordered-types-are-sets, ◌≼◌
 from VibeTopology.UF.Base use to-×-＝
 from VibeTopology.UF.FunExt use FunExt
 from VibeTopology.UF.Sets use is-set
@@ -112,4 +113,21 @@ well-order {X = X} {Y = Y} -<- -≺- fe₀ fe₁ r r' = record { pr₁ = prop-va
 -- @generated order
 abbrev pub order {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : Y → Y → ◌̇ {𝓣}) → (x : ◌×'◌ {𝓤, 𝓥} X Y) → (x' : ◌×'◌ {𝓤, 𝓥} X Y) → ◌̇ {(𝓣 ⊔ 𝓥) ⊔ 𝓦}
 order {X = X} {Y = Y} -<- -≺- = ◌⊏◌ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-
+
+-- @generated tricho
+abbrev pub tricho {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : Y → Y → ◌̇ {𝓣}) → (x : X) → (y : Y) → (x' : is-trichotomous-element {𝓤, 𝓦} {X = X} -<- x) → (x'' : is-trichotomous-element {𝓥, 𝓣} {X = Y} -≺- y) → is-trichotomous-element {𝓤 ⊔ 𝓥, (𝓥 ⊔ 𝓦) ⊔ 𝓣} {X = ◌×'◌ {𝓤, 𝓥} X Y} (◌⊏◌ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-) record { pr₁ = x ; pr₂ = y }
+tricho {X = X} {Y = Y} -<- -≺- x y t u r = let r' = ◌+◌ {(𝓥 ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (◌+◌ {𝓣, 𝓥 ⊔ 𝓦} (-≺- y (r).pr₂) (MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = ◌＝◌ {𝓥} {X = Y} y (r).pr₂} (λ v. -<- x (r).pr₁))) (◌+◌ {𝓤 ⊔ 𝓥, (𝓥 ⊔ 𝓦) ⊔ 𝓣} (◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v. Y)} record { pr₁ = x ; pr₂ = y } record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }) (◌+◌ {𝓣, 𝓥 ⊔ 𝓦} (-≺- (r).pr₂ y) (MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = ◌＝◌ {𝓥} {X = Y} (r).pr₂ y} (λ v. -<- (r).pr₁ x)))) in Cases {𝓣, 𝓥 ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = -≺- y (r).pr₂} {Y = ◌+◌ {𝓥, 𝓣} (◌＝◌ {𝓥} {X = Y} y (r).pr₂) (-≺- (r).pr₂ y)} {A = r'} (u (r).pr₂) (λ l. inl (inl l)) (cases {𝓥, 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = ◌＝◌ {𝓥} {X = Y} y (r).pr₂} {Y = -≺- (r).pr₂ y} {A = r'} (λ p'. Cases {𝓦, 𝓤 ⊔ 𝓦, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = -<- x (r).pr₁} {Y = ◌+◌ {𝓤, 𝓦} (◌＝◌ {𝓤} {X = X} x (r).pr₁) (-<- (r).pr₁ x)} {A = r'} (t (r).pr₁) (λ l. inl (inr record { pr₁ = p' ; pr₂ = l })) (cases {𝓤, 𝓦, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = ◌＝◌ {𝓤} {X = X} x (r).pr₁} {Y = -<- (r).pr₁ x} {A = r'} (λ q'. inr (inl (to-×-＝ {𝓤, 𝓥} {X = X} {Y = Y} {x = x} {x' = (r).pr₁} {y = y} {y' = (r).pr₂} q' p'))) (λ l. inr (inr (inr record { pr₁ = ◌⁻¹ {𝓥} {X = Y} {x = y} {y = (r).pr₂} p' ; pr₂ = l }))))) (λ l. inr (inr (inl l))))
+
+-- @generated trichotomy-preservation
+abbrev pub trichotomy-preservation {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : Y → Y → ◌̇ {𝓣}) → (x : is-trichotomous-order {𝓤, 𝓦} {X = X} -<-) → (x' : is-trichotomous-order {𝓥, 𝓣} {X = Y} -≺-) → is-trichotomous-order {𝓤 ⊔ 𝓥, (𝓥 ⊔ 𝓦) ⊔ 𝓣} {X = ◌×'◌ {𝓤, 𝓥} X Y} (◌⊏◌ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-)
+trichotomy-preservation {X = X} {Y = Y} -<- -≺- t u r = tricho {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- (r).pr₁ (r).pr₂ (t (r).pr₁) (u (r).pr₂)
+
+-- @generated h
+abbrev pub h {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : Y → Y → ◌̇ {𝓣}) → (x : X) → (f''' : is-top {𝓤, 𝓦} {X = X} -<- x) → (y : Y) → (g : is-top {𝓥, 𝓣} {X = Y} -≺- y) → (z : ◌×'◌ {𝓤, 𝓥} X Y) → ¬◌ {(𝓥 ⊔ 𝓦) ⊔ 𝓣} (◌⊏◌ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- record { pr₁ = x ; pr₂ = y } z)
+h {X = X} {Y = Y} -<- -≺- x f''' y g r (inl l) = g (r).pr₂ l
+h {X = X} {Y = Y} -<- -≺- x f''' y g r' (inr r'') = f''' (r').pr₁ (r'').pr₂
+
+-- @generated top-preservation
+abbrev pub top-preservation {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : Y → Y → ◌̇ {𝓣}) → (x : has-top {𝓤, 𝓦} {X = X} -<-) → (x' : has-top {𝓥, 𝓣} {X = Y} -≺-) → has-top {𝓤 ⊔ 𝓥, (𝓥 ⊔ 𝓦) ⊔ 𝓣} {X = ◌×'◌ {𝓤, 𝓥} X Y} (◌⊏◌ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-)
+top-preservation {X = X} {Y = Y} -<- -≺- r r' = record { pr₁ = record { pr₁ = (r).pr₁ ; pr₂ = (r').pr₁ } ; pr₂ = h {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ }
 

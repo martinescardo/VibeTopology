@@ -12,9 +12,11 @@ from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 use VibeTopology.Naturals.Addition as Naturals⋅Addition
+from VibeTopology.Naturals.Addition use addition-commutativity
 from VibeTopology.Naturals.Properties use positive-not-zero, succ-lc
 from VibeTopology.Notation.Order use Order, Strict-Order, ◌≥◌₁
 from VibeTopology.Ordinals.Notions use acc, is-accessible, is-extensional, is-well-order, prev, transfinite-induction, ◌≼◌
+from VibeTopology.UF.Base use transport₂
 from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop, 𝟙-is-prop
 
 -- @generated ◌≤ℕ◌
@@ -274,4 +276,62 @@ order-split zero zero = inr record {  }
 order-split zero (succ y) = inl record {  }
 order-split (succ x) zero = inr record {  }
 order-split (succ x) (succ y) = order-split x y
+
+-- @generated <-n-monotone-right
+abbrev pub <-n-monotone-right : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ x z) (Naturals⋅Addition.◌+◌ y z)
+<-n-monotone-right x y zero l = l
+<-n-monotone-right x y (succ z) l = <-n-monotone-right x y z l
+
+-- @generated γ₃₂
+abbrev pub γ₃₂ : (x : ℕ) → (y : ℕ) → (z : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ x z) (Naturals⋅Addition.◌+◌ y z)
+γ₃₂ x y z l = <-n-monotone-right x y z l
+
+-- @generated <-n-monotone-left
+abbrev pub <-n-monotone-left : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ z x) (Naturals⋅Addition.◌+◌ z y)
+<-n-monotone-left x y z l = transport₂ {0, 0, 0} {X = ℕ} {Y = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ {x = Naturals⋅Addition.◌+◌ x z} {x' = Naturals⋅Addition.◌+◌ z x} {y = Naturals⋅Addition.◌+◌ y z} {y' = Naturals⋅Addition.◌+◌ z y} (addition-commutativity x z) (addition-commutativity y z) (γ₃₂ x y z l)
+
+-- @generated γ₂₂
+abbrev pub γ₂₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v : ℕ) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (l₂' : (Strict-Order-ℕ-ℕ).◌<◌ u v) → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v)
+γ₂₂ x y u v l₁ l₂' = <-n-monotone-left u v y l₂'
+
+-- @generated γ₁₂
+abbrev pub γ₁₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v : ℕ) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (l₂' : (Strict-Order-ℕ-ℕ).◌<◌ u v) → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u)
+γ₁₂ x y u v l₁ l₂' = <-n-monotone-right x y u l₁
+
+-- @generated <-adding
+abbrev pub <-adding : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (x'' : (Strict-Order-ℕ-ℕ).◌<◌ u v) → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y v)
+<-adding x y u v l₁ l₂' = <-trans (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v) (γ₁₂ x y u v l₁ l₂') (γ₂₂ x y u v l₁ l₂')
+
+-- @generated ≤-<-trans
+abbrev pub ≤-<-trans : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (x'' : (Strict-Order-ℕ-ℕ).◌<◌ y z) → (Strict-Order-ℕ-ℕ).◌<◌ x z
+≤-<-trans x y z l₁ l₂' = ≤-trans (succ x) (succ y) z l₁ l₂'
+
+-- @generated <-≤-trans
+abbrev pub <-≤-trans : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (x'' : (Order-ℕ-ℕ).◌≤◌ y z) → (Strict-Order-ℕ-ℕ).◌<◌ x z
+<-≤-trans x y z l₁ l₂' = ≤-trans (succ x) y z l₁ l₂'
+
+-- @generated ≤-n-monotone-right
+abbrev pub ≤-n-monotone-right : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ x z) (Naturals⋅Addition.◌+◌ y z)
+≤-n-monotone-right x y zero l = l
+≤-n-monotone-right x y (succ n) l = ≤-n-monotone-right x y n l
+
+-- @generated γ₃₁
+abbrev pub γ₃₁ : (x : ℕ) → (y : ℕ) → (z : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ x z) (Naturals⋅Addition.◌+◌ y z)
+γ₃₁ x y z l = ≤-n-monotone-right x y z l
+
+-- @generated ≤-n-monotone-left
+abbrev pub ≤-n-monotone-left : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ z x) (Naturals⋅Addition.◌+◌ z y)
+≤-n-monotone-left x y z l = transport₂ {0, 0, 0} {X = ℕ} {Y = ℕ} (Order-ℕ-ℕ).◌≤◌ {x = Naturals⋅Addition.◌+◌ x z} {x' = Naturals⋅Addition.◌+◌ z x} {y = Naturals⋅Addition.◌+◌ y z} {y' = Naturals⋅Addition.◌+◌ z y} (addition-commutativity x z) (addition-commutativity y z) (γ₃₁ x y z l)
+
+-- @generated γ₂₁
+abbrev pub γ₂₁ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ x y) → (l₂' : (Order-ℕ-ℕ).◌≤◌ u v) → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v)
+γ₂₁ x y u v l₁ l₂' = ≤-n-monotone-left u v y l₂'
+
+-- @generated γ₁₁
+abbrev pub γ₁₁ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ x y) → (l₂' : (Order-ℕ-ℕ).◌≤◌ u v) → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u)
+γ₁₁ x y u v l₁ l₂' = ≤-n-monotone-right x y u l₁
+
+-- @generated ≤-adding
+abbrev pub ≤-adding : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (x'' : (Order-ℕ-ℕ).◌≤◌ u v) → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y v)
+≤-adding x y u v l₁ l₂' = ≤-trans (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v) (γ₁₁ x y u v l₁ l₂') (γ₂₁ x y u v l₁ l₂')
 

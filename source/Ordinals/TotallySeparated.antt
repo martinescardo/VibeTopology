@@ -48,3 +48,15 @@ ainjective-type x = InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, �
 abbrev pub TSOrdinal-is-ainjective {𝓤 𝓥} : (fe₀ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (TSOrdinal {𝓤 ⊔ 𝓥})
 TSOrdinal-is-ainjective fe₀ fe₁ ua I J'' e e_is_embedding α = γ {𝓤, 𝓥} fe₀ fe₁ ua {I = I} {J = J''} e e_is_embedding α
 
+-- @generated ⟪◌⟫
+abbrev pub ⟪◌⟫ {𝓤} : (x : TSOrdinal {𝓤}) → ◌̇ {𝓤}
+⟪◌⟫ τ = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (τ).pr₁
+
+-- @generated total-separatedness-of-underlying-ordinal
+abbrev pub total-separatedness-of-underlying-ordinal {𝓤} : (τ : TSOrdinal {𝓤}) → is-totally-separated {𝓤} (⟪◌⟫ {𝓤} τ)
+total-separatedness-of-underlying-ordinal = λ r. (r).pr₂
+
+-- @generated underlying-ordinal
+abbrev pub underlying-ordinal {𝓤} : (x : TSOrdinal {𝓤}) → Ordinal {𝓤}
+underlying-ordinal = λ r. (r).pr₁
+

@@ -39,7 +39,7 @@ use VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema
 from VibeTopology.Ordinals.SupSum use sup-bounded-by-sumᵀ, sup-bounded-by-sum₃
 from VibeTopology.Ordinals.ToppedAdditionProperties use alternative-plus
 use VibeTopology.Ordinals.ToppedArithmetic as Ordinals⋅ToppedArithmetic
-from VibeTopology.Ordinals.ToppedArithmetic use Ordᵀ, fe₀, ∑¹
+from VibeTopology.Ordinals.ToppedArithmetic use Ordᵀ, fe₀, ∑¹, 𝟚ᵒ
 use VibeTopology.Ordinals.ToppedType as Ordinals⋅ToppedType
 from VibeTopology.Ordinals.ToppedType use canonical-map-Ordinalᵀ-Ordinal
 use VibeTopology.Ordinals.TrichotomousArithmetic as Ordinals⋅TrichotomousArithmetic
@@ -52,7 +52,7 @@ from VibeTopology.TypeTopology.CompactTypes use +-is-compact∙, codomain-of-sur
 from VibeTopology.TypeTopology.GenericConvergentSequence use embedding-ℕ-to-ℕ∞, is-decreasing, ℕ-to-ℕ∞, ℕ-to-ℕ∞-lc, ℕ-to-ℕ∞-lc-refl, ℕ-to-ℕ∞-order-preserving, ℕ∞
 from VibeTopology.TypeTopology.SigmaDiscrete use Σ-is-discrete
 from VibeTopology.TypeTopology.SquashedSum use Σ¹-compact∙, Σ¹-is-totally-separated
-from VibeTopology.TypeTopology.TotallySeparated use is-totally-separated, Σ-is-totally-separated-if-index-type-is-discrete, 𝟙-is-totally-separated
+from VibeTopology.TypeTopology.TotallySeparated use discrete-types-are-totally-separated, is-totally-separated, Σ-is-totally-separated-if-index-type-is-discrete, 𝟙-is-totally-separated
 from VibeTopology.UF.ClassicalLogic use EM, Excluded-Middle
 from VibeTopology.UF.DiscreteAndSeparated use +-is-discrete, is-discrete, ℕ-is-discrete, 𝟘-is-discrete, 𝟙-is-discrete
 from VibeTopology.UF.Equiv use qinvs-are-equivs
@@ -428,4 +428,29 @@ abbrev pub ⟦◌⟧₁-is-compact∙ : (ua : Univalence {0}) → (b : B) → is
 -- @generated ⟦◌⟧₂-is-compact∙
 abbrev pub ⟦◌⟧₂-is-compact∙ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (b : B) → is-compact∙ {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr b))
 ⟦◌⟧₂-is-compact∙ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x = elim x as (λ t. is-compact∙ {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr t))) [ Z ↦ 𝟙-is-compact∙ {0} | S (b → bᴰ) ↦ +-is-compact∙ {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr b)) (𝟙 {0}) bᴰ (𝟙-is-compact∙ {0}) | L (b → bᴰ) ↦ codomain-of-surjection-is-compact∙ {0, 0} pt₀ pt₂ {X = Sigma {0, 0} ℕ∞ (λ i. (underlying-type-of-ordinal {0}).⟨◌⟩ (extension ua₀ (λ i'. ⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr (b i')) i))} {Y = (underlying-type-of-ordinal {0}).⟨◌⟩ (suprema.sup {0} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = ℕ∞} (extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr (b i))))} (suprema.sum-to-sup {0} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = ℕ∞} (extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr (b i)))) (suprema.sum-to-sup-is-surjection {0} ua₀ ua₁ pt₀ pt₁ pt₃ pt₄ sr {I = ℕ∞} (extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr (b i)))) (Σ¹-compact∙ {0} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (λ i. (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₁ pt₃ pt₄ sr (b i))) (λ i. bᴰ i)) ]
+
+-- @generated map₁₂-Z
+abbrev pub map₁₂-Z : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧₁ ua₀ Z)) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr Z)
+map₁₂-Z ua₀ ua₁ pt₀ pt₁ pt₂ sr x = x
+
+-- @generated map₁₂-S
+abbrev pub map₁₂-S : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (w1 : B) → (rec : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧₁ ua₀ w1) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr w1)) → (pr₁ : (𝟚ᵒ {0}).pr₁.pr₁) → (pr₂ : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (cases {0, 0, 1} {X = (Ordinals⋅Arithmetic.𝟙ₒ {0}).pr₁} {Y = (Ordinals⋅Arithmetic.𝟙ₒ {0}).pr₁} {A = Ordinals⋅ToppedArithmetic.Ordinalᵀ {0}} (λ x. ⟦◌⟧₁ ua₀ w1) (λ x. Ordinals⋅ToppedArithmetic.𝟙ᵒ {0}) pr₁)) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (S w1))
+map₁₂-S ua₀ ua₁ pt₀ pt₁ pt₂ sr b rec (inl _) x = inl (rec x)
+map₁₂-S ua₀ ua₁ pt₀ pt₁ pt₂ sr b rec (inr _) y = inr record {  }
+
+-- @generated g₁
+abbrev pub g₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (b : ℕ → B) → (u : (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ (Univalence-gives-FunExt {0, 0} ua₀ ua₀)).pr₁.pr₁) → (f' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} (Univalence-gives-FunExt {0 ⊔ 0, 0} ua₀ ua₀) {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ (Univalence-gives-FunExt {0, 0} ua₀ ua₀))} (λ i. ⟦◌⟧₁ ua₀ (b i)) (embedding-ℕ-to-ℕ∞ (fe₀ (Univalence-gives-FunExt {0, 0} ua₀ ua₀))) u)) → (rec : (i : ℕ) → ◌＝◌ {0} {X = ℕ∞} (ℕ-to-ℕ∞ i) u → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i))) → (patternInTele0 : fiber {0, 0} {X = ℕ} {Y = ℕ∞} ℕ-to-ℕ∞ u) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b (patternInTele0).pr₁))
+g₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr b u f' rec r = rec (r).pr₁ (r).pr₂
+
+-- @generated map₁₂-L
+abbrev pub map₁₂-L : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (w1 : ℕ → B) → (rec : (i : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧₁ ua₀ (w1 i)) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (w1 i))) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧₁ ua₀ (L w1))) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (L w1))
+map₁₂-L ua₀ ua₁ pt₀ pt₁ pt₂ sr b rec r = suprema.sum-to-sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ∞} (extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i))) record { pr₁ = (r).pr₁ ; pr₂ = g₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr b (r).pr₁ (r).pr₂ (λ i p. rec i ((r).pr₂ record { pr₁ = i ; pr₂ = p })) }
+
+-- @generated map₁₂
+abbrev pub map₁₂ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧₁ ua₀ b)) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr b)
+map₁₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr x x7 = let r : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧₁ ua₀ x) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr x) = elim x as (λ t. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧₁ ua₀ t) → (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr t)) [ Z ↦ λ x7. map₁₂-Z ua₀ ua₁ pt₀ pt₁ pt₂ sr x7 | S (w1 → w1ᴰ) ↦ λ x7. map₁₂-S ua₀ ua₁ pt₀ pt₁ pt₂ sr w1 (λ x. w1ᴰ x) (x7).pr₁ (x7).pr₂ | L (w1 → w1ᴰ) ↦ λ x7. map₁₂-L ua₀ ua₁ pt₀ pt₁ pt₂ sr w1 (λ i x. w1ᴰ i x) x7 ] in r x7
+
+-- @generated ⟦◌⟧₃-is-totally-separated
+abbrev pub ⟦◌⟧₃-is-totally-separated : (ua : Univalence {0}) → (b : B) → is-totally-separated {0} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧₃ ua b))
+⟦◌⟧₃-is-totally-separated ua b x y = discrete-types-are-totally-separated {0} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧₃ ua b)) (⟦◌⟧₃-is-discrete ua b) x y
 

@@ -512,3 +512,7 @@ abbrev pub η {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : 
 abbrev pub lc-split-surjections-are-equivs {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f') → (x' : (y : Y) → Sigma {𝓤, 𝓥} X (λ x'. ◌＝◌ {𝓥} {X = Y} (f' x') y)) → is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f'
 lc-split-surjections-are-equivs {X = X} {Y = Y} f' l s = qinvs-are-equivs {𝓤, 𝓥} {X = X} {Y = Y} f' record { pr₁ = λ y. (s y).pr₁ ; pr₂ = record { pr₁ = η {𝓤, 𝓥} {X = X} {Y = Y} f' l s ; pr₂ = λ y. (s y).pr₂ } }
 
+-- @generated idtofun
+abbrev pub idtofun {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) → (x' : X) → Y
+idtofun X Y p = ⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} (idtoeq {𝓤} X Y p)
+
