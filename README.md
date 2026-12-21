@@ -151,6 +151,19 @@ of its own.
   `id-is-vv-equiv-γ` defined by clauses, which takes the two components
   of the pair as arguments.
 
+The folder also holds the repairs made so far for `source/Ordinals`,
+whose translation is in progress, in
+`Ordinals.Exponentiation.DecreasingList` and
+`Ordinals.Exponentiation.DecreasingListProperties-Concrete`. Most of
+them concern clauses that match `refl` inside a pair under the
+constructors of the lexicographic order on lists, which the repairs
+replace by transport along each identification. The lemmas
+`forward-left-on-lists-preserves-decreasing-pr₂` and
+`forward-right-on-lists-preserves-decreasing-pr₂` each take four files,
+one for each of the functions into which the translator splits the
+lemma: the first defines the lemma by recursion on the list as a helper,
+and each of the four calls it with its exact generated statement.
+
 ## The changes to TypeTopology before translating
 
 Agda binds each built-in notion, such as `NATURAL` and `LIST`, once in a

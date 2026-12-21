@@ -361,6 +361,76 @@ such a declaration.
   difficulties, and the decisions taken by Martin (eight) and by me
   (eight). Linked from the README.
 
+## 2026-12-21, just after midnight: source/Ordinals resumed
+
+The closure of Ordinals and Groups stood at 11,673 admitted of 12,170
+(og26). Within the closure of Ordinals/index alone (265 modules), 343
+declarations remained: about 250 of them in the free groups, which
+Ordinals.BuraliForti uses through Groups.Large, waiting on the quotients,
+and the rest from six roots inside Ordinals.
+
+- The two decreasing-list lemmas, forward-left/right-on-lists-preserves-
+  decreasing-pr₂. The translator splits each into four functions that
+  call each other, and a hand repair on any member keeps the four apart,
+  with the others as holes. Now eight hand repairs (scratchpad ovdl.py):
+  the first member in the file's order defines the lemma by recursion on
+  the list as a helper, `…-on-lists`, with the proof already written
+  (flgen.py), and each member calls it with its exact generated
+  signature. og27: 11,696 admitted (+23), nothing lost. Installed in
+  VibeTopology/translation/overrides, replacing the two earlier files.
+- levelfun.rs, two changes. (1) The families are completed: once no call
+  asks for more copies, every declaration over a function on levels is
+  copied at every closed function the library applies such declarations
+  to (λ 𝓤 → 𝓤 and _⁺), and an original goes unless a declaration that
+  stays mentions it, so originals that only mention each other go
+  together. og28: 11,749 (+53); 15 originals replaced by their copies.
+  (2) A clause with fewer patterns than the position of the function on
+  levels, as Agda writes the copies of a module applied to only some of
+  its parameters (FreeGroupInterface._.free-group-construction-step₂.ηᴳʳᵖ
+  has its ℓ slots at 2 and 8 and 7 patterns), takes the arguments up to
+  the slot in its body and applies the old body to them and to the
+  function: before, such copies were refused ("a clause binds the
+  function on levels otherwise than by a variable") and kept the generic
+  quotient record, and 208 declarations with it. og29: 11,872 admitted
+  (+124 over og27), nothing waits on the generic record any more; every
+  original taken out has both copies admitted (lostcheck.py).
+  cargo test: 176 pass.
+- Regression with that translator (frozen4): source/TypeTopology closure
+  ttir13 11,432 of 11,432 (+43 copies completing the families, all
+  admitted), UF uf34 7,744 of 7,832 (was 7,560 of 7,737), MLTT mltt-s28
+  660 of 660; nothing lost in any. Installed in bin/, patch regenerated
+  by plain diff (41 files), README "Changes to the translator" updated.
+- dots.rs: a dotted argument whose type is a field of a record value,
+  as `⟨ ℕ∞ₒ ⟩` is ℕ∞, is now seen to be of a record type
+  (uncurry::head_step, made pub(crate)), so the argument moves after the
+  variables of its value. Ordinals.Limit complete (og30 11,904, +32);
+  ttir14 11,434 of 11,434 (+2), uf35 and mltt-s29 unchanged; cargo test
+  176 pass. Installed, patch regenerated.
+- uncurry.rs: a clause with a plain variable at a record argument that
+  other clauses match inside, as `f₀ [] p = []` beside
+  `f₀ (a , b ∷ l) (δ , (p ∷ ps)) = …` in Grayson, now has the variable
+  read as the record's pattern of variables, one for each field, and
+  its uses as the constructor applied to them (eta_expanded_clause).
+  og31 11,900 admitted (+14: f₀, f₀-decreasing and what waits on them);
+  ttir15 11,432 of 11,432, uf36 7,743, mltt-s30 660; cargo test 176.
+  Installed, patch regenerated.
+- Audit. lostcheck.py had read the list of lost names from cmpruns.py,
+  which prints at most 15. Recomputed in full, og27 → og31 shows 174
+  declarations no longer admitted under their old names: 165 have both
+  copies admitted, 7 more are uncurry's helpers whose copies put the
+  suffix elsewhere (`h⁼-[]` for `h-[]`), all admitted, and the last two
+  are the generic quotient record and its constructor, which was a hole
+  in og27 too (the residue files it under another module there). So
+  nothing admitted was lost, but the earlier statement rested on a
+  truncated list.
+- Remaining roots in og31 (by what waits on them): the truncation
+  record in the free groups 30 (calls passing the hypothesis without the
+  levels it is used at, inside the records of good-freely-generated-
+  group-exists), hmap-η 18, chain-lemma← 18, Taboos g-initial-segment
+  17 and f'-initial-seg 12, M-centrality-split 17, forward-is-order-
+  preserving 11, ＝-is-equivariant 10, Groups.Aut φ 9, Grayson
+  g₀-decreasing 2 (recursive call rebuilds `r' ∷ l`, needs a helper).
+
 ## My mistakes
 
 Kept at Martin's request, for the history of the work: the mistakes I
@@ -437,3 +507,8 @@ are listed only where the mistake was mine rather than the code's.
   reading the clock. Found when Martin asked how long the translation
   took and I read the session's timestamps; corrected in every document,
   in this log and in memory.
+
+- 2026-12-21: I said the levelfun change lost nothing beyond 15
+  declarations with admitted copies. The check read cmpruns.py's list of
+  lost names, which stops at 15; the full list had 174, all accounted
+  for in the end, but I had stated it before seeing them.

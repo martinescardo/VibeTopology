@@ -1,0 +1,4 @@
+-- OVERRIDE (hand-written): calls forward-left-on-lists-preserves-decreasing-pr₂-on-lists, the lemma by recursion on the list,
+-- defined with the override of forward-left-on-lists-preserves-decreasing-pr₂-◌∷◌-inl-◌∷◌.
+abbrev pub forward-left-on-lists-preserves-decreasing-pr₂ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (l : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ')))) → (x' : is-decreasing-pr₂ {𝓤, 𝓥} ua α (◌+ₒ◌ {𝓥} β γ') l) → is-decreasing-pr₂ {𝓤, 𝓥} ua α β (forward-left-on-lists {𝓤, 𝓥} ua α β γ' l)
+forward-left-on-lists-preserves-decreasing-pr₂ ua α β γ' l δ = forward-left-on-lists-preserves-decreasing-pr₂-on-lists {𝓤, 𝓥} ua α β γ' l δ

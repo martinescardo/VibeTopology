@@ -536,8 +536,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/copies.rs b/tools/agda2antt/sr
      }
 diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/dots.rs
 --- a/tools/agda2antt/src/dots.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/dots.rs	2026-12-20 14:20:12
-@@ -0,0 +1,252 @@
++++ b/tools/agda2antt/src/dots.rs	2026-12-21 07:14:20
+@@ -0,0 +1,256 @@
 +// Copyright 2026 Anthropic PBC
 +// SPDX-License-Identifier: Apache-2.0
 +
@@ -601,7 +601,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/
 +    }
 +}
 +
-+/// Is this type a record applied, read through one-clause names ('ℕ∞ = Σ α ꞉ (ℕ → 𝟚) , …')?
++/// Is this type a record applied, read through one-clause names ('ℕ∞ = Σ α ꞉ (ℕ → 𝟚) , …') and
++/// through fields of record values?
 +fn of_record_type(lib: &Library, ty: &Rc<Term>) -> bool {
 +    let mut t = ty.clone();
 +    for _ in 0..8 {
@@ -614,7 +615,10 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/
 +        ) {
 +            return true;
 +        }
-+        let Some(u) = crate::lifted::unfold_name(lib, f, args) else {
++        // (or a field of a record value, as '⟨ ℕ∞ₒ ⟩' is ℕ∞, the first component of an ordinal)
++        let Some(u) = crate::lifted::unfold_name(lib, f, args)
++            .or_else(|| crate::uncurry::head_step(lib, &t, 8))
++        else {
 +            return false;
 +        };
 +        t = Rc::new(u);
@@ -2591,8 +2595,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/implicit.rs b/tools/agda2antt/
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/src/levelfun.rs
 --- a/tools/agda2antt/src/levelfun.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/levelfun.rs	2026-12-20 19:45:24
-@@ -0,0 +1,1267 @@
++++ b/tools/agda2antt/src/levelfun.rs	2026-12-21 00:26:33
+@@ -0,0 +1,1428 @@
 +// Copyright 2026 Anthropic PBC
 +// SPDX-License-Identifier: Apache-2.0
 +
@@ -2639,6 +2643,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +    pub unfolded: Vec<(QName, QName)>,
 +    /// calls whose function on levels the dump leaves out, filled in from a record argument
 +    pub filled: usize,
++    /// copies made to complete a family rather than for a call
++    pub completed: usize,
 +}
 +
 +impl Report {
@@ -2658,6 +2664,12 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +            out.push(format!(
 +                "declarations over a function on levels that nothing mentions after the copies were made, taken out, since their copies stand for them: {}",
 +                names.join(", ")
++            ));
++        }
++        if self.completed > 0 {
++            out.push(format!(
++                "copies made to complete the families, so that each declaration over a function on levels has a copy at every closed function the library applies such declarations to, and the declarations that only such declarations mention go with them: {}",
++                self.completed
 +            ));
 +        }
 +        if self.filled > 0 {
@@ -2808,7 +2820,67 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +}
 +
 +/// A clause with its pattern at position 's' taken out and 'v' put in for what it binds.
-+fn put_in_clause(c: &Clause, s: usize, v: &Rc<Term>) -> Option<Clause> {
++/// The first 'n' binders of a Π type: how each is marked, and its name.
++fn pi_binders(ty: &Term, n: usize) -> Option<Vec<(crate::syntax::ArgInfo, String)>> {
++    let mut out = Vec::new();
++    let mut t = ty;
++    while out.len() < n {
++        let Term::Pi(a, x, b) = t else { return None };
++        out.push((a.info, x.clone()));
++        t = b;
++    }
++    Some(out)
++}
++
++/// A clause that binds fewer arguments than the slot's position, as the copies of a module
++/// applied to only some of its parameters are written (their bodies are the copied functions,
++/// still waiting for the rest): its body takes the arguments up to the slot, and is applied to
++/// them and to 'v' there.
++fn put_in_short_clause(
++    c: &Clause,
++    s: usize,
++    v: &Rc<Term>,
++    binders: &[(crate::syntax::ArgInfo, String)],
++) -> Option<Clause> {
++    let k = c.pats.len();
++    if s < k || binders.len() <= s {
++        return None;
++    }
++    let m = s - k;
++    let Some(body) = &c.body else {
++        return Some(c.clone());
++    };
++    let mut args: Vec<Arg<Rc<Term>>> = (0..m)
++        .map(|j| Arg {
++            info: binders[k + j].0,
++            value: Rc::new(Term::Var(m - 1 - j, Vec::new())),
++        })
++        .collect();
++    args.push(Arg {
++        info: binders[s].0,
++        value: Rc::new(db::shift(v, m as isize, 0)),
++    });
++    let mut new = db::apply(&db::shift(body, m as isize, 0), &args);
++    for j in (0..m).rev() {
++        let (info, name) = &binders[k + j];
++        new = Term::Lam(info.visibility, name.clone(), Rc::new(new));
++    }
++    Some(Clause {
++        tel: c.tel.clone(),
++        pats: c.pats.clone(),
++        body: Some(Rc::new(new)),
++    })
++}
++
++fn put_in_clause(
++    c: &Clause,
++    s: usize,
++    v: &Rc<Term>,
++    binders: &[(crate::syntax::ArgInfo, String)],
++) -> Option<Clause> {
++    if s >= c.pats.len() {
++        return put_in_short_clause(c, s, v, binders);
++    }
 +    let p = c.pats.get(s)?;
 +    match &p.value {
 +        Pattern::Dot(_) => {
@@ -2880,9 +2952,13 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +    };
 +    let mut out = e.clone();
 +    for (s, v) in at.iter().rev() {
++        let binders = pi_binders(&out.ty, *s + 1).unwrap_or_default();
 +        out.ty = Rc::new(put_in_pi(&out.ty, *s, v).ok_or("its type has too few binders")?);
 +        if let Defn::Function(cs) = &out.defn {
-+            let cs: Option<Vec<Clause>> = cs.iter().map(|c| put_in_clause(c, *s, v)).collect();
++            let cs: Option<Vec<Clause>> = cs
++                .iter()
++                .map(|c| put_in_clause(c, *s, v, &binders))
++                .collect();
 +            out.defn = Defn::Function(
 +                cs.ok_or("a clause binds the function on levels otherwise than by a variable")?,
 +            );
@@ -2947,37 +3023,72 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +        .cloned()
 +        .collect();
 +    let mut seen_todo: HashSet<QName> = HashSet::new();
-+    while let Some(q) = todo.pop() {
-+        if originals.contains(&q) || !seen_todo.insert(q.clone()) {
-+            continue;
-+        }
-+        let Some(e) = lib.entries.get(&q).cloned() else {
-+            continue;
-+        };
-+        // the calls at closed functions on levels, with their copies made where missing
-+        let wanted: std::cell::RefCell<Vec<(QName, Vec<Term>)>> =
-+            std::cell::RefCell::new(Vec::new());
-+        let find = |t: &Term| {
-+            map_term(t, 0, &|t, _| {
-+                let Term::Def(f, args) = t else { return None };
-+                let ss = slots.get(f)?;
-+                if ss
-+                    .iter()
-+                    .all(|s| args.get(*s).is_some_and(|a| closed(&a.value)))
-+                {
-+                    let key: Vec<Term> =
-+                        ss.iter().map(|s| canonical(lib, &args[*s].value)).collect();
-+                    if !key.iter().any(has_unknown) {
-+                        wanted.borrow_mut().push((f.clone(), key));
++    // the closed functions met in calls, by their printed form; once no call asks for more, the
++    // families are completed: each declaration over functions on levels is copied at every closed
++    // function that the library applies such declarations to
++    let mut known: BTreeMap<Vec<String>, Vec<Term>> = BTreeMap::new();
++    let mut forced: Vec<(QName, Vec<Term>)> = Vec::new();
++    let mut asked: HashSet<Key> = HashSet::new();
++    loop {
++        let wanted: Vec<(QName, Vec<Term>)> = if let Some(q) = todo.pop() {
++            if originals.contains(&q) || !seen_todo.insert(q.clone()) {
++                continue;
++            }
++            let Some(e) = lib.entries.get(&q).cloned() else {
++                continue;
++            };
++            // the calls at closed functions on levels, with their copies made where missing
++            let wanted: std::cell::RefCell<Vec<(QName, Vec<Term>)>> =
++                std::cell::RefCell::new(Vec::new());
++            let find = |t: &Term| {
++                map_term(t, 0, &|t, _| {
++                    let Term::Def(f, args) = t else { return None };
++                    let ss = slots.get(f)?;
++                    if ss
++                        .iter()
++                        .all(|s| args.get(*s).is_some_and(|a| closed(&a.value)))
++                    {
++                        let key: Vec<Term> =
++                            ss.iter().map(|s| canonical(lib, &args[*s].value)).collect();
++                        if !key.iter().any(has_unknown) {
++                            wanted.borrow_mut().push((f.clone(), key));
++                        }
 +                    }
++                    None
++                });
++            };
++            for_terms(&e, &find);
++            wanted.into_inner()
++        } else {
++            if forced.is_empty() {
++                let fresh_asks: Vec<(QName, Vec<String>, Vec<Term>)> = (lib.order.iter())
++                    .filter(|q| originals.contains(*q) && !record_of.contains_key(*q))
++                    .flat_map(|q| {
++                        let n = slots[q].len();
++                        (known.iter())
++                            .filter(move |(_, ts)| ts.len() == n)
++                            .map(move |(k, ts)| (q.clone(), k.clone(), ts.clone()))
++                    })
++                    .filter(|(q, k, _)| {
++                        let key = (q.clone(), k.clone());
++                        !made.contains_key(&key)
++                            && !refused.contains_key(q)
++                            && !asked.contains(&key)
++                    })
++                    .collect();
++                for (q, k, ts) in fresh_asks {
++                    asked.insert((q.clone(), k));
++                    forced.push((q, ts));
 +                }
-+                None
-+            });
++                if forced.is_empty() {
++                    break;
++                }
++            }
++            vec![forced.pop().expect("not empty")]
 +        };
-+        for_terms(&e, &find);
-+        let wanted = wanted.into_inner();
 +        for (f, terms) in wanted {
 +            let key: Vec<String> = terms.iter().map(|t| format!("{t:?}")).collect();
++            known.entry(key.clone()).or_insert_with(|| terms.clone());
 +            // a field or a constructor is copied with its record
 +            let owner = record_of.get(&f).cloned().unwrap_or(f.clone());
 +            let k = (owner.clone(), key.clone());
@@ -3186,8 +3297,62 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +    for (q, e) in rewritten {
 +        lib.entries.insert(q, e);
 +    }
-+    // what has copies and is left unmentioned is taken out (a record with its constructor and
-+    // fields, which mention it); what has none stays, and the residue reports it
++    report.completed = asked.iter().filter(|k| made.contains_key(*k)).count();
++    // what has copies is taken out unless a declaration that stays mentions it (a record with its
++    // constructor and fields, which mention it); declarations over functions on levels that
++    // mention each other go together, since their copies stand for them all. What has no copies
++    // stays, and the residue reports it.
++    {
++        let in_group = |p: &QName| -> Option<QName> {
++            if originals.contains(p) {
++                Some(record_of.get(p).cloned().unwrap_or(p.clone()))
++            } else {
++                record_of.get(p).filter(|o| originals.contains(*o)).cloned()
++            }
++        };
++        let goes = |q: &QName| copies.contains_key(q) && !record_of.contains_key(q);
++        // what the declarations that stay mention, and what that mentions in turn
++        let mut kept: HashSet<QName> = HashSet::new();
++        let mut stack: Vec<QName> = Vec::new();
++        for (p, e) in &lib.entries {
++            if in_group(p).is_some_and(|o| goes(&o)) {
++                continue;
++            }
++            for_defs(e, &mut |f| {
++                if let Some(o) = in_group(f)
++                    && goes(&o)
++                    && kept.insert(o.clone())
++                {
++                    stack.push(o);
++                }
++            });
++        }
++        while let Some(o) = stack.pop() {
++            let members: Vec<QName> = (lib.entries.keys())
++                .filter(|p| in_group(p).as_ref() == Some(&o))
++                .cloned()
++                .collect();
++            for m in members {
++                for_defs(&lib.entries[&m], &mut |f| {
++                    if let Some(o2) = in_group(f)
++                        && goes(&o2)
++                        && kept.insert(o2.clone())
++                    {
++                        stack.push(o2);
++                    }
++                });
++            }
++        }
++        let gone: Vec<QName> = (originals.iter())
++            .filter(|q| lib.entries.contains_key(*q) && goes(q) && !kept.contains(*q))
++            .cloned()
++            .collect();
++        for q in gone {
++            lib.entries.retain(|p, _| in_group(p).as_ref() != Some(&q));
++            lib.order.retain(|p| in_group(p).as_ref() != Some(&q));
++            report.removed.push(q);
++        }
++    }
 +    loop {
 +        let group_of = |q: &QName| -> Vec<QName> {
 +            std::iter::once(q.clone())
@@ -10611,7 +10776,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/tuple.rs b/tools/agda2antt/src
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/src/uncurry.rs
 --- a/tools/agda2antt/src/uncurry.rs	2026-12-19 10:04:48
-+++ b/tools/agda2antt/src/uncurry.rs	2026-12-20 20:57:25
++++ b/tools/agda2antt/src/uncurry.rs	2026-12-21 07:22:42
 @@ -100,6 +100,45 @@
      }
  }
@@ -11865,7 +12030,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
 +
 +/// One step of head_unfolded, None where the head does not compute. 'fuel' bounds the steps
 +/// taken on the record value of a field.
-+fn head_step(lib: &Library, t: &Term, fuel: usize) -> Option<Term> {
++pub(crate) fn head_step(lib: &Library, t: &Term, fuel: usize) -> Option<Term> {
 +    let Term::Def(f, args) = t else { return None };
 +    if !matches!(lib.entries.get(f).map(|e| &e.defn), Some(Defn::Function(_))) {
 +        return None;
@@ -12067,7 +12232,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if pats.iter().any(|p| matches!(p, Pattern::Lit(_))) {
          return false;
      }
-@@ -2215,8 +3213,29 @@
+@@ -2215,18 +3213,67 @@
      };
      let width = clauses.iter().map(|c| c.pats.len()).min().unwrap_or(0);
      let Some((i, con)) = (0..width).find_map(|i| {
@@ -12096,8 +12261,48 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
 +            }
              _ => None,
          })?;
-         // every clause has that constructor's pattern there
-@@ -2273,14 +3292,7 @@
+-        // every clause has that constructor's pattern there
++        // every clause has that constructor's pattern there, or a variable, which is read as
++        // the constructor's pattern of variables (η) below
+         clauses
+             .iter()
+-            .all(|c| matches!(&c.pats[i].value, Pattern::Con(k, ps) if *k == con && ps.len() == recs[&con].fields.len()))
++            .all(|c| match &c.pats[i].value {
++                Pattern::Con(k, ps) => *k == con && ps.len() == recs[&con].fields.len(),
++                Pattern::Var(_) => true,
++                _ => false,
++            })
+             .then_some((i, con))
+     }) else {
+         return Ok(false);
+     };
++    // a clause with a variable at the record's argument, as 'f₀ [] p = []' beside
++    // 'f₀ (… ∷ l) (δ , (p ∷ ps)) = …': the variable becomes the record's pattern of variables, one
++    // for each field, and its uses the constructor applied to them
++    let expanded: Vec<Clause>;
++    let clauses: &Vec<Clause> = if clauses
++        .iter()
++        .any(|c| matches!(c.pats[i].value, Pattern::Var(_)))
++    {
++        let Some(cs) = clauses
++            .iter()
++            .map(|c| match c.pats[i].value {
++                Pattern::Var(x) => eta_expanded_clause(lib, c, i, x, &con, &recs[&con]),
++                _ => Some(c.clone()),
++            })
++            .collect::<Option<Vec<Clause>>>()
++        else {
++            return Err("a clause has a variable at the matched argument, and agda2antt could not read the record's fields at it".into());
++        };
++        expanded = cs;
++        &expanded
++    } else {
++        clauses
++    };
+     let rec = &recs[&con];
+     let n = rec.fields.len();
+     if n == 0 {
+@@ -2273,14 +3320,7 @@
          return Err("a clause has a dot pattern inside that record pattern: a match at another argument determines that field, and antt would have to equate a projection with it".into());
      }
      // the type: binder i must be the record applied to its parameters
@@ -12113,7 +12318,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      if binders.len() <= i {
          return Err("its type has fewer binders than its clauses have patterns".into());
      }
-@@ -2292,12 +3304,11 @@
+@@ -2292,12 +3332,11 @@
      // deep): the two are equal by computation, and antt checks the rewritten calls against
      // whatever its own copy of the name computes to
      let mut at_i: Rc<Term> = binders[i].0.value.clone();
@@ -12129,7 +12334,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              break;
          };
          at_i = Rc::new(unfolded);
-@@ -2340,7 +3351,7 @@
+@@ -2340,7 +3379,7 @@
          });
      }
      if short {
@@ -12138,7 +12343,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      }
      // the field telescope at the record's parameters
      let sigma: Vec<Rc<Term>> = rargs.iter().rev().map(|a| a.value.clone()).collect();
-@@ -2446,6 +3457,7 @@
+@@ -2446,6 +3485,7 @@
          seen.extend(taken);
          match solvable {
              Ok(()) => {}
@@ -12146,7 +12351,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              Err(Unsolvable::Type) => {
                  return Err("a component matched by a constructor, a literal or an absurd pattern '()' has a type that is not a data type once a clause's patterns at the earlier arguments are put into it and names that compute are unfolded (it may be a function stuck on a variable, or a built-in type); or one of those earlier patterns has a record's pattern inside a constructor's, which agda2antt cannot put into the type. Fill the hole by hand or with an override file (README, 'The port tree')".into());
              }
-@@ -2471,7 +3483,11 @@
+@@ -2471,7 +3511,11 @@
          new_binders.push((
              Arg {
                  info: a.info,
@@ -12159,7 +12364,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              },
              x.clone(),
          ));
-@@ -2484,7 +3500,11 @@
+@@ -2484,7 +3528,11 @@
      {
          return Err("its type has a pattern-matching λ after the matched argument, which this pass does not rewrite".into());
      }
@@ -12172,7 +12377,127 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      let new_ty = new_binders
          .into_iter()
          .rev()
-@@ -2592,6 +3612,52 @@
+@@ -2536,6 +3584,119 @@
+     Ok(true)
+ }
+ 
++/// The clause c with its variable x (de Bruijn, from the end of its telescope), the pattern at
++/// argument i, replaced by the record's constructor pattern of fresh variables, one for each
++/// field, which take x's place in the telescope; x's uses become the constructor applied to them.
++/// None where the telescope's type for x is not the record applied to its parameters.
++fn eta_expanded_clause(
++    lib: &Library,
++    c: &Clause,
++    i: usize,
++    x: usize,
++    con: &QName,
++    rec: &Rec,
++) -> Option<Clause> {
++    use crate::syntax::db;
++    let len = c.tel.len();
++    let t = len.checked_sub(1 + x)?;
++    let n = rec.fields.len();
++    if n == 0 {
++        return None;
++    }
++    let mut ty: Rc<Term> = c.tel[t].ty.clone();
++    for _ in 0..12 {
++        if matches!(&*ty, Term::Def(r, _) if *r == rec.record) {
++            break;
++        }
++        ty = Rc::new(head_step(lib, &ty, 8)?);
++    }
++    let Term::Def(_, rargs) = &*ty else {
++        return None;
++    };
++    if rargs.len() != rec.npars {
++        return None;
++    }
++    let ce = lib.entries.get(con)?;
++    let mut cbinders: Vec<(Arg<Rc<Term>>, String)> = Vec::new();
++    let mut ct: &Term = &ce.ty;
++    while let Term::Pi(a, y, b) = ct {
++        cbinders.push((a.clone(), y.clone()));
++        ct = b;
++    }
++    if cbinders.len() != rec.npars + n {
++        return None;
++    }
++    let sigma: Vec<Rc<Term>> = rargs.iter().rev().map(|a| a.value.clone()).collect();
++    let taken: HashSet<&str> = c.tel.iter().map(|b| b.name.as_str()).collect();
++    let mut tel: Vec<Binder> = c.tel[..t].to_vec();
++    let mut infos: Vec<ArgInfo> = Vec::new();
++    for j in 0..n {
++        let (a, y) = &cbinders[rec.npars + j];
++        let name = if y != "_" && !taken.contains(y.as_str()) {
++            y.clone()
++        } else {
++            format!("{}{}", c.tel[t].name, crate::names::subscript(j + 1))
++        };
++        infos.push(a.info);
++        tel.push(Binder {
++            name,
++            ty: Rc::new(db::subst(&a.value, j, &sigma)),
++        });
++    }
++    for (k, b) in c.tel.iter().enumerate().skip(t + 1) {
++        tel.push(Binder {
++            name: b.name.clone(),
++            ty: Rc::new(taken_apart(&b.ty, k - t - 1, n, con, rec.npars, &infos)),
++        });
++    }
++    let whole =
++        |u: &Term| projections_reduced(&taken_apart(u, x, n, con, rec.npars, &infos), con, rec);
++    fn renumbered(p: &Pattern, x: usize, n: usize, whole: &dyn Fn(&Term) -> Term) -> Pattern {
++        let v = |y: usize| if y > x { y + n - 1 } else { y };
++        match p {
++            Pattern::Var(y) => Pattern::Var(v(*y)),
++            Pattern::Absurd(y) => Pattern::Absurd(v(*y)),
++            Pattern::Dot(u) => Pattern::Dot(Rc::new(whole(u))),
++            Pattern::Con(k, ps) => Pattern::Con(
++                k.clone(),
++                ps.iter()
++                    .map(|a| Arg {
++                        info: a.info,
++                        value: renumbered(&a.value, x, n, whole),
++                    })
++                    .collect(),
++            ),
++            Pattern::Lit(_) | Pattern::Proj(_) => p.clone(),
++        }
++    }
++    let pats: Vec<Arg<Pattern>> = c
++        .pats
++        .iter()
++        .enumerate()
++        .map(|(k, a)| Arg {
++            info: a.info,
++            value: if k == i {
++                Pattern::Con(
++                    con.clone(),
++                    (0..n)
++                        .map(|j| Arg {
++                            info: infos[j],
++                            value: Pattern::Var(x + n - 1 - j),
++                        })
++                        .collect(),
++                )
++            } else {
++                renumbered(&a.value, x, n, &whole)
++            },
++        })
++        .collect();
++    Some(Clause {
++        tel,
++        pats,
++        body: c.body.as_ref().map(|b| Rc::new(whole(b))),
++    })
++}
++
+ /// 't', which stands under 'at' binders after the matched variable's, with that variable replaced
+ /// by the constructor applied to its n field variables, which take its place.
+ fn taken_apart(
+@@ -2592,6 +3753,52 @@
      }
  }
  
@@ -12225,7 +12550,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
  fn has_pattern_lambda(t: &Term) -> bool {
      let any = |xs: &Args| xs.iter().any(|a| has_pattern_lambda(&a.value));
      match t {
-@@ -2996,8 +4062,9 @@
+@@ -2996,8 +4203,9 @@
          assert!(matches!(&cs[0].pats[8].value, Pattern::Con(c, _) if c.text.ends_with("refl")));
      }
  
@@ -12237,7 +12562,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
      /// beside the pair's constructor). Four sections' definitions that are not private and a helper
      /// in a NAMED where module (another file can name it) keep their argument lists through copies.
      #[test]
-@@ -3006,42 +4073,44 @@
+@@ -3006,42 +4214,44 @@
          let mut lib = Library::parse(LEFT).unwrap();
          let before = lib.entries.clone();
          let report = apply(&mut lib);
@@ -12302,7 +12627,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          // 'half' has a variable where another clause matches the constructor that holds the pair:
          // it is left as Agda has it too
          let half = named(&lib, "LeftAlone.half");
-@@ -3094,7 +4163,17 @@
+@@ -3094,7 +4304,17 @@
              );
          }
          assert_eq!(report.kept.len(), 20, "{:?}", report.kept);
@@ -12320,7 +12645,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              report.kept.iter().any(|(q, why)| *q == nest
                  && why.contains("gave them all up because of LeftAlone.nest-inl")
                  && why.contains("every clause names a constructor there")),
-@@ -3108,12 +4187,6 @@
+@@ -3108,12 +4328,6 @@
              "a new function of 'nest' is still in the library"
          );
          assert!(
@@ -12333,7 +12658,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
              report.kept.iter().any(
                  |(q, why)| *q == half && why.contains("every clause names a constructor there")
              ),
-@@ -3127,14 +4200,22 @@
+@@ -3127,14 +4341,22 @@
              "._.two-clauses",
              "._.at-another",
              ".Out.go",
@@ -12358,7 +12683,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          let mut touched: Vec<QName> = Vec::new();
          for last in with_a_copy {
              let g = named(&lib, last);
-@@ -3160,7 +4241,14 @@
+@@ -3160,7 +4382,14 @@
              touched.push(g);
              touched.push(h.clone());
          }
@@ -12374,7 +12699,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/s
          for (q, e) in &before {
              if touched.contains(q) {
                  continue;
-@@ -3341,4 +4429,316 @@
+@@ -3341,4 +4570,316 @@
              before
          );
      }

@@ -3,8 +3,9 @@
 Every change made to the translator `agda2antt` for this translation, in
 the order in which the changes were made, from TypeTopology's MLTT
 modules on 2026-12-19 to the last declarations of `source/TypeTopology`
-on 2026-12-20. `agda2antt-changes.patch` holds them as a patch, and the
-translator's own tests, 176 of them, pass with them.
+on 2026-12-20, and on to `source/Ordinals` since.
+`agda2antt-changes.patch` holds them as a patch, and the translator's
+own tests, 176 of them, pass with them.
 
 - A hypothesis in Setω, such as `fe : FunExt`, is replaced by one
   argument for each level instance at which the definition uses it,
@@ -356,3 +357,33 @@ fixture, `cyc` calls itself through a where-helper of one clause, which
 is now written out in the cycle, so what keeps `cyc` as Agda has it in
 the test is its match on `refl`; with `--let-antt-judge-matches` it gets
 a copy, which AnTT admits.
+
+The changes made since, for `source/Ordinals`:
+
+- The families over functions on universes are completed
+  (2026-12-21). Once the calls ask for no more copies, every declaration
+  over a function on universes is copied at each closed function that
+  the library applies such declarations to, so that the free groups of
+  `Groups.Free`, which take `ℓ` as a module parameter, are present at
+  `λ 𝓤 → 𝓤` and at `_⁺` as a whole. An original is taken out unless a
+  declaration that stays mentions it, so that originals that mention
+  only each other go together. And Agda writes the copies of a module
+  applied to only some of its parameters with fewer patterns than
+  their types have binders, the rest being taken by the function that
+  the body returns; where the function on universes lies past the
+  patterns, the body now takes the arguments up to it and applies the
+  old body to them and to the function. With these, the closure of
+  Ordinals and Groups went from 11,696 to 11,872 admitted declarations,
+  that of UF from 7,560 to 7,744, and that of `source/TypeTopology`
+  gained 43 copies, all admitted.
+- The pass that moves a dotted argument of a record type after the
+  variables of its value reads the argument's type through fields of
+  record values too, so that an argument of type `⟨ ℕ∞ₒ ⟩`, which is
+  `ℕ∞`, moves as one of type `ℕ∞` does (2026-12-21). This completes
+  `Ordinals.Limit`.
+- A clause with a plain variable at a record argument that the other
+  clauses match inside, as `f₀ [] p = []` beside
+  `f₀ (a , b ∷ l) (δ , (p ∷ ps)) = …` in `Ordinals.Exponentiation.Grayson`,
+  now has the variable read as the record's pattern of variables, one
+  for each field, and its uses as the constructor applied to them, so
+  that the record is taken apart as in the other clauses (2026-12-21).
