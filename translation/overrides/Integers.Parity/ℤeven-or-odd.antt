@@ -1,0 +1,22 @@
+from VibeTopology.Agda.Builtin.Int use negsucc, pos, ℤ
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+use VibeTopology.MLTT.Plus-Type as MLTT⋅Plus-Type
+from VibeTopology.MLTT.Plus-Type use inl, inr
+
+-- OVERRIDE (hand-written). Agda accepts ℤeven-or-odd by size-change termination: it calls
+-- itself at negsucc x from pos (succ x), and at pos x from negsucc (succ x). Here two helpers
+-- recurse on the natural number, one for pos x and one for negsucc x, with Agda's clauses
+-- written out, so that each call is at a proper part of the pattern. ℤeven z is even (abs z),
+-- so the types agree by computation.
+abbrev ℤeven-or-odd-pos : (x : ℕ) → MLTT⋅Plus-Type.◌+◌ {0, 0} (ℤeven (pos x)) (ℤodd (pos x))
+ℤeven-or-odd-pos zero = inl record {  }
+ℤeven-or-odd-pos (succ zero) = inr record {  }
+ℤeven-or-odd-pos (succ (succ x)) = ℤeven-or-odd-pos x
+
+abbrev ℤeven-or-odd-negsucc : (x : ℕ) → MLTT⋅Plus-Type.◌+◌ {0, 0} (ℤeven (negsucc x)) (ℤodd (negsucc x))
+ℤeven-or-odd-negsucc zero = inr record {  }
+ℤeven-or-odd-negsucc (succ x) = ℤeven-or-odd-pos x
+
+abbrev pub ℤeven-or-odd : (n : ℤ) → MLTT⋅Plus-Type.◌+◌ {0, 0} (ℤeven n) (ℤodd n)
+ℤeven-or-odd (pos x) = ℤeven-or-odd-pos x
+ℤeven-or-odd (negsucc x) = ℤeven-or-odd-negsucc x

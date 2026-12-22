@@ -17,8 +17,10 @@ The pages follow TypeTopology's own, made by Agda's --html backend and
 admin-utilities/agda-html.py: the same stylesheet and colors, the same
 names for the classes of the tokens, every use of a name linked to its
 definition, and buttons fixed in the top right corner of every page, here
-leading to the index of the library and to the page of the original Agda
-module in TypeTopology.
+leading to the index of the library and to the page of the Agda module of
+TypeTopology that the page translates. The name of each declaration, where
+the declaration is defined, leads back to its definition in TypeTopology's
+pages, as ORIGINS.tsv, which origins.py writes, says where that is.
 
 Each page holds every character of the module as AnTT checked it, and
 shows it as TypeTopology writes its code. What is shown otherwise is
@@ -87,6 +89,40 @@ SUBSCRIPT = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 
 def page_of(module):
     return module.replace("/", ".")
+
+
+ORIGINS = {}
+
+
+def read_origins(path):
+    "Where TypeTopology defines each declaration: (page, name) to (page, anchor)."
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("#"):
+            continue
+        mod, name, page, anchor = line.rstrip("\n").split("\t")
+        ORIGINS[(mod, name)] = (page, anchor)
+
+
+def original_page(page, originals):
+    """The page of TypeTopology that a page translates: the page of the same
+    name, else the one that most of its declarations come from, else the
+    nearest enclosing module or index module of TypeTopology, as for a page
+    that lists a directory's modules."""
+    if page in originals:
+        return page
+    counts = {}
+    for (mod, _), (p, _) in ORIGINS.items():
+        if mod == page:
+            counts[p] = counts.get(p, 0) + 1
+    if counts:
+        return max(sorted(counts), key=counts.get)
+    parts = page.split(".")
+    for k in range(len(parts), 0, -1):
+        p = ".".join(parts[:k])
+        for q in (p, p + ".index"):
+            if q in originals:
+                return q
+    return None
 
 
 # Reading a module: the tokens that AnTT reports, and the text between
@@ -814,10 +850,22 @@ class Writer:
                 if bare not in self.names_done:
                     self.names_done.add(bare)
                     pre = '<a id="%s"></a>' % html.escape(bare, quote=True)
+        title = ""
+        if seg.kind in NAMES and href == "%s.html#%d" % (mod.page, seg.start):
+            # the definition: its name leads back to TypeTopology
+            bare = text.rpartition(".")[2] if "." in text else text
+            origin = ORIGINS.get((mod.page, bare))
+            if origin:
+                page, anchor = origin
+                href = ORIGINAL.format(page) + ("#" + anchor if anchor else "")
+                title = ("The definition in TypeTopology" if anchor else
+                         "The module of TypeTopology that defines this")
         if href:
             if href.startswith(mod.page + ".html#"):
                 href = href[len(mod.page) + 5:]
             attrs += ' href="%s"' % html.escape(href, quote=True)
+        if title:
+            attrs += ' title="%s"' % title
         return '%s<a%s class="%s">%s</a>' % (pre, attrs, cls, body)
 
     def piece(self, k):
@@ -932,8 +980,8 @@ def index_above(module):
 
 def corner(module, originals):
     buttons = []
-    page = page_of(module)
-    if page in originals:
+    page = original_page(page_of(module), originals)
+    if page:
         buttons.append(BUTTON.format(href=ORIGINAL.format(page),
                                      title="The Agda module in TypeTopology",
                                      glyph=GLYPH.format(AGDA)))
@@ -965,11 +1013,22 @@ def index_page(modules, originals):
     for m in modules:
         tops.setdefault(m.split("/")[0], []).append(m)
     out = ['<a class="Background">VibeTopology\n\n'
-           'A translation of TypeTopology into AnTT. Every module below is\n'
-           'checked by AnTT in full. Universes are shown as TypeTopology\n'
-           'shows them, as in (X : 𝓤), and implicit arguments are hidden,\n'
-           'as in the Agda source.\n\n'
-           'How the translation was done: </a><a href="https://github.com/'
+           'TypeTopology was created by people, for people. Martin Escardo\n'
+           'started it around 2010, and its contributors have written it with\n'
+           'him ever since. The definitions, the theorems, the proofs and the\n'
+           'ideas behind them are all theirs, and TypeTopology itself is the\n'
+           'place to read, learn from and cite this mathematics: </a>'
+           '<a href="%s" class="Background">TypeTopology</a>'
+           '<a class="Background">\n\n'
+           'This is a mechanical translation of their work into AnTT, made at\n'
+           'Martin\'s request by Claude, Anthropic\'s AI model, and by the\n'
+           'translator agda2antt, and checked by AnTT. Every module below is\n'
+           'checked by AnTT in full, and the name of each declaration, where\n'
+           'it is defined, leads back to its definition in TypeTopology.\n'
+           'Universes are shown as TypeTopology shows them, as in (X : 𝓤),\n'
+           'and implicit arguments are hidden, as in the Agda source.\n\n'
+           'How the translation was done: </a>' % ORIGINAL.format("index"),
+           '<a href="https://github.com/'
            'martinescardo/VibeTopology/blob/main/docs/how-it-was-done.md" '
            'class="Background">docs/how-it-was-done.md</a>\n\n']
     for top in sorted(tops):
@@ -1009,6 +1068,9 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "html"))
     ap.add_argument("--originals", default=None,
                     help="a list of TypeTopology's pages, one per line")
+    ap.add_argument("--origins", default=os.path.join(HERE, "ORIGINS.tsv"),
+                    help="where TypeTopology defines each declaration, "
+                    "as origins.py writes it")
     args = ap.parse_args()
     modules = sorted(os.path.relpath(os.path.join(d, f),
                                      os.path.join(ROOT, "source"))[:-5]
@@ -1042,6 +1104,8 @@ def main():
     os.makedirs(args.out)
     shutil.copy(os.path.join(HERE, "Agda.css"), args.out)
     read_fixities(os.path.join(HERE, "FIXITIES.tsv"))
+    if os.path.exists(args.origins):
+        read_origins(args.origins)
     targets = link_targets(mods, pages, by_file)
     for m, mod in mods.items():
         with open(os.path.join(args.out, mod.page + ".html"), "w") as f:

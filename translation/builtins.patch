@@ -101,3 +101,15 @@
  \end{code}
  
  Now we have the predecessor and successor functions on integers.
+--- a/source/EffectfulForcing/MFPSAndVariations/LambdaCalculusVersionOfMFPS.lagda
++++ b/source/EffectfulForcing/MFPSAndVariations/LambdaCalculusVersionOfMFPS.lagda
+@@ -291,8 +291,7 @@
+ 
+ module examples where
+ 
+- open import MLTT.Athenian using (List)
+- open List
++ open import MLTT.Athenian using (List ; [] ; _∷_)
+ 
+  max : ℕ → ℕ → ℕ
+  max 0        y        = y

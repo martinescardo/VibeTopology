@@ -1,7 +1,23 @@
 # VibeTopology
 
-A translation of TypeTopology into AnTT, made mechanically from Agda's
-elaborated syntax by the translator `agda2antt`, and checked by AnTT. It
+**TypeTopology was created by people, for people.** Martin Escardo
+started it around 2010, and its contributors have written it with him
+ever since, as a blackboard for new mathematics and, in its own words,
+"to explain mathematics to people, not only to computers". The
+definitions, the theorems, the proofs and the ideas behind them are all
+theirs. The people who made it are listed in
+[TypeTopology's README](https://github.com/martinescardo/TypeTopology/blob/master/README.md#current-typetopology-contributors-in-alphabetical-order-of-first-name)
+and in
+[`TT-AUTHORS.md`](https://github.com/martinescardo/TypeTopology/blob/master/TT-AUTHORS.md),
+and [TypeTopology](https://github.com/martinescardo/TypeTopology) itself
+is the place to read, learn from and cite this mathematics.
+
+VibeTopology is a mechanical translation of their work into the proof
+assistant AnTT, made at Martin's request by Claude, Anthropic's AI
+model, and by the translator `agda2antt`, from Agda's elaborated syntax,
+and checked by AnTT. It restates TypeTopology so that a second checker
+can read it, and its html links each declaration back to the original.
+It
 holds the modules under `MLTT` and those of `source/TypeTopology`,
 `source/Ordinals`, `source/Groups`, `source/Factorial`, `source/Fin`,
 `source/Various`, `source/UF`, `source/InjectiveTypes`,
@@ -38,12 +54,20 @@ all of these use.
   - [`regen.sh`](translation/regen.sh), which regenerates `source/` and
     `residue/` from scratch in about an hour and a half on a Mac mini with an
     Apple M6, with Agda working on several modules at once;
+  - [`check-linux.sh`](translation/check-linux.sh), which checks the
+    library on x86-64 Linux with AnTT's main kernel and then with its
+    proved kernel, and which the workflow
+    [`check-linux.yml`](.github/workflows/check-linux.yml) runs on
+    GitHub's machines when it is started by hand;
   - [`render-html.py`](translation/render-html.py), which writes `html/`
     from `source/`, with AnTT's `antt tokens`, in about a quarter of an
-    hour, and
-    [`FIXITIES.tsv`](translation/FIXITIES.tsv), the fixities of
-    TypeTopology's operators, which it uses for brackets, and
-    [`Agda.css`](translation/Agda.css), the stylesheet.
+    hour. It reads [`FIXITIES.tsv`](translation/FIXITIES.tsv), the
+    fixities of TypeTopology's operators, which it uses for brackets,
+    [`Agda.css`](translation/Agda.css), the stylesheet, and
+    [`ORIGINS.tsv`](translation/ORIGINS.tsv), the place of each
+    declaration's definition in TypeTopology's pages, which
+    [`origins.py`](translation/origins.py) finds from the translator's
+    table of names and from Agda's html of TypeTopology.
 - [`html/`](html/) renders the library for reading, one page per module,
   named as TypeTopology names its pages, with every name linked to its
   definition and an index in [`html/index.html`](html/index.html). The
@@ -52,7 +76,9 @@ all of these use.
   form, pairs as `(a , b)`, and implicit arguments hidden. Each page
   holds the text that AnTT checked, and
   [`html/Agda.css`](html/Agda.css) says how to show it. A button on each
-  page leads to the original Agda module in TypeTopology.
+  page leads to the Agda module of TypeTopology that the page
+  translates, and the name of each declaration, where it is defined,
+  leads to its definition in TypeTopology's pages.
 - [`translator/`](translator/) has the changes made to AnTT's translator
   `agda2antt` for this translation:
   [`README.md`](translator/README.md) names the version of AnTT used and
@@ -70,7 +96,10 @@ all of these use.
   - [`how-it-was-done.md`](docs/how-it-was-done.md) is the account of
     the work, with its ups and downs;
   - [`log.md`](docs/log.md) is the dated log kept along the way, which
-    ends with the mistakes made.
+    ends with the mistakes made;
+  - [`martin-on-corporate-ai.md`](docs/martin-on-corporate-ai.md)
+    records, in Martin's own words, why he is not particularly fond of
+    corporate AI.
 
 The translation of a module includes everything that it uses, so
 `source/` also has parts of `Integers`, `Rationals`, `Slice` and other
@@ -369,6 +398,65 @@ where `retracts-of-small-types-are-small` uses it. Every theorem that
 assumes the construction assumes `Fun-Ext` as well, so each keeps its
 strength. The patched modules check with Agda 2.8.0.
 
+## Recursion and induction-recursion
+
+AnTT's kernel knows no recursion other than the eliminators of data
+types, and AnTT has indexed inductive families and no
+induction-recursion. So the translation tests two things that
+TypeTopology relies on Agda for: that its recursions reduce to
+eliminators, and that its definition by induction-recursion reduces to
+an indexed family.
+
+AnTT admits a recursive call when it passes a proper part of a pattern
+of the clause, which is structural recursion. Agda also admits recursion
+by size-change termination. Each recursion of this kind in the
+translated modules was rewritten as structural recursion by hand, under
+[Hand repairs](#hand-repairs) above: `mult-commutativity` in
+`Naturals.Multiplication`, `twist-involute` in
+`Groups.ModularGroup.Twist`, `backward-is-order-preserving'` in
+`Ordinals.Exponentiation.DecreasingListProperties-Concrete` and
+`even-not-odd'` in `Naturals.Parity`. The first and the third needed
+proofs of their own. The other two follow Agda's clauses, the one
+through a helper whose call is structural, the other by writing out its
+call at exchanged arguments with Agda's own clauses. Each repair proves
+exactly the statement that TypeTopology proves. AnTT's elaborator turns
+each structural recursion into eliminators, and its kernel checks the
+result. So each recursion of the translated modules has been reduced to
+eliminators and checked in that form, one case at a time, rather than by
+a general theorem about TypeTopology.
+
+The one definition by induction-recursion in the translated modules is
+that of the codes for ordinals in
+`Ordinals.InductiveRecursiveCodesInterpretations`, the type `E` together
+with `Δ : E → Ordᵀ`. AnTT has indexed families, and with Martin's
+agreement [`ir-codes.patch`](translation/ir-codes.patch) defines the
+codes as the family `E' : Ordᵀ → 𝓤₁ ̇` indexed by the value of `Δ`, with
+`E = Σ E'` and `Δ = pr₁`, as described above. Everything that this
+module and the two article modules of `source/TypeTopology` build on the
+codes is admitted by AnTT with this definition. Its one cost is a
+universe: the codes live in `𝓤₁` rather than `𝓤₀`, since their index
+`Ordᵀ` does. So this use of induction-recursion is justified by its
+reduction to an indexed family, and the translation shows exactly where
+that reduction raises a universe level.
+
+The data type `E` of formulas of `Various.RootsOfBooleanFunctions` is an
+inductive type that is nested rather than inductive-recursive: its
+constructor `𝕗` takes a vector of formulas, and AnTT asks a constructor
+to mention the type being defined directly. It is left out for now, as
+said in [Where it stands](#where-it-stands).
+
+The stage now under way, the remaining modules of TypeTopology, brings
+three more recursions by size-change termination, each rewritten in the
+same way: `ℤeven-or-odd` in `Integers.Parity`, and `Lemma[cons-＝⟦⟧-≤]`
+in `C-Spaces.Preliminaries.Sequence` and in
+`ContinuityAxiom.Preliminaries`. It also brings two more nested data
+types, `Hydra` in `gist.Hydra` and `𝕊` in `Iterative.Multisets-HFLO`.
+
+An admitted declaration has thus been checked by a second proof
+assistant, independently of Agda, and each place where its text departs
+from Agda's is listed in
+[`docs/changes-needed.md`](docs/changes-needed.md).
+
 ## Tools
 
 The translator is `agda2antt`, built from AnTT at the version that
@@ -390,3 +478,80 @@ used. The library is made with 2.8.0, which keeps them by name.
 To check the library:
 
     antt check source
+
+and to check it again on x86-64 Linux, where AnTT vouches for its
+verdicts, also with AnTT's proved kernel:
+
+    translation/check-linux.sh
+
+## Shortcomings, and what is not done yet
+
+Measured against the three questions of [Martin's post of 22 December
+2026](https://mathstodon.xyz/@MartinEscardo/117830408376356757), whether
+his recursions reduce to the eliminators of Martin-Löf type theory,
+whether his inductive-recursive definitions match the academic
+literature, and whether a proof assistant used as a blackboard can be
+trusted, the translation leaves the following open.
+
+The eliminators are those of AnTT's type theory, a predicative Cartesian
+cubical type theory, rather than of Martin-Löf type theory itself. The
+translated text uses no cubical primitive and declares no axiom: it is
+written with Π types, records, indexed inductive families and universes
+alone, and univalence, function extensionality and propositional
+truncations stay hypotheses, as in TypeTopology. AnTT's definitional
+equality has rules of its own, however, such as η for records and the
+equality of any two elements of a data type with no constructor, and
+nothing here checks that no proof relies on them. In the build used,
+AnTT's kernel trusts its own derivation of eliminators from a data
+type's declaration, as its soundness ledger says (I3).
+
+The reduction to eliminators is shown for the modules translated so far,
+one recursion at a time, and the recursions by size-change termination
+were rewritten by hand.
+
+AnTT has no induction-recursion, and so the translation says nothing
+about how Agda's induction-recursion compares with the academic
+literature. It shows only that the one definition by induction-recursion
+used here, the codes for ordinals, can be replaced by an indexed family,
+at the cost of a universe level, by a change to TypeTopology decided by
+Martin. AnTT has no nested data types either, and the nested types of
+TypeTopology are left out.
+
+As for trust, the library was checked with `antt check`, which uses
+AnTT's main kernel, on macOS. AnTT's documentation vouches for its
+verdicts on x86-64 Linux alone, says that on macOS AnTT is untested and
+lacks the proved kernel, and calls both of its kernels only days old.
+The library has yet to be checked again on Linux, and with the proved
+kernel through `antt-core`, whose soundness theorem is not published.
+[`translation/check-linux.sh`](translation/check-linux.sh) does both,
+and has yet to be run.
+
+The translator is not verified, and can change which statement is
+proved. A hand repair is checked to state exactly what the generated
+declaration states, but the generated statement's agreement with
+TypeTopology's rests on the translator. Statements in `𝓤ω` are rendered
+as families of statements at levels, and hypotheses in `𝓤ω` by their
+instances, so these differ in form from TypeTopology's, and three
+patches change TypeTopology before it is translated. The changes to the
+translator, the hand repairs and these documents were written by Claude,
+Anthropic's AI model, at Martin's request, with the decisions recorded
+in
+[`docs/difficulties-and-decisions.md`](docs/difficulties-and-decisions.md).
+The pages in [`html/`](html/) link each declaration to its definition in
+TypeTopology's pages, for comparison by eye. Where TypeTopology names no
+anchor, as for a where-function, the link uses the place of the
+definition in TypeTopology's version 949fc5d5, which later versions may
+move.
+
+Not done yet:
+
+- the remaining modules of TypeTopology outside `deprecated`, now in
+  progress, of which AnTT admits 19,782 of 21,835 declarations so far,
+  the monads and the games built on them being most of the rest;
+- the modules of `deprecated`, last of all;
+- the 71 declarations left out of the directories above, among them the
+  formulas `E` of `Various.RootsOfBooleanFunctions`, and the nested
+  types `Hydra` and `𝕊` of the remaining modules;
+- a check of the whole library on x86-64 Linux and by the proved kernel,
+  by [`translation/check-linux.sh`](translation/check-linux.sh) on a Linux
+  machine, or by its workflow on GitHub once the repository is public.

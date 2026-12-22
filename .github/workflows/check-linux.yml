@@ -1,0 +1,24 @@
+# Checks VibeTopology on x86-64 Linux with AnTT's main kernel and then with its
+# proved kernel, by translation/check-linux.sh. It runs only when started by
+# hand, from the Actions tab of the repository ("Run workflow").
+name: Check on x86-64 Linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check with both kernels
+        run: translation/check-linux.sh "$RUNNER_TEMP/work"
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: |
+            ${{ runner.temp }}/work/check.log
+            ${{ runner.temp }}/work/core.log

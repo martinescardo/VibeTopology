@@ -1,0 +1,14 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.C-Spaces.Preliminaries.Naturals.Order use ≤-r-succ, ≤-succ, ≤-zero, ◌≤◌
+from VibeTopology.MLTT.Two use 𝟚
+
+-- OVERRIDE (hand-written). Agda accepts Lemma[cons-＝⟦⟧-≤] by size-change termination: from
+-- ≤-succ r it calls itself at ≤-r-succ r, which is no part of ≤-succ r, while the number m
+-- that the proof bounds gets smaller. Here a helper recurses on that number, with Agda's own
+-- clauses, and the lemma calls it.
+abbrev Lemma-cons-＝⟦⟧-≤--on : (m : ℕ) → {n : ℕ} → (α : ₂ℕ) → (β : ₂ℕ) → (s : ₂Fin n) → (x : ◌≤◌ m n) → ◌＝⟦◌⟧◌ {X = 𝟚} (cons {m = n} s α) m (cons {m = n} s β)
+Lemma-cons-＝⟦⟧-≤--on zero {n = n} α β s ≤-zero = ＝⟦zero⟧ {α = cons {m = n} s α} {β = cons {m = n} s β}
+Lemma-cons-＝⟦⟧-≤--on (succ m') α β s (≤-succ {n = n} r) = ＝⟦succ⟧ {α = cons {m = succ n} s α} {β = cons {m = succ n} s β} {n = m'} (Lemma-cons-＝⟦⟧-≤--on m' {n = succ n} α β s (≤-r-succ {n = m'} {m = n} r)) (lemma₁ α β m' n s r n m' α β s r)
+
+abbrev pub Lemma-cons-＝⟦⟧-≤- : {n : ℕ} → {m : ℕ} → (α : ₂ℕ) → (β : ₂ℕ) → (s : ₂Fin n) → (x : ◌≤◌ m n) → ◌＝⟦◌⟧◌ {X = 𝟚} (cons {m = n} s α) m (cons {m = n} s β)
+Lemma-cons-＝⟦⟧-≤- {n = n} {m = m} α β s x = Lemma-cons-＝⟦⟧-≤--on m {n = n} α β s x

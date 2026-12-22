@@ -1114,3 +1114,134 @@ State at the pause:
 - html rendered again with --originals (TypeTopology's module list from
   the regeneration's copy, giving the same 449 buttons as before).
 - Not yet committed: Martin is asked.
+- Committed and pushed as dea663c, with Martin's approval: the
+  DomainTheory and Locales version, with the README linking.
+
+## 2026-12-22, midday: the rest of TypeTopology (test runs)
+
+- Martin: "Leave deprecated to the very end." So this stage takes every
+  remaining safe module but those of deprecated: 418 modules in 41
+  directories, listed in ~/claude/TypeTopologyAnTT/rest-roots.txt (OPTIONS
+  with --safe; 36 modules without it stay out: most of InfinitePigeon,
+  Unsafe, Games.Main, TWA.Thesis.Chapter6.Main and two of
+  SyntheticHomotopyTheory.Circle).
+- scripts-tychonoff/rdump.sh (new): clones the regeneration's base (Agda
+  has checked the 569 roots there), type-checks the 418 there once, and
+  dumps them with two workers from a queue, as regen.sh does. Work folder
+  ~/.cache/VibeTopology-rest, log ~/.cache/VibeTopology-rest.log.
+- Agda stopped at EffectfulForcing.MFPSAndVariations.LambdaCalculusVersionOfMFPS:
+  `mod (x ∷ s)` is ambiguous. Its module `examples` writes `open import
+  MLTT.Athenian using (List)` and `open List`, and opening the data
+  type's module gives the built-in `_∷_` at its own fixity, infixr 5,
+  where builtins.patch renames it at infixr 3 on import; the constructors
+  `_∷_` of EffectfulForcing.MFPSAndVariations.Continuity are infixr 3, and
+  Agda resolves overloaded constructors only at equal fixities. Fixed by
+  one more hunk of builtins.patch, a consequence of the built-in lists:
+  `open import MLTT.Athenian using (List ; [] ; _∷_)` in place of the two
+  lines. It is the only `open List` in TypeTopology. builtins.patch now
+  changes 8 modules. rdump.sh made to carry on after such a fix.
+- With the fix, Agda type-checked the rest in 47 s more (13:10), and the
+  418 modules were dumped by 13:25, two at a time. Test run rest1 (dl21).
+- rest1 (dl21): 18,981 of 21,793 admitted, 57 rejected, 32 holes, 2,723
+  blocked. Roots by kind: records in Setω (Monad⁼, Monad⁺, Monad of
+  MonadOnTypes.Definition, 𝟙-Σ-structure of
+  RelativeMonadOnStructuredTypes, and the Relative-Monad hypotheses),
+  about 1,000 blocked, nearly all of Games; 22 holes from where-helpers
+  that call each other (Games, EffectfulForcing, TWA); 10 NotStructural,
+  7 TypeMismatch, 8 other rejections; nested data types Hydra (gist) and
+  𝕊 (Iterative.Multisets-HFLO), of the kind of Various' E.
+- Monad's cause, in omega.rs: groups by number of levels, and group 1
+  (functor, η, ext-η) and group 2 (ext, unit) use each other: ext-η uses
+  ext at (𝓤,𝓤), ext uses functor at 𝓤 and 𝓥. Records over levels cannot
+  be mutually recursive, so the fix is layers in declaration order:
+  {functor, η}, {ext, unit}, {ext-η}, {assoc}, each taking instances of
+  earlier layers only.
+- dl22 (omega.rs): a record in Setω whose groups by number of levels
+  would use each other is grouped in declaration order (`regroup`): a
+  field that uses a field of a group of as many levels or more (other
+  than its own group at its own levels) goes into a group of more levels
+  than any it uses, and repeats its first level for the others. Only
+  records with such a cycle change. Monad⁼, Monad⁺, Relative-Monad⁼ and
+  Relative-Monad⁺ are now three records over levels each. rest2: 19,513
+  of 21,825 (+532), blocked 2,224 (−499). 176 tests pass.
+- Left in the monad modules: hypotheses of type Monad of data types and
+  records (119 places), and the transformers 𝕁-transf⁼/⁺, which use
+  their monad at levels bound inside the fields they build.
+- dl23 (implicit.rs): `type-of` was never written out, because its result
+  is `𝓤 ̇`, a name for a universe, where the pass asked for a universe
+  itself. Now a definition of one clause whose value is a universe counts.
+  This removes false cycles of helpers (h : … → type-of γ, as in
+  Fin-argmin of Games.ArgMinMax) and changes 27 files of the library.
+- dl24 (eta.rs): a function Agda treats like a projection now has its
+  leading λs bound on the left where they bind levels: `functor-map =
+  gen-functor-map` of Categories.Notation.Functor, whose body bound the
+  hoisted levels in a λ. 176 tests pass.
+- Hand repair: ℤeven-or-odd (Integers.Parity), size-change between pos
+  and negsucc, by two helpers that recurse on the natural number.
+- Seen, for later: prs of C-Spaces.UniformContinuity (passed.rs passes the
+  recursive call both as rec1 and as rec2, and types two helpers with
+  each); EffectfulForcing helpers that call the function and themselves.
+- dl25 (omega.rs): `eval_level` applies a definition of a level to the
+  arguments past its patterns, so `ℓᵀ 𝕋 𝓤`, with `ℓᵀ = ℓ`, is read as a
+  level. rest6: 19,782 of 21,835. 176 tests pass.
+- Hand repairs: `Lemma[cons-＝⟦⟧-≤]` of C-Spaces.Preliminaries.Sequence and
+  its twin `Lemma[cons-＝⟦]-≤]` of ContinuityAxiom.Preliminaries
+  (size-change, by a helper on the bound m); `prs` of
+  C-Spaces.UniformContinuity (claim₀ written without the hypothesis it
+  never uses). rest5, with dl24 and the first two: 19,766 of 21,833; all
+  repaired modules clean.
+- Martin asked for an explicit record of what the translation shows about
+  his recursions and his inductive-recursive definitions (his post of 22
+  December): new README section "Recursion and induction-recursion". And a
+  record of why he is not fond of corporate AI, from his Mathstodon posts
+  of 19 November to 22 December: docs/martin-on-corporate-ai.md, linked
+  from the README.
+- Next for the monads: levelfun.rs copies at closed level functions only,
+  while the transformers produce `Monad {λ 𝓤 → ℓ 𝓦₀ ⊔ ℓ 𝓤 ⊔ 𝓤}`. Plan:
+  copies at shapes `λ 𝓤 → p ⊔ g 𝓤` with p a new level parameter (the
+  slot's binder becomes a level, calls pass the free part). And
+  `ext-const`: a family over levels whose last level sits under a binder
+  `{X}`.
+
+## 2026-12-22, afternoon: towards a public version
+
+- Martin asked for back pointers from every page of the html to
+  TypeTopology's html, and for the shortcomings of the enterprise against
+  the questions of his post of 22 December at the end of the README, so
+  that a public version can carry a list of what is not done yet.
+- translation/origins.py writes translation/ORIGINS.tsv: for each
+  declaration, the page and anchor of its definition in TypeTopology's
+  html (local html of 949fc5d5, whose anchors agree with the published
+  pages checked). Named anchors 13,567; the only definition of its name in
+  the page 8,591; where-functions found as the first definition of their
+  name after a parent that uses them 6,932; copies made by module
+  application, at the original that Agda's own page links 2,943; page only
+  10,400. Ranks among equal names were tried and dropped: emit-names.tsv
+  is sorted by name, the dumps hold only what is translated, and the AnTT
+  files follow dependencies.
+- render-html.py: a declaration's name at its definition leads to
+  TypeTopology (title says whether to the definition or to the page);
+  every page's corner button leads to the enclosing TypeTopology module
+  (before: 591 of 1,259 pages had one), from the list of TypeTopology's
+  html pages.
+- AnTT's own documents, read for the shortcomings: the kernel has
+  eliminators alone and no termination checker; verdicts are vouched for
+  on x86-64 Linux only, and on macOS AnTT is untested and lacks the
+  proved kernel. The library declares no axiom and uses no cubical
+  primitive. The README's recursion section now says that AnTT reduces
+  each recursion to eliminators, and a final section "Shortcomings, and
+  what is not done yet" says the rest, including that Claude wrote the
+  translator's changes, the repairs and the documents.
+- Martin asked the README to say loudly, and nicely, that TypeTopology was
+  created by people for people and that this is a mechanical translation.
+  The README now opens with that paragraph (contributors linked, TypeTopology
+  as the place to read and cite), followed by who made the translation
+  (Claude, at Martin's request, with agda2antt). The html index says the
+  same.
+- Martin: "I trust you and so do as you suggest" on the Linux check.
+  translation/check-linux.sh builds AnTT at 3237c1496 on x86-64 Linux, runs
+  `antt check source` with a fresh cache, then `antt-core` (proved kernel)
+  on that cache; .github/workflows/check-linux.yml runs it on GitHub only
+  when started by hand, meant for once the repository is public. Neither
+  has been run: macOS has no cache and no proved kernel, and there is no
+  Linux machine here.
