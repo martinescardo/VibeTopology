@@ -1,7 +1,8 @@
 # VibeTopology
 
 This repository, VibeTopology, is an automatic translation of
-TypeTopology from Agda to AnTT.
+[TypeTopology](https://github.com/martinescardo/TypeTopology) from Agda
+to AnTT.
 
 **TypeTopology was created by people, for people.** Martin Escardo
 started it around 2010, and its contributors have written it with him
@@ -36,9 +37,10 @@ leads back to the original.
   of AnTT's data types, and the one inductive-recursive definition to an
   indexed family, one universe up. [What the translation tells us](#what-the-translation-tells-us)
   has the short answers.
-- **What we would love from you.** Your eye. If a statement looks
-  different from TypeTopology's, or a page reads badly, or you have an
-  idea, please open an issue on this repository.
+- **Spotted a difference?** If a statement here differs from
+  TypeTopology's, please tell us by opening an issue. Questions about the
+  mathematics itself belong to
+  [TypeTopology](https://github.com/martinescardo/TypeTopology).
 
 ## Contents
 
