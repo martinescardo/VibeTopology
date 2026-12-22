@@ -260,7 +260,7 @@ emptiness-criterion fe X = record { pr₁ = f {𝓤} fe X ; pr₂ = g {𝓤} X }
 
 -- @generated typal-WEM-gives-irrefutable-props-are-thinly-inhabited
 abbrev pub typal-WEM-gives-irrefutable-props-are-thinly-inhabited {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (x : typal-WEM {𝓤}) → (P' : ◌̇ {𝓤}) → (x' : is-prop {𝓤} P') → (x'' : ¬¬◌ {𝓤} P') → is-thinly-inhabited {𝓤} P'
-typal-WEM-gives-irrefutable-props-are-thinly-inhabited fe wem = X→𝟚-discreteness-gives-irrefutable-props-are-thinly-inhabited {𝓤} fe (λ P' i. typal-WEM-gives-X→𝟚-discreteness {𝓤} fe wem P')
+typal-WEM-gives-irrefutable-props-are-thinly-inhabited fe wem P' x x' = X→𝟚-discreteness-gives-irrefutable-props-are-thinly-inhabited {𝓤} fe (λ P'' i. typal-WEM-gives-X→𝟚-discreteness {𝓤} fe wem P'') P' x x'
 
 -- @generated irrefutable-props-are-thinly-inhabited-iff-WEM
 abbrev pub irrefutable-props-are-thinly-inhabited-iff-WEM {𝓤} : (fe : Fun-Ext {𝓤, 0}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} ((P' : ◌̇ {𝓤}) → is-prop {𝓤} P' → ¬¬◌ {𝓤} P' → is-thinly-inhabited {𝓤} P') (typal-WEM {𝓤})
@@ -349,7 +349,7 @@ thinly-inhabited-iff-Π-compact-and-nonempty fe P' i = record { pr₁ = λ ti. r
 
 -- @generated thinly-inhabited-nonemptiness-gives-nonemptiness
 abbrev pub thinly-inhabited-nonemptiness-gives-nonemptiness {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x : is-thinly-inhabited {𝓤} (is-nonempty {𝓤} X)) → is-nonempty {𝓤} X
-thinly-inhabited-nonemptiness-gives-nonemptiness fe X = thinly-inhabited-emptiness-gives-emptiness {𝓤} fe (is-empty {𝓤} X)
+thinly-inhabited-nonemptiness-gives-nonemptiness fe X x = thinly-inhabited-emptiness-gives-emptiness {𝓤} fe (is-empty {𝓤} X) x
 
 -- @generated g₃
 abbrev pub g₃ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (x : EM {𝓤}) → ◌×'◌ {𝓤 + 1, 𝓤 + 1} (Thinly-Inhabited-Props-Are-Pointed {𝓤}) (typal-WEM {𝓤})

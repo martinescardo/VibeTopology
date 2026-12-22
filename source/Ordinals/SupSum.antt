@@ -44,7 +44,7 @@ fe ua₀ ua₁ = Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁
 
 -- @generated ∑³
 abbrev pub ∑³ {𝓤 𝓤₁} : (ua : Univalence {𝓤₁}) → (τ' : Ordinals⋅TrichotomousArithmetic.Ordinal₃ {𝓤₁}) → (x : (underlying-type-of-3-ordinal {𝓤₁}).⟨◌⟩ τ' → Ordinals⋅TrichotomousArithmetic.Ordinal₃ {𝓤₁}) → Ordinals⋅TrichotomousArithmetic.Ordinal₃ {𝓤₁}
-∑³ ua = Ordinals⋅TrichotomousArithmetic.∑³ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua)
+∑³ ua τ' x = Ordinals⋅TrichotomousArithmetic.∑³ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua) τ' x
 
 -- @generated f₁
 abbrev pub f₁ {𝓤} : (ua : Univalence {𝓤}) → (τ' : Ordinal₃ {𝓤, 𝓤}) → (υ' : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ' → Ordinal₃ {𝓤, 𝓤}) → (x : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ') → (x' : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ (υ' x)) → (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ (∑³ {𝓤, 𝓤} ua τ' υ')
@@ -52,7 +52,7 @@ f₁ ua τ' υ' x y = record { pr₁ = x ; pr₂ = y }
 
 -- @generated ◌≼◌
 abbrev pub ◌≼◌ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌≼◌ ua₀ ua₁ = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁
+◌≼◌ ua₀ ua₁ x x' = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁ x x'
 
 -- @generated m₂
 abbrev pub m₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (em : Excluded-Middle {𝓤}) → (τ' : Ordinal₃ {𝓤, 𝓤}) → (υ' : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ' → Ordinal₃ {𝓤, 𝓤}) → (x : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ') → ◌≼◌ {𝓤} ua₀ ua₁ (-'◌-' (canonical-map-Ordinal₃-Ordinal {𝓤}) (υ' x)) (-'◌-' (canonical-map-Ordinal₃-Ordinal {𝓤}) (∑³ {𝓤, 𝓤} ua₀ τ' υ'))
@@ -60,7 +60,7 @@ m₂ ua₀ ua₁ em τ' υ' x = EM-implies-order-preserving-gives-≼ {𝓤} ua�
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated bound₁
 abbrev pub bound₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (em : Excluded-Middle {𝓤}) → (τ' : Ordinal₃ {𝓤, 𝓤}) → (υ' : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ' → Ordinal₃ {𝓤, 𝓤}) → (x : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ') → ◌⊴◌ {𝓤, 𝓤} (-'◌-' (canonical-map-Ordinal₃-Ordinal {𝓤}) (υ' x)) (-'◌-' (canonical-map-Ordinal₃-Ordinal {𝓤}) (∑³ {𝓤, 𝓤} ua₀ τ' υ'))
@@ -68,11 +68,11 @@ bound₁ ua₀ ua₁ em τ' υ' x = ≼-gives-⊴ {𝓤} ua₀ ua₁ ((canonical
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated sup₁
 abbrev pub sup₁ {𝓤 𝓤₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤₁ + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ + 1, 𝓤₁} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ + 1, 𝓤₁ + 1} pt₀) → (sr : Set-Replacement {𝓤₁ + 1, 𝓤₁, 𝓤₁, 𝓤₁} pt₀) → {I : ◌̇ {𝓤₁}} → (α : I → Ordinal {𝓤₁}) → Ordinal {𝓤₁}
-sup₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤₁} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = suprema-sup {𝓤₁} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated γ₂
 abbrev pub γ₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (em : Excluded-Middle {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (τ' : Ordinal₃ {𝓤, 𝓤}) → (υ' : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ' → Ordinal₃ {𝓤, 𝓤}) → ◌⊴◌ {𝓤, 𝓤} (sup₁ {𝓤, 𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ'} (λ x. -'◌-' (canonical-map-Ordinal₃-Ordinal {𝓤}) (υ' x))) (-'◌-' (canonical-map-Ordinal₃-Ordinal {𝓤}) (∑³ {𝓤, 𝓤} ua₀ τ' υ'))
@@ -88,7 +88,7 @@ Ordinalᵀ₁ = Ordinals⋅ToppedType.Ordinalᵀ {𝓤₁}
 
 -- @generated ∑₁
 abbrev pub ∑₁ {𝓤 𝓤₁} : (ua : Univalence {𝓤₁}) → (τ' : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}) → (x : (underlying-type-of-topped-ordinal {𝓤₁}).⟨◌⟩ τ' → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}
-∑₁ ua = Ordinals⋅ToppedArithmetic.∑ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua)
+∑₁ ua τ' x = Ordinals⋅ToppedArithmetic.∑ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua) τ' x
 
 -- @generated f
 abbrev pub f {𝓤} : (ua : Univalence {𝓤}) → (τ' : Ordinalᵀ₁ {𝓤, 𝓤}) → (υ' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ' → Ordinalᵀ₁ {𝓤, 𝓤}) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ') → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ (υ' x)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ (∑₁ {𝓤, 𝓤} ua τ' υ')
@@ -132,11 +132,11 @@ abbrev pub τ {𝓤 𝓤₁ 𝓤₂} : Ordinals⋅ToppedArithmetic.Ordinalᵀ {�
 
 -- @generated ∑
 abbrev pub ∑ {𝓤 𝓤₁} : (ua : Univalence {𝓤₁}) → (τ' : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}) → (x : (underlying-type-of-topped-ordinal {𝓤₁}).⟨◌⟩ τ' → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}
-∑ ua = Ordinals⋅ToppedArithmetic.∑ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua)
+∑ ua τ' x = Ordinals⋅ToppedArithmetic.∑ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua) τ' x
 
 -- @generated sup
 abbrev pub sup {𝓤 𝓤₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤₁ + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ + 1, 𝓤₁} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ + 1, 𝓤₁ + 1} pt₀) → (sr : Set-Replacement {𝓤₁ + 1, 𝓤₁, 𝓤₁, 𝓤₁} pt₀) → {I : ◌̇ {𝓤₁}} → (α : I → Ordinal {𝓤₁}) → Ordinal {𝓤₁}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤₁} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = suprema-sup {𝓤₁} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated l
 abbrev pub l {𝓤 𝓤₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ + 1}) → (ua₂ : Univalence {𝓤₁ + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤₁ + 2}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ + 2, 𝓤₁ + 1} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ + 2, 𝓤₁ + 2} pt₀) → (sr : Set-Replacement {𝓤₁ + 2, 𝓤₁ + 1, 𝓤₁ + 1, 𝓤₁ + 1} pt₀) → (ϕ : (τ' : Ordinalᵀ {𝓤, 𝓤₁ + 1}) → (υ' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤₁ + 1}).⟨◌⟩ τ' → Ordinalᵀ {𝓤, 𝓤₁ + 1}) → ◌⊴◌ {𝓤₁ + 1, 𝓤₁ + 1} (sup {𝓤, 𝓤₁ + 1} ua₁ ua₂ pt₀ pt₁ pt₂ sr {I = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤₁ + 1}).⟨◌⟩ τ'} (λ x. -'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤₁ + 1}) (υ' x))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤₁ + 1}) (∑ {𝓤, 𝓤₁ + 1} ua₁ τ' υ'))) → ◌⊴◌ {𝓤₁ + 1, 𝓤₁ + 1} (sup {𝓤, 𝓤₁ + 1} ua₁ ua₂ pt₀ pt₁ pt₂ sr {I = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤₁ + 1}).⟨◌⟩ (𝟚ᵒ {𝓤, 𝓤₁ + 1})} (λ x. -'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤₁ + 1}) (υ {𝓤, 𝓤₁} ua₀ x))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤₁ + 1}) (∑ {𝓤, 𝓤₁ + 1} ua₁ (τ {𝓤, 𝓤₁, 𝓤₁ + 1}) (υ {𝓤, 𝓤₁} ua₀)))
@@ -160,7 +160,7 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated p
 abbrev pub p {𝓤 𝓤₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ + 1}) → (ua₂ : Univalence {𝓤₁ + 2}) → ◌＝◌ {𝓤₁ + 2} {X = MLTT⋅Sigma-Type.Σ {𝓤₁ + 2, 𝓤₁ + 2} {X = ◌̇ {𝓤₁ + 1}} (OrdinalStructure {𝓤₁ + 1})} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤₁ + 1}) (∑ {𝓤, 𝓤₁ + 1} ua₁ (τ {𝓤, 𝓤₁, 𝓤₁ + 1}) (υ {𝓤, 𝓤₁} ua₀))) (◌+ₒ◌ {𝓤₁ + 1} (𝟙ₒ {𝓤₁ + 1}) (Ωₒ {𝓤, 𝓤₁} ua₀))
@@ -180,5 +180,5 @@ sup-bounded-by-sum-gives-WEM ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ sr ϕ = γ {�
 
 -- @generated sums-assuming-EM-∑
 abbrev pub sums-assuming-EM-∑ {𝓤} : (ua : Univalence {𝓤}) → (em : EM {𝓤}) → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → Ordinal {𝓤}) → Ordinal {𝓤}
-sums-assuming-EM-∑ ua = Ordinals⋅Arithmetic.sums-assuming-EM-∑ {𝓤} (fe {𝓤, 0} ua ua) (fe {𝓤, 𝓤} ua ua)
+sums-assuming-EM-∑ ua em α x = Ordinals⋅Arithmetic.sums-assuming-EM-∑ {𝓤} (fe {𝓤, 0} ua ua) (fe {𝓤, 𝓤} ua ua) em α x
 

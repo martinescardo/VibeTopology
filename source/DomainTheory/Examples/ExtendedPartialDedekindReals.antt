@@ -37,7 +37,7 @@ abbrev pub ◌⊑◌ : (pt : propositional-truncations-exist₁ {0}) → (x : �
 
 -- @generated is-directed
 abbrev pub is-directed {𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦}) → {I : ◌̇ {𝓦}} → (x : I → D) → ◌̇ {𝓦 ⊔ 𝓣}
-is-directed {D = D} -⊑- pt₀ pt₁ = DomainTheory⋅Basics⋅Dcpo.is-directed {0, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ pt₁
+is-directed {D = D} -⊑- pt₀ pt₁ {I = I} x = DomainTheory⋅Basics⋅Dcpo.is-directed {0, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ pt₁ {I = I} x
 
 -- @generated U
 abbrev pub U : (pt : propositional-truncations-exist₁ {0}) → (x : 𝓡∞ pt) → 𝓟 {0} ℚ
@@ -65,7 +65,7 @@ h₄ pt₀ pt₁ {I = I} x δ p q p_in_L∞ q_in_U∞ r r' = (pt₁).∥∥-rec 
 
 -- @generated are-ordered
 abbrev pub are-ordered : (x : 𝓟 {0} ℚ) → (x' : 𝓟 {0} ℚ) → ◌̇ {0}
-are-ordered = Various⋅DedekindNonAxiomatic.are-ordered
+are-ordered x x' = Various⋅DedekindNonAxiomatic.are-ordered x x'
 
 -- @generated L∞-U∞-are-ordered
 abbrev pub L∞-U∞-are-ordered : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {I : ◌̇ {0}} → (x : I → 𝓡∞ pt₀) → (δ : is-directed {1, 0, 0} {D = 𝓡∞ pt₀} (◌⊑◌ pt₀) pt₀ pt₀ {I = I} x) → are-ordered (L∞ pt₀ {I = I} x δ) (U∞ pt₀ {I = I} x δ)
@@ -73,7 +73,7 @@ L∞-U∞-are-ordered pt₀ pt₁ {I = I} x δ p q p_in_L∞ q_in_U∞ = Proposi
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated h₃
 abbrev pub h₃ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {I : ◌̇ {0}} → (x : I → 𝓡∞ pt₀) → (δ : is-directed {1, 0, 0} {D = 𝓡∞ pt₀} (◌⊑◌ pt₀) pt₀ pt₀ {I = I} x) → (p : ℚ) → (x' : Sigma {0, 0} I (λ i. ◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p (U pt₀ (x i)))) → Exists {0, 0} pt₀ ℚ (λ p'. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p' p) (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p' (U∞ pt₀ {I = I} x δ)))
@@ -81,7 +81,7 @@ h₃ pt₀ pt₁ {I = I} x δ p r = PropositionalTruncation.∥∥-functor {0, 0
 
 -- @generated is-lower-open
 abbrev pub is-lower-open : (pt : propositional-truncations-exist₁ {0}) → (x : 𝓟 {0} ℚ) → ◌̇ {0}
-is-lower-open pt = Various⋅DedekindNonAxiomatic.is-lower-open pt
+is-lower-open pt x = Various⋅DedekindNonAxiomatic.is-lower-open pt x
 
 -- @generated U∞-is-lower-open
 abbrev pub U∞-is-lower-open : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {I : ◌̇ {0}} → (x : I → 𝓡∞ pt₀) → (δ : is-directed {1, 0, 0} {D = 𝓡∞ pt₀} (◌⊑◌ pt₀) pt₀ pt₀ {I = I} x) → is-lower-open pt₀ (U∞ pt₀ {I = I} x δ)
@@ -93,7 +93,7 @@ h₂ pt {I = I} x δ q q_in_union p q_below_p r = (pt).∣◌∣ (MLTT⋅Sigma-T
 
 -- @generated is-upper
 abbrev pub is-upper : (x : 𝓟 {0} ℚ) → ◌̇ {0}
-is-upper = Various⋅DedekindNonAxiomatic.is-upper
+is-upper x = Various⋅DedekindNonAxiomatic.is-upper x
 
 -- @generated U∞-is-upper
 abbrev pub U∞-is-upper : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {I : ◌̇ {0}} → (x : I → 𝓡∞ pt₀) → (δ : is-directed {1, 0, 0} {D = 𝓡∞ pt₀} (◌⊑◌ pt₀) pt₀ pt₀ {I = I} x) → is-upper (U∞ pt₀ {I = I} x δ)
@@ -105,7 +105,7 @@ h₁ pt₀ pt₁ {I = I} x δ p r = PropositionalTruncation.∥∥-functor {0, 0
 
 -- @generated is-upper-open
 abbrev pub is-upper-open : (pt : propositional-truncations-exist₁ {0}) → (x : 𝓟 {0} ℚ) → ◌̇ {0}
-is-upper-open pt = Various⋅DedekindNonAxiomatic.is-upper-open pt
+is-upper-open pt x = Various⋅DedekindNonAxiomatic.is-upper-open pt x
 
 -- @generated L∞-is-upper-open
 abbrev pub L∞-is-upper-open : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {I : ◌̇ {0}} → (x : I → 𝓡∞ pt₀) → (δ : is-directed {1, 0, 0} {D = 𝓡∞ pt₀} (◌⊑◌ pt₀) pt₀ pt₀ {I = I} x) → is-upper-open pt₀ (L∞ pt₀ {I = I} x δ)
@@ -117,7 +117,7 @@ h pt {I = I} x δ q q_in_union p p_below_q r = (pt).∣◌∣ (MLTT⋅Sigma-Type
 
 -- @generated is-lower
 abbrev pub is-lower : (x : 𝓟 {0} ℚ) → ◌̇ {0}
-is-lower = Various⋅DedekindNonAxiomatic.is-lower
+is-lower x = Various⋅DedekindNonAxiomatic.is-lower x
 
 -- @generated L∞-is-lower
 abbrev pub L∞-is-lower : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {I : ◌̇ {0}} → (x : I → 𝓡∞ pt₀) → (δ : is-directed {1, 0, 0} {D = 𝓡∞ pt₀} (◌⊑◌ pt₀) pt₀ pt₀ {I = I} x) → is-lower (L∞ pt₀ {I = I} x δ)
@@ -178,4 +178,8 @@ DCPO⊥ pt₀ pt₁ = DomainTheory⋅Basics⋅Pointed.DCPO⊥ {0, 𝓤, 𝓣} pt
 -- @generated 𝓡∞-DCPO⊥
 abbrev pub 𝓡∞-DCPO⊥ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → DCPO⊥ {1, 0} pt₀ pt₀
 𝓡∞-DCPO⊥ pt₀ pt₁ fe₀ fe₁ pe = record { pr₁ = 𝓡∞-DCPO pt₀ pt₁ fe₀ fe₁ pe ; pr₂ = record { pr₁ = ℚ-assumptions.⊥𝓡∞ {0} pt₀ ℚ ◌<ℚ◌ ℚ<-is-prop ℚ<-irrefl ℚ-dense ℚ<-trans ℚ-order-criterion (λ p q r l. (pt₀).∣◌∣ (◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) ((Strict-Order-ℚ-ℚ).◌<◌ q r)) (located-property p r q l)) ℚ-tightness (λ q. (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ p. (Strict-Order-ℚ-ℚ).◌<◌ p q)) (ℚ-no-least-element q)) (λ p. (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} ((Strict-Order-ℚ-ℚ).◌<◌ p)) (ℚ-no-max-element p)) 0ℚ 1/2 1ℚ 0<1/2 1/2<1 ; pr₂ = λ x. record { pr₁ = λ x'. 𝟘-elim {0, 0} {A = ◌holds {0} ((x).pr₁.pr₁ x')} ; pr₂ = λ x'. 𝟘-elim {0, 0} {A = ◌holds {0} ((x).pr₁.pr₂ x')} } } }
+
+-- @generated extended-partial-Dedekind-reals
+abbrev pub extended-partial-Dedekind-reals : (pt : propositional-truncations-exist₁ {0}) → ◌̇ {1}
+extended-partial-Dedekind-reals pt = ℚ-assumptions.𝓡∞ {0} pt ℚ ◌<ℚ◌ ℚ<-is-prop ℚ<-irrefl ℚ-dense ℚ<-trans ℚ-order-criterion (λ p q r l. (pt).∣◌∣ (◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) ((Strict-Order-ℚ-ℚ).◌<◌ q r)) (located-property p r q l)) ℚ-tightness (λ q. (pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ p. (Strict-Order-ℚ-ℚ).◌<◌ p q)) (ℚ-no-least-element q)) (λ p. (pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} ((Strict-Order-ℚ-ℚ).◌<◌ p)) (ℚ-no-max-element p)) 0ℚ 1/2 1ℚ 0<1/2 1/2<1
 

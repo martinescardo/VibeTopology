@@ -26,7 +26,7 @@ abbrev pub 𝕋 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x
 
 -- @generated ηᵀ
 abbrev pub ηᵀ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → 𝕋 {𝓤} pt X
-ηᵀ pt {X = X} = corestriction {𝓤, 𝓤} pt {X = X} {Y = (X → 𝟚) → 𝟚} (λ x p. p x)
+ηᵀ pt {X = X} x = corestriction {𝓤, 𝓤} pt {X = X} {Y = (X → 𝟚) → 𝟚} (λ x' p. p x') x
 
 -- @generated γ
 abbrev pub γ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (τ : is-totally-separated {𝓥} A) → (f : X → A) → (φ : (X → 𝟚) → 𝟚) → (x : A → 𝟚) → 𝟚
@@ -42,11 +42,11 @@ ie fe {X = X} {A = A} τ f = totally-separated-gives-totally-separated₂ {𝓥}
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated h
 abbrev pub h {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (fe : FunExt {𝓥, 0}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (τ : is-totally-separated {𝓥} A) → (f : X → A) → (φ : (X → 𝟚) → 𝟚) → (x : Exists {𝓤, 𝓤} pt₀ X (λ x. ◌＝◌ {𝓤} {X = (X → 𝟚) → 𝟚} (eval {𝓤} X x) φ)) → Sigma {𝓥, 𝓥} A (λ a. ◌＝◌ {𝓥} {X = (A → 𝟚) → 𝟚} (eval {𝓥} A a) (λ q. φ (◌∘◌ {𝓤, 𝓥, 0} {X = X} {Y = A} {Z = λ x'. 𝟚} q f)))
-h pt₀ fe pt₁ {X = X} {A = A} τ f φ = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x. ◌＝◌ {𝓤} {X = (X → 𝟚) → 𝟚} (eval {𝓤} X x) φ)) (Sigma {𝓥, 𝓥} A (λ a. ◌＝◌ {𝓥} {X = (A → 𝟚) → 𝟚} (eval {𝓥} A a) (λ q. φ (◌∘◌ {𝓤, 𝓥, 0} {X = X} {Y = A} {Z = λ x. 𝟚} q f)))) (ie {𝓤, 𝓥} fe {X = X} {A = A} τ f (λ q. φ (λ x. q (f x)))) (u {𝓤, 𝓥} fe {X = X} {A = A} τ f φ)
+h pt₀ fe pt₁ {X = X} {A = A} τ f φ x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x'. ◌＝◌ {𝓤} {X = (X → 𝟚) → 𝟚} (eval {𝓤} X x') φ)) (Sigma {𝓥, 𝓥} A (λ a. ◌＝◌ {𝓥} {X = (A → 𝟚) → 𝟚} (eval {𝓥} A a) (λ q. φ (◌∘◌ {𝓤, 𝓥, 0} {X = X} {Y = A} {Z = λ x'. 𝟚} q f)))) (ie {𝓤, 𝓥} fe {X = X} {A = A} τ f (λ q. φ (λ x'. q (f x')))) (u {𝓤, 𝓥} fe {X = X} {A = A} τ f φ) x
 
 -- @generated f̅
 abbrev pub f̅ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (fe : FunExt {𝓥, 0}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (τ : is-totally-separated {𝓥} A) → (f : X → A) → (x : 𝕋 {𝓤} pt₀ X) → A
@@ -70,7 +70,7 @@ A-is-set fe {X = X} {A = A} τ f x y = totally-separated-types-are-sets {𝓥} f
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated ηᵀ-is-surjection
 abbrev pub ηᵀ-is-surjection {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → is-surjection {𝓤, 𝓤} pt₀ {X = X} {Y = 𝕋 {𝓤} pt₀ X} (ηᵀ {𝓤} pt₀ {X = X})
@@ -138,7 +138,7 @@ ext-ηᵀ pt₀ pt₁ fe₀ fe₁ pt₂ {X = X} {A = A} τ f = let r' = totally-
 
 -- @generated 𝕋-functor
 abbrev pub 𝕋-functor {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓥, 0}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : 𝕋 {𝓤} pt₀ X) → 𝕋 {𝓥} pt₂ Y
-𝕋-functor pt₀ pt₁ fe₀ fe₁ pt₂ pt₃ {X = X} {Y = Y} f = extᵀ {𝓤, 𝓥} pt₀ pt₁ fe₀ fe₁ pt₃ {X = X} {A = 𝕋 {𝓥} pt₂ Y} (𝕋-is-totally-separated {𝓥} fe₁ pt₂ Y) (λ x. ηᵀ {𝓥} pt₂ {X = Y} (f x))
+𝕋-functor pt₀ pt₁ fe₀ fe₁ pt₂ pt₃ {X = X} {Y = Y} f x = extᵀ {𝓤, 𝓥} pt₀ pt₁ fe₀ fe₁ pt₃ {X = X} {A = 𝕋 {𝓥} pt₂ Y} (𝕋-is-totally-separated {𝓥} fe₁ pt₂ Y) (λ x'. ηᵀ {𝓥} pt₂ {X = Y} (f x')) x
 
 -- @generated 𝕋-natural
 abbrev pub 𝕋-natural {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {𝓤, 𝓥}) → (fe₁ : FunExt {𝓥, 0}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → ◌∼◌ {𝓤, 𝓥} X (λ x. 𝕋 {𝓥} pt₂ Y) (◌∘◌ {𝓤, 𝓤, 𝓥} {X = X} {Y = 𝕋 {𝓤} pt₀ X} {Z = λ x. 𝕋 {𝓥} pt₂ Y} (𝕋-functor {𝓤, 𝓥} pt₀ pt₁ fe₀ fe₁ pt₂ pt₃ {X = X} {Y = Y} f) (ηᵀ {𝓤} pt₀ {X = X})) (◌∘◌ {𝓤, 𝓥, 𝓥} {X = X} {Y = Y} {Z = λ x. 𝕋 {𝓥} pt₂ Y} (ηᵀ {𝓥} pt₂ {X = Y}) f)

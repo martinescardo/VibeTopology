@@ -32,7 +32,7 @@ sum-to-ordinals {I = I} α r = ◌↓◌ {𝓤} (α (r).pr₁) (r).pr₂
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated sup-is-image-of-sum-to-ordinals
 abbrev pub sup-is-image-of-sum-to-ordinals {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → ◌≃◌ {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α)) (image {𝓤, 𝓤 + 1} pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))} {Y = Ordinal {𝓤}} (sum-to-ordinals {𝓤} {I = I} α))
@@ -44,7 +44,7 @@ sum-to-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = let r = image {𝓤, �
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated sum-to-sup-is-surjection
 abbrev pub sum-to-sup-is-surjection {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → is-surjection {𝓤, 𝓤} pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α)} (sum-to-sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α)
@@ -64,15 +64,15 @@ q ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α i = (sup-is-upper-bound {𝓤} ua�
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated q-surj
 abbrev pub q-surj {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α)) → Exists {𝓤, 𝓤} pt₀ I (λ i. Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i)) (λ x. ◌＝◌ {𝓤} {X = (sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α).pr₁} (q {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α i x) y))
-q-surj ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I} α = construction-using-image.α⁻-is-upper-bound-surjectivity {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ {I = I} α sr
+q-surj ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I} α y = construction-using-image.α⁻-is-upper-bound-surjectivity {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ {I = I} α sr y
 
 -- @generated sup-is-upper-bound-jointly-surjective
 abbrev pub sup-is-upper-bound-jointly-surjective {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α)) → Exists {𝓤, 𝓤} pt₀ I (λ i. Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i)) (λ x. ◌＝◌ {𝓤} {X = (sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α).pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α i) (sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α) (sup-is-upper-bound {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α i) x) y))
-sup-is-upper-bound-jointly-surjective ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I} α = q-surj {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I} α
+sup-is-upper-bound-jointly-surjective ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I} α y = q-surj {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I} α y
 
 -- @generated initial-segment-of-sup-at-component
 abbrev pub initial-segment-of-sup-at-component {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (i : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α) (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α i) (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α) (sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α i) x)) (Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (α i) x)
@@ -92,7 +92,7 @@ sup-composition-⊴ ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} {J = J''} ρ α = s
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated sup-of-constant-family
 abbrev pub sup-of-constant-family {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (I : ◌̇ {𝓤}) → (γ : Ordinal {𝓤}) → (x : ∥◌∥ {𝓤} pt₀ I) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} (λ x'. γ)) γ
@@ -116,7 +116,7 @@ initial-segment-of-sup-is-initial-segment-of-some-component ua₀ ua₁ pt₀ pt
 
 -- @generated sup-is-lower-bound-of-upper-bounds-behaviour
 abbrev pub sup-is-lower-bound-of-upper-bounds-behaviour {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (f : (i : I) → Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊴◌ {𝓤, 𝓤} (α i) β) → (i : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i)) → ◌＝◌ {𝓤} {X = (β).pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α) β (sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α β f) (q {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α i x)) (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α i) β (f i) x)
-sup-is-lower-bound-of-upper-bounds-behaviour ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = construction-using-image.α⁻-is-lower-bound-of-upper-bounds-behaviour {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ {I = I} α sr
+sup-is-lower-bound-of-upper-bounds-behaviour ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α β f i x = construction-using-image.α⁻-is-lower-bound-of-upper-bounds-behaviour {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ {I = I} α sr β f i x
 
 -- @generated induced-simulation-from-sup-is-surjection
 abbrev pub induced-simulation-from-sup-is-surjection {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (f : (i : I) → Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊴◌ {𝓤, 𝓤} (α i) β) → (x : (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → Exists {𝓤, 𝓤} pt₀ I (λ i. Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i)) (λ x. ◌＝◌ {𝓤} {X = (β).pr₁} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α i) β (f i) x) y))) → is-surjection {𝓤, 𝓤} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α)} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α) β (sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α β f))
@@ -124,7 +124,7 @@ induced-simulation-from-sup-is-surjection ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt
 
 -- @generated ◌is-image-of◌
 abbrev pub ◌is-image-of◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌is-image-of◌ pt = UF⋅ImageAndSurjection.◌is-image-of◌ {𝓤, 𝓥} pt
+◌is-image-of◌ pt x x' = UF⋅ImageAndSurjection.◌is-image-of◌ {𝓤, 𝓥} pt x x'
 
 -- @generated sup-is-image-of-sum
 abbrev pub sup-is-image-of-sum {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → ◌is-image-of◌ {𝓤, 𝓤} pt₀ ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α)) (Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i)))

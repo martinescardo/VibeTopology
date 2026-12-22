@@ -24,7 +24,7 @@ r X Y j i fe' ua g = λ x. g (j x)
 
 -- @generated s
 abbrev pub s {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : X → ◌̇ {𝓤}) → (x' : Y) → ◌̇ {𝓤}
-s X Y j i fe' ua f = ◌∖◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} f j
+s X Y j i fe' ua f x = ◌∖◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} f j x
 
 -- @generated κ
 abbrev pub κ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (g : Y → ◌̇ {𝓤}) → ◌≾◌ {𝓤, 𝓤, 𝓤} {X = Y} (s {𝓤} X Y j i fe' ua (r {𝓤} X Y j i fe' ua g)) g
@@ -40,7 +40,7 @@ feuu X Y j i fe' ua X' A = univalence-gives-funext {𝓤} ua X' A
 
 -- @generated rs
 abbrev pub rs {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (r {𝓤} X Y j i fe' ua (s {𝓤} X Y j i fe' ua f)) f
-rs X Y j i fe' ua = Σ-extension-is-extension' {𝓤, 𝓤} ua fe' {X = X} {Y = Y} j i
+rs X Y j i fe' ua f = Σ-extension-is-extension' {𝓤, 𝓤} ua fe' {X = X} {Y = Y} j i f
 
 -- @generated δ
 abbrev pub δ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f : X → ◌̇ {𝓤}) → (y : Y) → (x : Sigma {𝓤, 𝓤} (fiber {𝓤, 𝓤} {X = X} {Y = Y} j y) (λ patternInTele0. f (patternInTele0).pr₁)) → Sigma {𝓤, 𝓤} (fiber {𝓤, 𝓤} {X = X} {Y = Y} j y) (λ t'. Sigma {𝓤, 𝓤} (fiber {𝓤, 𝓤} {X = X} {Y = Y} j (j (t').pr₁)) (λ patternInTele0. f (patternInTele0).pr₁))
@@ -108,7 +108,7 @@ abbrev pub φγ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X �
 
 -- @generated γφ
 abbrev pub γφ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (γ {𝓤} X Y j i fe' ua (φ {𝓤} X Y j i fe' ua f)) f
-γφ X Y j i fe' ua = rs {𝓤} X Y j i fe' ua
+γφ X Y j i fe' ua f = rs {𝓤} X Y j i fe' ua f
 
 -- @generated φ-is-equiv
 abbrev pub φ-is-equiv {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = M {𝓤} X Y j i fe' ua} (φ {𝓤} X Y j i fe' ua)

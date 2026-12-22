@@ -82,7 +82,7 @@ quasidecidable-induction pt fe₀ fe₁ fe₂ fe₃ ρ₀ ρ₁ F F_is_prop F₀
 
 -- @generated ii
 abbrev pub ii {𝓣 𝓚} : (pt : propositional-truncations-exist₁ {𝓣}) → (fe₀ : Fun-Ext {𝓣 + 1, 𝓚}) → (fe₁ : Fun-Ext {(𝓣 + 1) ⊔ 𝓚, 𝓚}) → (fe₂ : Fun-Ext {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚}) → (fe₃ : Fun-Ext {𝓚, 𝓚}) → (ρ : Propositional-Resizing {(𝓣 + 1) ⊔ (𝓚 + 1), 𝓚}) → (P : ℕ → ◌̇ {𝓣}) → (φ : (n : ℕ) → is-quasidecidable {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ (P n)) → (n : ℕ) → (A' : ◌̇ {𝓣} → Ω {𝓚}) → (x : ◌∈◌ {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚} {X = ◌̇ {𝓣} → Ω {𝓚}} A' (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃)) → ◌∈◌ {𝓣 + 1, 𝓚} {X = Type 𝓣} (P n) A'
-ii pt fe₀ fe₁ fe₂ fe₃ ρ P φ n = from-⋂ {𝓣 + 1, 𝓚, (𝓣 + 1) ⊔ 𝓚} fe₂ fe₁ ρ {X = ◌̇ {𝓣}} (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃) (P n) (φ n)
+ii pt fe₀ fe₁ fe₂ fe₃ ρ P φ n A' x = from-⋂ {𝓣 + 1, 𝓚, (𝓣 + 1) ⊔ 𝓚} fe₂ fe₁ ρ {X = ◌̇ {𝓣}} (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃) (P n) (φ n) A' x
 
 -- @generated iii
 abbrev pub iii {𝓣 𝓚} : (pt : propositional-truncations-exist₁ {𝓣}) → (fe₀ : Fun-Ext {𝓣 + 1, 𝓚}) → (fe₁ : Fun-Ext {(𝓣 + 1) ⊔ 𝓚, 𝓚}) → (fe₂ : Fun-Ext {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚}) → (fe₃ : Fun-Ext {𝓚, 𝓚}) → (ρ : Propositional-Resizing {(𝓣 + 1) ⊔ (𝓚 + 1), 𝓚}) → (P : ℕ → ◌̇ {𝓣}) → (φ : (n : ℕ) → is-quasidecidable {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ (P n)) → (A' : ◌̇ {𝓣} → Ω {𝓚}) → (x : ◌∈◌ {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚} {X = ◌̇ {𝓣} → Ω {𝓚}} A' (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃)) → ◌∈◌ {𝓣 + 1, 𝓚} {X = Type (0 ⊔ 𝓣)} (∃ {0, 𝓣} pt {X = ℕ} P) A'
@@ -90,7 +90,7 @@ iii pt fe₀ fe₁ fe₂ fe₃ ρ P φ A' r = (r).pr₂.pr₂ P (λ n. ii {𝓣,
 
 -- @generated ⋂
 abbrev pub ⋂ {𝓣 𝓚 𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤}} → (x : (X → Ω {𝓥}) → Ω {𝓦}) → (x' : X) → Ω {𝓥}
-⋂ fe₀ fe₁ ρ = UF⋅Powerset-Resizing.⋂ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ
+⋂ fe₀ fe₁ ρ {X = X} x x' = UF⋅Powerset-Resizing.⋂ {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} x x'
 
 -- @generated iv
 abbrev pub iv {𝓣 𝓚} : (pt : propositional-truncations-exist₁ {𝓣}) → (fe₀ : Fun-Ext {𝓣 + 1, 𝓚}) → (fe₁ : Fun-Ext {(𝓣 + 1) ⊔ 𝓚, 𝓚}) → (fe₂ : Fun-Ext {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚}) → (fe₃ : Fun-Ext {𝓚, 𝓚}) → (ρ : Propositional-Resizing {(𝓣 + 1) ⊔ (𝓚 + 1), 𝓚}) → (P : ℕ → ◌̇ {𝓣}) → (φ : (n : ℕ) → is-quasidecidable {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ (P n)) → ◌∈◌ {𝓣 + 1, 𝓚} {X = Type (0 ⊔ 𝓣)} (∃ {0, 𝓣} pt {X = ℕ} P) (⋂ {𝓣, 𝓚, 𝓣 + 1, 𝓚, (𝓣 + 1) ⊔ 𝓚} fe₂ fe₁ ρ {X = Type (0 ⊔ 𝓣)} (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃))
@@ -98,7 +98,7 @@ iv pt fe₀ fe₁ fe₂ fe₃ ρ P φ = to-⋂ {𝓣 + 1, 𝓚, (𝓣 + 1) ⊔ �
 
 -- @generated vi
 abbrev pub vi {𝓣 𝓚} : (pt : propositional-truncations-exist₁ {𝓣}) → (fe₀ : Fun-Ext {𝓣 + 1, 𝓚}) → (fe₁ : Fun-Ext {(𝓣 + 1) ⊔ 𝓚, 𝓚}) → (fe₂ : Fun-Ext {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚}) → (fe₃ : Fun-Ext {𝓚, 𝓚}) → (ρ : Propositional-Resizing {(𝓣 + 1) ⊔ (𝓚 + 1), 𝓚}) → (P : ℕ → ◌̇ {𝓣}) → (φ : (n : ℕ) → is-quasidecidable {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ (P n)) → (A' : ◌̇ {𝓣} → Ω {𝓚}) → (x : ◌∈◌ {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚} {X = ◌̇ {𝓣} → Ω {𝓚}} A' (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃)) → ◌∈◌ {𝓣 + 1, 𝓚} {X = Type (0 ⊔ 𝓣)} (∃ {0, 𝓣} pt {X = ℕ} P) A'
-vi pt fe₀ fe₁ fe₂ fe₃ ρ P φ = from-⋂ {𝓣 + 1, 𝓚, (𝓣 + 1) ⊔ 𝓚} fe₂ fe₁ ρ {X = ◌̇ {𝓣}} (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃) (PropositionalTruncation.∃ {0, 𝓣} pt {X = ℕ} P) (iv {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ P φ)
+vi pt fe₀ fe₁ fe₂ fe₃ ρ P φ A' x = from-⋂ {𝓣 + 1, 𝓚, (𝓣 + 1) ⊔ 𝓚} fe₂ fe₁ ρ {X = ◌̇ {𝓣}} (QD-closed-types {𝓣, 𝓚, 𝓣, 𝓚} pt fe₀ fe₃) (PropositionalTruncation.∃ {0, 𝓣} pt {X = ℕ} P) (iv {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ P φ) A' x
 
 -- @generated quasidecidable-closed-under-ω-joins
 abbrev pub quasidecidable-closed-under-ω-joins {𝓣 𝓚} : (pt : propositional-truncations-exist₁ {𝓣}) → (fe₀ : Fun-Ext {𝓣 + 1, 𝓚}) → (fe₁ : Fun-Ext {(𝓣 + 1) ⊔ 𝓚, 𝓚}) → (fe₂ : Fun-Ext {(𝓣 + 1) ⊔ (𝓚 + 1), (𝓣 + 1) ⊔ 𝓚}) → (fe₃ : Fun-Ext {𝓚, 𝓚}) → (ρ : Propositional-Resizing {(𝓣 + 1) ⊔ (𝓚 + 1), 𝓚}) → (P : ℕ → ◌̇ {𝓣}) → (x : (n : ℕ) → is-quasidecidable {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ (P n)) → is-quasidecidable {𝓣, 𝓚} pt fe₀ fe₁ fe₂ fe₃ ρ (Exists {0, 𝓣} pt ℕ P)

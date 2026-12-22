@@ -30,47 +30,47 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated ι
 abbrev pub ι : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)
-ι ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua)
+ι ua b x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated LPO-gives-Δ-compact
 abbrev pub LPO-gives-Δ-compact : (ua : Univalence {0}) → (x : LPO) → (b : B) → is-compact {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b))
-LPO-gives-Δ-compact ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-compact (Univalence-gives-FunExt {0, 0} ua ua)
+LPO-gives-Δ-compact ua x b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-compact (Univalence-gives-FunExt {0, 0} ua ua) x b
 
 -- @generated LPO-gives-Δ-least-roots
 abbrev pub LPO-gives-Δ-least-roots : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (x' : LPO) → (b : B) → has-least-roots-of-complemented-subsets {0} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua₀ ua₀) b)
-LPO-gives-Δ-least-roots ua₀ ua₁ = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-least-roots (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+LPO-gives-Δ-least-roots ua₀ ua₁ x x' b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-least-roots (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x x' b
 
 -- @generated LPO-gives-Δ-≃ₒ-Κ
 abbrev pub LPO-gives-Δ-≃ₒ-Κ : (ua : Univalence {0}) → (x : LPO) → (b : B) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))
-LPO-gives-Δ-≃ₒ-Κ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-≃ₒ-Κ (Univalence-gives-FunExt {0, 0} ua ua)
+LPO-gives-Δ-≃ₒ-Κ ua x b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-≃ₒ-Κ (Univalence-gives-FunExt {0, 0} ua ua) x b
 
 -- @generated LPO-gives-Δ-⊴-Κ
 abbrev pub LPO-gives-Δ-⊴-Κ : (ua : Univalence {0}) → (x : LPO) → (b : B) → ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))
-LPO-gives-Δ-⊴-Κ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-⊴-Κ (Univalence-gives-FunExt {0, 0} ua ua)
+LPO-gives-Δ-⊴-Κ ua x b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Δ-⊴-Κ (Univalence-gives-FunExt {0, 0} ua ua) x b
 
 -- @generated LPO-gives-Κ-discrete
 abbrev pub LPO-gives-Κ-discrete : (ua : Univalence {0}) → (x : LPO) → (b : B) → is-discrete {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))
-LPO-gives-Κ-discrete ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+LPO-gives-Κ-discrete ua x b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua) x b
 
 -- @generated LPO-gives-ι-is-equiv
 abbrev pub LPO-gives-ι-is-equiv : (ua : Univalence {0}) → (x : LPO) → (b : B) → is-equiv {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b)
-LPO-gives-ι-is-equiv ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-ι-is-equiv (Univalence-gives-FunExt {0, 0} ua ua)
+LPO-gives-ι-is-equiv ua x b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.LPO-gives-ι-is-equiv (Univalence-gives-FunExt {0, 0} ua ua) x b
 
 -- @generated isolatedness-decision
 abbrev pub isolatedness-decision : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → ◌+◌ {0, 0} (is-isolated {0} {X = (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x)) (is-limit-point {0} {X = (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x))
-isolatedness-decision ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.isolatedness-decision (Univalence-gives-FunExt {0, 0} ua ua)
+isolatedness-decision ua b x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.isolatedness-decision (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated isolatedness-decision'
 abbrev pub isolatedness-decision' : (ua : Univalence {0}) → (x : ¬◌ {0} WLPO) → (b : B) → (x' : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → is-decidable {0} (is-isolated {0} {X = (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x'))
-isolatedness-decision' ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.isolatedness-decision' (Univalence-gives-FunExt {0, 0} ua ua)
+isolatedness-decision' ua x b x' = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.isolatedness-decision' (Univalence-gives-FunExt {0, 0} ua ua) x b x'
 
 -- @generated Δ
 abbrev pub Δ : (ua : Univalence {0}) → (x : B) → Ordᵀ
-Δ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua)
+Δ ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Δ-compact-gives-LPO
 abbrev pub Δ-compact-gives-LPO : (ua : Univalence {0}) → (x : (b : B) → is-compact {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b))) → LPO
-Δ-compact-gives-LPO ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-compact-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua)
+Δ-compact-gives-LPO ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-compact-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Δ-compact-iff-LPO
 abbrev pub Δ-compact-iff-LPO : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b : B) → is-compact {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b))) LPO
@@ -78,27 +78,27 @@ abbrev pub Δ-compact-iff-LPO : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b :
 
 -- @generated Δ-is-discrete
 abbrev pub Δ-is-discrete : (ua : Univalence {0}) → (b : B) → is-discrete {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b))
-Δ-is-discrete ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-is-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+Δ-is-discrete ua b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-is-discrete (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Δ-is-trichotomous
 abbrev pub Δ-is-trichotomous : (ua : Univalence {0}) → (b : B) → is-trichotomous {0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b))
-Δ-is-trichotomous ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-is-trichotomous (Univalence-gives-FunExt {0, 0} ua ua)
+Δ-is-trichotomous ua b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-is-trichotomous (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Δ-least-roots-gives-LPO
 abbrev pub Δ-least-roots-gives-LPO : (ua : Univalence {0}) → (x : (b : B) → has-least-roots-of-complemented-subsets {0} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → LPO
-Δ-least-roots-gives-LPO ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua)
+Δ-least-roots-gives-LPO ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Δ-least-roots-iff-LPO
 abbrev pub Δ-least-roots-iff-LPO : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → ◌↔◌ {0, 0} ((b : B) → has-least-roots-of-complemented-subsets {0} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua₀ ua₀) b)) LPO
-Δ-least-roots-iff-LPO ua₀ ua₁ = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-least-roots-iff-LPO (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Δ-least-roots-iff-LPO ua₀ ua₁ x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-least-roots-iff-LPO (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x
 
 -- @generated Δ-retract-of-ℕ
 abbrev pub Δ-retract-of-ℕ : (ua : Univalence {0}) → (b : B) → retract◌of◌ {0, 0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) ℕ
-Δ-retract-of-ℕ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-retract-of-ℕ (Univalence-gives-FunExt {0, 0} ua ua)
+Δ-retract-of-ℕ ua b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-retract-of-ℕ (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Δ-≃ₒ-Κ-gives-LPO
 abbrev pub Δ-≃ₒ-Κ-gives-LPO : (ua : Univalence {0}) → (x : (b : B) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))) → LPO
-Δ-≃ₒ-Κ-gives-LPO ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-≃ₒ-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua)
+Δ-≃ₒ-Κ-gives-LPO ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-≃ₒ-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Δ-≃ₒ-Κ-iff-LPO
 abbrev pub Δ-≃ₒ-Κ-iff-LPO : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b : B) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))) LPO
@@ -106,7 +106,7 @@ abbrev pub Δ-≃ₒ-Κ-iff-LPO : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b
 
 -- @generated Δ-⊴-Κ-gives-LPO
 abbrev pub Δ-⊴-Κ-gives-LPO : (ua : Univalence {0}) → (ua' : Univalence {0}) → (x : ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) ⌜ω+𝟚⌝)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ⌜ω+𝟚⌝))) → LPO
-Δ-⊴-Κ-gives-LPO ua ua' = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-⊴-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua'
+Δ-⊴-Κ-gives-LPO ua ua' x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ-⊴-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua' x
 
 -- @generated Δ-⊴-Κ-iff-LPO
 abbrev pub Δ-⊴-Κ-iff-LPO : (ua : Univalence {0}) → (ua' : Univalence {0}) → ◌↔◌ {0, 0} ((b : B) → ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))) LPO
@@ -114,7 +114,7 @@ abbrev pub Δ-⊴-Κ-iff-LPO : (ua : Univalence {0}) → (ua' : Univalence {0}) 
 
 -- @generated Δ𝟙-least-roots-gives-LPO
 abbrev pub Δ𝟙-least-roots-gives-LPO : (ua : Univalence {0}) → (x : has-least-roots-of-complemented-subsets {0} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) ⌜ω+𝟙⌝)) → LPO
-Δ𝟙-least-roots-gives-LPO ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ𝟙-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua)
+Δ𝟙-least-roots-gives-LPO ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ𝟙-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Δ𝟙-⊴-Κ𝟙
 abbrev pub Δ𝟙-⊴-Κ𝟙 : (ua : Univalence {0}) → (ua' : Univalence {0}) → ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) ⌜ω+𝟙⌝)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ⌜ω+𝟙⌝))
@@ -122,31 +122,31 @@ abbrev pub Δ𝟙-⊴-Κ𝟙 : (ua : Univalence {0}) → (ua' : Univalence {0}) 
 
 -- @generated Κ
 abbrev pub Κ : (ua : Univalence {0}) → (x : B) → Ordᵀ
-Κ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua)
+Κ ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Κ-Cantor-retract
 abbrev pub Κ-Cantor-retract : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (b : B) → retract◌of◌ {0, 0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua₀ ua₀) b)) (ℕ → 𝟚)
-Κ-Cantor-retract ua₀ ua₁ = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-Cantor-retract (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Κ-Cantor-retract ua₀ ua₁ b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-Cantor-retract (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) b
 
 -- @generated Κ-compact∙
 abbrev pub Κ-compact∙ : (ua : Univalence {0}) → (b : B) → is-compact∙ {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))
-Κ-compact∙ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-compact∙ (Univalence-gives-FunExt {0, 0} ua ua)
+Κ-compact∙ ua b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-compact∙ (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Κ-discrete-gives-WLPO
 abbrev pub Κ-discrete-gives-WLPO : (ua : Univalence {0}) → (x : (b : B) → is-discrete {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))) → WLPO
-Κ-discrete-gives-WLPO ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-discrete-gives-WLPO (Univalence-gives-FunExt {0, 0} ua ua)
+Κ-discrete-gives-WLPO ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-discrete-gives-WLPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Κ-has-infs-of-complemented-subsets
 abbrev pub Κ-has-infs-of-complemented-subsets : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (b : B) → has-infs-of-complemented-subsets {0} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua₀ ua₀) b)
-Κ-has-infs-of-complemented-subsets ua₀ ua₁ = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Κ-has-infs-of-complemented-subsets ua₀ ua₁ x b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x b
 
 -- @generated Κ-has-least-roots-of-complemented-subsets
 abbrev pub Κ-has-least-roots-of-complemented-subsets : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (b : B) → has-least-roots-of-complemented-subsets {0} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua₀ ua₀) b)
-Κ-has-least-roots-of-complemented-subsets ua₀ ua₁ = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-has-least-roots-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Κ-has-least-roots-of-complemented-subsets ua₀ ua₁ x b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-has-least-roots-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x b
 
 -- @generated Κ-is-totally-separated
 abbrev pub Κ-is-totally-separated : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (b : B) → is-totally-separated {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua₀ ua₀) b))
-Κ-is-totally-separated ua₀ ua₁ = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-is-totally-separated (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Κ-is-totally-separated ua₀ ua₁ b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ-is-totally-separated (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) b
 
 -- @generated Κ-of-ε₀-code
 abbrev pub Κ-of-ε₀-code : (ua : Univalence {0}) → Ordᵀ
@@ -158,23 +158,23 @@ abbrev pub Κ-of-ε₀-code-is-compact∙ : (ua : Univalence {0}) → is-compact
 
 -- @generated ι-has-section-gives-Κ-discrete
 abbrev pub ι-has-section-gives-Κ-discrete : (ua : Univalence {0}) → (b : B) → (x : has-section {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b)) → is-discrete {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))
-ι-has-section-gives-Κ-discrete ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-has-section-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+ι-has-section-gives-Κ-discrete ua b x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-has-section-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated ι-is-dense
 abbrev pub ι-is-dense : (ua : Univalence {0}) → (b : B) → is-dense {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b)
-ι-is-dense ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-dense (Univalence-gives-FunExt {0, 0} ua ua)
+ι-is-dense ua b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-dense (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated ι-is-embedding
 abbrev pub ι-is-embedding : (ua : Univalence {0}) → (b : B) → is-embedding {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b)
-ι-is-embedding ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-embedding (Univalence-gives-FunExt {0, 0} ua ua)
+ι-is-embedding ua b = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-embedding (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated ι-is-equiv-gives-LPO
 abbrev pub ι-is-equiv-gives-LPO : (ua : Univalence {0}) → (x : (b : B) → is-equiv {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b)) → LPO
-ι-is-equiv-gives-LPO ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-equiv-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua)
+ι-is-equiv-gives-LPO ua x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-equiv-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated ι-is-equiv-gives-Κ-discrete
 abbrev pub ι-is-equiv-gives-Κ-discrete : (ua : Univalence {0}) → (b : B) → (x : is-equiv {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b)) → is-discrete {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b))
-ι-is-equiv-gives-Κ-discrete ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-equiv-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+ι-is-equiv-gives-Κ-discrete ua b x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-equiv-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated ι-is-equiv-iff-LPO
 abbrev pub ι-is-equiv-iff-LPO : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b : B) → is-equiv {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b)) LPO
@@ -182,25 +182,25 @@ abbrev pub ι-is-equiv-iff-LPO : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b 
 
 -- @generated ι-is-order-preserving
 abbrev pub ι-is-order-preserving : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (y : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (x' : (underlying-type-of-topped-ordinal {0}).underlying-order (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b) x y) → (underlying-type-of-topped-ordinal {0}).underlying-order (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b y)
-ι-is-order-preserving ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua)
+ι-is-order-preserving ua b x y x' = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua) b x y x'
 
 -- @generated ι-is-order-reflecting
 abbrev pub ι-is-order-reflecting : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (y : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (x' : (underlying-type-of-topped-ordinal {0}).underlying-order (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x) (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b y)) → (underlying-type-of-topped-ordinal {0}).underlying-order (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b) x y
-ι-is-order-reflecting ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua)
+ι-is-order-reflecting ua b x y x' = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua) b x y x'
 
 -- @generated ℓ
 abbrev pub ℓ : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → 𝟚
-ℓ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ (Univalence-gives-FunExt {0, 0} ua ua)
+ℓ ua b x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated ℓ-isolated
 abbrev pub ℓ-isolated : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (x' : ◌＝◌ {0} {X = 𝟚} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ (Univalence-gives-FunExt {0, 0} ua ua) b x) ₀) → is-isolated {0} {X = (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x)
-ℓ-isolated ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ-isolated (Univalence-gives-FunExt {0, 0} ua ua)
+ℓ-isolated ua b x x' = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ-isolated (Univalence-gives-FunExt {0, 0} ua ua) b x x'
 
 -- @generated ℓ-limit
 abbrev pub ℓ-limit : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (x' : ◌＝◌ {0} {X = 𝟚} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ (Univalence-gives-FunExt {0, 0} ua ua) b x) ₁) → is-limit-point {0} {X = (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x)
-ℓ-limit ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ-limit (Univalence-gives-FunExt {0, 0} ua ua)
+ℓ-limit ua b x x' = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ-limit (Univalence-gives-FunExt {0, 0} ua ua) b x x'
 
 -- @generated ℓ-limit⁺
 abbrev pub ℓ-limit⁺ : (ua : Univalence {0}) → (b : B) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) → (x' : ◌＝◌ {0} {X = 𝟚} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ (Univalence-gives-FunExt {0, 0} ua ua) b x) ₁) → is-limit-point⁺ {0} {X = (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) b x)
-ℓ-limit⁺ ua = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ-limit⁺ (Univalence-gives-FunExt {0, 0} ua ua)
+ℓ-limit⁺ ua b x x' = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.ℓ-limit⁺ (Univalence-gives-FunExt {0, 0} ua ua) b x x'
 

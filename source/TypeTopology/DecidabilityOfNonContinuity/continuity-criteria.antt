@@ -17,17 +17,17 @@ is-continuous fe pt f = PropositionalTruncation.Exists {0, 0} pt ℕ (λ m. ◌i
 
 -- @generated continuity-property-gives-continuity-data
 abbrev pub continuity-property-gives-continuity-data : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (f : ℕ∞ → ℕ) → (x : is-continuous fe pt₀ f) → continuity-data fe f
-continuity-property-gives-continuity-data fe pt₀ pt₁ f = exit-truncations.exit-truncation {0} pt₀ pt₁ pt₀ pt₁ (λ section. ◌is-modulus-of-continuity-of◌ fe section f) (being-modulus-of-continuity-is-decidable fe f)
+continuity-property-gives-continuity-data fe pt₀ pt₁ f x = exit-truncations.exit-truncation {0} pt₀ pt₁ pt₀ pt₁ (λ section. ◌is-modulus-of-continuity-of◌ fe section f) (being-modulus-of-continuity-is-decidable fe f) x
 
 -- @generated cty-data
 abbrev pub cty-data : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (f : ℕ∞ → ℕ) → (x : is-continuous fe pt₀ f) → continuity-data fe f
-cty-data fe pt₀ pt₁ f = continuity-property-gives-continuity-data fe pt₀ pt₁ f
+cty-data fe pt₀ pt₁ f x = continuity-property-gives-continuity-data fe pt₀ pt₁ f x
 
 -- @generated continuity-data-gives-continuity-property
 abbrev pub continuity-data-gives-continuity-property : (fe : funext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (f : ℕ∞ → ℕ) → (x : continuity-data fe f) → is-continuous fe pt f
-continuity-data-gives-continuity-property fe pt f = (pt).∣◌∣ (continuity-data fe f)
+continuity-data-gives-continuity-property fe pt f x = (pt).∣◌∣ (continuity-data fe f) x
 
 -- @generated continuity-data-minimality
 abbrev pub continuity-data-minimality : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (f : ℕ∞ → ℕ) → (c : is-continuous fe pt₀ f) → (m : ℕ) → (x : ◌is-modulus-of-continuity-of◌ fe m f) → (Order-ℕ-ℕ).◌≤◌ (modulus-of-continuity-of fe f (cty-data fe pt₀ pt₁ f c)) m
-continuity-data-minimality fe pt₀ pt₁ f = exit-truncations.exit-truncation-minimality {0} pt₀ pt₁ pt₀ pt₁ (λ section. ◌is-modulus-of-continuity-of◌ fe section f) (being-modulus-of-continuity-is-decidable fe f)
+continuity-data-minimality fe pt₀ pt₁ f c m x = exit-truncations.exit-truncation-minimality {0} pt₀ pt₁ pt₀ pt₁ (λ section. ◌is-modulus-of-continuity-of◌ fe section f) (being-modulus-of-continuity-is-decidable fe f) c m x
 

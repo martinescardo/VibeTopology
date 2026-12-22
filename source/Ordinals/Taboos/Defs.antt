@@ -34,33 +34,33 @@ discrete-sup-taboo-construction-I-P'-is-trichotomous P P_is_prop = plus.trichoto
 
 -- @generated suprema-of-ordinals-assumptions-suprema-sup
 abbrev pub suprema-of-ordinals-assumptions-suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-of-ordinals-assumptions-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-of-ordinals-assumptions-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated suprema-of-ordinals-assumptions-sup
 abbrev pub suprema-of-ordinals-assumptions-sup {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-of-ordinals-assumptions-sup pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-of-ordinals-assumptions-sup pt₀ pt₁ pt₂ sr ua₀ ua₁ {I = I} α = suprema-of-ordinals-assumptions-suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated sup
 abbrev pub sup {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup pt₀ pt₁ pt₂ sr ua₀ ua₁ = suprema-of-ordinals-assumptions-sup {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁
+sup pt₀ pt₁ pt₂ sr ua₀ ua₁ {I = I} α = suprema-of-ordinals-assumptions-sup {𝓤} pt₀ pt₁ pt₂ sr ua₀ ua₁ {I = I} α
 
 -- @generated suprema-of-ordinals-assumptions-suprema-sum-to-ordinals
 abbrev pub suprema-of-ordinals-assumptions-suprema-sum-to-ordinals {𝓤} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))) → Ordinal {𝓤}
-suprema-of-ordinals-assumptions-suprema-sum-to-ordinals = suprema.sum-to-ordinals
+suprema-of-ordinals-assumptions-suprema-sum-to-ordinals {I = I} α x = suprema.sum-to-ordinals {𝓤} {I = I} α x
 
 -- @generated suprema-of-ordinals-assumptions-sum-to-ordinals
 abbrev pub suprema-of-ordinals-assumptions-sum-to-ordinals {𝓤} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))) → Ordinal {𝓤}
-suprema-of-ordinals-assumptions-sum-to-ordinals = suprema-of-ordinals-assumptions-suprema-sum-to-ordinals
+suprema-of-ordinals-assumptions-sum-to-ordinals {I = I} α x = suprema-of-ordinals-assumptions-suprema-sum-to-ordinals {𝓤} {I = I} α x
 
 -- @generated sum-to-ordinals
 abbrev pub sum-to-ordinals {𝓤} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))) → Ordinal {𝓤}
-sum-to-ordinals = suprema-of-ordinals-assumptions-sum-to-ordinals
+sum-to-ordinals {I = I} α x = suprema-of-ordinals-assumptions-sum-to-ordinals {𝓤} {I = I} α x
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 

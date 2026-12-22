@@ -18,7 +18,7 @@ from VibeTopology.UF.Subsingletons use is-prop-valued-family, 𝟘-is-prop
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} Y = PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} Y
 
 -- @generated A'
 abbrev pub A' {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (n : ℕ) → (A : Fin n → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = Fin n} A) → (e : ∃ {0, 𝓤} pt {X = Fin n} A) → (x : Fin n) → ◌̇ {𝓤}
@@ -43,7 +43,7 @@ abbrev pub δ' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → 
 
 -- @generated Σ-min-from-∃
 abbrev pub Σ-min-from-∃ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {0, 𝓤}) → (fe₁ : FunExt {𝓤, 0}) → (n : ℕ) → (A : Fin n → ◌̇ {𝓤}) → (x : is-complemented {0, 𝓤} {X = Fin n} A) → (x' : is-prop-valued-family {0, 𝓤} {X = Fin n} A) → (x'' : ∃ {0, 𝓤} pt₀ {X = Fin n} A) → Σ-min {𝓤} n A
-Σ-min-from-∃ pt₀ pt₁ fe₀ fe₁ n A δ h = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = Fin n} A) (Σ-min {𝓤} n A) (Σ-min-is-prop {𝓤} fe₀ fe₁ n A h) (Σ-gives-Σ-min {𝓤} n A δ)
+Σ-min-from-∃ pt₀ pt₁ fe₀ fe₁ n A δ h x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = Fin n} A) (Σ-min {𝓤} n A) (Σ-min-is-prop {𝓤} fe₀ fe₁ n A h) (Σ-gives-Σ-min {𝓤} n A δ) x
 
 -- @generated Fin-Σ-from-∃'
 abbrev pub Fin-Σ-from-∃' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {0, 𝓤}) → (fe₁ : FunExt {𝓤, 0}) → (n : ℕ) → (A : Fin n → ◌̇ {𝓤}) → (x : is-complemented {0, 𝓤} {X = Fin n} A) → (x' : is-prop-valued-family {0, 𝓤} {X = Fin n} A) → (x'' : ∃ {0, 𝓤} pt₀ {X = Fin n} A) → MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = Fin n} A

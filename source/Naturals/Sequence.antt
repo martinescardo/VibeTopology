@@ -47,7 +47,7 @@ f {A = A} {X = X} h' t x (succ n) = f {𝓤, 𝓥} {A = A} {X = X} h' t (t x) n
 
 -- @generated seq-corec
 abbrev pub seq-corec {𝓤 𝓥} : {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓥}} → (h' : X → A) → (t : X → X) → (x : X) → (x' : ℕ) → A
-seq-corec {A = A} {X = X} h' t = f {𝓤, 𝓥} {A = A} {X = X} h' t
+seq-corec {A = A} {X = X} h' t x x' = f {𝓤, 𝓥} {A = A} {X = X} h' t x x'
 
 -- @generated seq-corec-tail
 abbrev pub seq-corec-tail {𝓤 𝓥} : (fe : FunExt {0, 𝓤}) → {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓥}} → (h' : X → A) → (t : X → X) → ◌∼◌ {𝓥, 𝓤} X (λ x. ℕ → A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x. ℕ → A} (tail {𝓤} {X = λ x. A}) (f {𝓤, 𝓥} {A = A} {X = X} h' t)) (◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x. ℕ → A} (f {𝓤, 𝓥} {A = A} {X = X} h' t) t)

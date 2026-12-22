@@ -27,35 +27,35 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated ◌>>=◌
 abbrev pub ◌>>=◌ {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁, 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → (Y : ◌̇ {𝓥}) → (x : (pt₀).∥◌∥ X) → (x' : X → (pt₁).∥◌∥ Y) → (pt₁).∥◌∥ Y
-◌>>=◌ pt₀ pt₁ pt₂ = PropositionalTruncation.◌>>=◌ {𝓤₁, 𝓥} pt₀ pt₁ pt₂
+◌>>=◌ pt₀ pt₁ pt₂ {X = X} Y x x' = PropositionalTruncation.◌>>=◌ {𝓤₁, 𝓥} pt₀ pt₁ pt₂ {X = X} Y x x'
 
 -- @generated ◌is-image-of◌
 abbrev pub ◌is-image-of◌ {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (x : ◌̇ {𝓤₁}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌is-image-of◌ pt = UF⋅ImageAndSurjection.◌is-image-of◌ {𝓤₁, 𝓥} pt
+◌is-image-of◌ pt x x' = UF⋅ImageAndSurjection.◌is-image-of◌ {𝓤₁, 𝓥} pt x x'
 
 -- @generated ◌↠◌
 abbrev pub ◌↠◌ {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (x : ◌̇ {𝓤₁}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌↠◌ pt = UF⋅ImageAndSurjection.◌↠◌ {𝓤₁, 𝓥} pt
+◌↠◌ pt x x' = UF⋅ImageAndSurjection.◌↠◌ {𝓤₁, 𝓥} pt x x'
 
 -- @generated ◌∈image◌
 abbrev pub ◌∈image◌ {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : Y) → (x' : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌∈image◌ pt = UF⋅ImageAndSurjection.◌∈image◌ {𝓤₁, 𝓥} pt
+◌∈image◌ pt {X = X} {Y = Y} x x' = UF⋅ImageAndSurjection.◌∈image◌ {𝓤₁, 𝓥} pt {X = X} {Y = Y} x x'
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (x : ◌̇ {𝓤₁}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌∨'◌ pt = PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt
+◌∨'◌ pt x x' = PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt x x'
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X Y
 
 -- @generated NatΣ-is-surjection
 abbrev pub NatΣ-is-surjection {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓦, (𝓤₁ ⊔ 𝓥) ⊔ 𝓦} pt₁) → {X : ◌̇ {𝓤₁}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (ζ : Nat {𝓤₁, 𝓥, 𝓦} {X = X} A B) → (x : (x : X) → UF⋅ImageAndSurjection.is-surjection {𝓥, 𝓦} pt₁ {X = A x} {Y = B x} (ζ x)) → UF⋅ImageAndSurjection.is-surjection {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓦} pt₀ {X = MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓦} {X = X} B} (NatΣ {𝓤₁, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ)
-NatΣ-is-surjection pt₀ pt₁ pt₂ = UF⋅ImageAndSurjection.NatΣ-is-surjection {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂
+NatΣ-is-surjection pt₀ pt₁ pt₂ {X = X} A B ζ x = UF⋅ImageAndSurjection.NatΣ-is-surjection {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ {X = X} A B ζ x
 
 -- @generated Nat∃
 abbrev pub Nat∃ {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓦} pt₀) → (X : ◌̇ {𝓤₁}) → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (x : Nat {𝓤₁, 𝓥, 𝓦} {X = X} A B) → (x' : PropositionalTruncation.∃ {𝓤₁, 𝓥} pt₀ {X = X} A) → PropositionalTruncation.∃ {𝓤₁, 𝓦} pt₁ {X = X} B
-Nat∃ pt₀ pt₁ pt₂ = PropositionalTruncation.Nat∃ {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂
+Nat∃ pt₀ pt₁ pt₂ X A B x x' = PropositionalTruncation.Nat∃ {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ X A B x x'
 
 -- @generated Surjection-Induction
 abbrev pub Surjection-Induction {𝓤 𝓦 𝓤₁ 𝓥} : {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {(𝓤₁ ⊔ 𝓥) ⊔ (𝓦 + 1)}
@@ -63,71 +63,71 @@ Surjection-Induction {X = X} {Y = Y} x = UF⋅ImageAndSurjection.Surjection-Indu
 
 -- @generated being-in-the-image-is-prop
 abbrev pub being-in-the-image-is-prop {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (y : Y) → (f : X → Y) → is-prop {𝓤₁ ⊔ 𝓥} (UF⋅ImageAndSurjection.◌∈image◌ {𝓤₁, 𝓥} pt {X = X} {Y = Y} y f)
-being-in-the-image-is-prop pt = UF⋅ImageAndSurjection.being-in-the-image-is-prop {𝓤₁, 𝓥} pt
+being-in-the-image-is-prop pt {X = X} {Y = Y} y f = UF⋅ImageAndSurjection.being-in-the-image-is-prop {𝓤₁, 𝓥} pt {X = X} {Y = Y} y f
 
 -- @generated being-surjection-is-prop
 abbrev pub being-surjection-is-prop {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (x : FunExt {𝓥, 𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → is-prop {𝓤₁ ⊔ 𝓥} (UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X} {Y = Y} f)
-being-surjection-is-prop pt x = UF⋅ImageAndSurjection.being-surjection-is-prop {𝓤₁, 𝓥} pt x
+being-surjection-is-prop pt x {X = X} {Y = Y} f = UF⋅ImageAndSurjection.being-surjection-is-prop {𝓤₁, 𝓥} pt x {X = X} {Y = Y} f
 
 -- @generated binary-choice
 abbrev pub binary-choice {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤₁, 𝓤₁ ⊔ 𝓥} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓥, 𝓤₁ ⊔ 𝓥} pt₂) → (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓥}) → (x : (pt₀).∥◌∥ X) → (x' : (pt₂).∥◌∥ Y) → (pt₁).∥◌∥ (◌×'◌ {𝓤₁, 𝓥} X Y)
-binary-choice pt₀ pt₁ pt₂ pt₃ pt₄ = PropositionalTruncation.binary-choice {𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃ pt₄
+binary-choice pt₀ pt₁ pt₂ pt₃ pt₄ X Y x x' = PropositionalTruncation.binary-choice {𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃ pt₄ X Y x x'
 
 -- @generated complement-of-image
 abbrev pub complement-of-image {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-complement-of-image pt = UF⋅ImageAndSurjection.complement-of-image {𝓤₁, 𝓥} pt
+complement-of-image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.complement-of-image {𝓤₁, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated corestriction
 abbrev pub corestriction {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : X) → UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f
-corestriction pt = UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt
+corestriction pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated corestriction-of-embedding-is-equivalence
 abbrev pub corestriction-of-embedding-is-equivalence {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-embedding {𝓤₁, 𝓥} {X = X} {Y = Y} f) → is-equiv {𝓤₁, 𝓤₁ ⊔ 𝓥} {X = X} {Y = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f} (UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f)
-corestriction-of-embedding-is-equivalence pt₀ pt₁ = UF⋅ImageAndSurjection.corestriction-of-embedding-is-equivalence {𝓤₁, 𝓥} pt₀ pt₁
+corestriction-of-embedding-is-equivalence pt₀ pt₁ {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.corestriction-of-embedding-is-equivalence {𝓤₁, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x
 
 -- @generated corestrictions-are-surjections
 abbrev pub corestrictions-are-surjections {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓤₁ ⊔ 𝓥} pt₀ {X = X} {Y = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f} (UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f)
-corestrictions-are-surjections pt₀ pt₁ = UF⋅ImageAndSurjection.corestrictions-are-surjections {𝓤₁, 𝓥} pt₀ pt₁
+corestrictions-are-surjections pt₀ pt₁ {X = X} {Y = Y} f = UF⋅ImageAndSurjection.corestrictions-are-surjections {𝓤₁, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f
 
 -- @generated embedding-if-corestriction-is-equivalence
 abbrev pub embedding-if-corestriction-is-equivalence {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-equiv {𝓤₁, 𝓤₁ ⊔ 𝓥} {X = X} {Y = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f} (UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt {X = X} {Y = Y} f)) → is-embedding {𝓤₁, 𝓥} {X = X} {Y = Y} f
-embedding-if-corestriction-is-equivalence pt = UF⋅ImageAndSurjection.embedding-if-corestriction-is-equivalence {𝓤₁, 𝓥} pt
+embedding-if-corestriction-is-equivalence pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.embedding-if-corestriction-is-equivalence {𝓤₁, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated empty-is-uninhabited
 abbrev pub empty-is-uninhabited {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 0} pt₀) → (X : ◌̇ {𝓤₁}) → (x : ¬◌ {𝓤₁} X) → ¬◌ {𝓤₁} ((pt₀).∥◌∥ X)
-empty-is-uninhabited pt₀ pt₁ = PropositionalTruncation.empty-is-uninhabited {𝓤₁} pt₀ pt₁
+empty-is-uninhabited pt₀ pt₁ X x = PropositionalTruncation.empty-is-uninhabited {𝓤₁} pt₀ pt₁ X x
 
 -- @generated equiv-to-own-truncation-implies-prop
 abbrev pub equiv-to-own-truncation-implies-prop {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (X : ◌̇ {𝓤₁}) → (x : ◌≃◌ {𝓤₁, 𝓤₁} X ((pt).∥◌∥ X)) → is-prop {𝓤₁} X
-equiv-to-own-truncation-implies-prop pt = PropositionalTruncation.equiv-to-own-truncation-implies-prop {𝓤₁} pt
+equiv-to-own-truncation-implies-prop pt X x = PropositionalTruncation.equiv-to-own-truncation-implies-prop {𝓤₁} pt X x
 
 -- @generated equivs-are-surjections
 abbrev pub equivs-are-surjections {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓥}) → (f : X → Y) → (x : is-equiv {𝓤₁, 𝓥} {X = X} {Y = Y} f) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X} {Y = Y} f
-equivs-are-surjections pt = UF⋅ImageAndSurjection.equivs-are-surjections {𝓤₁, 𝓥} pt
+equivs-are-surjections pt X Y f x = UF⋅ImageAndSurjection.equivs-are-surjections {𝓤₁, 𝓥} pt X Y f x
 
 -- @generated exit-∥∥
 abbrev pub exit-∥∥ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓤₁} pt₀) → {P : ◌̇ {𝓤₁}} → (x : is-prop {𝓤₁} P) → (x' : (pt₀).∥◌∥ P) → P
-exit-∥∥ pt₀ pt₁ = PropositionalTruncation.exit-∥∥ {𝓤₁} pt₀ pt₁
+exit-∥∥ pt₀ pt₁ {P = P} x x' = PropositionalTruncation.exit-∥∥ {𝓤₁} pt₀ pt₁ {P = P} x x'
 
 -- @generated factor-through-image
 abbrev pub factor-through-image {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → (pt₂ : propositional-truncations-exist₁ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, (𝓤₁ ⊔ 𝓥) ⊔ 𝓦} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓦} pt₀) → (pt₅ : propositional-truncations-exist₂ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦, 𝓦} pt₂) → (-₀ : Fun-Ext {𝓤₁, 𝓦}) → (-₁ : Fun-Ext {𝓤₁ ⊔ 𝓥, 𝓦}) → {X : ◌̇ {𝓤₁}} → {A : ◌̇ {𝓥}} → (f : X → A) → {B : ◌̇ {𝓦}} → (x : is-set {𝓦} B) → (g : X → B) → (x' : (x' : X) → (y : X) → ◌＝◌ {𝓥} {X = A} (f x') (f y) → ◌＝◌ {𝓦} {X = B} (g x') (g y)) → existsUnique {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦, 𝓤₁ ⊔ 𝓦} (UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = A} f → B) (λ h. ◌∼◌ {𝓤₁, 𝓦} X (λ x''. B) (◌∘◌ {𝓤₁, 𝓤₁ ⊔ 𝓥, 𝓦} {X = X} {Y = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = A} f} {Z = λ x''. B} h (UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt₀ {X = X} {Y = A} f)) g)
-factor-through-image pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ -₀ -₁ = UF⋅ImageAndSurjection.factor-through-image {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ -₀ -₁
+factor-through-image pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ -₀ -₁ {X = X} {A = A} f {B = B} x g x' = UF⋅ImageAndSurjection.factor-through-image {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ -₀ -₁ {X = X} {A = A} f {B = B} x g x'
 
 -- @generated factor-through-surjection
 abbrev pub factor-through-surjection {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, (𝓤₁ ⊔ 𝓥) ⊔ 𝓦} pt₀) → (pt₃ : propositional-truncations-exist₂ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦, 𝓦} pt₁) → {X : ◌̇ {𝓤₁}} → {A : ◌̇ {𝓥}} → (f : X → A) → (x : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = A} f) → {B : ◌̇ {𝓦}} → (x' : is-set {𝓦} B) → (g : X → B) → (x'' : (x'' : X) → (y : X) → ◌＝◌ {𝓥} {X = A} (f x'') (f y) → ◌＝◌ {𝓦} {X = B} (g x'') (g y)) → Sigma {𝓥 ⊔ 𝓦, 𝓤₁ ⊔ 𝓦} (A → B) (λ h. ◌∼◌ {𝓤₁, 𝓦} X (λ x'''. B) (◌∘◌ {𝓤₁, 𝓥, 𝓦} {X = X} {Y = A} {Z = λ x'''. B} h f) g)
-factor-through-surjection pt₀ pt₁ pt₂ pt₃ = UF⋅ImageAndSurjection.factor-through-surjection {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃
+factor-through-surjection pt₀ pt₁ pt₂ pt₃ {X = X} {A = A} f x {B = B} x' g x'' = UF⋅ImageAndSurjection.factor-through-surjection {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ {X = X} {A = A} f x {B = B} x' g x''
 
 -- @generated factor-through-surjection!
 abbrev pub factor-through-surjection! {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, (𝓤₁ ⊔ 𝓥) ⊔ 𝓦} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓦} pt₀) → (pt₄ : propositional-truncations-exist₂ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦, 𝓦} pt₁) → (-₀ : Fun-Ext {𝓤₁, 𝓦}) → (-₁ : Fun-Ext {𝓥, 𝓦}) → {X : ◌̇ {𝓤₁}} → {A : ◌̇ {𝓥}} → (f : X → A) → (x : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = A} f) → {B : ◌̇ {𝓦}} → (x' : is-set {𝓦} B) → (g : X → B) → (x'' : (x'' : X) → (y : X) → ◌＝◌ {𝓥} {X = A} (f x'') (f y) → ◌＝◌ {𝓦} {X = B} (g x'') (g y)) → existsUnique {𝓥 ⊔ 𝓦, 𝓤₁ ⊔ 𝓦} (A → B) (λ h. ◌∼◌ {𝓤₁, 𝓦} X (λ x'''. B) (◌∘◌ {𝓤₁, 𝓥, 𝓦} {X = X} {Y = A} {Z = λ x'''. B} h f) g)
-factor-through-surjection! pt₀ pt₁ pt₂ pt₃ pt₄ -₀ -₁ = UF⋅ImageAndSurjection.factor-through-surjection! {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄ -₀ -₁
+factor-through-surjection! pt₀ pt₁ pt₂ pt₃ pt₄ -₀ -₁ {X = X} {A = A} f x {B = B} x' g x'' = UF⋅ImageAndSurjection.factor-through-surjection! {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄ -₀ -₁ {X = X} {A = A} f x {B = B} x' g x''
 
 -- @generated forall₀-implies-not-exists₁
 abbrev pub forall₀-implies-not-exists₁ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 0} pt₀) → {X : ◌̇ {𝓤₁}} → (p : X → 𝟚) → (x : (x : X) → ◌＝◌ {0} {X = 𝟚} (p x) ₀) → ¬◌ {𝓤₁} (PropositionalTruncation.Exists {𝓤₁, 0} pt₀ X (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₁))
-forall₀-implies-not-exists₁ pt₀ pt₁ = PropositionalTruncation.forall₀-implies-not-exists₁ {𝓤₁} pt₀ pt₁
+forall₀-implies-not-exists₁ pt₀ pt₁ {X = X} p x = PropositionalTruncation.forall₀-implies-not-exists₁ {𝓤₁} pt₀ pt₁ {X = X} p x
 
 -- @generated forall₁-implies-not-exists₀
 abbrev pub forall₁-implies-not-exists₀ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 0} pt₀) → {X : ◌̇ {𝓤₁}} → (p : X → 𝟚) → (x : (x : X) → ◌＝◌ {0} {X = 𝟚} (p x) ₁) → ¬◌ {𝓤₁} (PropositionalTruncation.Exists {𝓤₁, 0} pt₀ X (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀))
-forall₁-implies-not-exists₀ pt₀ pt₁ = PropositionalTruncation.forall₁-implies-not-exists₀ {𝓤₁} pt₀ pt₁
+forall₁-implies-not-exists₀ pt₀ pt₁ {X = X} p x = PropositionalTruncation.forall₁-implies-not-exists₀ {𝓤₁} pt₀ pt₁ {X = X} p x
 
 -- @generated gdn-pt
 abbrev pub gdn-pt {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → {X : ◌̇ {𝓤₁}} → (x : (P : ◌̇ {𝓤₁}) → is-prop {𝓤₁} P → (X → P) → P) → (pt).∥◌∥ X
@@ -135,27 +135,27 @@ gdn-pt pt {X = X} x = PropositionalTruncation.gdn-pt {𝓤₁} pt {X = X} x
 
 -- @generated id-is-surjection
 abbrev pub id-is-surjection {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (X : ◌̇ {𝓤₁}) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓤₁} pt {X = X} {Y = X} (𝑖𝑑 {𝓤₁} X)
-id-is-surjection pt = UF⋅ImageAndSurjection.id-is-surjection {𝓤₁} pt
+id-is-surjection pt X = UF⋅ImageAndSurjection.id-is-surjection {𝓤₁} pt X
 
 -- @generated image
 abbrev pub image {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated image-factorization
 abbrev pub image-factorization {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → ◌∼◌ {𝓤₁, 𝓥} X (λ x. Y) f (◌∘◌ {𝓤₁, 𝓤₁ ⊔ 𝓥, 𝓥} {X = X} {Y = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f} {Z = λ x. Y} (UF⋅ImageAndSurjection.restriction {𝓤₁, 𝓥} pt {X = X} {Y = Y} f) (UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt {X = X} {Y = Y} f))
-image-factorization pt = UF⋅ImageAndSurjection.image-factorization {𝓤₁, 𝓥} pt
+image-factorization pt {X = X} {Y = Y} f = UF⋅ImageAndSurjection.image-factorization {𝓤₁, 𝓥} pt {X = X} {Y = Y} f
 
 -- @generated image-induction
 abbrev pub image-induction {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓦} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (P : UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f → ◌̇ {𝓦}) → (x : (y' : UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f) → is-prop {𝓦} (P y')) → (x' : (x' : X) → P (UF⋅ImageAndSurjection.corestriction {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f x')) → (y' : UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f) → P y'
-image-induction pt₀ pt₁ pt₂ = UF⋅ImageAndSurjection.image-induction {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂
+image-induction pt₀ pt₁ pt₂ {X = X} {Y = Y} f P x x' y' = UF⋅ImageAndSurjection.image-induction {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ {X = X} {Y = Y} f P x x' y'
 
 -- @generated image-is-set
 abbrev pub image-is-set {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-set {𝓥} Y) → is-set {𝓤₁ ⊔ 𝓥} (UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f)
-image-is-set pt = UF⋅ImageAndSurjection.image-is-set {𝓤₁, 𝓥} pt
+image-is-set pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.image-is-set {𝓤₁, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated inhabited-is-nonempty
 abbrev pub inhabited-is-nonempty {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 0} pt₀) → (X : ◌̇ {𝓤₁}) → (x : (pt₀).∥◌∥ X) → ¬¬◌ {𝓤₁} X
-inhabited-is-nonempty pt₀ pt₁ = PropositionalTruncation.inhabited-is-nonempty {𝓤₁} pt₀ pt₁
+inhabited-is-nonempty pt₀ pt₁ X x = PropositionalTruncation.inhabited-is-nonempty {𝓤₁} pt₀ pt₁ X x
 
 -- @generated inhabited-types
 abbrev pub inhabited-types {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
@@ -163,59 +163,59 @@ inhabited-types pt = Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (pt).∥◌∥
 
 -- @generated is-singleton'-is-prop
 abbrev pub is-singleton'-is-prop {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (X : ◌̇ {𝓤₁}) → (x : funext {𝓤₁, 𝓤₁}) → is-prop {𝓤₁} (◌×'◌ {𝓤₁, 𝓤₁} (is-prop {𝓤₁} X) ((pt).∥◌∥ X))
-is-singleton'-is-prop pt = PropositionalTruncation.is-singleton'-is-prop {𝓤₁} pt
+is-singleton'-is-prop pt X x = PropositionalTruncation.is-singleton'-is-prop {𝓤₁} pt X x
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated left-fails-gives-right-holds
 abbrev pub left-fails-gives-right-holds {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓥} pt₀) → (P : ◌̇ {𝓤₁}) → {Q : ◌̇ {𝓥}} → (x : is-prop {𝓥} Q) → (x' : PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt₀ P Q) → (x'' : ¬◌ {𝓤₁} P) → Q
-left-fails-gives-right-holds pt₀ pt₁ = PropositionalTruncation.left-fails-gives-right-holds {𝓤₁, 𝓥} pt₀ pt₁
+left-fails-gives-right-holds pt₀ pt₁ P {Q = Q} x x' x'' = PropositionalTruncation.left-fails-gives-right-holds {𝓤₁, 𝓥} pt₀ pt₁ P {Q = Q} x x' x''
 
 -- @generated not-exists₀-implies-forall₁
 abbrev pub not-exists₀-implies-forall₁ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → {X : ◌̇ {𝓤₁}} → (p : X → 𝟚) → (x : ¬◌ {𝓤₁} (PropositionalTruncation.Exists {𝓤₁, 0} pt X (λ x. ◌＝◌ {0} {X = 𝟚} (p x) ₀))) → (x' : X) → ◌＝◌ {0} {X = 𝟚} (p x') ₁
-not-exists₀-implies-forall₁ pt = PropositionalTruncation.not-exists₀-implies-forall₁ {𝓤₁} pt
+not-exists₀-implies-forall₁ pt {X = X} p x x' = PropositionalTruncation.not-exists₀-implies-forall₁ {𝓤₁} pt {X = X} p x x'
 
 -- @generated prop-is-equivalent-to-its-truncation
 abbrev pub prop-is-equivalent-to-its-truncation {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓤₁} pt₀) → (X : ◌̇ {𝓤₁}) → (x : is-prop {𝓤₁} X) → ◌≃◌ {𝓤₁, 𝓤₁} ((pt₀).∥◌∥ X) X
-prop-is-equivalent-to-its-truncation pt₀ pt₁ = PropositionalTruncation.prop-is-equivalent-to-its-truncation {𝓤₁} pt₀ pt₁
+prop-is-equivalent-to-its-truncation pt₀ pt₁ X x = PropositionalTruncation.prop-is-equivalent-to-its-truncation {𝓤₁} pt₀ pt₁ X x
 
 -- @generated pr₁-is-surjection
 abbrev pub pr₁-is-surjection {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓥, 𝓤₁ ⊔ 𝓥} pt₁) → {X : ◌̇ {𝓤₁}} → (A : X → ◌̇ {𝓥}) → (x : (x : X) → (pt₁).∥◌∥ (A x)) → UF⋅ImageAndSurjection.is-surjection {𝓤₁ ⊔ 𝓥, 𝓤₁} pt₀ {X = MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓥} {X = X} A} {Y = X} (λ σ. (σ).pr₁)
-pr₁-is-surjection pt₀ pt₁ pt₂ = UF⋅ImageAndSurjection.pr₁-is-surjection {𝓤₁, 𝓥} pt₀ pt₁ pt₂
+pr₁-is-surjection pt₀ pt₁ pt₂ {X = X} A x = UF⋅ImageAndSurjection.pr₁-is-surjection {𝓤₁, 𝓥} pt₀ pt₁ pt₂ {X = X} A x
 
 -- @generated pr₁-is-surjection-converse
 abbrev pub pr₁-is-surjection-converse {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → (A : X → ◌̇ {𝓥}) → (x : UF⋅ImageAndSurjection.is-surjection {𝓤₁ ⊔ 𝓥, 𝓤₁} pt₀ {X = MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓥} {X = X} A} {Y = X} (λ σ. (σ).pr₁)) → (x' : X) → (pt₁).∥◌∥ (A x')
-pr₁-is-surjection-converse pt₀ pt₁ pt₂ = UF⋅ImageAndSurjection.pr₁-is-surjection-converse {𝓤₁, 𝓥} pt₀ pt₁ pt₂
+pr₁-is-surjection-converse pt₀ pt₁ pt₂ {X = X} A x x' = UF⋅ImageAndSurjection.pr₁-is-surjection-converse {𝓤₁, 𝓥} pt₀ pt₁ pt₂ {X = X} A x x'
 
 -- @generated pt-gdn
 abbrev pub pt-gdn {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → {X : ◌̇ {𝓤₁}} → (x : (pt₀).∥◌∥ X) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓥} pt₀) → (P : ◌̇ {𝓥}) → (x' : is-prop {𝓥} P) → (x'' : X → P) → P
-pt-gdn pt₀ {X = X} x pt₁ = PropositionalTruncation.pt-gdn {𝓤₁, 𝓥} pt₀ {X = X} x pt₁
+pt-gdn pt₀ {X = X} x pt₁ P x' x'' = PropositionalTruncation.pt-gdn {𝓤₁, 𝓥} pt₀ {X = X} x pt₁ P x' x''
 
 -- @generated pt-is-surjection
 abbrev pub pt-is-surjection {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓤₁} pt₀) → (X : ◌̇ {𝓤₁}) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓤₁} pt₀ {X = X} {Y = (pt₀).∥◌∥ X} ((pt₀).∣◌∣ X)
-pt-is-surjection pt₀ pt₁ = UF⋅ImageAndSurjection.pt-is-surjection {𝓤₁} pt₀ pt₁
+pt-is-surjection pt₀ pt₁ X = UF⋅ImageAndSurjection.pt-is-surjection {𝓤₁} pt₀ pt₁ X
 
 -- @generated remove-truncation-inside-∃
 abbrev pub remove-truncation-inside-∃ {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓥, 𝓤₁ ⊔ 𝓥} pt₁) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → (x : PropositionalTruncation.Exists {𝓤₁, 𝓥} pt₀ X (λ x. (pt₁).∥◌∥ (Y x))) → PropositionalTruncation.Exists {𝓤₁, 𝓥} pt₀ X Y
-remove-truncation-inside-∃ pt₀ pt₁ pt₂ pt₃ = PropositionalTruncation.remove-truncation-inside-∃ {𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃
+remove-truncation-inside-∃ pt₀ pt₁ pt₂ pt₃ X Y x = PropositionalTruncation.remove-truncation-inside-∃ {𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃ X Y x
 
 -- @generated restriction
 abbrev pub restriction {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f) → Y
-restriction pt = UF⋅ImageAndSurjection.restriction {𝓤₁, 𝓥} pt
+restriction pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.restriction {𝓤₁, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated restrictions-are-embeddings
 abbrev pub restrictions-are-embeddings {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → is-embedding {𝓤₁ ⊔ 𝓥, 𝓥} {X = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f} {Y = Y} (UF⋅ImageAndSurjection.restriction {𝓤₁, 𝓥} pt {X = X} {Y = Y} f)
-restrictions-are-embeddings pt = UF⋅ImageAndSurjection.restrictions-are-embeddings {𝓤₁, 𝓥} pt
+restrictions-are-embeddings pt {X = X} {Y = Y} f = UF⋅ImageAndSurjection.restrictions-are-embeddings {𝓤₁, 𝓥} pt {X = X} {Y = Y} f
 
 -- @generated retractions-are-surjections
 abbrev pub retractions-are-surjections {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : has-section {𝓤₁, 𝓥} {X = X} {Y = Y} f) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X} {Y = Y} f
-retractions-are-surjections pt = UF⋅ImageAndSurjection.retractions-are-surjections {𝓤₁, 𝓥} pt
+retractions-are-surjections pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.retractions-are-surjections {𝓤₁, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated right-fails-gives-left-holds
 abbrev pub right-fails-gives-left-holds {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁} pt₀) → {P : ◌̇ {𝓤₁}} → (Q : ◌̇ {𝓥}) → (x : is-prop {𝓤₁} P) → (x' : PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt₀ P Q) → (x'' : ¬◌ {𝓥} Q) → P
-right-fails-gives-left-holds pt₀ pt₁ = PropositionalTruncation.right-fails-gives-left-holds {𝓤₁, 𝓥} pt₀ pt₁
+right-fails-gives-left-holds pt₀ pt₁ {P = P} Q x x' x'' = PropositionalTruncation.right-fails-gives-left-holds {𝓤₁, 𝓥} pt₀ pt₁ {P = P} Q x x' x''
 
 -- @generated set-right-cancellable
 abbrev pub set-right-cancellable {𝓤 𝓤₁ 𝓥 𝓦} : {X : ◌̇ {𝓤₁}} → {A : ◌̇ {𝓥}} → (x : X → A) → Type _
@@ -231,15 +231,15 @@ surjection-classification pt ua₀ ua₁ = special-classifier-single-universe.sp
 
 -- @generated surjection-induction
 abbrev pub surjection-induction {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓦} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f) → UF⋅ImageAndSurjection.Surjection-Induction {𝓦, 𝓤₁, 𝓥} {X = X} {Y = Y} f
-surjection-induction pt₀ pt₁ = UF⋅ImageAndSurjection.surjection-induction {𝓤₁, 𝓥, 𝓦} pt₀ pt₁
+surjection-induction pt₀ pt₁ {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.surjection-induction {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ {X = X} {Y = Y} f x
 
 -- @generated surjection-induction-converse
 abbrev pub surjection-induction-converse {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : UF⋅ImageAndSurjection.Surjection-Induction {𝓤₁ ⊔ 𝓥, 𝓤₁, 𝓥} {X = X} {Y = Y} f) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X} {Y = Y} f
-surjection-induction-converse pt = UF⋅ImageAndSurjection.surjection-induction-converse {𝓤₁, 𝓥} pt
+surjection-induction-converse pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.surjection-induction-converse {𝓤₁, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated surjection-≃-image
 abbrev pub surjection-≃-image {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X} {Y = Y} f) → ◌≃◌ {𝓤₁ ⊔ 𝓥, 𝓥} (UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f) Y
-surjection-≃-image pt = UF⋅ImageAndSurjection.surjection-≃-image {𝓤₁, 𝓥} pt
+surjection-≃-image pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.surjection-≃-image {𝓤₁, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated surjections-are-set-rc
 abbrev pub surjections-are-set-rc {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {A : ◌̇ {𝓥}} → (f : X → A) → (x : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = A} f) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓦} pt₀) → UF⋅ImageAndSurjection.set-right-cancellable {𝓤₁, 𝓥, 𝓦} {X = X} {A = A} f
@@ -247,51 +247,51 @@ surjections-are-set-rc pt₀ {X = X} {A = A} f x pt₁ = UF⋅ImageAndSurjection
 
 -- @generated surjective-embeddings-are-equivs
 abbrev pub surjective-embeddings-are-equivs {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-embedding {𝓤₁, 𝓥} {X = X} {Y = Y} f) → (x' : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f) → is-equiv {𝓤₁, 𝓥} {X = X} {Y = Y} f
-surjective-embeddings-are-equivs pt₀ pt₁ = UF⋅ImageAndSurjection.surjective-embeddings-are-equivs {𝓤₁, 𝓥} pt₀ pt₁
+surjective-embeddings-are-equivs pt₀ pt₁ {X = X} {Y = Y} f x x' = UF⋅ImageAndSurjection.surjective-embeddings-are-equivs {𝓤₁, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x x'
 
 -- @generated surjective-embeddings-are-vv-equivs
 abbrev pub surjective-embeddings-are-vv-equivs {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-embedding {𝓤₁, 𝓥} {X = X} {Y = Y} f) → (x' : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f) → is-vv-equiv {𝓤₁, 𝓥} {X = X} {Y = Y} f
-surjective-embeddings-are-vv-equivs pt₀ pt₁ = UF⋅ImageAndSurjection.surjective-embeddings-are-vv-equivs {𝓤₁, 𝓥} pt₀ pt₁
+surjective-embeddings-are-vv-equivs pt₀ pt₁ {X = X} {Y = Y} f x x' = UF⋅ImageAndSurjection.surjective-embeddings-are-vv-equivs {𝓤₁, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x x'
 
 -- @generated the-singletons-are-the-inhabited-propositions
 abbrev pub the-singletons-are-the-inhabited-propositions {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓤₁} pt₀) → (X : ◌̇ {𝓤₁}) → ◌↔◌ {𝓤₁, 𝓤₁} (is-singleton {𝓤₁} X) (◌×'◌ {𝓤₁, 𝓤₁} (is-prop {𝓤₁} X) ((pt₀).∥◌∥ X))
-the-singletons-are-the-inhabited-propositions pt₀ pt₁ = PropositionalTruncation.the-singletons-are-the-inhabited-propositions {𝓤₁} pt₀ pt₁
+the-singletons-are-the-inhabited-propositions pt₀ pt₁ X = PropositionalTruncation.the-singletons-are-the-inhabited-propositions {𝓤₁} pt₀ pt₁ X
 
 -- @generated uninhabited-is-empty
 abbrev pub uninhabited-is-empty {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (X : ◌̇ {𝓤₁}) → (x : ¬◌ {𝓤₁} ((pt).∥◌∥ X)) → ¬◌ {𝓤₁} X
-uninhabited-is-empty pt = PropositionalTruncation.uninhabited-is-empty {𝓤₁} pt
+uninhabited-is-empty pt X x = PropositionalTruncation.uninhabited-is-empty {𝓤₁} pt X x
 
 -- @generated vv-equiv-iff-embedding-and-surjection
 abbrev pub vv-equiv-iff-embedding-and-surjection {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → ◌↔◌ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} (is-vv-equiv {𝓤₁, 𝓥} {X = X} {Y = Y} f) (◌×'◌ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} (is-embedding {𝓤₁, 𝓥} {X = X} {Y = Y} f) (UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f))
-vv-equiv-iff-embedding-and-surjection pt₀ pt₁ = UF⋅ImageAndSurjection.vv-equiv-iff-embedding-and-surjection {𝓤₁, 𝓥} pt₀ pt₁
+vv-equiv-iff-embedding-and-surjection pt₀ pt₁ {X = X} {Y = Y} f = UF⋅ImageAndSurjection.vv-equiv-iff-embedding-and-surjection {𝓤₁, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f
 
 -- @generated vv-equivs-are-surjections
 abbrev pub vv-equivs-are-surjections {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-vv-equiv {𝓤₁, 𝓥} {X = X} {Y = Y} f) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f
-vv-equivs-are-surjections pt₀ pt₁ = UF⋅ImageAndSurjection.vv-equivs-are-surjections {𝓤₁, 𝓥} pt₀ pt₁
+vv-equivs-are-surjections pt₀ pt₁ {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.vv-equivs-are-surjections {𝓤₁, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x
 
 -- @generated wconstant-map-to-set-factors-through-truncation-of-domain
 abbrev pub wconstant-map-to-set-factors-through-truncation-of-domain {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁, 𝓤₁ ⊔ 𝓥} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓥} pt₁) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : is-set {𝓥} Y) → (f : X → Y) → (x' : wconstant {𝓤₁, 𝓥} {X = X} {Y = Y} f) → Sigma {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} ((pt₀).∥◌∥ X → Y) (λ f'. ◌∼◌ {𝓤₁, 𝓥} X (λ x''. Y) f (◌∘◌ {𝓤₁, 𝓤₁, 𝓥} {X = X} {Y = (pt₀).∥◌∥ X} {Z = λ x''. Y} f' ((pt₀).∣◌∣ X)))
-wconstant-map-to-set-factors-through-truncation-of-domain pt₀ pt₁ pt₂ pt₃ = UF⋅ImageAndSurjection.wconstant-map-to-set-factors-through-truncation-of-domain {𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃
+wconstant-map-to-set-factors-through-truncation-of-domain pt₀ pt₁ pt₂ pt₃ {X = X} {Y = Y} x f x' = UF⋅ImageAndSurjection.wconstant-map-to-set-factors-through-truncation-of-domain {𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃ {X = X} {Y = Y} x f x'
 
 -- @generated wconstant-maps-to-sets-have-propositional-images
 abbrev pub wconstant-maps-to-sets-have-propositional-images {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : is-set {𝓥} Y) → (f : X → Y) → (x' : wconstant {𝓤₁, 𝓥} {X = X} {Y = Y} f) → is-prop {𝓤₁ ⊔ 𝓥} (UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f)
-wconstant-maps-to-sets-have-propositional-images pt₀ pt₁ = UF⋅ImageAndSurjection.wconstant-maps-to-sets-have-propositional-images {𝓤₁, 𝓥} pt₀ pt₁
+wconstant-maps-to-sets-have-propositional-images pt₀ pt₁ {X = X} {Y = Y} x f x' = UF⋅ImageAndSurjection.wconstant-maps-to-sets-have-propositional-images {𝓤₁, 𝓥} pt₀ pt₁ {X = X} {Y = Y} x f x'
 
 -- @generated ¬Exists
 abbrev pub ¬Exists {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-¬Exists pt = PropositionalTruncation.¬Exists {𝓤₁, 𝓥} pt
+¬Exists pt X Y = PropositionalTruncation.¬Exists {𝓤₁, 𝓥} pt X Y
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤₁, 𝓥} pt
+∃ pt {X = X} Y = PropositionalTruncation.∃ {𝓤₁, 𝓥} pt {X = X} Y
 
 -- @generated ∃-is-prop
 abbrev pub ∃-is-prop {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → is-prop {𝓤₁ ⊔ 𝓥} (PropositionalTruncation.∃ {𝓤₁, 𝓥} pt {X = X} Y)
-∃-is-prop pt = PropositionalTruncation.∃-is-prop {𝓤₁, 𝓥} pt
+∃-is-prop pt X Y = PropositionalTruncation.∃-is-prop {𝓤₁, 𝓥} pt X Y
 
 -- @generated ∘-is-surjection
 abbrev pub ∘-is-surjection {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓦} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓦, 𝓤₁ ⊔ 𝓦} pt₂) → (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓥}) → (Z : ◌̇ {𝓦}) → (f : X → Y) → (g : Y → Z) → (x : UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt₀ {X = X} {Y = Y} f) → (x' : UF⋅ImageAndSurjection.is-surjection {𝓥, 𝓦} pt₂ {X = Y} {Y = Z} g) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓦} pt₁ {X = X} {Y = Z} (◌∘◌ {𝓤₁, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x''. Z} g f)
-∘-is-surjection pt₀ pt₁ pt₂ pt₃ pt₄ = UF⋅ImageAndSurjection.∘-is-surjection {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄
+∘-is-surjection pt₀ pt₁ pt₂ pt₃ pt₄ X Y Z f g x x' = UF⋅ImageAndSurjection.∘-is-surjection {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄ X Y Z f g x x'
 
 -- @generated ∣◌∣
 abbrev pub ∣◌∣ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → {X : ◌̇ {𝓤₁}} → (x : X) → (pt).∥◌∥ X
@@ -299,27 +299,27 @@ abbrev pub ∣◌∣ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated ∥∥-functor
 abbrev pub ∥∥-functor {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁, 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : (pt₀).∥◌∥ X) → (pt₁).∥◌∥ Y
-∥∥-functor pt₀ pt₁ pt₂ = PropositionalTruncation.∥∥-functor {𝓤₁, 𝓥} pt₀ pt₁ pt₂
+∥∥-functor pt₀ pt₁ pt₂ {X = X} {Y = Y} x x' = PropositionalTruncation.∥∥-functor {𝓤₁, 𝓥} pt₀ pt₁ pt₂ {X = X} {Y = Y} x x'
 
 -- @generated ∥∥-functor₂
 abbrev pub ∥∥-functor₂ {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓦}) → (pt₃ : propositional-truncations-exist₂ {𝓤₁, 𝓦} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓥, 𝓦} pt₁) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (x : X → Y → Z) → (x' : (pt₀).∥◌∥ X) → (x'' : (pt₁).∥◌∥ Y) → (pt₂).∥◌∥ Z
-∥∥-functor₂ pt₀ pt₁ pt₂ pt₃ pt₄ = PropositionalTruncation.∥∥-functor₂ {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄
+∥∥-functor₂ pt₀ pt₁ pt₂ pt₃ pt₄ {X = X} {Y = Y} {Z = Z} x x' x'' = PropositionalTruncation.∥∥-functor₂ {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ pt₂ pt₃ pt₄ {X = X} {Y = Y} {Z = Z} x x' x''
 
 -- @generated ∥∥-functor₃
 abbrev pub ∥∥-functor₃ {𝓤 𝓤₁ 𝓥 𝓦 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓦}) → (pt₃ : propositional-truncations-exist₁ {𝓣}) → (pt₄ : propositional-truncations-exist₂ {𝓤₁, 𝓣} pt₀) → (pt₅ : propositional-truncations-exist₂ {𝓥, 𝓣} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓦, 𝓣} pt₂) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → {T : ◌̇ {𝓣}} → (x : X → Y → Z → T) → (x' : (pt₀).∥◌∥ X) → (x'' : (pt₁).∥◌∥ Y) → (x''' : (pt₂).∥◌∥ Z) → (pt₃).∥◌∥ T
-∥∥-functor₃ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ = PropositionalTruncation.∥∥-functor₃ {𝓤₁, 𝓥, 𝓦, 𝓣} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆
+∥∥-functor₃ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ {X = X} {Y = Y} {Z = Z} {T = T} x x' x'' x''' = PropositionalTruncation.∥∥-functor₃ {𝓤₁, 𝓥, 𝓦, 𝓣} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ {X = X} {Y = Y} {Z = Z} {T = T} x x' x'' x'''
 
 -- @generated ∥∥-induction
 abbrev pub ∥∥-induction {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → (P : (pt₀).∥◌∥ X → ◌̇ {𝓥}) → (x : (s : (pt₀).∥◌∥ X) → is-prop {𝓥} (P s)) → (x' : (x' : X) → P ((pt₀).∣◌∣ X x')) → (s : (pt₀).∥◌∥ X) → P s
-∥∥-induction pt₀ pt₁ = PropositionalTruncation.∥∥-induction {𝓤₁, 𝓥} pt₀ pt₁
+∥∥-induction pt₀ pt₁ {X = X} P x x' s = PropositionalTruncation.∥∥-induction {𝓤₁, 𝓥} pt₀ pt₁ {X = X} P x x' s
 
 -- @generated ∥∥-is-prop
 abbrev pub ∥∥-is-prop {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (X : ◌̇ {𝓤₁}) → is-prop {𝓤₁} ((pt).∥◌∥ X)
-∥∥-is-prop pt = (pt).∥∥-is-prop
+∥∥-is-prop pt X = (pt).∥∥-is-prop X
 
 -- @generated ∥∥-rec
 abbrev pub ∥∥-rec {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {P : ◌̇ {𝓥}} → (x : is-prop {𝓥} P) → (x' : X → P) → (x'' : (pt₀).∥◌∥ X) → P
@@ -327,29 +327,29 @@ abbrev pub ∥∥-rec {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-e
 
 -- @generated ∥∥-rec₂
 abbrev pub ∥∥-rec₂ {𝓤 𝓦 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓦} pt₀) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓥, 𝓦} pt₂) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → {P : ◌̇ {𝓦}} → (x : is-prop {𝓦} P) → (x' : X → Y → P) → (x'' : (pt₀).∥◌∥ X) → (x''' : (pt₂).∥◌∥ Y) → P
-∥∥-rec₂ pt₀ pt₁ pt₂ pt₃ = PropositionalTruncation.∥∥-rec₂ {𝓦, 𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃
+∥∥-rec₂ pt₀ pt₁ pt₂ pt₃ {X = X} {Y = Y} {P = P} x x' x'' x''' = PropositionalTruncation.∥∥-rec₂ {𝓦, 𝓤₁, 𝓥} pt₀ pt₁ pt₂ pt₃ {X = X} {Y = Y} {P = P} x x' x'' x'''
 
 -- @generated ∨-elim
 abbrev pub ∨-elim {𝓤 𝓤₁ 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓦} pt₀) → {P : ◌̇ {𝓤₁}} → {Q : ◌̇ {𝓥}} → {R : ◌̇ {𝓦}} → (x : is-prop {𝓦} R) → (x' : P → R) → (x'' : Q → R) → (x''' : PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt₀ P Q) → R
-∨-elim pt₀ pt₁ = PropositionalTruncation.∨-elim {𝓤₁, 𝓥, 𝓦} pt₀ pt₁
+∨-elim pt₀ pt₁ {P = P} {Q = Q} {R = R} x x' x'' x''' = PropositionalTruncation.∨-elim {𝓤₁, 𝓥, 𝓦} pt₀ pt₁ {P = P} {Q = Q} {R = R} x x' x'' x'''
 
 -- @generated ∨-flip
 abbrev pub ∨-flip {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓤₁ ⊔ 𝓥} pt₀) → (P : ◌̇ {𝓤₁}) → (Q : ◌̇ {𝓥}) → (x : PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt₀ P Q) → PropositionalTruncation.◌∨'◌ {𝓥, 𝓤₁} pt₀ Q P
-∨-flip pt₀ pt₁ = PropositionalTruncation.∨-flip {𝓤₁, 𝓥} pt₀ pt₁
+∨-flip pt₀ pt₁ P Q x = PropositionalTruncation.∨-flip {𝓤₁, 𝓥} pt₀ pt₁ P Q x
 
 -- @generated ∨-functor
 abbrev pub ∨-functor {𝓤 𝓤₁ 𝓥 𝓦 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓦 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ ⊔ 𝓥, 𝓦 ⊔ 𝓣} pt₀) → {P : ◌̇ {𝓤₁}} → {Q : ◌̇ {𝓥}} → {R : ◌̇ {𝓦}} → {S : ◌̇ {𝓣}} → (x : P → R) → (x' : Q → S) → (x'' : PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt₀ P Q) → PropositionalTruncation.◌∨'◌ {𝓦, 𝓣} pt₁ R S
-∨-functor pt₀ pt₁ pt₂ = PropositionalTruncation.∨-functor {𝓤₁, 𝓥, 𝓦, 𝓣} pt₀ pt₁ pt₂
+∨-functor pt₀ pt₁ pt₂ {P = P} {Q = Q} {R = R} {S = S} x x' x'' = PropositionalTruncation.∨-functor {𝓤₁, 𝓥, 𝓦, 𝓣} pt₀ pt₁ pt₂ {P = P} {Q = Q} {R = R} {S = S} x x' x''
 
 -- @generated ∨-is-prop
 abbrev pub ∨-is-prop {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (P : ◌̇ {𝓤₁}) → (Q : ◌̇ {𝓥}) → is-prop {𝓤₁ ⊔ 𝓥} (PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt P Q)
-∨-is-prop pt = PropositionalTruncation.∨-is-prop {𝓤₁, 𝓥} pt
+∨-is-prop pt P Q = PropositionalTruncation.∨-is-prop {𝓤₁, 𝓥} pt P Q
 
 -- @generated ⌞◌⌟
 abbrev pub ⌞◌⌟ {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : UF⋅ImageAndSurjection.◌↠◌ {𝓤₁, 𝓥} pt X Y) → (x' : X) → Y
-⌞◌⌟ pt = UF⋅ImageAndSurjection.⌞◌⌟ {𝓤₁, 𝓥} pt
+⌞◌⌟ pt {X = X} {Y = Y} x x' = UF⋅ImageAndSurjection.⌞◌⌟ {𝓤₁, 𝓥} pt {X = X} {Y = Y} x x'
 
 -- @generated ⌞⌟-is-surjection
 abbrev pub ⌞⌟-is-surjection {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓥}) → (𝓯 : UF⋅ImageAndSurjection.◌↠◌ {𝓤₁, 𝓥} pt X Y) → UF⋅ImageAndSurjection.is-surjection {𝓤₁, 𝓥} pt {X = X} {Y = Y} (UF⋅ImageAndSurjection.⌞◌⌟ {𝓤₁, 𝓥} pt {X = X} {Y = Y} 𝓯)
-⌞⌟-is-surjection pt = UF⋅ImageAndSurjection.⌞⌟-is-surjection {𝓤₁, 𝓥} pt
+⌞⌟-is-surjection pt X Y 𝓯 = UF⋅ImageAndSurjection.⌞⌟-is-surjection {𝓤₁, 𝓥} pt X Y 𝓯
 

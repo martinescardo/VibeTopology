@@ -230,11 +230,11 @@ I₁₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr α' a = let r' = Ordinals⋅OrdinalOfOr
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α' = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α'
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α' = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α'
 
 -- @generated supremum-of-successors-of-initial-segments
 abbrev pub supremum-of-successors-of-initial-segments {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (α' : Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α' (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α'} (λ x. ◌+ₒ◌ {𝓤} (◌↓◌ {𝓤} α' x) (𝟙ₒ {𝓤})))
@@ -377,11 +377,11 @@ abbrev pub ⦅1⦆ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence 
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated +ₒ-preserves-inhabited-suprema
 abbrev pub +ₒ-preserves-inhabited-suprema {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α' : Ordinal {𝓤}) → {I : ◌̇ {𝓤}} → (x : ∥◌∥ {𝓤} pt₀ I) → (β' : I → Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} β')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} (λ i. ◌+ₒ◌ {𝓤} α' (β' i)))
-+ₒ-preserves-inhabited-suprema ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr α' {I = I'} = (pt₂).∥∥-rec I' ((β' : I' → Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β' i)))) (Π-is-prop {𝓤 + 1, 𝓤 + 1} (fe' {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) {X = I' → Ordinal {𝓤}} (λ x. ◌＝◌ {𝓤 + 1} {X = Ordinal {𝓤}} (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} x)) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (x i)))) (λ β'. the-type-of-ordinals-is-a-set {𝓤} ua₀ (fe' {𝓤, 𝓤} ua₀ ua₀) (fe' {𝓤, 𝓤 + 1} ua₀ ua₁) (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β' i))))) (λ i₀ β'. ⊴-antisym {𝓤} ua₀ ua₁ (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β' i))) (≼-gives-⊴ {𝓤} ua₀ ua₁ (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β' i))) (⦅1⦆ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr α' {I = I'} i₀ β')) (⦅2⦆ {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr α' {I = I'} β'))
++ₒ-preserves-inhabited-suprema ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr α' {I = I'} x β' = (pt₂).∥∥-rec I' ((β'' : I' → Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β'')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β'' i)))) (Π-is-prop {𝓤 + 1, 𝓤 + 1} (fe' {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) {X = I' → Ordinal {𝓤}} (λ x'. ◌＝◌ {𝓤 + 1} {X = Ordinal {𝓤}} (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} x')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (x' i)))) (λ β''. the-type-of-ordinals-is-a-set {𝓤} ua₀ (fe' {𝓤, 𝓤} ua₀ ua₀) (fe' {𝓤, 𝓤 + 1} ua₀ ua₁) (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β'')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β'' i))))) (λ i₀ β''. ⊴-antisym {𝓤} ua₀ ua₁ (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β'')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β'' i))) (≼-gives-⊴ {𝓤} ua₀ ua₁ (◌+ₒ◌ {𝓤} α' (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} β'')) (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I'} (λ i. ◌+ₒ◌ {𝓤} α' (β'' i))) (⦅1⦆ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr α' {I = I'} i₀ β'')) (⦅2⦆ {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr α' {I = I'} β'')) x β'
 
 -- @generated g₂
 abbrev pub g₂ {𝓤} : (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (γ' : Ordinal {𝓤}) → (f' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β' → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ γ') → (f_sim : is-simulation {𝓤, 𝓤} β' γ' f') → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌+ₒ◌ {𝓤} α' β')) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌+ₒ◌ {𝓤} α' γ')
@@ -575,7 +575,7 @@ ordinal-subtraction-gives-excluded-middle ua₀ ua₁ ϕ' P' P_is_prop = g₅ {�
 
 -- @generated prop-ordinal
 abbrev pub prop-ordinal {𝓤} : (P' : ◌̇ {𝓤}) → (x : is-prop {𝓤} P') → Ordinal {𝓤}
-prop-ordinal = Ordinals⋅Arithmetic.prop-ordinal
+prop-ordinal P' x = Ordinals⋅Arithmetic.prop-ordinal {𝓤} P' x
 
 -- @generated g₆
 abbrev pub g₆ {𝓤} : (P' : ◌̇ {𝓤}) → (i : is-prop {𝓤} P') → (x : has-least {𝓤} (prop-ordinal {𝓤} P' i)) → P'
@@ -727,7 +727,7 @@ succₒ-reflects-≼ ua₀ ua₁ α' β' l' = ⊴-gives-≼ {𝓤} ua₀ ua₁ �
 
 -- @generated ◌≾◌
 abbrev pub ◌≾◌ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌≾◌ ua₀ ua₁ = Ordinals⋅OrdinalOfOrdinals.◌≾◌ {𝓤} ua₀ ua₁
+◌≾◌ ua₀ ua₁ x x' = Ordinals⋅OrdinalOfOrdinals.◌≾◌ {𝓤} ua₀ ua₁ x x'
 
 -- @generated succₒ-preserves-≾
 abbrev pub succₒ-preserves-≾ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (x : ◌≾◌ {𝓤} ua₀ ua₁ α' β') → ◌≾◌ {𝓤} ua₀ ua₁ (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤}))

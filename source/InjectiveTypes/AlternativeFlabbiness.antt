@@ -61,7 +61,7 @@ III₁ {X = X} pt X_is_set ϕ P'' P_is_prop f r = record { pr₁ = (r).pr₁ ; p
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X' : ◌̇ {𝓤₁}) → (Y : X' → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-Exists X pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+Exists X pt X' Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X' Y
 
 -- @generated IV
 abbrev pub IV {𝓤} : {X : ◌̇ {𝓤}} → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X_is_set : is-set {𝓤} X) → (ϕ : flabby' {𝓤} X pt₀) → (P'' : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P'') → (f : P'' → X) → Exists {𝓤, 𝓤, 𝓤} X pt₀ X (λ x. (p : P'') → ◌＝◌ {𝓤} {X = X} x (f p))
@@ -149,11 +149,11 @@ I₃ fe {X = X} pe X_is_set ⨆' e' P'' f = ⨆-change-of-variable-≃ {𝓤, �
 
 -- @generated β
 abbrev pub β {𝓤} : (X : ◌̇ {𝓤}) → (pe : propext {𝓤}) → (X_is_set : is-set {𝓤} X) → (x : flabby-structure {𝓤, 𝓤} X) → functionally-flabby {𝓤} X
-β X pe X_is_set = flabby-structure-gives-functionally-flabby {𝓤} X
+β X pe X_is_set x = flabby-structure-gives-functionally-flabby {𝓤} X x
 
 -- @generated α
 abbrev pub α {𝓤} : (X : ◌̇ {𝓤}) → (pe : propext {𝓤}) → (X_is_set : is-set {𝓤} X) → (x : functionally-flabby {𝓤} X) → flabby-structure {𝓤, 𝓤} X
-α X pe X_is_set = functionally-flabby-gives-flabby-structure {𝓤} X X_is_set
+α X pe X_is_set x = functionally-flabby-gives-flabby-structure {𝓤} X X_is_set x
 
 -- @generated ε
 abbrev pub ε {𝓤} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (X : ◌̇ {𝓤}) → (pe : propext {𝓤}) → (X_is_set : is-set {𝓤} X) → ◌∼◌ {𝓤 + 1, 𝓤 + 1} (flabby-structure {𝓤, 𝓤} X) (λ x. flabby-structure {𝓤, 𝓤} X) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = flabby-structure {𝓤, 𝓤} X} {Y = functionally-flabby {𝓤} X} {Z = λ x. flabby-structure {𝓤, 𝓤} X} (α {𝓤} X pe X_is_set) (β {𝓤} X pe X_is_set)) (id {𝓤 + 1} {X = flabby-structure {𝓤, 𝓤} X})
@@ -201,7 +201,7 @@ subsingleton-set-condition {X = X} K'' = λ r. (r).pr₂
 
 -- @generated subsingleton-sets-are-subterminal
 abbrev pub subsingleton-sets-are-subterminal {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (K'' : 𝓟 {𝓤} X) → (x : is-set {𝓤} X) → (x' : is-subsingleton-set {𝓤} X pt₀ K'') → subterminal-set {𝓤} X K''
-subsingleton-sets-are-subterminal fe X pt₀ pt₁ K'' X_is_set = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x₀'. (x : X) → ◌holds {𝓤} (K'' x) → ◌＝◌ {𝓤} {X = X} x x₀')) (subterminal-set {𝓤} X K'') (being-subterminal-set-is-prop {𝓤} fe X K'' X_is_set) (sets-with-subsingleton-data-are-subterminal {𝓤} X K'')
+subsingleton-sets-are-subterminal fe X pt₀ pt₁ K'' X_is_set x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x₀'. (x' : X) → ◌holds {𝓤} (K'' x') → ◌＝◌ {𝓤} {X = X} x' x₀')) (subterminal-set {𝓤} X K'') (being-subterminal-set-is-prop {𝓤} fe X K'' X_is_set) (sets-with-subsingleton-data-are-subterminal {𝓤} X K'') x
 
 -- @generated subterminals-have-propositional-total-space
 abbrev pub subterminals-have-propositional-total-space {𝓤} : (X : ◌̇ {𝓤}) → (K'' : 𝓟 {𝓤} X) → (x : subterminal-set {𝓤} X K'') → is-prop {𝓤} (𝕋 {𝓤, 𝓤} X K'')

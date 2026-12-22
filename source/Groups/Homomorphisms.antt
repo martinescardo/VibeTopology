@@ -37,7 +37,7 @@ j X Y f isf pt₀ pt₁ e y = (e).pr₁.pr₁
 
 -- @generated i₁
 abbrev pub i₁ {𝓤 𝓥} : (X : Group {𝓤}) → (Y : Group {𝓥}) → (f : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (isf : is-hom {𝓤, 𝓥} X Y f) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (e : is-equiv {𝓤 ⊔ 𝓥, 𝓥} {X = ⟨◌⟩ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {S = Group-structure {𝓤 ⊔ 𝓥}} (group-image {𝓤, 𝓥} pt₀ pt₁ X Y f isf)} {Y = ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y} (group-image-inj {𝓤, 𝓥} pt₀ pt₁ X Y f isf)) → (y : ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (x : ⟨◌⟩ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {S = Group-structure {𝓤 ⊔ 𝓥}} (group-image {𝓤, 𝓥} pt₀ pt₁ X Y f isf)) → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y
-i₁ X Y f isf pt₀ pt₁ e y = group-image-inj {𝓤, 𝓥} pt₀ pt₁ X Y f isf
+i₁ X Y f isf pt₀ pt₁ e y x = group-image-inj {𝓤, 𝓥} pt₀ pt₁ X Y f isf x
 
 -- @generated u₂
 abbrev pub u₂ {𝓤 𝓥} : (X : Group {𝓤}) → (Y : Group {𝓥}) → (f : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (isf : is-hom {𝓤, 𝓥} X Y f) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (e : is-equiv {𝓤 ⊔ 𝓥, 𝓥} {X = ⟨◌⟩ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {S = Group-structure {𝓤 ⊔ 𝓥}} (group-image {𝓤, 𝓥} pt₀ pt₁ X Y f isf)} {Y = ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y} (group-image-inj {𝓤, 𝓥} pt₀ pt₁ X Y f isf)) → (y : ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → ◌＝◌ {𝓥} {X = (Y).pr₁} (i₁ {𝓤, 𝓥} X Y f isf pt₀ pt₁ e y (j {𝓤, 𝓥} X Y f isf pt₀ pt₁ e y y)) y
@@ -49,7 +49,7 @@ image-equiv-gives-surjective-hom X Y f isf pt₀ pt₁ e y = let r' = MLTT⋅Sig
 
 -- @generated inj
 abbrev pub inj {𝓤 𝓥} : (X : Group {𝓤}) → (Y : Group {𝓥}) → (f : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (isf : is-hom {𝓤, 𝓥} X Y f) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (x : ⟨◌⟩ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {S = Group-structure {𝓤 ⊔ 𝓥}} (I {𝓤, 𝓥} X Y f isf pt₀ pt₁)) → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y
-inj X Y f isf pt₀ pt₁ = group-image-inj {𝓤, 𝓥} pt₀ pt₁ X Y f isf
+inj X Y f isf pt₀ pt₁ x = group-image-inj {𝓤, 𝓥} pt₀ pt₁ X Y f isf x
 
 -- @generated complete-image-implies-surjective-hom
 abbrev pub complete-image-implies-surjective-hom {𝓤 𝓥} : (X : Group {𝓤}) → (Y : Group {𝓥}) → (f : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (isf : is-hom {𝓤, 𝓥} X Y f) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (x : is-iso {𝓤 ⊔ 𝓥, 𝓥} (I {𝓤, 𝓥} X Y f isf pt₀ pt₁) Y (inj {𝓤, 𝓥} X Y f isf pt₀ pt₁)) → is-surjective-hom {𝓤, 𝓥} X Y f isf pt₀

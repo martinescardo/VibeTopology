@@ -61,7 +61,7 @@ s₁ fe {X = X} ls x₀ x₁ d wem x y z a = Cases {𝓤, 𝓤, 𝓤} {X = ¬◌
 
 -- @generated is-cotransitive
 abbrev pub is-cotransitive {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-is-cotransitive pt = package.VibeTopology.Apartness.Definition.Apartness.is-cotransitive {𝓤, 𝓥} pt
+is-cotransitive pt {X = X} x = package.VibeTopology.Apartness.Definition.Apartness.is-cotransitive {𝓤, 𝓥} pt {X = X} x
 
 -- @generated c₁
 abbrev pub c₁ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe : funext {𝓤, 0}) → {X : ◌̇ {𝓤 + 1}} → (ls : is-locally-small {𝓤} X) → (x₀ : X) → (x₁ : X) → (d : ◌≠◌ {𝓤 + 1} {X = X} x₀ x₁) → (wem : typal-WEM {𝓤}) → is-cotransitive {𝓤 + 1, 𝓤} pt {X = X} (◌♯◌ {𝓤} fe {X = X} ls x₀ x₁ d wem)
@@ -148,7 +148,7 @@ P-differentiates-at-𝟏-specification pt hyp wlpo α = record { pr₁ = I₁ pt
 
 -- @generated ◌♯₂◌
 abbrev pub ◌♯₂◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : X) → ◌̇ {𝓤}
-◌♯₂◌ pt = total-separatedness-via-apartness.◌♯₂◌ {𝓤} pt
+◌♯₂◌ pt {X = X} x x' = total-separatedness-via-apartness.◌♯₂◌ {𝓤} pt {X = X} x x'
 
 -- @generated I₃
 abbrev pub I₃ : (pt : propositional-truncations-exist₁ {0}) → (hyp : At-Most-One-Tight-Apartness {0, 0} 𝟚ᴺ pt) → (wlpo : WLPO-variation₂) → (α : 𝟚ᴺ) → (x : ¬¬◌ {0} (has-root pt hyp wlpo α)) → ◌♯₂◌ {0} pt {X = ℕ → 𝟚} α 𝟏
@@ -201,7 +201,7 @@ At-Most-One-Tight-Apartness-on-Cantor-gives-WLPO-implies-LPO pt₀ pt₁ fe hyp 
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌∨'◌ pt = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt
+◌∨'◌ pt x x' = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt x x'
 
 -- @generated I₄
 abbrev pub I₄ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe : funext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (X_discrete : is-discrete {𝓤} X) → (x : X) → (y : X) → (z : X) → (x' : ◌≠◌ {𝓤} {X = X} x y) → (x'' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} x z) (¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} x z))) → ◌∨'◌ {𝓤, 𝓤} pt (◌≠◌ {𝓤} {X = X} x z) (◌≠◌ {𝓤} {X = X} y z)
@@ -210,7 +210,7 @@ I₄ pt fe {X = X} X_discrete x y z a (inr ν) = (pt).∣◌∣ (◌+◌ {𝓤, 
 
 -- @generated is-apartness
 abbrev pub is-apartness {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-is-apartness pt = package.VibeTopology.Apartness.Definition.Apartness.is-apartness {𝓤, 𝓥} pt
+is-apartness pt {X = X} x = package.VibeTopology.Apartness.Definition.Apartness.is-apartness {𝓤, 𝓥} pt {X = X} x
 
 -- @generated ≠-is-apartness-on-discrete-type
 abbrev pub ≠-is-apartness-on-discrete-type {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x' : is-discrete {𝓤} X) → is-apartness {𝓤, 𝓤} pt {X = X} (◌≠◌ {𝓤} {X = X})
@@ -316,11 +316,11 @@ Exactly-One-Tight-Apartness-on-type-with-two-points-apart-gives-DNE pt₀ pt₁ 
 
 -- @generated At-Most-One-Tight-Apartness-on-discrete-type-with-two-distinct-points-gives-DNE'
 abbrev pub At-Most-One-Tight-Apartness-on-discrete-type-with-two-distinct-points-gives-DNE' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x' : is-discrete {𝓤} X) → (x'' : has-two-distinct-points {𝓤} X) → (x''' : At-Most-One-Tight-Apartness {𝓤, 𝓤} X pt₀) → DNE {𝓤}
-At-Most-One-Tight-Apartness-on-discrete-type-with-two-distinct-points-gives-DNE' pt₀ pt₁ fe X δ = Exactly-One-Tight-Apartness-on-type-with-two-points-apart-gives-DNE {𝓤} pt₀ pt₁ X record { pr₁ = ◌≠◌ {𝓤} {X = X} ; pr₂ = record { pr₁ = ≠-is-apartness-on-discrete-type {𝓤} pt₀ fe X δ ; pr₂ = discrete-is-¬¬-separated {𝓤} X δ } }
+At-Most-One-Tight-Apartness-on-discrete-type-with-two-distinct-points-gives-DNE' pt₀ pt₁ fe X δ x x' = Exactly-One-Tight-Apartness-on-type-with-two-points-apart-gives-DNE {𝓤} pt₀ pt₁ X record { pr₁ = ◌≠◌ {𝓤} {X = X} ; pr₂ = record { pr₁ = ≠-is-apartness-on-discrete-type {𝓤} pt₀ fe X δ ; pr₂ = discrete-is-¬¬-separated {𝓤} X δ } } x x'
 
 -- @generated At-Most-One-Tight-Apartness-on-ℕ-gives-DNE
 abbrev pub At-Most-One-Tight-Apartness-on-ℕ-gives-DNE : (pt : propositional-truncations-exist₁ {0}) → (x : funext {0, 0}) → (x' : At-Most-One-Tight-Apartness {0, 0} ℕ pt) → DNE {0}
-At-Most-One-Tight-Apartness-on-ℕ-gives-DNE pt fe = At-Most-One-Tight-Apartness-on-discrete-type-with-two-distinct-points-gives-DNE {0} pt fe ℕ record { pr₁ = record { pr₁ = zero ; pr₂ = succ zero } ; pr₂ = zero-not-positive zero } ℕ-is-discrete
+At-Most-One-Tight-Apartness-on-ℕ-gives-DNE pt fe x = At-Most-One-Tight-Apartness-on-discrete-type-with-two-distinct-points-gives-DNE {0} pt fe ℕ record { pr₁ = record { pr₁ = zero ; pr₂ = succ zero } ; pr₂ = zero-not-positive zero } ℕ-is-discrete x
 
 -- @generated II
 abbrev pub II {𝓥 𝓤} : (pt : propositional-truncations-exist₁ {𝓥}) → (dne : DNE {𝓥}) → (X : ◌̇ {𝓤}) → (-♯- : X → X → ◌̇ {𝓥}) → (♯_is_apartness : package.VibeTopology.Apartness.Definition.Apartness.is-apartness {𝓤, 𝓥} pt {X = X} -♯-) → (♯_is_tight : is-tight {𝓤, 𝓥} {X = X} -♯-) → (x : X) → (y : X) → (x' : ◌≠◌ {𝓤} {X = X} x y) → -♯- x y
@@ -336,7 +336,7 @@ EM-gives-tight-apartness-is-≠ pt dne X r x y = III {𝓥, 𝓤} pt dne X (r).p
 
 -- @generated WEM-gives-non-trivial-apartness-on-universe
 abbrev pub WEM-gives-non-trivial-apartness-on-universe {𝓤} : (pt : propositional-truncations-exist₁ {𝓤 + 1}) → (x : funext {𝓤 + 1, 0}) → (x' : typal-WEM {𝓤 + 1}) → Nontrivial-Apartness {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) pt
-WEM-gives-non-trivial-apartness-on-universe pt fe = WEM-gives-that-type-with-two-distinct-points-has-nontrivial-apartness {𝓤 + 1} pt fe (◌̇ {𝓤}) (universe-has-two-distinct-points {𝓤})
+WEM-gives-non-trivial-apartness-on-universe pt fe x = WEM-gives-that-type-with-two-distinct-points-has-nontrivial-apartness {𝓤 + 1} pt fe (◌̇ {𝓤}) (universe-has-two-distinct-points {𝓤}) x
 
 -- @generated ≠-is-tight-on-discrete-type
 abbrev pub ≠-is-tight-on-discrete-type {𝓤} : (X : ◌̇ {𝓤}) → (x : is-discrete {𝓤} X) → is-tight {𝓤, 𝓤} {X = X} (◌≠◌ {𝓤} {X = X})

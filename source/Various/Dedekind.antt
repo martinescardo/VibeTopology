@@ -115,7 +115,7 @@ being-upper-open-is-prop pt fe ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_�
 
 -- @generated is-inhabited
 abbrev pub is-inhabited {𝓤 𝓤₁ 𝓥} : (ℚ : ◌̇ {𝓤}) → (-<_ℚ_ℚ- : ℚ → ℚ → ◌̇ {𝓤}) → (<_ℚ_ℚ_is_prop_valued : (p : ℚ) → (q : ℚ) → is-prop {𝓤} (-<_ℚ_ℚ- p q)) → (<_ℚ_ℚ_irrefl : (q : ℚ) → ¬◌ {𝓤} (-<_ℚ_ℚ- q q)) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (x : UF⋅Powerset-MultiUniverse.𝓟 {𝓥, 𝓤₁} X) → ◌̇ {𝓤₁ ⊔ 𝓥}
-is-inhabited ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_ℚ_irrefl pt = inhabited-subsets.is-inhabited {𝓤₁, 𝓥} pt
+is-inhabited ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_ℚ_irrefl pt X x = inhabited-subsets.is-inhabited {𝓤₁, 𝓥} pt X x
 
 -- @generated being-lower-is-prop
 abbrev pub being-lower-is-prop {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (ℚ : ◌̇ {𝓤}) → (-<_ℚ_ℚ- : ℚ → ℚ → ◌̇ {𝓤}) → (<_ℚ_ℚ_is_prop_valued : (p : ℚ) → (q : ℚ) → is-prop {𝓤} (-<_ℚ_ℚ- p q)) → (<_ℚ_ℚ_irrefl : (q : ℚ) → ¬◌ {𝓤} (-<_ℚ_ℚ- q q)) → (L : 𝓟 {𝓤} ℚ) → is-prop {𝓤} (is-lower {𝓤} ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_ℚ_irrefl L)
@@ -316,9 +316,9 @@ abbrev pub ℝᵁ-to-𝓟ℚ-is-embedding {𝓤} : (pt : propositional-truncatio
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓤₁ 𝓥} : (ℚ : ◌̇ {𝓤}) → (-<_ℚ_ℚ- : ℚ → ℚ → ◌̇ {𝓤}) → (<_ℚ_ℚ_is_prop_valued : (p : ℚ) → (q : ℚ) → is-prop {𝓤} (-<_ℚ_ℚ- p q)) → (<_ℚ_ℚ_irrefl : (q : ℚ) → ¬◌ {𝓤} (-<_ℚ_ℚ- q q)) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-Exists ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_ℚ_irrefl pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+Exists ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_ℚ_irrefl pt X Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X Y
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓤₁ 𝓥} : (ℚ : ◌̇ {𝓤}) → (-<_ℚ_ℚ- : ℚ → ℚ → ◌̇ {𝓤}) → (<_ℚ_ℚ_is_prop_valued : (p : ℚ) → (q : ℚ) → is-prop {𝓤} (-<_ℚ_ℚ- p q)) → (<_ℚ_ℚ_irrefl : (q : ℚ) → ¬◌ {𝓤} (-<_ℚ_ℚ- q q)) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (x : ◌̇ {𝓤₁}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌∨'◌ ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_ℚ_irrefl pt = PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt
+◌∨'◌ ℚ -<_ℚ_ℚ- <_ℚ_ℚ_is_prop_valued <_ℚ_ℚ_irrefl pt x x' = PropositionalTruncation.◌∨'◌ {𝓤₁, 𝓥} pt x x'
 

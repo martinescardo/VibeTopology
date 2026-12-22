@@ -29,7 +29,7 @@ WSAC' pt = (X : ◌̇ {𝓤}) → (pt).∥◌∥ (split-support-and-collapsibili
 
 -- @generated has-split-support
 abbrev pub has-split-support {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-has-split-support pt = split-support-and-collapsibility.has-split-support {𝓤} pt
+has-split-support pt x = split-support-and-collapsibility.has-split-support {𝓤} pt x
 
 -- @generated III'
 abbrev pub III' {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {0, 𝓤}) → (fe₂ : FunExt {𝓤, 0}) → (fe₃ : FunExt {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (wsac' : WSAC' {𝓤} pt) → (P' : ◌̇ {𝓤}) → (Y' : P' → ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P') → (Y_doubletons : (p : P') → finiteness.◌has-cardinality◌ {𝓤} pt (Y' p) (succ (succ zero))) → (h : has-split-support {𝓤} pt (◌≃◌ {𝓤, 0} (Π {𝓤, 𝓤} {X = P'} Y') 𝟚)) → (p : P') → (x : ◌≃◌ {𝓤, 0} (Y' p) (Fin (succ (succ zero)))) → ◌≃◌ {𝓤, 0} (Y' p) 𝟚
@@ -81,7 +81,7 @@ I fe₀ fe₁ fe₂ pt wsac X p e' = let r = exponentiation-and-factorial.!const
 
 -- @generated ◌has-cardinality◌
 abbrev pub ◌has-cardinality◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → (x' : ℕ) → ◌̇ {𝓤}
-◌has-cardinality◌ pt = finiteness.◌has-cardinality◌ {𝓤} pt
+◌has-cardinality◌ pt x x' = finiteness.◌has-cardinality◌ {𝓤} pt x x'
 
 -- @generated Y-doubletons
 abbrev pub Y-doubletons {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {0, 𝓤}) → (fe₂ : FunExt {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (wsac : WSAC {𝓤, 𝓤} pt₀ pt₀) → (X : ◌̇ {𝓤}) → (p : P {𝓤} pt₀ wsac X) → ◌has-cardinality◌ {𝓤} pt₀ (Y {𝓤} pt₀ wsac X p) (succ (succ zero))

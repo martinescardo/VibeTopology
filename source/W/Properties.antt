@@ -212,7 +212,7 @@ I₁ X A fe w = NatΣ-equiv-gives-fiberwise-equiv {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥,
 
 -- @generated idtoidʷ-is-equiv
 abbrev pub idtoidʷ-is-equiv {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (fe : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (w : 𝕎 {𝓤, 𝓥} X A) → (t : 𝕎 {𝓤, 𝓥} X A) → is-equiv {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = ◌＝◌ {𝓤 ⊔ 𝓥} {X = W {𝓤, 𝓥} X A} w t} {Y = ◌＝ʷ◌ {𝓤, 𝓥} X A w t} (idtoidʷ {𝓤, 𝓥} X A w t)
-idtoidʷ-is-equiv X A fe w = I₁ {𝓤, 𝓥} X A fe w
+idtoidʷ-is-equiv X A fe w t = I₁ {𝓤, 𝓥} X A fe w t
 
 -- @generated idtoidʷ-≃
 abbrev pub idtoidʷ-≃ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (fe : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (w : 𝕎 {𝓤, 𝓥} X A) → (t : 𝕎 {𝓤, 𝓥} X A) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤 ⊔ 𝓥} {X = W {𝓤, 𝓥} X A} w t) (◌＝ʷ◌ {𝓤, 𝓥} X A w t)

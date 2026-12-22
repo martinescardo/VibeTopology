@@ -23,7 +23,7 @@ use VibeTopology.Various.LawvereFPT.retract-version
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x' : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x' = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x'
 
 -- @generated g
 abbrev pub g {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓥}} → (φ : A → A → X) → (s : is-surjection {𝓤, 𝓤 ⊔ 𝓥} pt {X = A} {Y = A → X} φ) → (f : X → X) → (x' : A) → X
@@ -31,7 +31,7 @@ g pt {A = A} {X = X} φ s f a = f (φ a a)
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated e
 abbrev pub e {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓥}} → (φ : A → A → X) → (s : is-surjection {𝓤, 𝓤 ⊔ 𝓥} pt {X = A} {Y = A → X} φ) → (f : X → X) → Exists {𝓤, 𝓤 ⊔ 𝓥} pt A (λ a. ◌＝◌ {𝓤 ⊔ 𝓥} {X = A → X} (φ a) (g {𝓤, 𝓥} pt {A = A} {X = X} φ s f))

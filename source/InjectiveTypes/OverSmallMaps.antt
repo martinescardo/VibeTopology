@@ -66,7 +66,7 @@ ainjective-type x = InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, �
 
 -- @generated ainjectivity-over-small-maps
 abbrev pub ainjectivity-over-small-maps {𝓤 𝓥 𝓦 𝓣₀ 𝓣₂ 𝓣₁} : (D : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓣₀ ⊔ 𝓣₁, 𝓣₂} D) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (x'' : ◌is◌small-map {𝓤, 𝓥, 𝓣₀} {X = X} {Y = Y} j) → (f : X → D) → Sigma {𝓥 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (Y → D) (λ f'. ◌∼◌ {𝓤, 𝓦} X (λ x'''. D) (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'''. D} f' j) f)
-ainjectivity-over-small-maps D D_ainj {X = X} {Y = Y} = aflabbiness-gives-injectivity-over-small-maps {𝓦, 𝓣₀, 𝓤, 𝓥} D (aflabbiness-resizing₁ {𝓦, 𝓣₀, 𝓣₁} D (ainjective-types-are-aflabby {𝓦, 𝓣₀ ⊔ 𝓣₁, 𝓣₂} D D_ainj)) {X = X} {Y = Y}
+ainjectivity-over-small-maps D D_ainj {X = X} {Y = Y} j x x' f = aflabbiness-gives-injectivity-over-small-maps {𝓦, 𝓣₀, 𝓤, 𝓥} D (aflabbiness-resizing₁ {𝓦, 𝓣₀, 𝓣₁} D (ainjective-types-are-aflabby {𝓦, 𝓣₀ ⊔ 𝓣₁, 𝓣₂} D D_ainj)) {X = X} {Y = Y} j x x' f
 
 -- @generated a
 abbrev pub a {𝓤 𝓥 𝓦 𝓣 𝓣'} : (D : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j : D → Y) → (e' : is-embedding {𝓤, 𝓥} {X = D} {Y = Y} j) → (s : ◌is◌small-map {𝓤, 𝓥, 𝓣} {X = D} {Y = Y} j) → (i : ainjective-type {𝓤, 𝓣 ⊔ 𝓣', 𝓦} D) → Sigma {𝓤 ⊔ 𝓥, 𝓤} (Y → D) (λ f'. ◌∼◌ {𝓤, 𝓤} D (λ x. D) (◌∘◌ {𝓤, 𝓥, 𝓤} {X = D} {Y = Y} {Z = λ x. D} f' j) (id {𝓤} {X = D}))

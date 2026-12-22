@@ -12,7 +12,7 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated is-order-limit-point
 abbrev pub is-order-limit-point {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌̇ {𝓤}
-is-order-limit-point = Ordinals⋅LimitPoints.is-order-limit-point
+is-order-limit-point α x = Ordinals⋅LimitPoints.is-order-limit-point {𝓤} α x
 
 -- @generated example-of-topological-limit-point-which-is-not-order-limit
 abbrev pub example-of-topological-limit-point-which-is-not-order-limit : (ua : Univalence {0}) → Sigma {1, 0} (Ordinal {0}) (λ α. Sigma {0, 0} ((underlying-type-of-ordinal {0}).⟨◌⟩ α) (λ x. ◌×'◌ {0, 0} (is-limit-point {0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} x) (¬◌ {0} (Ordinals⋅LimitPoints.is-order-limit-point {0} α x))))
@@ -20,5 +20,5 @@ example-of-topological-limit-point-which-is-not-order-limit ua = Ordinals⋅Limi
 
 -- @generated is-successor-of
 abbrev pub is-successor-of {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌̇ {𝓤}
-is-successor-of = Ordinals⋅LimitPoints.is-successor-of
+is-successor-of α x x' = Ordinals⋅LimitPoints.is-successor-of {𝓤} α x x'
 

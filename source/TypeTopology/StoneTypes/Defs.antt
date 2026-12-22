@@ -139,7 +139,7 @@ clopen-extension-ext-𝟏 fe {X = X} {Y = Y} A σ = dfunext {𝓤, 0} fe X (λ x
 
 -- @generated ext
 abbrev pub ext {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Clopen {𝓤} X) → (j : Y → X) → (σ : (x' : X) → ◌∈◌ {𝓤} {X = X} x' A → Y) → (jσ : (x' : X) → (d : ◌∈◌ {𝓤} {X = X} x' A) → ◌＝◌ {𝓤} {X = X} (j (σ x' d)) x') → (ζ : is-pre-stone-type {𝓥} Y) → (𝓕 : Clopen {𝓤} (Clopen {𝓤} X)) → (i : is-ultrafilter {𝓤} X 𝓕) → (e : ◌∈◌ {𝓤} {X = X → 𝟚} A 𝓕) → (x' : Clopen {𝓥} Y) → Clopen {𝓤} X
-ext {X = X} {Y = Y} A j σ jσ ζ 𝓕 i e = clopen-extension-ext {𝓤, 𝓥} {X = X} {Y = Y} A σ
+ext {X = X} {Y = Y} A j σ jσ ζ 𝓕 i e x' = clopen-extension-ext {𝓤, 𝓥} {X = X} {Y = Y} A σ x'
 
 -- @generated I₉
 abbrev pub I₉ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Clopen {𝓤} X) → (j : Y → X) → (σ : (x' : X) → ◌∈◌ {𝓤} {X = X} x' A → Y) → (jσ : (x' : X) → (d : ◌∈◌ {𝓤} {X = X} x' A) → ◌＝◌ {𝓤} {X = X} (j (σ x' d)) x') → (ζ : is-pre-stone-type {𝓥} Y) → (𝓕 : Clopen {𝓤} (Clopen {𝓤} X)) → (i : is-ultrafilter {𝓤} X 𝓕) → (e : ◌∈◌ {𝓤} {X = X → 𝟚} A 𝓕) → ◌∈◌ {𝓤} {X = X → 𝟚} (ext {𝓤, 𝓥} {X = X} {Y = Y} A j σ jσ ζ 𝓕 i e (𝟏 {𝓥} Y)) 𝓕
@@ -209,7 +209,7 @@ clopen-extension-I₅ {X = X} {Y = Y} A σ C x' (inr x'') s = zero-is-one-elim {
 
 -- @generated clopen-extension-ext-gives-∈
 abbrev pub clopen-extension-ext-gives-∈ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Clopen {𝓤} X) → (σ : (x' : X) → ◌∈◌ {𝓤} {X = X} x' A → Y) → (C : Clopen {𝓥} Y) → (x' : X) → (x'' : ◌∈◌ {𝓤} {X = X} x' (clopen-extension-ext {𝓤, 𝓥} {X = X} {Y = Y} A σ C)) → ◌∈◌ {𝓤} {X = X} x' A
-clopen-extension-ext-gives-∈ {X = X} {Y = Y} A σ C x' = clopen-extension-I₅ {𝓤, 𝓥} {X = X} {Y = Y} A σ C x' (𝟚-is-discrete (A x') ₁)
+clopen-extension-ext-gives-∈ {X = X} {Y = Y} A σ C x' x'' = clopen-extension-I₅ {𝓤, 𝓥} {X = X} {Y = Y} A σ C x' (𝟚-is-discrete (A x') ₁) x''
 
 -- @generated clopen-extension-I₄
 abbrev pub clopen-extension-I₄ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Clopen {𝓤} X) → (σ : (x' : X) → ◌∈◌ {𝓤} {X = X} x' A → Y) → (C : Clopen {𝓥} Y) → (x' : X) → (d : ◌∈◌ {𝓤} {X = X} x' A) → (c : is-decidable {0} (◌∈◌ {𝓤} {X = X} x' A)) → ◌＝◌ {0} {X = 𝟚} (clopen-extension-ext' {𝓤, 𝓥} {X = X} {Y = Y} A σ C x' c) (◌ϵ◌ {𝓥} {X = Y} (σ x' d) C)
@@ -371,7 +371,7 @@ pre-stone-criterion fe₀ fe₁ X τ ψ = vv-equivs-are-equivs {𝓤, 𝓤} {X =
 
 -- @generated is-Π-compact
 abbrev pub is-Π-compact {𝓤} : (x' : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-Π-compact = TypeTopology⋅WeaklyCompactTypes.is-Π-compact
+is-Π-compact x' = TypeTopology⋅WeaklyCompactTypes.is-Π-compact {𝓤} x'
 
 -- @generated IV₂
 abbrev pub IV₂ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (𝓕 : Clopen {𝓤} (Clopen {𝓤} (𝟙 {𝓤}))) → (i : is-ultrafilter {𝓤} (𝟙 {𝓤}) 𝓕) → (A : Clopen {𝓤} (𝟙 {𝓤})) → (x' : ◌∈◌ {𝓤} {X = 𝟙 {𝓤}} record {  } A) → ◌＝◌ {0} {X = 𝟚} (◌ϵ◌ {𝓤} {X = 𝟙 {𝓤} → 𝟚} A 𝓕) (◌ϵ◌ {𝓤} {X = 𝟙 {𝓤}} record {  } A)

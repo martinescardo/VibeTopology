@@ -15,39 +15,39 @@ pub mod ordinal-of-set-theoretic-ordinals
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤 𝓤₁} : (α : Ordinal {𝓤₁}) → (x : (underlying-type-of-ordinal {𝓤₁}).⟨◌⟩ α) → Ordinal {𝓤₁}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤₁} α x
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X Y
 
 -- @generated cumulative-hierarchy-exists-◌∈◌
 abbrev pub cumulative-hierarchy-exists-◌∈◌ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤₁ + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ + 1, 𝓤₁ + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤₁ + 2, 𝓤₁ + 2} pt₁) → (ua : Univalence {𝓤₁ + 1}) → (r₀ : cumulative-hierarchy-exists₀ {𝓤₁} pt₀) → (r₁ : cumulative-hierarchy-exists₁ {𝓤₁, 𝓤₁ + 2} pt₀ pt₁ r₀) → (x : (r₀).𝕍) → (x' : (r₀).𝕍) → ◌̇ {𝓤₁ + 1}
-cumulative-hierarchy-exists-◌∈◌ pt₀ pt₁ pt₂ pt₃ ua r₀ r₁ = cumulative-hierarchy-exists.◌∈◌ {𝓤₁} pt₀ pt₁ pt₂ pt₃ (Univalence-gives-Fun-Ext {𝓤₁ + 1, 𝓤₁ + 1} ua ua) (Univalence-gives-Prop-Ext {𝓤₁ + 1} ua) r₀ r₁
+cumulative-hierarchy-exists-◌∈◌ pt₀ pt₁ pt₂ pt₃ ua r₀ r₁ x x' = cumulative-hierarchy-exists.◌∈◌ {𝓤₁} pt₀ pt₁ pt₂ pt₃ (Univalence-gives-Fun-Ext {𝓤₁ + 1, 𝓤₁ + 1} ua ua) (Univalence-gives-Prop-Ext {𝓤₁ + 1} ua) r₀ r₁ x x'
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤 𝓤₁} : (x : Ordinal {𝓤₁}) → (x' : Ordinal {𝓤₁}) → ◌̇ {𝓤₁ + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤₁} x x'
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓤₁ 𝓥} : (x : Ordinal {𝓤₁}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤₁, 𝓥} x x'
 
 -- @generated cumulative-hierarchy-exists-◌⊆◌
 abbrev pub cumulative-hierarchy-exists-◌⊆◌ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤₁ + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤₁ + 1, 𝓤₁ + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤₁ + 2, 𝓤₁ + 2} pt₁) → (ua : Univalence {𝓤₁ + 1}) → (r₀ : cumulative-hierarchy-exists₀ {𝓤₁} pt₀) → (r₁ : cumulative-hierarchy-exists₁ {𝓤₁, 𝓤₁ + 2} pt₀ pt₁ r₀) → (x : (r₀).𝕍) → (x' : (r₀).𝕍) → ◌̇ {𝓤₁ + 1}
-cumulative-hierarchy-exists-◌⊆◌ pt₀ pt₁ pt₂ pt₃ ua r₀ r₁ = cumulative-hierarchy-exists.◌⊆◌ {𝓤₁} pt₀ pt₁ pt₂ pt₃ (Univalence-gives-Fun-Ext {𝓤₁ + 1, 𝓤₁ + 1} ua ua) (Univalence-gives-Prop-Ext {𝓤₁ + 1} ua) r₀ r₁
+cumulative-hierarchy-exists-◌⊆◌ pt₀ pt₁ pt₂ pt₃ ua r₀ r₁ x x' = cumulative-hierarchy-exists.◌⊆◌ {𝓤₁} pt₀ pt₁ pt₂ pt₃ (Univalence-gives-Fun-Ext {𝓤₁ + 1, 𝓤₁ + 1} ua ua) (Univalence-gives-Prop-Ext {𝓤₁ + 1} ua) r₀ r₁ x x'
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated ◌≈◌
 abbrev pub ◌≈◌ {𝓤 𝓤₁ 𝓥 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓣}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → {X : ◌̇ {𝓣}} → (x : A → X) → (x' : B → X) → ◌̇ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓣}
-◌≈◌ pt₀ pt₁ = UF⋅CumulativeHierarchy.◌≈◌ {𝓤₁, 𝓥, 𝓣} pt₀ pt₁
+◌≈◌ pt₀ pt₁ {A = A} {B = B} {X = X} x x' = UF⋅CumulativeHierarchy.◌≈◌ {𝓤₁, 𝓥, 𝓣} pt₀ pt₁ {A = A} {B = B} {X = X} x x'
 
 -- @generated ◌≲◌
 abbrev pub ◌≲◌ {𝓤 𝓤₁ 𝓥 𝓣} : (pt : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → {X : ◌̇ {𝓣}} → (x : A → X) → (x' : B → X) → ◌̇ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓣}
-◌≲◌ pt = UF⋅CumulativeHierarchy.◌≲◌ {𝓤₁, 𝓥, 𝓣} pt
+◌≲◌ pt {A = A} {B = B} {X = X} x x' = UF⋅CumulativeHierarchy.◌≲◌ {𝓤₁, 𝓥, 𝓣} pt {A = A} {B = B} {X = X} x x'
 
 -- @generated OO
 abbrev pub OO {𝓤 𝓤₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ + 1}) → Ordinal {𝓤₁ + 1}

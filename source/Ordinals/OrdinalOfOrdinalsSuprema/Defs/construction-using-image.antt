@@ -38,11 +38,11 @@ abbrev pub ψ {𝓤} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (�
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓤₁ 𝓥} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-Exists {I = I} α pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+Exists {I = I} α pt X Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X Y
 
 -- @generated ◌∈image◌
 abbrev pub ◌∈image◌ {𝓤 𝓤₁ 𝓥} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : Y) → (x' : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌∈image◌ {I = I} α pt = UF⋅ImageAndSurjection.◌∈image◌ {𝓤₁, 𝓥} pt
+◌∈image◌ {I = I} α pt {X = X} {Y = Y} x x' = UF⋅ImageAndSurjection.◌∈image◌ {𝓤₁, 𝓥} pt {X = X} {Y = Y} x x'
 
 -- @generated ϕ
 abbrev pub ϕ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌∈image◌ {𝓤, 𝓤, 𝓤 + 1} {I = I} α pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))} {Y = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} β (σ {𝓤} {I = I} α)) (Exists {𝓤, 𝓤, 𝓤 + 1} {I = I} α pt₀ I (λ i. Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊲◌ {𝓤} β (α i)))
@@ -50,7 +50,7 @@ abbrev pub ϕ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) �
 
 -- @generated image
 abbrev pub image {𝓤 𝓤₁ 𝓥} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-image {I = I} α pt = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt
+image {I = I} α pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated image-σ-≃
 abbrev pub image-σ-≃ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (image {𝓤, 𝓤, 𝓤 + 1} {I = I} α pt₀ {X = Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))} {Y = Ordinal {𝓤}} (σ {𝓤} {I = I} α)) (Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ β. Exists {𝓤, 𝓤, 𝓤 + 1} {I = I} α pt₀ I (λ i. Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊲◌ {𝓤} β (α i))))
@@ -322,7 +322,7 @@ h₂ ua₀ ua₁ pt₀ pt₁ {I = I} α β s r = record { pr₁ = (r).pr₁ ; pr
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤 𝓤₁} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-∥◌∥ {I = I} α pt = (pt).∥◌∥
+∥◌∥ {I = I} α pt x = (pt).∥◌∥ x
 
 -- @generated α⁺-is-upper-bound-surjectivity
 abbrev pub α⁺-is-upper-bound-surjectivity {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (y : α⁺ {𝓤} pt₀ {I = I} α) → ∥◌∥ {𝓤, 𝓤 + 1} {I = I} α pt₀ (Sigma {𝓤, 𝓤 + 1} I (λ i. Sigma {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i)) (λ x. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Ordinal {𝓤}} (λ β. PropositionalTruncation.Exists {𝓤, 𝓤 + 1} pt₀ I (λ i'. ◌⊲◌ {𝓤} β (α i')))} ((α⁺-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} α i).pr₁ x) y)))

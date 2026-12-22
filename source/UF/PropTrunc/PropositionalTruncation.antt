@@ -23,7 +23,7 @@ from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop
 
 -- @generated ∥∥-functor
 abbrev pub ∥∥-functor {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : (pt₀).∥◌∥ X) → (pt₁).∥◌∥ Y
-∥∥-functor pt₀ pt₁ pt₂ {X = X} {Y = Y} f' = (pt₂).∥∥-rec X ((pt₁).∥◌∥ Y) ((pt₁).∥∥-is-prop Y) (λ x. (pt₁).∣◌∣ Y (f' x))
+∥∥-functor pt₀ pt₁ pt₂ {X = X} {Y = Y} f' x = (pt₂).∥∥-rec X ((pt₁).∥◌∥ Y) ((pt₁).∥∥-is-prop Y) (λ x'. (pt₁).∣◌∣ Y (f' x')) x
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -47,7 +47,7 @@ abbrev pub ∥∥-rec₂ {𝓦 𝓤 𝓥} : (pt₀ : propositional-truncations-e
 
 -- @generated exit-∥∥
 abbrev pub exit-∥∥ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {P : ◌̇ {𝓤}} → (x : is-prop {𝓤} P) → (x' : (pt₀).∥◌∥ P) → P
-exit-∥∥ pt₀ pt₁ {P = P} i = (pt₁).∥∥-rec P P i (λ x. x)
+exit-∥∥ pt₀ pt₁ {P = P} i x = (pt₁).∥∥-rec P P i (λ x'. x') x
 
 -- @generated g
 abbrev pub g {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : ◌×'◌ {𝓤, 𝓤} (is-prop {𝓤} X) ((pt₀).∥◌∥ X)) → is-singleton {𝓤} X
@@ -99,7 +99,7 @@ abbrev pub φ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤}) →
 
 -- @generated φ'
 abbrev pub φ' {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : (pt₀).∥◌∥ X → ◌̇ {𝓥}) → (i : (s : (pt₀).∥◌∥ X) → is-prop {𝓥} (P s)) → (f' : (x : X) → P ((pt₀).∣◌∣ X x)) → (s : (pt₀).∥◌∥ X) → (x : (pt₀).∥◌∥ X) → P s
-φ' pt₀ pt₁ {X = X} P i f' s = (pt₁).∥∥-rec X (P s) (i s) (φ {𝓤, 𝓥} pt₀ {X = X} P i f' s)
+φ' pt₀ pt₁ {X = X} P i f' s x = (pt₁).∥∥-rec X (P s) (i s) (φ {𝓤, 𝓥} pt₀ {X = X} P i f' s) x
 
 -- @generated ∥∥-induction
 abbrev pub ∥∥-induction {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : (pt₀).∥◌∥ X → ◌̇ {𝓥}) → (x : (s : (pt₀).∥◌∥ X) → is-prop {𝓥} (P s)) → (x' : (x' : X) → P ((pt₀).∣◌∣ X x')) → (s : (pt₀).∥◌∥ X) → P s
@@ -107,7 +107,7 @@ abbrev pub ∥∥-induction {𝓤 𝓥} : (pt₀ : propositional-truncations-exi
 
 -- @generated Nat∃
 abbrev pub Nat∃ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (x : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → (x' : ∃ {𝓤, 𝓥} pt₀ {X = X} A) → ∃ {𝓤, 𝓦} pt₁ {X = X} B
-Nat∃ pt₀ pt₁ pt₂ X A B ζ = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀ pt₁ pt₂ {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ)
+Nat∃ pt₀ pt₁ pt₂ X A B ζ x = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀ pt₁ pt₂ {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} B} (NatΣ {𝓤, 𝓥, 𝓦} {X = X} {A = A} {B = B} ζ) x
 
 -- @generated ◌>>=◌
 abbrev pub ◌>>=◌ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : (pt₀).∥◌∥ X) → (x' : X → (pt₁).∥◌∥ Y) → (pt₁).∥◌∥ Y
@@ -147,7 +147,7 @@ prop-is-equivalent-to-its-truncation pt₀ pt₁ X i = logically-equivalent-prop
 
 -- @generated remove-truncation-inside-∃
 abbrev pub remove-truncation-inside-∃ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓥, 𝓤 ⊔ 𝓥} pt₁) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (x : Exists {𝓤, 𝓥} pt₀ X (λ x. (pt₁).∥◌∥ (Y x))) → Exists {𝓤, 𝓥} pt₀ X Y
-remove-truncation-inside-∃ pt₀ pt₁ pt₂ pt₃ X Y = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. (pt₁).∥◌∥ (Y x))) (Exists {𝓤, 𝓥} pt₀ X Y) (∃-is-prop {𝓤, 𝓥} pt₀ X Y) (λ patternInTele0. (pt₃).∥∥-rec (Y (patternInTele0).pr₁) (∃ {𝓤, 𝓥} pt₀ {X = X} Y) (∃-is-prop {𝓤, 𝓥} pt₀ X Y) (λ y. (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) record { pr₁ = (patternInTele0).pr₁ ; pr₂ = y }) (patternInTele0).pr₂)
+remove-truncation-inside-∃ pt₀ pt₁ pt₂ pt₃ X Y x = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x'. (pt₁).∥◌∥ (Y x'))) (Exists {𝓤, 𝓥} pt₀ X Y) (∃-is-prop {𝓤, 𝓥} pt₀ X Y) (λ patternInTele0. (pt₃).∥∥-rec (Y (patternInTele0).pr₁) (∃ {𝓤, 𝓥} pt₀ {X = X} Y) (∃-is-prop {𝓤, 𝓥} pt₀ X Y) (λ y. (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) record { pr₁ = (patternInTele0).pr₁ ; pr₂ = y }) (patternInTele0).pr₂) x
 
 -- @generated right-fails-gives-left-holds
 abbrev pub right-fails-gives-left-holds {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤} pt₀) → {P : ◌̇ {𝓤}} → (Q : ◌̇ {𝓥}) → (x : is-prop {𝓤} P) → (x' : ◌∨'◌ {𝓤, 𝓥} pt₀ P Q) → (x'' : ¬◌ {𝓥} Q) → P
@@ -167,15 +167,15 @@ abbrev pub ∥∥-functor₃ {𝓤 𝓥 𝓦 𝓣} : (pt₀ : propositional-trun
 
 -- @generated ∨-elim
 abbrev pub ∨-elim {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} pt₀) → {P : ◌̇ {𝓤}} → {Q : ◌̇ {𝓥}} → {R : ◌̇ {𝓦}} → (x : is-prop {𝓦} R) → (x' : P → R) → (x'' : Q → R) → (x''' : ◌∨'◌ {𝓤, 𝓥} pt₀ P Q) → R
-∨-elim pt₀ pt₁ {P = P} {Q = Q} {R = R} i f' g' = (pt₁).∥∥-rec (◌+◌ {𝓤, 𝓥} P Q) R i (cases {𝓤, 𝓥, 𝓦} {X = P} {Y = Q} {A = R} f' g')
+∨-elim pt₀ pt₁ {P = P} {Q = Q} {R = R} i f' g' x = (pt₁).∥∥-rec (◌+◌ {𝓤, 𝓥} P Q) R i (cases {𝓤, 𝓥, 𝓦} {X = P} {Y = Q} {A = R} f' g') x
 
 -- @generated ∨-flip
 abbrev pub ∨-flip {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (P : ◌̇ {𝓤}) → (Q : ◌̇ {𝓥}) → (x : ◌∨'◌ {𝓤, 𝓥} pt₀ P Q) → ◌∨'◌ {𝓥, 𝓤} pt₀ Q P
-∨-flip pt₀ pt₁ P Q = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ pt₀ pt₁ {X = ◌+◌ {𝓤, 𝓥} P Q} {Y = ◌+◌ {𝓥, 𝓤} Q P} (cases {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = P} {Y = Q} {A = ◌+◌ {𝓥, 𝓤} Q P} inr inl)
+∨-flip pt₀ pt₁ P Q x = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ pt₀ pt₁ {X = ◌+◌ {𝓤, 𝓥} P Q} {Y = ◌+◌ {𝓥, 𝓤} Q P} (cases {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = P} {Y = Q} {A = ◌+◌ {𝓥, 𝓤} Q P} inr inl) x
 
 -- @generated ∨-functor
 abbrev pub ∨-functor {𝓤 𝓥 𝓦 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓦 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} pt₀) → {P : ◌̇ {𝓤}} → {Q : ◌̇ {𝓥}} → {R : ◌̇ {𝓦}} → {S : ◌̇ {𝓣}} → (x : P → R) → (x' : Q → S) → (x'' : ◌∨'◌ {𝓤, 𝓥} pt₀ P Q) → ◌∨'◌ {𝓦, 𝓣} pt₁ R S
-∨-functor pt₀ pt₁ pt₂ {P = P} {Q = Q} {R = R} {S = S} f' g' = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} pt₀ pt₁ pt₂ {X = ◌+◌ {𝓤, 𝓥} P Q} {Y = ◌+◌ {𝓦, 𝓣} R S} (+functor {𝓤, 𝓥, 𝓦, 𝓣} {X = P} {Y = Q} {A = R} {B = S} f' g')
+∨-functor pt₀ pt₁ pt₂ {P = P} {Q = Q} {R = R} {S = S} f' g' x = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} pt₀ pt₁ pt₂ {X = ◌+◌ {𝓤, 𝓥} P Q} {Y = ◌+◌ {𝓦, 𝓣} R S} (+functor {𝓤, 𝓥, 𝓦, 𝓣} {X = P} {Y = Q} {A = R} {B = S} f' g') x
 
 -- @generated ∣◌∣
 abbrev pub ∣◌∣ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (pt).∥◌∥ X
@@ -183,11 +183,11 @@ abbrev pub ∣◌∣ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) �
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated ∥∥-is-prop
 abbrev pub ∥∥-is-prop {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} ((pt).∥◌∥ X)
-∥∥-is-prop pt = (pt).∥∥-is-prop
+∥∥-is-prop pt X = (pt).∥∥-is-prop X
 
 -- @generated ∥∥-rec
 abbrev pub ∥∥-rec {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓥}} → (x : is-prop {𝓥} P) → (x' : X → P) → (x'' : (pt₀).∥◌∥ X) → P

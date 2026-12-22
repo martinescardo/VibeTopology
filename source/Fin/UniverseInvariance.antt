@@ -43,7 +43,7 @@ p pt₀ ua₀ pt₁ pt₂ pt₃ pt₄ pt₅ ua₁ X n s = let r' = inverse {1, �
 
 -- @generated is-finite
 abbrev pub is-finite {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-finite pt = finiteness.is-finite {𝓤} pt
+is-finite pt x = finiteness.is-finite {𝓤} pt x
 
 -- @generated finite-types-are-lifts
 abbrev pub finite-types-are-lifts {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (ua₀ : Univalence {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₂) → (ua₁ : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (x : is-finite {𝓤} pt₁ X) → Sigma {1, 𝓤 + 1} (◌̇ {0}) (λ X₀'. ◌＝◌ {𝓤 + 1} {X = Type (0 ⊔ 𝓤)} (Lift {0, 𝓤} X₀') X)

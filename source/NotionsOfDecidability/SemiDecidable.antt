@@ -75,7 +75,7 @@ prop-if-semidecidability-structure pt X σ'' = equiv-to-prop {0, 𝓤} (Proposit
 
 -- @generated prop-if-semidecidable
 abbrev pub prop-if-semidecidable {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (fe : Fun-Ext {𝓤, 𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (X : ◌̇ {𝓤}) → (x : is-semidecidable {𝓤} pt₀ pt₁ X) → is-prop {𝓤} X
-prop-if-semidecidable pt₀ fe pt₁ pt₂ X = (pt₂).∥∥-rec (semidecidability-structure {𝓤} pt₀ X) (is-prop {𝓤} X) (being-prop-is-prop {𝓤} X fe) (prop-if-semidecidability-structure {𝓤} pt₀ X)
+prop-if-semidecidable pt₀ fe pt₁ pt₂ X x = (pt₂).∥∥-rec (semidecidability-structure {𝓤} pt₀ X) (is-prop {𝓤} X) (being-prop-is-prop {𝓤} X fe) (prop-if-semidecidability-structure {𝓤} pt₀ X) x
 
 -- @generated Semidecidable-Closed-Under-Σ
 abbrev pub Semidecidable-Closed-Under-Σ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₃ : propositional-truncations-exist₁ {𝓥}) → ◌̇ {(𝓤 ⊔ 𝓥) + 1}
@@ -115,7 +115,7 @@ j₂ pt₀ fe pt₁ pt₂ h' X i σ'' n' = prop-if-semidecidable {𝓤₁} pt₀
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y' : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} Y' = PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} Y'
 
 -- @generated key-construction
 abbrev pub key-construction {𝓤 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (x : ∃ {𝓤, 𝓦} pt {X = X} A → MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) → (x' : X) → (x'' : X) → ◌̇ {𝓤 ⊔ 𝓦}
@@ -127,7 +127,7 @@ abbrev pub γ₉ {𝓤 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {�
 
 -- @generated β₃
 abbrev pub β₃ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (Y' : X → ◌̇ {𝓥}) → (A : X → ◌̇ {𝓦}) → (i : (x : X) → is-prop {𝓥} (Y' x)) → (f''' : ◌≃◌ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (∃ {𝓤, 𝓦} pt₀ {X = X} A) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y')) → (x : X) → (x' : ∃ {𝓤, 𝓤 ⊔ 𝓦} pt₀ {X = X} (key-construction {𝓤, 𝓥, 𝓦} pt₀ {X = X} {Y = Y'} A (⌜◌⌝ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = ∃ {𝓤, 𝓦} pt₀ {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y'} f''') x)) → Y' x
-β₃ pt₀ pt₁ {X = X} Y' A i f''' x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓦} {X = X} (key-construction {𝓤, 𝓥, 𝓦} pt₀ {X = X} {Y = Y'} A (⌜◌⌝ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = ∃ {𝓤, 𝓦} pt₀ {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y'} f''') x)) (Y' x) (i x) (γ₉ {𝓤, 𝓥, 𝓦} pt₀ {X = X} Y' A i f''' x)
+β₃ pt₀ pt₁ {X = X} Y' A i f''' x x' = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓦} {X = X} (key-construction {𝓤, 𝓥, 𝓦} pt₀ {X = X} {Y = Y'} A (⌜◌⌝ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = ∃ {𝓤, 𝓦} pt₀ {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y'} f''') x)) (Y' x) (i x) (γ₉ {𝓤, 𝓥, 𝓦} pt₀ {X = X} Y' A i f''' x) x'
 
 -- @generated II₃
 abbrev pub II₃ {𝓤 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (A : X → ◌̇ {𝓦}) → (i : (x : X) → is-prop {𝓥} (Y x)) → (f''' : ◌≃◌ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} (∃ {𝓤, 𝓦} pt {X = X} A) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y)) → (x : X) → (y : Y x) → (x' : X) → (a : A x') → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} (◌∘◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} {Y = ∃ {𝓤, 𝓦} pt {X = X} A} {Z = λ v'. MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} (⌜◌⌝ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = ∃ {𝓤, 𝓦} pt {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} f''') (⌜◌⌝⁻¹ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} {X = ∃ {𝓤, 𝓦} pt {X = X} A} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} f''') record { pr₁ = x ; pr₂ = y }) (id {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} record { pr₁ = x ; pr₂ = y })
@@ -155,7 +155,7 @@ key-construction-lemma pt₀ pt₁ pt₂ {X = X} Y' A i f''' x = let r' = MLTT�
 
 -- @generated φ₁
 abbrev pub φ₁ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {0}) → (X : ℕ → ◌̇ {𝓤₁}) → (X_is_prop_valued : Pi {0, 𝓤₁} ℕ (λ n'. is-prop {𝓤₁} (X n'))) → (Ψ' : ℕ → 𝟚) → (e' : ◌≃◌ {𝓤₁, 0} (MLTT⋅Sigma-Type.Σ {0, 𝓤₁} {X = ℕ} X) (PropositionalTruncation.Exists {0, 0} pt ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (Ψ' n') ₁))) → (n' : ℕ) → (x : ℕ) → ◌̇ {0}
-φ₁ pt X X_is_prop_valued Ψ' e' n' = key-construction {0, 𝓤₁, 0} pt {X = ℕ} {Y = X} (λ m. ◌＝◌ {0} {X = 𝟚} (Ψ' m) ₁) (e').pr₂.pr₁.pr₁ n'
+φ₁ pt X X_is_prop_valued Ψ' e' n' x = key-construction {0, 𝓤₁, 0} pt {X = ℕ} {Y = X} (λ m. ◌＝◌ {0} {X = 𝟚} (Ψ' m) ₁) (e').pr₂.pr₁.pr₁ n' x
 
 -- @generated φ-is-complemented₁
 abbrev pub φ-is-complemented₁ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {0}) → (X : ℕ → ◌̇ {𝓤₁}) → (X_is_prop_valued : Pi {0, 𝓤₁} ℕ (λ n'. is-prop {𝓤₁} (X n'))) → (Ψ' : ℕ → 𝟚) → (e' : ◌≃◌ {𝓤₁, 0} (MLTT⋅Sigma-Type.Σ {0, 𝓤₁} {X = ℕ} X) (PropositionalTruncation.Exists {0, 0} pt ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (Ψ' n') ₁))) → (n' : ℕ) → is-complemented {0, 0} {X = ℕ} (φ₁ {𝓤, 𝓤₁} pt X X_is_prop_valued Ψ' e' n')
@@ -211,7 +211,7 @@ abbrev pub γ₁₁ {𝓤 𝓤₁} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-E
 
 -- @generated semidecidability-structure-Σ
 abbrev pub semidecidability-structure-Σ {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₂ : Fun-Ext {0, 𝓤}) → (fe₃ : Fun-Ext {𝓤, 0}) → (fe₄ : Fun-Ext {𝓤, 𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (X : ℕ → ◌̇ {𝓤}) → (x : Pi {0, 𝓤} ℕ (λ n'. is-prop {𝓤} (X n'))) → (x' : semidecidability-structure {𝓤} pt₀ (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} X)) → Pi {0, 𝓤} ℕ (λ n'. semidecidability-structure {𝓤} pt₀ (X n'))
-semidecidability-structure-Σ fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂ = γ₁₁ {𝓤, 𝓤} fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂
+semidecidability-structure-Σ fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂ X x x' = γ₁₁ {𝓤, 𝓤} fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂ X x x'
 
 -- @generated Subsingleton-Countable-Semidecidable-Choice
 abbrev pub Subsingleton-Countable-Semidecidable-Choice {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
@@ -223,7 +223,7 @@ abbrev pub γ₁₂ {𝓤 𝓤₁} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-E
 
 -- @generated SCSC-if-semidecidable-closed-under-subsingleton-countable-joins
 abbrev pub SCSC-if-semidecidable-closed-under-subsingleton-countable-joins {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₂ : Fun-Ext {0, 𝓤}) → (fe₃ : Fun-Ext {𝓤, 0}) → (fe₄ : Fun-Ext {𝓤, 𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₂) → (x : Semidecidable-Closed-Under-Subsingleton-Countable-Joins {𝓤} pt₀ pt₂) → Subsingleton-Countable-Semidecidable-Choice {𝓤} pt₀ pt₂
-SCSC-if-semidecidable-closed-under-subsingleton-countable-joins fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂ pt₃ pt₄ = γ₁₂ {𝓤, 𝓤} fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂ pt₃ pt₄
+SCSC-if-semidecidable-closed-under-subsingleton-countable-joins fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂ pt₃ pt₄ x = γ₁₂ {𝓤, 𝓤} fe₀ fe₁ pe pt₀ pt₁ fe₂ fe₃ fe₄ pt₂ pt₃ pt₄ x
 
 -- @generated BKS⁺-implies-SCSC
 abbrev pub BKS⁺-implies-SCSC {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₂ : Fun-Ext {0, 𝓤}) → (fe₃ : Fun-Ext {𝓤, 0}) → (fe₄ : Fun-Ext {𝓤, 𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₂) → (x : BKS⁺ {𝓤} pt₀ pt₂) → Subsingleton-Countable-Semidecidable-Choice {𝓤} pt₀ pt₂
@@ -314,7 +314,7 @@ BKS⁺→LPO→EM pt₀ pt₁ bks lpo X X_is_prop = lpo X (bks X X_is_prop)
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y' : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y' = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y'
 
 -- @generated lemma₃
 abbrev pub lemma₃ {𝓤} : (pt : propositional-truncations-exist₁ {0}) → (X : ℕ → ◌̇ {𝓤}) → (σ'' : Pi {0, 𝓤} ℕ (λ n'. semidecidability-structure {𝓤} pt (X n'))) → (x : Pi {0, 𝓤} ℕ (λ n'. semidecidability-structure {𝓤} pt (X n'))) → Sigma {0, 𝓤} (ℕ → ℕ → 𝟚) (λ Ψ'. Pi {0, 𝓤} ℕ (λ n'. ◌≃◌ {𝓤, 0} (X n') (Exists {0, 0} pt ℕ (λ m. ◌＝◌ {0} {X = 𝟚} (Ψ' n' m) ₁))))
@@ -406,7 +406,7 @@ abbrev pub χ₃ {𝓤 𝓥} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0,
 
 -- @generated Ψ
 abbrev pub Ψ {𝓤 𝓥} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (ekc : Escardo-Knapp-Choice {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ pt₂ pt₂) → (P : ◌̇ {𝓤}) → (ρ : is-semidecidable {𝓤} pt₀ pt₁ P) → (Q : ◌̇ {𝓤 ⊔ 𝓥}) → (σ'' : P → is-semidecidable {𝓤 ⊔ 𝓥} pt₀ pt₂ Q) → (α' : ℕ → 𝟚) → (e' : ◌≃◌ {𝓤, 0} P (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (α' n') ₁))) → (σ⁺ : P → semidecidability-structure {𝓤 ⊔ 𝓥} pt₀ Q) → (x : ◌×'◌ {0, 0} ℕ ℕ) → 𝟚
-Ψ fe₀ fe₁ pe pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ = χ₃ {𝓤, 𝓥} fe₀ fe₁ pe pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ record { pr₁ = φ⁺ {𝓤, 𝓥} pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ ; pr₂ = φ-is-complemented {𝓤, 𝓥} pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ }
+Ψ fe₀ fe₁ pe pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ x = χ₃ {𝓤, 𝓥} fe₀ fe₁ pe pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ record { pr₁ = φ⁺ {𝓤, 𝓥} pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ ; pr₂ = φ-is-complemented {𝓤, 𝓥} pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ } x
 
 -- @generated lemma₂
 abbrev pub lemma₂ {𝓤 𝓥} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (ekc : Escardo-Knapp-Choice {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ pt₂ pt₂) → (P : ◌̇ {𝓤}) → (ρ : is-semidecidable {𝓤} pt₀ pt₁ P) → (Q : ◌̇ {𝓤 ⊔ 𝓥}) → (σ'' : P → is-semidecidable {𝓤 ⊔ 𝓥} pt₀ pt₂ Q) → (α' : ℕ → 𝟚) → (e' : ◌≃◌ {𝓤, 0} P (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (α' n') ₁))) → (σ⁺ : P → semidecidability-structure {𝓤 ⊔ 𝓥} pt₀ Q) → (n' : ℕ) → (m : ℕ) → ◌↔◌ {0, 0} (◌＝◌ {0} {X = 𝟚} (χ₃ {𝓤, 𝓥} fe₀ fe₁ pe pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ record { pr₁ = φ⁺ {𝓤, 𝓥} pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ ; pr₂ = φ-is-complemented {𝓤, 𝓥} pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺ } record { pr₁ = n' ; pr₂ = m }) ₁) (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ v'. ℕ)} record { pr₁ = n' ; pr₂ = m } (φ⁺ {𝓤, 𝓥} pt₀ pt₁ pt₂ ekc P ρ Q σ'' α' e' σ⁺))
@@ -426,7 +426,7 @@ j₁ pt₀ fe₀ pt₁ pt₂ fe₁ pt₃ pt₄ ekc P ρ Q σ'' α' e' σ⁺ = pr
 
 -- @generated g₃
 abbrev pub g₃ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {0}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (fe₁ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (pt₃ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₄ : propositional-truncations-exist₂ {0, 𝓤 ⊔ 𝓥} pt₀) → (pt₅ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₃) → (ekc : Escardo-Knapp-Choice {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ pt₃ pt₃) → (P : ◌̇ {𝓤}) → (ρ : is-semidecidable {𝓤} pt₀ pt₁ P) → (Q : ◌̇ {𝓤 ⊔ 𝓥}) → (σ'' : P → is-semidecidable {𝓤 ⊔ 𝓥} pt₀ pt₃ Q) → (α' : ℕ → 𝟚) → (e' : ◌≃◌ {𝓤, 0} P (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (α' n') ₁))) → (σ⁺ : P → semidecidability-structure {𝓤 ⊔ 𝓥} pt₀ Q) → (x : Exists {0, 0} pt₀ ℕ (λ n'. Sigma {0, 0} ℕ (λ m. φ {𝓤, 𝓥} pt₀ pt₁ pt₃ ekc P ρ Q σ'' α' e' σ⁺ record { pr₁ = n' ; pr₂ = m }))) → ◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} P Q
-g₃ pt₀ fe₀ pt₁ pt₂ fe₁ pt₃ pt₄ pt₅ ekc P ρ Q σ'' α' e' σ⁺ = (pt₄).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ n'. Sigma {0, 0} ℕ (λ m. φ {𝓤, 𝓥} pt₀ pt₁ pt₃ ekc P ρ Q σ'' α' e' σ⁺ record { pr₁ = n' ; pr₂ = m }))) (◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} P Q) (j₁ {𝓤, 𝓥} pt₀ fe₀ pt₁ pt₂ fe₁ pt₃ pt₅ ekc P ρ Q σ'' α' e' σ⁺) (g' {𝓤, 𝓥} pt₀ pt₁ pt₃ ekc P ρ Q σ'' α' e' σ⁺)
+g₃ pt₀ fe₀ pt₁ pt₂ fe₁ pt₃ pt₄ pt₅ ekc P ρ Q σ'' α' e' σ⁺ x = (pt₄).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ n'. Sigma {0, 0} ℕ (λ m. φ {𝓤, 𝓥} pt₀ pt₁ pt₃ ekc P ρ Q σ'' α' e' σ⁺ record { pr₁ = n' ; pr₂ = m }))) (◌×'◌ {𝓤, 𝓤 ⊔ 𝓥} P Q) (j₁ {𝓤, 𝓥} pt₀ fe₀ pt₁ pt₂ fe₁ pt₃ pt₅ ekc P ρ Q σ'' α' e' σ⁺) (g' {𝓤, 𝓥} pt₀ pt₁ pt₃ ekc P ρ Q σ'' α' e' σ⁺) x
 
 -- @generated β₂
 abbrev pub β₂ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (ekc : Escardo-Knapp-Choice {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ pt₂ pt₂) → (P : ◌̇ {𝓤}) → (ρ : is-semidecidable {𝓤} pt₀ pt₁ P) → (Q : ◌̇ {𝓤 ⊔ 𝓥}) → (σ'' : P → is-semidecidable {𝓤 ⊔ 𝓥} pt₀ pt₂ Q) → (α' : ℕ → 𝟚) → (e' : ◌≃◌ {𝓤, 0} P (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (α' n') ₁))) → (σ⁺ : P → semidecidability-structure {𝓤 ⊔ 𝓥} pt₀ Q) → (x : P) → (x' : ℕ) → 𝟚
@@ -639,7 +639,7 @@ dec-of-X-is-prop pt₀ fe₀ fe₁ pt₁ pt₂ X σ'' τ'' β' g'' α' f''' = de
 
 -- @generated v
 abbrev pub v {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (fe₀ : Fun-Ext {𝓤, 0}) → (fe₁ : Fun-Ext {𝓤, 𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (X : ◌̇ {𝓤}) → (σ'' : is-semidecidable {𝓤} pt₀ pt₁ X) → (τ'' : is-semidecidable {𝓤} pt₀ pt₁ (¬◌ {𝓤} X)) → (β' : ℕ → 𝟚) → (g'' : ◌≃◌ {𝓤, 0} (¬◌ {𝓤} X) (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (β' n') ₁))) → (α' : ℕ → 𝟚) → (f''' : ◌≃◌ {𝓤, 0} X (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (α' n') ₁))) → (x : Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (γ {𝓤} pt₀ pt₁ X σ'' τ'' β' g'' α' f''' n') ₁)) → is-decidable {𝓤} X
-v pt₀ fe₀ fe₁ pt₁ pt₂ pt₃ X σ'' τ'' β' g'' α' f''' = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ n'. ◌＝◌ {0} {X = 𝟚} (γ {𝓤} pt₀ pt₁ X σ'' τ'' β' g'' α' f''' n') ₁)) (is-decidable {𝓤} X) (dec-of-X-is-prop {𝓤} pt₀ fe₀ fe₁ pt₁ pt₃ X σ'' τ'' β' g'' α' f''') (ν {𝓤} pt₀ pt₁ X σ'' τ'' β' g'' α' f''')
+v pt₀ fe₀ fe₁ pt₁ pt₂ pt₃ X σ'' τ'' β' g'' α' f''' x = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ n'. ◌＝◌ {0} {X = 𝟚} (γ {𝓤} pt₀ pt₁ X σ'' τ'' β' g'' α' f''' n') ₁)) (is-decidable {𝓤} X) (dec-of-X-is-prop {𝓤} pt₀ fe₀ fe₁ pt₁ pt₃ X σ'' τ'' β' g'' α' f''') (ν {𝓤} pt₀ pt₁ X σ'' τ'' β' g'' α' f''') x
 
 -- @generated u
 abbrev pub u {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (σ'' : is-semidecidable {𝓤} pt₀ pt₂ X) → (τ'' : is-semidecidable {𝓤} pt₀ pt₂ (¬◌ {𝓤} X)) → (β' : ℕ → 𝟚) → (g'' : ◌≃◌ {𝓤, 0} (¬◌ {𝓤} X) (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (β' n') ₁))) → (α' : ℕ → 𝟚) → (f''' : ◌≃◌ {𝓤, 0} X (PropositionalTruncation.Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (α' n') ₁))) → (x : is-decidable {𝓤} X) → Exists {0, 0} pt₀ ℕ (λ n'. ◌＝◌ {0} {X = 𝟚} (γ {𝓤} pt₀ pt₂ X σ'' τ'' β' g'' α' f''' n') ₁)
@@ -892,7 +892,7 @@ abbrev pub ΣB-is-prop {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (A : ℕ → Ω {�
 
 -- @generated f₄
 abbrev pub f₄ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (A : ℕ → Ω {𝓤}) → (A_is_decidable : is-complemented-subset {0, 𝓤} {X = ℕ} A) → (x : Exists {0, 𝓤} pt₀ ℕ (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' A)) → Sigma {0, 𝓤} ℕ (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' (B {𝓤} fe A A_is_decidable))
-f₄ fe pt₀ pt₁ A A_is_decidable = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' A)) (Sigma {0, 𝓤} ℕ (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' (B {𝓤} fe A A_is_decidable))) (ΣB-is-prop {𝓤} fe A A_is_decidable) (h₁ {𝓤} fe A A_is_decidable)
+f₄ fe pt₀ pt₁ A A_is_decidable x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' A)) (Sigma {0, 𝓤} ℕ (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' (B {𝓤} fe A A_is_decidable))) (ΣB-is-prop {𝓤} fe A A_is_decidable) (h₁ {𝓤} fe A A_is_decidable) x
 
 -- @generated γ₁₃
 abbrev pub γ₁₃ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (A : ℕ → Ω {𝓤}) → (A_is_decidable : is-complemented-subset {0, 𝓤} {X = ℕ} A) → ◌≃◌ {𝓤, 𝓤} (Exists {0, 𝓤} pt₀ ℕ (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' A)) (Sigma {0, 𝓤} ℕ (λ n'. ◌∈◌ {0, 𝓤} {X = ℕ} n' (B {𝓤} fe A A_is_decidable)))

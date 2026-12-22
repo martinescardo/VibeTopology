@@ -34,17 +34,13 @@ pub record general-set-quotients-exist⁼₂ {𝓤 𝓥} : Type _ where
   pub η/-identifies-related-points : (X : ◌̇ {𝓤}) → (≋ : EqRel {𝓤, 𝓥} X) → identifies-related-points {𝓤, 𝓥, 𝓥 ⊔ 𝓤} {X = X} ≋ {Y = ◌/◌ X ≋} (η/ X ≋)
   pub /-is-set : (X : ◌̇ {𝓤}) → (≋ : EqRel {𝓤, 𝓥} X) → is-set {𝓥 ⊔ 𝓤} (◌/◌ X ≋)
 
--- @generated set-quotients-exist₂
-abbrev pub set-quotients-exist₂ {𝓤 𝓥} : Type _
-set-quotients-exist₂ = general-set-quotients-exist⁼₂ {𝓤, 𝓥}
-
 -- @generated general-set-quotients-exist⁼₃
 pub record general-set-quotients-exist⁼₃ {𝓤 𝓥 𝓦} (r : general-set-quotients-exist⁼₂ {𝓤, 𝓥}) : Type _ where
   pub /-universality : (X : ◌̇ {𝓤}) → (≋ : EqRel {𝓤, 𝓥} X) → (Y : ◌̇ {𝓦}) → is-set {𝓦} Y → (f : X → Y) → identifies-related-points {𝓤, 𝓥, 𝓦} {X = X} ≋ {Y = Y} f → existsUnique {(𝓥 ⊔ 𝓤) ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((r).◌/◌ X ≋ → Y) (λ f̅. ◌∼◌ {𝓤, 𝓦} X (λ x''. Y) (◌∘◌ {𝓤, 𝓥 ⊔ 𝓤, 𝓦} {X = X} {Y = (r).◌/◌ X ≋} {Z = λ x''. Y} f̅ ((r).η/ X ≋)) f)
 
--- @generated set-quotients-exist₃
-abbrev pub set-quotients-exist₃ {𝓤 𝓥 𝓦} : (r : general-set-quotients-exist⁼₂ {𝓤, 𝓥}) → Type _
-set-quotients-exist₃ r = general-set-quotients-exist⁼₃ {𝓤, 𝓥, 𝓦} r
+-- @generated set-quotients-exist₂
+abbrev pub set-quotients-exist₂ {𝓤 𝓥} : Type _
+set-quotients-exist₂ = general-set-quotients-exist⁼₂ {𝓤, 𝓥}
 
 -- @generated general-set-quotients-exist⁺₂
 pub record general-set-quotients-exist⁺₂ {𝓤 𝓥} : Type _ where
@@ -56,6 +52,10 @@ pub record general-set-quotients-exist⁺₂ {𝓤 𝓥} : Type _ where
 -- @generated general-set-quotients-exist⁺₃
 pub record general-set-quotients-exist⁺₃ {𝓤 𝓥 𝓦} (r : general-set-quotients-exist⁺₂ {𝓤, 𝓥}) : Type _ where
   pub /-universality : (X : ◌̇ {𝓤}) → (≋ : EqRel {𝓤, 𝓥} X) → (Y : ◌̇ {𝓦}) → is-set {𝓦} Y → (f : X → Y) → identifies-related-points {𝓤, 𝓥, 𝓦} {X = X} ≋ {Y = Y} f → existsUnique {((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓦, 𝓤 ⊔ 𝓦} ((r).◌/◌ X ≋ → Y) (λ f̅. ◌∼◌ {𝓤, 𝓦} X (λ x''. Y) (◌∘◌ {𝓤, (𝓥 + 1) ⊔ 𝓤, 𝓦} {X = X} {Y = (r).◌/◌ X ≋} {Z = λ x''. Y} f̅ ((r).η/ X ≋)) f)
+
+-- @generated set-quotients-exist₃
+abbrev pub set-quotients-exist₃ {𝓤 𝓥 𝓦} : (r : general-set-quotients-exist⁼₂ {𝓤, 𝓥}) → Type _
+set-quotients-exist₃ r = general-set-quotients-exist⁼₃ {𝓤, 𝓥, 𝓦} r
 
 -- @generated large-set-quotients-exist₂
 abbrev pub large-set-quotients-exist₂ {𝓤 𝓥} : Type _

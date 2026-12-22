@@ -22,7 +22,7 @@ fe' fe X A = fe X A
 
 -- @generated ◌↗◌
 abbrev pub ◌↗◌ {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (x : I → Ordinal {𝓦}) → (x' : ◌↪◌ {𝓤, 𝓥} I J) → (x'' : J) → Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌↗◌ fe = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} fe
+◌↗◌ fe {I = I} {J = J''} x x' x'' = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J''} x x' x''
 
 -- @generated ↗-is-totally-separated
 abbrev pub ↗-is-totally-separated {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (α : I → Ordinal {𝓦}) → (𝓮 : ◌↪◌ {𝓤, 𝓥} I J) → (x : (i : I) → is-totally-separated {𝓦} ((underlying-type-of-ordinal {𝓦}).⟨◌⟩ (α i))) → (j : J) → is-totally-separated {(𝓤 ⊔ 𝓥) ⊔ 𝓦} ((underlying-type-of-ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}).⟨◌⟩ (◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J} α 𝓮 j))

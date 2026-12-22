@@ -118,7 +118,7 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated ⟨β⟩
 abbrev pub ⟨β⟩ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (tri' : is-locally-trichotomous-at {𝓤} α x) → ◌̇ {𝓤}
@@ -327,7 +327,7 @@ abbrev pub 𝟘ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌≼◌
 abbrev pub ◌≼◌ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌≼◌ ua₀ ua₁ = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁
+◌≼◌ ua₀ ua₁ x x' = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁ x x'
 
 -- @generated II₆
 abbrev pub II₆ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (least' : is-least {𝓤} α x) → (β' : Ordinal {𝓤}) → (γ' : Ordinal {𝓤}) → (e' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} β' (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ'))) → (p' : ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (β').pr₁ (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ').pr₁} (Idtofunₒ {𝓤} {α = α} {β = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} β' (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ')} e' x) (inr (inl record {  }))) → ◌≼◌ {𝓤} ua₀ ua₁ β' (𝟘ₒ {𝓤})
@@ -456,7 +456,7 @@ decomposable-to-trichotomous-least ua₀ ua₁ α x5 = decomposable-to-trichotom
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤 𝓤₁} : (em : EM {𝓤}) → (α : Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-∥◌∥ em α pt = (pt).∥◌∥
+∥◌∥ em α pt x = (pt).∥◌∥ x
 
 -- @generated I'
 abbrev pub I' {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (em : EM {𝓤}) → (α : Ordinal {𝓤}) → (i : ∥◌∥ {𝓤, 𝓤} em α pt₀ ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)) → Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ x₀'. ◌×'◌ {𝓤, 𝓤} (𝟙 {𝓤}) ((x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → 𝟙 {𝓤} → ¬◌ {𝓤} ((underlying-type-of-ordinal {𝓤}).underlying-order α x x₀')))
@@ -523,7 +523,7 @@ abbrev pub ⁺-is-subtype-of-positive-elements {𝓤} : (ua₀ : Univalence {�
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated trichotomous-least-element-gives-𝟙ₒ-⊴
 abbrev pub trichotomous-least-element-gives-𝟙ₒ-⊴ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (x : has-trichotomous-least-element {𝓤} α) → ◌⊴◌ {𝓤, 𝓤} (𝟙ₒ {𝓤}) α
@@ -565,7 +565,7 @@ having-trichotomous-least-element-is-prop ua α r r'' = II₄ {𝓤} ua α (r).p
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated I
 abbrev pub I {𝓤 𝓥} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (β' : Ordinal {𝓤}) → (γ' : Ordinal {𝓤}) → (e' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} β' (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ'))) → (p' : ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (β').pr₁ (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ').pr₁} (Idtofunₒ {𝓤} {α = α} {β = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} β' (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ')} e' x) (inr (inl record {  }))) → (β'' : Ordinal {𝓤}) → (γ'' : Ordinal {𝓤}) → (e'' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} β'' (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ''))) → (p'' : ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (β'').pr₁ (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ'').pr₁} (Idtofunₒ {𝓤} {α = α} {β = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} β'' (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) γ'')} e'' x) (inr (inl record {  }))) → (ua₀ : Univalence {𝓥}) → (ua₁ : Univalence {𝓥 + 1}) → (δ : Ordinal {𝓥}) → (ε : Ordinal {𝓥}) → ◌＝◌ {𝓥 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓥 + 1, 𝓥 + 1} {X = ◌̇ {𝓥}} (OrdinalStructure {𝓥})} (◌↓◌ {𝓥} (◌+ₒ◌ {𝓥} δ (◌+ₒ◌ {𝓥} (𝟙ₒ {𝓥}) ε)) (inr (inl record {  }))) δ

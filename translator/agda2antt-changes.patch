@@ -1,5 +1,5 @@
 diff -ruN -x target -x .git a/tools/agda2antt/README.md b/tools/agda2antt/README.md
---- a/tools/agda2antt/README.md	2026-12-21 20:32:00
+--- a/tools/agda2antt/README.md	2026-12-21 17:35:59
 +++ b/tools/agda2antt/README.md	2026-12-19 12:28:18
 @@ -822,7 +822,7 @@
    `fixtures/uncurry-with-k` (its README says how its dump is made) holds two clauses that Agda accepts only with K and that the uncurrying pass must leave as holes; a unit test of `src/uncurry.rs` reads its dump.
@@ -261,7 +261,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/pairs/dumps/Pairs.dump b/
 +(entry ["Pairs.lex._.f" 118 15833972001010224700] (type (pi vrw "_<_" (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0)))) (pi vrw "t" (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2)))))))) (pi vrw "a" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "b" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "u" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "v" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Pairs.lex._⊏_" 76 15833972001010224700] (arg vrw (var 7)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 5)) (arg vrw (var 4)))) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 3)) (arg vrw (var 2))))) (pi vrw "_" (def ["Pairs.lex._⊏_" 76 15833972001010224700] (arg vrw (var 8)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 4)) (arg vrw (var 3)))) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 2)) (arg vrw (var 1))))) (def ["Pairs.lex._⊏_" 76 15833972001010224700] (arg vrw (var 9)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 7)) (arg vrw (var 6)))) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 3)) (arg vrw (var 2)))))))))))))))) (function (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "v" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "l" vrw (var 7 (arg vrw (var 4)) (arg vrw (var 2)))) (b "m" vrw (var 8 (arg vrw (var 3)) (arg vrw (var 1))))) (pats (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pvar 2)) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 1)))) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 0))))) (con ["Pairs._+_.inl" 40 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 8 (arg vrw (var 6)) (arg vrw (var 4)) (arg vrw (var 2)) (arg vrw (var 1)) (arg vrw (var 0)))))) (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "v" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "l" vrw (var 7 (arg vrw (var 4)) (arg vrw (var 2)))) (b "q" vrw (def ["Base._≡_" 18 11325685553391049916] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 3)) (arg vrw (var 1)))) (b "m" vrw (var 9 (arg vrw (var 5)) (arg vrw (var 3))))) (pats (arg vrw (pvar 10)) (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 2)))) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pvar 1)) (arg vrw (pvar 0))))))) (con ["Pairs._+_.inl" 40 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (def ["Pairs.transport" 58 15833972001010224700] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 10 (arg vrw (var 7)))) (arg hrw (var 5)) (arg hrw (var 3)) (arg vrw (var 1)) (arg vrw (var 2)))))) (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "v" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "r" vrw (def ["Base._≡_" 18 11325685553391049916] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 4)) (arg vrw (var 2)))) (b "l" vrw (var 8 (arg vrw (var 6)) (arg vrw (var 4)))) (b "m" vrw (var 9 (arg vrw (var 4)) (arg vrw (var 2))))) (pats (arg vrw (pvar 10)) (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pvar 2)) (arg vrw (pvar 1)))))) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 0))))) (con ["Pairs._+_.inl" 40 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (def ["Pairs.transport" 58 15833972001010224700] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (lam v "-" (var 11 (arg vrw (var 0)) (arg vrw (var 4))))) (arg hrw (var 5)) (arg hrw (var 7)) (arg vrw (def ["Pairs.sym" 70 15833972001010224700] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg hrw (var 7)) (arg hrw (var 5)) (arg vrw (var 2)))) (arg vrw (var 0)))))) (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "r" vrw (def ["Base._≡_" 18 11325685553391049916] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 3)) (arg vrw (var 1)))) (b "l" vrw (var 7 (arg vrw (var 5)) (arg vrw (var 3)))) (b "m" vrw (var 8 (arg vrw (var 4)) (arg vrw (var 2))))) (pats (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pdot (var 4))) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pvar 2)) (arg vrw (pvar 1)))))) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pcon ["Base._≡_.refl" 24 11325685553391049916])) (arg vrw (pvar 0))))))) (con ["Pairs._+_.inr" 42 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 2)) (arg vrw (var 8 (arg vrw (var 7)) (arg vrw (var 5)) (arg vrw (var 3)) (arg vrw (var 1)) (arg vrw (var 0))))))))) (fixity non unrelated) (principal -))
 +(end 23)
 diff -ruN -x target -x .git a/tools/agda2antt/fixtures/redump.sh b/tools/agda2antt/fixtures/redump.sh
---- a/tools/agda2antt/fixtures/redump.sh	2026-12-21 20:32:00
+--- a/tools/agda2antt/fixtures/redump.sh	2026-12-21 17:35:59
 +++ b/tools/agda2antt/fixtures/redump.sh	2026-12-20 13:48:37
 @@ -60,6 +60,42 @@
  if wanted uncurry-with-k; then
@@ -307,7 +307,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/redump.sh b/tools/agda2an
  # made by need: CycleOrder leads the walk to Base, whose dump holds only what CycleOrder uses. Given
  # as a second root, Base would be dumped whole.
 diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uncurry-left-alone/README.md b/tools/agda2antt/fixtures/uncurry-left-alone/README.md
---- a/tools/agda2antt/fixtures/uncurry-left-alone/README.md	2026-12-21 20:32:00
+--- a/tools/agda2antt/fixtures/uncurry-left-alone/README.md	2026-12-21 17:35:59
 +++ b/tools/agda2antt/fixtures/uncurry-left-alone/README.md	2026-12-20 16:25:35
 @@ -1,10 +1,10 @@
  # Functions whose argument lists the uncurrying pass must leave alone
@@ -324,7 +324,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uncurry-left-alone/README
    The report says so.
  - `shared` is a definition of an anonymous `module _ (k : ℕ)` section, which a dump does not tell from a where-helper by its name or its leading binder; but two functions use it, so whichever is taken for its parent, the other's use comes from outside that clause's where block and it is not private.
 diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda b/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda
---- a/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda	2026-12-21 20:32:00
+--- a/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda	2026-12-21 17:35:59
 +++ b/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda	2026-12-20 14:26:01
 @@ -101,8 +101,8 @@
    again : ℕ → ℕ
@@ -492,9 +492,75 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uneven/dumps/Uneven.dump 
 +(entry ["Uneven.same" 56 8807114513385865278] (type (pi vrw "m" (def ["Base.ℕ" 2 11325685553391049916]) (def ["Uneven.Order._≤_" 44 8807114513385865278] (arg hrw (unknown)) (arg vrw (def ["Uneven.ord" 48 8807114513385865278])) (arg vrw (var 0)) (arg vrw (var 0))))) (function (clause (tel (b "m" vrw (def ["Base.ℕ" 2 11325685553391049916]))) (pats (arg vrw (pvar 0)) (arg vrw (pcon ["Base.ℕ.zero" 4 11325685553391049916]))) (con ["Base._≡_.refl" 24 11325685553391049916] (arg hrw (unknown)) (arg hrw (unknown)))) (clause (tel (b "m" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "k" vrw (def ["Base.ℕ" 2 11325685553391049916]))) (pats (arg vrw (pvar 1)) (arg vrw (pcon ["Base.ℕ.suc" 6 11325685553391049916] (arg vrw (pvar 0))))) (def ["Uneven.same" 56 8807114513385865278] (arg vrw (var 1)) (arg vrw (var 0))))) (fixity non unrelated) (principal -))
 +(end 21)
 diff -ruN -x target -x .git a/tools/agda2antt/src/copies.rs b/tools/agda2antt/src/copies.rs
---- a/tools/agda2antt/src/copies.rs	2026-12-21 20:32:00
-+++ b/tools/agda2antt/src/copies.rs	2026-12-20 14:20:12
-@@ -1021,10 +1021,21 @@
+--- a/tools/agda2antt/src/copies.rs	2026-12-21 17:35:59
++++ b/tools/agda2antt/src/copies.rs	2026-12-21 23:22:30
+@@ -385,6 +385,14 @@
+     fn args(a: &[Arg<Rc<Term>>], b: &[Arg<Rc<Term>>]) -> bool {
+         a.len() == b.len() && a.iter().zip(b).all(|(x, y)| same_type(&x.value, &y.value))
+     }
++    // two levels that Agda's normal form makes one ('lsuc 𝓤' and '(lsuc 𝓤 ⊔ 𝓤) ⊔ 𝓤', which
++    // instantiating the original's type at the module's arguments gives, where Agda shows the copy
++    // normalized)
++    if (is_level_op(a) || is_level_op(b))
++        && let (Some(x), Some(y)) = (level(a), level(b))
++    {
++        return x == y;
++    }
+     match (a, b) {
+         (Term::Unknown, _) | (_, Term::Unknown) => true,
+         (Term::Sort(_), Term::Sort(_)) => true,
+@@ -400,6 +408,50 @@
+     }
+ }
+ 
++fn is_level_op(t: &Term) -> bool {
++    matches!(t, Term::Def(f, _) if matches!(&*f.text, "Agda.Primitive.lsuc" | "Agda.Primitive._⊔_" | "Agda.Primitive.lzero"))
++}
++
++/// A level in Agda's normal form: for each variable the largest number of successors over it,
++/// and a constant, left out where a variable's entry is at least as large. None for a term that is
++/// not built from variables, 'lzero', 'lsuc' and '⊔'.
++fn level(t: &Term) -> Option<(std::collections::BTreeMap<usize, u32>, u32)> {
++    fn go(
++        t: &Term,
++        k: u32,
++        vars: &mut std::collections::BTreeMap<usize, u32>,
++        c: &mut u32,
++    ) -> Option<()> {
++        match t {
++            Term::Var(x, xs) if xs.is_empty() => {
++                let e = vars.entry(*x).or_insert(k);
++                *e = (*e).max(k);
++                Some(())
++            }
++            Term::Def(f, xs) => match (&*f.text, xs.as_slice()) {
++                ("Agda.Primitive.lzero", []) => {
++                    *c = (*c).max(k);
++                    Some(())
++                }
++                ("Agda.Primitive.lsuc", [a]) => go(&a.value, k + 1, vars, c),
++                ("Agda.Primitive._⊔_", [a, b]) => {
++                    go(&a.value, k, vars, c)?;
++                    go(&b.value, k, vars, c)
++                }
++                _ => None,
++            },
++            _ => None,
++        }
++    }
++    let mut vars = std::collections::BTreeMap::new();
++    let mut c = 0;
++    go(t, 0, &mut vars, &mut c)?;
++    if vars.values().any(|k| *k >= c) {
++        c = 0;
++    }
++    Some((vars, c))
++}
++
+ /// The rewriting of uses. Uses it cannot rewrite are left as they are and recorded.
+ struct Maps {
+     /// copied data types, records and fields (a field is applied like a function)
+@@ -1021,10 +1073,21 @@
              continue;
          }
          let [clause] = &cs[..] else { continue };
@@ -519,7 +585,21 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/copies.rs b/tools/agda2antt/sr
              continue;
          };
          let is_field = lib
-@@ -1166,10 +1177,12 @@
+@@ -1103,10 +1166,9 @@
+         let theirs = past(&oe.ty, head.args.len()).ok_or_else(disagrees)?;
+         // the record constructors and fields a projection is computed by are originals' on
+         // both sides once the maps have rewritten them
+-        if same_type(
+-            &projected(&fields, &maps.term(copy, mine)),
+-            &projected(&fields, &maps.term(copy, &instantiate(theirs, &head.args))),
+-        ) {
++        let l = projected(&fields, &maps.term(copy, mine));
++        let r = projected(&fields, &maps.term(copy, &instantiate(theirs, &head.args)));
++        if same_type(&l, &r) {
+             Ok(())
+         } else {
+             Err(disagrees())
+@@ -1166,10 +1228,12 @@
      if !refused.is_empty() {
          return Ok(Attempt::Refused(refused));
      }
@@ -819,7 +899,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/
 +    Some((h, copy, forward))
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/cx.rs b/tools/agda2antt/src/emit/cx.rs
---- a/tools/agda2antt/src/emit/cx.rs	2026-12-21 20:32:00
+--- a/tools/agda2antt/src/emit/cx.rs	2026-12-21 17:35:59
 +++ b/tools/agda2antt/src/emit/cx.rs	2026-12-20 18:52:48
 @@ -46,6 +46,10 @@
      /// imported name spelled alike is qualified, and an own name spelled alike is a hole (refer_in).
@@ -841,8 +921,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/cx.rs b/tools/agda2antt/s
      }
  
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt/src/emit/decl.rs
---- a/tools/agda2antt/src/emit/decl.rs	2026-12-21 20:32:00
-+++ b/tools/agda2antt/src/emit/decl.rs	2026-12-20 19:27:03
+--- a/tools/agda2antt/src/emit/decl.rs	2026-12-21 17:35:59
++++ b/tools/agda2antt/src/emit/decl.rs	2026-12-21 22:42:40
 @@ -311,7 +311,7 @@
                      }
                      let mut cx = mk_cx();
@@ -852,7 +932,24 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
                      let block = {
                          let mut st = em.fold.borrow_mut();
                          st.pop_frame();
-@@ -631,16 +631,18 @@
+@@ -588,6 +588,16 @@
+     (!r.contains([' ', '('])).then_some(r)
+ }
+ 
++/// Whether a binder after binder 'at' has a type that mentions another binder after 'at', or,
++/// for a clause with 'npats' patterns, more than the signature states, the result type does (the
++/// arguments past the signature come from unfolding it).
++fn later_dependent(sig: &Sig, at: usize, npats: usize) -> bool {
++    let n = sig.binders.len();
++    (sig.binders.iter().enumerate().skip(at + 2))
++        .any(|(k, b)| (0..k - 1 - at).any(|m| b.ty.mentions(m)))
++        || (npats > n && at + 1 < n && (0..n - 1 - at).any(|m| sig.result.mentions(m)))
++}
++
+ /// Agda's unit pattern `tt` (the η-record ⊤'s constructor): binds and splits nothing.
+ fn is_tt(p: &Pattern) -> bool {
+     matches!(p, Pattern::Con(c, ps) if c.is(super::term::TT) && ps.is_empty())
+@@ -631,16 +641,18 @@
  }
  
  /// Call 'f' on the variables (record_pattern_vars) of every outermost pattern in 'p' that is
@@ -876,26 +973,34 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          }
      }
  }
-@@ -771,7 +773,7 @@
+@@ -770,8 +782,9 @@
+     // a (non-Σ) record constructor pattern binds one variable r; its variables, also those of
      // record patterns nested in it, are spelled '(r).f', '(r).f.g' in the body
      let mut rec_r: Vec<(usize, String)> = Vec::new();
-     for p in &cl.pats {
+-    for p in &cl.pats {
 -        visit_record_pats(em, &p.value, &mut |vars| {
++    for (at, p) in cl.pats.iter().enumerate() {
++        let later_dependent = later_dependent(sig, at, cl.pats.len());
 +        visit_record_pats(em, &p.value, false, &mut |vars, under| {
              let r = {
                  let mut r = "r".to_string();
                  while taboo.contains(&r)
-@@ -796,6 +798,9 @@
+@@ -796,6 +809,14 @@
                      rec_r.push((*x, r.clone()));
                  }
              }
-+            if under {
++            // (at the top of a clause too, where an argument after it has a type that depends on
++            // another argument after it: antt's check of a recursive call that passes the record
++            // rebuilt from the pattern's variables otherwise asks for every argument from the
++            // record on to be generalized, as in 'lemma 𝒿 𝒦 U is' for '𝒿@(j , (n₁ , n₂ , n₃) ,
++            // ζ)' in TypeTopology's Locales.PatchLocale, where 'is' ranges over the indices of 𝒦)
++            if under || later_dependent {
 +                cx.nested_records.insert(r.clone());
 +            }
          });
      }
      // the record variables' own names are reserved too (a later binder spelled 'r' would
-@@ -988,13 +993,14 @@
+@@ -988,13 +1009,14 @@
  fn function_body(
      em: &Emitter<'_>,
      q: &QName,
@@ -911,7 +1016,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          return split;
      }
      if let Some(pw) = pointwise_split(em, q, local, sig, clauses, taboo, m) {
-@@ -1369,7 +1375,7 @@
+@@ -1369,7 +1391,7 @@
          em.restore(&snap);
          return None;
      }
@@ -920,7 +1025,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
      // the wrapper: f x̄ = λ i ȳ. helper x̄ ȳ i
      let mut wcx = Cx::new(taboo2);
      let (levels, _, mut names) = em.open_sig(sig, p, &mut wcx, m);
-@@ -1515,6 +1521,7 @@
+@@ -1515,6 +1537,7 @@
  fn sigma_split(
      em: &Emitter<'_>,
      q: &QName,
@@ -928,7 +1033,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
      local: &str,
      sig: &Sig,
      clauses: &[Clause],
-@@ -1523,7 +1530,11 @@
+@@ -1523,7 +1546,11 @@
  ) -> Option<(String, String)> {
      use super::cubical::vis;
      use crate::syntax::{Arg, Binder};
@@ -941,7 +1046,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
      // a component antt cannot bind in a tuple pattern: anything but a variable, a dot, or a
      // nested pair of such (tuple patterns nest)
      fn compound(p: &Pattern, is_sigma_con: &dyn Fn(&QName) -> bool) -> bool {
-@@ -1541,16 +1552,57 @@
+@@ -1541,16 +1568,57 @@
              matches!(&p.value, Pattern::Con(c, ps) if is_sigma_con(c) && ps.iter().any(|a| compound(&a.value, &is_sigma_con)))
          })
      })?;
@@ -1001,7 +1106,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
              Some(Pattern::Var(_) | Pattern::Dot(_)) => true,
              _ => false,
          })
-@@ -1558,9 +1610,11 @@
+@@ -1558,9 +1626,11 @@
          return None;
      }
      let (fst_ty, snd_fam) = sigma_components(em, &b.ty)?;
@@ -1014,7 +1119,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
      // (a constructor term carries its type's parameters first, unknown, as Agda's do)
      let npars = em.ctors.get(&sigma_con).map_or(0, |(_, n)| *n);
      let split_var = |t: &Term, d: usize| -> Term {
-@@ -1596,7 +1650,7 @@
+@@ -1596,7 +1666,7 @@
      };
      let snd_ty = fam_at(&snd_fam);
      // names for the two components, fresh against every binder of the signature
@@ -1023,7 +1128,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          .binders
          .iter()
          .flat_map(|b| [b.name.clone(), imp_name(&b.name)])
-@@ -1617,10 +1671,9 @@
+@@ -1617,10 +1687,9 @@
      let mut taken2 = taken.clone();
      taken2.insert(an.clone());
      let bn = fresh_in(&format!("{base}₂"), &taken2);
@@ -1035,7 +1140,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          fn rebuild(
              t: &Rc<Term>,
              k: usize,
-@@ -1666,11 +1719,11 @@
+@@ -1666,11 +1735,11 @@
                  // .e at a pair is .(fst e) .(snd e)
                  let info = c.pats[k].info;
                  let proj = |i: usize| -> Option<Arg<Pattern>> {
@@ -1052,7 +1157,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
                      let mut pargs: Vec<_> = (0..npars)
                          .map(|_| Arg {
                              info: crate::syntax::ArgInfo {
-@@ -1783,11 +1836,19 @@
+@@ -1783,11 +1852,19 @@
      taboo2.insert(helper.clone());
      let mut hcx = Cx::new(taboo2.clone());
      let hhead = em.helper_signature_text(&helper, &hsig, &mut hcx, m);
@@ -1074,7 +1179,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
      let mut lhs = vec![local.to_string()];
      for (j, bj) in sig.binders.iter().enumerate() {
          match bj.slot {
-@@ -1811,9 +1872,9 @@
+@@ -1811,9 +1888,9 @@
      }
      for (h, bh) in hsig.binders.iter().enumerate() {
          let value = if h == k {
@@ -1086,7 +1191,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          } else {
              names[if h < k { h } else { h - 1 }].clone()
          };
-@@ -1831,17 +1892,62 @@
+@@ -1831,17 +1908,62 @@
  
  "
          ),
@@ -1153,7 +1258,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
                  // Σ {ℓ} {ℓ'} A B — the last two arguments
                  if args.len() >= 2 {
                      return Some((
-@@ -2285,7 +2391,11 @@
+@@ -2285,7 +2407,11 @@
          if splits {
              while upto > sig.binders.len().min(common)
                  && (upto > common || (upto > sig.binders.len() && !keeps_past_spine))
@@ -1166,7 +1271,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
              {
                  upto -= 1;
              }
-@@ -2367,6 +2477,16 @@
+@@ -2367,6 +2493,16 @@
                              .unwrap_or_else(|| "x".into()),
                      ),
                      Pattern::Dot(_) => dims.push(cx.fresh("x")),
@@ -1183,7 +1288,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
                      // a constructor pattern past the spine stays (antt unfolds a type that
                      // is a Π without a split); nothing before it can move either
                      _ => break,
-@@ -3175,6 +3295,9 @@
+@@ -3175,6 +3311,9 @@
      match p {
          Pattern::Var(_) => true,
          _ if is_tt(p) => true,
@@ -1193,7 +1298,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          Pattern::Con(c, ps) if em.ctors.get(c).is_some_and(|(o, _)| em.is_sigma(o)) => {
              ps.iter().all(|a| irrefutable(em, &a.value))
          }
-@@ -3297,7 +3420,33 @@
+@@ -3297,7 +3436,33 @@
          _ => pars,
      };
      let mut cx = Cx::new(taboo.clone());
@@ -1227,7 +1332,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
      // indices and the universe
      let mut ix = String::new();
      let rest = Sig {
-@@ -3582,7 +3731,24 @@
+@@ -3582,7 +3747,24 @@
              pieces.push(format!("(_ : {})", antt::show(&em.hole(why))));
          }
      }
@@ -1254,7 +1359,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          String::new()
      } else {
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/fold.rs b/tools/agda2antt/src/emit/fold.rs
---- a/tools/agda2antt/src/emit/fold.rs	2026-12-21 20:32:00
+--- a/tools/agda2antt/src/emit/fold.rs	2026-12-21 17:35:59
 +++ b/tools/agda2antt/src/emit/fold.rs	2026-12-20 15:24:57
 @@ -42,6 +42,10 @@
      pending: HashSet<String>,
@@ -1370,7 +1475,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/fold.rs b/tools/agda2antt
                  name
              }
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/mod.rs b/tools/agda2antt/src/emit/mod.rs
---- a/tools/agda2antt/src/emit/mod.rs	2026-12-21 20:32:00
+--- a/tools/agda2antt/src/emit/mod.rs	2026-12-21 17:35:59
 +++ b/tools/agda2antt/src/emit/mod.rs	2026-12-21 19:20:46
 @@ -122,6 +122,12 @@
  fn before_a_dot<'t>(text: &'t str, out: &mut BTreeSet<&'t str>) {
@@ -1827,8 +1932,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/mod.rs b/tools/agda2antt/
              skipped += 1;
              let _ = writeln!(text, "-- SKIPPED {}: {}\n", d.name.text, why);
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt/src/emit/term.rs
---- a/tools/agda2antt/src/emit/term.rs	2026-12-21 20:32:00
-+++ b/tools/agda2antt/src/emit/term.rs	2026-12-21 19:50:21
+--- a/tools/agda2antt/src/emit/term.rs	2026-12-21 17:35:59
++++ b/tools/agda2antt/src/emit/term.rs	2026-12-21 22:27:54
 @@ -200,6 +200,8 @@
  
      fn sort(&self, s: &Sort, cx: &Cx) -> Ex {
@@ -1932,7 +2037,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
              // A proof of IsOne is never written. The head's type says where one stands: a Π over IsOne,
              // or a partial element's type.
              let wants_proof = match ty.as_deref() {
-@@ -716,6 +772,101 @@
+@@ -716,6 +772,102 @@
          Some(Rc::new(crate::syntax::db::shift(&t, delta as isize, 0)))
      }
  
@@ -1974,7 +2079,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
 +
 +    /// Every field a variable that decl.rs spells as '(r).f' for that field f, '(r).pr₁' and
 +    /// '(r).pr₂' for the variables of a record pattern bound as r, where the record pattern stands
-+    /// under a data constructor's pattern (Cx::nested_records): 'r'.
++    /// under a data constructor's pattern, or at the top of a clause before arguments of which one
++    /// depends on another (Cx::nested_records): 'r'.
 +    fn pattern_subject(
 +        &self,
 +        rec: &super::RecordInfo,
@@ -2034,7 +2140,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
      /// A constructor's or a record literal's field. With its type 'ty' (the stated type gave the
      /// parameters) it is rendered at that type, so that a literal inside it has its type in
      /// turn, and a lemma given η-contracted is expanded (eta_hidden), under the λs of a λ value
-@@ -790,6 +941,20 @@
+@@ -790,6 +942,20 @@
              _ => None,
          });
          if let Some(rec) = self.records.get(&owner) {
@@ -2055,7 +2161,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
              // a record constructor: tuple for Σ, literal otherwise; short of its fields,
              // η-expanded over the missing ones (below)
              let explicit: Vec<&Arg<Rc<Term>>> = fields.iter().collect();
-@@ -1524,6 +1689,8 @@
+@@ -1524,6 +1690,8 @@
          m: &str,
      ) -> (Ex, bool) {
          use crate::syntax::Pattern;
@@ -2064,7 +2170,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          let live: Vec<&crate::syntax::Clause> =
              clauses.iter().filter(|c| c.body.is_some()).collect();
          if live.is_empty() {
-@@ -1758,7 +1925,8 @@
+@@ -1758,7 +1926,8 @@
                      return Some("_".into());
                  }
                  if let Some(vars) = super::decl::record_pattern_vars(em, p) {
@@ -2074,7 +2180,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
                          return None;
                      }
                      return match vars.first() {
-@@ -1900,6 +2068,9 @@
+@@ -1900,6 +2069,9 @@
              cx.reserved.insert(o.clone());
          }
          let mut cases = Vec::new();
@@ -2084,7 +2190,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          for cl in &live {
              let depth = cx.locals.len();
              // push the clause telescope, then rename position-j variables to the outer names
-@@ -1929,6 +2100,14 @@
+@@ -1929,6 +2101,14 @@
              let body = self.term(cl.body.as_ref().unwrap(), cx, m);
              cx.pop(cx.locals.len() - depth);
              cases.push(format!("{pat} ↦ {}", crate::antt::show(&body)));
@@ -2099,7 +2205,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          }
          if applied {
              let elim = Ex::name(format!("(elim {} [ {} ])", outer[k], cases.join(" | ")));
-@@ -1939,7 +2118,21 @@
+@@ -1939,7 +2119,21 @@
          let mut binders = outer;
          let elim = if k + 1 == binders.len() {
              binders.pop();
@@ -2121,7 +2227,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          } else {
              Ex::name(format!("(elim {} [ {} ])", binders[k], cases.join(" | ")))
          };
-@@ -2236,8 +2429,11 @@
+@@ -2236,8 +2430,11 @@
      e
  }
  
@@ -2135,7 +2241,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
  fn assemble(
      head: &Ex,
      nlev: usize,
-@@ -2246,6 +2442,9 @@
+@@ -2246,6 +2443,9 @@
      rest: Vec<EArg>,
  ) -> Ex {
      let mut args = Vec::new();
@@ -2146,7 +2252,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          args.push(EArg::Lvls(std::mem::take(levels)));
      } else {
 diff -ruN -x target -x .git a/tools/agda2antt/src/eta.rs b/tools/agda2antt/src/eta.rs
---- a/tools/agda2antt/src/eta.rs	2026-12-21 20:32:00
+--- a/tools/agda2antt/src/eta.rs	2026-12-21 17:35:59
 +++ b/tools/agda2antt/src/eta.rs	2026-12-20 15:39:08
 @@ -11,8 +11,11 @@
  //! a hidden argument explicit when another argument of that signature has its name, so the copy
@@ -2644,6 +2750,512 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/generalize.rs b/tools/agda2ant
 +        report.made.push((f.clone(), g));
 +    }
 +    report
++}
+diff -ruN -x target -x .git a/tools/agda2antt/src/gentel.rs b/tools/agda2antt/src/gentel.rs
+--- a/tools/agda2antt/src/gentel.rs	1970-01-01 01:00:00
++++ b/tools/agda2antt/src/gentel.rs	2026-12-21 22:16:20
+@@ -0,0 +1,502 @@
++// SPDX-License-Identifier: Apache-2.0
++
++//! Agda's records of generalized levels, made level arguments.
++//!
++//! Where a module's telescope uses generalized variables, as `module _ (F : Frame 𝓤 𝓥 𝓦)` in
++//! TypeTopology's `Locales.Frame`, Agda gathers them into a record `GeneralizeTel` with one field
++//! for each, `.generalizedField-𝓤 : GeneralizeTel → Level`, and the definitions of the module
++//! take an argument `genTel : GeneralizeTel` and read their levels as `.generalizedField-𝓤
++//! genTel`. A level read off a variable has no place in antt, whose levels are quantified at the
++//! head of a signature, and omega.rs cannot place the instances of a hypothesis in Setω at it.
++//!
++//! This pass replaces such an argument by the levels that the record holds, as hidden level
++//! arguments named after its fields: a binder `genTel : GeneralizeTel pt fe` becomes `{𝓤 𝓥 𝓦 :
++//! Level}`, a projection `.generalizedField-𝓤 genTel` becomes `𝓤`, a call that passes
++//! `mkGeneralizeTel 𝓤 𝓥 𝓦` passes the three levels, and a call that passes another term `g`
++//! passes its three projections. A clause that matches on the record, or binds it, binds the
++//! levels. A definition that binds such an argument by a λ in its body is left as it is.
++
++use std::collections::{HashMap, HashSet};
++use std::rc::Rc;
++
++use crate::emit::Library;
++use crate::omega::{hidden, is_level, result_inf, spine};
++use crate::syntax::{Arg, Binder, Clause, Defn, Pattern, QName, Sort, Term, db};
++
++#[derive(Default)]
++pub struct Report {
++    /// the records of generalized levels
++    pub tels: Vec<QName>,
++    /// the declarations whose signature or definition changed
++    pub changed: usize,
++    /// definitions left as they are, with the reason
++    pub left: Vec<(QName, &'static str)>,
++}
++
++impl Report {
++    pub fn lines(&self) -> Vec<String> {
++        let mut out = Vec::new();
++        if !self.tels.is_empty() {
++            let names: Vec<&str> = self.tels.iter().map(|q| &*q.text).collect();
++            out.push(format!(
++                "records of generalized levels made level arguments, in {} declarations (gentel.rs): {}",
++                self.changed,
++                names.join(", ")
++            ));
++        }
++        for (q, why) in &self.left {
++            out.push(format!(
++                "{}: an argument that is a record of generalized levels is left as it is, since {why} (gentel.rs)",
++                q.text
++            ));
++        }
++        out
++    }
++}
++
++type Args = Vec<Arg<Rc<Term>>>;
++
++/// A record of generalized levels: its parameters, its constructor and its fields.
++struct Tel {
++    k: usize,
++    con: QName,
++    fields: Vec<QName>,
++}
++
++fn unknown() -> Rc<Term> {
++    Rc::new(Term::Unknown)
++}
++
++fn harg(value: Rc<Term>) -> Arg<Rc<Term>> {
++    Arg {
++        info: hidden(),
++        value,
++    }
++}
++
++/// The level a field of a record of generalized levels names: `.generalizedField-𝓤` gives `𝓤`.
++fn level_name(f: &QName) -> String {
++    let t = f.text.rsplit('.').next().unwrap_or(&f.text);
++    t.strip_prefix("generalizedField-").unwrap_or(t).to_string()
++}
++
++struct Pass {
++    tels: HashMap<QName, Tel>,
++    /// field to its record
++    field: HashMap<QName, QName>,
++    /// for each declaration, the positions of its binders that are such records, with the record
++    at: HashMap<QName, Vec<(usize, QName)>>,
++}
++
++impl Pass {
++    fn tel_of(&self, t: &Term) -> Option<&QName> {
++        match t {
++            Term::Def(r, a) if self.tels.get(r).is_some_and(|tl| tl.k == a.len()) => {
++                self.tels.get_key_value(r).map(|(q, _)| q)
++            }
++            _ => None,
++        }
++    }
++
++    /// `t`, in a context where variable `depth` is a record of generalized levels `r`, in the
++    /// context where that variable is replaced by the record's levels, outermost first. Only the
++    /// variables change: `term` does the rest, once.
++    fn replace(&self, t: &Term, depth: usize, r: &QName) -> Term {
++        let tl = &self.tels[r];
++        let m = tl.fields.len();
++        let shifted = db::shift(t, m as isize, depth + 1);
++        let vals: Args = (0..tl.k)
++            .map(|_| harg(unknown()))
++            .chain((0..m).map(|i| harg(Rc::new(Term::Var(m - 1 - i, Vec::new())))))
++            .collect();
++        let sigma = [Rc::new(Term::Con(tl.con.clone(), vals))];
++        db::subst(&shifted, depth, &sigma)
++    }
++
++    /// Calls, projections and Π's rewritten, innermost first.
++    fn term(&self, t: &Term) -> Term {
++        let go = |a: &Args| -> Args {
++            a.iter()
++                .map(|x| Arg {
++                    info: x.info,
++                    value: Rc::new(self.term(&x.value)),
++                })
++                .collect()
++        };
++        match t {
++            Term::Var(x, a) => Term::Var(*x, go(a)),
++            Term::Meta(m, a) => Term::Meta(m.clone(), go(a)),
++            Term::Def(f, a) => {
++                let a = go(a);
++                if let Some(r) = self.field.get(f) {
++                    let tl = &self.tels[r];
++                    if let Some(Term::Con(c, ys)) = a.get(tl.k).map(|x| &*x.value)
++                        && *c == tl.con
++                        && a.len() == tl.k + 1
++                        && ys.len() == tl.k + tl.fields.len()
++                    {
++                        let i = tl.fields.iter().position(|g| g == f).unwrap();
++                        return (*ys[tl.k + i].value).clone();
++                    }
++                }
++                Term::Def(f.clone(), self.spread(f, a))
++            }
++            Term::Con(c, a) => Term::Con(c.clone(), self.spread(c, go(a))),
++            Term::Lam(v, x, b) => Term::Lam(*v, x.clone(), Rc::new(self.term(b))),
++            Term::Pi(a, x, b) => match self.tel_of(&a.value) {
++                Some(r) => {
++                    let tl = &self.tels[r];
++                    let body = self.term(&self.replace(b, 0, r));
++                    (tl.fields.iter().rev()).fold(body, |acc, f| {
++                        Term::Pi(harg(Rc::new(level_type())), level_name(f), Rc::new(acc))
++                    })
++                }
++                None => Term::Pi(
++                    Arg {
++                        info: a.info,
++                        value: Rc::new(self.term(&a.value)),
++                    },
++                    x.clone(),
++                    Rc::new(self.term(b)),
++                ),
++            },
++            Term::Sort(Sort::Set(l)) => Term::Sort(Sort::Set(Rc::new(self.term(l)))),
++            Term::Sort(Sort::Prop(l)) => Term::Sort(Sort::Prop(Rc::new(self.term(l)))),
++            Term::PatLam(..) | Term::Sort(_) | Term::Lit(_) | Term::Unknown => t.clone(),
++        }
++    }
++
++    /// The arguments of a call of `f`, with each record of generalized levels given as its levels.
++    fn spread(&self, f: &QName, a: Args) -> Args {
++        let Some(ps) = self.at.get(f) else { return a };
++        let mut a = a;
++        for (p, r) in ps.iter().rev() {
++            if *p >= a.len() {
++                continue;
++            }
++            let tl = &self.tels[r];
++            let levels: Args = match &*a[*p].value {
++                Term::Con(c, ys) if *c == tl.con && ys.len() == tl.k + tl.fields.len() => {
++                    ys[tl.k..].iter().map(|y| harg(y.value.clone())).collect()
++                }
++                g => (tl.fields.iter())
++                    .map(|fl| {
++                        let mut xs: Args = (0..tl.k).map(|_| harg(unknown())).collect();
++                        xs.push(Arg {
++                            info: a[*p].info,
++                            value: Rc::new(g.clone()),
++                        });
++                        harg(Rc::new(self.term(&Term::Def(fl.clone(), xs))))
++                    })
++                    .collect(),
++            };
++            a.splice(*p..=*p, levels);
++        }
++        a
++    }
++
++    /// A clause with its binders that are records of generalized levels replaced by their levels,
++    /// or None where it binds one otherwise than at the top of a pattern.
++    fn clause(&self, c: &Clause, positions: &[(usize, QName)]) -> Option<Clause> {
++        let mut c = c.clone();
++        // the patterns at those positions, from the last
++        for (p, r) in positions.iter().rev() {
++            let tl = &self.tels[r];
++            let m = tl.fields.len();
++            let pat = c.pats.get(*p)?.value.clone();
++            match pat {
++                Pattern::Con(k, ps) if k == tl.con && ps.len() >= m => {
++                    let sub: Vec<Arg<Pattern>> = (ps[ps.len() - m..].iter())
++                        .map(|x| Arg {
++                            info: hidden(),
++                            value: x.value.clone(),
++                        })
++                        .collect();
++                    c.pats.splice(*p..=*p, sub);
++                }
++                Pattern::Var(v) => {
++                    let n = c.tel.len();
++                    let j = n.checked_sub(1 + v)?;
++                    if !(self.tel_of(&c.tel[j].ty).is_some_and(|r2| r2 == r)) {
++                        return None;
++                    }
++                    c = self.unbind(&c, j, r)?;
++                    // the variable's pattern, now the levels' variables v + m - 1 … v
++                    let sub: Vec<Arg<Pattern>> = (0..m)
++                        .map(|i| Arg {
++                            info: hidden(),
++                            value: Pattern::Var(v + m - 1 - i),
++                        })
++                        .collect();
++                    c.pats.splice(*p..=*p, sub);
++                }
++                _ => return None,
++            }
++        }
++        // what is left that mentions such a record is not one of ours to change
++        if c.tel.iter().any(|b| self.tel_of(&b.ty).is_some()) {
++            return None;
++        }
++        c.tel = (c.tel.iter())
++            .map(|b| Binder {
++                name: b.name.clone(),
++                ty: Rc::new(self.term(&b.ty)),
++            })
++            .collect();
++        c.body = c.body.as_ref().map(|b| Rc::new(self.term(b)));
++        c.pats = (c.pats.iter())
++            .map(|a| Arg {
++                info: a.info,
++                value: self.pat(&a.value),
++            })
++            .collect();
++        Some(c)
++    }
++
++    fn pat(&self, p: &Pattern) -> Pattern {
++        match p {
++            Pattern::Dot(t) => Pattern::Dot(Rc::new(self.term(t))),
++            Pattern::Con(c, ps) => Pattern::Con(
++                c.clone(),
++                (ps.iter())
++                    .map(|a| Arg {
++                        info: a.info,
++                        value: self.pat(&a.value),
++                    })
++                    .collect(),
++            ),
++            p => p.clone(),
++        }
++    }
++
++    /// The clause with its telescope entry `j`, a record of generalized levels `r`, replaced by
++    /// the record's levels; its patterns' variables renumbered, the one of entry j left as it is
++    /// for the caller to replace.
++    fn unbind(&self, c: &Clause, j: usize, r: &QName) -> Option<Clause> {
++        let tl = &self.tels[r];
++        let m = tl.fields.len();
++        let n = c.tel.len();
++        let d = n - 1 - j;
++        let mut tel: Vec<Binder> = c.tel[..j].to_vec();
++        tel.extend(tl.fields.iter().map(|f| Binder {
++            name: level_name(f),
++            ty: Rc::new(level_type()),
++        }));
++        for (i, b) in c.tel.iter().enumerate().skip(j + 1) {
++            tel.push(Binder {
++                name: b.name.clone(),
++                ty: Rc::new(self.replace(&b.ty, i - 1 - j, r)),
++            });
++        }
++        fn renumber(p: &Pattern, d: usize, m: usize, this: &Pass, r: &QName) -> Option<Pattern> {
++            Some(match p {
++                Pattern::Var(v) if *v > d => Pattern::Var(v + m - 1),
++                Pattern::Var(v) => Pattern::Var(*v),
++                Pattern::Absurd(v) if *v > d => Pattern::Absurd(v + m - 1),
++                Pattern::Absurd(v) => Pattern::Absurd(*v),
++                Pattern::Dot(t) => Pattern::Dot(Rc::new(this.replace(t, d, r))),
++                Pattern::Con(k, ps) => {
++                    let mut out = Vec::new();
++                    for a in ps {
++                        if matches!(a.value, Pattern::Var(v) if v == d) {
++                            return None;
++                        }
++                        out.push(Arg {
++                            info: a.info,
++                            value: renumber(&a.value, d, m, this, r)?,
++                        });
++                    }
++                    Pattern::Con(k.clone(), out)
++                }
++                p => p.clone(),
++            })
++        }
++        let mut pats = Vec::new();
++        for a in &c.pats {
++            let value = match &a.value {
++                // the caller replaces this one
++                Pattern::Var(v) if *v == d => Pattern::Var(*v),
++                p => renumber(p, d, m, self, r)?,
++            };
++            pats.push(Arg {
++                info: a.info,
++                value,
++            });
++        }
++        Some(Clause {
++            tel,
++            pats,
++            body: c.body.as_ref().map(|b| Rc::new(self.replace(b, d, r))),
++        })
++    }
++}
++
++thread_local! {
++    static LEVEL: std::cell::RefCell<Option<Term>> = const { std::cell::RefCell::new(None) };
++}
++
++fn level_type() -> Term {
++    LEVEL.with(|l| l.borrow().clone().expect("the type Level"))
++}
++
++pub fn apply(lib: &mut Library) -> Report {
++    let mut report = Report::default();
++    // the records of generalized levels: Agda's GeneralizeTel, whose fields are all levels
++    let mut tels: HashMap<QName, Tel> = HashMap::new();
++    for (q, e) in &lib.entries {
++        if !q.text.ends_with(".GeneralizeTel") || result_inf(&e.ty) {
++            continue;
++        }
++        let Defn::Record { con, fields } = &e.defn else {
++            continue;
++        };
++        let all_levels = fields
++            .iter()
++            .all(|f| (lib.entries.get(&f.value)).is_some_and(|fe| is_level(&spine(&fe.ty).1)));
++        if all_levels && !fields.is_empty() {
++            tels.insert(
++                q.clone(),
++                Tel {
++                    k: spine(&e.ty).0.len(),
++                    con: con.clone(),
++                    fields: fields.iter().map(|f| f.value.clone()).collect(),
++                },
++            );
++        }
++    }
++    if tels.is_empty() {
++        return report;
++    }
++    let Some(level) = (lib.entries.values())
++        .find_map(|e| spine(&e.ty).0.into_iter().find(|b| is_level(&b.2)))
++        .map(|b| (*b.2).clone())
++    else {
++        return report;
++    };
++    LEVEL.with(|l| *l.borrow_mut() = Some(level));
++    let field: HashMap<QName, QName> = (tels.iter())
++        .flat_map(|(r, tl)| tl.fields.iter().map(move |f| (f.clone(), r.clone())))
++        .collect();
++    let mut pass = Pass {
++        tels,
++        field,
++        at: HashMap::new(),
++    };
++    for (q, e) in &lib.entries {
++        let ps: Vec<(usize, QName)> = (spine(&e.ty).0.iter().enumerate())
++            .filter_map(|(i, b)| pass.tel_of(&b.2).map(|r| (i, r.clone())))
++            .collect();
++        if !ps.is_empty() {
++            pass.at.insert(q.clone(), ps);
++        }
++    }
++    let own: HashSet<QName> = (pass.tels.keys().cloned())
++        .chain(pass.field.keys().cloned())
++        .chain(pass.tels.values().map(|tl| tl.con.clone()))
++        .collect();
++    let mention = |t: &Term| -> bool { mentions_any(t, &own) || mentions_callee(t, &pass.at) };
++    let qs: Vec<QName> = lib.entries.keys().cloned().collect();
++    for q in qs {
++        if own.contains(&q) {
++            continue;
++        }
++        let e = &lib.entries[&q];
++        let touched = mention(&e.ty)
++            || match &e.defn {
++                Defn::Function(cs) => cs.iter().any(|c| {
++                    c.body.as_ref().is_some_and(|b| mention(b))
++                        || c.tel.iter().any(|b| mention(&b.ty))
++                }),
++                _ => false,
++            };
++        if !touched {
++            continue;
++        }
++        let positions = pass.at.get(&q).cloned().unwrap_or_default();
++        let defn = match &e.defn {
++            Defn::Function(cs) => {
++                let mut out = Vec::new();
++                let mut ok = true;
++                for c in cs {
++                    if c.body.is_some() && positions.iter().any(|(p, _)| *p >= c.pats.len()) {
++                        report.left.push((q.clone(), "a λ in its body binds it"));
++                        ok = false;
++                        break;
++                    }
++                    match pass.clause(c, &positions) {
++                        Some(c) => out.push(c),
++                        None => {
++                            report
++                                .left
++                                .push((q.clone(), "a clause binds it inside a pattern"));
++                            ok = false;
++                            break;
++                        }
++                    }
++                }
++                if !ok {
++                    continue;
++                }
++                Defn::Function(out)
++            }
++            Defn::Data { pars, cons } => {
++                let before = positions.iter().filter(|(p, _)| *p < *pars).count();
++                let m: usize = (positions.iter())
++                    .filter(|(p, _)| *p < *pars)
++                    .map(|(_, r)| pass.tels[r].fields.len())
++                    .sum();
++                Defn::Data {
++                    pars: pars + m - before,
++                    cons: cons.clone(),
++                }
++            }
++            d => d.clone(),
++        };
++        let ty = Rc::new(pass.term(&e.ty));
++        let e = lib.entries.get_mut(&q).unwrap();
++        e.ty = ty;
++        e.defn = defn;
++        report.changed += 1;
++    }
++    report.tels = pass.tels.keys().cloned().collect();
++    report.tels.sort();
++    report
++}
++
++fn mentions_any(t: &Term, qs: &HashSet<QName>) -> bool {
++    let args = |a: &Args| a.iter().any(|x| mentions_any(&x.value, qs));
++    match t {
++        Term::Def(f, a) | Term::Con(f, a) => qs.contains(f) || args(a),
++        Term::Var(_, a) | Term::Meta(_, a) => args(a),
++        Term::Lam(_, _, b) => mentions_any(b, qs),
++        Term::Pi(a, _, b) => mentions_any(&a.value, qs) || mentions_any(b, qs),
++        Term::Sort(Sort::Set(l) | Sort::Prop(l)) => mentions_any(l, qs),
++        Term::PatLam(cs, a) => {
++            args(a)
++                || cs.iter().any(|c| {
++                    c.body.as_ref().is_some_and(|b| mentions_any(b, qs))
++                        || c.tel.iter().any(|b| mentions_any(&b.ty, qs))
++                })
++        }
++        _ => false,
++    }
++}
++
++fn mentions_callee(t: &Term, at: &HashMap<QName, Vec<(usize, QName)>>) -> bool {
++    let args = |a: &Args| a.iter().any(|x| mentions_callee(&x.value, at));
++    match t {
++        Term::Def(f, a) | Term::Con(f, a) => at.contains_key(f) || args(a),
++        Term::Var(_, a) | Term::Meta(_, a) => args(a),
++        Term::Lam(_, _, b) => mentions_callee(b, at),
++        Term::Pi(a, _, b) => mentions_callee(&a.value, at) || mentions_callee(b, at),
++        Term::Sort(Sort::Set(l) | Sort::Prop(l)) => mentions_callee(l, at),
++        Term::PatLam(cs, a) => {
++            args(a)
++                || cs.iter().any(|c| {
++                    c.body.as_ref().is_some_and(|b| mentions_callee(b, at))
++                        || c.tel.iter().any(|b| mentions_callee(&b.ty, at))
++                })
++        }
++        _ => false,
++    }
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/implicit.rs b/tools/agda2antt/src/implicit.rs
 --- a/tools/agda2antt/src/implicit.rs	1970-01-01 01:00:00
@@ -5145,9 +5757,9 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +    None
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/main.rs
---- a/tools/agda2antt/src/main.rs	2026-12-21 20:32:00
-+++ b/tools/agda2antt/src/main.rs	2026-12-21 19:15:17
-@@ -39,12 +39,19 @@
+--- a/tools/agda2antt/src/main.rs	2026-12-21 17:35:59
++++ b/tools/agda2antt/src/main.rs	2026-12-21 22:16:20
+@@ -39,12 +39,20 @@
  mod antt;
  mod antt_library;
  mod copies;
@@ -5156,6 +5768,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
  mod emit;
  mod eta;
 +mod generalize;
++mod gentel;
 +mod implicit;
 +mod inner;
 +mod levelfun;
@@ -5167,7 +5780,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
  mod params;
  mod passed;
  mod residue;
-@@ -52,7 +59,10 @@
+@@ -52,7 +60,10 @@
  mod sexp;
  mod syntax;
  mod tree;
@@ -5178,7 +5791,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
  mod users;
  mod withs;
  
-@@ -92,6 +102,9 @@
+@@ -92,6 +103,9 @@
      explicit: bool,
      /// emit and port: every field label is written 'Module-Record-label' (README, Commands)
      qualified_labels: bool,
@@ -5188,7 +5801,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
      only: Vec<String>,
      /// 'dump --own' (and 'port --own'): each root's dump holds that file's own definitions only
      own: bool,
-@@ -115,7 +128,7 @@
+@@ -115,7 +129,7 @@
  
  fn usage() -> ! {
      eprintln!(
@@ -5197,7 +5810,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
      );
      std::process::exit(2)
  }
-@@ -141,6 +154,7 @@
+@@ -141,6 +155,7 @@
          antt: PathBuf::from("antt"),
          explicit: false,
          qualified_labels: false,
@@ -5205,7 +5818,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
          only: Vec::new(),
          own: false,
          closure: false,
-@@ -195,6 +209,7 @@
+@@ -195,6 +210,7 @@
              "--again" => o.again = true,
              "--explicit-implicits" => o.explicit = true,
              "--qualified-labels" => o.qualified_labels = true,
@@ -5213,7 +5826,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              s if s.starts_with("--") => bad_command_line(&format!("there is no option {s}")),
              s => o.rest.push(s.to_string()),
          }
-@@ -1247,6 +1262,28 @@
+@@ -1247,6 +1263,35 @@
              ),
          );
      }
@@ -5228,6 +5841,13 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
 +    );
 +    // hypotheses in Setω become their instances at the levels used, before the passes below
 +    // read the signatures (omega.rs)
++    // Agda's records of generalized levels made level arguments (gentel.rs)
++    let gentel_report = gentel::apply(&mut lib);
++    passes.extend(gentel_report.lines());
++    mark(
++        "records of generalized levels made levels (gentel.rs)",
++        &mut took,
++    );
 +    let levelfun_report = levelfun::apply(&mut lib);
 +    passes.extend(levelfun_report.lines());
 +    mark("functions on levels specialized (levelfun.rs)", &mut took);
@@ -5242,7 +5862,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
      // after the copies pass, so that every call of a with-function is a call of the original
      // (withs.rs)
      let reordered = withs::reorder(&mut lib);
-@@ -1260,6 +1297,18 @@
+@@ -1260,6 +1305,18 @@
          "with-functions' calls on recursive fields (lift.rs)",
          &mut took,
      );
@@ -5261,7 +5881,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
      // every other call of a parent from its where- and with-functions (passed.rs)
      // (a group with a hand-written override is left alone: the override was written against the
      // signatures as they are. The names are not assigned yet, so the file is looked for by the
-@@ -1279,11 +1328,105 @@
+@@ -1279,11 +1336,105 @@
      let passed = passed::apply(&mut lib, &overridden);
      passes.extend(passed.lines());
      mark("helpers' calls of their parents (passed.rs)", &mut took);
@@ -5367,7 +5987,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
      // last, because the passes above change types and this one compares signatures: a copy that
      // is its original applied to only some arguments binds the rest where the two differ, and a
      // definition given as a λ with hidden arguments binds those on the left (eta.rs)
-@@ -1291,6 +1434,14 @@
+@@ -1291,6 +1442,14 @@
      let expanded = eta::apply(&mut lib, o.explicit, &refused);
      passes.extend(expanded.lines());
      mark("arguments bound on the left (eta.rs)", &mut took);
@@ -5382,7 +6002,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
      for line in &passes {
          eprintln!("agda2antt: {line}");
      }
-@@ -1772,6 +1923,7 @@
+@@ -1772,6 +1931,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: labeled.is_some(),
@@ -5390,7 +6010,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -1927,6 +2079,7 @@
+@@ -1927,6 +2087,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5398,7 +6018,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -1978,6 +2131,7 @@
+@@ -1978,6 +2139,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5406,7 +6026,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -2155,6 +2309,7 @@
+@@ -2155,6 +2317,7 @@
                  antt: PathBuf::new(),
                  explicit: false,
                  qualified_labels: false,
@@ -5414,7 +6034,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
                  only: Vec::new(),
                  own: false,
                  closure: false,
-@@ -2238,6 +2393,7 @@
+@@ -2238,6 +2401,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5422,7 +6042,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -2294,6 +2450,7 @@
+@@ -2294,6 +2458,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5430,7 +6050,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -2391,6 +2548,7 @@
+@@ -2391,6 +2556,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5438,7 +6058,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -2455,6 +2613,7 @@
+@@ -2455,6 +2621,7 @@
                  antt: PathBuf::new(),
                  explicit: false,
                  qualified_labels: false,
@@ -5446,7 +6066,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
                  only: Vec::new(),
                  own: false,
                  closure: false,
-@@ -2764,6 +2923,7 @@
+@@ -2764,6 +2931,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5454,7 +6074,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -2846,6 +3006,7 @@
+@@ -2846,6 +3014,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5462,7 +6082,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -2926,6 +3087,7 @@
+@@ -2926,6 +3095,7 @@
              antt: PathBuf::new(),
              explicit: false,
              qualified_labels: false,
@@ -5470,7 +6090,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/
              only: Vec::new(),
              own: false,
              closure: false,
-@@ -2963,6 +3125,171 @@
+@@ -2963,6 +3133,171 @@
          let go = "\ngo (suc (suc f)) n = step f n (go f n)\n";
          assert!(at(typed, &text) < at(step, &text) && at(step, &text) < at(go, &text));
          let _ = std::fs::remove_dir_all(&scratch);
@@ -6432,8 +7052,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/nested.rs b/tools/agda2antt/sr
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src/omega.rs
 --- a/tools/agda2antt/src/omega.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/omega.rs	2026-12-21 20:24:23
-@@ -0,0 +1,4076 @@
++++ b/tools/agda2antt/src/omega.rs	2026-12-21 22:52:19
+@@ -0,0 +1,4146 @@
 +// SPDX-License-Identifier: Apache-2.0
 +
 +//! Hypotheses that live in Setω, read at the levels at which they are used.
@@ -6732,8 +7352,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +    /// left with no use, and so taken out
 +    pub producers: Vec<(QName, usize)>,
 +    pub gone_defs: Vec<QName>,
-+    /// definitions whose value is a record in Setω, whose clause now binds the arguments it
-+    /// left out
++    /// definitions whose value is a record in Setω, or a copy of a function with a hypothesis in
++    /// Setω, whose clause now binds the arguments it left out
 +    pub expanded: Vec<QName>,
 +    /// names for a record in Setω, with the number of names they were made, and whether the
 +    /// name itself, with no use left, was taken out
@@ -6776,7 +7396,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +        if !self.expanded.is_empty() {
 +            let names: Vec<&str> = self.expanded.iter().map(|q| &*q.text).collect();
 +            out.push(format!(
-+                "definitions whose value is a record in Setω, whose clause left out its last arguments, now binding them so that they are made parts like the others: {}",
++                "definitions whose value is a record in Setω, or a copy of a function with a hypothesis in Setω, whose clause left out its last arguments, now binding them so that they are made parts like the others: {}",
 +                names.join(", ")
 +            ));
 +        }
@@ -6840,6 +7460,9 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +    part_of: HashMap<QName, (QName, usize)>,
 +    /// the constructors of the records over levels
 +    cons: HashMap<QName, (QName, usize)>,
++    /// the fields of the records in a universe, with their record: like a constructor, a field
++    /// takes its record's parameters first
++    rfield: HashMap<QName, QName>,
 +}
 +
 +impl<'a> Omega<'a> {
@@ -6862,6 +7485,16 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +            prods: HashMap::new(),
 +            part_of: HashMap::new(),
 +            cons: HashMap::new(),
++            rfield: (lib.entries.iter())
++                .filter(|(_, e)| !result_inf(&e.ty))
++                .flat_map(|(q, e)| match &e.defn {
++                    Defn::Record { fields, .. } => fields
++                        .iter()
++                        .map(|f| (f.value.clone(), q.clone()))
++                        .collect(),
++                    _ => Vec::new(),
++                })
++                .collect(),
 +        }
 +    }
 +
@@ -8004,14 +8637,32 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +        }
 +    }
 +
-+    /// The parameters of a data type, or of a constructor's data type.
++    /// The parameters of a data type, or of a constructor's data type; likewise of a record in
++    /// a universe, of its constructor and of its fields.
 +    fn data_pars(&self, q: &QName) -> Option<usize> {
-+        match &self.entry(q)?.defn {
++        let e = self.entry(q)?;
++        if let Some(r) = self.rfield.get(q) {
++            return self.data_pars(r);
++        }
++        match &e.defn {
 +            Defn::Data { pars, .. } => Some(*pars),
++            Defn::Record { .. } if !result_inf(&e.ty) => Some(spine(&e.ty).0.len()),
 +            Defn::DataCons { data, .. } => match &self.entry(data)?.defn {
-+                Defn::Data { pars, .. } => Some(*pars),
++                Defn::Data { .. } | Defn::Record { .. } => self.data_pars(data),
 +                _ => None,
 +            },
++            _ => None,
++        }
++    }
++
++    /// The data type of a constructor, or the record of a constructor or of a field, whose
++    /// parameters these take first.
++    fn owner(&self, q: &QName) -> Option<QName> {
++        if let Some(r) = self.rfield.get(q) {
++            return Some(r.clone());
++        }
++        match &self.entry(q)?.defn {
++            Defn::DataCons { data, .. } => Some(data.clone()),
 +            _ => None,
 +        }
 +    }
@@ -8110,7 +8761,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +            return an;
 +        }
 +        if info.rewritable
-+            && let Defn::DataCons { data, .. } = &e.defn
++            && let Some(data) = &self.owner(q)
++            && self.data_pars(q).is_some()
 +        {
 +            // a constructor's parameters are its data type's: their instances are the same
 +            let pars = self.data_pars(q).unwrap_or(0);
@@ -8210,7 +8862,12 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +                an.clause(c, full, former);
 +            }
 +        }
-+        if let Defn::Data { pars, cons } = &e.defn {
++        let datalike = match &e.defn {
++            Defn::Data { pars, cons } => Some((*pars, cons.clone())),
++            Defn::Record { con, .. } => self.data_pars(q).map(|k| (k, vec![con.clone()])),
++            _ => None,
++        };
++        if let Some((pars, cons)) = &datalike {
 +            // the constructors' types read the parameters as the data type's own
 +            for c in cons {
 +                let Some(ce) = self.entry(c) else { continue };
@@ -9910,6 +10567,17 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +        om.recs.keys().cloned().collect()
 +    };
 +    report.expanded = eta_expand_producers(lib, &setw_recs);
++    // `takers`: the functions with hypotheses in Setω, with the number of arguments they take
++    let takers: HashMap<QName, usize> = {
++        let mut om = Omega::new(lib, &broken);
++        om.compute_recs();
++        (lib.entries.iter())
++            .map(|(q, e)| (q, spine(&e.ty).0))
++            .filter(|(_, bs)| bs.iter().any(|(_, _, d)| om.omega_kind(d).is_some()))
++            .map(|(q, bs)| (q.clone(), bs.len()))
++            .collect()
++    };
++    report.expanded.extend(eta_expand_copies(lib, &takers));
 +    // a definition whose value is a record in Setω gets its parts, one for each record over
 +    // levels, after it
 +    let made: Vec<(QName, Prod, Vec<Entry>)> = {
@@ -10440,6 +11108,26 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +/// the clause binds the rest too, and its right-hand side is applied to them. Returns those
 +/// definitions.
 +fn eta_expand_producers(lib: &mut Library, recs: &HashSet<QName>) -> Vec<QName> {
++    eta_expand(
++        lib,
++        &|e, _| matches!(&*spine(&e.ty).1, Term::Def(r, _) if recs.contains(r)),
++    )
++}
++
++/// Likewise a definition whose one clause applies a function with hypotheses in Setω to fewer
++/// arguments than it takes (`takers` gives each with that number), as the copies that `open Joins (λ x y → x ≤ y)` makes of
++/// `Joins.upper-bound` in `Locales.Frame`: the levels at which such a function reads its
++/// hypotheses may come among the arguments left out (`{𝓦}` of `upper-bound : Fam 𝓦 A → …`).
++fn eta_expand_copies(lib: &mut Library, takers: &HashMap<QName, usize>) -> Vec<QName> {
++    eta_expand(
++        lib,
++        &|_, body| matches!(body, Term::Def(g, a) if takers.get(g).is_some_and(|n| a.len() < *n)),
++    )
++}
++
++/// Binds the arguments that the one clause of a definition leaves out, where `wanted` holds of
++/// the definition and its clause's body.
++fn eta_expand(lib: &mut Library, wanted: &dyn Fn(&Entry, &Term) -> bool) -> Vec<QName> {
 +    let mut done = Vec::new();
 +    for q in lib.order.clone() {
 +        let Some(e) = lib.entries.get(&q) else {
@@ -10449,10 +11137,12 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +            continue;
 +        };
 +        let [c] = cs.as_slice() else { continue };
-+        let (bs, res) = spine(&e.ty);
-+        let Term::Def(r, _) = &*res else { continue };
++        let (bs, _) = spine(&e.ty);
 +        let n = c.pats.len();
-+        if !recs.contains(r) || n >= bs.len() || c.tel.len() != n {
++        if n >= bs.len() || c.tel.len() != n {
++            continue;
++        }
++        if !c.body.as_ref().is_some_and(|b| wanted(e, b)) {
 +            continue;
 +        }
 +        if !c
@@ -10510,9 +11200,238 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +        module_hash: q.module_hash,
 +    }
 +}
+diff -ruN -x target -x .git a/tools/agda2antt/src/params.rs b/tools/agda2antt/src/params.rs
+--- a/tools/agda2antt/src/params.rs	2026-12-21 17:35:59
++++ b/tools/agda2antt/src/params.rs	2026-12-22 09:00:33
+@@ -123,6 +123,33 @@
+     .then_some(r)
+ }
+ 
++/// The type former R of binder k of 'ty', where that binder's type is 'R ȳ' and some of the k
++/// binders before it stand in ȳ as variables, once each: for each of those binders, the position
++/// in ȳ where it stands. None where none does.
++fn principal_positions(ty: &Term, k: usize) -> Option<(&QName, Vec<Option<usize>>)> {
++    let mut t = ty;
++    for _ in 0..k {
++        let Term::Pi(_, _, cod) = t else { return None };
++        t = cod;
++    }
++    let Term::Pi(dom, _, _) = t else { return None };
++    let Term::Def(r, over) = &*dom.value else {
++        return None;
++    };
++    let at: Vec<Option<usize>> = (0..k)
++        .map(|j| {
++            let mut found = over.iter().enumerate().filter(
++                |(_, a)| matches!(&*a.value, Term::Var(v, vs) if vs.is_empty() && *v == k - 1 - j),
++            );
++            match (found.next(), found.next()) {
++                (Some((i, _)), None) => Some(i),
++                _ => None,
++            }
++        })
++        .collect();
++    at.iter().any(Option::is_some).then_some((r, at))
++}
++
+ struct Pass {
+     declared: HashMap<QName, Rc<Term>>,
+     /// data types, record types and postulates: what Agda takes for a principal argument's
+@@ -146,7 +173,16 @@
+         if k == 0 || args.len() <= k || !self.functions.contains(f) {
+             return None;
+         }
+-        let r = principal_former(self.declared.get(f)?, k)?;
++        let declared = self.declared.get(f)?;
++        // where the principal binder's type is R applied to the dropped binders, each dropped
++        // binder j is the argument at[j] of R; otherwise (a type former that the copies pass
++        // made the original, which leaves out a parameter of the copying module's that R does
++        // not take: 'Locale pt fe 𝓤 𝓥 𝓦' for the copy's 'Locale pt fe sr 𝓤 𝓥 𝓦') each
++        // dropped binder that R's arguments show as a variable, and the others stay '_'
++        let (r, at): (&QName, Vec<Option<usize>>) = match principal_former(declared, k) {
++            Some(r) => (r, (0..k).map(Some).collect()),
++            None => principal_positions(declared, k)?,
++        };
+         if !self.formers.contains(r) {
+             return None;
+         }
+@@ -165,7 +201,7 @@
+             // constructor whose type has closed leading arguments ('ez : Even zero'). The
+             // original's constructor of a parameterized type has the parameter as a binder of its
+             // own, and its term shows that argument only as 'unknown': nothing to read there.
+-            Term::Con(c, _) => {
++            Term::Con(c, cargs) => {
+                 let mut t: &Term = self.declared.get(c)?;
+                 let mut own = 0;
+                 while let Term::Pi(_, _, cod) = t {
+@@ -175,42 +211,145 @@
+                 let Term::Def(head, given) = t else {
+                     return None;
+                 };
+-                if given.len() < k
+-                    || given[..k]
+-                        .iter()
+-                        .any(|a| (0..own).any(|j| a.value.mentions(j)))
+-                {
++                if given.len() < k {
+                     return None;
+                 }
+-                Term::Def(
+-                    head.clone(),
+-                    given
+-                        .iter()
+-                        .take(k)
+-                        // (closed, so the shift out of the constructor's binders changes nothing)
+-                        .map(|a| Arg {
+-                            info: a.info,
+-                            value: Rc::new(db::shift(&a.value, -(own as isize), 0)),
+-                        })
+-                        .collect(),
+-                )
++                if given[..k]
++                    .iter()
++                    .any(|a| (0..own).any(|j| a.value.mentions(j)))
++                {
++                    // the constructor's own binders stand there (the parameters of the
++                    // original's constructor): those the types of its fields show, matched
++                    // against the types of the values given for them ('funᵈ _ _ (record { h =
++                    // … ; h-is-homomorphism = ϑ })', where Agda split a variable into a record
++                    // pattern, with ϑ's type in the frame)
++                    let ty = self.from_fields(c, cargs, cx)?;
++                    let Term::Def(head2, given2) = &ty else {
++                        return None;
++                    };
++                    if head2 != head || given2.len() < k {
++                        return None;
++                    }
++                    ty
++                } else {
++                    Term::Def(
++                        head.clone(),
++                        given
++                            .iter()
++                            .take(k)
++                            // (closed, so the shift out of the constructor's binders changes nothing)
++                            .map(|a| Arg {
++                                info: a.info,
++                                value: Rc::new(db::shift(&a.value, -(own as isize), 0)),
++                            })
++                            .collect(),
++                    )
++                }
+             }
+             _ => return None,
+         };
+         let Term::Def(head, given) = ty else {
+             return None;
+         };
+-        if head != *r || given.len() < k {
++        if head != *r || at.iter().flatten().any(|i| *i >= given.len()) {
+             return None;
+         }
+         let mut out: Args = (0..k)
+             .map(|j| Arg {
+                 info: args[j].info,
+-                value: given[j].value.clone(),
++                value: match at[j] {
++                    Some(i) => given[i].value.clone(),
++                    None => args[j].value.clone(),
++                },
+             })
+             .collect();
+         out.extend(args[k..].iter().cloned());
+         Some(out)
++    }
++
++    /// The type that the constructor c's declared type ends in, at the call 'c cargs' in the frame
++    /// cx, with the constructor's binders read off by matching the type of each of its binders
++    /// against the type of the value given for it, where that type is known (a variable of the
++    /// frame, a name without arguments). The values given are the last of cargs. None unless
++    /// every binder that the type mentions is read off.
++    fn from_fields(&self, c: &QName, cargs: &Args, cx: &Context) -> Option<Term> {
++        let mut binders: Vec<&Term> = Vec::new();
++        let mut t: &Term = self.declared.get(c)?;
++        while let Term::Pi(a, _, cod) = t {
++            binders.push(&a.value);
++            t = cod;
++        }
++        let own = binders.len();
++        if cargs.len() > own {
++            return None;
++        }
++        let first = own - cargs.len();
++        let mut sol: Vec<Option<Term>> = vec![None; own];
++        for (i, a) in cargs.iter().enumerate() {
++            if !matches!(&*a.value, Term::Unknown) {
++                sol[first + i] = Some((*a.value).clone());
++            }
++        }
++        for (i, a) in cargs.iter().enumerate() {
++            let j = first + i;
++            let vty = match &*a.value {
++                Term::Var(x, xs) if xs.is_empty() => {
++                    let at = cx.len().checked_sub(1 + x)?;
++                    match cx[at].as_ref() {
++                        Some(ty) => db::shift(ty, (*x + 1) as isize, 0),
++                        None => continue,
++                    }
++                }
++                Term::Def(d, ds) if ds.is_empty() => match self.declared.get(d) {
++                    Some(ty) => (**ty).clone(),
++                    None => continue,
++                },
++                _ => continue,
++            };
++            matched(binders[j], &vty, 0, j, &mut sol);
++        }
++        // binder j is variable own-1-j at the end of the type
++        let sigma: Vec<Rc<Term>> = (0..own)
++            .map(|x| Rc::new(sol[own - 1 - x].clone().unwrap_or(Term::Unknown)))
++            .collect();
++        if (0..own).any(|x| sol[own - 1 - x].is_none() && t.mentions(x)) {
++            return None;
++        }
++        return Some(db::subst(t, 0, &sigma));
++
++        /// Match the pattern p, standing under the first nb binders of the constructor and
++        /// 'depth' binders of its own, against v, standing under the same 'depth' binders in
++        /// the frame: an unsolved constructor binder meets a value that mentions none of the
++        /// 'depth' binders. Where the two differ in shape nothing is learnt.
++        fn matched(p: &Term, v: &Term, depth: usize, nb: usize, sol: &mut [Option<Term>]) {
++            let both = |ps: &[Arg<Rc<Term>>], vs: &[Arg<Rc<Term>>], sol: &mut [Option<Term>]| {
++                if ps.len() == vs.len() {
++                    for (a, b) in ps.iter().zip(vs) {
++                        matched(&a.value, &b.value, depth, nb, sol);
++                    }
++                }
++            };
++            match (p, v) {
++                (Term::Var(x, ps), _) if *x >= depth && *x - depth < nb => {
++                    let j = nb - 1 - (*x - depth);
++                    if ps.is_empty() && sol[j].is_none() && !(0..depth).any(|k| v.mentions(k)) {
++                        sol[j] = Some(db::shift(v, -(depth as isize), 0));
++                    }
++                }
++                (Term::Var(x, ps), Term::Var(y, vs)) if x == y && *x < depth => both(ps, vs, sol),
++                (Term::Def(f, ps), Term::Def(g, vs)) if f == g => both(ps, vs, sol),
++                (Term::Con(f, ps), Term::Con(g, vs)) if f == g => both(ps, vs, sol),
++                (Term::Pi(a, _, b), Term::Pi(c, _, d)) => {
++                    matched(&a.value, &c.value, depth, nb, sol);
++                    matched(b, d, depth + 1, nb, sol);
++                }
++                (Term::Lam(_, _, b), Term::Lam(_, _, d)) => matched(b, d, depth + 1, nb, sol),
++                (Term::Sort(Sort::Set(l)), Term::Sort(Sort::Set(m))) => {
++                    matched(l, m, depth, nb, sol)
++                }
++                _ => {}
++            }
++        }
+     }
+ 
+     fn args(&self, xs: &Args, cx: &mut Context) -> Args {
 diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/src/passed.rs
---- a/tools/agda2antt/src/passed.rs	2026-12-21 20:32:00
-+++ b/tools/agda2antt/src/passed.rs	2026-12-21 16:50:29
+--- a/tools/agda2antt/src/passed.rs	2026-12-21 17:35:59
++++ b/tools/agda2antt/src/passed.rs	2026-12-22 08:51:20
 @@ -53,13 +53,34 @@
      pub written_out: Vec<QName>,
      /// a with-function whose match is now written in the clause that has the 'with'
@@ -10962,7 +11881,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
          {
              let field = Term::Def(f.clone(), xs[..=k].to_vec());
              let (j, own, _) = abstracted(cx, c, &field, Some(ty), around, recs)?;
-@@ -1189,16 +1465,139 @@
+@@ -1189,16 +1465,261 @@
      Err("the converter does not work out a type where it stands".into())
  }
  
@@ -10971,15 +11890,137 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
 +/// of definitions by copatterns ('a ≼ u', the field '_≼_' of the instance 'Curly-Order-ℕ∞-ℕ∞'
 +/// whose clause for it is '_≼ℕ∞_').
  fn function_type(lib: &Library, mut ty: Term) -> Term {
++    BUDGET.with(|b| b.set(200));
      while let Term::Def(f, xs) = &ty
 -        && let Some(unfolded) = unfold_name(lib, f, xs)
-+        && let Some(unfolded) = unfold_name(lib, f, xs).or_else(|| field_of_copatterns(lib, f, xs))
++        && let Some(unfolded) = unfold_step(lib, f, xs)
      {
          ty = unfolded;
      }
      ty
  }
  
++thread_local! {
++    /// how many more unfoldings one reading of a type may make (unfold_matching unfolds the
++    /// arguments it matches too, and those may branch)
++    static BUDGET: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
++}
++
++/// One unfolding of 'f xs' by any of the ways below, within the budget.
++fn unfold_step(lib: &Library, f: &QName, xs: &Args) -> Option<Term> {
++    let left = BUDGET.with(|b| b.get());
++    if left == 0 {
++        return None;
++    }
++    BUDGET.with(|b| b.set(left - 1));
++    unfold_name(lib, f, xs)
++        .or_else(|| field_of_copatterns(lib, f, xs))
++        .or_else(|| unfold_matching(lib, f, xs))
++}
++
++/// One unfolding of a function with exactly one clause whose patterns are variables or
++/// constructor patterns, where each argument at a constructor pattern unfolds (unfold_step, a few
++/// times at most) to that constructor: TypeTopology's '_holds (P , _) = P', at 'is-upwards-closed
++/// (𝜸₀ ks) holds', whose argument unfolds to a pair. A record's field is such a function, so a
++/// projection of a record value is computed too. None for anything else.
++fn unfold_matching(lib: &Library, f: &QName, args: &Args) -> Option<Term> {
++    use crate::syntax::db;
++    fn bind(
++        lib: &Library,
++        p: &Pattern,
++        t: &Rc<Term>,
++        sigma: &mut [Option<Rc<Term>>],
++        eta: bool,
++    ) -> Option<()> {
++        match p {
++            Pattern::Var(x) => {
++                *sigma.get_mut(*x)? = Some(t.clone());
++                Some(())
++            }
++            Pattern::Dot(_) => Some(()),
++            Pattern::Con(c, ps) => {
++                let mut t: Term = (**t).clone();
++                for _ in 0..8 {
++                    let Term::Def(g, ys) = &t else { break };
++                    match unfold_step(lib, g, ys) {
++                        Some(u) => t = u,
++                        None => break,
++                    }
++                }
++                // a record's constructor pattern at a value that is no constructor: its fields
++                // are the value's projections, by η (Agda's own reading of a record pattern),
++                // each with its parameters left unknown, as Agda writes a projection
++                if eta
++                    && !matches!(&t, Term::Con(d, _) if d == c)
++                    && let Some(Defn::DataCons { data, .. }) = lib.entries.get(c).map(|e| &e.defn)
++                    && let Some(Defn::Record { con, fields }) =
++                        lib.entries.get(data).map(|e| &e.defn)
++                    && con == c
++                    && fields.len() == ps.len()
++                {
++                    for (q, f) in ps.iter().zip(fields) {
++                        let [fcl] = clauses_of(lib, &f.value)? else {
++                            return None;
++                        };
++                        let k = fcl
++                            .pats
++                            .iter()
++                            .position(|p| matches!(p.value, Pattern::Con(..)))?;
++                        let mut xs: Vec<Arg<Rc<Term>>> = (0..k)
++                            .map(|_| Arg {
++                                info: fcl.pats[0].info,
++                                value: Rc::new(Term::Unknown),
++                            })
++                            .collect();
++                        xs.push(Arg {
++                            info: fcl.pats[k].info,
++                            value: Rc::new(t.clone()),
++                        });
++                        bind(
++                            lib,
++                            &q.value,
++                            &Rc::new(Term::Def(f.value.clone(), xs)),
++                            sigma,
++                            eta,
++                        )?;
++                    }
++                    return Some(());
++                }
++                // (a constructor's call may carry its parameters, which params.rs gave back
++                // to it; its fields are the last arguments, as many as the pattern has)
++                let Term::Con(d, ys) = &t else { return None };
++                if d != c || ys.len() < ps.len() {
++                    return None;
++                }
++                for (q, y) in ps.iter().zip(&ys[ys.len() - ps.len()..]) {
++                    bind(lib, &q.value, &y.value, sigma, eta)?;
++                }
++                Some(())
++            }
++            _ => None,
++        }
++    }
++    let [cl] = clauses_of(lib, f)? else {
++        return None;
++    };
++    let body = cl.body.as_ref()?;
++    if args.len() < cl.pats.len() || !cl.pats.iter().any(|p| matches!(p.value, Pattern::Con(..))) {
++        return None;
++    }
++    // (a projection, whose clause gives a variable of its record pattern, computes only on a
++    // constructor: by η at any other value it would give itself back)
++    let eta = !matches!(&**body, Term::Var(_, ys) if ys.is_empty());
++    let mut sigma: Vec<Option<Rc<Term>>> = vec![None; cl.tel.len()];
++    for (p, a) in cl.pats.iter().zip(args) {
++        bind(lib, &p.value, &a.value, &mut sigma, eta)?;
++    }
++    let sigma: Vec<Rc<Term>> = sigma.into_iter().collect::<Option<_>>()?;
++    Some(db::apply(
++        &db::subst(body, 0, &sigma),
++        &args[cl.pats.len()..],
++    ))
++}
++
 +/// 'f (c ā) x̄' for a field f and a definition c by copatterns whose clause for f binds only
 +/// variables before the projection: that clause's body at ā, applied to x̄. None for anything else.
 +/// 'f r x̄' with r the parent p at the helper's leading variables 'depth' binders up, where p gives the field f by a copattern clause whose patterns are
@@ -11104,7 +12145,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
  /// The argument places of p that a call passed in may be made general in: 'λ a. p a y' is passed
  /// and the helper says 'rec (suc a)'. A call passed as it stands can be made whichever clause of the
  /// helper is taken: the README's "Evaluation" has the figures. antt takes a place for general only where no
-@@ -1250,7 +1649,7 @@
+@@ -1250,7 +1771,7 @@
      ty: Option<Term>,
      around: &[Around],
      recs: &mut Vec<Rec>,
@@ -11113,7 +12154,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
      let Helper { lib, g, p, q, .. } = *cx;
      let n = c.tel.len();
      let scope = n + around.len();
-@@ -1266,6 +1665,13 @@
+@@ -1266,6 +1787,13 @@
      let mut declared: Vec<(Term, usize)> = Vec::new();
      let mut general: Vec<(usize, String)> = Vec::new();
      let mut written: Vec<(Arg<Rc<Term>>, usize)> = Vec::new();
@@ -11127,7 +12168,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
      for (i, a) in args.iter().enumerate() {
          ty = function_type(lib, ty);
          let Term::Pi(dom, x, cod) = &ty else {
-@@ -1281,6 +1687,7 @@
+@@ -1281,6 +1809,7 @@
          // (matches §11).)
          if let Some(o) = crate::lift::bare(&a.value, scope, 0).filter(|o| *o >= q)
              && cx.matched.get(i) == Some(&true)
@@ -11135,7 +12176,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
          {
              return Err(format!(
                  "a call in {} has the variable '{}', which {} binds itself, as argument {} of {}, which matches on that argument: the variable is no part of the pattern of the clause that the call would be made in",
-@@ -1416,14 +1823,121 @@
+@@ -1416,14 +1945,121 @@
          );
          call = Term::Lam(Visibility::Visible, x, Rc::new(call));
      }
@@ -11263,7 +12304,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
  #[cfg(test)]
  mod tests {
      use super::*;
-@@ -1636,4 +2150,164 @@
+@@ -1636,4 +2272,164 @@
              }
          }
      }
@@ -11429,7 +12470,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
 +    found.get()
  }
 diff -ruN -x target -x .git a/tools/agda2antt/src/residue.rs b/tools/agda2antt/src/residue.rs
---- a/tools/agda2antt/src/residue.rs	2026-12-21 20:32:00
+--- a/tools/agda2antt/src/residue.rs	2026-12-21 17:35:59
 +++ b/tools/agda2antt/src/residue.rs	2026-12-20 08:30:56
 @@ -246,7 +246,22 @@
  fn exported(name: &str, block: &str) -> Vec<String> {
@@ -12232,7 +13273,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/tuple.rs b/tools/agda2antt/src
 +    }
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/src/uncurry.rs
---- a/tools/agda2antt/src/uncurry.rs	2026-12-21 20:32:00
+--- a/tools/agda2antt/src/uncurry.rs	2026-12-21 17:35:59
 +++ b/tools/agda2antt/src/uncurry.rs	2026-12-21 08:37:37
 @@ -100,6 +100,45 @@
      }

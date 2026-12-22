@@ -14,11 +14,11 @@ from-＝ {A = A} {fam = fam} r x refl = (r).ctr
 
 -- @generated to-＝
 abbrev pub to-＝ {𝓤 𝓦} : {A : ◌̇ {𝓤}} → {a : A} → {fam : A → ◌̇ {𝓦}} → (r₀ : Has-Id-Sys₀ {𝓤, 𝓦} A a fam) → (r₁ : Has-Id-Sys₁ {𝓤, 𝓦, 𝓤} A a fam r₀) → (x : A) → (x' : fam x) → ◌＝◌ {𝓤} {X = A} a x
-to-＝ {A = A} {a = a} {fam = fam} r₀ r₁ = (r₁).ind (λ x q. ◌＝◌ {𝓤} {X = A} a x) (refl {x = a})
+to-＝ {A = A} {a = a} {fam = fam} r₀ r₁ x x' = (r₁).ind (λ x'' q. ◌＝◌ {𝓤} {X = A} a x'') (refl {x = a}) x x'
 
 -- @generated aux
 abbrev pub aux {𝓤 𝓦} : {A : ◌̇ {𝓤}} → {a : A} → {fam : A → ◌̇ {𝓦}} → (r₀ : Has-Id-Sys₀ {𝓤, 𝓦} A a fam) → (r₁ : Has-Id-Sys₁ {𝓤, 𝓦, 𝓤} A a fam r₀) → (r₂ : Has-Id-Sys₁ {𝓤, 𝓦, 𝓦} A a fam r₀) → (x : A) → (q : fam x) → (x' : A) → (q' : fam x') → ◌＝◌ {𝓦} {X = fam x'} (from-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ x' (to-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ r₁ x' q')) q'
-aux {A = A} {a = a} {fam = fam} r₀ r₁ r₂ x q = (r₂).ind (λ x' q'. ◌＝◌ {𝓦} {X = fam x'} (from-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ x' (to-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ r₁ x' q')) q') (ap {𝓤, 𝓦} {X = ◌＝◌ {𝓤} {X = A} a a} {Y = fam a} (from-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ a) {x = (r₁).ind (λ v v'. ◌＝◌ {𝓤} {X = A} a v) (refl {x = a}) a (r₀).ctr} {x' = refl {x = a}} ((r₁).ind-β (λ v v'. ◌＝◌ {𝓤} {X = A} a v) (refl {x = a})))
+aux {A = A} {a = a} {fam = fam} r₀ r₁ r₂ x q x' q' = (r₂).ind (λ x'' q''. ◌＝◌ {𝓦} {X = fam x''} (from-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ x'' (to-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ r₁ x'' q'')) q'') (ap {𝓤, 𝓦} {X = ◌＝◌ {𝓤} {X = A} a a} {Y = fam a} (from-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = fam} r₀ a) {x = (r₁).ind (λ v v'. ◌＝◌ {𝓤} {X = A} a v) (refl {x = a}) a (r₀).ctr} {x' = refl {x = a}} ((r₁).ind-β (λ v v'. ◌＝◌ {𝓤} {X = A} a v) (refl {x = a}))) x' q'
 
 -- @generated to-＝-is-equiv
 -- OVERRIDE (hand-written: overrides/UF.IdentitySystems.Has-Id-Sys/to-＝-is-equiv.antt)

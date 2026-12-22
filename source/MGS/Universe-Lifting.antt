@@ -269,7 +269,7 @@ global-≃-ap'⁼ ua A₀ A₁ A₂ φ₀ φ₁ X Y e' = ◌≃⟨◌⟩◌ {�
 
 -- @generated global-≃-ap
 abbrev pub global-≃-ap {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (A₀ : global-property-of-types {𝓤}) → (A₁ : global-property-of-types {𝓤 ⊔ 𝓥}) → (A₂ : global-property-of-types {𝓥}) → (-₀ : cumulative {𝓤, 𝓥} A₀ A₁) → (-₁ : cumulative {𝓥, 𝓤} A₂ A₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤, 𝓥} (A₀ X) (A₂ Y)
-global-≃-ap ua A₀ A₁ A₂ -₀ -₁ = global-≃-ap'⁼ {𝓤, 𝓥} ua A₀ A₁ A₂ -₀ -₁
+global-≃-ap ua A₀ A₁ A₂ -₀ -₁ X Y x = global-≃-ap'⁼ {𝓤, 𝓥} ua A₀ A₁ A₂ -₀ -₁ X Y x
 
 -- @generated d⁺
 abbrev pub d⁺ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y)

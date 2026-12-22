@@ -13,17 +13,17 @@ pub mod 𝕍-is-locally-small
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated ◌≈◌
 abbrev pub ◌≈◌ {𝓤 𝓥 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {X : ◌̇ {𝓣}} → (x : A → X) → (x' : B → X) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓣}
-◌≈◌ pt₀ pt₁ = UF⋅CumulativeHierarchy.◌≈◌ {𝓤, 𝓥, 𝓣} pt₀ pt₁
+◌≈◌ pt₀ pt₁ {A = A} {B = B} {X = X} x x' = UF⋅CumulativeHierarchy.◌≈◌ {𝓤, 𝓥, 𝓣} pt₀ pt₁ {A = A} {B = B} {X = X} x x'
 
 -- @generated ◌≲◌
 abbrev pub ◌≲◌ {𝓤 𝓥 𝓣} : (pt : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {X : ◌̇ {𝓣}} → (x : A → X) → (x' : B → X) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓣}
-◌≲◌ pt = UF⋅CumulativeHierarchy.◌≲◌ {𝓤, 𝓥, 𝓣} pt
+◌≲◌ pt {A = A} {B = B} {X = X} x x' = UF⋅CumulativeHierarchy.◌≲◌ {𝓤, 𝓥, 𝓣} pt {A = A} {B = B} {X = X} x x'
 
 -- @generated cumulative-hierarchy-exists-◌∈◌
 abbrev pub cumulative-hierarchy-exists-◌∈◌ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₁) → (fe : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (pe : Prop-Ext {𝓤 + 1}) → (r₀ : cumulative-hierarchy-exists₀ {𝓤} pt₀) → (r₁ : cumulative-hierarchy-exists₁ {𝓤, 𝓤 + 2} pt₀ pt₁ r₀) → (x : (r₀).𝕍) → (x' : (r₀).𝕍) → ◌̇ {𝓤 + 1}
-cumulative-hierarchy-exists-◌∈◌ pt₀ pt₁ pt₂ pt₃ fe pe r₀ r₁ = cumulative-hierarchy-exists.◌∈◌ {𝓤} pt₀ pt₁ pt₂ pt₃ fe pe r₀ r₁
+cumulative-hierarchy-exists-◌∈◌ pt₀ pt₁ pt₂ pt₃ fe pe r₀ r₁ x x' = cumulative-hierarchy-exists.◌∈◌ {𝓤} pt₀ pt₁ pt₂ pt₃ fe pe r₀ r₁ x x'
 

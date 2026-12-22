@@ -12,11 +12,11 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated sup-is-compact∙
 abbrev pub sup-is-compact∙ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : is-compact∙ {𝓤} I) → (x' : (i : I) → is-compact∙ {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))) → is-compact∙ {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α))

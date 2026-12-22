@@ -27,7 +27,7 @@ use VibeTopology.Various.Pataraia.Defs.lemma₂·₁
 
 -- @generated ◌⊑◌
 abbrev pub ◌⊑◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (x' : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → ◌̇ {𝓤}
-◌⊑◌ pt 𝓓 patternInTele0 I f fm fi = underlying-order {𝓤, 𝓤, 𝓤} pt pt 𝓓
+◌⊑◌ pt 𝓓 patternInTele0 I f fm fi x x' = underlying-order {𝓤, 𝓤, 𝓤} pt pt 𝓓 x x'
 
 -- @generated D
 abbrev pub D {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → ◌̇ {𝓤}
@@ -39,7 +39,7 @@ C₃ pt fe 𝓓 patternInTele0 I f fm fi = λ A. Universal.∀[꞉]-syntax {𝓤
 
 -- @generated C₁
 abbrev pub C₁ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}) → Ω {𝓤 + 1}
-C₁ pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi = is-closed-under-directed-supsₚ {𝓤, 𝓤, 𝓤, 𝓤} pt pt fe₀ fe₀ fe₀ fe₁ 𝓓
+C₁ pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi x = is-closed-under-directed-supsₚ {𝓤, 𝓤, 𝓤, 𝓤} pt pt fe₀ fe₀ fe₀ fe₁ 𝓓 x
 
 -- @generated C
 abbrev pub C {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}) → Ω {𝓤 + 1}
@@ -59,7 +59,7 @@ C₂ pt 𝓓 patternInTele0 I f fm fi = λ A. A (patternInTele0).pr₁
 
 -- @generated ⋂
 abbrev pub ⋂ {𝓤 𝓤₁ 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (fe₀ : Fun-Ext {𝓤₁ ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓦, 𝓥}) → (ρ : Propositional-Resizing {(𝓤₁ ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → {X : ◌̇ {𝓤₁}} → (x : (X → Ω {𝓥}) → Ω {𝓦}) → (x' : X) → Ω {𝓥}
-⋂ pt 𝓓 patternInTele0 I f fm fi fe₀ fe₁ ρ = UF⋅Powerset-Resizing.⋂ {𝓤₁, 𝓥, 𝓦} fe₀ fe₁ ρ
+⋂ pt 𝓓 patternInTele0 I f fm fi fe₀ fe₁ ρ {X = X} x x' = UF⋅Powerset-Resizing.⋂ {𝓤₁, 𝓥, 𝓦} fe₀ fe₁ ρ {X = X} x x'
 
 -- @generated B₂
 abbrev pub B₂ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (ρ : Propositional-Resizing {𝓤 + 1, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → ◌∈◌ {𝓤 + 1, 𝓤} {X = D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}} (⋂ {𝓤, 𝓤, 𝓤, 𝓤 + 1} pt 𝓓 patternInTele0 I f fm fi fe₂ fe₁ ρ {X = D {𝓤} pt 𝓓 patternInTele0 I f fm fi} (C {𝓤} pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi)) (C₂ {𝓤} pt 𝓓 patternInTele0 I f fm fi)
@@ -99,7 +99,7 @@ d₀ pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi = ι {𝓤} pt fe₀ 
 
 -- @generated fp-induction
 abbrev pub fp-induction {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (ρ : Propositional-Resizing {𝓤 + 1, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (S' : D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}) → (x : ◌∈◌ {𝓤 + 1, 𝓤 + 1} {X = D {𝓤} pt 𝓓 patternInTele0 I f fm fi → Ω {𝓤}} S' (C {𝓤} pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi)) → ◌∈◌ {𝓤, 𝓤} {X = (𝓓).pr₁} (d₀ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi) S'
-fp-induction pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi = from-⋂ {𝓤, 𝓤, 𝓤 + 1} fe₂ fe₁ ρ {X = D {𝓤} pt 𝓓 patternInTele0 I f fm fi} (C {𝓤} pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi) (d₀ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi) (τ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi (e₀ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi))
+fp-induction pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi S' x = from-⋂ {𝓤, 𝓤, 𝓤 + 1} fe₂ fe₁ ρ {X = D {𝓤} pt 𝓓 patternInTele0 I f fm fi} (C {𝓤} pt fe₀ fe₁ 𝓓 patternInTele0 I f fm fi) (d₀ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi) (τ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi (e₀ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi)) S' x
 
 -- @generated d₀-is-lpfp
 abbrev pub d₀-is-lpfp {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (ρ : Propositional-Resizing {𝓤 + 1, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (I : ◌̇ {𝓤}) → (f : I → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : (i : I) → is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 (f i)) → (fi : (i : I) → is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓓 (f i)) → (x : D {𝓤} pt 𝓓 patternInTele0 I f fm fi) → (x' : (i : I) → ◌⊑◌ {𝓤} pt 𝓓 patternInTele0 I f fm fi (f i x) x) → ◌⊑◌ {𝓤} pt 𝓓 patternInTele0 I f fm fi (d₀ {𝓤} pt fe₀ fe₁ fe₂ ρ 𝓓 patternInTele0 I f fm fi) x

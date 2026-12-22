@@ -49,7 +49,7 @@ tail = λ α n. α (succ n)
 
 -- @generated ◌∶∶◌
 abbrev pub ◌∶∶◌ : (x : 𝟚) → (x' : Cantor) → Cantor
-◌∶∶◌ = Naturals⋅Sequence.◌∶∶◌ {0} (λ x. 𝟚)
+◌∶∶◌ x x' = Naturals⋅Sequence.◌∶∶◌ {0} (λ x''. 𝟚) x x'
 
 -- @generated head
 abbrev pub head : (x : Cantor) → 𝟚
@@ -61,7 +61,7 @@ Head-step α = 𝟚-equality-cases {0} {A = ◌+◌ {0, 0} (𝟙 {0}) (ℕ → �
 
 -- @generated Head
 abbrev pub Head : (fe : FunExt {0, 0}) → (x : Cantor) → ℕ∞
-Head fe = ℕ∞-corec {0} fe fe {X = Cantor} Head-step
+Head fe x = ℕ∞-corec {0} fe fe {X = Cantor} Head-step x
 
 -- @generated Cantor[◌]'
 abbrev pub Cantor[◌]' : (x : ℕ∞) → ◌̇ {0}
@@ -77,7 +77,7 @@ fe' fe X A = fe X A
 
 -- @generated 𝔻
 abbrev pub 𝔻 {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-𝔻 = TypeTopology⋅DelayMonad.𝔻
+𝔻 x = TypeTopology⋅DelayMonad.𝔻 {𝓤} x
 
 -- @generated tail-step
 abbrev pub tail-step : (fe : FunExt {0, 0}) → (x : 𝔻 {0} Cantor) → 𝔻 {0} Cantor
@@ -89,7 +89,7 @@ head-step fe r' = 𝟚-equality-cases {0} {A = 𝟚} {b = (canonical-map-ℕ∞-
 
 -- @generated Κ
 abbrev pub Κ : (fe : FunExt {0, 0}) → (x : 𝔻 {0} Cantor) → Cantor
-Κ fe = seq-corec {0, 0} {A = 𝟚} {X = 𝔻 {0} Cantor} (head-step fe) (tail-step fe)
+Κ fe x = seq-corec {0, 0} {A = 𝟚} {X = 𝔻 {0} Cantor} (head-step fe) (tail-step fe) x
 
 -- @generated Cons
 abbrev pub Cons : (fe : FunExt {0, 0}) → (x : 𝔻 {0} Cantor) → Cantor
@@ -109,7 +109,7 @@ s₂ fe α r' = Head₁ fe α r'
 
 -- @generated transport-finite⁻¹
 abbrev pub transport-finite⁻¹ : {u : ℕ∞} → {v : ℕ∞} → (p' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u v) → (x : is-finite v) → is-finite u
-transport-finite⁻¹ = TypeTopology⋅DelayMonad.transport-finite⁻¹
+transport-finite⁻¹ {u = u} {v = v} p' x = TypeTopology⋅DelayMonad.transport-finite⁻¹ {u = u} {v = v} p' x
 
 -- @generated size-transport-finite⁻¹
 abbrev pub size-transport-finite⁻¹ : {u : ℕ∞} → {v : ℕ∞} → (p' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u v) → (φ : is-finite v) → ◌＝◌ {0} {X = ℕ} (size u (transport-finite⁻¹ {u = u} {v = v} p' φ)) (size v φ)
@@ -137,7 +137,7 @@ to-Κ-＝ fe {u = u} w π refl s' t'' = let r' = ◌∘◌ {0, 0, 0} {X = is-fin
 
 -- @generated II₁
 abbrev pub II₁ : (fe : FunExt {0, 0}) → (u : ℕ∞) → (π : Cantor[◌]' (Succ u)) → (s' : is-finite (Pred (Succ u)) → is-finite (Succ u)) → (t'' : is-finite u → is-finite (Succ u)) → ◌＝◌ {0} {X = ℕ → 𝟚} (Κ fe record { pr₁ = Pred (Succ u) ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite (Pred (Succ u))} {Y = is-finite (Succ u)} {Z = λ x. ℕ → 𝟚} π s' }) (Κ fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite u} {Y = is-finite (Succ u)} {Z = λ x. ℕ → 𝟚} π t'' })
-II₁ fe u π = to-Κ-＝ fe {u = Pred (Succ u)} {v = u} (Succ u) π (Pred-Succ {u = u})
+II₁ fe u π s' t'' = to-Κ-＝ fe {u = Pred (Succ u)} {v = u} (Succ u) π (Pred-Succ {u = u}) s' t''
 
 -- @generated I₁
 abbrev pub I₁ : (fe : FunExt {0, 0}) → (u : ℕ∞) → (π : Cantor[◌]' (Succ u)) → ◌＝◌ {0} {X = ℕ → 𝟚} (◌∘◌ {0, 0, 0} {X = 𝔻 {0} Cantor} {Y = ℕ → 𝟚} {Z = λ x. ℕ → 𝟚} (Naturals⋅Sequence.tail {0} {X = λ x. 𝟚}) (Naturals⋅Sequence.f {0, 0} {A = 𝟚} {X = 𝔻 {0} Cantor} (head-step fe) (tail-step fe)) record { pr₁ = Succ u ; pr₂ = π }) (◌∘◌ {0, 0, 0} {X = 𝔻 {0} Cantor} {Y = 𝔻 {0} Cantor} {Z = λ x. ℕ → 𝟚} (Naturals⋅Sequence.f {0, 0} {A = 𝟚} {X = 𝔻 {0} Cantor} (head-step fe) (tail-step fe)) (tail-step fe) record { pr₁ = Succ u ; pr₂ = π })
@@ -268,7 +268,7 @@ Cons-Cons⁻¹ fe α = dfunext {0, 0} (fe' {0, 0} fe) ℕ (λ x. 𝟚) (Cons fe 
 
 -- @generated to-Cons-＝
 abbrev pub to-Cons-＝ : (fe : FunExt {0, 0}) → {u : ℕ∞} → {v : ℕ∞} → (w : ℕ∞) → (π : Cantor[◌]' w) → (p' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u v) → (s' : is-finite u → is-finite w) → (t'' : is-finite v → is-finite w) → ◌＝◌ {0} {X = ℕ → 𝟚} (Cons fe record { pr₁ = u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite u} {Y = is-finite w} {Z = λ x. ℕ → 𝟚} π s' }) (Cons fe record { pr₁ = v ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite v} {Y = is-finite w} {Z = λ x. ℕ → 𝟚} π t'' })
-to-Cons-＝ fe {u = u} {v = v} w π = to-Κ-＝ fe {u = u} {v = v} w (λ φ. ◌∶∶◌ ₀ (π φ))
+to-Cons-＝ fe {u = u} {v = v} w π p' s' t'' = to-Κ-＝ fe {u = u} {v = v} w (λ φ. ◌∶∶◌ ₀ (π φ)) p' s' t''
 
 -- @generated IV
 abbrev pub IV : (fe : FunExt {0, 0}) → (π : Cantor[◌]' ∞) → ◌＝◌ {0} {X = ℕ∞} (Succ (Head fe (Cons fe record { pr₁ = ∞ ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite ∞} {Y = is-finite ∞} {Z = λ x. ℕ → 𝟚} π (λ x. is-finite-down ∞ (is-finite-up ∞ x)) }))) (Succ (Head fe (Cons fe record { pr₁ = ∞ ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite ∞} {Y = is-finite ∞} {Z = λ x. ℕ → 𝟚} π (λ x. x) })))
@@ -333,7 +333,7 @@ Head-Cons fe = λ u π. ap {0, 0} {X = (is-finite u → Cantor) → MLTT⋅Sigma
 
 -- @generated transport-finite
 abbrev pub transport-finite : {u : ℕ∞} → {v : ℕ∞} → (p' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u v) → (x : is-finite u) → is-finite v
-transport-finite = TypeTopology⋅DelayMonad.transport-finite
+transport-finite {u = u} {v = v} p' x = TypeTopology⋅DelayMonad.transport-finite {u = u} {v = v} p' x
 
 -- @generated transport-Cantor
 abbrev pub transport-Cantor : {u : ℕ∞} → {v : ℕ∞} → (p' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u v) → (x : Cantor[◌]' u) → Cantor[◌]' v
@@ -553,7 +553,7 @@ abbrev pub 𝔻-head {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c
 
 -- @generated 𝔻-sequence
 abbrev pub 𝔻-sequence {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (x : 𝔻 {𝓤} X) → Cantor
-𝔻-sequence fe {X = X} c' = seq-corec {0, 𝓤} {A = 𝟚} {X = 𝔻 {𝓤} X} (𝔻-head {𝓤} fe {X = X} c') (𝔻-tail {𝓤} fe {X = X} c')
+𝔻-sequence fe {X = X} c' x = seq-corec {0, 𝓤} {A = 𝟚} {X = 𝔻 {𝓤} X} (𝔻-head {𝓤} fe {X = X} c') (𝔻-tail {𝓤} fe {X = X} c') x
 
 -- @generated 𝔻-corec
 abbrev pub 𝔻-corec {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (x : X) → Cantor
@@ -689,7 +689,7 @@ I₁₃ fe {X = X} c' n u π m' z = let r' = ◌∶∶◌ ₀ (𝔻-corec {𝓤}
 
 -- @generated h₁
 abbrev pub h₁ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (x : X) → Cantor
-h₁ fe {X = X} c' n u π = 𝔻-corec {𝓤} fe {X = X} c'
+h₁ fe {X = X} c' n u π x = 𝔻-corec {𝓤} fe {X = X} c' x
 
 -- @generated I₀
 abbrev pub I₀ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (z : is-Zero u) → ◌＝◌ {0} {X = 𝟚} (𝔻-sequence {𝓤} fe {X = X} c' (𝔻-tail {𝓤} fe {X = X} c' record { pr₁ = u ; pr₂ = π }) m') (𝔻-sequence {𝓤} fe {X = X} c' (c' (π (Zero-is-finite' (fe' {0, 0} fe) u z))) m')
@@ -702,7 +702,7 @@ I₁₂ fe {X = X} c' n u π (succ m') z = let r' = Cons fe record { pr₁ = u ;
 
 -- @generated 𝔻-functor
 abbrev pub 𝔻-functor {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : TypeTopology⋅DelayMonad.𝔻 {𝓤} X) → TypeTopology⋅DelayMonad.𝔻 {𝓥} Y
-𝔻-functor = TypeTopology⋅DelayMonad.𝔻-functor
+𝔻-functor {X = X} {Y = Y} x x' = TypeTopology⋅DelayMonad.𝔻-functor {𝓤, 𝓥} {X = X} {Y = Y} x x'
 
 -- @generated II₂₁
 abbrev pub II₂₁ {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → (n : ℕ) → (u : ℕ∞) → (π : is-finite u → X) → (m' : ℕ) → (p' : is-positive u) → ◌＝◌ {0} {X = 𝟚} (◌∶∶◌ ₁ (Cons fe record { pr₁ = Pred u ; pr₂ = ◌∘◌ {0, 0, 0} {X = is-finite (Pred u)} {Y = is-finite u} {Z = λ x. ℕ → 𝟚} (λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x)) (is-finite-up' (fe' {0, 0} fe) u) }) (succ m')) (Cons fe record { pr₁ = u ; pr₂ = λ x. 𝔻-corec {𝓤} fe {X = X} c' (π x) } (succ m'))
@@ -757,7 +757,7 @@ abbrev pub ◌/◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} 
 
 -- @generated s
 abbrev pub s {𝓤} : (fe : FunExt {0, 𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (ρ : (n : ℕ) → retract◌of◌ {𝓤, 0} (X n) Cantor) → (u : ℕ∞) → retract◌of◌ {𝓤, 0} (◌/◌ {0, 0, 𝓤} {X = ℕ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} X (Canonical-Map-ℕ-ℕ∞).ι u) (◌/◌ {0, 0, 0} {X = ℕ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (λ x. Cantor) (Canonical-Map-ℕ-ℕ∞).ι u)
-s fe X ρ = retract-extension {0, 0, 𝓤, 0} fe {X = ℕ} {Y = ℕ∞} X (λ x. ℕ → 𝟚) (Canonical-Map-ℕ-ℕ∞).ι ρ
+s fe X ρ u = retract-extension {0, 0, 𝓤, 0} fe {X = ℕ} {Y = ℕ∞} X (λ x. ℕ → 𝟚) (Canonical-Map-ℕ-ℕ∞).ι ρ u
 
 -- @generated Σ¹
 abbrev pub Σ¹ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}

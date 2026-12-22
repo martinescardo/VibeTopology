@@ -105,9 +105,9 @@ small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing ua₀ ua₁
 
 -- @generated small₀-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing
 abbrev pub small₀-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : Shulman's-Splitting-Construction {0, 1}) → (D : ◌̇ {0}) → (x' : ainjective-type {0, 0, 0} D) → (x'' : has-two-distinct-points {0} D) → ◌is◌small {1, 0} (Ω¬¬ {0})
-small₀-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing ua₀ ua₁ x = small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing {0, 0, 0} ua₀ ua₁ x
+small₀-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing ua₀ ua₁ x D x' x'' = small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing {0, 0, 0} ua₀ ua₁ x D x' x''
 
 -- @generated small₁-ainjective-types-with-two-distinct-points-gives-Ω¬¬-resizing
 abbrev pub small₁-ainjective-types-with-two-distinct-points-gives-Ω¬¬-resizing {𝓥 𝓦} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : Shulman's-Splitting-Construction {0, 1}) → (D : ◌̇ {0}) → (x' : ainjective-type {0, 𝓥, 𝓦} D) → (x'' : has-two-distinct-points {0} D) → ◌is◌small {1, 0} (Ω¬¬ {0})
-small₁-ainjective-types-with-two-distinct-points-gives-Ω¬¬-resizing ua₀ ua₁ x = small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing {0, 𝓥, 𝓦} ua₀ ua₁ x
+small₁-ainjective-types-with-two-distinct-points-gives-Ω¬¬-resizing ua₀ ua₁ x D x' x'' = small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing {0, 𝓥, 𝓦} ua₀ ua₁ x D x' x''
 

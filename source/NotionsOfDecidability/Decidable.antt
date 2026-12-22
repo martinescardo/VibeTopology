@@ -284,7 +284,7 @@ abbrev pub ∥∥⟨◌⟩-induction-equation {𝓤 𝓥} : {X : ◌̇ {𝓤}} �
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-◌∨'◌ pt = Disjunction.◌∨'◌ {𝓤, 𝓥} pt
+◌∨'◌ pt x x' = Disjunction.◌∨'◌ {𝓤, 𝓥} pt x x'
 
 -- @generated case₂
 abbrev pub case₂ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (φ' : is-decidable {𝓤} (◌holds {𝓤} P)) → (ψ : is-decidable {𝓥} (◌holds {𝓥} Q)) → (x : ¬◌ {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q))) → is-decidable {𝓤 ⊔ 𝓥} (◌holds {𝓤 ⊔ 𝓥} (◌∨'◌ {𝓤, 𝓥} pt₀ P Q))

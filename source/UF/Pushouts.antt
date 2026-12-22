@@ -13,7 +13,7 @@ pub mod pushout-exists
 
 -- @generated cocone
 abbrev pub cocone {𝓤 𝓥 𝓦 𝓣} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (f : C → A) → (g : C → B) → (x : ◌̇ {𝓣}) → ◌̇ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣}
-cocone = UF⋅CoconesofSpans.cocone
+cocone {A = A} {B = B} {C = C} f g x = UF⋅CoconesofSpans.cocone {𝓤, 𝓥, 𝓦, 𝓣} {A = A} {B = B} {C = C} f g x
 
 -- @generated Pushout-Induction-Principle
 abbrev pub Pushout-Induction-Principle {𝓤 𝓥 𝓦 𝓤' 𝓣} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (S : ◌̇ {𝓤'}) → (f : C → A) → (g : C → B) → (s : cocone {𝓤, 𝓥, 𝓦, 𝓤'} {A = A} {B = B} {C = C} f g S) → (P : S → ◌̇ {𝓣}) → ◌̇ {(((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓤') ⊔ 𝓣}

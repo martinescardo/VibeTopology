@@ -9,13 +9,13 @@ pub mod set-replacement-construction
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated corestriction
 abbrev pub corestriction {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : X) → UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} f
-corestriction pt = UF⋅ImageAndSurjection.corestriction {𝓤, 𝓥} pt
+corestriction pt {X = X} {Y = Y} f x = UF⋅ImageAndSurjection.corestriction {𝓤, 𝓥} pt {X = X} {Y = Y} f x
 

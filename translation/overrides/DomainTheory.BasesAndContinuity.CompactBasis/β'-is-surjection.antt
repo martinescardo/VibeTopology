@@ -1,0 +1,15 @@
+from VibeTopology.DomainTheory.BasesAndContinuity.Bases use small-compact-basis-contains-all-compact-elements
+from VibeTopology.DomainTheory.Basics.WayBelow use being-compact-is-prop
+from VibeTopology.MLTT.Identity-Type use ◌＝◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+from VibeTopology.UF.FunExt use Fun-Ext
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
+use VibeTopology.UF.PropTrunc.PropositionalTruncation
+from VibeTopology.UF.Subsingletons use to-subtype-＝
+
+-- OVERRIDE (hand-written). Agda maps (b , refl) to b together with an
+-- identification in the subtype of compact elements. The function here takes
+-- the pair apart by its projections, and gives to-subtype-＝ the identification
+-- itself, which is what matching on refl stood for.
+abbrev pub β'-is-surjection {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₃ : propositional-truncations-exist₁ {((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣}) → (pt₄ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓤, ((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥} pt₂) → (pt₆ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓤} pt₂) → (pt₇ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓣} pt₂) → (fe₀ : Fun-Ext {𝓥 ⊔ 𝓤, 𝓥 ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓣}) → (fe₂ : Fun-Ext {𝓥 + 1, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₃ : Fun-Ext {𝓣, 𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₂) → (patternInTele0 : has-specified-small-compact-basis {𝓥, 𝓤, 𝓣} pt₀ pt₂ 𝓓) → is-surjection {𝓥, 𝓥, ((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} pt₃ {X = (patternInTele0).pr₁} {Y = K {𝓥, 𝓤, 𝓣} pt₀ pt₂ 𝓓} (β' {𝓥, 𝓤, 𝓣} pt₀ pt₂ 𝓓 patternInTele0)
+β'-is-surjection pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ fe₀ fe₁ fe₂ fe₃ 𝓓 patternInTele0 r = PropositionalTruncation.∥∥-functor {𝓥 ⊔ 𝓤, ((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} pt₁ pt₃ pt₄ {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓤} {X = (patternInTele0).pr₁} (λ b. ◌＝◌ {𝓤} {X = (𝓓).pr₁} ((patternInTele0).pr₂.pr₁ b) (r).pr₁)} {Y = MLTT⋅Sigma-Type.Σ {𝓥, ((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} {X = (patternInTele0).pr₁} (λ x. ◌＝◌ {((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} {X = K {𝓥, 𝓤, 𝓣} pt₀ pt₂ 𝓓} (β' {𝓥, 𝓤, 𝓣} pt₀ pt₂ 𝓓 patternInTele0 x) record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })} (λ bp. record { pr₁ = (bp).pr₁ ; pr₂ = to-subtype-＝ {𝓤, ((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} (being-compact-is-prop {𝓥, 𝓤, 𝓣} pt₀ pt₂ fe₀ fe₁ fe₂ fe₃ 𝓓) (bp).pr₂ }) (small-compact-basis-contains-all-compact-elements {𝓥, 𝓤, 𝓣} pt₀ pt₁ pt₂ pt₅ pt₆ pt₇ 𝓓 {B = (patternInTele0).pr₁} (patternInTele0).pr₂.pr₁ (patternInTele0).pr₂.pr₂ (r).pr₁ (r).pr₂)

@@ -15,7 +15,7 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated ◌is-of-hlevel◌
 abbrev pub ◌is-of-hlevel◌ {𝓤} : (x : ◌̇ {𝓤}) → (x' : ℕ) → ◌̇ {𝓤}
-◌is-of-hlevel◌ = UF⋅HLevels.◌is-of-hlevel◌
+◌is-of-hlevel◌ x x' = UF⋅HLevels.◌is-of-hlevel◌ {𝓤} x x'
 
 -- @generated is-groupoid-is-of-hlevel-two
 abbrev pub is-groupoid-is-of-hlevel-two {𝓤} : (X : ◌̇ {𝓤}) → (x : is-groupoid {𝓤} X) → ◌is-of-hlevel◌ {𝓤} X (succ (succ zero))

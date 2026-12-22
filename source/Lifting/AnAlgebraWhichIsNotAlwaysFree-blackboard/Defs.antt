@@ -27,7 +27,7 @@ abbrev pub Π-alg-on-Ω {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext 
 
 -- @generated ◌⇒◌
 abbrev pub ◌⇒◌ {𝓣 𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (x : UF⋅SubtypeClassifier.Ω {𝓤}) → (x' : UF⋅SubtypeClassifier.Ω {𝓥}) → UF⋅SubtypeClassifier.Ω {𝓤 ⊔ 𝓥}
-◌⇒◌ fe = Implication.◌⇒◌ {𝓤, 𝓥} fe
+◌⇒◌ fe x x' = Implication.◌⇒◌ {𝓤, 𝓥} fe x x'
 
 -- @generated 𝓛
 abbrev pub 𝓛 {𝓣 𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {(𝓣 + 1) ⊔ 𝓤}
@@ -51,11 +51,11 @@ is-hom = Lifting⋅Algebras.is-hom {𝓣, _, _}
 
 -- @generated ∀[꞉]-syntax
 abbrev pub ∀[꞉]-syntax {𝓣 𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → UF⋅SubtypeClassifier.Ω {𝓥}) → UF⋅SubtypeClassifier.Ω {𝓤 ⊔ 𝓥}
-∀[꞉]-syntax fe = Universal.∀[꞉]-syntax {𝓤, 𝓥} fe
+∀[꞉]-syntax fe I x = Universal.∀[꞉]-syntax {𝓤, 𝓥} fe I x
 
 -- @generated free-algebras-in-the-category-of-sets-⨆
 abbrev pub free-algebras-in-the-category-of-sets-⨆ {𝓣 𝓤} : (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → extension-op {𝓣, (𝓣 + 1) ⊔ 𝓤} (Lifting⋅Algebras.𝓛 {𝓣, 𝓤} X)
-free-algebras-in-the-category-of-sets-⨆ = free-algebras-in-the-category-of-sets.⨆ {𝓣, _}
+free-algebras-in-the-category-of-sets-⨆ X X_is_set = free-algebras-in-the-category-of-sets.⨆ {𝓣, 𝓤} X X_is_set
 
 -- @generated ⊥
 abbrev pub ⊥ {𝓣 𝓤} : (X : ◌̇ {𝓤}) → Lifting⋅Construction.𝓛 {𝓣, 𝓤} X
@@ -63,11 +63,11 @@ abbrev pub ⊥ {𝓣 𝓤} : (X : ◌̇ {𝓤}) → Lifting⋅Construction.𝓛 
 
 -- @generated ¬ₚ◌
 abbrev pub ¬ₚ◌ {𝓣 𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (x : UF⋅SubtypeClassifier.Ω {𝓤}) → UF⋅SubtypeClassifier.Ω {𝓤}
-¬ₚ◌ fe = Implication.¬ₚ◌ {𝓤} fe
+¬ₚ◌ fe x = Implication.¬ₚ◌ {𝓤} fe x
 
 -- @generated ¬¬ₚ◌
 abbrev pub ¬¬ₚ◌ {𝓣 𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (x : UF⋅SubtypeClassifier.Ω {𝓤}) → UF⋅SubtypeClassifier.Ω {𝓤}
-¬¬ₚ◌ fe = Implication.¬¬ₚ◌ {𝓤} fe
+¬¬ₚ◌ fe x = Implication.¬¬ₚ◌ {𝓤} fe x
 
 -- @generated is-def
 abbrev pub is-def {𝓣 𝓤} : (X : ◌̇ {𝓤}) → (x : Lifting⋅Construction.𝓛 {𝓣, 𝓤} X) → UF⋅SubtypeClassifier.Ω {𝓣}

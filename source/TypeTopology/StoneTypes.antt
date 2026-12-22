@@ -130,7 +130,7 @@ abbrev pub +-is-pre-stone-type {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 0}) → (fe
 
 -- @generated discrete-clopen-algebra-gives-Π-compact
 abbrev pub discrete-clopen-algebra-gives-Π-compact {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x' : is-discrete {𝓤} (Clopen {𝓤} X)) → is-Π-compact {𝓤} X
-discrete-clopen-algebra-gives-Π-compact fe X = power-of-two-discrete-gives-compact-exponent {𝓤} fe X
+discrete-clopen-algebra-gives-Π-compact fe X x' = power-of-two-discrete-gives-compact-exponent {𝓤} fe X x'
 
 -- @generated is-stone-type
 abbrev pub is-stone-type {𝓤} : (x' : ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -354,7 +354,7 @@ retract-is-stone-type fe₀ fe₁ fe₂ fe₃ X Y ρ ζ = record { pr₁ = retra
 
 -- @generated equiv-to-stone-type
 abbrev pub equiv-to-stone-type {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 0}) → (fe₁ : Fun-Ext {𝓤, 𝓤}) → (fe₂ : Fun-Ext {𝓥, 0}) → (fe₃ : Fun-Ext {𝓥, 𝓥}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x' : ◌≃◌ {𝓤, 𝓥} X Y) → (x'' : is-stone-type {𝓥} Y) → is-stone-type {𝓤} X
-equiv-to-stone-type fe₀ fe₁ fe₂ fe₃ X Y 𝕗 = retract-is-stone-type {𝓥, 𝓤} fe₂ fe₃ fe₀ fe₁ Y X (≃-gives-◁ {𝓤, 𝓥} X Y 𝕗)
+equiv-to-stone-type fe₀ fe₁ fe₂ fe₃ X Y 𝕗 x' = retract-is-stone-type {𝓥, 𝓤} fe₂ fe₃ fe₀ fe₁ Y X (≃-gives-◁ {𝓤, 𝓥} X Y 𝕗) x'
 
 -- @generated 𝟚-is-stone-type
 abbrev pub 𝟚-is-stone-type : (fe : Fun-Ext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → is-stone-type {0} 𝟚
@@ -362,7 +362,7 @@ abbrev pub 𝟚-is-stone-type : (fe : Fun-Ext {0, 0}) → (pt₀ : propositional
 
 -- @generated equiv-to-pre-stone-type
 abbrev pub equiv-to-pre-stone-type {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 0}) → (fe₁ : Fun-Ext {𝓤, 𝓤}) → (fe₂ : Fun-Ext {𝓥, 0}) → (fe₃ : Fun-Ext {𝓥, 𝓥}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x' : ◌≃◌ {𝓤, 𝓥} X Y) → (x'' : is-pre-stone-type {𝓥} Y) → is-pre-stone-type {𝓤} X
-equiv-to-pre-stone-type fe₀ fe₁ fe₂ fe₃ X Y 𝕗 = retract-is-pre-stone-type {𝓥, 𝓤} fe₂ fe₃ fe₀ fe₁ Y X (≃-gives-◁ {𝓤, 𝓥} X Y 𝕗)
+equiv-to-pre-stone-type fe₀ fe₁ fe₂ fe₃ X Y 𝕗 x' = retract-is-pre-stone-type {𝓥, 𝓤} fe₂ fe₃ fe₀ fe₁ Y X (≃-gives-◁ {𝓤, 𝓥} X Y 𝕗) x'
 
 -- @generated 𝕖
 abbrev pub 𝕖 {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → {P : ◌̇ {𝓤}} → (Y : P → ◌̇ {𝓥}) → (P_is_prop : is-prop {𝓤} P) → (ζ : (p : P) → is-pre-stone-type {𝓥} (Y p)) → (p : P) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓥} (Π {𝓤, 𝓥} {X = P} Y) (Y p)
@@ -547,7 +547,7 @@ VI₄ fe {X = X} ζ A' 𝓕' i x₀' V'' = ◌＝⟨◌⟩◌ {0} {X = 𝟚} (A'
 
 -- @generated ext₁
 abbrev pub ext₁ {𝓤} : (X : ◌̇ {𝓤}) → (ζ : is-pre-stone-type {𝓤} X) → (A' : Clopen {𝓤} X) → (x' : Clopen {𝓤} (clopen-subtype {𝓤} X A')) → Clopen {𝓤} X
-ext₁ X ζ A' = clopen-extension-ext {𝓤, 𝓤} {X = X} {Y = clopen-subtype {𝓤} X A'} A' (λ x' d'. record { pr₁ = x' ; pr₂ = d' })
+ext₁ X ζ A' x' = clopen-extension-ext {𝓤, 𝓤} {X = X} {Y = clopen-subtype {𝓤} X A'} A' (λ x'' d'. record { pr₁ = x'' ; pr₂ = d' }) x'
 
 -- @generated VII₂
 abbrev pub VII₂ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (ζ : is-pre-stone-type {𝓤} X) → (A' : Clopen {𝓤} X) → (𝓕' : Clopen {𝓤} (Clopen {𝓤} (clopen-subtype {𝓤} X A'))) → (i : is-ultrafilter {𝓤} (clopen-subtype {𝓤} X A') 𝓕') → (x₀' : X) → (V'' : ◌is-principal-at◌ {𝓤} {X = X} (𝓖₁ {𝓤} X ζ A' 𝓕' i) x₀') → (C : Clopen {𝓤} (clopen-subtype {𝓤} X A')) → ◌＝◌ {𝓤} {X = clopen-subtype {𝓤} X A' → 𝟚} (◌↾◌ {𝓤} X (ext₁ {𝓤} X ζ A' C) A') C
@@ -614,7 +614,7 @@ x₀₁ {X = X} Y ζ δ ext' 𝓕' i = (I₁₆ {𝓤, 𝓥} {X = X} Y ζ δ ext
 
 -- @generated ultrafilter-on-the-fiber-fiber-ultrafilter
 abbrev pub ultrafilter-on-the-fiber-fiber-ultrafilter {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (ζ : is-pre-stone-type {𝓤} X) → (δ : (x' : X) → is-stone-type {𝓥} (Y x')) → (ext' : has-extendable-clopens {𝓤, 𝓥} {X = X} Y) → (𝓕' : Clopen {𝓤 ⊔ 𝓥} (Clopen {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y))) → (i : is-ultrafilter {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) 𝓕') → (e : clopens-are-extendable-at {𝓤, 𝓥} {X = X} Y (x₀₁ {𝓤, 𝓥} {X = X} Y ζ δ ext' 𝓕' i)) → Clopen {𝓥} (Clopen {𝓥} (Y (x₀₁ {𝓤, 𝓥} {X = X} Y ζ δ ext' 𝓕' i)))
-ultrafilter-on-the-fiber-fiber-ultrafilter {X = X} Y ζ δ ext' 𝓕' i = ultrafilter-over-base-point.ultrafilter-on-the-fiber-fiber-ultrafilter {𝓤, 𝓥} {X = X} Y (λ x'. (δ x').pr₂) 𝓕' i (x₀₁ {𝓤, 𝓥} {X = X} Y ζ δ ext' 𝓕' i) (I₁₆ {𝓤, 𝓥} {X = X} Y ζ δ ext' 𝓕' i).pr₂
+ultrafilter-on-the-fiber-fiber-ultrafilter {X = X} Y ζ δ ext' 𝓕' i e = ultrafilter-over-base-point.ultrafilter-on-the-fiber-fiber-ultrafilter {𝓤, 𝓥} {X = X} Y (λ x'. (δ x').pr₂) 𝓕' i (x₀₁ {𝓤, 𝓥} {X = X} Y ζ δ ext' 𝓕' i) (I₁₆ {𝓤, 𝓥} {X = X} Y ζ δ ext' 𝓕' i).pr₂ e
 
 -- @generated fiber-ultrafilter
 abbrev pub fiber-ultrafilter {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (ζ : is-pre-stone-type {𝓤} X) → (δ : (x' : X) → is-stone-type {𝓥} (Y x')) → (ext' : has-extendable-clopens {𝓤, 𝓥} {X = X} Y) → (𝓕' : Clopen {𝓤 ⊔ 𝓥} (Clopen {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y))) → (i : is-ultrafilter {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) 𝓕') → Clopen {𝓥} (Clopen {𝓥} (Y (x₀₁ {𝓤, 𝓥} {X = X} Y ζ δ ext' 𝓕' i)))
@@ -700,7 +700,7 @@ B₁ {X = X} Y x' j A' r' = I₁₇ {𝓤, 𝓥} {X = X} Y x' j A' (r').pr₁ (j
 
 -- @generated III₁₀
 abbrev pub III₁₀ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (x' : X) → (j : is-isolated {𝓤} {X = X} x') → (A' : Y x' → 𝟚) → (y : Y x') → ◌＝◌ {0} {X = 𝟚} (◌ϵ◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} record { pr₁ = x' ; pr₂ = y } (B₁ {𝓤, 𝓥} {X = X} Y x' j A')) (◌ϵ◌ {𝓥} {X = Y x'} y A')
-III₁₀ {X = X} Y x' j A' = II₁₇ {𝓤, 𝓥} {X = X} Y x' j A' (j x')
+III₁₀ {X = X} Y x' j A' y = II₁₇ {𝓤, 𝓥} {X = X} Y x' j A' (j x') y
 
 -- @generated clopens-are-extendable-at-isolated-points
 abbrev pub clopens-are-extendable-at-isolated-points {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (x' : X) → (x'' : is-isolated {𝓤} {X = X} x') → clopens-are-extendable-at {𝓤, 𝓥} {X = X} Y x'
@@ -764,7 +764,7 @@ II₁₀ fe₀ pt₀ pt₁ fe₁ fe₂ pt₂ pt₃ X n φ = (pt₃).∥∥-rec (
 
 -- @generated is-finite
 abbrev pub is-finite {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x' : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-finite pt = finiteness.is-finite {𝓤} pt
+is-finite pt x' = finiteness.is-finite {𝓤} pt x'
 
 -- @generated finite-types-are-stone-types
 abbrev pub finite-types-are-stone-types {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe₁ : Fun-Ext {𝓤, 0}) → (fe₂ : Fun-Ext {𝓤, 𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₂) → (X : ◌̇ {𝓤}) → (x' : is-finite {𝓤} pt₂ X) → is-stone-type {𝓤} X
@@ -776,7 +776,7 @@ ultrafilters-on-compact-totally-separated-types-are-principal c X κ τ 𝓕' i 
 
 -- @generated ultrafilters-on-ℕ∞-are-principal
 abbrev pub ultrafilters-on-ℕ∞-are-principal : (fe : Fun-Ext {0, 0}) → (x' : Compact-Totally-Separated-Types-Are-Stone-Types {0}) → (𝓕' : Clopen {0} (Clopen {0} ℕ∞)) → (x'' : is-ultrafilter {0} ℕ∞ 𝓕') → is-principal {0} ℕ∞ 𝓕'
-ultrafilters-on-ℕ∞-are-principal fe c = ultrafilters-on-compact-totally-separated-types-are-principal {0} c ℕ∞ (ℕ∞-compact fe) (ℕ∞-is-totally-separated fe)
+ultrafilters-on-ℕ∞-are-principal fe c 𝓕' x' = ultrafilters-on-compact-totally-separated-types-are-principal {0} c ℕ∞ (ℕ∞-compact fe) (ℕ∞-is-totally-separated fe) 𝓕' x'
 
 -- @generated nonprincipal-ultrafilter-on-ℕ∞-gives-failure
 abbrev pub nonprincipal-ultrafilter-on-ℕ∞-gives-failure : (fe : Fun-Ext {0, 0}) → (𝓕' : Clopen {0} (Clopen {0} ℕ∞)) → (x' : is-ultrafilter {0} ℕ∞ 𝓕') → (x'' : ¬◌ {0} (is-principal {0} ℕ∞ 𝓕')) → ¬◌ {1} (Compact-Totally-Separated-Types-Are-Stone-Types {0})

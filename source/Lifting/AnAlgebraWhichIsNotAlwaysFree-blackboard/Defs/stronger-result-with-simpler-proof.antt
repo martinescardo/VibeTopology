@@ -37,7 +37,7 @@ I fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P φ i = let r = Implication.
 
 -- @generated h
 abbrev pub h {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → (x : 𝓛 {𝓣, 𝓣} G) → Ω {𝓣}
-h fe pe G G_is_set ι = main-results.h {𝓣} fe pe G G_is_set ι
+h fe pe G G_is_set ι x = main-results.h {𝓣} fe pe G G_is_set ι x
 
 -- @generated h-more-explicitly
 abbrev pub h-more-explicitly {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (fe₂ : Fun-Ext {𝓣 + 1, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → (Ω∀_is_free : is-free-𝓛-alg {𝓣, 𝓣 + 1, 𝓣, 𝓣 + 1} {F = Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe} (Π-alg-on-Ω {𝓣} fe₀ pe) G ι) → (l : 𝓛 {𝓣, 𝓣} G) → ◌＝◌ {𝓣 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓣 + 1, 𝓣} {X = ◌̇ {𝓣}} (is-prop {𝓣})} (h {𝓣} fe₀ pe G G_is_set ι l) (¬ₚ◌ {𝓣, 𝓣} fe₀ (is-def {𝓣, 𝓣} G l))
@@ -73,7 +73,7 @@ VI fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop = λ x. IV {𝓣
 
 -- @generated DNE-holds
 abbrev pub DNE-holds {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (fe₂ : Fun-Ext {𝓣 + 1, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → (Ω∀_is_free : is-free-𝓛-alg {𝓣, 𝓣 + 1, 𝓣, 𝓣 + 1} {F = Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe} (Π-alg-on-Ω {𝓣} fe₀ pe) G ι) → (P : ◌̇ {𝓣}) → (x : is-prop {𝓣} P) → (x' : ¬¬◌ {𝓣} P) → P
-DNE-holds fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop = VI {𝓣} fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop
+DNE-holds fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop x = VI {𝓣} fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop x
 
 -- @generated EM-holds
 abbrev pub EM-holds {𝓣} : (fe₀ : Fun-Ext {𝓣, 0}) → (fe₁ : Fun-Ext {𝓣, 𝓣}) → (fe₂ : Fun-Ext {𝓣, 𝓣 + 1}) → (fe₃ : Fun-Ext {𝓣 + 1, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → (Ω∀_is_free : is-free-𝓛-alg {𝓣, 𝓣 + 1, 𝓣, 𝓣 + 1} {F = Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe} (Π-alg-on-Ω {𝓣} fe₁ pe) G ι) → EM {𝓣}

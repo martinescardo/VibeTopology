@@ -33,7 +33,7 @@ B₁ pt ρ X 𝓐' x = record { pr₁ = pr₁ (ρ (β {𝓤} pt ρ X 𝓐' x) (i
 
 -- @generated -∃
 abbrev pub -∃ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
--∃ pt = basic-truncation-development.-∃ {𝓤, 𝓥} pt
+-∃ pt X Y = basic-truncation-development.-∃ {𝓤, 𝓥} pt X Y
 
 -- @generated rl
 abbrev pub rl {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤 + 1}) → (ρ : propositional-resizing {𝓤 + 1, 𝓤}) → (X : ◌̇ {𝓤}) → (𝓐' : 𝓟𝓟 {𝓤} X) → (x : X) → (x' : -∃ {𝓤 + 1, 𝓤 + 1} pt (𝓟 {𝓤} X) (λ A. ◌×'◌ {𝓤 + 1, 𝓤} (◌∈◌ {𝓤 + 1} {X = X → Ω {𝓤}} A 𝓐') (◌∈◌ {𝓤} {X = X} x A))) → ◌∈◌ {𝓤} {X = X} x (B₁ {𝓤} pt ρ X 𝓐')

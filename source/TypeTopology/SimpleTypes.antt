@@ -38,19 +38,19 @@ simple-types-r fe A rn (step {X = X} {Y = Y} s t) = retracts-of-closed-under-exp
 
 -- @generated ℕ-is-retract-of-any-simple-type
 abbrev pub ℕ-is-retract-of-any-simple-type : (fe : FunExt {0, 0}) → {X : ◌̇ {0}} → (x : simple-type X) → retract◌of◌ {0, 0} ℕ X
-ℕ-is-retract-of-any-simple-type fe {X = X} = simple-types-r fe {X = X} ℕ record { pr₁ = λ x. x ; pr₂ = record { pr₁ = λ x. x ; pr₂ = λ x. refl {x = x} } }
+ℕ-is-retract-of-any-simple-type fe {X = X} x = simple-types-r fe {X = X} ℕ record { pr₁ = λ x'. x' ; pr₂ = record { pr₁ = λ x'. x' ; pr₂ = λ x'. refl {x = x'} } } x
+
+-- @generated is-Π-compact
+abbrev pub is-Π-compact {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-Π-compact x = TypeTopology⋅WeaklyCompactTypes.is-Π-compact {𝓤} x
 
 -- @generated WLPO'
 abbrev pub WLPO' : ◌̇ {0}
 WLPO' = TypeTopology⋅WeaklyCompactTypes.is-Π-compact {0} ℕ
 
--- @generated is-Π-compact
-abbrev pub is-Π-compact {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-Π-compact = TypeTopology⋅WeaklyCompactTypes.is-Π-compact
-
 -- @generated stcwlpo'
 abbrev pub stcwlpo' : (fe : FunExt {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {X : ◌̇ {0}} → (x : simple-type X) → (x' : is-Π-compact {0} X) → WLPO'
-stcwlpo' fe pt₀ pt₁ {X = X} s = retract-is-Π-compact {0, 0} pt₀ pt₁ X ℕ (ℕ-is-retract-of-any-simple-type fe {X = X} s)
+stcwlpo' fe pt₀ pt₁ {X = X} s x = retract-is-Π-compact {0, 0} pt₀ pt₁ X ℕ (ℕ-is-retract-of-any-simple-type fe {X = X} s) x
 
 -- @generated simple-type₂
 pub data simple-type₂ : (x : ◌̇ {0}) → Type 1 where

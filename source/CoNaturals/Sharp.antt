@@ -127,7 +127,7 @@ EM-gives-sharp-is-equiv fe pe em = lc-split-surjections-are-equivs {0, 1} {X = �
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (fe : funext {0, 0}) → (pe : propext {0}) → (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x' : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection fe pe pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection fe pe pt {X = X} {Y = Y} x' = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x'
 
 -- @generated EM-gives-sharp-is-surjection
 abbrev pub EM-gives-sharp-is-surjection : (fe : funext {0, 0}) → (pe : propext {0}) → (pt : propositional-truncations-exist₁ {1}) → (x' : EM {0}) → is-surjection {0, 1} fe pe pt {X = ℕ∞'} {Y = ℕ⊥ fe pe} (sharp fe pe)

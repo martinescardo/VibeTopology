@@ -49,7 +49,7 @@ union-construction-im pt {I = I'} 𝓐 = UF⋅ImageAndSurjection.image {𝓤, �
 
 -- @generated union-construction-π
 abbrev pub union-construction-π {𝓤} : (pt : propositional-truncations-exist₁ {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (𝓐 : I → 𝕍 {𝓤}) → (x : union-construction-im {𝓤} pt {I = I} 𝓐) → 𝕍 {𝓤}
-union-construction-π pt {I = I'} 𝓐 = restriction {𝓤, 𝓤 + 1} pt {X = I'} {Y = 𝕍 {𝓤}} 𝓐
+union-construction-π pt {I = I'} 𝓐 x = restriction {𝓤, 𝓤 + 1} pt {X = I'} {Y = 𝕍 {𝓤}} 𝓐 x
 
 -- @generated union-construction-im-is-small
 abbrev pub union-construction-im-is-small {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤 + 1}) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt) → {I : ◌̇ {𝓤}} → (𝓐 : I → 𝕍 {𝓤}) → ◌is◌small {𝓤 + 1, 𝓤} (image {𝓤, 𝓤, 𝓤 + 1} pt {X = I} {Y = 𝕍 {𝓤}} 𝓐)

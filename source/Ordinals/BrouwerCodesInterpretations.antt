@@ -68,7 +68,7 @@ abbrev pub ⟦◌⟧₀ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) 
 
 -- @generated extension
 abbrev pub extension : (ua : Univalence {0}) → (x : ℕ → Ordinal {0}) → (x' : ℕ∞) → Ordinal {0}
-extension ua α' = ordinals-injectivity.◌↗◌ {0, 0, 0} (Univalence-gives-FunExt {0 ⊔ 0, 0} ua ua) {I = ℕ} {J = ℕ∞} α' (embedding-ℕ-to-ℕ∞ (Univalence-gives-FunExt {0, 0} ua ua))
+extension ua α' x = ordinals-injectivity.◌↗◌ {0, 0, 0} (Univalence-gives-FunExt {0 ⊔ 0, 0} ua ua) {I = ℕ} {J = ℕ∞} α' (embedding-ℕ-to-ℕ∞ (Univalence-gives-FunExt {0, 0} ua ua)) x
 
 -- @generated ⟦◌⟧₂
 abbrev pub ⟦◌⟧₂ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : B) → Ordinal {0}
@@ -137,7 +137,7 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated g-is-order-preserving
 abbrev pub g-is-order-preserving : (ua : Univalence {0}) → is-order-preserving {0, 0} (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (α ua) (g ua)
@@ -238,15 +238,15 @@ abbrev pub ⟦◌⟧₃-is-discrete : (ua : Univalence {0}) → (b : B) → is-d
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α' = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α'
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α' = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α'
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated V'
 abbrev pub V' : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (em : EM {1}) → (b : ℕ → B) → ◌⊴◌ {0, 0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (◌∘◌ {0, 0, 1} {X = ℕ} {Y = ℕ∞} {Z = λ x. Ordinal {0}} (extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i))) ℕ-to-ℕ∞)) (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ∞} (extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i))))
@@ -278,7 +278,7 @@ abbrev pub ω₃ : Ordinals⋅TrichotomousArithmetic.Ordinal₃ {0}
 
 -- @generated ∑³
 abbrev pub ∑³ {𝓤} : (ua : Univalence {𝓤}) → (τ' : Ordinals⋅TrichotomousArithmetic.Ordinal₃ {𝓤}) → (x : (underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ' → Ordinals⋅TrichotomousArithmetic.Ordinal₃ {𝓤}) → Ordinals⋅TrichotomousArithmetic.Ordinal₃ {𝓤}
-∑³ ua = Ordinals⋅TrichotomousArithmetic.∑³ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∑³ ua τ' x = Ordinals⋅TrichotomousArithmetic.∑³ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) τ' x
 
 -- @generated canonical-map-Ordinal₃-Ordinal
 abbrev pub canonical-map-Ordinal₃-Ordinal {𝓤} : Canonical-Map {𝓤 + 1, 𝓤 + 1} (Ordinals⋅TrichotomousType.Ordinal₃ {𝓤}) (Ordinal {𝓤})
@@ -306,7 +306,7 @@ comparison₀₃ ua₀ ua₁ pt₀ pt₁ pt₂ sr em₀ em₁ x = elim x as (λ 
 
 -- @generated τ
 abbrev pub τ : (ua : Univalence {0}) → (b : ℕ → B) → (x : ℕ∞) → Ordinalᵀ {0}
-τ ua b = topped-ordinals-injectivity.◌↗◌ {0, 0, 0} (Univalence-gives-FunExt {0 ⊔ 0, 0} ua ua) {I = ℕ} {J = ℕ∞} (λ i. ⟦◌⟧₁ ua (b i)) (embedding-ℕ-to-ℕ∞ (Univalence-gives-FunExt {0, 0} ua ua))
+τ ua b x = topped-ordinals-injectivity.◌↗◌ {0, 0, 0} (Univalence-gives-FunExt {0 ⊔ 0, 0} ua ua) {I = ℕ} {J = ℕ∞} (λ i. ⟦◌⟧₁ ua (b i)) (embedding-ℕ-to-ℕ∞ (Univalence-gives-FunExt {0, 0} ua ua)) x
 
 -- @generated ℕ∞ᵒ
 abbrev pub ℕ∞ᵒ : (ua : Univalence {0}) → Ordᵀ
@@ -314,11 +314,11 @@ abbrev pub ℕ∞ᵒ : (ua : Univalence {0}) → Ordᵀ
 
 -- @generated ∑
 abbrev pub ∑ {𝓤} : (ua : Univalence {𝓤}) → (τ' : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → (x : (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ' → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-∑ ua = Ordinals⋅ToppedArithmetic.∑ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∑ ua τ' x = Ordinals⋅ToppedArithmetic.∑ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) τ' x
 
 -- @generated β
 abbrev pub β : (ua : Univalence {0}) → (b : ℕ → B) → (x : ℕ∞) → Ordinal {0}
-β ua b = extension ua (λ i. (canonical-map-Ordinalᵀ-Ordinal {0}).ι (⟦◌⟧₁ ua (b i)))
+β ua b x = extension ua (λ i. (canonical-map-Ordinalᵀ-Ordinal {0}).ι (⟦◌⟧₁ ua (b i))) x
 
 -- @generated IV₂
 abbrev pub IV₂ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (em : Excluded-Middle {0}) → (b : ℕ → B) → ◌⊴◌ {0, 0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ∞} (β ua₀ b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (∑ {0} ua₀ (ℕ∞ᵒ ua₀) (τ ua₀ b)))
@@ -330,11 +330,11 @@ I₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr em₀ em₁ b rec i = rec i
 
 -- @generated α₁
 abbrev pub α₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (b : ℕ → B) → (x : ℕ∞) → Ordinal {0}
-α₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr b = extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i))
+α₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr b x = extension ua₀ (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i)) x
 
 -- @generated II₃
 abbrev pub II₃ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (em₀ : Excluded-Middle {0}) → (em₁ : Excluded-Middle {1}) → (b : ℕ → B) → (rec : (i : ℕ) → ◌⊴◌ {0, 0} (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧₁ ua₀ (b i)))) → (u : ℕ∞) → ◌⊴◌ {0, 0} (α₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr b u) (β ua₀ b u)
-II₃ ua₀ ua₁ pt₀ pt₁ pt₂ sr em₀ em₁ b rec = ordinals-injectivity-order.↗-preserves-⊴ {0} ua₀ {I = ℕ} {J = ℕ∞} (embedding-ℕ-to-ℕ∞ (Univalence-gives-FunExt {0, 0} ua₀ ua₀)) (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i)) (λ i. (canonical-map-Ordinalᵀ-Ordinal {0}).ι (⟦◌⟧₁ ua₀ (b i))) (I₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr em₀ em₁ b rec)
+II₃ ua₀ ua₁ pt₀ pt₁ pt₂ sr em₀ em₁ b rec u = ordinals-injectivity-order.↗-preserves-⊴ {0} ua₀ {I = ℕ} {J = ℕ∞} (embedding-ℕ-to-ℕ∞ (Univalence-gives-FunExt {0, 0} ua₀ ua₀)) (λ i. ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i)) (λ i. (canonical-map-Ordinalᵀ-Ordinal {0}).ι (⟦◌⟧₁ ua₀ (b i))) (I₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr em₀ em₁ b rec) u
 
 -- @generated III₃
 abbrev pub III₃ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (em₀ : Excluded-Middle {0}) → (em₁ : Excluded-Middle {1}) → (b : ℕ → B) → (rec : (i : ℕ) → ◌⊴◌ {0, 0} (⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr (b i)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧₁ ua₀ (b i)))) → ◌⊴◌ {0, 0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ∞} (α₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr b)) (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ∞} (β ua₀ b))
@@ -354,7 +354,7 @@ abbrev pub 𝟙ᵒ {𝓤} : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
 
 -- @generated ◌+ᵒ◌
 abbrev pub ◌+ᵒ◌ {𝓤} : (ua : Univalence {𝓤}) → (x : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → (x' : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-◌+ᵒ◌ ua = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+◌+ᵒ◌ ua x x' = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) x x'
 
 -- @generated II₂
 abbrev pub II₂ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (b : B) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} ua₀ (⟦◌⟧₁ ua₀ b) (𝟙ᵒ {0}))) (◌+ₒ◌ {0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧₁ ua₀ b)) (𝟙ₒ {0}))

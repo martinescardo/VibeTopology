@@ -39,7 +39,7 @@ IV fe pe f lc p r = lc p (⊤ {𝓤}) (III {𝓤} fe pe f lc (f p) r)
 
 -- @generated V'
 abbrev pub V' {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (f : Ω {𝓤} pe → Ω {𝓤} pe) → (lc : left-cancellable {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f) → (p : Ω {𝓤} pe) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f (f (f p))) (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f p) (⊤ {𝓤})
-V' fe pe f lc p = IV {𝓤} fe pe f lc (f p)
+V' fe pe f lc p x = IV {𝓤} fe pe f lc (f p) x
 
 -- @generated VII
 abbrev pub VII {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (f : Ω {𝓤} pe → Ω {𝓤} pe) → (lc : left-cancellable {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f) → (p : Ω {𝓤} pe) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f (f (f p))) (f p)

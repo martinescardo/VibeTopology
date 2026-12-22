@@ -20,7 +20,7 @@ Replacement' pt = (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓦}) → (f : A → X) �
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated I
 abbrev pub I {𝓥 𝓤 𝓦} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (𝓡' : Replacement' {𝓥, 𝓤, 𝓤 ⊔ 𝓦} pt) → {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓦}} → (f : A → X) → (A_small : ◌is◌small {𝓤, 𝓥} A) → (X_loc_small : ◌is-locally◌small {𝓦, 𝓥} X) → ◌is-locally◌small {𝓤 ⊔ 𝓦, 𝓥} (image {𝓤, 𝓦} pt {X = A} {Y = X} f)

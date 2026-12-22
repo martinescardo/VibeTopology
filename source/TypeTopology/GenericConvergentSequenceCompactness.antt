@@ -110,7 +110,7 @@ abbrev pub ℕ∞-Π-Compact {𝓤} : (fe : funext {0, 0}) → is-Π-Compact {0,
 
 -- @generated is-∃-compact
 abbrev pub is-∃-compact {𝓤} : (fe : funext {0, 0}) → (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-∃-compact fe pt = TypeTopology⋅WeaklyCompactTypes.is-∃-compact {𝓤} pt
+is-∃-compact fe pt x = TypeTopology⋅WeaklyCompactTypes.is-∃-compact {𝓤} pt x
 
 -- @generated ℕ∞-is-∃-compact
 abbrev pub ℕ∞-is-∃-compact : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → is-∃-compact {0} fe pt₀ ℕ∞
@@ -118,7 +118,7 @@ abbrev pub ℕ∞-is-∃-compact : (fe : funext {0, 0}) → (pt₀ : proposition
 
 -- @generated is-Π-compact
 abbrev pub is-Π-compact {𝓤} : (fe : funext {0, 0}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-Π-compact fe = TypeTopology⋅WeaklyCompactTypes.is-Π-compact
+is-Π-compact fe x = TypeTopology⋅WeaklyCompactTypes.is-Π-compact {𝓤} x
 
 -- @generated ℕ∞-is-Π-compact
 abbrev pub ℕ∞-is-Π-compact : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → is-Π-compact {0} fe ℕ∞

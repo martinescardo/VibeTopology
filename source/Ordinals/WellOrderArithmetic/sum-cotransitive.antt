@@ -60,7 +60,7 @@ order {X = X} {Y = Y} -<- -≺- c = sum.order {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {
 
 -- @generated prop-valued
 abbrev pub prop-valued {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : (x : X) → Y x → Y x → ◌̇ {𝓣}) → (c : cotransitive {𝓤, 𝓦} {X = X} -<-) → (-₀ : FunExt {𝓤, 𝓦}) → (-₁ : FunExt {𝓦, 𝓦}) → (x : is-prop-valued {𝓤, 𝓦} {X = X} -<-) → (x' : is-well-founded {𝓤, 𝓦} {X = X} -<-) → (x'' : is-extensional {𝓤, 𝓦} {X = X} -<-) → (x''' : (x''' : X) → is-prop-valued {𝓥, 𝓣} {X = Y x'''} (-≺- x''')) → is-prop-valued {𝓤 ⊔ 𝓥, (𝓤 ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} (sum.◌⊏◌ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-)
-prop-valued {X = X} {Y = Y} -<- -≺- c -₀ -₁ = sum.prop-valued {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- -₀ -₁
+prop-valued {X = X} {Y = Y} -<- -≺- c -₀ -₁ x x' x'' x''' = sum.prop-valued {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- -₀ -₁ x x' x'' x'''
 
 -- @generated transitive
 abbrev pub transitive {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : (x : X) → Y x → Y x → ◌̇ {𝓣}) → (c : cotransitive {𝓤, 𝓦} {X = X} -<-) → (x : is-transitive {𝓤, 𝓦} {X = X} -<-) → (x' : (x' : X) → is-transitive {𝓥, 𝓣} {X = Y x'} (-≺- x')) → is-transitive {𝓤 ⊔ 𝓥, (𝓤 ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} (sum.◌⊏◌ {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-)

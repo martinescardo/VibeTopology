@@ -106,7 +106,7 @@ x ua pt {X = X'} ainj -♯- α x₀ x₁ points_apart P P_is_prop = aflabby-exte
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x' : ◌̇ {𝓤}) → (x'' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌∨'◌ pt = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt
+◌∨'◌ pt x' x'' = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt x' x''
 
 -- @generated V'₁
 abbrev pub V'₁ {𝓤 𝓣 𝓦 𝓥} : (ua : Univalence {𝓣}) → (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (ainj : ainjective-type {𝓤, 𝓣, 𝓦} X) → (-♯- : X → X → ◌̇ {𝓥}) → (α : Apartness.is-apartness {𝓤, 𝓥} pt {X = X} -♯-) → (x₀ : X) → (x₁ : X) → (points_apart : -♯- x₀ x₁) → (P : ◌̇ {𝓣}) → (P_is_prop : is-prop {𝓣} P) → ◌∨'◌ {𝓥, 𝓥} pt (-♯- x₀ (x {𝓤, 𝓣, 𝓦, 𝓥} ua pt {X = X} ainj -♯- α x₀ x₁ points_apart P P_is_prop)) (-♯- x₁ (x {𝓤, 𝓣, 𝓦, 𝓥} ua pt {X = X} ainj -♯- α x₀ x₁ points_apart P P_is_prop))
@@ -174,7 +174,7 @@ I₅ pt₀ pt₁ D D_inj T E_inj d' = PropositionalTruncation.∥∥-functor {�
 
 -- @generated has-split-support
 abbrev pub has-split-support {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x' : ◌̇ {𝓤}) → ◌̇ {𝓤}
-has-split-support pt = split-support-and-collapsibility.has-split-support {𝓤} pt
+has-split-support pt x' = split-support-and-collapsibility.has-split-support {𝓤} pt x'
 
 -- @generated family-has-unspecified-split-support-if-total-space-of-truncation-is-ainjective
 abbrev pub family-has-unspecified-split-support-if-total-space-of-truncation-is-ainjective {𝓤 𝓥 𝓦 𝓣 𝓥' 𝓦'} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (D : ◌̇ {𝓤}) → (x' : ainjective-type {𝓤, 𝓥, 𝓦} D) → (T : D → ◌̇ {𝓣}) → (x'' : ainjective-type {𝓤 ⊔ 𝓣, 𝓣 ⊔ 𝓥', 𝓦'} (Sigma {𝓤, 𝓣} D (λ d'. (pt₀).∥◌∥ (T d')))) → (d' : D) → (pt₀).∥◌∥ (has-split-support {𝓣} pt₀ (T d'))
@@ -198,15 +198,15 @@ non-trivial-ainjective-type-with-tight-apartness-gives-¬¬-WEM pt₀ ua pt₁ p
 
 -- @generated non-trivial-apartness-on-universe-gives-WEM
 abbrev pub non-trivial-apartness-on-universe-gives-WEM {𝓤 𝓥} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓥, 𝓤 + 1} pt₂) → (x' : is-univalent {𝓤}) → (x'' : Nontrivial-Apartness {𝓤 + 1, 𝓥} (◌̇ {𝓤}) pt₂) → typal-WEM {𝓤}
-non-trivial-apartness-on-universe-gives-WEM ua pt₀ pt₁ pt₂ pt₃ ua' = ainjective-type-with-non-trivial-apartness-gives-WEM {𝓤 + 1, 𝓤, 𝓤, 𝓥} pt₀ ua pt₁ pt₂ pt₃ (◌̇ {𝓤}) (universes-are-ainjective {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤 ⊔ 𝓤} ua ua) ua')
+non-trivial-apartness-on-universe-gives-WEM ua pt₀ pt₁ pt₂ pt₃ ua' x' = ainjective-type-with-non-trivial-apartness-gives-WEM {𝓤 + 1, 𝓤, 𝓤, 𝓥} pt₀ ua pt₁ pt₂ pt₃ (◌̇ {𝓤}) (universes-are-ainjective {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤 ⊔ 𝓤} ua ua) ua') x'
 
 -- @generated g₁
 abbrev pub g₁ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (ua' : is-univalent {𝓤}) → (x' : typal-WEM {𝓤}) → Nontrivial-Apartness {𝓤 + 1, 𝓤} (◌̇ {𝓤}) pt
-g₁ ua pt ua' = WEM-gives-that-type-with-two-distinct-points-has-nontrivial-apartness⁺ {𝓤} pt (Univalence-gives-FunExt {𝓤, 0} ua ua) (◌̇ {𝓤}) (universes-are-locally-small {𝓤} ua') (universe-has-two-distinct-points {𝓤})
+g₁ ua pt ua' x' = WEM-gives-that-type-with-two-distinct-points-has-nontrivial-apartness⁺ {𝓤} pt (Univalence-gives-FunExt {𝓤, 0} ua ua) (◌̇ {𝓤}) (universes-are-locally-small {𝓤} ua') (universe-has-two-distinct-points {𝓤}) x'
 
 -- @generated f₃
 abbrev pub f₃ {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (ua' : is-univalent {𝓤}) → (x' : Nontrivial-Apartness {𝓤 + 1, 𝓤} (◌̇ {𝓤}) pt₀) → typal-WEM {𝓤}
-f₃ ua pt₀ pt₁ pt₂ pt₃ ua' = non-trivial-apartness-on-universe-gives-WEM {𝓤, 𝓤} ua pt₁ pt₃ pt₀ pt₂ ua'
+f₃ ua pt₀ pt₁ pt₂ pt₃ ua' x' = non-trivial-apartness-on-universe-gives-WEM {𝓤, 𝓤} ua pt₁ pt₃ pt₀ pt₂ ua' x'
 
 -- @generated non-trivial-apartness-on-universe-iff-WEM
 abbrev pub non-trivial-apartness-on-universe-iff-WEM {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (x' : is-univalent {𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (Nontrivial-Apartness {𝓤 + 1, 𝓤} (◌̇ {𝓤}) pt₀) (typal-WEM {𝓤})
@@ -214,15 +214,15 @@ non-trivial-apartness-on-universe-iff-WEM ua pt₀ pt₁ pt₂ pt₃ ua' = recor
 
 -- @generated non-trivial-apartness-on-Ω-gives-WEM
 abbrev pub non-trivial-apartness-on-Ω-gives-WEM {𝓤 𝓥} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓥, 𝓤 + 1} pt₂) → (x' : propext {𝓤}) → (x'' : Nontrivial-Apartness {𝓤 + 1, 𝓥} (Ω {𝓤}) pt₂) → typal-WEM {𝓤}
-non-trivial-apartness-on-Ω-gives-WEM ua pt₀ pt₁ pt₂ pt₃ pe = ainjective-type-with-non-trivial-apartness-gives-WEM {𝓤 + 1, 𝓤, 𝓤, 𝓥} pt₀ ua pt₁ pt₂ pt₃ (Ω {𝓤}) (Ω-ainjective {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤 ⊔ 𝓤} ua ua) pe)
+non-trivial-apartness-on-Ω-gives-WEM ua pt₀ pt₁ pt₂ pt₃ pe x' = ainjective-type-with-non-trivial-apartness-gives-WEM {𝓤 + 1, 𝓤, 𝓤, 𝓥} pt₀ ua pt₁ pt₂ pt₃ (Ω {𝓤}) (Ω-ainjective {𝓤, 𝓤} (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤 ⊔ 𝓤} ua ua) pe) x'
 
 -- @generated g₂
 abbrev pub g₂ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (x' : typal-WEM {𝓤}) → Nontrivial-Apartness {𝓤 + 1, 𝓤} (Ω {𝓤}) pt
-g₂ ua pt pe fe = WEM-gives-that-type-with-two-distinct-points-has-nontrivial-apartness⁺ {𝓤} pt (Univalence-gives-FunExt {𝓤, 0} ua ua) (Ω {𝓤}) (Ω-is-locally-small {𝓤} pe fe) record { pr₁ = record { pr₁ = ⊥ {𝓤} ; pr₂ = ⊤ {𝓤} } ; pr₂ = ⊥-is-not-⊤ {𝓤} }
+g₂ ua pt pe fe x' = WEM-gives-that-type-with-two-distinct-points-has-nontrivial-apartness⁺ {𝓤} pt (Univalence-gives-FunExt {𝓤, 0} ua ua) (Ω {𝓤}) (Ω-is-locally-small {𝓤} pe fe) record { pr₁ = record { pr₁ = ⊥ {𝓤} ; pr₂ = ⊤ {𝓤} } ; pr₂ = ⊥-is-not-⊤ {𝓤} } x'
 
 -- @generated f₄
 abbrev pub f₄ {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤}) → (x' : Nontrivial-Apartness {𝓤 + 1, 𝓤} (Ω {𝓤}) pt₀) → typal-WEM {𝓤}
-f₄ ua pt₀ pt₁ pt₂ pt₃ pe fe = non-trivial-apartness-on-Ω-gives-WEM {𝓤, 𝓤} ua pt₁ pt₃ pt₀ pt₂ pe
+f₄ ua pt₀ pt₁ pt₂ pt₃ pe fe x' = non-trivial-apartness-on-Ω-gives-WEM {𝓤, 𝓤} ua pt₁ pt₃ pt₀ pt₂ pe x'
 
 -- @generated non-trivial-apartness-on-Ω-iff-WEM
 abbrev pub non-trivial-apartness-on-Ω-iff-WEM {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (x' : propext {𝓤}) → (x'' : funext {𝓤, 𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (Nontrivial-Apartness {𝓤 + 1, 𝓤} (Ω {𝓤}) pt₀) (typal-WEM {𝓤})
@@ -423,7 +423,7 @@ VII pt₀ pt₁ ua ℝ_ainj P P_is_prop e p = let r' = MLTT⋅Sigma-Type.Σ {1, 
 
 -- @generated ◌ℚ<ℝ◌
 abbrev pub ◌ℚ<ℝ◌ : (pt : propositional-truncations-exist₁ {0}) → (x' : ℚ) → (x'' : DedekindReals⋅Type'.ℝ pt) → ◌̇ {0}
-◌ℚ<ℝ◌ pt = DedekindReals⋅Type'.◌ℚ<ℝ◌ pt
+◌ℚ<ℝ◌ pt x' x'' = DedekindReals⋅Type'.◌ℚ<ℝ◌ pt x' x''
 
 -- @generated IX
 abbrev pub IX {𝓤 𝓥} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (ua₂ : Univalence {𝓤}) → (ℝ_ainj : ainjective-type {1, 𝓤, 𝓥} (ℝ pt₀)) → (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (x' : ◌ℚ<ℝ◌ pt₀ 1/4 (r {𝓤, 𝓥} pt₀ pt₁ ua₂ ℝ_ainj P P_is_prop)) → ¬◌ {𝓤} P

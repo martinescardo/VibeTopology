@@ -40,11 +40,11 @@ abbrev pub σ-SupLat {𝓣 𝓚 𝓤 𝓥} : ◌̇ {(𝓤 ⊔ 𝓥) + 1}
 
 -- @generated is-σ-frame-hom
 abbrev pub is-σ-frame-hom {𝓣 𝓤 𝓥} : (𝓐 : OrderedTypes⋅sigma-frame.σ-Frame {𝓤}) → (𝓑 : OrderedTypes⋅sigma-frame.σ-Frame {𝓥}) → (x : OrderedTypes⋅sigma-frame.⟨◌⟩ {𝓤} 𝓐 → OrderedTypes⋅sigma-frame.⟨◌⟩ {𝓥} 𝓑) → ◌̇ {𝓤 ⊔ 𝓥}
-is-σ-frame-hom = OrderedTypes⋅sigma-frame.is-σ-frame-hom
+is-σ-frame-hom 𝓐 𝓑 x = OrderedTypes⋅sigma-frame.is-σ-frame-hom {𝓤, 𝓥} 𝓐 𝓑 x
 
 -- @generated ⟨◌⟩
 abbrev pub ⟨◌⟩ {𝓣 𝓤} : (x : OrderedTypes⋅sigma-frame.σ-Frame {𝓤}) → ◌̇ {𝓤}
-⟨◌⟩ = OrderedTypes⋅sigma-frame.⟨◌⟩
+⟨◌⟩ x = OrderedTypes⋅sigma-frame.⟨◌⟩ {𝓤} x
 
 -- @generated σ-Frame
 abbrev pub σ-Frame {𝓣 𝓤} : ◌̇ {𝓤 + 1}

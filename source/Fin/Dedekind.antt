@@ -18,11 +18,11 @@ is-Dedekind-finite X = (f : X → X) → is-embedding {𝓤, 𝓤} {X = X} {Y = 
 
 -- @generated is-wconnected
 abbrev pub is-wconnected {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-wconnected pt = UF⋅Connected.is-wconnected {𝓤} pt
+is-wconnected pt x = UF⋅Connected.is-wconnected {𝓤} pt x
 
 -- @generated wconnected-types-are-Dedekind-finite
 abbrev pub wconnected-types-are-Dedekind-finite {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-wconnected {𝓤} pt₀ X) → is-Dedekind-finite {𝓤} X
-wconnected-types-are-Dedekind-finite pt₀ pt₁ X = CSB-for-connected-types-without-EM.wconnected-types-are-Dedekind-finite {𝓤} pt₀ pt₁ {X = X}
+wconnected-types-are-Dedekind-finite pt₀ pt₁ X x = CSB-for-connected-types-without-EM.wconnected-types-are-Dedekind-finite {𝓤} pt₀ pt₁ {X = X} x
 
 -- @generated Ω-is-Dedekind-finite
 abbrev pub Ω-is-Dedekind-finite {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → is-Dedekind-finite {𝓤 + 1} (Ω {𝓤})

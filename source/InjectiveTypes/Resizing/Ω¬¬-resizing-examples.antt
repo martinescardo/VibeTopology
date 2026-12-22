@@ -51,7 +51,7 @@ recall-Ordinal-ainjective ua₀ ua₁ X Y = ordinals-injectivity.Ordinal-is-ainj
 
 -- @generated recall-ainjective-resizing
 abbrev pub recall-ainjective-resizing {𝓦 𝓤 𝓣 𝓥} : (D : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤 ⊔ 𝓣, 𝓥} D) → ainjective-type {𝓦, 𝓤, 𝓣} D
-recall-ainjective-resizing = ainjective-resizing₁ {𝓦, 𝓤, 𝓣, 𝓥}
+recall-ainjective-resizing D x = ainjective-resizing₁ {𝓦, 𝓤, 𝓣, 𝓥} D x
 
 -- @generated recall-Ω-ainjective
 abbrev pub recall-Ω-ainjective {𝓤} : (ua : Univalence {𝓤}) → ainjective-type {𝓤 + 1, 𝓤, 𝓤} (Ω {𝓤})
@@ -75,7 +75,7 @@ abbrev pub Ω¬¬-example {𝓤 𝓦} : (ua₀ : Univalence {𝓤 + 1}) → (ua�
 
 -- @generated 𝓤-ainjective-resizing
 abbrev pub 𝓤-ainjective-resizing {𝓤 𝓥} : (x : ainjective-type {𝓤 + 1, 𝓤 + 1, 𝓥} (◌̇ {𝓤})) → ainjective-type {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤})
-𝓤-ainjective-resizing = ainjective-resizing₁ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1, 𝓥} (◌̇ {𝓤})
+𝓤-ainjective-resizing x = ainjective-resizing₁ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1, 𝓥} (◌̇ {𝓤}) x
 
 -- @generated 𝓤-example
 abbrev pub 𝓤-example {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 + 1}) → (ua₁ : Univalence {𝓤 + 2}) → (ssc : Shulman's-Splitting-Construction {𝓤 + 1, 𝓤 + 2}) → (x : ainjective-type {𝓤 + 1, (𝓤 + 1) ⊔ 𝓥, 𝓦} (◌̇ {𝓤})) → ◌is◌small {𝓤 + 2, 𝓤 + 1} (Ω¬¬ {𝓤 + 1})
@@ -83,5 +83,5 @@ abbrev pub 𝓤-example {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 + 1}) → (
 
 -- @generated 𝓤-example₀
 abbrev pub 𝓤-example₀ {𝓤 𝓦} : (ua₀ : Univalence {𝓤 + 1}) → (ua₁ : Univalence {𝓤 + 2}) → (ssc : Shulman's-Splitting-Construction {𝓤 + 1, 𝓤 + 2}) → (x : ainjective-type {𝓤 + 1, 𝓤 + 1, 𝓦} (◌̇ {𝓤})) → ◌is◌small {𝓤 + 2, 𝓤 + 1} (Ω¬¬ {𝓤 + 1})
-𝓤-example₀ ua₀ ua₁ ssc = 𝓤-example {𝓤, 𝓤, 𝓦} ua₀ ua₁ ssc
+𝓤-example₀ ua₀ ua₁ ssc x = 𝓤-example {𝓤, 𝓤, 𝓦} ua₀ ua₁ ssc x
 

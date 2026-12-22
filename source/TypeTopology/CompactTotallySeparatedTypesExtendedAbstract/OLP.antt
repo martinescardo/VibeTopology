@@ -16,9 +16,9 @@ example-of-topological-limit-point-which-is-not-order-limit ua = Ordinals⋅Limi
 
 -- @generated is-order-limit-point
 abbrev pub is-order-limit-point {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌̇ {𝓤}
-is-order-limit-point = Ordinals⋅LimitPoints.is-order-limit-point
+is-order-limit-point α x = Ordinals⋅LimitPoints.is-order-limit-point {𝓤} α x
 
 -- @generated is-successor-of
 abbrev pub is-successor-of {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌̇ {𝓤}
-is-successor-of = Ordinals⋅LimitPoints.is-successor-of
+is-successor-of α x x' = Ordinals⋅LimitPoints.is-successor-of {𝓤} α x x'
 

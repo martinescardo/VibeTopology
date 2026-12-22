@@ -22,5 +22,5 @@ Lift-Monoid x = examples.Lift-Monoid {𝓤, 𝓥} x
 
 -- @generated Monoid-structure
 abbrev pub Monoid-structure {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Monoid-structure = examples.Monoid-structure
+Monoid-structure x = examples.Monoid-structure {𝓤} x
 

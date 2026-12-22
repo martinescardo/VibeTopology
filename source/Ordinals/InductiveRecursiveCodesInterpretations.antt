@@ -75,7 +75,7 @@ underlying-type-of-topped-ordinal = Ordinals⋅ToppedType.underlying-type-of-top
 
 -- @generated has-infs-of-complemented-subsets
 abbrev pub has-infs-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-infs-of-complemented-subsets = Ordinals⋅ToppedType.has-infs-of-complemented-subsets
+has-infs-of-complemented-subsets x = Ordinals⋅ToppedType.has-infs-of-complemented-subsets {𝓤} x
 
 -- @generated K-has-infs-of-complemented-subsets-split
 abbrev pub K-has-infs-of-complemented-subsets-split : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0, 1}) → (pe : propext {0}) → (pr₁ : Ordᵀ) → (pr₂ : E' fe₀' pr₁) → has-infs-of-complemented-subsets {0} (Κ fe₀' record { pr₁ = pr₁ ; pr₂ = pr₂ })
@@ -91,7 +91,7 @@ K-has-infs-of-complemented-subsets fe₀' fe₁ pe ν = K-has-infs-of-complement
 
 -- @generated has-least-roots-of-complemented-subsets
 abbrev pub has-least-roots-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-least-roots-of-complemented-subsets = Ordinals⋅ToppedType.has-least-roots-of-complemented-subsets
+has-least-roots-of-complemented-subsets x = Ordinals⋅ToppedType.has-least-roots-of-complemented-subsets {𝓤} x
 
 -- @generated K-has-least-roots-of-complemented-subsets
 abbrev pub K-has-least-roots-of-complemented-subsets : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0, 1}) → (x : propext {0}) → (ν : E fe₀') → has-least-roots-of-complemented-subsets {0} (Κ fe₀' ν)
@@ -198,7 +198,7 @@ II₁ fe ts u = ≃-sym {0, 0} (◌×'◌ {0, 0} (Pi {0, 0} ℕ (λ x. ◌＝◌
 
 -- @generated II₀
 abbrev pub II₀ : (fe : FunExt {0, 0}) → (ts : is-totally-separated {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe (⌜ℕ∞₂⌝ fe)))) → (u : ℕ∞) → (X : ◌̇ {0}) → (Y : X → ◌̇ {0}) → (Z : Sigma {0, 0} X Y → ◌̇ {0}) → ◌≃◌ {0, 0} (Π {0, 0} {X = Sigma {0, 0} X Y} Z) (Pi {0, 0} X (λ x. Pi {0, 0} (Y x) (λ y. Z record { pr₁ = x ; pr₂ = y })))
-II₀ fe ts u = curry-uncurry {0, 0, 0} fe fe
+II₀ fe ts u X Y Z = curry-uncurry {0, 0, 0} fe fe X Y Z
 
 -- @generated II
 abbrev pub II : (fe : FunExt {0, 0}) → (ts : is-totally-separated {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe (⌜ℕ∞₂⌝ fe)))) → (u : ℕ∞) → ◌≃◌ {0, 0} (Pi {0, 0} (fiber {0, 0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Y = ℕ∞} ι𝟙 u) (λ patternInTele0. F fe ts (patternInTele0).pr₁)) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ∞ → 𝟚)
@@ -290,7 +290,7 @@ abbrev pub Κ-discrete-gives-WLPO : (fe : FunExt {0, 0}) → (x : (ν : E fe) �
 
 -- @generated φ⁻¹₁
 abbrev pub φ⁻¹₁ : (fe : FunExt {0, 0}) → (ν : MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν).pr₁ → MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)) → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe (A x))) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (𝓚 fe ν A (ι fe ν x))
-φ⁻¹₁ fe ν A = Κ-extension.φ⁻¹ fe ν A
+φ⁻¹₁ fe ν A x x' = Κ-extension.φ⁻¹ fe ν A x x'
 
 -- @generated f₁
 abbrev pub f₁ : (fe : FunExt {0, 0}) → (ν : MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν).pr₁ → MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe (A x))) → (z : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe (A x))) → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).underlying-order (𝓚 fe ν A (ι fe ν x)) (φ⁻¹₁ fe ν A x (ι fe (A x) y)) (φ⁻¹₁ fe ν A x (ι fe (A x) z))) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).underlying-order (Κ fe (A x)) (ι fe (A x) y) (ι fe (A x) z)
@@ -314,7 +314,7 @@ abbrev pub ι-is-order-reflecting : (fe : FunExt {0, 0}) → (ν : E fe) → (x 
 
 -- @generated φ⁻¹
 abbrev pub φ⁻¹ : (fe : FunExt {0, 0}) → (ν : MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν).pr₁ → MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)) → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe (A x))) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (𝓚 fe ν A (ι fe ν x))
-φ⁻¹ fe ν A = Κ-extension.φ⁻¹ fe ν A
+φ⁻¹ fe ν A x x' = Κ-extension.φ⁻¹ fe ν A x x'
 
 -- @generated f
 abbrev pub f : (fe : FunExt {0, 0}) → (ν : MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν).pr₁ → MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe (A x))) → (z : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe (A x))) → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).underlying-order (Κ fe (A x)) (ι fe (A x) y) (ι fe (A x) z)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).underlying-order (𝓚 fe ν A (ι fe ν x)) (φ⁻¹ fe ν A x (ι fe (A x) y)) (φ⁻¹ fe ν A x (ι fe (A x) z))
@@ -358,7 +358,7 @@ e₂ fe lpo ν = order-preserving-reflecting-equivs-are-order-equivs {0, 0} ((ca
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated LPO-gives-Δ-⊴-Κ
 abbrev pub LPO-gives-Δ-⊴-Κ : (fe : FunExt {0, 0}) → (x : LPO) → (ν : E fe) → ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ fe ν)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe ν))
@@ -370,7 +370,7 @@ abbrev pub ⌜ω+𝟚⌝ : (fe : FunExt {0, 0}) → E fe
 
 -- @generated Δ-⊴-Κ-gives-LPO
 abbrev pub Δ-⊴-Κ-gives-LPO : (fe : FunExt {0, 0}) → (ua : Univalence {0}) → (x : ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ fe (⌜ω+𝟚⌝ fe))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe (⌜ω+𝟚⌝ fe)))) → LPO
-Δ-⊴-Κ-gives-LPO fe ua = ω+𝟚-⊴-ℕ∞+𝟙-gives-LPO fe ua
+Δ-⊴-Κ-gives-LPO fe ua x = ω+𝟚-⊴-ℕ∞+𝟙-gives-LPO fe ua x
 
 -- @generated Δ-⊴-Κ-iff-LPO
 abbrev pub Δ-⊴-Κ-iff-LPO : (fe : FunExt {0, 0}) → (ua : Univalence {0}) → ◌↔◌ {1, 0} ((ν : E fe) → ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ fe ν)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe ν))) LPO
@@ -610,7 +610,7 @@ abbrev pub ℓ-isolated-split-◌⌜×⌝'◌ : (fe : FunExt {0, 0}) → (ν₀_
 
 -- @generated φ⁻¹₂
 abbrev pub φ⁻¹₂ : (fe : FunExt {0, 0}) → (ν : MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν).pr₁ → MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (x : (ν).pr₁.pr₁.pr₁) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (A x).pr₁) → (p : ◌＝◌ {0} {X = 𝟚} (ℓ fe record { pr₁ = ∑ {0} fe (ν).pr₁ (λ x'. (A x').pr₁) ; pr₂ = ⌜Σ⌝' (ν).pr₁ (ν).pr₂ (λ x'. (A x').pr₁) (λ x'. (A x').pr₂) } record { pr₁ = x ; pr₂ = y }) ₀) → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)) → (x'' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe (A x'))) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (𝓚 fe ν A (ι fe ν x'))
-φ⁻¹₂ fe ν A x y p = Κ-extension.φ⁻¹ fe ν A
+φ⁻¹₂ fe ν A x y p x' x'' = Κ-extension.φ⁻¹ fe ν A x' x''
 
 -- @generated iii
 abbrev pub iii : (fe : FunExt {0, 0}) → (ν : MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν).pr₁ → MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordᵀ} (E' fe)) → (x : (ν).pr₁.pr₁.pr₁) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (A x).pr₁) → (p : ◌＝◌ {0} {X = 𝟚} (ℓ fe record { pr₁ = ∑ {0} fe (ν).pr₁ (λ x'. (A x').pr₁) ; pr₂ = ⌜Σ⌝' (ν).pr₁ (ν).pr₂ (λ x'. (A x').pr₁) (λ x'. (A x').pr₂) } record { pr₁ = x ; pr₂ = y }) ₀) → (rec : is-isolated {0} {X = (Κ fe (A x)).pr₁.pr₁} (ι fe (A x) y)) → is-isolated {0} {X = (x' : fiber {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe ν)} (j fe ν).pr₁ (ι fe ν x)) → topped-ordinals-injectivity.t {0, 0, 0} {I = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)} {J = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe ν)} (λ x''. Κ fe (A x'')) (j fe ν).pr₁ (j fe ν).pr₂ (x').pr₁} (φ⁻¹₂ fe ν A x y p x (ι fe (A x) y))

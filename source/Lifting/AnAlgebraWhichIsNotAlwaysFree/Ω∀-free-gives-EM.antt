@@ -38,7 +38,7 @@ abbrev pub 𝓛G {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣})
 
 -- @generated h
 abbrev pub h {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → UF⋅SubtypeClassifier.Ω {𝓣}) → (x : 𝓛 {𝓣, 𝓣} G) → Ω {𝓣}
-h fe pe G G_is_set ι = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, 𝓣, 𝓣 + 1} G G_is_set {A = Ω {𝓣}} (Ω-is-set {𝓣} fe pe) (Lifting⋅TwoAlgebrasOnOmega.Π-alg-on-Ω {𝓣} fe pe) ι
+h fe pe G G_is_set ι x = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, 𝓣, 𝓣 + 1} G G_is_set {A = Ω {𝓣}} (Ω-is-set {𝓣} fe pe) (Lifting⋅TwoAlgebrasOnOmega.Π-alg-on-Ω {𝓣} fe pe) ι x
 
 -- @generated h-is-equiv
 abbrev pub h-is-equiv {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (fe₂ : Fun-Ext {𝓣 + 1, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → UF⋅SubtypeClassifier.Ω {𝓣}) → (Ω∀_is_free : is-free-𝓛-alg {𝓣, 𝓣 + 1, 𝓣, 𝓣 + 1} {F = Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe} (Π-alg-on-Ω {𝓣} fe₀ pe) G ι) → is-equiv {𝓣 + 1, 𝓣 + 1} {X = 𝓛 {𝓣, 𝓣} G} {Y = Ω {𝓣}} (h {𝓣} fe₀ pe G G_is_set ι)
@@ -138,7 +138,7 @@ V' fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop = negative-types
 
 -- @generated DNE-holds
 abbrev pub DNE-holds {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (fe₂ : Fun-Ext {𝓣 + 1, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → UF⋅SubtypeClassifier.Ω {𝓣}) → (Ω∀_is_free : is-free-𝓛-alg {𝓣, 𝓣 + 1, 𝓣, 𝓣 + 1} {F = Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe} (Π-alg-on-Ω {𝓣} fe₀ pe) G ι) → (P : ◌̇ {𝓣}) → (x : is-prop {𝓣} P) → (x' : ¬¬◌ {𝓣} P) → P
-DNE-holds fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop = V' {𝓣} fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop
+DNE-holds fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop x = V' {𝓣} fe₀ fe₁ fe₂ pe G G_is_set ι Ω∀_is_free P P_is_prop x
 
 -- @generated EM-holds
 abbrev pub EM-holds {𝓣} : (fe₀ : Fun-Ext {𝓣, 0}) → (fe₁ : Fun-Ext {𝓣, 𝓣}) → (fe₂ : Fun-Ext {𝓣, 𝓣 + 1}) → (fe₃ : Fun-Ext {𝓣 + 1, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → UF⋅SubtypeClassifier.Ω {𝓣}) → (Ω∀_is_free : is-free-𝓛-alg {𝓣, 𝓣 + 1, 𝓣, 𝓣 + 1} {F = Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe} (Π-alg-on-Ω {𝓣} fe₁ pe) G ι) → (P : ◌̇ {𝓣}) → (x : is-prop {𝓣} P) → ◌+◌ {𝓣, 𝓣} P (¬◌ {𝓣} P)

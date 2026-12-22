@@ -12,25 +12,25 @@ from VibeTopology.UF.Subsingletons use is-prop
 
 -- @generated at-most-one-extending-hom
 abbrev pub at-most-one-extending-hom {𝓣 𝓤 𝓥 𝓦} : {F : ◌̇ {𝓤}} → (𝓕 : 𝓛-alg {𝓣, 𝓤} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓣, 𝓦} A) → (f : X → A) → is-prop {(((𝓣 + 1) ⊔ 𝓤) ⊔ 𝓥) ⊔ 𝓦} (Sigma {((𝓣 + 1) ⊔ 𝓤) ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Hom {𝓣, 𝓤, 𝓦} F A 𝓕 𝓐) (λ patternInTele0. ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f))
-at-most-one-extending-hom {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.at-most-one-extending-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+at-most-one-extending-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f = free-algebra-eliminators.at-most-one-extending-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f
 
 -- @generated at-most-one-extending-hom'
 abbrev pub at-most-one-extending-hom' {𝓣 𝓤 𝓥 𝓦} : {F : ◌̇ {𝓤}} → (𝓕 : 𝓛-alg {𝓣, 𝓤} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓣, 𝓦} A) → (f : X → A) → (patternInTele0 : Hom {𝓣, 𝓤, 𝓦} F A 𝓕 𝓐) → (patternInTele1 : Hom {𝓣, 𝓤, 𝓦} F A 𝓕 𝓐) → (x : ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f) → (x' : ◌∼◌ {𝓥, 𝓦} X (λ x'. A) (◌∘◌ {𝓥, 𝓤, 𝓦} {X = X} {Y = F} {Z = λ x'. A} (patternInTele1).pr₁ ι) f) → ◌∼◌ {𝓤, 𝓦} F (λ x''. A) (patternInTele0).pr₁ (patternInTele1).pr₁
-at-most-one-extending-hom' {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.at-most-one-extending-hom' {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+at-most-one-extending-hom' {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 patternInTele1 x x' = free-algebra-eliminators.at-most-one-extending-hom' {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 patternInTele1 x x'
 
 -- @generated the-only-hom-extension
 abbrev pub the-only-hom-extension {𝓣 𝓤 𝓥 𝓦} : {F : ◌̇ {𝓤}} → (𝓕 : 𝓛-alg {𝓣, 𝓤} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓣, 𝓦} A) → (f : X → A) → (patternInTele0 : Hom {𝓣, 𝓤, 𝓦} F A 𝓕 𝓐) → (x : ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f) → ◌∼◌ {𝓤, 𝓦} F (λ x'. A) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f)
-the-only-hom-extension {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.the-only-hom-extension {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+the-only-hom-extension {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 x = free-algebra-eliminators.the-only-hom-extension {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 x
 
 -- @generated unique-hom
 abbrev pub unique-hom {𝓣 𝓤 𝓥 𝓦} : {F : ◌̇ {𝓤}} → (𝓕 : 𝓛-alg {𝓣, 𝓤} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓣, 𝓦} A) → (f : X → A) → (x : F) → A
-unique-hom {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+unique-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f x = free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f x
 
 -- @generated unique-hom-is-extension
 abbrev pub unique-hom-is-extension {𝓣 𝓤 𝓥 𝓦} : {F : ◌̇ {𝓤}} → (𝓕 : 𝓛-alg {𝓣, 𝓤} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓣, 𝓦} A) → (f : X → A) → ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓦} {X = X} {Y = F} {Z = λ x. A} (free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f) ι) f
-unique-hom-is-extension {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.unique-hom-is-extension {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+unique-hom-is-extension {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f = free-algebra-eliminators.unique-hom-is-extension {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f
 
 -- @generated unique-hom-is-hom
 abbrev pub unique-hom-is-hom {𝓣 𝓤 𝓥 𝓦} : {F : ◌̇ {𝓤}} → (𝓕 : 𝓛-alg {𝓣, 𝓤} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓣, 𝓦} A) → (f : X → A) → is-hom {𝓣, 𝓤, 𝓦} {A = F} {B = A} 𝓕 𝓐 (free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f)
-unique-hom-is-hom {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.unique-hom-is-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+unique-hom-is-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f = free-algebra-eliminators.unique-hom-is-hom {𝓣, 𝓤, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f
 

@@ -9,7 +9,7 @@ pub mod connectedness-results
 
 -- @generated ◌is◌truncated
 abbrev pub ◌is◌truncated {𝓤} : (x : ◌̇ {𝓤}) → (x' : ℕ₋₂) → ◌̇ {𝓤}
-◌is◌truncated = UF⋅TruncatedTypes.◌is◌truncated
+◌is◌truncated x x' = UF⋅TruncatedTypes.◌is◌truncated {𝓤} x x'
 
 -- @generated fe'
 abbrev pub fe' {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → FunExt {𝓤, 𝓥}

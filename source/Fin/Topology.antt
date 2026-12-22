@@ -59,7 +59,7 @@ abbrev pub γ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X' 
 
 -- @generated is-finite
 abbrev pub is-finite {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-finite pt = finiteness.is-finite {𝓤} pt
+is-finite pt x = finiteness.is-finite {𝓤} pt x
 
 -- @generated finite-types-are-discrete
 abbrev pub finite-types-are-discrete {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (X' : ◌̇ {𝓤}) → (x : is-finite {𝓤} pt₀ X') → is-discrete {𝓤} X'

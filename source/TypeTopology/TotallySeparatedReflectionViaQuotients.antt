@@ -46,7 +46,7 @@ extension fe₀ sq₀ fe₁ sq₁ {X = X} {A = A} ts f = ∃!-witness {𝓤 ⊔ 
 
 -- @generated τ
 abbrev pub τ {𝓤} : (fe : FunExt {𝓤, 0}) → (sq : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → 𝕋₂ {𝓤} fe sq X
-τ fe sq {X = X} = (sq).η/ X (＝₂-eqrel {𝓤} fe X)
+τ fe sq {X = X} x = (sq).η/ X (＝₂-eqrel {𝓤} fe X) x
 
 -- @generated extension-of-restriction
 abbrev pub extension-of-restriction {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 0}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (fe₁ : FunExt {𝓥, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓥} sq₀) → (X : ◌̇ {𝓤}) → {A : ◌̇ {𝓥}} → (ts : is-totally-separated {𝓥} A) → (g : 𝕋₂ {𝓤} fe₀ sq₀ X → A) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = 𝕋₂ {𝓤} fe₀ sq₀ X → A} (extension {𝓤, 𝓥} fe₀ sq₀ fe₁ sq₁ {X = X} {A = A} ts (◌∘◌ {𝓤, 𝓤, 𝓥} {X = X} {Y = 𝕋₂ {𝓤} fe₀ sq₀ X} {Z = λ x. A} g (τ {𝓤} fe₀ sq₀ {X = X}))) g
@@ -66,7 +66,7 @@ abbrev pub τ-identifies-＝₂ {𝓤} : (fe : FunExt {𝓤, 0}) → (sq : gener
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated τ-is-surjection
 abbrev pub τ-is-surjection {𝓤} : (fe : FunExt {𝓤, 0}) → (pt : propositional-truncations-exist₁ {𝓤}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (X : ◌̇ {𝓤}) → is-surjection {𝓤, 𝓤} pt {X = X} {Y = 𝕋₂ {𝓤} fe sq₀ X} (τ {𝓤} fe sq₀ {X = X})
@@ -94,9 +94,9 @@ abbrev pub 𝕋₂-is-totally-separated {𝓤} : (fe₀ : FunExt {0, 0}) → (fe
 
 -- @generated 𝕋
 abbrev pub 𝕋 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-𝕋 pt = totally-separated-reflection.𝕋 {𝓤} pt
+𝕋 pt x = totally-separated-reflection.𝕋 {𝓤} pt x
 
 -- @generated ηᵀ
 abbrev pub ηᵀ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → totally-separated-reflection.𝕋 {𝓤} pt X
-ηᵀ pt = totally-separated-reflection.ηᵀ {𝓤} pt
+ηᵀ pt {X = X} x = totally-separated-reflection.ηᵀ {𝓤} pt {X = X} x
 

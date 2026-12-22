@@ -59,7 +59,7 @@ l pt 𝓐 t' P φ'' u ψ n = (φ'' n).pr₂.pr₂ u (λ p. ψ ((pt).∣◌∣ (M
 
 -- @generated ⋁'
 abbrev pub ⋁' {𝓣 𝓚 𝓤 𝓥} : (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, 𝓥}) → (t' : sip-⟨◌⟩ {𝓣, 𝓚, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (x : ℕ → sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐
-⋁' 𝓐 t' = ⋁⟨◌⟩ {𝓤, 𝓥} 𝓐
+⋁' 𝓐 t' x = ⋁⟨◌⟩ {𝓤, 𝓥} 𝓐 x
 
 -- @generated a∞
 abbrev pub a∞ {𝓣 𝓚 𝓤 𝓥} : (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, 𝓥}) → (t' : sip-⟨◌⟩ {𝓣, 𝓚, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (P : ℕ → ◌̇ {𝓣}) → (φ'' : (n : ℕ) → F₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (P n)) → A {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t'
@@ -75,7 +75,7 @@ abbrev pub α∞' {𝓣 𝓚 𝓤 𝓥} : (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, �
 
 -- @generated α∞
 abbrev pub α∞ {𝓣 𝓚 𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓥} pt₀) → (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, 𝓥}) → (t' : sip-⟨◌⟩ {𝓣, 𝓚, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (P : ℕ → ◌̇ {𝓣}) → (φ'' : (n : ℕ) → F₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (P n)) → (x : Exists {0, 𝓣} pt₀ ℕ P) → ◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' (a∞ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' P φ'')
-α∞ pt₀ pt₁ 𝓐 t' P φ'' = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓣} {X = ℕ} P) (◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' (a∞ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' P φ'')) (⟨◌⟩-order-is-prop-valued {𝓤, 𝓥} 𝓐 t' (⋁' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (λ n. (φ'' n).pr₁))) (α∞' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' P φ'')
+α∞ pt₀ pt₁ 𝓐 t' P φ'' x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓣} {X = ℕ} P) (◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' (a∞ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' P φ'')) (⟨◌⟩-order-is-prop-valued {𝓤, 𝓥} 𝓐 t' (⋁' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (λ n. (φ'' n).pr₁))) (α∞' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' P φ'') x
 
 -- @generated Fω₂
 abbrev pub Fω₂ {𝓣 𝓚 𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓥} pt₀) → (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, 𝓥}) → (t' : sip-⟨◌⟩ {𝓣, 𝓚, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (P : ℕ → ◌̇ {𝓣}) → (x : (n : ℕ) → F₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (P n)) → F₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (Exists {0, 𝓣} pt₀ ℕ P)
@@ -111,7 +111,7 @@ F-is-prop-valued₂ fe₀ fe₁ fe₂ 𝓐 t' P r' r'' = γ₃ {𝓣, 𝓚, 𝓤
 
 -- @generated freeness-lemma
 abbrev pub freeness-lemma {𝓣 𝓚 𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt₀) → (fe₀ : Fun-Ext {𝓣, 𝓥}) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓥}) → (fe₂ : Fun-Ext {𝓤, 𝓣 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓥} pt₀) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, (𝓣 ⊔ 𝓤) ⊔ 𝓥} pt₀ qde₀) → (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, 𝓥}) → (t' : sip-⟨◌⟩ {𝓣, 𝓚, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (P : ◌̇ {𝓣}) → (x : (qde₀).is-quasidecidable P) → Sigma {𝓤, (𝓣 ⊔ 𝓤) ⊔ 𝓥} (A {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') (λ a'. ◌×'◌ {𝓣 ⊔ 𝓥, (𝓣 ⊔ 𝓤) ⊔ 𝓥} (P → ◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' a') ((u : A {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') → (P → ◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' u) → ◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' a' u))
-freeness-lemma pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' = (qde₁).quasidecidable-induction (F₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') (F-is-prop-valued₂ {𝓣, 𝓚, 𝓤, 𝓥} fe₀ fe₁ fe₂ 𝓐 t') (F₀₁ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') (F₁₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') (Fω₂ {𝓣, 𝓚, 𝓤, 𝓥} pt₀ pt₁ 𝓐 t')
+freeness-lemma pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' P x = (qde₁).quasidecidable-induction (F₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') (F-is-prop-valued₂ {𝓣, 𝓚, 𝓤, 𝓥} fe₀ fe₁ fe₂ 𝓐 t') (F₀₁ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') (F₁₂ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t') (Fω₂ {𝓣, 𝓚, 𝓤, 𝓥} pt₀ pt₁ 𝓐 t') P x
 
 -- @generated 𝓠
 abbrev pub 𝓠 {𝓣 𝓚} : (pt : propositional-truncations-exist₁ {𝓣}) → (qde : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt) → ◌̇ {(𝓣 + 1) ⊔ 𝓚}
@@ -183,7 +183,7 @@ abbrev pub φ'₁ {𝓣 𝓚 𝓤 𝓥} : (pt₀ : propositional-truncations-exi
 
 -- @generated φ
 abbrev pub φ {𝓣 𝓚 𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt₀) → (fe₀ : Fun-Ext {𝓣, 𝓥}) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓥}) → (fe₂ : Fun-Ext {𝓤, 𝓣 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓥} pt₀) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, (𝓣 ⊔ 𝓤) ⊔ 𝓥} pt₀ qde₀) → (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, 𝓥}) → (t' : sip-⟨◌⟩ {𝓣, 𝓚, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (𝕡 : ℕ → 𝓠 {𝓣, 𝓚} pt₀ qde₀) → (x : Exists {0, 𝓣} pt₀ ℕ (λ n. ◌is-true {𝓣, 𝓚} pt₀ qde₀ (𝕡 n))) → ◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' (⋁' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (mapsto {0, 𝓤} {A = ℕ} {B = λ x'. sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐} (λ n. f {𝓣, 𝓚, 𝓤, 𝓥} pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' (𝕡 n))))
-φ pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' 𝕡 = let r' = ⋁' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (mapsto {0, 𝓤} {A = ℕ} {B = λ x. sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐} (λ n. f {𝓣, 𝓚, 𝓤, 𝓥} pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' (𝕡 n))) in (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓣} {X = ℕ} (λ n. ◌is-true {𝓣, 𝓚} pt₀ qde₀ (𝕡 n))) (◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' r') (⟨◌⟩-order-is-prop-valued {𝓤, 𝓥} 𝓐 t' r') (φ'₁ {𝓣, 𝓚, 𝓤, 𝓥} pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' 𝕡)
+φ pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' 𝕡 x = let r' = ⋁' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (mapsto {0, 𝓤} {A = ℕ} {B = λ x'. sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐} (λ n. f {𝓣, 𝓚, 𝓤, 𝓥} pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' (𝕡 n))) in (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓣} {X = ℕ} (λ n. ◌is-true {𝓣, 𝓚} pt₀ qde₀ (𝕡 n))) (◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' t' r') (⟨◌⟩-order-is-prop-valued {𝓤, 𝓥} 𝓐 t' r') (φ'₁ {𝓣, 𝓚, 𝓤, 𝓥} pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' 𝕡) x
 
 -- @generated v
 abbrev pub v {𝓣 𝓚 𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt₀) → (fe₀ : Fun-Ext {𝓣, 𝓥}) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓥}) → (fe₂ : Fun-Ext {𝓤, 𝓣 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓥} pt₀) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, (𝓣 ⊔ 𝓤) ⊔ 𝓥} pt₀ qde₀) → (𝓐 : σ-SupLat {𝓣, 𝓚, 𝓤, 𝓥}) → (t' : sip-⟨◌⟩ {𝓣, 𝓚, 𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (𝕡 : ℕ → 𝓠 {𝓣, 𝓚} pt₀ qde₀) → ◌≤'◌ {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (f {𝓣, 𝓚, 𝓤, 𝓥} pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' (⋁ {𝓣, 𝓚} pt₀ qde₀ 𝕡)) (⋁' {𝓣, 𝓚, 𝓤, 𝓥} 𝓐 t' (mapsto {0, 𝓤} {A = ℕ} {B = λ x. sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐} (λ n. f {𝓣, 𝓚, 𝓤, 𝓥} pt₀ qde₀ fe₀ fe₁ fe₂ pt₁ qde₁ 𝓐 t' (𝕡 n))))
@@ -207,11 +207,11 @@ abbrev pub δ₁ {𝓣 𝓚} : (pt : propositional-truncations-exist₁ {𝓣}) 
 
 -- @generated quasidecidable-types-are-props
 abbrev pub quasidecidable-types-are-props {𝓣 𝓚} : (fe : Fun-Ext {𝓣, 𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓣} pt qde₀) → (P : ◌̇ {𝓣}) → (x : (qde₀).is-quasidecidable P) → is-prop {𝓣} P
-quasidecidable-types-are-props fe pt qde₀ qde₁ = (qde₁).quasidecidable-induction (is-prop {𝓣}) (λ x. being-prop-is-prop {𝓣} x fe) (𝟘-is-prop {𝓣}) (𝟙-is-prop {𝓣}) (λ P φ''. PropositionalTruncation.∃-is-prop {0, 𝓣} pt ℕ P)
+quasidecidable-types-are-props fe pt qde₀ qde₁ P x = (qde₁).quasidecidable-induction (is-prop {𝓣}) (λ x'. being-prop-is-prop {𝓣} x' fe) (𝟘-is-prop {𝓣}) (𝟙-is-prop {𝓣}) (λ P' φ''. PropositionalTruncation.∃-is-prop {0, 𝓣} pt ℕ P') P x
 
 -- @generated γ₂
 abbrev pub γ₂ {𝓣 𝓚} : (fe : Fun-Ext {𝓣, 𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt₀) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓣} pt₀ qde₀) → (𝕡 : ℕ → 𝓠 {𝓣, 𝓚} pt₀ qde₀) → (U : ◌̇ {𝓣}) → (i' : (qde₀).is-quasidecidable U) → (φ'' : (n : ℕ) → ◌≤◌ {𝓣, 𝓚} pt₀ qde₀ (𝕡 n) record { pr₁ = U ; pr₂ = i' }) → (x : Exists {0, 𝓣} pt₀ ℕ (λ n. ◌is-true {𝓣, 𝓚} pt₀ qde₀ (𝕡 n))) → U
-γ₂ fe pt₀ pt₁ qde₀ qde₁ 𝕡 U i' φ'' = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓣} {X = ℕ} (λ n. ◌is-true {𝓣, 𝓚} pt₀ qde₀ (𝕡 n))) U (quasidecidable-types-are-props {𝓣, 𝓚} fe pt₀ qde₀ qde₁ U i') (δ₁ {𝓣, 𝓚} pt₀ qde₀ 𝕡 U i' φ'')
+γ₂ fe pt₀ pt₁ qde₀ qde₁ 𝕡 U i' φ'' x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓣} {X = ℕ} (λ n. ◌is-true {𝓣, 𝓚} pt₀ qde₀ (𝕡 n))) U (quasidecidable-types-are-props {𝓣, 𝓚} fe pt₀ qde₀ qde₁ U i') (δ₁ {𝓣, 𝓚} pt₀ qde₀ 𝕡 U i' φ'') x
 
 -- @generated ⋁-is-lb-of-ubs
 abbrev pub ⋁-is-lb-of-ubs {𝓣 𝓚} : (fe : Fun-Ext {𝓣, 𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt₀) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓣} pt₀ qde₀) → (𝕡 : ℕ → 𝓠 {𝓣, 𝓚} pt₀ qde₀) → (𝕦 : 𝓠 {𝓣, 𝓚} pt₀ qde₀) → (x : (n : ℕ) → ◌≤◌ {𝓣, 𝓚} pt₀ qde₀ (𝕡 n) 𝕦) → ◌≤◌ {𝓣, 𝓚} pt₀ qde₀ (⋁ {𝓣, 𝓚} pt₀ qde₀ 𝕡) 𝕦
@@ -383,7 +383,7 @@ F-is-prop-valued₁ pt fe₀ fe₁ qde P = Π₂-is-prop {𝓣 + 1, 𝓣 ⊔ �
 
 -- @generated quasidecidable-types-form-a-dominance
 abbrev pub quasidecidable-types-form-a-dominance {𝓣 𝓚} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓚, 𝓚}) → (fe₂ : Fun-Ext {𝓣 + 1, 𝓣 ⊔ 𝓚}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt₀) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓣} pt₀ qde₀) → (qde₂ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, (𝓣 + 1) ⊔ 𝓚} pt₀ qde₀) → (P : ◌̇ {𝓣}) → (x : (qde₀).is-quasidecidable P) → (Q : ◌̇ {𝓣}) → (x' : P → (qde₀).is-quasidecidable Q) → (qde₀).is-quasidecidable (◌×'◌ {𝓣, 𝓣} P Q)
-quasidecidable-types-form-a-dominance fe₀ pe pt₀ pt₁ fe₁ fe₂ qde₀ qde₁ qde₂ = (qde₂).quasidecidable-induction (F₁ {𝓣, 𝓚} pt₀ qde₀) (F-is-prop-valued₁ {𝓣, 𝓚} pt₀ fe₁ fe₂ qde₀) (F₀ {𝓣, 𝓚} pe pt₀ qde₀) (F₁₁ {𝓣, 𝓚} fe₀ pe pt₀ qde₀ qde₁) (Fω₁ {𝓣, 𝓚} fe₀ pe pt₀ pt₁ qde₀ qde₁)
+quasidecidable-types-form-a-dominance fe₀ pe pt₀ pt₁ fe₁ fe₂ qde₀ qde₁ qde₂ P x Q x' = (qde₂).quasidecidable-induction (F₁ {𝓣, 𝓚} pt₀ qde₀) (F-is-prop-valued₁ {𝓣, 𝓚} pt₀ fe₁ fe₂ qde₀) (F₀ {𝓣, 𝓚} pe pt₀ qde₀) (F₁₁ {𝓣, 𝓚} fe₀ pe pt₀ qde₀ qde₁) (Fω₁ {𝓣, 𝓚} fe₀ pe pt₀ pt₁ qde₀ qde₁) P x Q x'
 
 -- @generated quasidecidable-closed-under-Σ
 abbrev pub quasidecidable-closed-under-Σ {𝓣 𝓚} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓚, 𝓚}) → (fe₂ : Fun-Ext {𝓣 + 1, 𝓣 ⊔ 𝓚}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt₀) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓣} pt₀ qde₀) → (qde₂ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, (𝓣 + 1) ⊔ 𝓚} pt₀ qde₀) → (P : ◌̇ {𝓣}) → (Q : P → ◌̇ {𝓣}) → (x : (qde₀).is-quasidecidable P) → (x' : (p : P) → (qde₀).is-quasidecidable (Q p)) → (qde₀).is-quasidecidable (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = P} Q)
@@ -415,11 +415,11 @@ abbrev pub ⊤-is-maximum {𝓣 𝓚} : (pt : propositional-truncations-exist₁
 
 -- @generated 𝓠-induction'
 abbrev pub 𝓠-induction' {𝓣 𝓚 𝓤} : (pt : propositional-truncations-exist₁ {𝓣}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓚 ⊔ 𝓤} pt qde₀) → (𝓖 : 𝓠 {𝓣, 𝓚} pt qde₀ → Ω {𝓤}) → (x : ◌∈◌ {(𝓣 + 1) ⊔ 𝓚, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓣 + 1, 𝓚} {X = ◌̇ {𝓣}} (qde₀).is-quasidecidable} (⊥ {𝓣, 𝓚} pt qde₀) 𝓖) → (x' : ◌∈◌ {(𝓣 + 1) ⊔ 𝓚, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓣 + 1, 𝓚} {X = ◌̇ {𝓣}} (qde₀).is-quasidecidable} (⊤ {𝓣, 𝓚} pt qde₀) 𝓖) → (x'' : (𝕡 : ℕ → 𝓠 {𝓣, 𝓚} pt qde₀) → ((n : ℕ) → ◌∈◌ {(𝓣 + 1) ⊔ 𝓚, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓣 + 1, 𝓚} {X = ◌̇ {𝓣}} (qde₀).is-quasidecidable} (𝕡 n) 𝓖) → ◌∈◌ {(𝓣 + 1) ⊔ 𝓚, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓣 + 1, 𝓚} {X = ◌̇ {𝓣}} (qde₀).is-quasidecidable} (⋁ {𝓣, 𝓚} pt qde₀ 𝕡) 𝓖) → (𝕡 : 𝓠 {𝓣, 𝓚} pt qde₀) → ◌∈◌ {(𝓣 + 1) ⊔ 𝓚, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓣 + 1, 𝓚} {X = ◌̇ {𝓣}} (qde₀).is-quasidecidable} 𝕡 𝓖
-𝓠-induction' pt qde₀ qde₁ 𝓖 = 𝓠-induction {𝓣, 𝓚, 𝓤} pt qde₀ qde₁ (λ 𝕡. (𝓖 𝕡).pr₁) (λ 𝕡. (𝓖 𝕡).pr₂)
+𝓠-induction' pt qde₀ qde₁ 𝓖 x x' x'' 𝕡 = 𝓠-induction {𝓣, 𝓚, 𝓤} pt qde₀ qde₁ (λ 𝕡'. (𝓖 𝕡').pr₁) (λ 𝕡'. (𝓖 𝕡').pr₂) x x' x'' 𝕡
 
 -- @generated ζ
 abbrev pub ζ {𝓣 𝓚} : (fe : Fun-Ext {𝓣, 𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓣} pt qde₀) → (P : ◌̇ {𝓣}) → (x : (qde₀).is-quasidecidable P) → is-prop {𝓣} P
-ζ fe pt qde₀ qde₁ = quasidecidable-types-are-props {𝓣, 𝓚} fe pt qde₀ qde₁
+ζ fe pt qde₀ qde₁ P x = quasidecidable-types-are-props {𝓣, 𝓚} fe pt qde₀ qde₁ P x
 
 -- @generated ζ-is-embedding
 abbrev pub ζ-is-embedding {𝓣 𝓚} : (fe : Fun-Ext {𝓣, 𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (qde₀ : quasidecidable-propositions-exist₀ {𝓣, 𝓚} pt) → (qde₁ : quasidecidable-propositions-exist₁ {𝓣, 𝓚, 𝓣} pt qde₀) → (P : ◌̇ {𝓣}) → is-embedding {𝓚, 𝓣} {X = (qde₀).is-quasidecidable P} {Y = is-prop {𝓣} P} (ζ {𝓣, 𝓚} fe pt qde₀ qde₁ P)

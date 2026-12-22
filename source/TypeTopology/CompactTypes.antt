@@ -170,7 +170,7 @@ abbrev pub ×-is-compact∙ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {�
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x' : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x' = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x'
 
 -- @generated y₀₂
 abbrev pub y₀₂ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (i' : is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} f') → (ε' : is-compact∙ {𝓤} X) → (q : Y → 𝟚) → Y
@@ -186,11 +186,11 @@ codomain-of-surjection-is-compact∙ pt₀ pt₁ {X = X} {Y = Y} f' i' ε' q = r
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x' : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x' = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x'
 
 -- @generated image-is-compact∙
 abbrev pub image-is-compact∙ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {X : ◌̇ {0}} → {Y : ◌̇ {0}} → (f' : X → Y) → (x' : is-compact∙ {0} X) → is-compact∙ {0} (image {0, 0} pt₀ {X = X} {Y = Y} f')
-image-is-compact∙ pt₀ pt₁ {X = X} {Y = Y} f' = codomain-of-surjection-is-compact∙ {0, 0} pt₀ pt₁ {X = X} {Y = image {0, 0} pt₀ {X = X} {Y = Y} f'} (corestriction {0, 0} pt₀ {X = X} {Y = Y} f') (corestrictions-are-surjections {0, 0} pt₀ pt₁ {X = X} {Y = Y} f')
+image-is-compact∙ pt₀ pt₁ {X = X} {Y = Y} f' x' = codomain-of-surjection-is-compact∙ {0, 0} pt₀ pt₁ {X = X} {Y = image {0, 0} pt₀ {X = X} {Y = Y} f'} (corestriction {0, 0} pt₀ {X = X} {Y = Y} f') (corestrictions-are-surjections {0, 0} pt₀ pt₁ {X = X} {Y = Y} f') x'
 
 -- @generated γ
 abbrev pub γ {𝓤} : {X : ◌̇ {𝓤}} → (φ' : is-compact {𝓤} X) → (x₀' : X) → (p' : X → 𝟚) → (x' : ◌+◌ {𝓤, 𝓤} (Sigma {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (p' x') ₀)) ((x' : X) → ◌＝◌ {0} {X = 𝟚} (p' x') ₁)) → Sigma {𝓤, 𝓤} X (λ x₀''. ◌＝◌ {0} {X = 𝟚} (p' x₀'') ₁ → (x''' : X) → ◌＝◌ {0} {X = 𝟚} (p' x''') ₁)

@@ -64,15 +64,15 @@ conditional-decidability-of-being-modulus-of-constancy fe g = regression-lemma {
 
 -- @generated is-eventually-constant
 abbrev pub is-eventually-constant : (fe : funext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (x : ℕ → ℕ) → ◌̇ {0}
-is-eventually-constant fe pt = eventual-constancy-under-propositional-truncations.is-eventually-constant fe pt
+is-eventually-constant fe pt x = eventual-constancy-under-propositional-truncations.is-eventually-constant fe pt x
 
 -- @generated eventual-constancy-property-gives-eventual-constancy-data
 abbrev pub eventual-constancy-property-gives-eventual-constancy-data : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (g : ℕ → ℕ) → (x : is-eventually-constant fe pt₀ g) → eventual-constancy-data fe g
-eventual-constancy-property-gives-eventual-constancy-data fe pt₀ pt₁ g = exit-truncations.exit-truncation⁺ {0} pt₀ pt₁ (λ section. ◌is-modulus-of-constancy-of◌ fe section g) (being-modulus-of-constancy-is-prop fe g) (conditional-decidability-of-being-modulus-of-constancy fe g)
+eventual-constancy-property-gives-eventual-constancy-data fe pt₀ pt₁ g x = exit-truncations.exit-truncation⁺ {0} pt₀ pt₁ (λ section. ◌is-modulus-of-constancy-of◌ fe section g) (being-modulus-of-constancy-is-prop fe g) (conditional-decidability-of-being-modulus-of-constancy fe g) x
 
 -- @generated evc-data
 abbrev pub evc-data : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (g : ℕ → ℕ) → (x : is-eventually-constant fe pt₀ g) → eventual-constancy-data fe g
-evc-data fe pt₀ pt₁ = eventual-constancy-property-gives-eventual-constancy-data fe pt₀ pt₁
+evc-data fe pt₀ pt₁ g x = eventual-constancy-property-gives-eventual-constancy-data fe pt₀ pt₁ g x
 
 -- @generated c₂
 abbrev pub c₂ : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (g : ℕ → ℕ) → (g_evc : is-eventually-constant fe pt₀ g) → eventual-constancy-data fe g
@@ -88,7 +88,7 @@ c fe pt₀ pt₁ g g_evc = evc-data fe pt₀ pt₁ g g_evc
 
 -- @generated is-continuous
 abbrev pub is-continuous : (fe : funext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (x : ℕ∞ → ℕ) → ◌̇ {0}
-is-continuous fe pt = continuity-criteria.is-continuous fe pt
+is-continuous fe pt x = continuity-criteria.is-continuous fe pt x
 
 -- @generated γ
 abbrev pub γ : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : Sigma {0, 0} (ℕ → ℕ) (is-eventually-constant fe pt₀)) → Sigma {0, 0} (ℕ∞ → ℕ) (is-continuous fe pt₀)
@@ -128,5 +128,5 @@ characterization-of-type-of-continuous-functions-≃' fe pt₀ pt₁ = record { 
 
 -- @generated eventual-constancy-data-minimality
 abbrev pub eventual-constancy-data-minimality : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (g : ℕ → ℕ) → (s : is-eventually-constant fe pt₀ g) → (m : ℕ) → (x : ◌is-modulus-of-constancy-of◌ fe m g) → (Order-ℕ-ℕ).◌≤◌ (mod-const-of fe g (evc-data fe pt₀ pt₁ g s)) m
-eventual-constancy-data-minimality fe pt₀ pt₁ g = exit-truncations.exit-truncation⁺-minimality {0} pt₀ pt₁ (λ section. ◌is-modulus-of-constancy-of◌ fe section g) (being-modulus-of-constancy-is-prop fe g) (conditional-decidability-of-being-modulus-of-constancy fe g)
+eventual-constancy-data-minimality fe pt₀ pt₁ g s m x = exit-truncations.exit-truncation⁺-minimality {0} pt₀ pt₁ (λ section. ◌is-modulus-of-constancy-of◌ fe section g) (being-modulus-of-constancy-is-prop fe g) (conditional-decidability-of-being-modulus-of-constancy fe g) s m x
 

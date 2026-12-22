@@ -36,7 +36,7 @@ abbrev pub ∅-left-neutral-for-∪' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (pt₀
 
 -- @generated ∅-left-neutral-for-∪
 abbrev pub ∅-left-neutral-for-∪ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (A : 𝓟 {𝓤, 𝓤} X) → ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} (◌∪◌ {𝓤, 𝓤} X pt₀ (∅ {𝓤, 𝓤} X) A) A
-∅-left-neutral-for-∪ pt₀ pt₁ {X = X} pe fe = ∅-left-neutral-for-∪' {𝓤, 𝓤} {X = X} pt₀ pt₁ pe fe (lower-funext {𝓤, 𝓤, 𝓤, 𝓤 + 1} fe)
+∅-left-neutral-for-∪ pt₀ pt₁ {X = X} pe fe A = ∅-left-neutral-for-∪' {𝓤, 𝓤} {X = X} pt₀ pt₁ pe fe (lower-funext {𝓤, 𝓤, 𝓤, 𝓤 + 1} fe) A
 
 -- @generated γ₂
 abbrev pub γ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (pe : propext {𝓥}) → (fe : funext {𝓤, 𝓥 + 1}) → (fe' : funext {𝓥, 𝓥}) → (A : 𝓟 {𝓥, 𝓤} X) → (x : X) → (x' : ◌+◌ {𝓥, 𝓥} (◌∈◌ {𝓤, 𝓥} {X = X} x A) (◌∈◌ {𝓤, 𝓥} {X = X} x (∅ {𝓤, 𝓥} X))) → ◌∈◌ {𝓤, 𝓥} {X = X} x A
@@ -57,7 +57,7 @@ abbrev pub ∅-right-neutral-for-∪' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (pt�
 
 -- @generated ∅-right-neutral-for-∪
 abbrev pub ∅-right-neutral-for-∪ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (A : 𝓟 {𝓤, 𝓤} X) → ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} A (◌∪◌ {𝓤, 𝓤} X pt₀ A (∅ {𝓤, 𝓤} X))
-∅-right-neutral-for-∪ pt₀ pt₁ {X = X} pe fe = ∅-right-neutral-for-∪' {𝓤, 𝓤} {X = X} pt₀ pt₁ pe fe (lower-funext {𝓤, 𝓤, 𝓤, 𝓤 + 1} fe)
+∅-right-neutral-for-∪ pt₀ pt₁ {X = X} pe fe A = ∅-right-neutral-for-∪' {𝓤, 𝓤} {X = X} pt₀ pt₁ pe fe (lower-funext {𝓤, 𝓤, 𝓤, 𝓤 + 1} fe) A
 
 -- @generated t₂
 abbrev pub t₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (pt : propositional-truncations-exist₁ {𝓥}) → (pe : propext {𝓥}) → (fe : funext {𝓤, 𝓥 + 1}) → (fe' : funext {𝓥, 𝓥}) → (A : 𝓟 {𝓥, 𝓤} X) → (B : 𝓟 {𝓥, 𝓤} X) → (C : 𝓟 {𝓥, 𝓤} X) → (x : X) → (u : ◌∈◌ {𝓤, 𝓥} {X = X} x (◌∪◌ {𝓤, 𝓥} X pt B C)) → (x' : ◌+◌ {𝓥, 𝓥} (◌∈◌ {𝓤, 𝓥} {X = X} x B) (◌∈◌ {𝓤, 𝓥} {X = X} x C)) → ◌∈◌ {𝓤, 𝓥} {X = X} x (◌∪◌ {𝓤, 𝓥} X pt (◌∪◌ {𝓤, 𝓥} X pt A B) C)

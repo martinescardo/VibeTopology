@@ -282,15 +282,15 @@ OO ua₀ ua₁ = Ordinals⋅OrdinalOfOrdinals.OO {𝓤} ua₀ ua₁
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated Lemma-4-10
 abbrev pub Lemma-4-10 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (OO {𝓤} ua₀ ua₁)) → ◌≃ₒ◌ {𝓤, 𝓤 + 1} α (◌↓◌ {𝓤 + 1} (OO {𝓤} ua₀ ua₁) α)
-Lemma-4-10 ua₀ ua₁ = ordinals-in-OO-are-lowersets-of-OO {𝓤} ua₀ ua₁
+Lemma-4-10 ua₀ ua₁ α = ordinals-in-OO-are-lowersets-of-OO {𝓤} ua₀ ua₁ α
 
 -- @generated Lemma-4-12
 abbrev pub Lemma-4-12 {𝓤 𝓥} : (X' : ◌̇ {𝓤}) → (α : Ordinal {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X' ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ α)) → (x' : resizable-order {𝓥, 𝓤} α) → Sigma {𝓤 + 1, 𝓤 ⊔ 𝓥} (OrdinalStructure {𝓤} X') (λ s. ◌≃ₒ◌ {𝓤, 𝓥} record { pr₁ = X' ; pr₂ = s } α)
-Lemma-4-12 = transfer-structure {𝓤, 𝓥}
+Lemma-4-12 X' α x x' = transfer-structure {𝓤, 𝓥} X' α x x'
 
 -- @generated fe
 abbrev pub fe {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → FunExt {𝓤, 𝓥}
@@ -306,11 +306,11 @@ Lemma-4-4 = at-most-one-simulation {𝓤, 𝓥}
 
 -- @generated Lemma-4-4'
 abbrev pub Lemma-4-4' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → is-prop {𝓤 ⊔ 𝓥} (◌≃ₒ◌ {𝓤, 𝓥} α β)
-Lemma-4-4' ua₀ ua₁ ua₂ = ≃ₒ-is-prop-valued {𝓤, 𝓥} (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-Fun-Ext {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-Fun-Ext {𝓥, 𝓤} ua₂ ua₁) (Univalence-gives-Fun-Ext {𝓥, 𝓤 ⊔ 𝓥} ua₂ ua₁) (Univalence-gives-Fun-Ext {𝓥, 𝓥} ua₂ ua₂)
+Lemma-4-4' ua₀ ua₁ ua₂ α β = ≃ₒ-is-prop-valued {𝓤, 𝓥} (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-Fun-Ext {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-Fun-Ext {𝓥, 𝓤} ua₂ ua₁) (Univalence-gives-Fun-Ext {𝓥, 𝓤 ⊔ 𝓥} ua₂ ua₁) (Univalence-gives-Fun-Ext {𝓥, 𝓥} ua₂ ua₂) α β
 
 -- @generated Lemma-4-5
 abbrev pub Lemma-4-5 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → is-equiv {𝓤 + 1, 𝓤} {X = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α β} {Y = ◌≃ₒ◌ {𝓤, 𝓤} α β} (idtoeqₒ {𝓤} α β)
-Lemma-4-5 ua₀ ua₁ = UAₒ {𝓤} ua₀ (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁)
+Lemma-4-5 ua₀ ua₁ α β = UAₒ {𝓤} ua₀ (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) α β
 
 -- @generated Lemma-4-5'
 abbrev pub Lemma-4-5' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → is-set {𝓤 + 1} (Ordinal {𝓤})
@@ -322,27 +322,27 @@ Lemma-4-5'' ua₀ ua₁ = the-type-of-ordinals-is-locally-small {𝓤} ua₀ (Un
 
 -- @generated Lemma-4-6
 abbrev pub Lemma-4-6 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (l : (underlying-type-of-ordinal {𝓤}).underlying-order α b a) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} (◌↓◌ {𝓤} α a) record { pr₁ = b ; pr₂ = l }) (◌↓◌ {𝓤} α b)
-Lemma-4-6 ua₀ ua₁ = iterated-↓ {𝓤} ua₀ ua₁
+Lemma-4-6 ua₀ ua₁ α a b l = iterated-↓ {𝓤} ua₀ ua₁ α a b l
 
 -- @generated Lemma-4-7
 abbrev pub Lemma-4-7 {𝓤} : (α : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} α a) (◌↓◌ {𝓤} α b)) → ◌＝◌ {𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} a b
-Lemma-4-7 = ↓-lc {𝓤}
+Lemma-4-7 α a b x = ↓-lc {𝓤} α a b x
 
 -- @generated ◌⊲⁻◌
 abbrev pub ◌⊲⁻◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊲⁻◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲⁻◌
+◌⊲⁻◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲⁻◌ {𝓤, 𝓥} x x'
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated Lemma-4-9
 abbrev pub Lemma-4-9 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (◌⊲◌ {𝓤} α β) (◌⊲⁻◌ {𝓤, 𝓤} α β)
-Lemma-4-9 ua₀ ua₁ = ⊲-is-equivalent-to-⊲⁻ {𝓤} ua₀ ua₁
+Lemma-4-9 ua₀ ua₁ α β = ⊲-is-equivalent-to-⊲⁻ {𝓤} ua₀ ua₁ α β
 
 -- @generated Lemma-6-1
 abbrev pub Lemma-6-1 {𝓥 𝓤} : (ua : Univalence {𝓤}) → {X : ◌̇ {𝓥}} → (x₀ : X) → (x₁ : X) → (x : (x : X) → ¬¬◌ {𝓥} (◌＝◌ {𝓥} {X = X} x x₀) → ◌＝◌ {𝓥} {X = X} x x₀) → (ι : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → X) → (x' : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌↔◌ {𝓤, 𝓥} P (◌＝◌ {𝓥} {X = X} (ι P i) x₁)) → (x'' : Group-structure {𝓥} X) → EM {𝓤}
-Lemma-6-1 ua {X = X'} = group-structure-gives-EM {𝓥, 𝓤} ua {X = X'}
+Lemma-6-1 ua {X = X'} x₀ x₁ x ι x' x'' = group-structure-gives-EM {𝓥, 𝓤} ua {X = X'} x₀ x₁ x ι x' x''
 
 -- @generated Lemma-7-13
 abbrev pub Lemma-7-13 {𝓤} : (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a : A) → -＝₀- a a) → (from_＝₀ : (a : A) → (b : A) → -＝₀- a b → ◌＝◌ {𝓤 + 1} {X = A} a b) → (s : free-group-construction.FA {𝓤 + 1} A) → (n : ℕ) → (ρ : free-group-construction-reduction.redex-chain {𝓤} A -＝₀- refl₀ from_＝₀ n s) → iteration {𝓤 + 1} {X = free-group-construction.FA {𝓤 + 1} A} (free-group-construction.◌▷◌ {𝓤 + 1} A) n s (free-group-construction-reduction.chain-reduct {𝓤} A -＝₀- refl₀ from_＝₀ s n ρ)
@@ -382,19 +382,19 @@ Lemma-7-15' pt₀ pt₁ A -＝₀- refl₀ from_＝₀ A_is_set s = let r = free
 
 -- @generated ◌≏◌
 abbrev pub ◌≏◌ {𝓤} : (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a : A) → -＝₀- a a) → (from_＝₀ : (a : A) → (b : A) → -＝₀- a b → ◌＝◌ {𝓤 + 1} {X = A} a b) → (x : resize-free-group.FA {𝓤} A -＝₀- refl₀ from_＝₀) → (x' : resize-free-group.FA {𝓤} A -＝₀- refl₀ from_＝₀) → ◌̇ {𝓤}
-◌≏◌ A -＝₀- refl₀ from_＝₀ = resize-free-group.◌≏◌ {𝓤} A -＝₀- refl₀ from_＝₀
+◌≏◌ A -＝₀- refl₀ from_＝₀ x x' = resize-free-group.◌≏◌ {𝓤} A -＝₀- refl₀ from_＝₀ x x'
 
 -- @generated Lemma-7-18
 abbrev pub Lemma-7-18 {𝓤} : (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a : A) → -＝₀- a a) → (from_＝₀ : (a : A) → (b : A) → -＝₀- a b → ◌＝◌ {𝓤 + 1} {X = A} a b) → (s : free-group-construction.FA {𝓤 + 1} A) → (t : free-group-construction.FA {𝓤 + 1} A) → (x : ◌≏◌ {𝓤} A -＝₀- refl₀ from_＝₀ s t) → free-group-construction.◌∿◌ {𝓤 + 1} A s t
-Lemma-7-18 = resize-free-group.≏-gives-∿ {𝓤}
+Lemma-7-18 A -＝₀- refl₀ from_＝₀ s t x = resize-free-group.≏-gives-∿ {𝓤} A -＝₀- refl₀ from_＝₀ s t x
 
 -- @generated Lemma-7-18'
 abbrev pub Lemma-7-18' {𝓤} : (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a : A) → -＝₀- a a) → (from_＝₀ : (a : A) → (b : A) → -＝₀- a b → ◌＝◌ {𝓤 + 1} {X = A} a b) → (s : free-group-construction.FA {𝓤 + 1} A) → (t : free-group-construction.FA {𝓤 + 1} A) → (x : free-group-construction.◌∿◌ {𝓤 + 1} A s t) → ◌≏◌ {𝓤} A -＝₀- refl₀ from_＝₀ s t
-Lemma-7-18' = resize-free-group.∿-gives-≏ {𝓤}
+Lemma-7-18' A -＝₀- refl₀ from_＝₀ s t x = resize-free-group.∿-gives-≏ {𝓤} A -＝₀- refl₀ from_＝₀ s t x
 
 -- @generated Lemma-7-18''
 abbrev pub Lemma-7-18'' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (A : ◌̇ {𝓤 + 1}) → (-＝₀- : A → A → ◌̇ {𝓤}) → (refl₀ : (a : A) → -＝₀- a a) → (from_＝₀ : (a : A) → (b : A) → -＝₀- a b → ◌＝◌ {𝓤 + 1} {X = A} a b) → (s : free-group-construction.FA {𝓤 + 1} A) → (t : free-group-construction.FA {𝓤 + 1} A) → ◌≃◌ {𝓤 + 1, 𝓤} (free-group-construction.free-group-construction-step₁-◌∾◌ {𝓤 + 1} A pt₁ s t) ((pt₀).∥◌∥ (◌≏◌ {𝓤} A -＝₀- refl₀ from_＝₀ s t))
-Lemma-7-18'' pt₀ pt₁ pt₂ pt₃ = resize-free-group.∿-is-equivalent-to-∥≏∥ {𝓤} pt₀ pt₁ pt₂ pt₃
+Lemma-7-18'' pt₀ pt₁ pt₂ pt₃ A -＝₀- refl₀ from_＝₀ s t = resize-free-group.∿-is-equivalent-to-∥≏∥ {𝓤} pt₀ pt₁ pt₂ pt₃ A -＝₀- refl₀ from_＝₀ s t
 
 -- @generated Lemma-7-3
 abbrev pub Lemma-7-3 {𝓤} : (A : ◌̇ {𝓤}) → is-embedding {𝓤, 𝓤} {X = A} {Y = free-group-construction.FA {𝓤} A} (free-group-construction.η {𝓤} A)
@@ -510,7 +510,7 @@ Proposition-4-17'' ua₀ ua₁ fe₀ te₀ te₁ te₂ te₃ te₄ te₅ te₆ r
 
 -- @generated Lift-𝓐
 abbrev pub Lift-𝓐 {𝓤 𝓥} : (A₀ : ◌̇ {𝓤} → ◌̇ {𝓤}) → (A₁ : ◌̇ {𝓤 ⊔ 𝓥} → ◌̇ {𝓤 ⊔ 𝓥}) → (A_lifts : (X' : ◌̇ {𝓤}) → A₀ X' → A₁ (Lift {𝓤, 𝓥} X')) → (x : 𝓐 {𝓤} A₀) → 𝓐 {𝓤 ⊔ 𝓥} A₁
-Lift-𝓐 A₀ A₁ A_lifts = Ordinals⋅BuraliForti.Lift-𝓐 {𝓤, 𝓥} A₀ A₁ A_lifts
+Lift-𝓐 A₀ A₁ A_lifts x = Ordinals⋅BuraliForti.Lift-𝓐 {𝓤, 𝓥} A₀ A₁ A_lifts x
 
 -- @generated Proposition-5-1
 abbrev pub Proposition-5-1 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (S₀ : ◌̇ {𝓤} → ◌̇ {𝓤}) → (S₁ : ◌̇ {𝓤 + 1} → ◌̇ {𝓤 + 1}) → (S_lifts : (X' : ◌̇ {𝓤}) → S₀ X' → S₁ (Lift {𝓤, 𝓤 + 1} X')) → (ordinals_have_S : S₁ (Ordinal {𝓤})) → ¬◌ {𝓤 + 2} (has-section {𝓤 + 1, 𝓤 + 2} {X = 𝓐 {𝓤} S₀} {Y = 𝓐 {𝓤 ⊔ (𝓤 + 1)} S₁} (Lift-𝓐 {𝓤, 𝓤 + 1} S₀ S₁ S_lifts))
@@ -622,19 +622,19 @@ Prose-lower-set-inclusion = λ α a r. (r).pr₁
 
 -- @generated segment-inclusion
 abbrev pub segment-inclusion {𝓤} : (α : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a)) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α
-segment-inclusion = Ordinals⋅OrdinalOfOrdinals.segment-inclusion
+segment-inclusion α a x = Ordinals⋅OrdinalOfOrdinals.segment-inclusion {𝓤} α a x
 
 -- @generated Prose-lower-set-inclusion'
 abbrev pub Prose-lower-set-inclusion' {𝓤} : (α : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → is-simulation {𝓤, 𝓤} (◌↓◌ {𝓤} α a) α (segment-inclusion {𝓤} α a)
-Prose-lower-set-inclusion' = segment-inclusion-is-simulation {𝓤}
+Prose-lower-set-inclusion' α a = segment-inclusion-is-simulation {𝓤} α a
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated Prose-ordinal-addition-monoid
 abbrev pub Prose-ordinal-addition-monoid {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (γ : Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} (◌+ₒ◌ {𝓤} α β) γ) (◌+ₒ◌ {𝓤} α (◌+ₒ◌ {𝓤} β γ))
-Prose-ordinal-addition-monoid ua₀ ua₁ = +ₒ-assoc {𝓤} ua₀ ua₁
+Prose-ordinal-addition-monoid ua₀ ua₁ α β γ = +ₒ-assoc {𝓤} ua₀ ua₁ α β γ
 
 -- @generated 𝟘ₒ
 abbrev pub 𝟘ₒ {𝓤} : Ordinal {𝓤}
@@ -642,11 +642,11 @@ abbrev pub 𝟘ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated Prose-ordinal-addition-monoid'
 abbrev pub Prose-ordinal-addition-monoid' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} (𝟘ₒ {𝓤}) α) α
-Prose-ordinal-addition-monoid' ua₀ ua₁ = 𝟘ₒ-left-neutral {𝓤} ua₀ ua₁
+Prose-ordinal-addition-monoid' ua₀ ua₁ α = 𝟘ₒ-left-neutral {𝓤} ua₀ ua₁ α
 
 -- @generated Prose-ordinal-addition-monoid''
 abbrev pub Prose-ordinal-addition-monoid'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α (𝟘ₒ {𝓤})) α
-Prose-ordinal-addition-monoid'' ua₀ ua₁ = 𝟘ₒ-right-neutral {𝓤} ua₀ ua₁
+Prose-ordinal-addition-monoid'' ua₀ ua₁ α = 𝟘ₒ-right-neutral {𝓤} ua₀ ua₁ α
 
 -- @generated Prose-quotient-induction⁺
 abbrev pub Prose-quotient-induction⁺ {𝓤 𝓥 𝓦} : (sq₀ : general-set-quotients-exist⁺₂ {𝓤, 𝓥}) → (sq₁ : general-set-quotients-exist⁺₃ {𝓤, 𝓥, 𝓤 ⊔ (𝓥 + 1)} sq₀) → (sq₂ : general-set-quotients-exist⁺₃ {𝓤, 𝓥, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} sq₀) → {X : ◌̇ {𝓤}} → (≋ : EqRel {𝓤, 𝓥} X) → (P : (sq₀).◌/◌ X ≋ → ◌̇ {𝓦}) → (x : (x' : (sq₀).◌/◌ X ≋) → is-prop {𝓦} (P x')) → (x' : (x' : X) → P ((sq₀).η/ X ≋ x')) → (y : (sq₀).◌/◌ X ≋) → P y
@@ -702,11 +702,11 @@ Prose-related-generators-convertible A -≈- ≈r ≈s ≈t = large-free-egroup.
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated Prose-simulations-compose
 abbrev pub Prose-simulations-compose {𝓤 𝓥 𝓦} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (γ : Ordinal {𝓦}) → (x : ◌⊴◌ {𝓤, 𝓥} α β) → (x' : ◌⊴◌ {𝓥, 𝓦} β γ) → ◌⊴◌ {𝓤, 𝓦} α γ
-Prose-simulations-compose = ⊴-trans {𝓤, 𝓥, 𝓦}
+Prose-simulations-compose α β γ x x' = ⊴-trans {𝓤, 𝓥, 𝓦} α β γ x x'
 
 -- @generated Prose-simulations-compose'
 abbrev pub Prose-simulations-compose' {𝓤 𝓥} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (f : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (x : is-order-equiv {𝓤, 𝓥} α β f) → is-simulation {𝓤, 𝓥} α β f
@@ -754,7 +754,7 @@ Prose-smallness-closure-Σ {X = X'} A = Σ-is-small {𝓤, 𝓥, 𝓤', 𝓥'} {
 
 -- @generated Prose-smallness-closure-∥∥
 abbrev pub Prose-smallness-closure-∥∥ {𝓤 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓦} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓦, 𝓤} pt₁) → (X' : ◌̇ {𝓤}) → (x : ◌is◌small {𝓤, 𝓦} X') → ◌is◌small {𝓤, 𝓦} ((pt₀).∥◌∥ X')
-Prose-smallness-closure-∥∥ pt₀ pt₁ pt₂ pt₃ X' = ∥∥-is-small {𝓤, 𝓦} pt₀ pt₁ pt₂ pt₃ X'
+Prose-smallness-closure-∥∥ pt₀ pt₁ pt₂ pt₃ X' x = ∥∥-is-small {𝓤, 𝓦} pt₀ pt₁ pt₂ pt₃ X' x
 
 -- @generated Prose-smallness-closure-≃
 abbrev pub Prose-smallness-closure-≃ {𝓤 𝓥 𝓦} : (X' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌is◌small {𝓤, 𝓦} X') → (x' : ◌≃◌ {𝓤, 𝓥} X' Y) → ◌is◌small {𝓥, 𝓦} Y
@@ -762,15 +762,15 @@ Prose-smallness-closure-≃ X' Y = smallness-closed-under-≃ {𝓤, 𝓥, 𝓦}
 
 -- @generated Prose-underlying-type-is-set
 abbrev pub Prose-underlying-type-is-set {𝓤} : (ua : Univalence {𝓤}) → (α : Ordinal {𝓤}) → is-set {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)
-Prose-underlying-type-is-set ua = underlying-type-is-set {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Prose-underlying-type-is-set ua α = underlying-type-is-set {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) α
 
 -- @generated Prose-universe-embeddings-unique
 abbrev pub Prose-universe-embeddings-unique {𝓤 𝓥} : (ua₀ : Univalence {𝓤 + 1}) → (ua₁ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₂ : Univalence {𝓥}) → (f : ◌̇ {𝓤} → ◌̇ {𝓥}) → (g : ◌̇ {𝓤} → ◌̇ {𝓥}) → (x : is-universe-embedding {𝓤, 𝓥} f) → (x' : is-universe-embedding {𝓤, 𝓥} g) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤} → ◌̇ {𝓥}} f g
-Prose-universe-embeddings-unique ua₀ ua₁ ua₂ = at-most-one-universe-embedding {𝓤, 𝓥} ua₀ ua₁ ua₂
+Prose-universe-embeddings-unique ua₀ ua₁ ua₂ f g x x' = at-most-one-universe-embedding {𝓤, 𝓥} ua₀ ua₁ ua₂ f g x x'
 
 -- @generated Prose-universe-embeddings-unique'
 abbrev pub Prose-universe-embeddings-unique' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (f : ◌̇ {𝓤} → ◌̇ {𝓥}) → (x : is-universe-embedding {𝓤, 𝓥} f) → is-embedding {𝓤 + 1, 𝓥 + 1} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓥}} f
-Prose-universe-embeddings-unique' ua₀ ua₁ ua₂ = universe-embeddings-are-embeddings {𝓤, 𝓥} ua₀ ua₁ ua₂
+Prose-universe-embeddings-unique' ua₀ ua₁ ua₂ f x = universe-embeddings-are-embeddings {𝓤, 𝓥} ua₀ ua₁ ua₂ f x
 
 -- @generated Prose-universe-not-a-set
 abbrev pub Prose-universe-not-a-set {𝓤} : (ua : Univalence {𝓤}) → ¬◌ {𝓤 + 1} (is-set {𝓤 + 1} (◌̇ {𝓤}))
@@ -818,11 +818,11 @@ Remark-4-14' = EM-gives-PR {𝓤 + 1, 𝓤}
 
 -- @generated Remark-7-23
 abbrev pub Remark-7-23 {𝓥 𝓦 𝓤} : (ua : Univalence {𝓤}) → {X : ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (j : X → Y) → (x : is-embedding {𝓥, 𝓦} {X = X} {Y = Y} j) → (x' : each-fiber-of {𝓥, 𝓦, 𝓥 ⊔ 𝓦} {X = X} {Y = Y} j (is-decidable {𝓥 ⊔ 𝓦})) → (x₀ : X) → (x₁ : X) → (x'' : (x'' : X) → ¬¬◌ {𝓥} (◌＝◌ {𝓥} {X = X} x'' x₀) → ◌＝◌ {𝓥} {X = X} x'' x₀) → (ι : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → X) → (x''' : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌↔◌ {𝓤, 𝓥} P (◌＝◌ {𝓥} {X = X} (ι P i) x₁)) → (x'''' : Group-structure {𝓦} Y) → EM {𝓤}
-Remark-7-23 ua {X = X'} {Y = Y} = group-structure-gives-EM-along-decidable-embedding {𝓥, 𝓦, 𝓤} ua {X = X'} {Y = Y}
+Remark-7-23 ua {X = X'} {Y = Y} j x x' x₀ x₁ x'' ι x''' x'''' = group-structure-gives-EM-along-decidable-embedding {𝓥, 𝓦, 𝓤} ua {X = X'} {Y = Y} j x x' x₀ x₁ x'' ι x''' x''''
 
 -- @generated Remark-7-23'
 abbrev pub Remark-7-23' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Group-structure {𝓤 + 1} (free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤}))) → EM {𝓤}
-Remark-7-23' ua₀ ua₁ = group-structure-on-words-over-ordinals-gives-EM {𝓤} ua₀ ua₁
+Remark-7-23' ua₀ ua₁ x = group-structure-on-words-over-ordinals-gives-EM {𝓤} ua₀ ua₁ x
 
 -- @generated free-group-on-ordinals₀
 abbrev pub free-group-on-ordinals₀ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 2} pt₁) → (pt₇ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 1} pt₂) → (pt₈ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₂) → good-freely-generated-group-exists₀ {𝓤 + 1, 𝓤 + 1, 𝓤} (Ordinal {𝓤})
@@ -830,7 +830,7 @@ free-group-on-ordinals₀ ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ 
 
 -- @generated Remark-7-23''
 abbrev pub Remark-7-23'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 2} pt₁) → (pt₇ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 1} pt₂) → (pt₈ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₂) → (x : (g : Groups⋅Type'.⟨◌⟩ {𝓤 + 1, 𝓤 + 1} {S = Group-structure {𝓤 + 1}} (free-group-on-ordinals₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈).𝓕) → ¬¬◌ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤}) → Ω {𝓤}} (λ y. ◌∈image◌ {𝓤 + 1, 𝓤 + 1} pt₁ {X = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤})} {Y = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤}) → Ω {𝓤}} y (large-quotient.equiv-rel {𝓤 + 1, 𝓤} (free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤})) (resize-free-group.-∥≏∥- {𝓤} pt₀ pt₁ pt₃ pt₄ pt₅ (Ordinal {𝓤}) (λ x y'. (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤} ua₀ ua₀) (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤 + 1} ua₀ ua₁) x y').pr₁) (λ x. ＝⟦◌⟧-refl {𝓤 + 1, 𝓤} (Ordinal {𝓤}) (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤} ua₀ ua₀) (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤 + 1} ua₀ ua₁)) x) (λ x x'. ＝⟦◌⟧-gives-＝ {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤} ua₀ ua₀) (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤 + 1} ua₀ ua₁)) {x = x} {y = x'}))))} g (unit {𝓤 + 1} (free-group-on-ordinals₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈).𝓕)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤}) → Ω {𝓤}} (λ y. ◌∈image◌ {𝓤 + 1, 𝓤 + 1} pt₁ {X = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤})} {Y = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤}) → Ω {𝓤}} y (large-quotient.equiv-rel {𝓤 + 1, 𝓤} (free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤})) (resize-free-group.-∥≏∥- {𝓤} pt₀ pt₁ pt₃ pt₄ pt₅ (Ordinal {𝓤}) (λ x' y'. (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤} ua₀ ua₀) (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤 + 1} ua₀ ua₁) x' y').pr₁) (λ x'. ＝⟦◌⟧-refl {𝓤 + 1, 𝓤} (Ordinal {𝓤}) (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤} ua₀ ua₀) (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤 + 1} ua₀ ua₁)) x') (λ x' x''. ＝⟦◌⟧-gives-＝ {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤} ua₀ ua₀) (Groups⋅GroupStructureGivesEM.fe {𝓤, 𝓤 + 1} ua₀ ua₁)) {x = x'} {y = x''}))))} g (unit {𝓤 + 1} (free-group-on-ordinals₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈).𝓕)) → EM {𝓤}
-Remark-7-23'' ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈ = unit-stability-in-free-group-on-ordinals-gives-EM {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈
+Remark-7-23'' ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈ x = unit-stability-in-free-group-on-ordinals-gives-EM {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈ x
 
 -- @generated free-group-on-ordinals₁
 abbrev pub free-group-on-ordinals₁ {𝓤 𝓥'} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 2} pt₁) → (pt₇ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 1} pt₂) → (pt₈ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₂) → (ua₃ : Univalence {(𝓤 + 1) ⊔ 𝓥'}) → (ua₄ : Univalence {(𝓤 + 2) ⊔ 𝓥'}) → (pt₉ : propositional-truncations-exist₁ {(𝓤 + 2) ⊔ 𝓥'}) → (pt₁₀ : propositional-truncations-exist₂ {𝓤 + 1, 𝓥'} pt₁) → (pt₁₁ : propositional-truncations-exist₂ {𝓤 + 2, (𝓤 + 2) ⊔ 𝓥'} pt₂) → (pt₁₂ : propositional-truncations-exist₂ {𝓤 + 2, 𝓥'} pt₂) → (pt₁₃ : propositional-truncations-exist₂ {(𝓤 + 2) ⊔ 𝓥', (𝓤 + 2) ⊔ 𝓥'} pt₉) → (pt₁₄ : propositional-truncations-exist₂ {(𝓤 + 2) ⊔ 𝓥', 𝓥'} pt₉) → good-freely-generated-group-exists₁ {𝓤 + 1, 𝓤 + 1, 𝓤, 𝓥'} (Ordinal {𝓤}) (free-group-on-ordinals₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈)
@@ -862,11 +862,11 @@ Theorem-3-5''' = Theorem-3-5' {𝓤} (Lift {𝓤, 𝓤 + 1}) (Lift-is-universe-e
 
 -- @generated Theorem-3-5-ua
 abbrev pub Theorem-3-5-ua {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (f : ◌̇ {𝓤} → ◌̇ {𝓤 + 1}) → (x : is-universe-embedding {𝓤, 𝓤 + 1} f) → ¬◌ {𝓤 + 2} (has-section {𝓤 + 1, 𝓤 + 2} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 + 1}} f)
-Theorem-3-5-ua ua₀ ua₁ ua₂ = successive-universe-embeddings-dont-have-sections {𝓤} ua₀ ua₁ ua₂
+Theorem-3-5-ua ua₀ ua₁ ua₂ f x = successive-universe-embeddings-dont-have-sections {𝓤} ua₀ ua₁ ua₂ f x
 
 -- @generated Theorem-3-5-ua'
 abbrev pub Theorem-3-5-ua' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (f : ◌̇ {𝓤} → ◌̇ {𝓤 + 1}) → (x : is-universe-embedding {𝓤, 𝓤 + 1} f) → ¬◌ {𝓤 + 2} (is-equiv {𝓤 + 1, 𝓤 + 2} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 + 1}} f)
-Theorem-3-5-ua' ua₀ ua₁ ua₂ = successive-universe-embeddings-are-not-equivs {𝓤} ua₀ ua₁ ua₂
+Theorem-3-5-ua' ua₀ ua₁ ua₂ f x = successive-universe-embeddings-are-not-equivs {𝓤} ua₀ ua₁ ua₂ f x
 
 -- @generated Theorem-3-5-ua''
 abbrev pub Theorem-3-5-ua'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → ¬◌ {𝓤 + 2} (has-section {𝓤 + 1, 𝓤 + 2} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ (𝓤 + 1)}} (Lift {𝓤, 𝓤 + 1}))
@@ -894,15 +894,15 @@ Theorem-4-8' ua₀ ua₁ = ⊲-is-well-order {𝓤} ua₀ ua₁
 
 -- @generated Theorem-6-2-1
 abbrev pub Theorem-6-2-1 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Group-structure {𝓤 + 1} (Ordinal {𝓤})) → EM {𝓤}
-Theorem-6-2-1 ua₀ ua₁ = group-structure-on-ordinals-gives-EM {𝓤} ua₀ ua₁
+Theorem-6-2-1 ua₀ ua₁ x = group-structure-on-ordinals-gives-EM {𝓤} ua₀ ua₁ x
 
 -- @generated Theorem-6-2-2
 abbrev pub Theorem-6-2-2 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Group-structure {𝓤 + 1} (𝕍 {𝓤})) → EM {𝓤}
-Theorem-6-2-2 ua₀ ua₁ = group-structure-on-𝕍-gives-EM {𝓤} ua₀ ua₁
+Theorem-6-2-2 ua₀ ua₁ x = group-structure-on-𝕍-gives-EM {𝓤} ua₀ ua₁ x
 
 -- @generated Theorem-6-2-3
 abbrev pub Theorem-6-2-3 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (te₀ : general-truncations-exist₁ {𝓤 + 1}) → (te₁ : general-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} te₀) → (x : Group-structure {𝓤 + 1} ((te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((Decimal-ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint))) → EM {𝓤}
-Theorem-6-2-3 ua₀ ua₁ te₀ te₁ = group-structure-on-set-truncation-of-universe-gives-EM {𝓤} ua₀ ua₁ te₀ te₁
+Theorem-6-2-3 ua₀ ua₁ te₀ te₁ x = group-structure-on-set-truncation-of-universe-gives-EM {𝓤} ua₀ ua₁ te₀ te₁ x
 
 -- @generated Theorem-7-10⁺₀
 abbrev pub Theorem-7-10⁺₀ {𝓤} : (-₀ : propositional-truncations-exist₁ {𝓤}) → (-₁ : propositional-truncations-exist₂ {𝓤, 𝓤} -₀) → (x : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (sq₀ : general-set-quotients-exist⁺₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁺₃ {𝓤, 𝓤, 𝓤 + 1} sq₀) → (x' : are-effective⁺ {𝓤, 𝓤} sq₀) → (A : ◌̇ {𝓤}) → good-freely-generated-group-exists₀ {𝓤, 𝓤 ⊔ (𝓤 + 1), 𝓤 ⊔ (𝓤 + 1)} A

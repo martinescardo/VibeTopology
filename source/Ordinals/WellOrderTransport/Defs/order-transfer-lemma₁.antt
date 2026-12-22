@@ -84,7 +84,7 @@ well-order→ X Y 𝕗 -<- r = record { pr₁ = is-prop-valued→ {𝓤, 𝓥} X
 
 -- @generated order
 abbrev pub order {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (𝕗 : ◌≃◌ {𝓤, 𝓥} X Y) → (-<- : X → X → ◌̇ {𝓥}) → (x : Y) → (x' : Y) → ◌̇ {𝓥}
-order X Y 𝕗 -<- = ◌≺◌ {𝓤, 𝓥} X Y 𝕗 -<-
+order X Y 𝕗 -<- x x' = ◌≺◌ {𝓤, 𝓥} X Y 𝕗 -<- x x'
 
 -- @generated b₁
 abbrev pub b₁ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (𝕗 : ◌≃◌ {𝓤, 𝓥} X Y) → (-<- : X → X → ◌̇ {𝓥}) → (e : is-extensional {𝓥, 𝓥} {X = Y} (◌≺◌ {𝓤, 𝓥} X Y 𝕗 -<-)) → (x : X) → (x' : X) → (ϕ : ◌≼◌ {𝓤, 𝓥} {X = X} -<- x x') → (γ' : ◌≼◌ {𝓤, 𝓥} {X = X} -<- x' x) → (y : Y) → (l : -<- (f⁻¹ {𝓤, 𝓥} X Y 𝕗 y) (f⁻¹ {𝓤, 𝓥} X Y 𝕗 (f {𝓤, 𝓥} X Y 𝕗 x'))) → -<- (f⁻¹ {𝓤, 𝓥} X Y 𝕗 y) x

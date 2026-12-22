@@ -76,7 +76,7 @@ A few rules were fixed at the start and kept throughout.
   are run again and compared declaration by declaration with the
   previous run, so that a change that admits new declarations and loses
   old ones is seen at once.
-- A dated log records every step, with the figures (`log.md`).
+- A dated log records every step, with the figures ([`log.md`](log.md)).
 
 ### The estimate
 
@@ -320,6 +320,30 @@ the translator, for a record in `𝓤ω` built in place as an argument in
 `Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`, open questions stated
 as types in `𝓤ω`, are left out.
 
+### 21 and 22 December: `source/DomainTheory` and `source/Locales`
+
+The 138 modules of the two directories, 44 of `source/DomainTheory` and
+94 of `source/Locales`, with everything they use, came to 14,993
+declarations. At the first run the translator overflowed its stack, on
+records in a universe whose parameters include hypotheses in `𝓤ω`, as
+`is-small-basis` takes `pt`. Once `omega.rs` treated these records as it
+treats data types, 14,209 were admitted. The largest single step was a
+new pass, `gentel.rs`: `Locales.Frame` declares its levels as variables
+that Agda generalizes, and Agda elaborates them into records of levels,
+which the pass makes hidden level arguments.
+
+Five more changes to the translator followed over the evening and the
+next morning, among them a reading of types through one more kind of
+unfolding in `passed.rs`, a comparison of levels by their normal form in
+`copies.rs`, and the arguments that Agda leaves out of a call of a
+function that it treats like a projection, given back in two more cases
+in `params.rs`. One version of the unfolding looped on two of the
+earlier directories, and each reading of a type now unfolds at most 200
+times. Seven hand repairs, in eight files, completed the closure: the
+one declaration left is the record `propositional-truncations-exist`
+itself, which its two records over levels stand for everywhere. The
+earlier directories, rerun with each change, kept every declaration.
+
 ### The figures
 
 The closure of `source/TypeTopology` with everything it uses, as
@@ -355,16 +379,29 @@ At 10:00 the closure of `Ordinals.index` was complete but for the record
 `source/Groups` names, and the 94 declarations left all lie in
 `source/Groups`, `source/EGroups` and `source/Iterative`.
 
-The library in VibeTopology holds 30,320 declarations in 867 modules,
+The closure of `source/DomainTheory` and `source/Locales` with
+everything they use, in the same way:
+
+| when | declarations | admitted | what made the difference |
+|---|---|---|---|
+| 21 Dec, 22:17 | 14,993 | 14,209 | records with hypotheses in `𝓤ω`, generalized levels |
+| 21 Dec, 23:41 | 14,993 | 14,892 | record patterns kept as variables, types read through more unfolding, levels by their normal form, left-out arguments by position |
+| 22 Dec, 08:55 | 14,993 | 14,973 | projections unfolded only at constructors |
+| 22 Dec, 09:01 | 14,993 | 14,979 | left-out arguments of record constructors |
+| 22 Dec, 09:12 | 14,993 | 14,992 | the seven hand repairs |
+
+The library in VibeTopology holds 42,138 declarations in 1,259 modules,
 those of the roots and what they use, after pruning and without the
 test runs' scaffolding:
 514 from the MLTT modules, 4,384 from the modules of
-`source/TypeTopology`, 6,250 from the modules of `source/Ordinals`,
-1,638 from those of `source/Groups`, 171 from those of
+`source/TypeTopology`, 6,251 from the modules of `source/Ordinals`,
+1,639 from those of `source/Groups`, 171 from those of
 `source/Factorial`, 502 from those of `source/Fin`, 1,305 from those of
 `source/Various`, 4,822 from those of `source/UF`, 1,917 from
 those of `source/InjectiveTypes`, 6,285 from the ten directories that
-it rests on, 2,527 that these use from elsewhere, and 5 built-in types.
+it rests on, 4,991 from those of `source/DomainTheory`, 6,697 from
+those of `source/Locales`, 2,655 that these use from elsewhere, and 5
+built-in types.
 
 ### How long it took
 
@@ -400,6 +437,10 @@ record, in GMT.
 | 21 Dec, 19:52 | the closure of `source/InjectiveTypes` complete, 6,682 declarations |
 | 21 Dec, 20:28 | the closure of the ten directories it rests on at 8,413 of 8,419 |
 | 21 Dec, 21:37 | the library regenerated with these and installed, 30,320 declarations |
+| 21 Dec, 22:17 | `source/DomainTheory` and `source/Locales` at 14,209 of 14,993 |
+| 21 Dec, 23:55 to 22 Dec, 08:37 | a pause overnight |
+| 22 Dec, 09:12 | the closure of `source/DomainTheory` and `source/Locales` at 14,992 of 14,993 |
+| 22 Dec, 10:52 | the library regenerated with these and installed, 42,138 declarations |
 
 So `source/TypeTopology` with everything it uses was translated in 35½
 hours from the first question, of which 8 hours were the pause
@@ -427,31 +468,41 @@ regeneration ran beside other work at first and was stopped for lack of
 memory, and the script now carries on such a run with the modules
 already finished.
 
+`source/DomainTheory` and `source/Locales` took about 3 hours, from
+21:37 to 23:55 on 21 December and from 08:37 to 09:20 on 22 December.
+Their regeneration took 1½ hours, with three modules at a time, while
+the previous stage was published and the documents linked to each
+other.
+
 ## What the translation needed
 
 ### Changes to TypeTopology
 
 Three patches are applied to the work copy of TypeTopology before
-translating, and all are in `translation/`. `builtins.patch` makes the
-built-in types Agda's own, as described above. `ir-codes.patch` writes
-the inductive-recursive codes as an indexed family. `splitting.patch`
-states Shulman's splitting construction without its hypothesis
-`Fun-Ext`. Agda accepts the patched versions. The README describes each.
+translating, and all are in [`translation/`](../translation/).
+[`builtins.patch`](../translation/builtins.patch) makes the built-in
+types Agda's own, as described above.
+[`ir-codes.patch`](../translation/ir-codes.patch) writes the
+inductive-recursive codes as an indexed family.
+[`splitting.patch`](../translation/splitting.patch) states Shulman's
+splitting construction without its hypothesis `Fun-Ext`. Agda accepts
+the patched versions. The README describes each.
 
 ### Configuration
 
 Agda 2.8.0 with `--without-K`, as TypeTopology itself uses, and a short
-table of spellings, `translation/SPELLINGS.tsv`: the built-in types get
-TypeTopology's names back, the module `Fin.Type` is written
-`Fin.Type'`, and the negation of `MGS.MLTT` is written as AnTT's
+table of spellings,
+[`translation/SPELLINGS.tsv`](../translation/SPELLINGS.tsv): the
+built-in types get TypeTopology's names back, the module `Fin.Type` is
+written `Fin.Type'`, and the negation of `MGS.MLTT` is written as AnTT's
 operator `¬◌`.
 
 ### Changes to the translator
 
-The translator grew by about 13,100 lines, to about 51,000, with ten new
-passes. `translator/CHANGES.md` describes each change with the
-TypeTopology declarations that called for it, in the order in which
-they were made. By theme:
+The translator grew by about 14,100 lines, to about 52,600, with eleven
+new passes. [`translator/CHANGES.md`](../translator/CHANGES.md) describes
+each change with the TypeTopology declarations that called for it, in
+the order in which they were made. By theme:
 
 - Universes. `omega.rs` renders everything in `𝓤ω` by families over
   levels: hypotheses, type formers, records, records with parameters,
@@ -460,6 +511,9 @@ they were made. By theme:
   `𝓤ω` that hold other such records, and makes those built in place as
   arguments definitions of their own. `levelfun.rs` copies declarations over a
   function on universes for each function they are applied to.
+  `gentel.rs` makes the records of levels into which Agda elaborates
+  generalized level variables, as in `Locales.Frame`, hidden level
+  arguments.
 - Recursion. Functions that call each other become one mutual block.
   A where-helper's call of the function it belongs to is made in the
   function's own clause and passed to the helper, where AnTT can see
@@ -486,33 +540,33 @@ they were made. By theme:
 
 ### Hand repairs
 
-The library rests on 8 hand repairs, each a file in
-`translation/overrides` with a comment saying why it is needed. The
-translator puts each one in place only after checking that it repeats
-the generated statement exactly. Five are in the MLTT modules, and are
-recursions through where-helpers in a shape that the translator hides
-from AnTT: `remove-length`, `filter-member→`, `filter-member←`,
-`filter'-member←` and `nth-is-surjection`. `𝔻-sequence-unfolds` in
-`TypeTopology.SquashedCantor` is of the same kind. `id-is-vv-equiv` in
-`UF.Equiv` matches `refl` inside a pair in a pattern-matching λ. And
-`mult-commutativity` in `Naturals.Multiplication` calls itself at
-`(succ x , y)`, `(y , x)` and `(succ y , x)`, which Agda's size-change
-termination accepts and AnTT's structural recursion does not; the
-repair is a new proof, by recursion on `y` with a lemma proved by
-recursion on `x`, and everything that uses the commutativity of
-multiplication, the rationals included, rests on it. This is the one
-repair that departs from Agda's own clauses.
+The library rests on hand repairs in 49 files, each a file in
+[`translation/overrides`](../translation/overrides/) with a comment
+saying why it is needed. The translator puts each one in place only
+after checking that it repeats the generated statement exactly. The
+first eight were made for `source/TypeTopology` and what it uses. Five
+are in the MLTT modules, and are recursions through where-helpers in a shape
+that the translator hides from AnTT: `remove-length`, `filter-member→`,
+`filter-member←`, `filter'-member←` and `nth-is-surjection`.
+`𝔻-sequence-unfolds` in `TypeTopology.SquashedCantor` is of the same
+kind. `id-is-vv-equiv` in `UF.Equiv` matches `refl` inside a pair in a
+pattern-matching λ. And `mult-commutativity` in
+`Naturals.Multiplication` calls itself at `(succ x , y)`, `(y , x)` and
+`(succ y , x)`, which Agda's size-change termination accepts and AnTT's
+structural recursion does not; the repair is a new proof, by recursion
+on `y` with a lemma proved by recursion on `x`, and everything that uses
+the commutativity of multiplication, the rationals included, rests on
+it. This is the one repair among them that departs from Agda's own
+clauses.
 
 Three earlier repairs were retired once the translator learned to write
-those declarations itself: `β` and `delete` in `MLTT.List`, and
-`recurs` in `Ordinals.Fin`. They are kept in `translation/retired`.
+those declarations itself: `β` and `delete` in `MLTT.List`, and `recurs`
+in `Ordinals.Fin`. They are kept in
+[`translation/retired`](../translation/retired/).
 
-The folder `translation/overrides` also holds the repairs written so
-far for `source/Ordinals`, the next stage: eight for
-`Ordinals.Exponentiation.DecreasingList` and two, still to be put into
-the form the translator accepts, for
-`Ordinals.Exponentiation.DecreasingListProperties-Concrete`. They take
-no part in the library as it stands.
+The repairs made for the later directories are described in the
+[README](../README.md#hand-repairs) and listed in
+[`changes-needed.md`](changes-needed.md).
 
 ## Ups and downs
 
@@ -617,8 +671,8 @@ pruned. It differs from TypeTopology in the following ways.
   the inductive-recursive codes are an indexed family, which moves them
   from `𝓤₀` to `𝓤₁`, so that `Definition-7-1` is stated at `𝓤₁`. This
   is a change of statement, decided by Martin.
-- Eight declarations are hand repairs. Each states exactly what
-  TypeTopology states. The repair of `mult-commutativity` gives a proof
+- The declarations of 49 files are hand repairs. Each states exactly
+  what TypeTopology states. The repair of `mult-commutativity` gives a proof
   of its own, and the repairs of the three `filter-member` lemmas
   compute as Agda's do at every list built from `[]` and `_∷_`, while
   at a list variable they wait for the list where Agda's reduce to a
@@ -648,38 +702,43 @@ univalence, which refutes axiom K, can be taken as a hypothesis.
 
 ### What it leaves out
 
-Of the modules translated, 70 declarations are left out, with their
-reasons in `residue/`: the section of `Various.RootsOfBooleanFunctions`
-on formulas, 61 declarations that rest on the nested data type `E`;
-`global-invariance-under-≃-false` of `Various.LawvereFPT` with its two
-where-functions; and the four statements of open questions in
+Of the modules translated, 71 declarations are left out, with their
+reasons in [`residue/`](../residue/): the record
+`propositional-truncations-exist` itself, which its two records over
+levels stand for everywhere; the section of
+`Various.RootsOfBooleanFunctions` on formulas, 61 declarations that rest
+on the nested data type `E`; `global-invariance-under-≃-false` of
+`Various.LawvereFPT` with its two where-functions; and the four
+statements of open questions in
 `Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`, with two
 declarations whose types use them.
 
 The modules outside `MLTT` and the directories translated, namely
 `source/TypeTopology`, `source/Ordinals`, `source/Groups`,
 `source/Factorial`, `source/Fin`, `source/Various`, `source/UF`,
-`source/InjectiveTypes` and the ten directories that the last rests on, are
-present only in part, with the definitions that these use. The other
+`source/InjectiveTypes` and the ten directories that it rests on,
+`source/DomainTheory` and `source/Locales`, are present only in part, with the definitions that these use. The other
 directories of TypeTopology are still to be tried.
 
 ## What comes next
 
-The next stage is `source/DomainTheory` and `source/Locales`, and after
-them the other directories of TypeTopology. The formulas
+The next stage is the other directories of TypeTopology. The formulas
 of `Various.RootsOfBooleanFunctions` would come with a translation of
 nested data types into mutually defined ones.
 
 ## Reproducing the translation
 
-`translation/regen.sh WORKDIR` regenerates `source/` and `residue/`
-from scratch: it copies TypeTopology at the version in
-`translation/TYPETOPOLOGY-VERSION`, applies the three patches, runs Agda
-2.8.0 and the translator with the spellings and the hand repairs, has
-AnTT check the result, writes the residue and prunes. It needs AnTT at
-the version named in `translator/README.md`, with the patch applied.
-The setting `JOBS` says on how many modules Agda works at once, and
-one of them needs about 10 GB of memory. On a Mac mini with an Apple M6
-the whole regeneration takes about half an hour with five jobs. Before
-it was divided in this way it took an hour and a half or more on a
-MacBook Air with an Apple M4.
+`translation/regen.sh WORKDIR` regenerates [`source/`](../source/) and
+`residue/` from scratch: it copies TypeTopology at the version in
+[`translation/TYPETOPOLOGY-VERSION`](../translation/TYPETOPOLOGY-VERSION),
+applies the three patches, runs Agda 2.8.0 and the translator with the
+spellings and the hand repairs, has AnTT check the result, writes the
+residue and prunes. It needs AnTT at the version named in
+[`translator/README.md`](../translator/README.md), with the patch
+applied. The setting `JOBS` says on how many modules Agda works at once,
+and one of them needs about 10 GB of memory. On a Mac mini with an Apple
+M6 the whole regeneration took about half an hour with five jobs
+before `source/DomainTheory` and `source/Locales` were added, and takes
+about an hour and a half with three jobs now.
+Before it was divided in this way it took an hour and a half or more on
+a MacBook Air with an Apple M4.

@@ -43,7 +43,7 @@ abbrev pub ω : Ord
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated p
 abbrev pub p : (ua : Univalence {0}) → (x : (underlying-type-of-ordinal {0}).⟨◌⟩ (◌+ₒ◌ {0} ω (𝟙ₒ {0}))) → (y : (underlying-type-of-ordinal {0}).⟨◌⟩ (◌+ₒ◌ {0} ω (𝟙ₒ {0}))) → (x' : (underlying-type-of-ordinal {0}).underlying-order (◌+ₒ◌ {0} ω (𝟙ₒ {0})) x y) → (underlying-type-of-ordinal {0}).underlying-order (ℕ∞ₒ ua) (ι𝟙 x) (ι𝟙 y)
@@ -59,7 +59,7 @@ i ua (inr *) y r' = record { pr₁ = inl (r').pr₁ ; pr₂ = record { pr₁ = *
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated ω+𝟙-is-⊴-ℕ∞
 abbrev pub ω+𝟙-is-⊴-ℕ∞ : (ua : Univalence {0}) → ◌⊴◌ {0, 0} (◌+ₒ◌ {0} ω (𝟙ₒ {0})) (ℕ∞ₒ ua)

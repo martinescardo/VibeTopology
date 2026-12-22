@@ -21,21 +21,21 @@ sys₁ {A = A} {a = a} r₀ r₁ = record { ind = (r₁).sys-ind ; ind-β = (r�
 
 -- @generated from-＝
 abbrev pub from-＝ {𝓤 𝓦} : {A : ◌̇ {𝓤}} → {a : A} → (r : Id-Sys₀ {𝓤, 𝓦} A a) → (x : A) → (x' : ◌＝◌ {𝓤} {X = A} a x) → (r).fam x
-from-＝ {A = A} {a = a} r = Has-Id-Sys.from-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = (r).fam} (sys₀ r)
+from-＝ {A = A} {a = a} r x x' = Has-Id-Sys.from-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = (r).fam} (sys₀ r) x x'
 
 -- @generated ind
 abbrev pub ind {𝓤 𝓦 𝓥} : {A : ◌̇ {𝓤}} → {a : A} → (r₀ : Id-Sys₀ {𝓤, 𝓦} A a) → (r₁ : Id-Sys₁ {𝓤, 𝓦, 𝓥} A a r₀) → (P : (x : A) → (r₀).fam x → ◌̇ {𝓥}) → (p : P a (r₀).sys-ctr) → (x : A) → (q : (r₀).fam x) → P x q
-ind {A = A} {a = a} r₀ r₁ = (sys₁ r₀ r₁).ind
+ind {A = A} {a = a} r₀ r₁ P p x q = (sys₁ r₀ r₁).ind P p x q
 
 -- @generated ind-β
 abbrev pub ind-β {𝓤 𝓦 𝓥} : {A : ◌̇ {𝓤}} → {a : A} → (r₀ : Id-Sys₀ {𝓤, 𝓦} A a) → (r₁ : Id-Sys₁ {𝓤, 𝓦, 𝓥} A a r₀) → (P : (x : A) → (r₀).fam x → ◌̇ {𝓥}) → (p : P a (r₀).sys-ctr) → ◌＝◌ {𝓥} {X = P a (r₀).sys-ctr} ((r₁).sys-ind P p a (r₀).sys-ctr) p
-ind-β {A = A} {a = a} r₀ r₁ = (sys₁ r₀ r₁).ind-β
+ind-β {A = A} {a = a} r₀ r₁ P p = (sys₁ r₀ r₁).ind-β P p
 
 -- @generated to-＝
 abbrev pub to-＝ {𝓤 𝓦} : {A : ◌̇ {𝓤}} → {a : A} → (r₀ : Id-Sys₀ {𝓤, 𝓦} A a) → (r₁ : Id-Sys₁ {𝓤, 𝓦, 𝓤} A a r₀) → (x : A) → (x' : (r₀).fam x) → ◌＝◌ {𝓤} {X = A} a x
-to-＝ {A = A} {a = a} r₀ r₁ = Has-Id-Sys.to-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = (r₀).fam} (sys₀ r₀) (sys₁ r₀ r₁)
+to-＝ {A = A} {a = a} r₀ r₁ x x' = Has-Id-Sys.to-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = (r₀).fam} (sys₀ r₀) (sys₁ r₀ r₁) x x'
 
 -- @generated to-＝-is-equiv
 abbrev pub to-＝-is-equiv {𝓤 𝓦} : {A : ◌̇ {𝓤}} → {a : A} → (r₀ : Id-Sys₀ {𝓤, 𝓦} A a) → (r₁ : Id-Sys₁ {𝓤, 𝓦, 𝓤} A a r₀) → (r₂ : Id-Sys₁ {𝓤, 𝓦, 𝓦} A a r₀) → (x : A) → is-equiv {𝓦, 𝓤} {X = (r₀).fam x} {Y = ◌＝◌ {𝓤} {X = A} a x} (Has-Id-Sys.to-＝ {𝓤, 𝓦} {A = A} {a = a} {fam = (r₀).fam} (sys₀ r₀) (sys₁ r₀ r₁) x)
-to-＝-is-equiv {A = A} {a = a} r₀ r₁ r₂ = Has-Id-Sys.to-＝-is-equiv {𝓤, 𝓦} {A = A} {a = a} {fam = (r₀).fam} (sys₀ r₀) (sys₁ r₀ r₁) (sys₁ r₀ r₂)
+to-＝-is-equiv {A = A} {a = a} r₀ r₁ r₂ x = Has-Id-Sys.to-＝-is-equiv {𝓤, 𝓦} {A = A} {a = a} {fam = (r₀).fam} (sys₀ r₀) (sys₁ r₀ r₁) (sys₁ r₀ r₂) x
 

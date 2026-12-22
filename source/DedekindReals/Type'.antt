@@ -42,7 +42,7 @@ disjoint L' R' = (p : ℚ) → (q : ℚ) → ◌×'◌ {0, 0} (◌holds {0} (L' 
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated δ₁
 abbrev pub δ₁ : (fe : Fun-Ext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (R' : 𝓟 {0} ℚ) → (x : ℚ) → is-prop {0} (◌↔◌ {0, 0} (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x R') (Exists {0, 0} pt ℚ (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ q x) (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q R'))))
@@ -94,7 +94,7 @@ abbrev pub ℝ-is-set : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) �
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌∨'◌ pt = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt
+◌∨'◌ pt x x' = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt x x'
 
 -- @generated located'
 abbrev pub located' : (pt : propositional-truncations-exist₁ {0}) → (x : ℚ) → (p : ℚ) → (q : ℚ) → (x' : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌∨'◌ {0, 0} pt ((Strict-Order-ℚ-ℚ).◌<◌ p x) ((Strict-Order-ℚ-ℚ).◌<◌ x q)

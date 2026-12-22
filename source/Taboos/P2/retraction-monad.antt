@@ -40,9 +40,9 @@ abbrev pub η {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → has-retraction {0, �
 
 -- @generated functor
 abbrev pub functor {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : has-retraction {0, 𝓤} {X = 𝟚} {Y = X → 𝟚} (σ {𝓤} X)) → has-retraction {0, 𝓥} {X = 𝟚} {Y = Y → 𝟚} (σ {𝓥} Y)
-functor fe {X = X} {Y = Y} f = ◌♯ {𝓤, 𝓥} fe {X = X} Y (λ x. η {𝓥} {X = Y} (f x))
+functor fe {X = X} {Y = Y} f x = ◌♯ {𝓤, 𝓥} fe {X = X} Y (λ x'. η {𝓥} {X = Y} (f x')) x
 
 -- @generated μ
 abbrev pub μ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x : has-retraction {0, 𝓤} {X = 𝟚} {Y = has-retraction {0, 𝓤} {X = 𝟚} {Y = X → 𝟚} (σ {𝓤} X) → 𝟚} (σ {𝓤} (has-retraction {0, 𝓤} {X = 𝟚} {Y = X → 𝟚} (σ {𝓤} X)))) → has-retraction {0, 𝓤} {X = 𝟚} {Y = X → 𝟚} (σ {𝓤} X)
-μ fe X = ◌♯ {𝓤, 𝓤} fe {X = has-retraction {0, 𝓤} {X = 𝟚} {Y = X → 𝟚} (σ {𝓤} X)} X (λ x. x)
+μ fe X x = ◌♯ {𝓤, 𝓤} fe {X = has-retraction {0, 𝓤} {X = 𝟚} {Y = X → 𝟚} (σ {𝓤} X)} X (λ x'. x') x
 

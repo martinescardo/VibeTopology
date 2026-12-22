@@ -139,7 +139,7 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated Fin-ordinal-succ
 abbrev pub Fin-ordinal-succ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Fin-ordinal (succ n)) (◌+ₒ◌ {0} (𝟙ₒ {0}) (Fin-ordinal n))
@@ -147,7 +147,7 @@ Fin-ordinal-succ ua₀ ua₁ n = eqtoidₒ {0} ua₀ (fe' {0, 0} ua₀ ua₀) (f
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated 𝟘ₒ
 abbrev pub 𝟘ₒ {𝓤} : Ordinal {𝓤}
@@ -194,7 +194,7 @@ V' ua₀ ua₁ pt₀ pt₁ pt₂ sr n m = ap {1, 1} {X = Ordinal {0}} {Y = MLTT�
 
 -- @generated ◌^ₒ◌
 abbrev pub ◌^ₒ◌ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (ua₄ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₁ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₀) → (pt₂ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} pt₀) → (sr : Set-Replacement {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌^ₒ◌ ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr
+◌^ₒ◌ ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr α' β' = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr α' β'
 
 -- @generated Fin-ordinal-succ-positive
 abbrev pub Fin-ordinal-succ-positive : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → ◌⊴◌ {0, 0} (𝟙ₒ {0}) (Fin-ordinal (succ n))
@@ -214,7 +214,7 @@ F₂ n m = Fin-ordinal
 
 -- @generated ◌×ₒ◌
 abbrev pub ◌×ₒ◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌×ₒ◌ ua = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (fe {𝓥, 𝓥} ua ua)
+◌×ₒ◌ ua x x' = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (fe {𝓥, 𝓥} ua ua) x x'
 
 -- @generated I
 abbrev pub I : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (n : ℕ) → (m : ℕ) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (F₂ n m n) (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (F₂ n m m))) (Ordinals⋅Arithmetic.◌+ₒ◌ {0} (Ordinals⋅MultiplicationProperties.◌×ₒ◌ {0, 0} ua₀ (F₂ n m n) (Ordinals⋅MultiplicationProperties.𝟙ₒ {0})) (Ordinals⋅Arithmetic.◌×ₒ◌ {0, 0} (fe {0, 0} ua₀ ua₀) (F₂ n m n) (F₂ n m m)))

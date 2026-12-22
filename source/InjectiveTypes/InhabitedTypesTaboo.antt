@@ -48,7 +48,7 @@ X pt ϕ P Y P_is_prop Y_inh = (ext {𝓤} pt ϕ P Y P_is_prop Y_inh).pr₁.pr₁
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated s
 abbrev pub s {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (ϕ : aflabby {𝓤, 𝓤 + 1, 𝓤} (Inh {𝓤} pt)) → (P : ◌̇ {𝓤}) → (Y : P → ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (Y_inh : (p : P) → (pt).∥◌∥ (Y p)) → ∥◌∥ {𝓤, 𝓤} pt (X {𝓤} pt ϕ P Y P_is_prop Y_inh)

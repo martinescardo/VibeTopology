@@ -50,7 +50,7 @@ truncated-types-are-closed-under-retracts (UF⋅TruncationLevels.succ n) X Y = �
 
 -- @generated truncated-types-closed-under-equiv
 abbrev pub truncated-types-closed-under-equiv {𝓤 𝓥} : (n : ℕ₋₂) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → (x' : ◌is◌truncated {𝓥} Y n) → ◌is◌truncated {𝓤} X n
-truncated-types-closed-under-equiv n X Y e = truncated-types-are-closed-under-retracts {𝓤, 𝓥} n X Y (≃-gives-◁ {𝓤, 𝓥} X Y e)
+truncated-types-closed-under-equiv n X Y e x = truncated-types-are-closed-under-retracts {𝓤, 𝓥} n X Y (≃-gives-◁ {𝓤, 𝓥} X Y e) x
 
 -- @generated truncated-types-closed-under-Π
 abbrev pub truncated-types-closed-under-Π {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (n : ℕ₋₂) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (x : (x : X) → ◌is◌truncated {𝓥} (Y x) n) → ◌is◌truncated {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y) n

@@ -89,7 +89,7 @@ universe-discretely-regular {A = A} X d = γ₂ {𝓤, 𝓥} {A = A} X d
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated B₁
 abbrev pub B₁ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → {A : ◌̇ {𝓤}} → (X : A → ◌̇ {𝓤 ⊔ 𝓥}) → (d : is-discrete {𝓤} A) → (s' : is-surjection {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)} pt {X = A} {Y = ◌̇ {𝓤 ⊔ 𝓥}} X) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -97,7 +97,7 @@ B₁ pt {A = A} X d s' = (universe-discretely-regular {𝓤, 𝓥} {A = A} X d).
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated e
 abbrev pub e {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → {A : ◌̇ {𝓤}} → (X : A → ◌̇ {𝓤 ⊔ 𝓥}) → (d : is-discrete {𝓤} A) → (s' : is-surjection {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)} pt {X = A} {Y = ◌̇ {𝓤 ⊔ 𝓥}} X) → Exists {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)} pt A (λ a'. ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (X a') (B₁ {𝓤, 𝓥} pt {A = A} X d s'))

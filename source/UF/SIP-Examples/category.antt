@@ -87,7 +87,7 @@ category-axioms-prop ua₀ ua₁ ua₂ X r = λ ca. γ {𝓤, 𝓥} ua₀ ua₁ 
 
 -- @generated characterization-of-category-＝
 abbrev pub characterization-of-category-＝ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓤 ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (𝓧 : Cat {𝓤, 𝓥}) → (𝓐 : Cat {𝓤, 𝓥}) → ◌≃◌ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} (λ X. Sigma {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (type-valued-preorder-S {𝓤, 𝓥} X) (category-axioms {𝓤, 𝓥} X))} 𝓧 𝓐) (◌⋍◌ {𝓤, 𝓥} 𝓧 𝓐)
-characterization-of-category-＝ ua₀ ua₁ ua₂ ua₃ = type-valued-preorder-with-axioms.characterization-of-type-valued-preorder-＝-with-axioms {𝓤, 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₁ ua₂ ua₃ (category-axioms {𝓤, 𝓥}) (category-axioms-prop {𝓤, 𝓥} ua₀ ua₁ ua₃)
+characterization-of-category-＝ ua₀ ua₁ ua₂ ua₃ 𝓧 𝓐 = type-valued-preorder-with-axioms.characterization-of-type-valued-preorder-＝-with-axioms {𝓤, 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₁ ua₂ ua₃ (category-axioms {𝓤, 𝓥}) (category-axioms-prop {𝓤, 𝓥} ua₀ ua₁ ua₃) 𝓧 𝓐
 
 -- @generated fe
 abbrev pub fe {𝓤 𝓥 𝓤₁ 𝓥₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ ⊔ 𝓥₁}) → Fun-Ext {𝓤₁, 𝓥₁}

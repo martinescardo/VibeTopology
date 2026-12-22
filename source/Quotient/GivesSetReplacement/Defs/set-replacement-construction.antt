@@ -86,7 +86,7 @@ X/≈-≃-X/≈⁻ sq₀ sq₁ sq₂ sq₃ sq₄ sq₅ {X = X} {Y = Y} f Y_is_lo
 
 -- @generated -'◌-'
 abbrev pub -'◌-' {𝓤 𝓦 𝓥} : (sq : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → (x : X) → X/≈ {𝓤, 𝓦, 𝓥} sq {X = X} {Y = Y} f Y_is_loc_small Y_is_set
--'◌-' sq {X = X} {Y = Y} f Y_is_loc_small Y_is_set = (sq).η/ X (≋ {𝓤, 𝓦, 𝓥} {X = X} {Y = Y} f Y_is_loc_small Y_is_set)
+-'◌-' sq {X = X} {Y = Y} f Y_is_loc_small Y_is_set x = (sq).η/ X (≋ {𝓤, 𝓦, 𝓥} {X = X} {Y = Y} f Y_is_loc_small Y_is_set) x
 
 -- @generated r
 abbrev pub r {𝓤 𝓦 𝓥} : (sq : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → (y : Y) → (p : ◌∈image◌ {𝓤, 𝓦} pt {X = X} {Y = Y} y f) → (x : Sigma {𝓤, 𝓦} X (λ x. ◌＝◌ {𝓦} {X = Y} (f x) y)) → Sigma {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (X/≈ {𝓤, 𝓦, 𝓥} sq {X = X} {Y = Y} f Y_is_loc_small Y_is_set) (λ q'. Exists {𝓤, 𝓤 ⊔ 𝓦} pt X (λ x'. ◌×'◌ {𝓤 ⊔ 𝓦, 𝓦} (◌＝◌ {𝓤 ⊔ 𝓦} {X = (sq).◌/◌ X (≋ {𝓤, 𝓦, 𝓥} {X = X} {Y = Y} f Y_is_loc_small Y_is_set)} (-'◌-' {𝓤, 𝓦, 𝓥} sq {X = X} {Y = Y} f Y_is_loc_small Y_is_set x') q') (◌＝◌ {𝓦} {X = Y} (f x') y)))
@@ -130,7 +130,7 @@ image-to-quotient-lemma sq pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set
 
 -- @generated ϕ
 abbrev pub ϕ {𝓤 𝓦 𝓥} : (sq : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → (x : image {𝓤, 𝓦} pt₀ {X = X} {Y = Y} f) → X/≈ {𝓤, 𝓦, 𝓥} sq {X = X} {Y = Y} f Y_is_loc_small Y_is_set
-ϕ sq pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set = image-to-quotient {𝓤, 𝓦, 𝓥} sq pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set
+ϕ sq pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set x = image-to-quotient {𝓤, 𝓦, 𝓥} sq pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set x
 
 -- @generated corestriction-respects-≈
 abbrev pub corestriction-respects-≈ {𝓤 𝓦 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → (x : X) → (x' : X) → (x'' : ◌≈◌ {𝓤, 𝓦, 𝓥} {X = X} {Y = Y} f Y_is_loc_small Y_is_set x x') → ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓦, 𝓤 ⊔ 𝓦} {X = Y} (λ y. ◌∈image◌ {𝓤, 𝓦} pt {X = X} {Y = Y} y f)} (corestriction {𝓤, 𝓦} pt {X = X} {Y = Y} f x) (corestriction {𝓤, 𝓦} pt {X = X} {Y = Y} f x')
@@ -138,11 +138,11 @@ corestriction-respects-≈ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set x x' = t
 
 -- @generated quotient-to-image
 abbrev pub quotient-to-image {𝓤 𝓦 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓤 ⊔ 𝓦} sq₀) → (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → (x : X/≈ {𝓤, 𝓦, 𝓥} sq₀ {X = X} {Y = Y} f Y_is_loc_small Y_is_set) → image {𝓤, 𝓦} pt {X = X} {Y = Y} f
-quotient-to-image sq₀ sq₁ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set = general-set-quotients-exist.mediating-map/⁼ {𝓤, 𝓦, 𝓤 ⊔ 𝓦} sq₀ {X = X} (≋ {𝓤, 𝓦, 𝓥} {X = X} {Y = Y} f Y_is_loc_small Y_is_set) sq₁ {A = image {𝓤, 𝓦} pt {X = X} {Y = Y} f} (image-is-set {𝓤, 𝓦} pt {X = X} {Y = Y} f Y_is_set) (UF⋅ImageAndSurjection.corestriction {𝓤, 𝓦} pt {X = X} {Y = Y} f) (corestriction-respects-≈ {𝓤, 𝓦, 𝓥} pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set)
+quotient-to-image sq₀ sq₁ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set x = general-set-quotients-exist.mediating-map/⁼ {𝓤, 𝓦, 𝓤 ⊔ 𝓦} sq₀ {X = X} (≋ {𝓤, 𝓦, 𝓥} {X = X} {Y = Y} f Y_is_loc_small Y_is_set) sq₁ {A = image {𝓤, 𝓦} pt {X = X} {Y = Y} f} (image-is-set {𝓤, 𝓦} pt {X = X} {Y = Y} f Y_is_set) (UF⋅ImageAndSurjection.corestriction {𝓤, 𝓦} pt {X = X} {Y = Y} f) (corestriction-respects-≈ {𝓤, 𝓦, 𝓥} pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set) x
 
 -- @generated ψ
 abbrev pub ψ {𝓤 𝓦 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓤 ⊔ 𝓦} sq₀) → (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → (x : X/≈ {𝓤, 𝓦, 𝓥} sq₀ {X = X} {Y = Y} f Y_is_loc_small Y_is_set) → image {𝓤, 𝓦} pt {X = X} {Y = Y} f
-ψ sq₀ sq₁ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set = quotient-to-image {𝓤, 𝓦, 𝓥} sq₀ sq₁ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set
+ψ sq₀ sq₁ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set x = quotient-to-image {𝓤, 𝓦, 𝓥} sq₀ sq₁ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set x
 
 -- @generated τ
 abbrev pub τ {𝓤 𝓦 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓤 ⊔ 𝓦} sq₀) → (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → (x : X) → ◌＝◌ {𝓤 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓦, 𝓤 ⊔ 𝓦} {X = Y} (λ y. ◌∈image◌ {𝓤, 𝓦} pt {X = X} {Y = Y} y f)} (ψ {𝓤, 𝓦, 𝓥} sq₀ sq₁ pt {X = X} {Y = Y} f Y_is_loc_small Y_is_set (-'◌-' {𝓤, 𝓦, 𝓥} sq₀ {X = X} {Y = Y} f Y_is_loc_small Y_is_set x)) (corestriction {𝓤, 𝓦} pt {X = X} {Y = Y} f x)

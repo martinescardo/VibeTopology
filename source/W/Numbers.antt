@@ -194,7 +194,7 @@ em lem 𝓷 = λ P i. lem record { pr₁ = P ; pr₂ = i }
 
 -- @generated Exists
 abbrev pub Exists {𝓥 𝓤 𝓥₁} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥₁}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥₁}) → ◌̇ {𝓤 ⊔ 𝓥₁}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥₁} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥₁} pt X Y
 
 -- @generated II₄
 abbrev pub II₄ {𝓥} : (fe₀ : Fun-Ext {𝓥, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓥 + 1}) → (fe₂ : Fun-Ext {𝓥 + 1, 0}) → (pe : Prop-Ext {𝓥}) → (pt : propositional-truncations-exist₁ {𝓥 + 1}) → (lem : LEM {𝓥 + 1}) → (𝓷 : 𝓝 {𝓥}) → Exists {𝓥, 0, 𝓥 + 1} pt ℕ (λ n. ¬¬◌ {𝓥 + 1} (◌＝◌ {𝓥 + 1} {X = W {𝓥 + 1, 𝓥} (Ω {𝓥}) (◌holds {𝓥})} (ℕ-to-𝓝 {𝓥} n) 𝓷))
@@ -210,7 +210,7 @@ III₂ fe₀ fe₁ fe₂ pe pt₀ pt₁ lem 𝓷 = PropositionalTruncation.∥�
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓥 𝓤 𝓥₁} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥₁}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥₁}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥₁}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥₁} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥₁} pt {X = X} {Y = Y} x
 
 -- @generated LEM-gives-ℕ-to-𝓝-surjection
 abbrev pub LEM-gives-ℕ-to-𝓝-surjection {𝓥} : (fe₀ : Fun-Ext {𝓥, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓥 + 1}) → (fe₂ : Fun-Ext {𝓥 + 1, 0}) → (pe : Prop-Ext {𝓥}) → (pt₀ : propositional-truncations-exist₁ {𝓥 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓥 + 1, 𝓥 + 1} pt₀) → (x : LEM {𝓥 + 1}) → is-surjection {𝓥, 0, 𝓥 + 1} pt₀ {X = ℕ} {Y = 𝓝 {𝓥}} (ℕ-to-𝓝 {𝓥})

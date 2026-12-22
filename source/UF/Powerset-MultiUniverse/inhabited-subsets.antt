@@ -31,7 +31,7 @@ uninhabited-subsets-are-empty pt X B ν x m = ν ((pt).∣◌∣ (MLTT⋅Sigma-T
 
 -- @generated non-empty-subsets-are-inhabited
 abbrev pub non-empty-subsets-are-inhabited {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (em : Excluded-Middle {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (B : 𝓟 {𝓥, 𝓤} X) → (x : ¬◌ {𝓤 ⊔ 𝓥} (is-empty-subset {𝓤, 𝓥} X B)) → is-inhabited {𝓤, 𝓥} pt X B
-non-empty-subsets-are-inhabited pt em X B = not-Π-not-implies-∃ {𝓤, 𝓥} pt X (λ x. ◌holds {𝓥} (B x)) em
+non-empty-subsets-are-inhabited pt em X B x = not-Π-not-implies-∃ {𝓤, 𝓥} pt X (λ x'. ◌holds {𝓥} (B x')) em x
 
 -- @generated 𝓟⁺
 abbrev pub 𝓟⁺ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤 + 1}

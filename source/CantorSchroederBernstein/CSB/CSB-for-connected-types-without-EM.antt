@@ -14,7 +14,7 @@ use VibeTopology.UF.PropTrunc.PropositionalTruncation
 
 -- @generated is-wconnected
 abbrev pub is-wconnected {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-wconnected pt = UF⋅Connected.is-wconnected {𝓤} pt
+is-wconnected pt x = UF⋅Connected.is-wconnected {𝓤} pt x
 
 -- @generated a
 abbrev pub a {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (g : Y → X) → (w : is-wconnected {𝓤} pt X) → (e : is-embedding {𝓥, 𝓤} {X = Y} {Y = X} g) → (x : X) → (pt).∥◌∥ (◌＝◌ {𝓤} {X = X} (g (f x)) x)
@@ -22,7 +22,7 @@ a pt {X = X} {Y = Y} f g w e x = w (g (f x)) x
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated s
 abbrev pub s {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (g : Y → X) → (w : is-wconnected {𝓤} pt₀ X) → (e : is-embedding {𝓥, 𝓤} {X = Y} {Y = X} g) → is-surjection {𝓥, 𝓤} pt₁ {X = Y} {Y = X} g
@@ -34,5 +34,5 @@ lemma pt₀ pt₁ pt₂ pt₃ {X = X} {Y = Y} f g w e = surjective-embeddings-ar
 
 -- @generated wconnected-types-are-Dedekind-finite
 abbrev pub wconnected-types-are-Dedekind-finite {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (x : is-wconnected {𝓤} pt₀ X) → (f : X → X) → (x' : is-embedding {𝓤, 𝓤} {X = X} {Y = X} f) → is-equiv {𝓤, 𝓤} {X = X} {Y = X} f
-wconnected-types-are-Dedekind-finite pt₀ pt₁ {X = X} w f = lemma {𝓤, 𝓤} pt₀ pt₀ pt₁ pt₁ {X = X} {Y = X} f f w
+wconnected-types-are-Dedekind-finite pt₀ pt₁ {X = X} w f x = lemma {𝓤, 𝓤} pt₀ pt₀ pt₁ pt₁ {X = X} {Y = X} f f w x
 

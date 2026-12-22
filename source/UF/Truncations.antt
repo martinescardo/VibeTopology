@@ -11,7 +11,7 @@ pub mod general-truncations-exist
 
 -- @generated ◌is◌truncated
 abbrev pub ◌is◌truncated {𝓤} : (x : ◌̇ {𝓤}) → (x' : ℕ₋₂) → ◌̇ {𝓤}
-◌is◌truncated = UF⋅TruncatedTypes.◌is◌truncated
+◌is◌truncated x x' = UF⋅TruncatedTypes.◌is◌truncated {𝓤} x x'
 
 -- @generated general-truncations-exist₁
 pub record general-truncations-exist₁ {𝓤} : Type _ where

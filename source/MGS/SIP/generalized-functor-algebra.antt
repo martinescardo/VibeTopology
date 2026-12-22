@@ -17,7 +17,7 @@ S F 𝓕 𝓕_id X = F X → X
 
 -- @generated ι
 abbrev pub ι {𝓤 𝓥} : (F : ◌̇ {𝓤} → ◌̇ {𝓥}) → (𝓕 : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (X → Y) → F X → F Y) → (𝓕_id : (X : ◌̇ {𝓤}) → ◌＝◌ {𝓥} {X = F X → F X} (𝓕 X X (𝑖𝑑 {𝓤} X)) (𝑖𝑑 {𝓥} (F X))) → (A : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 ⊔ 𝓥} {X = ◌̇ {𝓤}} (S {𝓤, 𝓥} F 𝓕 𝓕_id)) → (B : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 ⊔ 𝓥} {X = ◌̇ {𝓤}} (S {𝓤, 𝓥} F 𝓕 𝓕_id)) → (x : ◌≃◌ {𝓤, 𝓤} (sip.⟨◌⟩ {𝓤, 𝓤 ⊔ 𝓥} {S = S {𝓤, 𝓥} F 𝓕 𝓕_id} A) (sip.⟨◌⟩ {𝓤, 𝓤 ⊔ 𝓥} {S = S {𝓤, 𝓥} F 𝓕 𝓕_id} B)) → ◌̇ {𝓤 ⊔ 𝓥}
-ι F 𝓕 𝓕_id r r' r'' = ◌＝◌ {𝓤 ⊔ 𝓥} {X = F (r).pr₁ → sip.⟨◌⟩ {𝓤, 𝓤 ⊔ 𝓥} {S = S {𝓤, 𝓥} F 𝓕 𝓕_id} record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ }} (λ x. (r'').pr₁ ((r).pr₂ x)) (λ x. (r').pr₂ (𝓕 (sip.⟨◌⟩ {𝓤, 𝓤 ⊔ 𝓥} {S = S {𝓤, 𝓥} F 𝓕 𝓕_id} record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }) (r').pr₁ (r'').pr₁ x))
+ι F 𝓕 𝓕_id r r' r'' = ◌＝◌ {𝓤 ⊔ 𝓥} {X = F (r).pr₁ → sip.⟨◌⟩ {𝓤, 𝓤 ⊔ 𝓥} {S = S {𝓤, 𝓥} F 𝓕 𝓕_id} record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂ }} (λ x. (r'').pr₁ ((r).pr₂ x)) (λ x. (r').pr₂ (𝓕 (sip.⟨◌⟩ {𝓤, 𝓤 ⊔ 𝓥} {S = S {𝓤, 𝓥} F 𝓕 𝓕_id} r) (r').pr₁ (r'').pr₁ x))
 
 -- @generated ρ
 abbrev pub ρ {𝓤 𝓥} : (F : ◌̇ {𝓤} → ◌̇ {𝓥}) → (𝓕 : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (X → Y) → F X → F Y) → (𝓕_id : (X : ◌̇ {𝓤}) → ◌＝◌ {𝓥} {X = F X → F X} (𝓕 X X (𝑖𝑑 {𝓤} X)) (𝑖𝑑 {𝓥} (F X))) → (A : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 ⊔ 𝓥} {X = ◌̇ {𝓤}} (S {𝓤, 𝓥} F 𝓕 𝓕_id)) → ι {𝓤, 𝓥} F 𝓕 𝓕_id A A (id-≃ {𝓤} (sip.⟨◌⟩ {𝓤, 𝓤 ⊔ 𝓥} {S = S {𝓤, 𝓥} F 𝓕 𝓕_id} A))

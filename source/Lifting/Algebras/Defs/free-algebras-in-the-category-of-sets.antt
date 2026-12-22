@@ -79,7 +79,7 @@ abbrev pub 𝓛-extension {𝓣 𝓤 𝓥} : (X : ◌̇ {𝓤}) → (X_is_set : 
 
 -- @generated f̅
 abbrev pub f̅ {𝓣 𝓤 𝓥} : (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓣, 𝓥} A) → (f : X → A) → (x : 𝓛 {𝓣, 𝓤} X) → A
-f̅ X X_is_set {A = A} A_is_set 𝓐 f = 𝓛-extension {𝓣, 𝓤, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f
+f̅ X X_is_set {A = A} A_is_set 𝓐 f x = 𝓛-extension {𝓣, 𝓤, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f x
 
 -- @generated 𝓛-extension-is-hom
 abbrev pub 𝓛-extension-is-hom {𝓣 𝓤 𝓥} : (pe : Prop-Ext {𝓣}) → (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓤}) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓣, 𝓥} A) → (f : X → A) → is-hom {𝓣, (𝓣 + 1) ⊔ 𝓤, 𝓥} {A = 𝓛 {𝓣, 𝓤} X} {B = A} (𝓕 {𝓣, 𝓤} pe fe₀ fe₁ X X_is_set) 𝓐 (f̅ {𝓣, 𝓤, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f)

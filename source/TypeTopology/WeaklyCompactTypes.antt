@@ -83,7 +83,7 @@ discrete-to-power-Π-compact-is-discrete fe X Y c'' d' f'' g'' = Π-compact-inde
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated g₆
 abbrev pub g₆ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → Y) → (su : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'') → (c'' : is-Π-compact {𝓤} X) → (q' : Y → 𝟚) → (x : is-decidable {𝓤} ((x : X) → ◌＝◌ {0} {X = 𝟚} (q' (f'' x)) ₁)) → is-decidable {𝓥} ((x' : Y) → ◌＝◌ {0} {X = 𝟚} (q' x') ₁)
@@ -138,7 +138,7 @@ abbrev pub -ℕ∞→𝟚--compact-implies-WLPO : (fe : FunExt {0, 0}) → (x : 
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated g₂
 abbrev pub g₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → {X : ◌̇ {𝓤}} → (φ' : is-compact {𝓤} X) → (p' : X → 𝟚) → (x : ◌+◌ {𝓤, 𝓤} (Sigma {𝓤, 0} X (λ x. ◌＝◌ {0} {X = 𝟚} (p' x) ₀)) ((x : X) → ◌＝◌ {0} {X = 𝟚} (p' x) ₁)) → is-decidable {𝓤} (Exists {𝓤, 0} pt₀ X (λ x'. ◌＝◌ {0} {X = 𝟚} (p' x') ₀))
@@ -224,11 +224,11 @@ abbrev pub ηᵀ {𝓤 𝓤₁} : (X : ◌̇ {𝓤}) → (pt : propositional-tru
 
 -- @generated 𝕋
 abbrev pub 𝕋 {𝓤 𝓤₁} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-𝕋 X pt = totally-separated-reflection.𝕋 {𝓤₁} pt
+𝕋 X pt x = totally-separated-reflection.𝕋 {𝓤₁} pt x
 
 -- @generated EP
 abbrev pub EP {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (p' : X → 𝟚) → existsUnique {𝓤, 𝓤} (𝕋 {𝓤, 𝓤} X pt₀ X → 𝟚) (λ p''. ◌＝◌ {𝓤} {X = X → 𝟚} (◌∘◌ {𝓤, 𝓤, 0} {X = X} {Y = 𝕋 {𝓤, 𝓤} X pt₀ X} {Z = λ x. 𝟚} p'' (ηᵀ {𝓤, 𝓤} X pt₀ X)) p')
-EP fe₀ fe₁ pt₀ pt₁ pt₂ X = totally-separated-reflection.totally-separated-reflection {𝓤, 0} pt₀ pt₂ fe₁ fe₀ pt₁ {X = X} {A = 𝟚} (λ x y' e'. e' (λ x'. x'))
+EP fe₀ fe₁ pt₀ pt₁ pt₂ X p' = totally-separated-reflection.totally-separated-reflection {𝓤, 0} pt₀ pt₂ fe₁ fe₀ pt₁ {X = X} {A = 𝟚} (λ x y' e'. e' (λ x'. x')) p'
 
 -- @generated extension
 abbrev pub extension {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : X → 𝟚) → (x' : 𝕋 {𝓤, 𝓤} X pt₀ X) → 𝟚
@@ -282,7 +282,7 @@ codomain-of-surjection-is-∃-compact pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ {X = X
 
 -- @generated ∃-compact-types-are-∃-compact-𝕋
 abbrev pub ∃-compact-types-are-∃-compact-𝕋 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-∃-compact {𝓤} pt₀ X) → is-∃-compact {𝓤} pt₀ (𝕋 {𝓤, 𝓤} X pt₀ X)
-∃-compact-types-are-∃-compact-𝕋 pt₀ pt₁ X = codomain-of-surjection-is-∃-compact {𝓤, 𝓤} pt₀ pt₀ pt₀ pt₁ pt₁ pt₁ {X = X} {Y = 𝕋 {𝓤, 𝓤} X pt₀ X} (totally-separated-reflection.ηᵀ {𝓤} pt₀ {X = X}) (totally-separated-reflection.ηᵀ-is-surjection {𝓤} pt₀ pt₁ X)
+∃-compact-types-are-∃-compact-𝕋 pt₀ pt₁ X x = codomain-of-surjection-is-∃-compact {𝓤, 𝓤} pt₀ pt₀ pt₀ pt₁ pt₁ pt₁ {X = X} {Y = 𝕋 {𝓤, 𝓤} X pt₀ X} (totally-separated-reflection.ηᵀ {𝓤} pt₀ {X = X}) (totally-separated-reflection.ηᵀ-is-surjection {𝓤} pt₀ pt₁ X) x
 
 -- @generated g'
 abbrev pub g' {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (c'' : is-Π-compact {𝓤} (𝕋 {𝓤, 𝓤} X pt₀ X)) → (p' : X → 𝟚) → (α' : (x : X) → ◌＝◌ {0} {X = 𝟚} (p' x) ₁) → (x : X) → ◌＝◌ {0} {X = 𝟚} (extension {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X p' (ηᵀ {𝓤, 𝓤} X pt₀ X x)) ₁
@@ -290,7 +290,7 @@ g' fe₀ fe₁ pt₀ pt₁ pt₂ X c'' p' α' x = ◌∙◌ {0} {X = 𝟚} {x = 
 
 -- @generated g₈
 abbrev pub g₈ {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (c'' : is-Π-compact {𝓤} (𝕋 {𝓤, 𝓤} X pt₀ X)) → (p' : X → 𝟚) → (α' : (x : X) → ◌＝◌ {0} {X = 𝟚} (p' x) ₁) → (x' : 𝕋 {𝓤, 𝓤} X pt₀ X) → ◌＝◌ {0} {X = 𝟚} (extension {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X p' x') ₁
-g₈ fe₀ fe₁ pt₀ pt₁ pt₂ X c'' p' α' = totally-separated-reflection.ηᵀ-induction {𝓤, 0} pt₀ pt₂ pt₁ {X = X} (λ x'. ◌＝◌ {0} {X = 𝟚} (extension {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X p' x') ₁) (λ x. 𝟚-is-set (extension {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X p' x) ₁) (g' {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X c'' p' α')
+g₈ fe₀ fe₁ pt₀ pt₁ pt₂ X c'' p' α' x' = totally-separated-reflection.ηᵀ-induction {𝓤, 0} pt₀ pt₂ pt₁ {X = X} (λ x''. ◌＝◌ {0} {X = 𝟚} (extension {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X p' x'') ₁) (λ x. 𝟚-is-set (extension {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X p' x) ₁) (g' {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X c'' p' α') x'
 
 -- @generated f₂
 abbrev pub f₂ {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (c'' : is-Π-compact {𝓤} (𝕋 {𝓤, 𝓤} X pt₀ X)) → (p' : X → 𝟚) → (x : (x' : 𝕋 {𝓤, 𝓤} X pt₀ X) → ◌＝◌ {0} {X = 𝟚} (extension {𝓤} fe₀ fe₁ pt₀ pt₁ pt₂ X p' x') ₁) → (x' : X) → ◌＝◌ {0} {X = 𝟚} (p' x') ₁
@@ -307,7 +307,7 @@ abbrev pub Π-compact-𝕋-types-are-Π-compact {𝓤} : (fe₀ : FunExt {0, 0})
 
 -- @generated Π-compact-types-are-Π-compact-𝕋
 abbrev pub Π-compact-types-are-Π-compact-𝕋 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-Π-compact {𝓤} X) → is-Π-compact {𝓤} (𝕋 {𝓤, 𝓤} X pt₀ X)
-Π-compact-types-are-Π-compact-𝕋 pt₀ pt₁ pt₂ X = codomain-of-surjection-is-Π-compact {𝓤, 𝓤} pt₀ pt₁ {X = X} {Y = 𝕋 {𝓤, 𝓤} X pt₀ X} (totally-separated-reflection.ηᵀ {𝓤} pt₀ {X = X}) (totally-separated-reflection.ηᵀ-is-surjection {𝓤} pt₀ pt₂ X)
+Π-compact-types-are-Π-compact-𝕋 pt₀ pt₁ pt₂ X x = codomain-of-surjection-is-Π-compact {𝓤, 𝓤} pt₀ pt₁ {X = X} {Y = 𝕋 {𝓤, 𝓤} X pt₀ X} (totally-separated-reflection.ηᵀ {𝓤} pt₀ {X = X}) (totally-separated-reflection.ηᵀ-is-surjection {𝓤} pt₀ pt₂ X) x
 
 -- @generated f₄
 abbrev pub f₄ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (c'' : is-Π-compact {𝓤} X) → (d' : (x : X) → is-Π-compact {𝓥} (Y x)) → (p' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y → 𝟚) → (x : X) → is-decidable {𝓥} ((y' : Y x) → ◌＝◌ {0} {X = 𝟚} (p' record { pr₁ = x ; pr₂ = y' }) ₁)
@@ -700,7 +700,7 @@ tscd₀ fe pt₀ pt₁ X Y ts r' c'' = tscd {𝓤} X ts (retract-is-Π-compact {
 
 -- @generated 𝕋₁
 abbrev pub 𝕋₁ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-𝕋₁ pt = totally-separated-reflection.𝕋 {𝓤} pt
+𝕋₁ pt x = totally-separated-reflection.𝕋 {𝓤} pt x
 
 -- @generated b₂
 abbrev pub b₂ {𝓤 𝓥} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (r' : is-disconnected {𝓥} Y) → (c'' : is-Π-compact {𝓤 ⊔ 𝓥} (X → Y)) → retract◌of◌ {𝓤, 𝓤} (𝕋₁ {𝓤} pt₀ X → 𝟚) (X → 𝟚)
@@ -852,7 +852,7 @@ abbrev pub Π-compact-iff-Κ-has-right-adjoint {𝓤} : (fe : FunExt {𝓤, 0}) 
 
 -- @generated Π-compact-exponential-with-pointed-domain-has-Π-compact-codomain
 abbrev pub Π-compact-exponential-with-pointed-domain-has-Π-compact-codomain {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : X) → (x' : is-Π-compact {𝓤 ⊔ 𝓥} (X → Y)) → is-Π-compact {𝓥} Y
-Π-compact-exponential-with-pointed-domain-has-Π-compact-codomain pt₀ pt₁ {X = X} Y x = retract-is-Π-compact {𝓤 ⊔ 𝓥, 𝓥} pt₀ pt₁ (X → Y) Y record { pr₁ = λ f''. f'' x ; pr₂ = record { pr₁ = λ y' x'. y' ; pr₂ = λ y'. refl {x = y'} } }
+Π-compact-exponential-with-pointed-domain-has-Π-compact-codomain pt₀ pt₁ {X = X} Y x x' = retract-is-Π-compact {𝓤 ⊔ 𝓥, 𝓥} pt₀ pt₁ (X → Y) Y record { pr₁ = λ f''. f'' x ; pr₂ = record { pr₁ = λ y' x''. y' ; pr₂ = λ y'. refl {x = y'} } } x'
 
 -- @generated f₅
 abbrev pub f₅ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (c₀ : is-Π-compact {𝓤} X) → (c₁ : is-Π-compact {𝓥} Y) → (p' : ◌+◌ {𝓤, 𝓥} X Y → 𝟚) → (x : is-decidable {𝓤 ⊔ 𝓥} (◌×'◌ {𝓤, 𝓥} ((x : X) → ◌＝◌ {0} {X = 𝟚} (p' (inl x)) ₁) ((y' : Y) → ◌＝◌ {0} {X = 𝟚} (p' (inr y')) ₁))) → is-decidable {𝓤 ⊔ 𝓥} ((z' : ◌+◌ {𝓤, 𝓥} X Y) → ◌＝◌ {0} {X = 𝟚} (p' z') ₁)
@@ -909,7 +909,7 @@ being-∃-compact∙-and-empty-is-prop fe₀ fe₁ pt₀ pt₁ X = sum-of-contra
 
 -- @generated discrete-power-of-non-trivial-discrete-gives-compact-exponent'
 abbrev pub discrete-power-of-non-trivial-discrete-gives-compact-exponent' {𝓤 𝓥} : (fe : FunExt {𝓤, 0}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : Sigma {𝓥, 𝓥} Y (λ y₀. Sigma {𝓥, 𝓥} Y (◌≠◌ {𝓥} {X = Y} y₀))) → (x' : is-discrete {𝓥} Y) → (x'' : is-discrete {𝓤 ⊔ 𝓥} (X → Y)) → is-Π-compact {𝓤} X
-discrete-power-of-non-trivial-discrete-gives-compact-exponent' fe X Y w' d' = discrete-power-of-disconnected-gives-compact-exponent {𝓤, 𝓥} fe X Y (discrete-types-with-two-different-points-are-disconnected {𝓥} Y w' d')
+discrete-power-of-non-trivial-discrete-gives-compact-exponent' fe X Y w' d' x = discrete-power-of-disconnected-gives-compact-exponent {𝓤, 𝓥} fe X Y (discrete-types-with-two-different-points-are-disconnected {𝓥} Y w' d') x
 
 -- @generated empty-types-are-Π-compact
 abbrev pub empty-types-are-Π-compact {𝓤} : (X : ◌̇ {𝓤}) → (x : is-empty {𝓤} X) → is-Π-compact {𝓤} X
@@ -921,15 +921,15 @@ having-infs-is-prop fe₀ fe₁ fe₂ X = Π-is-prop {𝓤, 𝓤} fe₂ {X = X �
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated image-is-Π-compact
 abbrev pub image-is-Π-compact {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → Y) → (x : is-Π-compact {𝓤} X) → is-Π-compact {𝓤 ⊔ 𝓥} (image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'')
-image-is-Π-compact pt₀ pt₁ pt₂ {X = X} {Y = Y} f'' = codomain-of-surjection-is-Π-compact {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ {X = X} {Y = image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f''} (corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'') (corestrictions-are-surjections {𝓤, 𝓥} pt₀ pt₂ {X = X} {Y = Y} f'')
+image-is-Π-compact pt₀ pt₁ pt₂ {X = X} {Y = Y} f'' x = codomain-of-surjection-is-Π-compact {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ {X = X} {Y = image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f''} (corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'') (corestrictions-are-surjections {𝓤, 𝓥} pt₀ pt₂ {X = X} {Y = Y} f'') x
 
 -- @generated image-is-∃-compact
 abbrev pub image-is-∃-compact {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₁) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → Y) → (x : is-∃-compact {𝓤} pt₀ X) → is-∃-compact {𝓤 ⊔ 𝓥} pt₁ (image {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f'')
-image-is-∃-compact pt₀ pt₁ pt₂ pt₃ pt₄ {X = X} {Y = Y} f'' = codomain-of-surjection-is-∃-compact {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ pt₁ pt₂ pt₃ pt₃ {X = X} {Y = image {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f''} (corestriction {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f'') (corestrictions-are-surjections {𝓤, 𝓥} pt₁ pt₄ {X = X} {Y = Y} f'')
+image-is-∃-compact pt₀ pt₁ pt₂ pt₃ pt₄ {X = X} {Y = Y} f'' x = codomain-of-surjection-is-∃-compact {𝓤, 𝓤 ⊔ 𝓥} pt₀ pt₁ pt₁ pt₂ pt₃ pt₃ {X = X} {Y = image {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f''} (corestriction {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f'') (corestrictions-are-surjections {𝓤, 𝓥} pt₁ pt₄ {X = X} {Y = Y} f'') x
 
 -- @generated inf
 abbrev pub inf {𝓤} : {X : ◌̇ {𝓤}} → (x : is-Π-compact {𝓤} X) → (x' : X → 𝟚) → 𝟚
@@ -1027,7 +1027,7 @@ abbrev pub 𝟚-DeMorgan-dual {𝓤} : {X : ◌̇ {𝓤}} → (x : (X → 𝟚) 
 
 -- @generated 𝟚-overt-is-Π-compact
 abbrev pub 𝟚-overt-is-Π-compact {𝓤} : {X : ◌̇ {𝓤}} → (E' : (X → 𝟚) → 𝟚) → (x : ◌⊣Κ {𝓤} {X = X} E') → Κ⊣ {𝓤} {X = X} (𝟚-DeMorgan-dual {𝓤} {X = X} E')
-𝟚-overt-is-Π-compact {X = X} E' = g₂₃ {𝓤} {X = X} E'
+𝟚-overt-is-Π-compact {X = X} E' x = g₂₃ {𝓤} {X = X} E' x
 
 -- @generated g₂₄
 abbrev pub g₂₄ {𝓤} : (X : ◌̇ {𝓤}) → (x : Sigma {𝓤, 𝓤} ((X → 𝟚) → 𝟚) (◌⊣Κ {𝓤} {X = X})) → Sigma {𝓤, 𝓤} ((X → 𝟚) → 𝟚) (Κ⊣ {𝓤} {X = X})
@@ -1083,7 +1083,7 @@ f₁₇ {X = X} A' φ' = γ₄ {𝓤} {X = X} A' φ'
 
 -- @generated Π-compact-is-𝟚-overt
 abbrev pub Π-compact-is-𝟚-overt {𝓤} : {X : ◌̇ {𝓤}} → (A' : (X → 𝟚) → 𝟚) → (x : Κ⊣ {𝓤} {X = X} A') → ◌⊣Κ {𝓤} {X = X} (𝟚-DeMorgan-dual {𝓤} {X = X} A')
-Π-compact-is-𝟚-overt {X = X} A' = f₁₇ {𝓤} {X = X} A'
+Π-compact-is-𝟚-overt {X = X} A' x = f₁₇ {𝓤} {X = X} A' x
 
 -- @generated f₁₈
 abbrev pub f₁₈ {𝓤} : (X : ◌̇ {𝓤}) → (x : Sigma {𝓤, 𝓤} ((X → 𝟚) → 𝟚) (Κ⊣ {𝓤} {X = X})) → Sigma {𝓤, 𝓤} ((X → 𝟚) → 𝟚) (◌⊣Κ {𝓤} {X = X})
@@ -1111,7 +1111,7 @@ abbrev pub Π-compact-ℕ-gives-WLPO : (fe : FunExt {0, 0}) → (x : is-Π-compa
 
 -- @generated ∥Compact∥-types-are-∃-compact
 abbrev pub ∥Compact∥-types-are-∃-compact {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {1 ⊔ 𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {1 ⊔ 𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 0} pt₁) → (X : ◌̇ {𝓤}) → (x : (pt₀).∥◌∥ (is-Compact {𝓤, 0} X)) → is-∃-compact {𝓤} pt₁ X
-∥Compact∥-types-are-∃-compact fe₀ fe₁ pt₀ pt₁ pt₂ pt₃ X = (pt₂).∥∥-rec (is-Compact {𝓤, 0} X) (is-∃-compact {𝓤} pt₁ X) (∃-compactness-is-prop {𝓤} fe₀ fe₁ pt₁ X) (λ x. compact-types-are-∃-compact {𝓤} pt₁ pt₃ X (Compact-types-are-compact {𝓤} X x))
+∥Compact∥-types-are-∃-compact fe₀ fe₁ pt₀ pt₁ pt₂ pt₃ X x = (pt₂).∥∥-rec (is-Compact {𝓤, 0} X) (is-∃-compact {𝓤} pt₁ X) (∃-compactness-is-prop {𝓤} fe₀ fe₁ pt₁ X) (λ x'. compact-types-are-∃-compact {𝓤} pt₁ pt₃ X (Compact-types-are-compact {𝓤} X x')) x
 
 -- @generated g₂₂
 abbrev pub g₂₂ {𝓤} : (fe : FunExt {𝓤, 0}) → {X : ◌̇ {𝓤}} → (φ' : (X → 𝟚) → 𝟚) → (p' : X → 𝟚) → ◌＝◌ {0} {X = 𝟚} (φ' (λ x. complement (complement (p' x)))) (φ' p')

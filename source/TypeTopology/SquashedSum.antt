@@ -375,7 +375,7 @@ abbrev pub ι𝟙-over : (n : ℕ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {
 
 -- @generated ι𝟙-over-extension
 abbrev pub ι𝟙-over-extension {𝓤} : (fe : FunExt {0, 𝓤}) → (X' : ℕ → ◌̇ {𝓤}) → (u : ℕ∞) → ◌≃◌ {𝓤, 𝓤} (◌/◌ {0, 0, 𝓤} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Y = ℕ∞} (◌/◌ {0, 0, 𝓤} {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} X' over) ι𝟙 u) (◌/◌ {0, 0, 𝓤} {X = ℕ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} X' (Canonical-Map-ℕ-ℕ∞).ι u)
-ι𝟙-over-extension fe X' = iterated-extension {0, 0, 0, 𝓤} fe fe {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Z = ℕ∞} X' inl ι𝟙
+ι𝟙-over-extension fe X' u = iterated-extension {0, 0, 0, 𝓤} fe fe {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Z = ℕ∞} X' inl ι𝟙 u
 
 -- @generated ℕ+𝟙-retract-of-Σ₁-𝟙
 abbrev pub ℕ+𝟙-retract-of-Σ₁-𝟙 : retract◌of◌ {0, 0} (◌+◌ {0, 0} ℕ (𝟙 {0})) (Σ₁ {0} (λ x. 𝟙 {0}))

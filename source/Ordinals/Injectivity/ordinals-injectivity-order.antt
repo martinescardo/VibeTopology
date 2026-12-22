@@ -25,11 +25,11 @@ fe ua₀ ua₁ = Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁
 
 -- @generated ◌↗◌
 abbrev pub ◌↗◌ {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (x : I → Ordinal {𝓦}) → (x' : ◌↪◌ {𝓤, 𝓥} I J) → (x'' : J) → Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌↗◌ ua₀ ua₁ = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (fe {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁)
+◌↗◌ ua₀ ua₁ {I = I} {J = J''} x x' x'' = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (fe {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = I} {J = J''} x x' x''
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated f-split
 abbrev pub f-split {𝓤} : (ua : Univalence {𝓤}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓤}} → (e : I → J) → (e_is_embedding : is-embedding {𝓤, 𝓤} {X = I} {Y = J} e) → (α : I → Ordinal {𝓤}) → (β : I → Ordinal {𝓤}) → (ℓ : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α i) (β i)) → (j : J) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌↗◌ {𝓤, 𝓤, 𝓤} ua ua {I = I} {J = J} α record { pr₁ = e ; pr₂ = e_is_embedding } j)) → (pr₁ : I) → (pr₂ : ◌＝◌ {𝓤} {X = J} (e pr₁) j) → ordinals-injectivity.a {𝓤, 𝓤, 𝓤} {I = I} {J = J} β e e_is_embedding pr₁

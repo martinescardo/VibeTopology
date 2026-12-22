@@ -246,11 +246,11 @@ is-impredicative = Impredicativity {𝓤, 𝓤}
 
 -- @generated PR-gives-impredicativity⁺
 abbrev pub PR-gives-impredicativity⁺ {𝓤} : (pe₀ : global-propext {𝓤}) → (pe₁ : global-propext {𝓤 + 1}) → (fe₀ : global-dfunext {𝓤, 𝓤}) → (fe₁ : global-dfunext {𝓤 + 1, 𝓤 + 1}) → (x : propositional-resizing {𝓤 + 1, 𝓤}) → is-impredicative {𝓤 + 1}
-PR-gives-impredicativity⁺ pe₀ pe₁ fe₀ fe₁ = PR-gives-Impredicativity⁺ {𝓤, 𝓤 + 1} pe₀ pe₁ fe₀ fe₁ (λ P' i'. upper-resizing {𝓤, 𝓤 + 1} P')
+PR-gives-impredicativity⁺ pe₀ pe₁ fe₀ fe₁ x = PR-gives-Impredicativity⁺ {𝓤, 𝓤 + 1} pe₀ pe₁ fe₀ fe₁ (λ P' i'. upper-resizing {𝓤, 𝓤 + 1} P') x
 
 -- @generated PR-gives-impredicativity₁
 abbrev pub PR-gives-impredicativity₁ {𝓤} : (pe₀ : global-propext {0}) → (pe₁ : global-propext {𝓤}) → (fe₀ : global-dfunext {0, 0}) → (fe₁ : global-dfunext {𝓤, 𝓤}) → (x : propositional-resizing {𝓤, 0}) → Impredicativity {𝓤, 1}
-PR-gives-impredicativity₁ pe₀ pe₁ fe₀ fe₁ = PR-gives-Impredicativity⁺ {0, 𝓤} pe₀ pe₁ fe₀ fe₁ (λ P' i'. upper-resizing {0, 𝓤} P')
+PR-gives-impredicativity₁ pe₀ pe₁ fe₀ fe₁ x = PR-gives-Impredicativity⁺ {0, 𝓤} pe₀ pe₁ fe₀ fe₁ (λ P' i'. upper-resizing {0, 𝓤} P') x
 
 -- @generated has-size-is-subsingleton
 abbrev pub has-size-is-subsingleton {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → is-subsingleton {𝓤 ⊔ (𝓥 + 1)} (◌has-size◌ {𝓤, 𝓥} X)
@@ -262,7 +262,7 @@ PR-is-subsingleton ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ = Π-is-subsingleton {�
 
 -- @generated all-propositions-are-small-gives-impredicativity₁
 abbrev pub all-propositions-are-small-gives-impredicativity₁ {𝓤} : (-₀ : global-propext {0}) → (-₁ : global-propext {𝓤}) → (-₀' : global-dfunext {0, 0}) → (-₁' : global-dfunext {𝓤, 𝓤}) → (x : all-propositions-are-small {𝓤}) → ◌has-size◌ {𝓤 + 1, 1} (Ω {𝓤})
-all-propositions-are-small-gives-impredicativity₁ -₀ -₁ -₀' -₁' = PR-gives-impredicativity₁ {𝓤} -₀ -₁ -₀' -₁'
+all-propositions-are-small-gives-impredicativity₁ -₀ -₁ -₀' -₁' x = PR-gives-impredicativity₁ {𝓤} -₀ -₁ -₀' -₁' x
 
 -- @generated all-propositions-are-small-means-PR₀
 abbrev pub all-propositions-are-small-means-PR₀ {𝓤} : ◌＝◌ {𝓤 + 2} {X = Type (𝓤 + 1)} (all-propositions-are-small {𝓤}) (propositional-resizing {𝓤, 0})

@@ -683,7 +683,7 @@ fiber-of-composite {X = X} {Y = Y} {Z = Z} f' g' z = qinveq {𝓤 ⊔ 𝓦, (�
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} Y = PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} Y
 
 -- @generated ∃-cong
 abbrev pub ∃-cong {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓥} pt₁) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (Y' : X → ◌̇ {𝓦}) → (x : (x : X) → ◌≃◌ {𝓥, 𝓦} (Y x) (Y' x)) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (∃ {𝓤, 𝓥} pt₀ {X = X} Y) (∃ {𝓤, 𝓦} pt₁ {X = X} Y')
@@ -1054,11 +1054,11 @@ one-𝟘-only = qinveq {𝓤, 𝓥} {X = 𝟘 {𝓤}} {Y = 𝟘 {𝓥}} (𝟘-el
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated g₂₃
 abbrev pub g₂₃ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₀) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (A : (x : X) → Y x → ◌̇ {𝓦}) → (x : Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x. Sigma {𝓥, 𝓦} (Y x) (A x))) → Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x'. Exists {𝓥, 𝓦} pt₁ (Y x') (A x'))
-g₂₃ pt₀ pt₁ pt₂ X Y A = PropositionalTruncation.∥∥-functor {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₀ pt₀ pt₂ {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x. Sigma {𝓥, 𝓦} (Y x) (A x))} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x. Exists {𝓥, 𝓦} pt₁ (Y x) (A x))} (λ patternInTele0. record { pr₁ = (patternInTele0).pr₁ ; pr₂ = (pt₁).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y (patternInTele0).pr₁} (A (patternInTele0).pr₁)) (patternInTele0).pr₂ })
+g₂₃ pt₀ pt₁ pt₂ X Y A x = PropositionalTruncation.∥∥-functor {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₀ pt₀ pt₂ {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x'. Sigma {𝓥, 𝓦} (Y x') (A x'))} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x'. Exists {𝓥, 𝓦} pt₁ (Y x') (A x'))} (λ patternInTele0. record { pr₁ = (patternInTele0).pr₁ ; pr₂ = (pt₁).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = Y (patternInTele0).pr₁} (A (patternInTele0).pr₁)) (patternInTele0).pr₂ }) x
 
 -- @generated ϕ₄
 abbrev pub ϕ₄ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₁) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (A : (x : X) → Y x → ◌̇ {𝓦}) → (x : Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x. Exists {𝓥, 𝓦} pt₁ (Y x) (A x))) → Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x'. Sigma {𝓥, 𝓦} (Y x') (A x'))
@@ -1066,7 +1066,7 @@ abbrev pub ϕ₄ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ 
 
 -- @generated f₂₂
 abbrev pub f₂₂ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₁) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (A : (x : X) → Y x → ◌̇ {𝓦}) → (x : Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x. Exists {𝓥, 𝓦} pt₁ (Y x) (A x))) → Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x'. Sigma {𝓥, 𝓦} (Y x') (A x'))
-f₂₂ pt₀ pt₁ pt₂ pt₃ X Y A = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x. Exists {𝓥, 𝓦} pt₁ (Y x) (A x))) (Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x. Sigma {𝓥, 𝓦} (Y x) (A x))) ((pt₀).∥∥-is-prop (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x. Sigma {𝓥, 𝓦} (Y x) (A x)))) (ϕ₄ {𝓤, 𝓥, 𝓦} pt₀ pt₁ pt₃ X Y A)
+f₂₂ pt₀ pt₁ pt₂ pt₃ X Y A x = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x'. Exists {𝓥, 𝓦} pt₁ (Y x') (A x'))) (Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x'. Sigma {𝓥, 𝓦} (Y x') (A x'))) ((pt₀).∥∥-is-prop (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x'. Sigma {𝓥, 𝓦} (Y x') (A x')))) (ϕ₄ {𝓤, 𝓥, 𝓦} pt₀ pt₁ pt₃ X Y A) x
 
 -- @generated outer-∃-inner-Σ
 abbrev pub outer-∃-inner-Σ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₂ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} pt₁) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → (A : (x : X) → Y x → ◌̇ {𝓦}) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x. Exists {𝓥, 𝓦} pt₁ (Y x) (A x))) (Exists {𝓤, 𝓥 ⊔ 𝓦} pt₀ X (λ x. Sigma {𝓥, 𝓦} (Y x) (A x)))

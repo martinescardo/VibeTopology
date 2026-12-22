@@ -78,7 +78,7 @@ VI pt fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s' ν x u x16 = VI-split {𝓤} pt f
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated VII
 abbrev pub VII {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (δ'' : is-discrete {𝓤} X) → (n'' : ℕ) → (𝕗 : UF⋅ImageAndSurjection.◌↠◌ {0, 𝓤} pt₀ (Fin n'') X) → (X'' : ◌̇ {𝓤}) → (δ''' : is-discrete {𝓤} X'') → (n''' : ℕ) → (f'' : Fin (succ n''') → X'') → (s' : UF⋅ImageAndSurjection.is-surjection {0, 𝓤} pt₀ {X = Fin (succ n''')} {Y = X''} f'') → (ν : ¬◌ {𝓤} (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = Fin n'''} (A {𝓤} pt₀ fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s'))) → (x : X'') → (u : ◌≠◌ {𝓤} {X = X''} x (f'' (inr record {  }))) → Exists {0, 𝓤} pt₀ (Fin n''') (λ i. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X''} (λ x'. ◌≠◌ {𝓤} {X = X''} x' (f'' (inr record {  })))} (g' {𝓤} pt₀ fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s' ν i) record { pr₁ = x ; pr₂ = u })
@@ -86,7 +86,7 @@ VII pt₀ pt₁ fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s' ν x u = PropositionalT
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated IV
 abbrev pub IV {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (δ'' : is-discrete {𝓤} X) → (n'' : ℕ) → (𝕗 : UF⋅ImageAndSurjection.◌↠◌ {0, 𝓤} pt₀ (Fin n'') X) → (X'' : ◌̇ {𝓤}) → (δ''' : is-discrete {𝓤} X'') → (n''' : ℕ) → (f'' : Fin (succ n''') → X'') → (s' : UF⋅ImageAndSurjection.is-surjection {0, 𝓤} pt₀ {X = Fin (succ n''')} {Y = X''} f'') → (ν : ¬◌ {𝓤} (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = Fin n'''} (A {𝓤} pt₀ fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s'))) → is-surjection {0, 𝓤} pt₀ {X = Fin n'''} {Y = X' {𝓤} pt₀ fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s' ν} (g' {𝓤} pt₀ fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s' ν)
@@ -132,7 +132,7 @@ I pt₀ pt₁ pt₂ fe X δ'' n'' 𝕗 X'' δ''' n''' f'' s' rec1 rec2 (inr ν) 
 
 -- @generated ◌↠◌
 abbrev pub ◌↠◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌↠◌ pt = UF⋅ImageAndSurjection.◌↠◌ {𝓤, 𝓥} pt
+◌↠◌ pt x x' = UF⋅ImageAndSurjection.◌↠◌ {𝓤, 𝓥} pt x x'
 
 -- @generated γ₂
 abbrev pub γ₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (δ'' : is-discrete {𝓤} X) → (n'' : ℕ) → (𝕗 : UF⋅ImageAndSurjection.◌↠◌ {0, 𝓤} pt₀ (Fin n'') X) → (X'' : ◌̇ {𝓤}) → (x : is-discrete {𝓤} X'') → (n''' : ℕ) → (x' : ◌↠◌ {0, 𝓤} pt₀ (Fin n''') X'') → finite-linear-order {𝓤} X''
@@ -149,7 +149,7 @@ is-Kuratowski-finite pt X = PropositionalTruncation.Exists {0, 𝓤} pt ℕ (λ 
 
 -- @generated is-finite
 abbrev pub is-finite {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-finite pt = finiteness.is-finite {𝓤} pt
+is-finite pt x = finiteness.is-finite {𝓤} pt x
 
 -- @generated Kuratowski-finite-discrete-types-are-finite
 abbrev pub Kuratowski-finite-discrete-types-are-finite {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x' : is-discrete {𝓤} X) → (x'' : is-Kuratowski-finite {𝓤} pt₀ X) → is-finite {𝓤} pt₀ X
@@ -189,11 +189,11 @@ is-subfinite pt X = PropositionalTruncation.Exists {0, 𝓤} pt ℕ (λ n''. ◌
 
 -- @generated γ₁₀
 abbrev pub γ₁₀ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (k : is-Kuratowski-finite {𝓤} pt₀ X) → (x : is-subfinite {𝓤} pt₀ X) → is-finite {𝓤} pt₀ X
-γ₁₀ pt₀ pt₁ pt₂ fe X k = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ n''. ◌↪◌ {𝓤, 0} X (Fin n''))) (is-finite {𝓤} pt₀ X) (finiteness.being-finite-is-prop {𝓤} pt₀ pt₁ X) (δ₂ {𝓤} pt₀ pt₁ pt₂ fe X k)
+γ₁₀ pt₀ pt₁ pt₂ fe X k x = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ n''. ◌↪◌ {𝓤, 0} X (Fin n''))) (is-finite {𝓤} pt₀ X) (finiteness.being-finite-is-prop {𝓤} pt₀ pt₁ X) (δ₂ {𝓤} pt₀ pt₁ pt₂ fe X k) x
 
 -- @generated Kuratowski-subfinite-types-are-finite
 abbrev pub Kuratowski-subfinite-types-are-finite {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : funext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x' : is-Kuratowski-finite {𝓤} pt₀ X) → (x'' : is-subfinite {𝓤} pt₀ X) → is-finite {𝓤} pt₀ X
-Kuratowski-subfinite-types-are-finite pt₀ pt₁ pt₂ fe X k = γ₁₀ {𝓤} pt₀ pt₁ pt₂ fe X k
+Kuratowski-subfinite-types-are-finite pt₀ pt₁ pt₂ fe X k x = γ₁₀ {𝓤} pt₀ pt₁ pt₂ fe X k x
 
 -- @generated doubleton
 abbrev pub doubleton {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : X) → ◌̇ {𝓤}
@@ -395,7 +395,7 @@ abbrev pub 𝕘 {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (p
 
 -- @generated V'
 abbrev pub V' {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 0} pt₁) → (ψ' : (X : ◌̇ {𝓤}) → is-finite {𝓤} pt₁ X → finite-linear-order {𝓤} X) → (X : ◌̇ {0}) → (s' : (pt₀).∥◌∥ (◌≃◌ {0, 0} X 𝟚)) → (x : (pt₁).∥◌∥ (◌≃◌ {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s')))) → (x' : (pt₁).∥◌∥ (◌≃◌ {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (succ (succ zero))))) → ◌＝◌ {0} {X = ℕ} (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero))
-V' pt₀ pt₁ pt₂ pt₃ ψ' X s' = PropositionalTruncation.∥∥-rec₂ {0, 𝓤, 𝓤} pt₁ pt₃ pt₁ pt₃ {X = ◌≃◌ {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s'))} {Y = ◌≃◌ {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (succ (succ zero)))} {P = ◌＝◌ {0} {X = ℕ} (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero))} (ℕ-is-set (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero))) (λ 𝕗 𝕘'. Fin-lc (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero)) (◌●◌ {0, 𝓤, 0} (Fin (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s')) (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (succ (succ zero))) (≃-sym {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s')) 𝕗) 𝕘'))
+V' pt₀ pt₁ pt₂ pt₃ ψ' X s' x x' = PropositionalTruncation.∥∥-rec₂ {0, 𝓤, 𝓤} pt₁ pt₃ pt₁ pt₃ {X = ◌≃◌ {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s'))} {Y = ◌≃◌ {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (succ (succ zero)))} {P = ◌＝◌ {0} {X = ℕ} (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero))} (ℕ-is-set (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero))) (λ 𝕗 𝕘'. Fin-lc (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero)) (◌●◌ {0, 𝓤, 0} (Fin (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s')) (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (succ (succ zero))) (≃-sym {𝓤, 0} (X'₁ {𝓤} pt₀ pt₁ ψ' X s') (Fin (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s')) 𝕗) 𝕘')) x x'
 
 -- @generated VI₁
 abbrev pub VI₁ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 0} pt₁) → (ψ' : (X : ◌̇ {𝓤}) → is-finite {𝓤} pt₁ X → finite-linear-order {𝓤} X) → (X : ◌̇ {0}) → (s' : (pt₀).∥◌∥ (◌≃◌ {0, 0} X 𝟚)) → ◌＝◌ {0} {X = ℕ} (n₁ {𝓤} pt₀ pt₁ pt₂ ψ' X s') (succ (succ zero))
@@ -535,7 +535,7 @@ select-equiv-with-𝟚-lemma₁ fe₀ fe₁ fe₂ {X = X} x₀ r r' = V'₁ {�
 
 -- @generated α₇
 abbrev pub α₇ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (fe₂ : FunExt {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (s' : (pt₀).∥◌∥ (◌≃◌ {𝓤, 0} X 𝟚)) → (x₀ : X) → (x : (pt₀).∥◌∥ (◌≃◌ {𝓤, 0} X 𝟚)) → Sigma {𝓤, 𝓤} X (λ x₁'. is-equiv {0, 𝓤} {X = 𝟚} {Y = X} (𝟚-cases {𝓤} {A = X} x₀ x₁'))
-α₇ pt₀ pt₁ fe₀ fe₁ fe₂ {X = X} s' x₀ = (pt₁).∥∥-rec (◌≃◌ {𝓤, 0} X 𝟚) (Sigma {𝓤, 𝓤} X (λ x₁'. is-equiv {0, 𝓤} {X = 𝟚} {Y = X} (𝟚-cases {𝓤} {A = X} x₀ x₁'))) (select-equiv-with-𝟚-lemma₁ {𝓤} fe₀ fe₁ fe₂ {X = X} x₀) (λ 𝕙. select-equiv-with-𝟚-lemma₂ {𝓤} {X = X} 𝕙 x₀)
+α₇ pt₀ pt₁ fe₀ fe₁ fe₂ {X = X} s' x₀ x = (pt₁).∥∥-rec (◌≃◌ {𝓤, 0} X 𝟚) (Sigma {𝓤, 𝓤} X (λ x₁'. is-equiv {0, 𝓤} {X = 𝟚} {Y = X} (𝟚-cases {𝓤} {A = X} x₀ x₁'))) (select-equiv-with-𝟚-lemma₁ {𝓤} fe₀ fe₁ fe₂ {X = X} x₀) (λ 𝕙. select-equiv-with-𝟚-lemma₂ {𝓤} {X = X} 𝕙 x₀) x
 
 -- @generated β₃
 abbrev pub β₃ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (fe₂ : FunExt {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (s' : (pt₀).∥◌∥ (◌≃◌ {𝓤, 0} X 𝟚)) → (x₀ : X) → Sigma {𝓤, 𝓤} X (λ x₁'. is-equiv {0, 𝓤} {X = 𝟚} {Y = X} (𝟚-cases {𝓤} {A = X} x₀ x₁'))

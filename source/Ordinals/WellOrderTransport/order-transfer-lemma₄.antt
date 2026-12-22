@@ -12,7 +12,7 @@ from VibeTopology.UF.Equiv use inverses-are-sections, ≃-sym, ⌜◌⌝, ⌜◌
 
 -- @generated ◌<'◌
 abbrev pub ◌<'◌ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓤}) → (-≺- : Y → Y → ◌̇ {𝓤}) → (𝕗 : ◌≃◌ {𝓤, 𝓤} X Y) → (𝕘 : (x : X) → (y : X) → ◌≃◌ {𝓤, 𝓤} (-<- x y) (-≺- (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 x) (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 y))) → (wo : is-well-order {𝓤, 𝓤} {X = Y} -≺-) → (x : X) → (x' : X) → ◌̇ {𝓤}
-◌<'◌ X Y -<- -≺- 𝕗 𝕘 wo = order-transfer-lemma₁.order {𝓤, 𝓤} Y X (≃-sym {𝓤, 𝓤} X Y 𝕗) -≺-
+◌<'◌ X Y -<- -≺- 𝕗 𝕘 wo x x' = order-transfer-lemma₁.order {𝓤, 𝓤} Y X (≃-sym {𝓤, 𝓤} X Y 𝕗) -≺- x x'
 
 -- @generated I₁
 abbrev pub I₁ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓤}) → (-≺- : Y → Y → ◌̇ {𝓤}) → (𝕗 : ◌≃◌ {𝓤, 𝓤} X Y) → (𝕘 : (x : X) → (y : X) → ◌≃◌ {𝓤, 𝓤} (-<- x y) (-≺- (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 x) (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 y))) → (wo : is-well-order {𝓤, 𝓤} {X = Y} -≺-) → is-well-order {𝓤, 𝓤} {X = X} (◌<'◌ {𝓤} X Y -<- -≺- 𝕗 𝕘 wo)
@@ -32,7 +32,7 @@ well-order← X Y -<- -≺- 𝕗 𝕘 wo = III₁ {𝓤} X Y -<- -≺- 𝕗 𝕘
 
 -- @generated ◌≺'◌
 abbrev pub ◌≺'◌ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓤}) → (-≺- : Y → Y → ◌̇ {𝓤}) → (𝕗 : ◌≃◌ {𝓤, 𝓤} X Y) → (𝕘 : (x : X) → (y : X) → ◌≃◌ {𝓤, 𝓤} (-<- x y) (-≺- (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 x) (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 y))) → (wo : is-well-order {𝓤, 𝓤} {X = X} -<-) → (x : Y) → (x' : Y) → ◌̇ {𝓤}
-◌≺'◌ X Y -<- -≺- 𝕗 𝕘 wo = order-transfer-lemma₁.order {𝓤, 𝓤} X Y 𝕗 -<-
+◌≺'◌ X Y -<- -≺- 𝕗 𝕘 wo x x' = order-transfer-lemma₁.order {𝓤, 𝓤} X Y 𝕗 -<- x x'
 
 -- @generated I
 abbrev pub I {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓤}) → (-≺- : Y → Y → ◌̇ {𝓤}) → (𝕗 : ◌≃◌ {𝓤, 𝓤} X Y) → (𝕘 : (x : X) → (y : X) → ◌≃◌ {𝓤, 𝓤} (-<- x y) (-≺- (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 x) (⌜◌⌝ {𝓤, 𝓤} {X = X} {Y = Y} 𝕗 y))) → (wo : is-well-order {𝓤, 𝓤} {X = X} -<-) → is-well-order {𝓤, 𝓤} {X = Y} (◌≺'◌ {𝓤} X Y -<- -≺- 𝕗 𝕘 wo)

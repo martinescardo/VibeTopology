@@ -60,7 +60,7 @@ abbrev pub ¬inf {𝓤} : (I : ◌̇ {𝓤}) → (nn : ¬¬◌ {𝓤} I) → ¬�
 
 -- @generated ◌≺◌
 abbrev pub ◌≺◌ {𝓤} : (I : ◌̇ {𝓤}) → (x : inf-construction.⟨inf⟩ {𝓤} {I = I} (λ x. 𝟘ₒ {𝓤})) → (x' : inf-construction.⟨inf⟩ {𝓤} {I = I} (λ x'. 𝟘ₒ {𝓤})) → ◌̇ {𝓤}
-◌≺◌ I = inf-construction.◌≺◌ {𝓤} {I = I} (λ x. 𝟘ₒ {𝓤})
+◌≺◌ I x x' = inf-construction.◌≺◌ {𝓤} {I = I} (λ x''. 𝟘ₒ {𝓤}) x x'
 
 -- @generated tr
 abbrev pub tr {𝓤} : (I : ◌̇ {𝓤}) → (nn : ¬¬◌ {𝓤} I) → is-transitive {𝓤, 𝓤} {X = inf-construction.⟨inf⟩ {𝓤} {I = I} (λ x. 𝟘ₒ {𝓤})} (◌≺◌ {𝓤} I)
@@ -88,7 +88,7 @@ inf-Ordinal-Gives-Inhabited-gives-LEM ua pt₀ pt₁ b = DNE-gives-EM {𝓤} (Un
 
 -- @generated inf-is-lower-bound
 abbrev pub inf-is-lower-bound {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (δ : (pt₀).∥◌∥ I) → (F : I → Ordinal {𝓤}) → (i : I) → ◌⊴◌ {𝓤, 𝓤} (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δ F) (F i)
-inf-is-lower-bound ua₀ ua₁ pt₀ pt₁ {I = I} δ F = inf-construction.inf-is-lower-bound {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} F δ
+inf-is-lower-bound ua₀ ua₁ pt₀ pt₁ {I = I} δ F i = inf-construction.inf-is-lower-bound {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} F δ i
 
 -- @generated inner
 abbrev pub inner {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (J'' : I → ◌̇ {𝓤}) → (δᴵ : (pt₀).∥◌∥ I) → (ε : (i : I) → (pt₀).∥◌∥ (J'' i)) → (F : Sigma {𝓤, 𝓤} I J'' → Ordinal {𝓤}) → (x : I) → Ordinal {𝓤}
@@ -100,7 +100,7 @@ abbrev pub δᴶ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) �
 
 -- @generated inf-is-greatest-lower-bound
 abbrev pub inf-is-greatest-lower-bound {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (δ : (pt₀).∥◌∥ I) → (F : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : (i : I) → ◌⊴◌ {𝓤, 𝓤} β (F i)) → ◌⊴◌ {𝓤, 𝓤} β (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δ F)
-inf-is-greatest-lower-bound ua₀ ua₁ pt₀ pt₁ {I = I} δ F = inf-construction.inf-is-greatest-lower-bound {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} F δ
+inf-is-greatest-lower-bound ua₀ ua₁ pt₀ pt₁ {I = I} δ F β x = inf-construction.inf-is-greatest-lower-bound {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} F δ β x
 
 -- @generated above
 abbrev pub above {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (J'' : I → ◌̇ {𝓤}) → (δᴵ : (pt₀).∥◌∥ I) → (ε : (i : I) → (pt₀).∥◌∥ (J'' i)) → (F : Sigma {𝓤, 𝓤} I J'' → Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δᴵ (inner {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} J'' δᴵ ε F)) (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = Sigma {𝓤, 𝓤} I J''} (δᴶ {𝓤} pt₀ pt₁ {I = I} J'' δᴵ ε F) F)
@@ -120,7 +120,7 @@ inf-monotone ua₀ ua₁ pt₀ pt₁ {I = I} δ F G l = inf-is-greatest-lower-bo
 
 -- @generated ∥∥-functor
 abbrev pub ∥∥-functor {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : (pt₀).∥◌∥ X) → (pt₁).∥◌∥ Y
-∥∥-functor pt₀ pt₁ pt₂ = PropositionalTruncation.∥∥-functor {𝓤, 𝓥} pt₀ pt₁ pt₂
+∥∥-functor pt₀ pt₁ pt₂ {X = X} {Y = Y} x x' = PropositionalTruncation.∥∥-functor {𝓤, 𝓥} pt₀ pt₁ pt₂ {X = X} {Y = Y} x x'
 
 -- @generated inf-reindex
 abbrev pub inf-reindex {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓤}} → (ε : (pt₀).∥◌∥ J) → (ρ : J → I) → (F : I → Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} (∥∥-functor {𝓤, 𝓤} pt₀ pt₀ pt₁ {X = J} {Y = I} ρ ε) F) (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = J} ε (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = J} {Y = I} {Z = λ x. Ordinal {𝓤}} F ρ))
@@ -128,7 +128,7 @@ inf-reindex ua₀ ua₁ pt₀ pt₁ {I = I} {J = J''} ε ρ F = let r = Proposit
 
 -- @generated -'◌-◌-⟨◌⟩
 abbrev pub -'◌-◌-⟨◌⟩ {𝓤 𝓥} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (x : Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} α β) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β
--'◌-◌-⟨◌⟩ = Ordinals⋅OrdinalOfOrdinals.-'◌-◌-⟨◌⟩
+-'◌-◌-⟨◌⟩ α β x x' = Ordinals⋅OrdinalOfOrdinals.-'◌-◌-⟨◌⟩ {𝓤, 𝓥} α β x x'
 
 -- @generated inf-↓
 abbrev pub inf-↓ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (δ : (pt₀).∥◌∥ I) → (F : I → Ordinal {𝓤}) → (i : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δ F)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δ F) x) (◌↓◌ {𝓤} (F i) (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (inf {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δ F) (F i) (inf-is-lower-bound {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δ F i) x))
@@ -148,9 +148,9 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 

@@ -121,11 +121,11 @@ f pt fe X r = tight-types-are-¬¬-separated {𝓤, 𝓤} pt {X = X} (r).pr₁ (
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated tight-separated'
 abbrev pub tight-separated' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (x : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (x' : Exists {𝓤 + 1, 𝓤} pt₁ (X → X → ◌̇ {𝓤}) (λ -♯-. ◌×'◌ {𝓤, 𝓤} (is-apartness {𝓤, 𝓤} pt₀ {X = X} -♯-) (is-tight {𝓤, 𝓤} {X = X} -♯-))) → is-¬¬-separated {𝓤} X
-tight-separated' pt₀ pt₁ pt₂ fe X = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = X → X → ◌̇ {𝓤}} (λ -♯-. ◌×'◌ {𝓤, 𝓤} (is-apartness {𝓤, 𝓤} pt₀ {X = X} -♯-) (is-tight {𝓤, 𝓤} {X = X} -♯-))) (is-¬¬-separated {𝓤} X) (being-¬¬-separated-is-prop {𝓤} fe X) (f {𝓤} pt₀ fe X)
+tight-separated' pt₀ pt₁ pt₂ fe X x = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = X → X → ◌̇ {𝓤}} (λ -♯-. ◌×'◌ {𝓤, 𝓤} (is-apartness {𝓤, 𝓤} pt₀ {X = X} -♯-) (is-tight {𝓤, 𝓤} {X = X} -♯-))) (is-¬¬-separated {𝓤} X) (being-¬¬-separated-is-prop {𝓤} fe X) (f {𝓤} pt₀ fe X) x
 
 -- @generated tight-types-are-sets
 abbrev pub tight-types-are-sets {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (-♯- : X → X → ◌̇ {𝓥}) → (x : funext {𝓤, 0}) → (x' : is-apartness {𝓤, 𝓥} pt {X = X} -♯-) → (x'' : is-tight {𝓤, 𝓥} {X = X} -♯-) → is-set {𝓤} X
@@ -137,5 +137,5 @@ f₁ pt fe X r = λ x y. tight-types-are-sets {𝓤, 𝓤} pt {X = X} (r).pr₁ 
 
 -- @generated tight-types-are-sets''
 abbrev pub tight-types-are-sets'' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (x : funext {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (x' : Exists {𝓤 + 1, 𝓤} pt₁ (X → X → ◌̇ {𝓤}) (λ -♯-. ◌×'◌ {𝓤, 𝓤} (is-apartness {𝓤, 𝓤} pt₀ {X = X} -♯-) (is-tight {𝓤, 𝓤} {X = X} -♯-))) → is-set {𝓤} X
-tight-types-are-sets'' pt₀ pt₁ pt₂ fe X = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = X → X → ◌̇ {𝓤}} (λ -♯-. ◌×'◌ {𝓤, 𝓤} (is-apartness {𝓤, 𝓤} pt₀ {X = X} -♯-) (is-tight {𝓤, 𝓤} {X = X} -♯-))) (is-set {𝓤} X) (being-set-is-prop {𝓤} fe X) (f₁ {𝓤} pt₀ fe X)
+tight-types-are-sets'' pt₀ pt₁ pt₂ fe X x = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = X → X → ◌̇ {𝓤}} (λ -♯-. ◌×'◌ {𝓤, 𝓤} (is-apartness {𝓤, 𝓤} pt₀ {X = X} -♯-) (is-tight {𝓤, 𝓤} {X = X} -♯-))) (is-set {𝓤} X) (being-set-is-prop {𝓤} fe X) (f₁ {𝓤} pt₀ fe X) x
 

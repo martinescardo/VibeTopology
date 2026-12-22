@@ -15,19 +15,19 @@ ctr {A = A} {B = B} {a = a} {b = b} [a]' [b] = Dep-Id-Sys.ctr {𝓤, 𝓥, 𝓦,
 
 -- @generated fam
 abbrev pub fam {𝓤 𝓥 𝓦 𝓦'} : {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥}} → {a : A} → {b : B a} → ([a]' : Id-Sys₀ {𝓤, 𝓦} A a) → ([b] : Dep-Id-Sys₀ {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) → (x : A) → (q : [a].fam {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b x) → (y : B x) → ◌̇ {𝓦'}
-fam {A = A} {B = B} {a = a} {b = b} [a]' [b] = ([b]).fam
+fam {A = A} {B = B} {a = a} {b = b} [a]' [b] x q y = ([b]).fam x q y
 
 -- @generated from-＝
 abbrev pub from-＝ {𝓤 𝓥 𝓦 𝓦'} : {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥}} → {a : A} → {b : B a} → ([a]' : Id-Sys₀ {𝓤, 𝓦} A a) → ([b] : Dep-Id-Sys₀ {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) → (x : B a) → (x' : ◌＝◌ {𝓥} {X = B a} b x) → ([b]).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) x
-from-＝ {A = A} {B = B} {a = a} {b = b} [a]' [b] = Dep-Id-Sys.from-＝ {𝓤, 𝓥, 𝓦, 𝓦'} {A = A} {B = B} {a = a} [a]' {b = b} [b]
+from-＝ {A = A} {B = B} {a = a} {b = b} [a]' [b] x x' = Dep-Id-Sys.from-＝ {𝓤, 𝓥, 𝓦, 𝓦'} {A = A} {B = B} {a = a} [a]' {b = b} [b] x x'
 
 -- @generated ind
 abbrev pub ind {𝓤 𝓥 𝓦 𝓦' 𝓥₁} : {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥}} → {a : A} → {b : B a} → ([a]' : Id-Sys₀ {𝓤, 𝓦} A a) → (-b_₀ : Dep-Id-Sys₀ {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) → (-b_₁ : Dep-Id-Sys₁ {𝓤, 𝓥, 𝓦, 𝓦', 𝓥₁} A B {a = a} [a]' b -b_₀) → (P : (x : B a) → (-b_₀).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) x → ◌̇ {𝓥₁}) → (p : P b (-b_₀).sys-ctr) → (x : B a) → (q : (-b_₀).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) x) → P x q
-ind {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ = Dep-Id-Sys.ind {𝓤, 𝓥, 𝓦, 𝓦', 𝓥₁} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁
+ind {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ P p x q = Dep-Id-Sys.ind {𝓤, 𝓥, 𝓦, 𝓦', 𝓥₁} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁ P p x q
 
 -- @generated ind-β
 abbrev pub ind-β {𝓤 𝓥 𝓦 𝓦' 𝓥₁} : {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥}} → {a : A} → {b : B a} → ([a]' : Id-Sys₀ {𝓤, 𝓦} A a) → (-b_₀ : Dep-Id-Sys₀ {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) → (-b_₁ : Dep-Id-Sys₁ {𝓤, 𝓥, 𝓦, 𝓦', 𝓥₁} A B {a = a} [a]' b -b_₀) → (P : (x : B a) → (-b_₀).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) x → ◌̇ {𝓥₁}) → (p : P b (-b_₀).sys-ctr) → ◌＝◌ {𝓥₁} {X = P b (-b_₀).sys-ctr} ((-b_₁).sys-ind P p b (-b_₀).sys-ctr) p
-ind-β {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ = Dep-Id-Sys.ind-β {𝓤, 𝓥, 𝓦, 𝓦', 𝓥₁} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁
+ind-β {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ P p = Dep-Id-Sys.ind-β {𝓤, 𝓥, 𝓦, 𝓦', 𝓥₁} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁ P p
 
 -- @generated sys₀
 abbrev pub sys₀ {𝓤 𝓥 𝓦 𝓦'} : {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥}} → {a : A} → {b : B a} → ([a]' : Id-Sys₀ {𝓤, 𝓦} A a) → ([b] : Dep-Id-Sys₀ {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) → Has-Id-Sys₀ {𝓥, 𝓦'} (B a) b (([b]).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b))
@@ -39,9 +39,9 @@ sys₁ {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ = Dep-Id-Sys.sys₁ _ 
 
 -- @generated to-＝
 abbrev pub to-＝ {𝓤 𝓥 𝓦 𝓦'} : {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥}} → {a : A} → {b : B a} → ([a]' : Id-Sys₀ {𝓤, 𝓦} A a) → (-b_₀ : Dep-Id-Sys₀ {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) → (-b_₁ : Dep-Id-Sys₁ {𝓤, 𝓥, 𝓦, 𝓦', 𝓥} A B {a = a} [a]' b -b_₀) → (x : B a) → (x' : (-b_₀).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) x) → ◌＝◌ {𝓥} {X = B a} b x
-to-＝ {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ = Dep-Id-Sys.to-＝ {𝓤, 𝓥, 𝓦, 𝓦'} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁
+to-＝ {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ x x' = Dep-Id-Sys.to-＝ {𝓤, 𝓥, 𝓦, 𝓦'} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁ x x'
 
 -- @generated to-＝-is-equiv
 abbrev pub to-＝-is-equiv {𝓤 𝓥 𝓦 𝓦'} : {A : ◌̇ {𝓤}} → {B : A → ◌̇ {𝓥}} → {a : A} → {b : B a} → ([a]' : Id-Sys₀ {𝓤, 𝓦} A a) → (-b_₀ : Dep-Id-Sys₀ {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) → (-b_₁ : Dep-Id-Sys₁ {𝓤, 𝓥, 𝓦, 𝓦', 𝓥} A B {a = a} [a]' b -b_₀) → (-b_₂ : Dep-Id-Sys₁ {𝓤, 𝓥, 𝓦, 𝓦', 𝓦'} A B {a = a} [a]' b -b_₀) → (x : B a) → is-equiv {𝓦', 𝓥} {X = (-b_₀).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b) x} {Y = ◌＝◌ {𝓥} {X = B a} b x} (Has-Id-Sys.to-＝ {𝓥, 𝓦'} {A = B a} {a = b} {fam = (-b_₀).fam a ([a].ctr {𝓤, 𝓥, 𝓦, 𝓦'} A B {a = a} [a]' b)} (Dep-Id-Sys.sys₀ _ -b_₀) (Dep-Id-Sys.sys₁ _ -b_₀ -b_₁) x)
-to-＝-is-equiv {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ -b_₂ = Dep-Id-Sys.to-＝-is-equiv {𝓤, 𝓥, 𝓦, 𝓦'} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁ -b_₂
+to-＝-is-equiv {A = A} {B = B} {a = a} {b = b} [a]' -b_₀ -b_₁ -b_₂ x = Dep-Id-Sys.to-＝-is-equiv {𝓤, 𝓥, 𝓦, 𝓦'} {A = A} {B = B} {a = a} [a]' {b = b} -b_₀ -b_₁ -b_₂ x
 

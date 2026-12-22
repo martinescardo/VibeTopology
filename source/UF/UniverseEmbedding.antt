@@ -125,7 +125,7 @@ prop-fiber-criterion pe₀ fe₀ pe₁ fe₁ fe₂ fe₃ f i Q j r' = d {𝓤, �
 
 -- @generated prop-fiber-Lift
 abbrev pub prop-fiber-Lift {𝓤 𝓥} : (pe₀ : PropExt {𝓤}) → (pe₁ : PropExt {𝓤 ⊔ 𝓥}) → (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤 ⊔ 𝓥, 𝓤}) → (fe₃ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (Q : ◌̇ {𝓤 ⊔ 𝓥}) → (x : is-prop {𝓤 ⊔ 𝓥} Q) → is-prop {(𝓤 + 1) ⊔ (𝓥 + 1)} (fiber {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥}) Q)
-prop-fiber-Lift pe₀ pe₁ fe₀ fe₁ fe₂ fe₃ = prop-fiber-criterion {𝓤, 𝓤 ⊔ 𝓥} pe₀ fe₀ pe₁ fe₁ fe₂ fe₃ (Lift {𝓤, 𝓥}) (Lift-is-universe-embedding {𝓤, 𝓥})
+prop-fiber-Lift pe₀ pe₁ fe₀ fe₁ fe₂ fe₃ Q x = prop-fiber-criterion {𝓤, 𝓤 ⊔ 𝓥} pe₀ fe₀ pe₁ fe₁ fe₂ fe₃ (Lift {𝓤, 𝓥}) (Lift-is-universe-embedding {𝓤, 𝓥}) Q x
 
 -- @generated ≃-Lift
 abbrev pub ≃-Lift {𝓤 𝓥} : (X : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤 ⊔ 𝓥} X (Lift {𝓤, 𝓥} X)
@@ -229,7 +229,7 @@ global-≃-ap'⁼ ua A₀ A₁ A₂ φ₀ φ₁ X Y e = ◌≃⟨◌⟩◌ {𝓤
 
 -- @generated global-≃-ap
 abbrev pub global-≃-ap {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (A₀ : global-property-of-types {𝓤}) → (A₁ : global-property-of-types {𝓤 ⊔ 𝓥}) → (A₂ : global-property-of-types {𝓥}) → (-₀ : cumulative {𝓤, 𝓥} A₀ A₁) → (-₁ : cumulative {𝓥, 𝓤} A₂ A₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤, 𝓥} (A₀ X) (A₂ Y)
-global-≃-ap ua A₀ A₁ A₂ -₀ -₁ = global-≃-ap'⁼ {𝓤, 𝓥} ua A₀ A₁ A₂ -₀ -₁
+global-≃-ap ua A₀ A₁ A₂ -₀ -₁ X Y x = global-≃-ap'⁼ {𝓤, 𝓥} ua A₀ A₁ A₂ -₀ -₁ X Y x
 
 -- @generated d⁺
 abbrev pub d⁺ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y)
@@ -249,7 +249,7 @@ global-≃-ap'⁺ ua A₀ A₁ A₂ φ₀ φ₁ X Y e = ◌≃⟨◌⟩◌ {𝓤
 
 -- @generated global-≃-ap⁺
 abbrev pub global-≃-ap⁺ {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (A₀ : global-property-of-types⁺ {𝓤}) → (A₁ : global-property-of-types⁺ {𝓤 ⊔ 𝓥}) → (A₂ : global-property-of-types⁺ {𝓥}) → (-₀ : cumulative⁺ {𝓤, 𝓥} A₀ A₁) → (-₁ : cumulative⁺ {𝓥, 𝓤} A₂ A₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤 + 1, 𝓥 + 1} (A₀ X) (A₂ Y)
-global-≃-ap⁺ ua A₀ A₁ A₂ -₀ -₁ = global-≃-ap'⁺ {𝓤, 𝓥} ua A₀ A₁ A₂ -₀ -₁
+global-≃-ap⁺ ua A₀ A₁ A₂ -₀ -₁ X Y x = global-≃-ap'⁺ {𝓤, 𝓥} ua A₀ A₁ A₂ -₀ -₁ X Y x
 
 -- @generated the-only-hSet-embedding-is-Lift-hSet
 abbrev pub the-only-hSet-embedding-is-Lift-hSet {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (f : hSet {𝓤} → hSet {𝓤 ⊔ 𝓥}) → (x : is-hSet-embedding {𝓤, 𝓤 ⊔ 𝓥} f) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = hSet {𝓤} → hSet {𝓤 ⊔ 𝓥}} f (Lift-hSet {𝓤, 𝓥})

@@ -55,7 +55,7 @@ A' X φ φ_emb φ_iter P' = record { pr₁ = ssup (Sigma {𝓤, 𝓤} X (λ x. �
 
 -- @generated ◌∈◌
 abbrev pub ◌∈◌ {𝓤} : (x : Iterative⋅Sets.𝕍 {𝓤}) → (x' : Iterative⋅Sets.𝕍 {𝓤}) → ◌̇ {𝓤 + 1}
-◌∈◌ = Iterative⋅Sets.◌∈◌ {𝓤}
+◌∈◌ x x' = Iterative⋅Sets.◌∈◌ {𝓤} x x'
 
 -- @generated Q←-split
 abbrev pub Q←-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ) → (φ_iter : (x : X) → is-iterative-set {𝓤} (φ x)) → (P' : 𝕍 {𝓤} → Ω {𝓤}) → (B : 𝕍 {𝓤}) → (pr₁ : 𝕄-root {𝓤} (ssup X φ)) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (𝕄-forest {𝓤} (ssup X φ) pr₁) (B).pr₁) → (pr₂' : ◌holds {𝓤} (P' B)) → ◌∈◌ {𝓤} B (A' {𝓤} X φ φ_emb φ_iter P')
@@ -103,11 +103,11 @@ subset-↔ ua₀ ua₁ A'' P' = (𝕍-separation {𝓤} ua₀ ua₁ A'' P').pr�
 
 -- @generated ◌∈⁻◌
 abbrev pub ◌∈⁻◌ {𝓤} : (x : Iterative⋅Sets.𝕍 {𝓤}) → (x' : Iterative⋅Sets.𝕍 {𝓤}) → ◌̇ {𝓤}
-◌∈⁻◌ = Iterative⋅Sets.◌∈⁻◌ {𝓤}
+◌∈⁻◌ x x' = Iterative⋅Sets.◌∈⁻◌ {𝓤} x x'
 
 -- @generated g
 abbrev pub g {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕗 : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕍 {𝓤})) → (B : 𝕍 {𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (◌∈◌ {𝓤} B (R {𝓤} ua₀ ua₁ X 𝕗)) (◌×'◌ {𝓤 + 1, 𝓤} (◌∈◌ {𝓤} B (A {𝓤} ua₀ ua₁ X 𝕗)) (¬◌ {𝓤} (◌∈⁻◌ {𝓤} B B)))
-g ua₀ ua₁ X 𝕗 = subset-↔ {𝓤} ua₀ ua₁ (A {𝓤} ua₀ ua₁ X 𝕗) (P {𝓤} ua₀ X 𝕗)
+g ua₀ ua₁ X 𝕗 B = subset-↔ {𝓤} ua₀ ua₁ (A {𝓤} ua₀ ua₁ X 𝕗) (P {𝓤} ua₀ X 𝕗) B
 
 -- @generated h
 abbrev pub h {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕗 : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕍 {𝓤})) → ◌≃◌ {𝓤 + 1, 𝓤} (◌∈◌ {𝓤} (R {𝓤} ua₀ ua₁ X 𝕗) (R {𝓤} ua₀ ua₁ X 𝕗)) (◌∈⁻◌ {𝓤} (R {𝓤} ua₀ ua₁ X 𝕗) (R {𝓤} ua₀ ua₁ X 𝕗))

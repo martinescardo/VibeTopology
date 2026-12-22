@@ -1,0 +1,18 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use transport⁻¹
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Naturals.Order use Order-ℕ-ℕ, unique-least, ≤-split
+
+-- OVERRIDE (hand-written). Agda's where-function I matches refl on n ＝ succ m and
+-- calls ω-chains-increase at m. Here the case analysis is a function of its own,
+-- ω-chains-increase-step, which takes that recursive call as an argument, so that
+-- ω-chains-increase recurses directly on m.
+abbrev ω-chains-increase-step {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (c : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → (rec : (Order-ℕ-ℕ).◌≤◌ n m → -⊑- (α n) (α m)) → (x : ◌+◌ {0, 0} ((Order-ℕ-ℕ).◌≤◌ n m) (◌＝◌ {0} {X = ℕ} n (succ m))) → -⊑- (α n) (α (succ m))
+ω-chains-increase-step -⊑- r t α c n m rec (inl k) = t (α n) (α m) (α (succ m)) (rec k) (c m)
+ω-chains-increase-step -⊑- r t α c _ m rec (inr refl) = r (α (succ m))
+
+abbrev pub ω-chains-increase {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (x : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ n m) → -⊑- (α n) (α m)
+ω-chains-increase -⊑- r t α c n zero l = transport⁻¹ {0, 𝓣} {X = ℕ} (λ k. -⊑- (α k) (α zero)) {x = n} {y = zero} (unique-least n l) (r (α zero))
+ω-chains-increase -⊑- r t α c n (succ m) l = ω-chains-increase-step {𝓥, 𝓤, 𝓣} -⊑- r t α c n m (λ k. ω-chains-increase {𝓥, 𝓤, 𝓣} -⊑- r t α c n m k) (≤-split n m l)

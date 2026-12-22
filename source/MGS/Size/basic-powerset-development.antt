@@ -35,7 +35,7 @@ pt₂ hfe₀ hfe₁ ρ₀ ρ₁ = PR-gives-existence-of-truncations₂ {𝓤, �
 
 -- @generated 𝓟𝓟
 abbrev pub 𝓟𝓟 {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤 + 2}
-𝓟𝓟 = powerset-union-existence.𝓟𝓟
+𝓟𝓟 x = powerset-union-existence.𝓟𝓟 {𝓤} x
 
 -- @generated ⋃
 abbrev pub ⋃ {𝓤} : (hfe₀ : global-hfunext {𝓤 + 1, 𝓤 + 1}) → (hfe₁ : global-hfunext {𝓤 + 2, 𝓤 + 1}) → (ρ₀ : Propositional-resizing {𝓤 + 1, 𝓤}) → (ρ₁ : Propositional-resizing {𝓤 + 2, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (x : 𝓟𝓟 {𝓤} X) → 𝓟 {𝓤} X
@@ -91,7 +91,7 @@ abbrev pub ∩-property {𝓤} : {X : ◌̇ {𝓤}} → (A : 𝓟 {𝓤} X) → 
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (hfe₀ : global-hfunext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (hfe₁ : global-hfunext {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (ρ : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌∨'◌ hfe₀ hfe₁ ρ = basic-truncation-development.◌∨'◌ {𝓤, 𝓥} (pt₁ {𝓤 ⊔ 𝓥} hfe₀ hfe₁ ρ)
+◌∨'◌ hfe₀ hfe₁ ρ x x' = basic-truncation-development.◌∨'◌ {𝓤, 𝓥} (pt₁ {𝓤 ⊔ 𝓥} hfe₀ hfe₁ ρ) x x'
 
 -- @generated ∪-property
 abbrev pub ∪-property {𝓤} : (hfe₀ : global-hfunext {𝓤, 𝓤}) → (hfe₁ : global-hfunext {𝓤 + 1, 𝓤}) → (ρ : Propositional-resizing {𝓤 + 1, 𝓤}) → {X : ◌̇ {𝓤}} → (A : 𝓟 {𝓤} X) → (B' : 𝓟 {𝓤} X) → (x : X) → ◌⇔◌ {𝓤, 𝓤} (◌∈◌ {𝓤} {X = X} x (◌∪◌ {𝓤} hfe₀ hfe₁ ρ X A B')) (◌∨'◌ {𝓤, 𝓤} hfe₀ hfe₁ ρ (◌∈◌ {𝓤} {X = X} x A) (◌∈◌ {𝓤} {X = X} x B'))
@@ -107,7 +107,7 @@ abbrev pub ⋂-property {𝓤} : (hfe₀ : global-hfunext {𝓤 + 1, 𝓤}) → 
 
 -- @generated -∃
 abbrev pub -∃ {𝓤 𝓥} : (hfe₀ : global-hfunext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (hfe₁ : global-hfunext {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (ρ : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
--∃ hfe₀ hfe₁ ρ = basic-truncation-development.-∃ {𝓤, 𝓥} (pt₁ {𝓤 ⊔ 𝓥} hfe₀ hfe₁ ρ)
+-∃ hfe₀ hfe₁ ρ X Y = basic-truncation-development.-∃ {𝓤, 𝓥} (pt₁ {𝓤 ⊔ 𝓥} hfe₀ hfe₁ ρ) X Y
 
 -- @generated ⋃-property
 abbrev pub ⋃-property {𝓤} : (hfe₀ : global-hfunext {𝓤 + 1, 𝓤 + 1}) → (hfe₁ : global-hfunext {𝓤 + 2, 𝓤 + 1}) → (ρ₀ : Propositional-resizing {𝓤 + 1, 𝓤}) → (ρ₁ : Propositional-resizing {𝓤 + 2, 𝓤 + 1}) → {X : ◌̇ {𝓤}} → (𝓐 : 𝓟𝓟 {𝓤} X) → (x : X) → ◌⇔◌ {𝓤, 𝓤 + 1} (◌∈◌ {𝓤} {X = X} x (⋃ {𝓤} hfe₀ hfe₁ ρ₀ ρ₁ X 𝓐)) (-∃ {𝓤 + 1, 𝓤 + 1} hfe₀ hfe₁ ρ₁ (𝓟 {𝓤} X) (λ A. ◌×'◌ {𝓤 + 1, 𝓤} (◌∈◌ {𝓤 + 1} {X = X → Ω {𝓤}} A 𝓐) (◌∈◌ {𝓤} {X = X} x A)))

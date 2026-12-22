@@ -19,7 +19,7 @@ use VibeTopology.Various.Pataraia.lemma₂·₁
 
 -- @generated ◌⊑◌
 abbrev pub ◌⊑◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (f : Various⋅Pataraia-Taylor.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia-Taylor.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 f) → (x : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (x' : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → ◌̇ {𝓤}
-◌⊑◌ pt 𝓓 patternInTele0 f fm = underlying-order {𝓤, 𝓤, 𝓤} pt pt 𝓓
+◌⊑◌ pt 𝓓 patternInTele0 f fm x x' = underlying-order {𝓤, 𝓤, 𝓤} pt pt 𝓓 x x'
 
 -- @generated D
 abbrev pub D {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (patternInTele0 : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (f : Various⋅Pataraia-Taylor.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → Various⋅Pataraia-Taylor.⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (fm : is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 f) → ◌̇ {𝓤}

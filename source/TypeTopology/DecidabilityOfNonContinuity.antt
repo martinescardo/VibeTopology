@@ -336,7 +336,7 @@ V'₄ fe f'' k b n' = ap {0, 0} {X = ℕ∞} {Y = ℕ} f'' {x = Succ ∞} {x' = 
 
 -- @generated IV₈
 abbrev pub IV₈ : (fe : funext {0, 0}) → (f'' : ℕ∞ → ℕ) → (k : ℕ) → (b : ◌is-modulus-of-continuity-of◌ fe k (◌∘◌ {0, 0, 0} {X = ℕ∞} {Y = ℕ∞} {Z = λ x. ℕ} f'' Succ)) → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (f'' (TypeTopology⋅GenericConvergentSequence.max (Succ ((Canonical-Map-ℕ-ℕ∞).ι k)) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n')))) (f'' (Succ (TypeTopology⋅GenericConvergentSequence.max ((Canonical-Map-ℕ-ℕ∞).ι k) ((Canonical-Map-ℕ-ℕ∞).ι n'))))
-IV₈ fe f'' k b n' = let r = TypeTopology⋅GenericConvergentSequence.max (Succ ((Canonical-Map-ℕ-ℕ∞).ι k)) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n')) in let r' = Succ (TypeTopology⋅GenericConvergentSequence.max ((Canonical-Map-ℕ-ℕ∞).ι k) ((Canonical-Map-ℕ-ℕ∞).ι n')) in ap {0, 0} {X = ℕ∞} {Y = ℕ} f'' {x = r} {x' = r'} (◌⁻¹ {0} {X = ℕ∞} {x = r'} {y = r} (max-Succ fe ((Canonical-Map-ℕ-ℕ∞).ι k) ((Canonical-Map-ℕ-ℕ∞).ι n')))
+IV₈ fe f'' k b n' = let r = TypeTopology⋅GenericConvergentSequence.max (Succ ((Canonical-Map-ℕ-ℕ∞).ι k)) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n')) in let r' = TypeTopology⋅GenericConvergentSequence.max ((Canonical-Map-ℕ-ℕ∞).ι k) ((Canonical-Map-ℕ-ℕ∞).ι n') in ap {0, 0} {X = ℕ∞} {Y = ℕ} f'' {x = r} {x' = Succ r'} (◌⁻¹ {0} {X = ℕ∞} {x = Succ r'} {y = r} (max-Succ fe ((Canonical-Map-ℕ-ℕ∞).ι k) ((Canonical-Map-ℕ-ℕ∞).ι n')))
 
 -- @generated III₁₀
 abbrev pub III₁₀ : (fe : funext {0, 0}) → (f'' : ℕ∞ → ℕ) → (k : ℕ) → (b : ◌is-modulus-of-continuity-of◌ fe k (◌∘◌ {0, 0, 0} {X = ℕ∞} {Y = ℕ∞} {Z = λ x. ℕ} f'' Succ)) → ◌＝◌ {0} {X = ℕ} (f'' (Succ ∞)) (f'' ∞)
@@ -425,7 +425,7 @@ III₃ fe g' m' a g'' m'' a' f'' e'' m_is_modulus n' = ℕ∞-cases-Succ {0} fe 
 
 -- @generated II₄
 abbrev pub II₄ : (fe : funext {0, 0}) → (g' : ℕ → ℕ) → (m' : ℕ) → (a : ◌is-modulus-of-constancy-of◌ fe m' g') → (g'' : ℕ → ℕ) → (m'' : ℕ) → (a' : ◌is-modulus-of-constancy-of◌ fe (succ m'') g'') → (f'' : ℕ∞ → ℕ) → (e'' : ◌∼◌ {0, 0} ℕ (λ x. ℕ) (λ x. f'' ((Canonical-Map-ℕ-ℕ∞).ι x)) (◌∘◌ {0, 0, 0} {X = ℕ} {Y = ℕ} {Z = λ x. ℕ} g'' succ)) → (m_is_modulus : ◌is-modulus-of-continuity-of◌ fe m'' f'') → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (ℕ∞-cases {0} fe {X = ℕ} (g'' zero) f'' (TypeTopology⋅GenericConvergentSequence.max (Succ ((Canonical-Map-ℕ-ℕ∞).ι m'')) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n')))) (ℕ∞-cases {0} fe {X = ℕ} (g'' zero) f'' (Succ (TypeTopology⋅GenericConvergentSequence.max ((Canonical-Map-ℕ-ℕ∞).ι m'') ((Canonical-Map-ℕ-ℕ∞).ι n'))))
-II₄ fe g' m' a g'' m'' a' f'' e'' m_is_modulus n' = let r = TypeTopology⋅GenericConvergentSequence.max (Succ ((Canonical-Map-ℕ-ℕ∞).ι m'')) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n')) in let r' = Succ (TypeTopology⋅GenericConvergentSequence.max ((Canonical-Map-ℕ-ℕ∞).ι m'') ((Canonical-Map-ℕ-ℕ∞).ι n')) in ap {0, 0} {X = ℕ∞} {Y = ℕ} (ℕ∞-cases {0} fe {X = ℕ} (g'' zero) f'') {x = r} {x' = r'} (◌⁻¹ {0} {X = ℕ∞} {x = r'} {y = r} (max-Succ fe ((Canonical-Map-ℕ-ℕ∞).ι m'') ((Canonical-Map-ℕ-ℕ∞).ι n')))
+II₄ fe g' m' a g'' m'' a' f'' e'' m_is_modulus n' = let r = TypeTopology⋅GenericConvergentSequence.max (Succ ((Canonical-Map-ℕ-ℕ∞).ι m'')) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n')) in let r' = TypeTopology⋅GenericConvergentSequence.max ((Canonical-Map-ℕ-ℕ∞).ι m'') ((Canonical-Map-ℕ-ℕ∞).ι n') in ap {0, 0} {X = ℕ∞} {Y = ℕ} (ℕ∞-cases {0} fe {X = ℕ} (g'' zero) f'') {x = r} {x' = Succ r'} (◌⁻¹ {0} {X = ℕ∞} {x = Succ r'} {y = r} (max-Succ fe ((Canonical-Map-ℕ-ℕ∞).ι m'') ((Canonical-Map-ℕ-ℕ∞).ι n')))
 
 -- @generated succ-m-is-modulus
 abbrev pub succ-m-is-modulus : (fe : funext {0, 0}) → (g' : ℕ → ℕ) → (m' : ℕ) → (a : ◌is-modulus-of-constancy-of◌ fe m' g') → (g'' : ℕ → ℕ) → (m'' : ℕ) → (a' : ◌is-modulus-of-constancy-of◌ fe (succ m'') g'') → (f'' : ℕ∞ → ℕ) → (e'' : ◌∼◌ {0, 0} ℕ (λ x. ℕ) (λ x. f'' ((Canonical-Map-ℕ-ℕ∞).ι x)) (◌∘◌ {0, 0, 0} {X = ℕ} {Y = ℕ} {Z = λ x. ℕ} g'' succ)) → (m_is_modulus : ◌is-modulus-of-continuity-of◌ fe m'' f'') → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (f' fe g' m' a g'' m'' a' f'' e'' m_is_modulus (TypeTopology⋅GenericConvergentSequence.max ((Canonical-Map-ℕ-ℕ∞).ι (succ m'')) ((Canonical-Map-ℕ-ℕ∞).ι n'))) (f' fe g' m' a g'' m'' a' f'' e'' m_is_modulus ∞)
@@ -830,7 +830,7 @@ traditional-uniform-continuity-data-gives-traditional-continuity-data fe f'' r =
 
 -- @generated is-uniformly-continuous'
 abbrev pub is-uniformly-continuous' : (fe : funext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (x : 𝟚ᴺ → ℕ) → ◌̇ {0}
-is-uniformly-continuous' fe pt = notions-of-continuity.alternative-notions-of-continuity-is-uniformly-continuous' {0} ℕ ℕ-is-discrete pt
+is-uniformly-continuous' fe pt x = notions-of-continuity.alternative-notions-of-continuity-is-uniformly-continuous' {0} ℕ ℕ-is-discrete pt x
 
 -- @generated truncated-uniform-continuity-gives-searchability
 abbrev pub truncated-uniform-continuity-gives-searchability : (fe : funext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (fe' : Fun-Ext {0, 0}) → (x : (f'' : 𝟚ᴺ → ℕ) → is-uniformly-continuous' fe pt₀ f'') → is-compact∙ {0} 𝟚ᴺ

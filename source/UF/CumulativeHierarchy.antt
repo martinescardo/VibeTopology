@@ -10,10 +10,6 @@ use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-set
 pub mod cumulative-hierarchy-exists
 
--- @generated ∥◌∥
-abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
-
 -- @generated ◌≲◌
 abbrev pub ◌≲◌ {𝓤 𝓥 𝓣} : (pt : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {X : ◌̇ {𝓣}} → (x : A → X) → (x' : B → X) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓣}
 ◌≲◌ pt {A = A} {B = B} {X = X} f g = (a : A) → PropositionalTruncation.Exists {𝓥, 𝓣} pt B (λ b. ◌＝◌ {𝓣} {X = X} (g b) (f a))
@@ -33,6 +29,10 @@ pub record cumulative-hierarchy-exists₀ {𝓤} (pt : propositional-truncations
   pub 𝕍-set : (A : ◌̇ {𝓤}) → (A → 𝕍) → 𝕍
   pub 𝕍-set-ext : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓤}) → (f : A → 𝕍) → (g : B → 𝕍) → ◌≈◌ {𝓤, 𝓤, 𝓤 + 1} pt pt {A = A} {B = B} {X = 𝕍} f g → ◌＝◌ {𝓤 + 1} {X = 𝕍} (𝕍-set A f) (𝕍-set B g)
 
+-- @generated ∥◌∥
+abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+∥◌∥ pt x = (pt).∥◌∥ x
+
 -- @generated cumulative-hierarchy-exists₁
 pub record cumulative-hierarchy-exists₁ {𝓤 𝓣} (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ 𝓣}) (r : cumulative-hierarchy-exists₀ {𝓤} pt₀) : Type _ where
   pub 𝕍-induction : (P : (r).𝕍 → ◌̇ {𝓣}) → ((x : (r).𝕍) → is-set {𝓣} (P x)) → (ρ : (A : ◌̇ {𝓤}) → (f : A → (r).𝕍) → ((a : A) → P (f a)) → P ((r).𝕍-set A f)) → ((A : ◌̇ {𝓤}) → (B : ◌̇ {𝓤}) → (f : A → (r).𝕍) → (g : B → (r).𝕍) → (e : ◌≈◌ {𝓤, 𝓤, 𝓤 + 1} pt₀ pt₀ {A = A} {B = B} {X = (r).𝕍} f g) → (IH₁ : (a : A) → P (f a)) → (IH₂ : (b : B) → P (g b)) → ((a : A) → ∥◌∥ {(𝓤 + 1) ⊔ 𝓣} pt₁ (Sigma {𝓤, (𝓤 + 1) ⊔ 𝓣} B (λ b. Sigma {𝓤 + 1, 𝓣} (◌＝◌ {𝓤 + 1} {X = (r).𝕍} (f a) (g b)) (λ p. ◌＝◌ {𝓣} {X = P (g b)} (transport {𝓤 + 1, 𝓣} {X = (r).𝕍} P {x = f a} {y = g b} p (IH₁ a)) (IH₂ b))))) → ((b : B) → ∥◌∥ {(𝓤 + 1) ⊔ 𝓣} pt₁ (Sigma {𝓤, (𝓤 + 1) ⊔ 𝓣} A (λ a. Sigma {𝓤 + 1, 𝓣} (◌＝◌ {𝓤 + 1} {X = (r).𝕍} (g b) (f a)) (λ p. ◌＝◌ {𝓣} {X = P (f a)} (transport {𝓤 + 1, 𝓣} {X = (r).𝕍} P {x = g b} {y = f a} p (IH₂ b)) (IH₁ a))))) → ◌＝◌ {𝓣} {X = P ((r).𝕍-set B g)} (transport {𝓤 + 1, 𝓣} {X = (r).𝕍} P {x = (r).𝕍-set A f} {y = (r).𝕍-set B g} ((r).𝕍-set-ext A B f g e) (ρ A f IH₁)) (ρ B g IH₂)) → (x'' : (r).𝕍) → P x''
@@ -40,7 +40,7 @@ pub record cumulative-hierarchy-exists₁ {𝓤 𝓣} (pt₀ : propositional-tru
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated ≈-sym
 abbrev pub ≈-sym {𝓤 𝓥 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (X : ◌̇ {𝓣}) → (f : A → X) → (g : B → X) → (x : ◌≈◌ {𝓤, 𝓥, 𝓣} pt₀ pt₁ {A = A} {B = B} {X = X} f g) → ◌≈◌ {𝓥, 𝓤, 𝓣} pt₁ pt₀ {A = B} {B = A} {X = X} g f

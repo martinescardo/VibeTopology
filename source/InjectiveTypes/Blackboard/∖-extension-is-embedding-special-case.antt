@@ -74,7 +74,7 @@ abbrev pub φγ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (
 
 -- @generated γφ
 abbrev pub γφ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (A : P → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = P → ◌̇ {𝓤}} (γ {𝓤} P i fe' ua (φ {𝓤} P i fe' ua A)) A
-γφ P i fe' ua = rs {𝓤} P i fe' ua
+γφ P i fe' ua A = rs {𝓤} P i fe' ua A
 
 -- @generated φ-is-equiv
 abbrev pub φ-is-equiv {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = C {𝓤} P i fe' ua} (φ {𝓤} P i fe' ua)

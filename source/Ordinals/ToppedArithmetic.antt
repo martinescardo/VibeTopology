@@ -103,7 +103,7 @@ abbrev pub ∑ₒ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (α : Ordinal {𝓤}) 
 
 -- @generated ◌≺◌₂
 abbrev pub ◌≺◌₂ : (fe : FunExt {0, 0}) → (pe : propext {0}) → (x : Ordinals⋅ShulmanTaboo.X fe pe) → (x' : Ordinals⋅ShulmanTaboo.X fe pe) → ◌̇ {1}
-◌≺◌₂ fe pe = Ordinals⋅ShulmanTaboo.◌≺◌ fe pe
+◌≺◌₂ fe pe x x' = Ordinals⋅ShulmanTaboo.◌≺◌ fe pe x x'
 
 -- @generated Ωₒ
 abbrev pub Ωₒ : (fe : FunExt {0, 0}) → (pe : propext {0}) → Ordinal {1}

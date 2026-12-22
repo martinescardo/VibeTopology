@@ -69,7 +69,7 @@ B fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐 x = record { pr₁ = (ρ₀ (β {𝓤, �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₁ : Fun-Ext {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (ρ : Propositional-Resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists fe₀ fe₁ ρ = PropositionalTruncation.Exists {𝓤, 𝓥} (pt₁ {𝓤 ⊔ 𝓥} fe₀ fe₁ ρ)
+Exists fe₀ fe₁ ρ X Y = PropositionalTruncation.Exists {𝓤, 𝓥} (pt₁ {𝓤 ⊔ 𝓥} fe₀ fe₁ ρ) X Y
 
 -- @generated rl
 abbrev pub rl {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (fe₁ : Fun-Ext {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (ρ₀ : Propositional-Resizing {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓥}) → (ρ₁ : Propositional-Resizing {((𝓤 + 1) ⊔ (𝓥 + 2)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (𝓐 : (X → Ω {𝓥}) → Ω {𝓦}) → (x : X) → (x' : Exists {𝓤 ⊔ (𝓥 + 1), 𝓥 ⊔ 𝓦} fe₀ fe₁ ρ₁ (X → Ω {𝓥}) (λ A. ◌×'◌ {𝓦, 𝓥} (◌∈◌ {𝓤 ⊔ (𝓥 + 1), 𝓦} {X = X → Ω {𝓥}} A 𝓐) (◌∈◌ {𝓤, 𝓥} {X = X} x A))) → ◌∈◌ {𝓤, 𝓥} {X = X} x (B {𝓤, 𝓥, 𝓦} fe₀ fe₁ ρ₀ ρ₁ {X = X} 𝓐)

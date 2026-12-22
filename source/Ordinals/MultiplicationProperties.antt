@@ -59,15 +59,15 @@ fe ua₀ ua₁ = Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁
 
 -- @generated ◌×ₒ◌
 abbrev pub ◌×ₒ◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x'' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌×ₒ◌ ua = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (fe {𝓥, 𝓥} ua ua)
+◌×ₒ◌ ua x x'' = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (fe {𝓥, 𝓥} ua ua) x x''
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α' : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α' x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α' x
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x'' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x'' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x''
 
 -- @generated g₂
 abbrev pub g₂ {𝓤} : (ua : Univalence {𝓤}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β') → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌+ₒ◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)) (◌↓◌ {𝓤} α' a))) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' β') record { pr₁ = a ; pr₂ = b })
@@ -76,8 +76,8 @@ g₂ ua α' β' a b (inr r) = record { pr₁ = record { pr₁ = (r).pr₁ ; pr�
 
 -- @generated g-order-preserving-inr
 abbrev pub g-order-preserving-inr {𝓤} : (ua : Univalence {𝓤}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β') → (w1 : (◌↓◌ {𝓤} α' a).pr₁) → (y'' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌+ₒ◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)) (◌↓◌ {𝓤} α' a))) → (x : (underlying-type-of-ordinal {𝓤}).underlying-order (◌+ₒ◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)) (◌↓◌ {𝓤} α' a)) (inr w1) y'') → (underlying-type-of-ordinal {𝓤}).underlying-order (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' β') record { pr₁ = a ; pr₂ = b }) (g₂ {𝓤} ua α' β' a b (inr w1)) (g₂ {𝓤} ua α' β' a b y'')
-g-order-preserving-inr ua α' β' a b r (inl y'') l = 𝟘-elim {𝓤, 𝓤} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' β') record { pr₁ = a ; pr₂ = b }) (g₂ {𝓤} ua α' β' a b (inr record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })) (g₂ {𝓤} ua α' β' a b (inl y''))} l
-g-order-preserving-inr ua α' β' a b r (inr r') l = inr record { pr₁ = refl {x = (g₂ {𝓤} ua α' β' a b (inr record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })).pr₁.pr₂} ; pr₂ = l }
+g-order-preserving-inr ua α' β' a b r (inl y'') l = 𝟘-elim {𝓤, 𝓤} {A = (underlying-type-of-ordinal {𝓤}).underlying-order (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' β') record { pr₁ = a ; pr₂ = b }) (g₂ {𝓤} ua α' β' a b (inr r)) (g₂ {𝓤} ua α' β' a b (inl y''))} l
+g-order-preserving-inr ua α' β' a b r (inr r') l = inr record { pr₁ = refl {x = (g₂ {𝓤} ua α' β' a b (inr r)).pr₁.pr₂} ; pr₂ = l }
 
 -- @generated g-order-preserving-inl-inr
 abbrev pub g-order-preserving-inl-inr {𝓤} : (ua : Univalence {𝓤}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β') → (w1 : (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)).pr₁) → (w1' : (◌↓◌ {𝓤} α' a).pr₁) → (x : (underlying-type-of-ordinal {𝓤}).underlying-order (◌+ₒ◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)) (◌↓◌ {𝓤} α' a)) (inl w1) (inr w1')) → (underlying-type-of-ordinal {𝓤}).underlying-order (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' β') record { pr₁ = a ; pr₂ = b }) (g₂ {𝓤} ua α' β' a b (inl w1)) (g₂ {𝓤} ua α' β' a b (inr w1'))
@@ -85,7 +85,7 @@ g-order-preserving-inl-inr ua α' β' a b r r' x = inl (r).pr₂.pr₂
 
 -- @generated g-order-preserving-inl-inl-inr
 abbrev pub g-order-preserving-inl-inl-inr {𝓤} : (ua : Univalence {𝓤}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β') → (w1 : (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)).pr₁) → (w1' : (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)).pr₁) → (pr₁ : ◌＝◌ {𝓤} {X = (◌↓◌ {𝓤} β' b).pr₁} (w1).pr₂ (w1').pr₂) → (pr₂ : (α').pr₂.pr₁ (w1).pr₁ (w1').pr₁) → (underlying-type-of-ordinal {𝓤}).underlying-order (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' β') record { pr₁ = a ; pr₂ = b }) (g₂ {𝓤} ua α' β' a b (inl w1)) (g₂ {𝓤} ua α' β' a b (inl w1'))
-g-order-preserving-inl-inl-inr ua α' β' a b r r' refl l = inr record { pr₁ = refl {x = (g₂ {𝓤} ua α' β' a b (inl record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } })).pr₁.pr₂} ; pr₂ = l }
+g-order-preserving-inl-inl-inr ua α' β' a b r r' refl l = inr record { pr₁ = refl {x = (g₂ {𝓤} ua α' β' a b (inl r)).pr₁.pr₂} ; pr₂ = l }
 
 -- @generated g-order-preserving-inl-inl-inl
 abbrev pub g-order-preserving-inl-inl-inl {𝓤} : (ua : Univalence {𝓤}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β') → (w1 : (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)).pr₁) → (w1' : (◌×ₒ◌ {𝓤, 𝓤} ua α' (◌↓◌ {𝓤} β' b)).pr₁) → (w1'' : (◌↓◌ {𝓤} β' b).pr₂.pr₁ (w1).pr₂ (w1').pr₂) → (underlying-type-of-ordinal {𝓤}).underlying-order (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua α' β') record { pr₁ = a ; pr₂ = b }) (g₂ {𝓤} ua α' β' a b (inl w1)) (g₂ {𝓤} ua α' β' a b (inl w1'))
@@ -268,7 +268,7 @@ g-order-preserving-inr-inr ua α' β' γ' w1 w1' (inr w1'') = g-order-preserving
 
 -- @generated g-order-preserving-inr-inl
 abbrev pub g-order-preserving-inr-inl {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (w1 : (◌×ₒ◌ {𝓤, 𝓥} ua α' γ').pr₁) → (w1' : (◌×ₒ◌ {𝓤, 𝓥} ua α' β').pr₁) → (x : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌+ₒ◌ {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua α' β') (◌×ₒ◌ {𝓤, 𝓥} ua α' γ')) (inr w1) (inl w1')) → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌×ₒ◌ {𝓤, 𝓥} ua α' (◌+ₒ◌ {𝓥} β' γ')) (g₁ {𝓤, 𝓥} ua α' β' γ' (inr w1)) (g₁ {𝓤, 𝓥} ua α' β' γ' (inl w1'))
-g-order-preserving-inr-inl ua α' β' γ' r b'' p = 𝟘-elim {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {A = (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌×ₒ◌ {𝓤, 𝓥} ua α' (◌+ₒ◌ {𝓥} β' γ')) (g₁ {𝓤, 𝓥} ua α' β' γ' (inr record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })) (g₁ {𝓤, 𝓥} ua α' β' γ' (inl b''))} p
+g-order-preserving-inr-inl ua α' β' γ' r b'' p = 𝟘-elim {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {A = (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌×ₒ◌ {𝓤, 𝓥} ua α' (◌+ₒ◌ {𝓥} β' γ')) (g₁ {𝓤, 𝓥} ua α' β' γ' (inr r)) (g₁ {𝓤, 𝓥} ua α' β' γ' (inl b''))} p
 
 -- @generated g-order-preserving-inr₁
 abbrev pub g-order-preserving-inr₁ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓥}) → (γ' : Ordinal {𝓥}) → (w1 : (◌×ₒ◌ {𝓤, 𝓥} ua α' γ').pr₁) → (y'' : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌+ₒ◌ {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua α' β') (◌×ₒ◌ {𝓤, 𝓥} ua α' γ'))) → (x : (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌+ₒ◌ {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua α' β') (◌×ₒ◌ {𝓤, 𝓥} ua α' γ')) (inr w1) y'') → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌×ₒ◌ {𝓤, 𝓥} ua α' (◌+ₒ◌ {𝓥} β' γ')) (g₁ {𝓤, 𝓥} ua α' β' γ' (inr w1)) (g₁ {𝓤, 𝓥} ua α' β' γ' y'')
@@ -400,7 +400,7 @@ f-initial-segment ua₀ ua₁ α' β' γ' g'' sim_g x y'' (inr w1) = f-initial-s
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x'' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x'' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x''
 
 -- @generated ×ₒ-right-monotone-⊴
 abbrev pub ×ₒ-right-monotone-⊴ {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓥}) → (ua₁ : Univalence {𝓦}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓥}) → (γ' : Ordinal {𝓦}) → (x : ◌⊴◌ {𝓥, 𝓦} β' γ') → ◌⊴◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (◌×ₒ◌ {𝓤, 𝓥} ua₀ α' β') (◌×ₒ◌ {𝓤, 𝓦} ua₁ α' γ')
@@ -612,11 +612,11 @@ abbrev pub 𝟚ₒ×ₒω-is-ω : (ua₀ : Univalence {0}) → (ua₁ : Univalen
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α' = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α'
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α' : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α' = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α'
 
 -- @generated ⦅2⦆
 abbrev pub ⦅2⦆ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (α' : Ordinal {𝓤}) → {I : ◌̇ {𝓤}} → (β' : I → Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} (λ i. ◌×ₒ◌ {𝓤, 𝓤} ua₀ α' (β' i))) (◌×ₒ◌ {𝓤, 𝓤} ua₀ α' (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β'))
@@ -640,7 +640,7 @@ eq ua₀ ua₁ pt₀ pt₁ pt₂ sr α' {I = I'} β' a y'' i b e' = let r = Ordi
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x'' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x'' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x''
 
 -- @generated ⦅1⦆-II
 abbrev pub ⦅1⦆-II {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (α' : Ordinal {𝓤}) → {I : ◌̇ {𝓤}} → (β' : I → Ordinal {𝓤}) → (a : (α').pr₁) → (y'' : (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β').pr₁) → (x : Sigma {𝓤, 𝓤 + 1} I (λ i. Sigma {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (β' i)) (λ b. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β') y'') (◌↓◌ {𝓤} (β' i) b)))) → ◌⊲◌ {𝓤} (◌↓◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua₀ α' (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β')) record { pr₁ = a ; pr₂ = y'' }) (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} (λ j. ◌×ₒ◌ {𝓤, 𝓤} ua₀ α' (β' j)))
@@ -668,7 +668,7 @@ abbrev pub ⦅1⦆ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence 
 
 -- @generated is-continuous
 abbrev pub is-continuous {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (x : Ordinal {𝓤} → Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-is-continuous ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅SupremaPreservation.is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+is-continuous ua₀ ua₁ pt₀ pt₁ pt₂ sr x = Ordinals⋅SupremaPreservation.is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated ×ₒ-is-continuous
 abbrev pub ×ₒ-is-continuous {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α' : Ordinal {𝓤}) → is-continuous {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr (◌×ₒ◌ {𝓤, 𝓤} ua₀ α')
@@ -684,7 +684,7 @@ EM-implies-×ₒ-as-large-as-right-factor ua₀ ua₁ em α' β' r = ≼-gives-�
 
 -- @generated has-trichotomous-least-element
 abbrev pub has-trichotomous-least-element {𝓤} : (x : Ordinal {𝓤}) → ◌̇ {𝓤}
-has-trichotomous-least-element = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element
+has-trichotomous-least-element x = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element {𝓤} x
 
 -- @generated Pₒ₁
 abbrev pub Pₒ₁ {𝓤} : (ua : Univalence {𝓤}) → (hyp : (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → has-trichotomous-least-element {𝓤} α' → has-trichotomous-least-element {𝓤} β' → ◌⊲◌ {𝓤} (𝟘ₒ {𝓤}) α' → ◌⊴◌ {𝓤, 𝓤} β' (◌×ₒ◌ {𝓤, 𝓤} ua α' β')) → (P' : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P') → Ordinal {𝓤}
@@ -1090,7 +1090,7 @@ abbrev pub 𝕘₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence 
 
 -- @generated 𝕘
 abbrev pub 𝕘 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α' : Ordinal {𝓤}) → (a₀ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (a₀_least : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (𝟘ₒ {𝓤}) (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α' a₀)) → (β' : Ordinal {𝓤}) → P {𝓤} ua₀ α' a₀ a₀_least β'
-𝕘 ua₀ ua₁ α' a₀ a₀_least = transfinite-induction-on-OO {𝓤, 𝓤 + 1} ua₀ ua₁ (P {𝓤} ua₀ α' a₀ a₀_least) (𝕘₂ {𝓤} ua₀ ua₁ α' a₀ a₀_least)
+𝕘 ua₀ ua₁ α' a₀ a₀_least β' = transfinite-induction-on-OO {𝓤, 𝓤 + 1} ua₀ ua₁ (P {𝓤} ua₀ α' a₀ a₀_least) (𝕘₂ {𝓤} ua₀ ua₁ α' a₀ a₀_least) β'
 
 -- @generated II₃
 abbrev pub II₃ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α' : Ordinal {𝓤}) → (a₀ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (a₀_least : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (𝟘ₒ {𝓤}) (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α' a₀)) → (β' : Ordinal {𝓤}) → (γ' : Ordinal {𝓤}) → (a₁ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (patternInTele0 : ◌⊴◌ {𝓤, 𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua₀ α' β') (◌+ₒ◌ {𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua₀ α' γ') (◌↓◌ {𝓤} α' a₁))) → Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ β' → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ γ') (λ g''. (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β') → ◌＝◌ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua₀ α' γ').pr₁ (◌↓◌ {𝓤} α' a₁).pr₁} ((patternInTele0).pr₁ record { pr₁ = a ; pr₂ = b }) (inl record { pr₁ = a ; pr₂ = g'' b }))

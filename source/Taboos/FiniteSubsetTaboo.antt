@@ -53,7 +53,7 @@ e pt fe₀ fe₁ fe₂ X 𝕤 ϡ x y (inl (inl i)) = 𝟘-elim {𝓤, 0} {A = �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated †
 abbrev pub † {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕤 : is-set {𝓤} X) → (ϡ : ◌holds {𝓤 + 1} (Kuratowski-finiteness-is-hereditary {𝓤} pt fe₀ fe₁ fe₂ X)) → (x : X) → (y : X) → (z : X) → (p' : ◌holds {𝓤} (F {𝓤} pt fe₀ fe₁ fe₂ X 𝕤 ϡ x y z)) → (x' : ◌+◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} z x) (◌＝◌ {𝓤} {X = X} z y)) → Exists {0, 𝓤} pt (Fin (succ (succ zero))) (λ i. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x''. ◌holds {𝓤} (F {𝓤} pt fe₀ fe₁ fe₂ X 𝕤 ϡ x y x''))} (e {𝓤} pt fe₀ fe₁ fe₂ X 𝕤 ϡ x y i) record { pr₁ = z ; pr₂ = p' })
@@ -62,7 +62,7 @@ abbrev pub † {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated σ
 abbrev pub σ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕤 : is-set {𝓤} X) → (ϡ : ◌holds {𝓤 + 1} (Kuratowski-finiteness-is-hereditary {𝓤} pt₀ fe₀ fe₁ fe₂ X)) → (x : X) → (y : X) → is-surjection {0, 𝓤} pt₀ {X = Fin (succ (succ zero))} {Y = 𝕋 {𝓤, 𝓤} X (F {𝓤} pt₀ fe₀ fe₁ fe₂ X 𝕤 ϡ x y)} (e {𝓤} pt₀ fe₀ fe₁ fe₂ X 𝕤 ϡ x y)
@@ -70,7 +70,7 @@ abbrev pub σ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (
 
 -- @generated is-Kuratowski-finite-subset
 abbrev pub is-Kuratowski-finite-subset {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (A : 𝓟 {𝓤} X) → ◌̇ {𝓤}
-is-Kuratowski-finite-subset pt = UF⋅Powerset-Fin.is-Kuratowski-finite-subset {𝓤} pt
+is-Kuratowski-finite-subset pt X A = UF⋅Powerset-Fin.is-Kuratowski-finite-subset {𝓤} pt X A
 
 -- @generated φ
 abbrev pub φ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕤 : is-set {𝓤} X) → (ϡ : ◌holds {𝓤 + 1} (Kuratowski-finiteness-is-hereditary {𝓤} pt₀ fe₀ fe₁ fe₂ X)) → (x : X) → (y : X) → is-Kuratowski-finite-subset {𝓤} pt₀ X (F {𝓤} pt₀ fe₀ fe₁ fe₂ X 𝕤 ϡ x y)
@@ -96,7 +96,7 @@ having-nonempty-enumeration-entails-inhabitedness pt X (succ n) p' e' σ' = e' (
 
 -- @generated ◌↠◌
 abbrev pub ◌↠◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌↠◌ pt = UF⋅ImageAndSurjection.◌↠◌ {𝓤, 𝓥} pt
+◌↠◌ pt x x' = UF⋅ImageAndSurjection.◌↠◌ {𝓤, 𝓥} pt x x'
 
 -- @generated τ
 abbrev pub τ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕤 : is-set {𝓤} X) → (ϡ : ◌holds {𝓤 + 1} (Kuratowski-finiteness-is-hereditary {𝓤} pt fe₀ fe₁ fe₂ X)) → (x : X) → (y : X) → (n : ℕ) → (eˢ : ◌↠◌ {0, 𝓤} pt (Fin (succ n)) (𝕋 {𝓤, 𝓤} X (S {𝓤} pt fe₀ fe₁ fe₂ X 𝕤 ϡ x y))) → 𝕋 {𝓤, 𝓤} X (S {𝓤} pt fe₀ fe₁ fe₂ X 𝕤 ϡ x y)

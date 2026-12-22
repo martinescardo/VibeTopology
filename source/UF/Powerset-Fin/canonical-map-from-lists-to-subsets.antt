@@ -59,7 +59,7 @@ abbrev pub γ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt�
 
 -- @generated Kuratowski-finite-subset-if-in-image-of-κ
 abbrev pub Kuratowski-finite-subset-if-in-image-of-κ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₂) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (A : 𝓟 {𝓤} X) → (x : UF⋅Powerset-Fin.◌∈image◌ {𝓤, 𝓤 + 1} pt₂ {X = List {𝓤} X} {Y = X → Ω {𝓤}} A (κ {𝓤} pt₁ {X = X} X_is_set)) → is-Kuratowski-finite-subset {𝓤} pt₁ X A
-Kuratowski-finite-subset-if-in-image-of-κ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ X X_is_set A = (pt₅).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = List {𝓤} X} (λ x. ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} (κ {𝓤} pt₁ {X = X} X_is_set x) A)) (is-Kuratowski-finite-subset {𝓤} pt₁ X A) (being-Kuratowski-finite-is-prop {𝓤} pt₁ (𝕋 {𝓤, 𝓤} X A)) (γ {𝓤} pt₀ pt₁ pt₃ pt₄ X X_is_set A)
+Kuratowski-finite-subset-if-in-image-of-κ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ X X_is_set A x = (pt₅).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = List {𝓤} X} (λ x'. ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} (κ {𝓤} pt₁ {X = X} X_is_set x') A)) (is-Kuratowski-finite-subset {𝓤} pt₁ X A) (being-Kuratowski-finite-is-prop {𝓤} pt₁ (𝕋 {𝓤, 𝓤} X A)) (γ {𝓤} pt₀ pt₁ pt₃ pt₄ X X_is_set A) x
 
 -- @generated κ-of-concatenated-lists-is-union
 abbrev pub κ-of-concatenated-lists-is-union {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (l : List {𝓤} X) → (l' : List {𝓤} X) → ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} (κ {𝓤} pt₀ {X = X} X_is_set (◌++◌ {𝓤} {X = X} l l')) (◌∪◌ {𝓤, 𝓤} X pt₀ (κ {𝓤} pt₀ {X = X} X_is_set l) (κ {𝓤} pt₀ {X = X} X_is_set l'))
@@ -101,7 +101,7 @@ s pt₀ pt₁ {X = X} X_is_set pe fe x y = (pt₁).∥∥-rec (◌+◌ {𝓤, �
 
 -- @generated ❴◌❵-𝓚-
 abbrev pub ❴◌❵-𝓚- {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (x : X) → 𝓚 {𝓤} pt X
-❴◌❵-𝓚- pt {X = X} X_is_set = singleton-Kuratowski-finite-subsets-❴◌❵-𝓚- {𝓤} pt {X = X} X_is_set
+❴◌❵-𝓚- pt {X = X} X_is_set x = singleton-Kuratowski-finite-subsets-❴◌❵-𝓚- {𝓤} pt {X = X} X_is_set x
 
 -- @generated Q-singleton
 abbrev pub Q-singleton {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤 + 1}) → (x : X) → Q {𝓤} pt₀ pt₁ X X_is_set pe fe (❴◌❵-𝓚- {𝓤} pt₀ {X = X} X_is_set x)
@@ -117,7 +117,7 @@ Q-is-prop-valued pt₀ pt₁ X X_is_set pe fe A = being-in-the-image-is-prop {�
 
 -- @generated Q-holds-everywhere
 abbrev pub Q-holds-everywhere {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₂) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤 + 1}) → (A : 𝓚 {𝓤} pt₁ X) → Q {𝓤} pt₁ pt₂ X X_is_set pe fe A
-Q-holds-everywhere pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ X X_is_set pe fe = Kuratowski-finite-subset-induction {𝓤, 𝓤 + 1} pt₀ pt₁ pt₃ pt₄ pe fe X X_is_set pt₅ (Q {𝓤} pt₁ pt₂ X X_is_set pe fe) (Q-is-prop-valued {𝓤} pt₁ pt₂ X X_is_set pe fe) (Q-empty {𝓤} pt₁ pt₂ X X_is_set pe fe) (Q-singleton {𝓤} pt₁ pt₂ pt₄ {X = X} X_is_set pe fe) (Q-unions {𝓤} pt₀ pt₁ pt₂ pt₃ pt₄ pt₆ X X_is_set pe fe)
+Q-holds-everywhere pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ X X_is_set pe fe A = Kuratowski-finite-subset-induction {𝓤, 𝓤 + 1} pt₀ pt₁ pt₃ pt₄ pe fe X X_is_set pt₅ (Q {𝓤} pt₁ pt₂ X X_is_set pe fe) (Q-is-prop-valued {𝓤} pt₁ pt₂ X X_is_set pe fe) (Q-empty {𝓤} pt₁ pt₂ X X_is_set pe fe) (Q-singleton {𝓤} pt₁ pt₂ pt₄ {X = X} X_is_set pe fe) (Q-unions {𝓤} pt₀ pt₁ pt₂ pt₃ pt₄ pt₆ X X_is_set pe fe) A
 
 -- @generated goal
 abbrev pub goal {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₂) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤 + 1}) → (A : 𝓟 {𝓤} X) → (x : is-Kuratowski-finite-subset {𝓤} pt₁ X A) → UF⋅Powerset-Fin.◌∈image◌ {𝓤, 𝓤 + 1} pt₂ {X = List {𝓤} X} {Y = X → Ω {𝓤}} A (κ {𝓤} pt₁ {X = X} X_is_set)
@@ -125,7 +125,7 @@ goal pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ X X_is_set pe fe A k = Q-holds-ev
 
 -- @generated in-image-of-κ-if-Kuratowski-finite-subset
 abbrev pub in-image-of-κ-if-Kuratowski-finite-subset {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₂) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (A : 𝓟 {𝓤} X) → (x'' : is-Kuratowski-finite-subset {𝓤} pt₁ X A) → UF⋅Powerset-Fin.◌∈image◌ {𝓤, 𝓤 + 1} pt₂ {X = List {𝓤} X} {Y = X → Ω {𝓤}} A (κ {𝓤} pt₁ {X = X} X_is_set)
-in-image-of-κ-if-Kuratowski-finite-subset pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ X X_is_set pe fe = goal {𝓤} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ X X_is_set pe fe
+in-image-of-κ-if-Kuratowski-finite-subset pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ X X_is_set pe fe A x = goal {𝓤} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ X X_is_set pe fe A x
 
 -- @generated γ₃
 abbrev pub γ₃ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₂) → (pt₇ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₂) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤 + 1}) → (A : 𝓟 {𝓤} X) → ◌≃◌ {𝓤 + 1, 𝓤} (UF⋅Powerset-Fin.◌∈image◌ {𝓤, 𝓤 + 1} pt₂ {X = List {𝓤} X} {Y = X → Ω {𝓤}} A (κ {𝓤} pt₁ {X = X} X_is_set)) (is-Kuratowski-finite-subset {𝓤} pt₁ X A)

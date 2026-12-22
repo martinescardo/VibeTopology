@@ -41,7 +41,7 @@ abbrev pub ℕ∞ᵒ : (fe : FunExt {0, 0}) → Ordᵀ
 
 -- @generated ◌×ᵒ◌
 abbrev pub ◌×ᵒ◌ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (x' : Ordinalᵀ {𝓤}) → (x'' : Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-◌×ᵒ◌ fe = Ordinals⋅ToppedArithmetic.◌×ᵒ◌ {𝓤} fe
+◌×ᵒ◌ fe x' x'' = Ordinals⋅ToppedArithmetic.◌×ᵒ◌ {𝓤} fe x' x''
 
 -- @generated II₁-inr-inr
 abbrev pub II₁-inr-inr : (fe : FunExt {0, 0}) → (w : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌×ᵒ◌ {0} fe (ℕ∞ᵒ fe) (ℕ∞ᵒ fe))) → (pr₁ : ◌＝◌ {0} {X = (ℕ∞ᵒ fe).pr₁.pr₁} (w).pr₁ (x fe).pr₁) → (pr₂ : ◌≺◌ {0} (ℕ∞ᵒ fe).pr₁.pr₁ (ℕ∞ᵒ fe).pr₁.pr₂.pr₁ (ℕ∞ᵒ fe).pr₁.pr₂.pr₂ (ℕ∞ᵒ fe).pr₂ (λ x'. ℕ∞ᵒ fe) (x fe).pr₁ (transport {0, 0} {X = (ℕ∞ᵒ fe).pr₁.pr₁} (λ x'. (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ℕ∞ᵒ fe)) {x = (w).pr₁} {y = (x fe).pr₁} pr₁ (w).pr₂) (x fe).pr₂) → (u : (underlying-type-of-ordinal {0}).⟨◌⟩ (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌×ᵒ◌ {0} fe (ℕ∞ᵒ fe) (ℕ∞ᵒ fe)))) → (pr₁' : ◌＝◌ {0} {X = (ℕ∞ᵒ fe).pr₁.pr₁} (u).pr₁ (w).pr₁) → (pr₂' : ◌≺◌ {0} (ℕ∞ᵒ fe).pr₁.pr₁ (ℕ∞ᵒ fe).pr₁.pr₂.pr₁ (ℕ∞ᵒ fe).pr₁.pr₂.pr₂ (ℕ∞ᵒ fe).pr₂ (λ x'. ℕ∞ᵒ fe) (w).pr₁ (transport {0, 0} {X = (ℕ∞ᵒ fe).pr₁.pr₁} (λ x'. (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ℕ∞ᵒ fe)) {x = (u).pr₁} {y = (w).pr₁} pr₁' (u).pr₂) (w).pr₂) → (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌×ᵒ◌ {0} fe (ℕ∞ᵒ fe) (ℕ∞ᵒ fe))) u (y fe)

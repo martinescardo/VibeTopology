@@ -21,7 +21,7 @@ from VibeTopology.UF.Sets use is-set
 
 -- @generated c
 abbrev pub c {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (fe₂ : FunExt {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 0} sq₀) → (sq₂ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (X : ◌̇ {𝓤}) → (x : 𝕋 {𝓤} pt₀ X) → 𝕋₂ {𝓤} fe₁ sq₀ X
-c fe₀ fe₁ fe₂ pt₀ pt₁ sq₀ sq₁ sq₂ X = totally-separated-reflection.extᵀ {𝓤, 𝓤} pt₀ pt₁ fe₂ fe₁ pt₁ {X = X} {A = 𝕋₂ {𝓤} fe₁ sq₀ X} (𝕋₂-is-totally-separated {𝓤} fe₀ fe₁ pt₀ pt₁ sq₀ sq₁ sq₂ X) (τ {𝓤} fe₁ sq₀ {X = X})
+c fe₀ fe₁ fe₂ pt₀ pt₁ sq₀ sq₁ sq₂ X x = totally-separated-reflection.extᵀ {𝓤, 𝓤} pt₀ pt₁ fe₂ fe₁ pt₁ {X = X} {A = 𝕋₂ {𝓤} fe₁ sq₀ X} (𝕋₂-is-totally-separated {𝓤} fe₀ fe₁ pt₀ pt₁ sq₀ sq₁ sq₂ X) (τ {𝓤} fe₁ sq₀ {X = X}) x
 
 -- @generated c-triangle
 abbrev pub c-triangle {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → (fe₂ : FunExt {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 0} sq₀) → (sq₂ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (X : ◌̇ {𝓤}) → ◌∼◌ {𝓤, 𝓤} X (λ x. 𝕋₂ {𝓤} fe₁ sq₀ X) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = 𝕋 {𝓤} pt₀ X} {Z = λ x. 𝕋₂ {𝓤} fe₁ sq₀ X} (c {𝓤} fe₀ fe₁ fe₂ pt₀ pt₁ sq₀ sq₁ sq₂ X) (ηᵀ {𝓤} pt₀ {X = X})) (τ {𝓤} fe₁ sq₀ {X = X})
@@ -29,7 +29,7 @@ c-triangle fe₀ fe₁ fe₂ pt₀ pt₁ sq₀ sq₁ sq₂ X = totally-separated
 
 -- @generated c⁻¹
 abbrev pub c⁻¹ {𝓤} : (fe : FunExt {𝓤, 0}) → (pt : propositional-truncations-exist₁ {𝓤}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (X : ◌̇ {𝓤}) → (x : 𝕋₂ {𝓤} fe sq₀ X) → 𝕋 {𝓤} pt X
-c⁻¹ fe pt sq₀ sq₁ X = extension {𝓤, 𝓤} fe sq₀ fe sq₁ {X = X} {A = 𝕋 {𝓤} pt X} (totally-separated-reflection.𝕋-is-totally-separated {𝓤} fe pt X) (totally-separated-reflection.ηᵀ {𝓤} pt {X = X})
+c⁻¹ fe pt sq₀ sq₁ X x = extension {𝓤, 𝓤} fe sq₀ fe sq₁ {X = X} {A = 𝕋 {𝓤} pt X} (totally-separated-reflection.𝕋-is-totally-separated {𝓤} fe pt X) (totally-separated-reflection.ηᵀ {𝓤} pt {X = X}) x
 
 -- @generated c⁻¹-triangle
 abbrev pub c⁻¹-triangle {𝓤} : (fe : FunExt {𝓤, 0}) → (pt : propositional-truncations-exist₁ {𝓤}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (X : ◌̇ {𝓤}) → ◌∼◌ {𝓤, 𝓤} X (λ x. 𝕋 {𝓤} pt X) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = 𝕋₂ {𝓤} fe sq₀ X} {Z = λ x. 𝕋 {𝓤} pt X} (c⁻¹ {𝓤} fe pt sq₀ sq₁ X) (τ {𝓤} fe sq₀ {X = X})) (ηᵀ {𝓤} pt {X = X})

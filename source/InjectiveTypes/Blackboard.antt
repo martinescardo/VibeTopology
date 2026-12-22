@@ -43,11 +43,11 @@ abbrev pub Π-extension {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {�
 
 -- @generated ◌/◌
 abbrev pub ◌/◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → ◌̇ {𝓦}) → (x' : X → Y) → (x'' : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌/◌ {X = X} {Y = Y} f'' j' = Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j'
+◌/◌ {X = X} {Y = Y} f'' j' x = Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' x
 
 -- @generated f/j
 abbrev pub f/j {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (x : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-f/j {X = X} {Y = Y} f'' j' = Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j'
+f/j {X = X} {Y = Y} f'' j' x = Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' x
 
 -- @generated Π-extension-property
 abbrev pub Π-extension-property {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j') → (x' : X) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' (j' x')) (f'' x')
@@ -155,7 +155,7 @@ f'₁ D' φ' {X = X} {Y = Y} j' e' f'' y = aflabby-extension {𝓦, 𝓤 ⊔ �
 
 -- @generated q
 abbrev pub q {𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦}) → (φ' : aflabby {𝓦, 𝓤 ⊔ 𝓥} D') → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j' : X → Y) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j') → (f'' : X → D') → (x : X) → (w : fiber {𝓤, 𝓥} {X = X} {Y = Y} j' (j' x)) → ◌＝◌ {𝓦} {X = D'} (f'₁ {𝓦, 𝓤, 𝓥} D' φ' {X = X} {Y = Y} j' e' f'' (j' x)) (g₃ {𝓦, 𝓤, 𝓥} D' φ' {X = X} {Y = Y} j' e' f'' (j' x) w)
-q D' φ' {X = X} {Y = Y} j' e' f'' x = aflabby-extension-property {𝓦, 𝓤 ⊔ 𝓥} {D = D'} φ' record { pr₁ = fiber {𝓤, 𝓥} {X = X} {Y = Y} j' (j' x) ; pr₂ = e' (j' x) } (g₃ {𝓦, 𝓤, 𝓥} D' φ' {X = X} {Y = Y} j' e' f'' (j' x))
+q D' φ' {X = X} {Y = Y} j' e' f'' x w = aflabby-extension-property {𝓦, 𝓤 ⊔ 𝓥} {D = D'} φ' record { pr₁ = fiber {𝓤, 𝓥} {X = X} {Y = Y} j' (j' x) ; pr₂ = e' (j' x) } (g₃ {𝓦, 𝓤, 𝓥} D' φ' {X = X} {Y = Y} j' e' f'' (j' x)) w
 
 -- @generated p
 abbrev pub p {𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦}) → (φ' : aflabby {𝓦, 𝓤 ⊔ 𝓥} D') → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j' : X → Y) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j') → (f'' : X → D') → (x : X) → ◌＝◌ {𝓦} {X = D'} (f'₁ {𝓦, 𝓤, 𝓥} D' φ' {X = X} {Y = Y} j' e' f'' (j' x)) (f'' x)
@@ -203,7 +203,7 @@ abbrev pub Σ-extension {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {�
 
 -- @generated f∖j
 abbrev pub f∖j {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (x : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-f∖j {X = X} {Y = Y} f'' j' = Σ-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j'
+f∖j {X = X} {Y = Y} f'' j' x = Σ-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' x
 
 -- @generated F₁
 abbrev pub F₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (x : MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} f'') → MLTT⋅Sigma-Type.Σ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (f∖j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j')
@@ -303,7 +303,7 @@ abbrev pub Σ-extension-left-Kan {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → 
 
 -- @generated ◌∖◌
 abbrev pub ◌∖◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → ◌̇ {𝓦}) → (x' : X → Y) → (x'' : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌∖◌ {X = X} {Y = Y} f'' j' = Σ-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j'
+◌∖◌ {X = X} {Y = Y} f'' j' x = Σ-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' x
 
 -- @generated ◌≾◌-explicitly
 abbrev pub ◌≾◌-explicitly {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → ◌＝◌ {((𝓤 + 1) ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)} {X = Type ((𝓤 ⊔ 𝓥) ⊔ 𝓦)} (◌≾◌ {𝓤, 𝓥, 𝓦} {X = X} A B) ((x : X) → A x → B x)
@@ -311,7 +311,7 @@ abbrev pub ◌≾◌-explicitly {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X
 
 -- @generated 2nd-Π-extension-formula'
 abbrev pub 2nd-Π-extension-formula' {𝓤 𝓥 𝓦} : (fe₀ : FunExt {𝓤, 𝓥 ⊔ 𝓦}) → (fe₁ : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (y : Y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' y) (◌≾◌ {𝓤, 𝓥, 𝓦} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (j' x) y) f'')
-2nd-Π-extension-formula' fe₀ fe₁ {X = X} {Y = Y} f'' j' = 2nd-Π-extension-formula {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} {Y = Y} f'' j'
+2nd-Π-extension-formula' fe₀ fe₁ {X = X} {Y = Y} f'' j' y = 2nd-Π-extension-formula {𝓤, 𝓥, 𝓦} fe₀ fe₁ {X = X} {Y = Y} f'' j' y
 
 -- @generated 2nd-Σ-extension-formula
 abbrev pub 2nd-Σ-extension-formula {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (y : Y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f∖j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' y) (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {𝓥} {X = Y} (j' x) y) (f'' x)))
@@ -483,7 +483,7 @@ c₁ ua R' D' i X Y = ainjective-resizing {𝓤, 𝓤, 𝓤, 𝓤 + 1, 𝓤} R' 
 
 -- @generated ainjective-is-retract-of-power-of-universe
 abbrev pub ainjective-is-retract-of-power-of-universe {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (D' : ◌̇ {𝓤}) → (x : is-univalent {𝓤}) → (x' : ainjective-type {𝓤, 𝓤, 𝓤 + 1} D') → retract◌of◌ {𝓤, 𝓤 + 1} D' (D' → ◌̇ {𝓤})
-ainjective-is-retract-of-power-of-universe fe₀ fe₁ D' ua = embedding-retract {𝓤, 𝓤 + 1} D' (D' → ◌̇ {𝓤}) (Id {𝓤} {X = D'}) (UA-Id-embedding {𝓤} ua fe₀ fe₁ D')
+ainjective-is-retract-of-power-of-universe fe₀ fe₁ D' ua x = embedding-retract {𝓤, 𝓤 + 1} D' (D' → ◌̇ {𝓤}) (Id {𝓤} {X = D'}) (UA-Id-embedding {𝓤} ua fe₀ fe₁ D') x
 
 -- @generated d₂
 abbrev pub d₂ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (R' : propositional-resizing {𝓤 + 1, 𝓤}) → (D' : ◌̇ {𝓤}) → (i : ainjective-type {𝓤, 𝓤, 𝓤} D') → retract◌of◌ {𝓤, 𝓤 + 1} D' (D' → ◌̇ {𝓤})
@@ -507,7 +507,7 @@ universes-are-ainjective-Π fe ua X Y j' e' f'' = record { pr₁ = ◌/◌ {𝓤
 
 -- @generated φ₃
 abbrev pub φ₃ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (D' : ◌̇ {𝓤}) → (i : ainjective-type {𝓤, 𝓤, 𝓤 + 1} D') → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (x : retract◌of◌ {𝓤, 𝓤 + 1} D' (D' → ◌̇ {𝓤})) → ainjective-type {𝓤, 𝓤, 𝓤} D'
-φ₃ fe₀ fe₁ ua D' i X Y = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D' (D' → ◌̇ {𝓤}) (power-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} fe₁ D' (◌̇ {𝓤 ⊔ 𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} fe₀ ua))
+φ₃ fe₀ fe₁ ua D' i X Y x = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D' (D' → ◌̇ {𝓤}) (power-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} fe₁ D' (◌̇ {𝓤 ⊔ 𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} fe₀ ua)) x
 
 -- @generated ainjective-resizing₀
 abbrev pub ainjective-resizing₀ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (x : is-univalent {𝓤}) → (D' : ◌̇ {𝓤}) → (x' : ainjective-type {𝓤, 𝓤, 𝓤 + 1} D') → ainjective-type {𝓤, 𝓤, 𝓤} D'
@@ -519,11 +519,11 @@ ainjective-resizing₁ D' i X Y j' e' f'' = aflabby-types-are-ainjective {𝓦, 
 
 -- @generated ainjective-resizing₂
 abbrev pub ainjective-resizing₂ {𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D') → ainjective-type {𝓦, 𝓤, 𝓤} D'
-ainjective-resizing₂ = ainjective-resizing₁ {𝓦, 𝓤, 𝓤, 𝓥}
+ainjective-resizing₂ D' x = ainjective-resizing₁ {𝓦, 𝓤, 𝓤, 𝓥} D' x
 
 -- @generated ainjective-resizing₃
 abbrev pub ainjective-resizing₃ {𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D') → ainjective-type {𝓦, 0, 𝓤} D'
-ainjective-resizing₃ = ainjective-resizing₁ {𝓦, 0, 𝓤, 𝓥}
+ainjective-resizing₃ D' x = ainjective-resizing₁ {𝓦, 0, 𝓤, 𝓥} D' x
 
 -- @generated equiv-to-ainjective
 abbrev pub equiv-to-ainjective {𝓦' 𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦'}) → (D'' : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D'') → (x' : ◌≃◌ {𝓦', 𝓦} D' D'') → ainjective-type {𝓦', 𝓤, 𝓥} D'
@@ -531,7 +531,7 @@ equiv-to-ainjective D' D'' i e' X Y = retract-of-ainjective {𝓦', 𝓦, 𝓤, 
 
 -- @generated universes-are-ainjective
 abbrev pub universes-are-ainjective {𝓤 𝓥} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (◌̇ {𝓤 ⊔ 𝓥})
-universes-are-ainjective fe = universes-are-ainjective-Π {𝓤, 𝓥} fe
+universes-are-ainjective fe x = universes-are-ainjective-Π {𝓤, 𝓥} fe x
 
 -- @generated every-type-can-be-embedded-into-an-ainjective-type
 abbrev pub every-type-can-be-embedded-into-an-ainjective-type {𝓤 𝓥} : (fe₀ : FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤 ⊔ 𝓥}) → Sigma {(𝓤 + 2) ⊔ (𝓥 + 2), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {(𝓤 ⊔ 𝓥) + 1}) (λ D'. Sigma {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌↪◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} X D') (λ e'. ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} D'))
@@ -575,7 +575,7 @@ a₂ fe ua X Y = universes-are-ainjective-Π {𝓤, 𝓤} fe ua X Y
 
 -- @generated b₂
 abbrev pub b₂ {𝓤 𝓥} : (x : is-embedding {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥})) → (x' : ainjective-type {𝓤 + 1, 𝓤 + 1, (𝓤 ⊔ 𝓥) + 1} (◌̇ {𝓤})) → retract◌of◌ {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓤}) (◌̇ {𝓤 ⊔ 𝓥})
-b₂ = embedding-retract {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓤}) (◌̇ {𝓤 ⊔ 𝓥}) (Lift {𝓤, 𝓥})
+b₂ x x' = embedding-retract {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓤}) (◌̇ {𝓤 ⊔ 𝓥}) (Lift {𝓤, 𝓥}) x x'
 
 -- @generated ρ
 abbrev pub ρ {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (R' : Propositional-resizing {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤}) → retract◌of◌ {𝓤 + 1, (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {𝓤}) (◌̇ {𝓤 ⊔ 𝓥})
@@ -587,7 +587,7 @@ universe-retract fe ua₀ ua₁ R' = record { pr₁ = ρ {𝓤, 𝓥} fe ua₀ u
 
 -- @generated universes-are-ainjective-Π'
 abbrev pub universes-are-ainjective-Π' {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (x : is-univalent {𝓤}) → ainjective-type {𝓤 + 1, 𝓤, 𝓤} (◌̇ {𝓤})
-universes-are-ainjective-Π' fe = universes-are-ainjective-Π {𝓤, 𝓤} fe
+universes-are-ainjective-Π' fe x = universes-are-ainjective-Π {𝓤, 𝓤} fe x
 
 -- @generated Π-extension-equivalence
 abbrev pub Π-extension-equivalence {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j') → (x' : X) → is-equiv {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} {X = Π {𝓤 ⊔ 𝓥, 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x''. ◌＝◌ {𝓥} {X = Y} (j' x'') (j' x'))} (λ x''. f'' (x'').pr₁)} {Y = f'' x'} (Π-proj {𝓤 ⊔ 𝓥, 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x''. ◌＝◌ {𝓥} {X = Y} (j' x'') (j' x'))} (λ x''. f'' (x'').pr₁) record { pr₁ = x' ; pr₂ = refl {x = j' x'} })
@@ -671,11 +671,11 @@ abbrev pub Σ-image-of-singleton {𝓤} : (fe : FunExt {𝓤, 𝓤 + 1}) → {X 
 
 -- @generated Σ-image-of-singleton'
 abbrev pub Σ-image-of-singleton' {𝓤} : (fe : FunExt {𝓤, 𝓤 + 1}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (x : is-univalent {𝓤}) → (j' : X → Y) → (x' : X) → ◌＝◌ {𝓤 + 1} {X = Y → ◌̇ {(𝓤 ⊔ 𝓤) ⊔ 𝓤}} (◌∖◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} (Id {𝓤} {X = X} x') j') (Id {𝓤} {X = Y} (j' x'))
-Σ-image-of-singleton' fe {X = X} {Y = Y} = Σ-image-of-singleton {𝓤} fe {X = X} {Y = Y}
+Σ-image-of-singleton' fe {X = X} {Y = Y} x j' x' = Σ-image-of-singleton {𝓤} fe {X = X} {Y = Y} x j' x'
 
 -- @generated Σ-image-of-singleton-lemma'
 abbrev pub Σ-image-of-singleton-lemma' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j' : X → Y) → (x : X) → (y : Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓥} (◌∖◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} (Id {𝓤} {X = X} x) j' y) (◌＝◌ {𝓥} {X = Y} (j' x) y)
-Σ-image-of-singleton-lemma' {X = X} {Y = Y} = Σ-image-of-singleton-lemma {𝓤, 𝓥} {X = X} {Y = Y}
+Σ-image-of-singleton-lemma' {X = X} {Y = Y} j' x y = Σ-image-of-singleton-lemma {𝓤, 𝓥} {X = X} {Y = Y} j' x y
 
 -- @generated Σ-observation
 abbrev pub Σ-observation {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j') → (a' : X) → ◌≃◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f'' a') (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {𝓥} {X = Y} (j' x') (j' a')) (f'' x')))
@@ -787,7 +787,7 @@ abbrev pub /-extension-is-embedding-special-case-φγ {𝓤} : (fe : FunExt {�
 
 -- @generated /-extension-is-embedding-special-case-γφ
 abbrev pub /-extension-is-embedding-special-case-γφ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (A : P → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = P → ◌̇ {𝓤}} (/-extension-is-embedding-special-case-γ {𝓤} P i fe'' ua (/-extension-is-embedding-special-case-φ {𝓤} P i fe'' ua A)) A
-/-extension-is-embedding-special-case-γφ P i fe'' ua = /-extension-is-embedding-special-case-rs {𝓤} P i fe'' ua
+/-extension-is-embedding-special-case-γφ P i fe'' ua A = /-extension-is-embedding-special-case-rs {𝓤} P i fe'' ua A
 
 -- @generated /-extension-is-embedding-special-case-φ-is-equiv
 abbrev pub /-extension-is-embedding-special-case-φ-is-equiv {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = /-extension-is-embedding-special-case-M {𝓤} P i fe'' ua} (/-extension-is-embedding-special-case-φ {𝓤} P i fe'' ua)
@@ -811,7 +811,7 @@ abbrev pub /-extension-is-embedding-r {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇
 
 -- @generated /-extension-is-embedding-s
 abbrev pub /-extension-is-embedding-s {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j' : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j') → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : X → ◌̇ {𝓤}) → (x' : Y) → ◌̇ {𝓤}
-/-extension-is-embedding-s X Y j' i fe'' ua f'' = ◌/◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} f'' j'
+/-extension-is-embedding-s X Y j' i fe'' ua f'' x = ◌/◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} f'' j' x
 
 -- @generated /-extension-is-embedding-κ
 abbrev pub /-extension-is-embedding-κ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j' : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j') → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (g' : Y → ◌̇ {𝓤}) → ◌≾◌ {𝓤, 𝓤, 𝓤} {X = Y} g' (/-extension-is-embedding-s {𝓤} X Y j' i fe'' ua (/-extension-is-embedding-r {𝓤} X Y j' i fe'' ua g'))
@@ -827,7 +827,7 @@ abbrev pub /-extension-is-embedding-feuu {𝓤} : (X : ◌̇ {𝓤}) → (Y : �
 
 -- @generated /-extension-is-embedding-rs
 abbrev pub /-extension-is-embedding-rs {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j' : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j') → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f'' : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (/-extension-is-embedding-r {𝓤} X Y j' i fe'' ua (/-extension-is-embedding-s {𝓤} X Y j' i fe'' ua f'')) f''
-/-extension-is-embedding-rs fe X Y j' i fe'' ua = Π-extension-is-extension' {𝓤, 𝓤} fe ua fe'' {X = X} {Y = Y} j' i
+/-extension-is-embedding-rs fe X Y j' i fe'' ua f'' = Π-extension-is-extension' {𝓤, 𝓤} fe ua fe'' {X = X} {Y = Y} j' i f''
 
 -- @generated /-extension-is-embedding-q
 abbrev pub /-extension-is-embedding-q {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j' : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j') → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f'' : X → ◌̇ {𝓤}) → (x : X) → (C : ◌/◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x'. ◌̇ {(𝓤 ⊔ 𝓤) ⊔ 𝓤}} (◌/◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} f'' j') j') j' (j' x)) → (x' : X) → (p' : ◌＝◌ {𝓤} {X = Y} (j' x') (j' x)) → ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ v. ◌＝◌ {𝓤} {X = Y} (j' v) (j' x))} record { pr₁ = x ; pr₂ = refl {x = j' x} } record { pr₁ = x' ; pr₂ = p' }
@@ -895,7 +895,7 @@ abbrev pub /-extension-is-embedding-φγ {𝓤} : (X : ◌̇ {𝓤}) → (Y : �
 
 -- @generated /-extension-is-embedding-γφ
 abbrev pub /-extension-is-embedding-γφ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j' : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j') → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f'' : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (/-extension-is-embedding-γ {𝓤} X Y j' i fe'' ua (/-extension-is-embedding-φ {𝓤} X Y j' i fe'' ua f'')) f''
-/-extension-is-embedding-γφ fe X Y j' i fe'' ua = /-extension-is-embedding-rs {𝓤} fe X Y j' i fe'' ua
+/-extension-is-embedding-γφ fe X Y j' i fe'' ua f'' = /-extension-is-embedding-rs {𝓤} fe X Y j' i fe'' ua f''
 
 -- @generated /-extension-is-embedding-φ-is-equiv
 abbrev pub /-extension-is-embedding-φ-is-equiv {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j' : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j') → (fe'' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = /-extension-is-embedding-M {𝓤} X Y j' i fe'' ua} (/-extension-is-embedding-φ {𝓤} X Y j' i fe'' ua)

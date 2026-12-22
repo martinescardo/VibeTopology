@@ -333,7 +333,7 @@ subuniverse-aflabby-Π ua A φ' α κ' P i' f'' = record { pr₁ = record { pr�
 
 -- @generated ◌is-of-hlevel◌
 abbrev pub ◌is-of-hlevel◌ {𝓤} : (x : ◌̇ {𝓤}) → (x' : ℕ) → ◌̇ {𝓤}
-◌is-of-hlevel◌ = UF⋅HLevels.◌is-of-hlevel◌
+◌is-of-hlevel◌ x x' = UF⋅HLevels.◌is-of-hlevel◌ {𝓤} x x'
 
 -- @generated ℍ-aflabby
 abbrev pub ℍ-aflabby {𝓤} : (ua : Univalence {𝓤}) → (n' : ℕ) → aflabby {𝓤 + 1, 𝓤} (Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ X''. ◌is-of-hlevel◌ {𝓤} X'' n'))
@@ -409,7 +409,7 @@ b ua₀ ua₁ D' i' X'' Y X''' Y' = power-of-ainjective {𝓤, 𝓤 + 1, 𝓤, �
 
 -- @generated c
 abbrev pub c {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (D' : ◌̇ {𝓤}) → (i' : ainjective-type {𝓤, 𝓤, 𝓤 + 1} D') → (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (x : retract◌of◌ {𝓤, 𝓤 + 1} D' (D' → ◌̇ {𝓤})) → ainjective-type {𝓤, 𝓤, 𝓤} D'
-c ua₀ ua₁ D' i' X'' Y = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D' (D' → ◌̇ {𝓤}) (b {𝓤} ua₀ ua₁ D' i' X'' Y)
+c ua₀ ua₁ D' i' X'' Y x = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D' (D' → ◌̇ {𝓤}) (b {𝓤} ua₀ ua₁ D' i' X'' Y) x
 
 -- @generated ainjective-resizing₀
 abbrev pub ainjective-resizing₀ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (D' : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓤, 𝓤 + 1} D') → ainjective-type {𝓤, 𝓤, 𝓤} D'
@@ -425,19 +425,19 @@ ainjective-resizing₁ D' i' X'' Y = b₁ {𝓦, 𝓤, 𝓣, 𝓥} D' i' X'' Y X
 
 -- @generated ainjective-resizing₂
 abbrev pub ainjective-resizing₂ {𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D') → ainjective-type {𝓦, 𝓤, 𝓤} D'
-ainjective-resizing₂ D' = ainjective-resizing₁ {𝓦, 𝓤, 𝓤, 𝓥} D'
+ainjective-resizing₂ D' x = ainjective-resizing₁ {𝓦, 𝓤, 𝓤, 𝓥} D' x
 
 -- @generated ainjective-resizing₃
 abbrev pub ainjective-resizing₃ {𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D') → ainjective-type {𝓦, 0, 𝓤} D'
-ainjective-resizing₃ D' = ainjective-resizing₁ {𝓦, 0, 𝓤, 𝓥} D'
+ainjective-resizing₃ D' x = ainjective-resizing₁ {𝓦, 0, 𝓤, 𝓥} D' x
 
 -- @generated ainjective-resizing₄
 abbrev pub ainjective-resizing₄ {𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D') → ainjective-type {𝓦, 𝓤, 0} D'
-ainjective-resizing₄ D' = ainjective-resizing₁ {𝓦, 𝓤, 0, 𝓥} D'
+ainjective-resizing₄ D' x = ainjective-resizing₁ {𝓦, 𝓤, 0, 𝓥} D' x
 
 -- @generated ainjective-resizing₅
 abbrev pub ainjective-resizing₅ {𝓦 𝓤} : (D' : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 0} D') → ainjective-type {𝓦, 𝓤, 𝓤} D'
-ainjective-resizing₅ D' = ainjective-resizing₁ {𝓦, 𝓤, 𝓤, 0} D'
+ainjective-resizing₅ D' x = ainjective-resizing₁ {𝓦, 𝓤, 𝓤, 0} D' x
 
 -- @generated ainjective-resizing₆
 abbrev pub ainjective-resizing₆ {𝓦 𝓤} : (D' : ◌̇ {𝓦}) → ◌↔◌ {𝓦 ⊔ (𝓤 + 1), 𝓦 ⊔ (𝓤 + 1)} (ainjective-type {𝓦, 𝓤, 0} D') (ainjective-type {𝓦, 𝓤, 𝓤} D')
@@ -509,7 +509,7 @@ injective-∥retract∥-of-power-of-universe ua₀ ua₁ pt₀ pt₁ D' i' = emb
 
 -- @generated φ₆
 abbrev pub φ₆ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤 + 1}) → (D' : ◌̇ {𝓤}) → (i' : injective-type {𝓤, 𝓤, 𝓤 + 1} D' pt) → (x : retract◌of◌ {𝓤, 𝓤 + 1} D' (D' → ◌̇ {𝓤})) → ainjective-type {𝓤, 𝓤, 𝓤} D'
-φ₆ ua₀ ua₁ pt D' i' = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D' (D' → ◌̇ {𝓤}) (power-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} ua₀ ua₁ D' (◌̇ {𝓤 ⊔ 𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} ua₀))
+φ₆ ua₀ ua₁ pt D' i' x = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D' (D' → ◌̇ {𝓤}) (power-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} ua₀ ua₁ D' (◌̇ {𝓤 ⊔ 𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} ua₀)) x
 
 -- @generated γ₅
 abbrev pub γ₅ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (D' : ◌̇ {𝓤}) → (i' : injective-type {𝓤, 𝓤, 𝓤 + 1} D' pt₀) → (pt₀).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤} D')
@@ -525,7 +525,7 @@ injectivity-is-prop D' ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt = injective.
 
 -- @generated ∥ainjective∥-gives-injective
 abbrev pub ∥ainjective∥-gives-injective {𝓦 𝓤 𝓥} : (ua₀ : Univalence {𝓦 ⊔ 𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (ua₃ : Univalence {(𝓦 ⊔ 𝓤) ⊔ (𝓥 + 1)}) → (ua₄ : Univalence {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)}) → (ua₅ : Univalence {𝓤 ⊔ 𝓥}) → (ua₆ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₂ {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1), (𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)} pt₁) → (D' : ◌̇ {𝓦}) → (x : (pt₁).∥◌∥ (ainjective-type {𝓦, 𝓤, 𝓥} D')) → injective-type {𝓦, 𝓤, 𝓥} D' pt₀
-∥ainjective∥-gives-injective ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt₀ pt₁ pt₂ D' = (pt₂).∥∥-rec (ainjective-type {𝓦, 𝓤, 𝓥} D') (injective-type {𝓦, 𝓤, 𝓥} D' pt₀) (injectivity-is-prop {𝓦, 𝓤, 𝓥} D' ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt₀) (ainjective-gives-injective {𝓦, 𝓤, 𝓥} pt₀ D')
+∥ainjective∥-gives-injective ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt₀ pt₁ pt₂ D' x = (pt₂).∥∥-rec (ainjective-type {𝓦, 𝓤, 𝓥} D') (injective-type {𝓦, 𝓤, 𝓥} D' pt₀) (injectivity-is-prop {𝓦, 𝓤, 𝓥} D' ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt₀) (ainjective-gives-injective {𝓦, 𝓤, 𝓥} pt₀ D') x
 
 -- @generated L
 abbrev pub L {𝓤} : (ω : Ω-resizing {𝓤}) → (D' : ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -561,7 +561,7 @@ L-ainjective ua₀ ua₁ ω D' X'' Y = equiv-to-ainjective {𝓤, 𝓤 + 1, 𝓤
 
 -- @generated φ₇
 abbrev pub φ₇ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ω : Ω-resizing {𝓤}) → (D' : ◌̇ {𝓤}) → (x : retract◌of◌ {𝓤, 𝓤} D' (L {𝓤} ω D')) → ainjective-type {𝓤, 𝓤, 𝓤} D'
-φ₇ ua₀ ua₁ ω D' = retract-of-ainjective {𝓤, 𝓤, 𝓤, 𝓤} D' (𝓛-resizing {𝓤} ω D').pr₁ (L-ainjective {𝓤} ua₀ ua₁ ω D')
+φ₇ ua₀ ua₁ ω D' x = retract-of-ainjective {𝓤, 𝓤, 𝓤, 𝓤} D' (𝓛-resizing {𝓤} ω D').pr₁ (L-ainjective {𝓤} ua₀ ua₁ ω D') x
 
 -- @generated γ₇
 abbrev pub γ₇ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (ω : Ω-resizing {𝓤}) → (D' : ◌̇ {𝓤}) → (x : injective-type {𝓤, 𝓤, 𝓤} D' pt₀) → (pt₁).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤} D')
@@ -585,7 +585,7 @@ injective-resizing ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ ω₀ ua₂ ua₃ u
 
 -- @generated b₈
 abbrev pub b₈ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₁) → (R : propositional-resizing {𝓤 + 1, 𝓤}) → (D' : ◌̇ {𝓤}) → (x : (pt₁).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤 + 1} D')) → injective-type {𝓤, 𝓤, 𝓤 + 1} D' pt₀
-b₈ ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ R D' = ∥ainjective∥-gives-injective {𝓤, 𝓤, 𝓤 + 1} ua₀ ua₁ ua₁ ua₂ ua₂ ua₁ ua₂ pt₀ pt₁ pt₂ D'
+b₈ ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ R D' x = ∥ainjective∥-gives-injective {𝓤, 𝓤, 𝓤 + 1} ua₀ ua₁ ua₁ ua₂ ua₂ ua₁ ua₂ pt₀ pt₁ pt₂ D' x
 
 -- @generated a₈
 abbrev pub a₈ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 2} pt₀) → (R : propositional-resizing {𝓤 + 1, 𝓤}) → (D' : ◌̇ {𝓤}) → (x : injective-type {𝓤, 𝓤, 𝓤 + 1} D' pt₀) → (pt₁).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤 + 1} D')
@@ -673,7 +673,7 @@ g₆ pt {A = A} {D = D'} i' {X = X''} {Y = Y} j' e' f'' = uncurry {𝓤, 𝓣, �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X'' : ◌̇ {𝓤}) → (Y : X'' → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X'' Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X'' Y
 
 -- @generated ψ₂
 abbrev pub ψ₂ {𝓣 𝓦 𝓤 𝓥} : (pt : propositional-truncations-exist₁ {((𝓣 ⊔ 𝓦) ⊔ 𝓤) ⊔ 𝓥}) → {A : ◌̇ {𝓣}} → {D : ◌̇ {𝓦}} → (i' : injective-type {𝓦, 𝓣 ⊔ 𝓤, 𝓣 ⊔ 𝓥} D pt) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j' : X → Y) → (e' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j') → (f'' : X → A → D) → Exists {(𝓣 ⊔ 𝓦) ⊔ 𝓥, (𝓣 ⊔ 𝓦) ⊔ 𝓤} pt (◌×'◌ {𝓥, 𝓣} Y A → D) (λ g'. ◌∼◌ {𝓣 ⊔ 𝓤, 𝓦} (◌×'◌ {𝓤, 𝓣} X A) (λ x. D) (◌∘◌ {𝓣 ⊔ 𝓤, 𝓣 ⊔ 𝓥, 𝓦} {X = ◌×'◌ {𝓤, 𝓣} X A} {Y = ◌×'◌ {𝓥, 𝓣} Y A} {Z = λ x. D} g' (k₂ {𝓣, 𝓦, 𝓤, 𝓥} pt {A = A} {D = D} i' {X = X} {Y = Y} j' e' f'')) (g₆ {𝓣, 𝓦, 𝓤, 𝓥} pt {A = A} {D = D} i' {X = X} {Y = Y} j' e' f''))
@@ -777,7 +777,7 @@ reflective-Ω ua R = reflective-n-type-subuniverse-Σ {𝓤} ua R zero
 
 -- @generated retract-extension
 abbrev pub retract-extension {𝓤 𝓥 𝓦 𝓦'} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (f''' : X → ◌̇ {𝓦'}) → (j' : X → Y) → (x : (x : X) → retract◌of◌ {𝓦, 𝓦'} (f'' x) (f''' x)) → (y : Y) → retract◌of◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦'} (◌↑◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j' y) (◌↑◌ {𝓤, 𝓥, 𝓦'} {X = X} {Y = Y} f''' j' y)
-retract-extension ua₀ ua₁ {X = X''} {Y = Y} = InjectiveTypes⋅Blackboard.retract-extension {𝓤, 𝓥, 𝓦, 𝓦'} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X''} {Y = Y}
+retract-extension ua₀ ua₁ {X = X''} {Y = Y} f'' f''' j' x y = InjectiveTypes⋅Blackboard.retract-extension {𝓤, 𝓥, 𝓦, 𝓦'} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X''} {Y = Y} f'' f''' j' x y
 
 -- @generated φ₄
 abbrev pub φ₄ {𝓤' 𝓤 𝓦 𝓣} : (pt : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓦) ⊔ 𝓣}) → (D' : ◌̇ {𝓤'}) → (D'' : ◌̇ {𝓤}) → (i' : injective-type {𝓤, 𝓦, 𝓣} D'' pt) → (r' : D'' → D') → (s' : D' → D'') → (rs' : ◌∼◌ {𝓤', 𝓤'} D' (λ x. D') (λ x. r' (s' x)) (λ x. x)) → {X : ◌̇ {𝓦}} → {Y : ◌̇ {𝓣}} → (j' : X → Y) → (e' : is-embedding {𝓦, 𝓣} {X = X} {Y = Y} j') → (f'' : X → D') → (x : Sigma {𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓦} (Y → D'') (λ f'''. ◌∼◌ {𝓦, 𝓤} X (λ x. D'') (◌∘◌ {𝓦, 𝓣, 𝓤} {X = X} {Y = Y} {Z = λ x. D''} f''' j') (◌∘◌ {𝓦, 𝓤', 𝓤} {X = X} {Y = D'} {Z = λ x. D''} s' f''))) → Sigma {𝓤' ⊔ 𝓣, 𝓤' ⊔ 𝓦} (Y → D') (λ f'''. ◌∼◌ {𝓦, 𝓤'} X (λ x'. D') (◌∘◌ {𝓦, 𝓣, 𝓤'} {X = X} {Y = Y} {Z = λ x'. D'} f''' j') f'')
@@ -793,11 +793,11 @@ retract-of-injective pt₀ pt₁ pt₂ D' D'' i' r' = λ X'' Y j' e' f''. γ₃ 
 
 -- @generated same-Π
 abbrev pub same-Π {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (ua₂ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → ◌≃◌ {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Π {𝓤, 𝓦} {X = X} f'') (Π {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (◌↑◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j'))
-same-Π ua₀ ua₁ ua₂ {X = X''} {Y = Y} = InjectiveTypes⋅Blackboard.same-Π {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₁ ua₂) {X = X''} {Y = Y}
+same-Π ua₀ ua₁ ua₂ {X = X''} {Y = Y} f'' j' = InjectiveTypes⋅Blackboard.same-Π {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₁ ua₂) {X = X''} {Y = Y} f'' j'
 
 -- @generated same-Σ
 abbrev pub same-Σ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f'' : X → ◌̇ {𝓦}) → (j' : X → Y) → ◌≃◌ {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} f'') (MLTT⋅Sigma-Type.Σ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (◌↓◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f'' j'))
-same-Σ {X = X''} {Y = Y} = InjectiveTypes⋅Blackboard.same-Σ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y}
+same-Σ {X = X''} {Y = Y} f'' j' = InjectiveTypes⋅Blackboard.same-Σ {𝓤, 𝓥, 𝓦} {X = X''} {Y = Y} f'' j'
 
 -- @generated a₃
 abbrev pub a₃ {𝓤 𝓥} : (ua : Univalence {𝓤}) → ainjective-type {𝓤 + 1, 𝓤, 𝓤} (◌̇ {𝓤})
@@ -925,7 +925,7 @@ r₁ X'' Y j' i' g' = λ x. g' (j' x)
 
 -- @generated s₁
 abbrev pub s₁ {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → (x : X'' → ◌̇ {𝓤 ⊔ 𝓥}) → (x' : Y) → ◌̇ {𝓤 ⊔ 𝓥}
-s₁ X'' Y j' i' f'' = ◌↑◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X''} {Y = Y} f'' j'
+s₁ X'' Y j' i' f'' x = ◌↑◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X''} {Y = Y} f'' j' x
 
 -- @generated κ₁
 abbrev pub κ₁ {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → (g' : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ◌≼◌ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Y} g' (s₁ {𝓤, 𝓥} X'' Y j' i' (r₁ {𝓤, 𝓥} X'' Y j' i' g'))
@@ -1001,7 +1001,7 @@ rs₁ ua₀ ua₁ ua₂ X'' Y j' i' f'' = dfunext {𝓤, (𝓤 + 1) ⊔ (𝓥 + 
 
 -- @generated γφ₁
 abbrev pub γφ₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → (f'' : X'' → ◌̇ {𝓤 ⊔ 𝓥}) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = X'' → ◌̇ {𝓤 ⊔ 𝓥}} (γ₁ {𝓤, 𝓥} X'' Y j' i' (φ₁ {𝓤, 𝓥} ua₁ X'' Y j' i' f'')) f''
-γφ₁ ua₀ ua₁ ua₂ X'' Y j' i' = rs₁ {𝓤, 𝓥} ua₀ ua₁ ua₂ X'' Y j' i'
+γφ₁ ua₀ ua₁ ua₂ X'' Y j' i' f'' = rs₁ {𝓤, 𝓥} ua₀ ua₁ ua₂ X'' Y j' i' f''
 
 -- @generated φ-is-equiv₁
 abbrev pub φ-is-equiv₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → is-equiv {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X'' → ◌̇ {𝓤 ⊔ 𝓥}} {Y = M₁ {𝓤, 𝓥} X'' Y j' i'} (φ₁ {𝓤, 𝓥} ua₁ X'' Y j' i')
@@ -1029,7 +1029,7 @@ r X'' Y j' i' g' = λ x. g' (j' x)
 
 -- @generated s
 abbrev pub s {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → (x : X'' → ◌̇ {𝓤 ⊔ 𝓥}) → (x' : Y) → ◌̇ {𝓤 ⊔ 𝓥}
-s X'' Y j' i' f'' = ◌↓◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X''} {Y = Y} f'' j'
+s X'' Y j' i' f'' x = ◌↓◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X''} {Y = Y} f'' j' x
 
 -- @generated κ
 abbrev pub κ {𝓤 𝓥} : (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → (g' : Y → ◌̇ {𝓤 ⊔ 𝓥}) → ◌≼◌ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Y} (s {𝓤, 𝓥} X'' Y j' i' (r {𝓤, 𝓥} X'' Y j' i' g')) g'
@@ -1105,7 +1105,7 @@ rs ua₀ ua₁ ua₂ X'' Y j' i' f'' = dfunext {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)}
 
 -- @generated γφ
 abbrev pub γφ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → (f'' : X'' → ◌̇ {𝓤 ⊔ 𝓥}) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = X'' → ◌̇ {𝓤 ⊔ 𝓥}} (γ {𝓤, 𝓥} X'' Y j' i' (φ {𝓤, 𝓥} X'' Y j' i' f'')) f''
-γφ ua₀ ua₁ ua₂ X'' Y j' i' = rs {𝓤, 𝓥} ua₀ ua₁ ua₂ X'' Y j' i'
+γφ ua₀ ua₁ ua₂ X'' Y j' i' f'' = rs {𝓤, 𝓥} ua₀ ua₁ ua₂ X'' Y j' i' f''
 
 -- @generated φ-is-equiv
 abbrev pub φ-is-equiv {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (X'' : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j' : X'' → Y) → (i' : is-embedding {𝓤, 𝓥} {X = X''} {Y = Y} j') → is-equiv {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X'' → ◌̇ {𝓤 ⊔ 𝓥}} {Y = M {𝓤, 𝓥} X'' Y j' i'} (φ {𝓤, 𝓥} X'' Y j' i')

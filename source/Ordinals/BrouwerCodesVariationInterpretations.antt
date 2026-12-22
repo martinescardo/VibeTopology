@@ -100,7 +100,7 @@ abbrev pub Κ-Cantor-retract : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0, 
 
 -- @generated has-infs-of-complemented-subsets
 abbrev pub has-infs-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-infs-of-complemented-subsets = Ordinals⋅ToppedType.has-infs-of-complemented-subsets
+has-infs-of-complemented-subsets x = Ordinals⋅ToppedType.has-infs-of-complemented-subsets {𝓤} x
 
 -- @generated Κ-has-infs-of-complemented-subsets
 abbrev pub Κ-has-infs-of-complemented-subsets : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0, 1}) → (x : propext {0}) → (ν : OE) → has-infs-of-complemented-subsets {0} (Κ fe₀' ν)
@@ -145,7 +145,7 @@ abbrev pub ι-is-order-reflecting : (fe : FunExt {0, 0}) → (ν : OE) → (x : 
 
 -- @generated extension
 abbrev pub extension : (fe : FunExt {0, 0}) → (x : ℕ → Ordinal {0}) → (x' : ℕ∞) → Ordinal {0}
-extension fe α = ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ℕ∞} α (embedding-ℕ-to-ℕ∞ fe)
+extension fe α x = ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ℕ∞} α (embedding-ℕ-to-ℕ∞ fe) x
 
 -- @generated 𝓢
 abbrev pub 𝓢 : (fe : FunExt {0, 0}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : OE) → Ordinal {0}

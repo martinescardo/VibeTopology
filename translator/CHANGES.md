@@ -4,8 +4,8 @@ Every change made to the translator `agda2antt` for this translation, in
 the order in which the changes were made, from TypeTopology's MLTT
 modules on 2026-12-19 to the last declarations of `source/TypeTopology`
 on 2026-12-20, and on to `source/Ordinals` since.
-`agda2antt-changes.patch` holds them as a patch, and the translator's
-own tests, 176 of them, pass with them.
+[`agda2antt-changes.patch`](agda2antt-changes.patch) holds them as a
+patch, and the translator's own tests, 176 of them, pass with them.
 
 - A hypothesis in Setω, such as `fe : FunExt`, is replaced by one
   argument for each level instance at which the definition uses it,
@@ -501,3 +501,44 @@ The changes made since, for `source/Ordinals`:
   this way to its module `hypothetical-quasidecidability`. This gives
   `quasidecidable-closed-under-Σ`, the binary meets that rest on it and
   `free-σ-suplat-on-one-generator-exists`.
+- A record in a universe whose parameters include hypotheses in `𝓤ω`,
+  as `is-small-basis` in `DomainTheory`, which takes `pt`, is now
+  treated as `omega.rs` treats a data type, with its constructor and its
+  fields (2026-12-21). Before, the pass overflowed its stack on these
+  modules; now it takes 19 seconds.
+- A copy of a function with a hypothesis in `𝓤ω` that leaves out its
+  last arguments now binds them, as `open Joins (…)` in `Locales.Frame`
+  makes for its operations (2026-12-21, in `omega.rs`).
+- Agda's records of generalized levels, `GeneralizeTel`, become hidden
+  level arguments named after their fields, in binders, projections,
+  calls and clause patterns (2026-12-21, new pass `gentel.rs`).
+  `Locales.Frame` generalizes its levels, so this gives about 2,100
+  declarations of `Locales`.
+- A record pattern at the top of a clause is written as its variable
+  where a later argument has a type that depends on another later
+  argument, or the result type does (2026-12-21, in `emit/decl.rs`).
+  This is what AnTT's recursion check needs in `lemma` of
+  `Locales.PatchLocale`, whose argument `is` ranges over the indices of
+  `𝒦`.
+- `passed.rs` reads the type of a function through one more kind of
+  unfolding: a function of one clause whose patterns are variables and
+  constructors, at arguments that unfold to those constructors, or, for
+  a record's constructor, at any argument, through its projections
+  (2026-12-22). A projection is left as it is at a value that is no
+  constructor, and one reading of a type unfolds at most 200 times. This
+  gives the types of `𝜸₀-is-upwards-closed`, `𝜸-below-𝜸₁` and
+  `𝔡𝔦𝔯-prenuclei` in `Locales`, whose where-functions are passed more
+  arguments than their types showed before.
+- `copies.rs` compares levels by their normal form, each variable with
+  its largest successor and a constant absorbed by a larger one
+  (2026-12-21). This resolves the copies `𝒪ₛᴿ` and
+  `is-small-compact-basis` in `DomainTheory.Bilimits.Dinfinity`.
+- The leading arguments that Agda leaves out of a call of a function it
+  treats like a projection are now given back in two more cases
+  (2026-12-22, in `params.rs`): where the type of the principal argument
+  shows only some of them, by their positions there, as for
+  `SmallPatchConstruction.ℬ` called from `Locales.PatchProperties`; and
+  where the principal argument is a record constructor whose parameters
+  the types of its field values show, as `funᵈ _ _ _ _ (record { h = … ;
+  h-is-homomorphism = ϑ })` in `Locales.DistributiveLattice.Homomorphism`,
+  where Agda split a variable into a record pattern.

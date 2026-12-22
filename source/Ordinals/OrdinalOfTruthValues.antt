@@ -112,7 +112,7 @@ i fe pe x y x7 = i-split {𝓤, 𝓥} fe pe x y (x7).pr₁ (x7).pr₂
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓤₁ 𝓥} : (pe : propext {𝓤}) → (x : Ordinal {𝓤₁}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-◌⊴◌ pe = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ pe x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤₁, 𝓥} x x'
 
 -- @generated 𝟚ₒ-leq-Ωₒ
 abbrev pub 𝟚ₒ-leq-Ωₒ {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → ◌⊴◌ {𝓤, 𝓥, 𝓤 + 1} pe (𝟚ₒ {𝓤, 𝓥} pe) (Ωₒ {𝓤} fe pe)
@@ -120,7 +120,7 @@ abbrev pub 𝟚ₒ-leq-Ωₒ {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓤}) → (pe : 
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤 𝓤₁} : (pe : propext {𝓤}) → (α : Ordinal {𝓤₁}) → (x : (underlying-type-of-ordinal {𝓤₁}).⟨◌⟩ α) → Ordinal {𝓤₁}
-◌↓◌ pe = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ pe α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤₁} α x
 
 -- @generated e⁻¹
 abbrev pub e⁻¹ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → (x : ◌holds {𝓤} P) → (underlying-type-of-ordinal {𝓤 + 1}).⟨◌⟩ (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P)
@@ -152,7 +152,7 @@ e-order-preserving fe pe P x r r' = 𝟘-elim {𝓤, 0} {A = (underlying-type-of
 
 -- @generated prop-ordinal
 abbrev pub prop-ordinal {𝓤 𝓤₁} : (pe : propext {𝓤}) → (P : ◌̇ {𝓤₁}) → (x : is-prop {𝓤₁} P) → Ordinal {𝓤₁}
-prop-ordinal pe = Ordinals⋅Arithmetic.prop-ordinal
+prop-ordinal pe P x = Ordinals⋅Arithmetic.prop-ordinal {𝓤₁} P x
 
 -- @generated Ωₒ↓-is-id
 abbrev pub Ωₒ↓-is-id {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pe : propext {𝓤}) → (P : Ω {𝓤}) → ◌≃ₒ◌ {𝓤 + 1, 𝓤} (◌↓◌ {𝓤, 𝓤 + 1} pe (Ωₒ {𝓤} fe pe) P) (prop-ordinal {𝓤, 𝓤} pe (◌holds {𝓤} P) (holds-is-prop {𝓤} P))

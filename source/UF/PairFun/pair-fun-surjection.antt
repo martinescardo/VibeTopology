@@ -15,7 +15,7 @@ is-surjection X {A = A} Y B f g pt X' Y' x = UF⋅ImageAndSurjection.is-surjecti
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥 𝓦 𝓣 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → {A : X → ◌̇ {𝓥}} → (Y : ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (f : X → Y) → (g : (x : X) → A x → B (f x)) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥₁}) → (X' : ◌̇ {𝓤₁}) → (Y' : X' → ◌̇ {𝓥₁}) → ◌̇ {𝓤₁ ⊔ 𝓥₁}
-Exists X {A = A} Y B f g pt = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} pt
+Exists X {A = A} Y B f g pt X' Y' = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} pt X' Y'
 
 -- @generated γ
 -- OVERRIDE (hand-written: overrides/UF.PairFun.pair-fun-surjection/γ.antt)

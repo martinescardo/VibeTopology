@@ -26,11 +26,11 @@ from VibeTopology.MLTT.Universes use ◌̇
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌∨'◌ pt = basic-truncation-development.◌∨'◌ {𝓤, 𝓥} pt
+◌∨'◌ pt x x' = basic-truncation-development.◌∨'◌ {𝓤, 𝓥} pt x x'
 
 -- @generated -∃
 abbrev pub -∃ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y' : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
--∃ pt = basic-truncation-development.-∃ {𝓤, 𝓥} pt
+-∃ pt X Y' = basic-truncation-development.-∃ {𝓤, 𝓥} pt X Y'
 
 -- @generated AC
 abbrev pub AC {𝓤 𝓥 𝓣} : (pt₀ : subsingleton-truncations-exist₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓣}) → (pt₁ : subsingleton-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓥}) → (x : is-set {𝓤} X) → (x' : (x' : X) → is-set {𝓥} (A' x')) → ◌̇ {((𝓣 + 1) ⊔ 𝓤) ⊔ 𝓥}
@@ -58,7 +58,7 @@ c pt₀ pt₁ ac X Y' i j' φ' = ac X Y' i j' (R {𝓤} pt₀ ac X Y' i j' φ') 
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = basic-truncation-development.∥◌∥ {𝓤} pt
+∥◌∥ pt x = basic-truncation-development.∥◌∥ {𝓤} pt x
 
 -- @generated γ
 abbrev pub γ {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → (ac : Choice {𝓤} pt₀) → (X : ◌̇ {𝓤}) → (Y' : X → ◌̇ {𝓤}) → (i : is-set {𝓤} X) → (j' : (x : X) → is-set {𝓤} (Y' x)) → (φ' : (x : X) → (pt₀).∥◌∥ (Y' x)) → ∥◌∥ {𝓤} pt₀ (Π {𝓤, 𝓤} {X = X} Y')
@@ -140,11 +140,11 @@ h₁ pt tac X i x₀ x₁ = tac X (A {𝓤} pt tac X i x₀ x₁) i (j {𝓤} pt
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = basic-truncation-development.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y'} x = basic-truncation-development.image {𝓤, 𝓥} pt {X = X} {Y = Y'} x
 
 -- @generated r
 abbrev pub r {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (α' : 𝟚 → X) → (c' : (x : X) → -∃ {0, 𝓤} pt 𝟚 (λ n. ◌＝◌ {𝓤} {X = X} (α' n) x) → -Σ {0, 𝓤} 𝟚 (λ n. ◌＝◌ {𝓤} {X = X} (α' n) x)) → (x : 𝟚) → image {0, 𝓤} pt {X = 𝟚} {Y = X} α'
-r pt {X = X} α' c' = basic-truncation-development.corestriction {0, 𝓤} pt {X = 𝟚} {Y = X} α'
+r pt {X = X} α' c' x = basic-truncation-development.corestriction {0, 𝓤} pt {X = 𝟚} {Y = X} α' x
 
 -- @generated f
 abbrev pub f {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (α' : 𝟚 → X) → (c' : (x : X) → -∃ {0, 𝓤} pt 𝟚 (λ n. ◌＝◌ {𝓤} {X = X} (α' n) x) → -Σ {0, 𝓤} 𝟚 (λ n. ◌＝◌ {𝓤} {X = X} (α' n) x)) → (x : X) → (t : basic-truncation-development.-∃ {0, 𝓤} pt 𝟚 (λ x'. ◌＝◌ {𝓤} {X = X} (α' x') x)) → (x' : -Σ {0, 𝓤} 𝟚 (λ n. ◌＝◌ {𝓤} {X = X} (α' n) x)) → -Σ {0, 𝓤} 𝟚 (λ n. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ y. basic-truncation-development.-∃ {0, 𝓤} pt 𝟚 (λ x''. ◌＝◌ {𝓤} {X = X} (α' x'') y))} (r {𝓤} pt {X = X} α' c' n) record { pr₁ = x ; pr₂ = t })
@@ -201,7 +201,7 @@ l₃ pt hfe tac X i x₀ x₁ = +-is-subsingleton' {𝓤} (λ X' A' f' g'. basic
 
 -- @generated δ
 abbrev pub δ {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → (hfe : global-hfunext {𝓤, 0}) → (tac : TChoice {𝓤} pt₀) → (X : ◌̇ {𝓤}) → (i : is-set {𝓤} X) → (x₀ : X) → (x₁ : X) → (x : ∥◌∥ {𝓤} pt₀ ((x : X) → ∥◌∥ {𝓤} pt₀ (A {𝓤} pt₀ tac X i x₀ x₁ x) → A {𝓤} pt₀ tac X i x₀ x₁ x)) → decidable {𝓤} (◌＝◌ {𝓤} {X = X} x₀ x₁)
-δ pt₀ pt₁ hfe tac X i x₀ x₁ = (pt₁).∥∥-recursion ((x : X) → ∥◌∥ {𝓤} pt₀ (A {𝓤} pt₀ tac X i x₀ x₁ x) → A {𝓤} pt₀ tac X i x₀ x₁ x) (decidable {𝓤} (◌＝◌ {𝓤} {X = X} x₀ x₁)) (l₃ {𝓤} pt₀ hfe tac X i x₀ x₁) (decidable-equality-criterion {𝓤} pt₀ {X = X} (α {𝓤} pt₀ tac X i x₀ x₁))
+δ pt₀ pt₁ hfe tac X i x₀ x₁ x = (pt₁).∥∥-recursion ((x' : X) → ∥◌∥ {𝓤} pt₀ (A {𝓤} pt₀ tac X i x₀ x₁ x') → A {𝓤} pt₀ tac X i x₀ x₁ x') (decidable {𝓤} (◌＝◌ {𝓤} {X = X} x₀ x₁)) (l₃ {𝓤} pt₀ hfe tac X i x₀ x₁) (decidable-equality-criterion {𝓤} pt₀ {X = X} (α {𝓤} pt₀ tac X i x₀ x₁)) x
 
 -- @generated γ₅
 abbrev pub γ₅ {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → (hfe : global-hfunext {𝓤, 0}) → (tac : TChoice {𝓤} pt₀) → (X : ◌̇ {𝓤}) → (i : is-set {𝓤} X) → (x₀ : X) → (x₁ : X) → decidable {𝓤} (◌＝◌ {𝓤} {X = X} x₀ x₁)
@@ -319,23 +319,23 @@ TChoice-gives-IChoice pt₀ pt₁ tac X A' i j' = γ₃ {𝓤} pt₀ pt₁ tac X
 
 -- @generated being-surjection-is-subsingleton
 abbrev pub being-surjection-is-subsingleton {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (hfe : global-hfunext {𝓥, 𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → is-subsingleton {𝓤 ⊔ 𝓥} (basic-truncation-development.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} f')
-being-surjection-is-subsingleton pt hfe = basic-truncation-development.being-surjection-is-subsingleton {𝓤, 𝓥} pt hfe
+being-surjection-is-subsingleton pt hfe {X = X} {Y = Y'} f' = basic-truncation-development.being-surjection-is-subsingleton {𝓤, 𝓥} pt hfe {X = X} {Y = Y'} f'
 
 -- @generated corestriction
 abbrev pub corestriction {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : X) → basic-truncation-development.image {𝓤, 𝓥} pt {X = X} {Y = Y} f'
-corestriction pt = basic-truncation-development.corestriction {𝓤, 𝓥} pt
+corestriction pt {X = X} {Y = Y'} f' x = basic-truncation-development.corestriction {𝓤, 𝓥} pt {X = X} {Y = Y'} f' x
 
 -- @generated corestriction-surjection
 abbrev pub corestriction-surjection {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → basic-truncation-development.is-surjection {𝓤, 𝓤 ⊔ 𝓥} pt₀ {X = X} {Y = basic-truncation-development.image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'} (basic-truncation-development.corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f')
-corestriction-surjection pt₀ pt₁ = basic-truncation-development.corestriction-surjection {𝓤, 𝓥} pt₀ pt₁
+corestriction-surjection pt₀ pt₁ {X = X} {Y = Y'} f' = basic-truncation-development.corestriction-surjection {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y'} f'
 
 -- @generated equiv-iff-embedding-and-surjection
 abbrev pub equiv-iff-embedding-and-surjection {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → ◌⇔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f') (basic-truncation-development.is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'))
-equiv-iff-embedding-and-surjection pt₀ pt₁ = basic-truncation-development.equiv-iff-embedding-and-surjection {𝓤, 𝓥} pt₀ pt₁
+equiv-iff-embedding-and-surjection pt₀ pt₁ {X = X} {Y = Y'} f' = basic-truncation-development.equiv-iff-embedding-and-surjection {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y'} f'
 
 -- @generated equiv-＝-embedding-and-surjection
 abbrev pub equiv-＝-embedding-and-surjection {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (hfe₀ : global-hfunext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (hfe₁ : global-hfunext {𝓥, 𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : propext {𝓤 ⊔ 𝓥}) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f') (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f') (basic-truncation-development.is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'))
-equiv-＝-embedding-and-surjection pt₀ pt₁ hfe₀ hfe₁ = basic-truncation-development.equiv-＝-embedding-and-surjection {𝓤, 𝓥} pt₀ pt₁ hfe₀ hfe₁
+equiv-＝-embedding-and-surjection pt₀ pt₁ hfe₀ hfe₁ {X = X} {Y = Y'} f' x = basic-truncation-development.equiv-＝-embedding-and-surjection {𝓤, 𝓥} pt₀ pt₁ hfe₀ hfe₁ {X = X} {Y = Y'} f' x
 
 -- @generated global-choice-gives-all-types-are-sets
 abbrev pub global-choice-gives-all-types-are-sets {𝓤} : (x : global-choice {𝓤}) → (X : ◌̇ {𝓤}) → is-set {𝓤} X
@@ -363,19 +363,19 @@ global-choice-inconsistent-with-univalence pt₀ pt₁ g' x = global-∥∥-choi
 
 -- @generated hunapply
 abbrev pub hunapply {𝓤 𝓥} : (hfe : global-hfunext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {f : Π {𝓤, 𝓥} {X = X} A} → {g : Π {𝓤, 𝓥} {X = X} A} → (x : ◌∼◌ {𝓤, 𝓥} X A f g) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x' : X) → A x'} f g
-hunapply hfe = basic-truncation-development.hunapply {𝓤, 𝓥} hfe
+hunapply hfe {X = X} {A = A'} {f = f'} {g = g'} x = basic-truncation-development.hunapply {𝓤, 𝓥} hfe {X = X} {A = A'} {f = f'} {g = g'} x
 
 -- @generated inhabited-subsingletons-are-singletons
 abbrev pub inhabited-subsingletons-are-singletons {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : basic-truncation-development.∥◌∥ {𝓤} pt₀ X) → (x' : is-subsingleton {𝓤} X) → is-singleton {𝓤} X
-inhabited-subsingletons-are-singletons pt₀ pt₁ = basic-truncation-development.inhabited-subsingletons-are-singletons {𝓤} pt₀ pt₁
+inhabited-subsingletons-are-singletons pt₀ pt₁ X x x' = basic-truncation-development.inhabited-subsingletons-are-singletons {𝓤} pt₀ pt₁ X x x'
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = basic-truncation-development.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y'} x = basic-truncation-development.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y'} x
 
 -- @generated restriction
 abbrev pub restriction {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : basic-truncation-development.image {𝓤, 𝓥} pt {X = X} {Y = Y} f') → Y
-restriction pt = basic-truncation-development.restriction {𝓤, 𝓥} pt
+restriction pt {X = X} {Y = Y'} f' x = basic-truncation-development.restriction {𝓤, 𝓥} pt {X = X} {Y = Y'} f' x
 
 -- @generated s
 abbrev pub s {𝓤 𝓥 𝓦} : (pt₀ : subsingleton-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₁ : subsingleton-truncations-exist₂ {𝓥 ⊔ 𝓦, 𝓥 ⊔ 𝓦} pt₀) → (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓥}) → (R' : (x : X) → A' x → ◌̇ {𝓦}) → (u : (x : X) → is-subsingleton {𝓥 ⊔ 𝓦} (-Σ {𝓥, 𝓦} (A' x) (R' x))) → (φ' : (x : X) → -∃ {𝓥, 𝓦} pt₀ (A' x) (R' x)) → (x : X) → -∃! {𝓥, 𝓦} (A' x) (R' x)
@@ -387,61 +387,61 @@ simple-unique-choice' pt₀ pt₁ X A' R' u φ' = simple-unique-choice {𝓤, �
 
 -- @generated singleton-iff-inhabited-subsingleton
 abbrev pub singleton-iff-inhabited-subsingleton {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → ◌⇔◌ {𝓤, 𝓤} (is-singleton {𝓤} X) (◌×'◌ {𝓤, 𝓤} (basic-truncation-development.∥◌∥ {𝓤} pt₀ X) (is-subsingleton {𝓤} X))
-singleton-iff-inhabited-subsingleton pt₀ pt₁ = basic-truncation-development.singleton-iff-inhabited-subsingleton {𝓤} pt₀ pt₁
+singleton-iff-inhabited-subsingleton pt₀ pt₁ X = basic-truncation-development.singleton-iff-inhabited-subsingleton {𝓤} pt₀ pt₁ X
 
 -- @generated singletons-are-inhabited
 abbrev pub singletons-are-inhabited {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X) → basic-truncation-development.∥◌∥ {𝓤} pt X
-singletons-are-inhabited pt = basic-truncation-development.singletons-are-inhabited {𝓤} pt
+singletons-are-inhabited pt X x = basic-truncation-development.singletons-are-inhabited {𝓤} pt X x
 
 -- @generated surjection-induction
 abbrev pub surjection-induction {𝓤 𝓥 𝓦} : (pt₀ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : basic-truncation-development.is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f') → (P : Y → ◌̇ {𝓦}) → (x' : (y : Y) → is-subsingleton {𝓦} (P y)) → (x'' : (x'' : X) → P (f' x'')) → (y : Y) → P y
-surjection-induction pt₀ pt₁ = basic-truncation-development.surjection-induction {𝓤, 𝓥, 𝓦} pt₀ pt₁
+surjection-induction pt₀ pt₁ {X = X} {Y = Y'} f' x P x' x'' y = basic-truncation-development.surjection-induction {𝓤, 𝓥, 𝓦} pt₀ pt₁ {X = X} {Y = Y'} f' x P x' x'' y
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (x : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = basic-truncation-development.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} x = basic-truncation-development.∃ {𝓤, 𝓥} pt {X = X} x
 
 -- @generated ∃-is-subsingleton
 abbrev pub ∃-is-subsingleton {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓥}) → is-subsingleton {𝓤 ⊔ 𝓥} (basic-truncation-development.∃ {𝓤, 𝓥} pt {X = X} A')
-∃-is-subsingleton pt = basic-truncation-development.∃-is-subsingleton {𝓤, 𝓥} pt
+∃-is-subsingleton pt X A' = basic-truncation-development.∃-is-subsingleton {𝓤, 𝓥} pt X A'
 
 -- @generated ∣◌∣
 abbrev pub ∣◌∣ {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (pt).∥◌∥ X
-∣◌∣ pt = basic-truncation-development.∣◌∣ {𝓤} pt
+∣◌∣ pt {X = X} x = basic-truncation-development.∣◌∣ {𝓤} pt {X = X} x
 
 -- @generated ∣∣-is-surjection
 abbrev pub ∣∣-is-surjection {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → basic-truncation-development.is-surjection {𝓤, 𝓤} pt₀ {X = X} {Y = (pt₀).∥◌∥ X} (basic-truncation-development.∣◌∣ {𝓤} pt₀ {X = X})
-∣∣-is-surjection pt₀ pt₁ = basic-truncation-development.∣∣-is-surjection {𝓤} pt₀ pt₁
+∣∣-is-surjection pt₀ pt₁ X = basic-truncation-development.∣∣-is-surjection {𝓤} pt₀ pt₁ X
 
 -- @generated ∥∥-agrees-with-inhabitation
 abbrev pub ∥∥-agrees-with-inhabitation {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (hfe₀ : global-hfunext {𝓤, 𝓤}) → (hfe₁ : global-hfunext {𝓤 + 1, 𝓤}) → (X : ◌̇ {𝓤}) → ◌⇔◌ {𝓤, 𝓤 + 1} (basic-truncation-development.∥◌∥ {𝓤} pt₀ X) (is-inhabited {𝓤} X)
-∥∥-agrees-with-inhabitation pt₀ pt₁ hfe₀ hfe₁ = basic-truncation-development.∥∥-agrees-with-inhabitation {𝓤} pt₀ pt₁ hfe₀ hfe₁
+∥∥-agrees-with-inhabitation pt₀ pt₁ hfe₀ hfe₁ X = basic-truncation-development.∥∥-agrees-with-inhabitation {𝓤} pt₀ pt₁ hfe₀ hfe₁ X
 
 -- @generated ∥∥-computation
 abbrev pub ∥∥-computation {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : basic-truncation-development.∥◌∥ {𝓤} pt₀ X → ◌̇ {𝓥}) → (i : (s' : basic-truncation-development.∥◌∥ {𝓤} pt₀ X) → is-subsingleton {𝓥} (P s')) → (f' : (x : X) → P (basic-truncation-development.∣◌∣ {𝓤} pt₀ {X = X} x)) → (x : X) → ◌＝◌ {𝓥} {X = P (basic-truncation-development.∣◌∣ {𝓤} pt₀ {X = X} x)} (basic-truncation-development.∥∥-induction {𝓤, 𝓥} pt₀ pt₁ {X = X} P i f' (basic-truncation-development.∣◌∣ {𝓤} pt₀ {X = X} x)) (f' x)
-∥∥-computation pt₀ pt₁ = basic-truncation-development.∥∥-computation {𝓤, 𝓥} pt₀ pt₁
+∥∥-computation pt₀ pt₁ {X = X} P i f' x = basic-truncation-development.∥∥-computation {𝓤, 𝓥} pt₀ pt₁ {X = X} P i f' x
 
 -- @generated ∥∥-functor
 abbrev pub ∥∥-functor {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₁ {𝓥}) → (pt₂ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : basic-truncation-development.∥◌∥ {𝓤} pt₀ X) → basic-truncation-development.∥◌∥ {𝓥} pt₁ Y
-∥∥-functor pt₀ pt₁ pt₂ = basic-truncation-development.∥∥-functor {𝓤, 𝓥} pt₀ pt₁ pt₂
+∥∥-functor pt₀ pt₁ pt₂ {X = X} {Y = Y'} x x' = basic-truncation-development.∥∥-functor {𝓤, 𝓥} pt₀ pt₁ pt₂ {X = X} {Y = Y'} x x'
 
 -- @generated ∥∥-induction
 abbrev pub ∥∥-induction {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : basic-truncation-development.∥◌∥ {𝓤} pt₀ X → ◌̇ {𝓥}) → (x : (s' : basic-truncation-development.∥◌∥ {𝓤} pt₀ X) → is-subsingleton {𝓥} (P s')) → (x' : (x' : X) → P (basic-truncation-development.∣◌∣ {𝓤} pt₀ {X = X} x')) → (s' : basic-truncation-development.∥◌∥ {𝓤} pt₀ X) → P s'
-∥∥-induction pt₀ pt₁ = basic-truncation-development.∥∥-induction {𝓤, 𝓥} pt₀ pt₁
+∥∥-induction pt₀ pt₁ {X = X} P x x' s' = basic-truncation-development.∥∥-induction {𝓤, 𝓥} pt₀ pt₁ {X = X} P x x' s'
 
 -- @generated ∥∥-is-subsingleton
 abbrev pub ∥∥-is-subsingleton {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → is-subsingleton {𝓤} ((pt).∥◌∥ X)
-∥∥-is-subsingleton pt = basic-truncation-development.∥∥-is-subsingleton {𝓤} pt
+∥∥-is-subsingleton pt X = basic-truncation-development.∥∥-is-subsingleton {𝓤} pt X
 
 -- @generated ∥∥-recursion
 abbrev pub ∥∥-recursion {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓥}} → (x : is-subsingleton {𝓥} P) → (x' : X → P) → (x'' : (pt₀).∥◌∥ X) → P
-∥∥-recursion pt₀ pt₁ = basic-truncation-development.∥∥-recursion {𝓤, 𝓥} pt₀ pt₁
+∥∥-recursion pt₀ pt₁ {X = X} {P = P} x x' x'' = basic-truncation-development.∥∥-recursion {𝓤, 𝓥} pt₀ pt₁ {X = X} {P = P} x x' x''
 
 -- @generated ∥∥-recursion-computation
 abbrev pub ∥∥-recursion-computation {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓥}} → (i : is-subsingleton {𝓥} P) → (f' : X → P) → (x : X) → ◌＝◌ {𝓥} {X = P} (basic-truncation-development.∥∥-recursion {𝓤, 𝓥} pt₀ pt₁ {X = X} {P = P} i f' (basic-truncation-development.∣◌∣ {𝓤} pt₀ {X = X} x)) (f' x)
-∥∥-recursion-computation pt₀ pt₁ = basic-truncation-development.∥∥-recursion-computation {𝓤, 𝓥} pt₀ pt₁
+∥∥-recursion-computation pt₀ pt₁ {X = X} {P = P} i f' x = basic-truncation-development.∥∥-recursion-computation {𝓤, 𝓥} pt₀ pt₁ {X = X} {P = P} i f' x
 
 -- @generated ∨-is-subsingleton
 abbrev pub ∨-is-subsingleton {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (A' : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → is-subsingleton {𝓤 ⊔ 𝓥} (basic-truncation-development.◌∨'◌ {𝓤, 𝓥} pt A' B)
-∨-is-subsingleton pt = basic-truncation-development.∨-is-subsingleton {𝓤, 𝓥} pt
+∨-is-subsingleton pt A' B = basic-truncation-development.∨-is-subsingleton {𝓤, 𝓥} pt A' B
 

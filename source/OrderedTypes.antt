@@ -1,5 +1,6 @@
 pub mod Frame
 pub mod JoinSemiLattices
 pub mod Poset
+pub mod PosetReflection
 pub mod sigma-frame
 pub mod sigma-sup-lattice

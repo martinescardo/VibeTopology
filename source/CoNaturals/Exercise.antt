@@ -30,7 +30,7 @@ p-ρ α = f-ρ (α zero) (λ n. α (succ n))
 
 -- @generated ρ
 abbrev pub ρ : (fe : FunExt {0, 0}) → (x : ℕ → 𝟚) → ℕ∞
-ρ fe = ℕ∞-corec {0} fe fe {X = ℕ → 𝟚} p-ρ
+ρ fe x = ℕ∞-corec {0} fe fe {X = ℕ → 𝟚} p-ρ x
 
 -- @generated R
 abbrev pub R : (fe : FunExt {0, 0}) → (x : ℕ∞) → (x' : ℕ∞) → ◌̇ {0}
@@ -58,11 +58,11 @@ lemma₁ α r' = ap {0, 0} {X = 𝟚} {Y = ◌+◌ {0, 0} (𝟙 {0}) (ℕ → �
 
 -- @generated 𝟙+
 abbrev pub 𝟙+ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : ◌+◌ {0, 𝓤} (𝟙 {0}) X) → ◌+◌ {0, 𝓥} (𝟙 {0}) Y
-𝟙+ = CoNaturals⋅UniversalProperty.𝟙+
+𝟙+ {X = X} {Y = Y} x x' = CoNaturals⋅UniversalProperty.𝟙+ {𝓤, 𝓥} {X = X} {Y = Y} x x'
 
 -- @generated PRED
 abbrev pub PRED : (x : ℕ∞) → ◌+◌ {0, 0} (𝟙 {0}) ℕ∞
-PRED = CoNaturals⋅UniversalProperty.PRED
+PRED x = CoNaturals⋅UniversalProperty.PRED x
 
 -- @generated ρ-spec
 abbrev pub ρ-spec : (fe : FunExt {0, 0}) → ◌＝◌ {0} {X = (ℕ → 𝟚) → ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (◌∘◌ {0, 0, 0} {X = ℕ → 𝟚} {Y = ℕ∞} {Z = λ x. ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} PRED (ρ fe)) (◌∘◌ {0, 0, 0} {X = ℕ → 𝟚} {Y = ◌+◌ {0, 0} (𝟙 {0}) (ℕ → 𝟚)} {Z = λ x. ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (𝟙+ {0, 0} {X = ℕ → 𝟚} {Y = ℕ∞} (ρ fe)) p-ρ)
@@ -78,7 +78,7 @@ c₀ fe u v w c d r' = ρ-spec₁ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι w) r'
 
 -- @generated c₁₁
 abbrev pub c₁₁ : (fe : FunExt {0, 0}) → (u : ℕ∞) → (v : ℕ∞) → (w : ℕ∞) → (c : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ρ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι w)) u) → (d : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} w v) → (r' : is-positive w) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (Pred (ρ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι w))) (ρ fe (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w)))
-c₁₁ fe u v w c d r' = let r'' = Succ (ρ fe (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))) in ◌∙◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} {x = Pred (ρ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι w))} {y = Pred r''} {z = ρ fe (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))} (ap {0, 0} {X = ℕ∞} {Y = ℕ∞} Pred {x = record { pr₁ = λ i. E {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w))) ; pr₂ = λ i. ≤₂-criterion {a = E {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))} {b = E {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w)))} (hl {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w)))) }} {x' = r''} (c₀ fe u v w c d r')) (Pred-Succ {u = record { pr₁ = λ x. E {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ x (inr (tail {0} {X = λ x'. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))) ; pr₂ = λ i. ≤₂-criterion {a = E {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ i (inr (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))))} {b = E {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))} (hl {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))) }})
+c₁₁ fe u v w c d r' = ◌∙◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} {x = Pred (ρ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι w))} {y = Pred (Succ (ρ fe (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))} {z = ρ fe (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))} (ap {0, 0} {X = ℕ∞} {Y = ℕ∞} Pred {x = record { pr₁ = λ i. E {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w))) ; pr₂ = λ i. ≤₂-criterion {a = E {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))} {b = E {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w)))} (hl {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr ((canonical-map-ℕ∞-ℕ→𝟚).ι w)))) }} {x' = Succ (ρ fe (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w)))} (c₀ fe u v w c d r')) (Pred-Succ {u = record { pr₁ = λ x. E {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ x (inr (tail {0} {X = λ x'. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))) ; pr₂ = λ i. ≤₂-criterion {a = E {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (q {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ i (inr (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))))} {b = E {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))} (hl {0} {X = ℕ → 𝟚} p-ρ (Q {0} {X = ℕ → 𝟚} p-ρ (succ i) (inr (tail {0} {X = λ x. 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι w))))) }})
 
 -- @generated claim₂₂
 abbrev pub claim₂₂ : (fe : FunExt {0, 0}) → (u : ℕ∞) → (v : ℕ∞) → (w : ℕ∞) → (c : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ρ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι w)) u) → (d : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} w v) → (x : is-positive w) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ρ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι (Pred w))) (Pred (ρ fe ((canonical-map-ℕ∞-ℕ→𝟚).ι w)))

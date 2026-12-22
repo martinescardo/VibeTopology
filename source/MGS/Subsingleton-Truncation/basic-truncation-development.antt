@@ -17,7 +17,7 @@ from VibeTopology.MLTT.Universes use ◌̇
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (x : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -61,7 +61,7 @@ abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {�
 
 -- @generated ∥∥-functor
 abbrev pub ∥∥-functor {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₁ {𝓥}) → (pt₂ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : ∥◌∥ {𝓤} pt₀ X) → ∥◌∥ {𝓥} pt₁ Y
-∥∥-functor pt₀ pt₁ pt₂ {X = X} {Y = Y} f' = (pt₂).∥∥-recursion X (∥◌∥ {𝓥} pt₁ Y) ((pt₁).∥∥-is-subsingleton Y) (λ x. (pt₁).∣◌∣ Y (f' x))
+∥∥-functor pt₀ pt₁ pt₂ {X = X} {Y = Y} f' x = (pt₂).∥∥-recursion X (∥◌∥ {𝓥} pt₁ Y) ((pt₁).∥∥-is-subsingleton Y) (λ x'. (pt₁).∣◌∣ Y (f' x')) x
 
 -- @generated hunapply
 abbrev pub hunapply {𝓤 𝓥} : (hfe : global-hfunext {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {f : Π {𝓤, 𝓥} {X = X} A} → {g : Π {𝓤, 𝓥} {X = X} A} → (x : ◌∼◌ {𝓤, 𝓥} X A f g) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x' : X) → A x'} f g
@@ -145,7 +145,7 @@ b pt X = λ φ''. φ'' (∥◌∥ {𝓤} pt X) ((pt).∥∥-is-subsingleton X) (
 
 -- @generated a
 abbrev pub a {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (hfe₀ : global-hfunext {𝓤, 𝓤}) → (hfe₁ : global-hfunext {𝓤 + 1, 𝓤}) → (X : ◌̇ {𝓤}) → (x : ∥◌∥ {𝓤} pt₀ X) → is-inhabited {𝓤} X
-a pt₀ pt₁ hfe₀ hfe₁ X = (pt₁).∥∥-recursion X (is-inhabited {𝓤} X) (inhabitation-is-subsingleton {𝓤} (λ X' A f' g'. hunapply {𝓤, 𝓤} hfe₀ {X = X'} {A = A} {f = f'} {g = g'}) (λ X' A f' g'. hunapply {𝓤 + 1, 𝓤} hfe₁ {X = X'} {A = A} {f = f'} {g = g'}) X) (λ x P s f'. f' x)
+a pt₀ pt₁ hfe₀ hfe₁ X x = (pt₁).∥∥-recursion X (is-inhabited {𝓤} X) (inhabitation-is-subsingleton {𝓤} (λ X' A f' g'. hunapply {𝓤, 𝓤} hfe₀ {X = X'} {A = A} {f = f'} {g = g'}) (λ X' A f' g'. hunapply {𝓤 + 1, 𝓤} hfe₁ {X = X'} {A = A} {f = f'} {g = g'}) X) (λ x' P s f'. f' x') x
 
 -- @generated ∥∥-agrees-with-inhabitation
 abbrev pub ∥∥-agrees-with-inhabitation {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (hfe₀ : global-hfunext {𝓤, 𝓤}) → (hfe₁ : global-hfunext {𝓤 + 1, 𝓤}) → (X : ◌̇ {𝓤}) → ◌⇔◌ {𝓤, 𝓤 + 1} (∥◌∥ {𝓤} pt₀ X) (is-inhabited {𝓤} X)
@@ -157,7 +157,7 @@ abbrev pub φ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤}) → 
 
 -- @generated φ'
 abbrev pub φ' {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : ∥◌∥ {𝓤} pt₀ X → ◌̇ {𝓥}) → (i : (s : ∥◌∥ {𝓤} pt₀ X) → is-subsingleton {𝓥} (P s)) → (f' : (x : X) → P (∣◌∣ {𝓤} pt₀ {X = X} x)) → (s : ∥◌∥ {𝓤} pt₀ X) → (x : ∥◌∥ {𝓤} pt₀ X) → P s
-φ' pt₀ pt₁ {X = X} P i f' s = (pt₁).∥∥-recursion X (P s) (i s) (φ {𝓤, 𝓥} pt₀ {X = X} P i f' s)
+φ' pt₀ pt₁ {X = X} P i f' s x = (pt₁).∥∥-recursion X (P s) (i s) (φ {𝓤, 𝓥} pt₀ {X = X} P i f' s) x
 
 -- @generated ∥∥-induction
 abbrev pub ∥∥-induction {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : ∥◌∥ {𝓤} pt₀ X → ◌̇ {𝓥}) → (x : (s : ∥◌∥ {𝓤} pt₀ X) → is-subsingleton {𝓥} (P s)) → (x' : (x' : X) → P (∣◌∣ {𝓤} pt₀ {X = X} x')) → (s : ∥◌∥ {𝓤} pt₀ X) → P s
@@ -169,7 +169,7 @@ abbrev pub ∥∥-computation {𝓤 𝓥} : (pt₀ : subsingleton-truncations-ex
 
 -- @generated ∥∥-is-subsingleton
 abbrev pub ∥∥-is-subsingleton {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → is-subsingleton {𝓤} ((pt).∥◌∥ X)
-∥∥-is-subsingleton pt = (pt).∥∥-is-subsingleton
+∥∥-is-subsingleton pt X = (pt).∥∥-is-subsingleton X
 
 -- @generated ∨-is-subsingleton
 abbrev pub ∨-is-subsingleton {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → is-subsingleton {𝓤 ⊔ 𝓥} (◌∨'◌ {𝓤, 𝓥} pt A B)

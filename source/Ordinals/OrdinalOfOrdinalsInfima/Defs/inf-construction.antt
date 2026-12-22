@@ -109,7 +109,7 @@ abbrev pub γ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤
 
 -- @generated ≺-is-well-order
 abbrev pub ≺-is-well-order {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (F : I → Ordinal {𝓤}) → (x : (pt₀).∥◌∥ I) → is-well-order {𝓤, 𝓤} {X = ⟨inf⟩ {𝓤} {I = I} F} (◌≺◌ {𝓤} {I = I} F)
-≺-is-well-order ua₀ ua₁ pt₀ pt₁ {I = I} F = (pt₁).∥∥-rec I (is-well-order {𝓤, 𝓤} {X = ⟨inf⟩ {𝓤} {I = I} F} (◌≺◌ {𝓤} {I = I} F)) (being-well-order-is-prop {𝓤, 𝓤} {X = ⟨inf⟩ {𝓤} {I = I} F} (◌≺◌ {𝓤} {I = I} F) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤 ⊔ 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀)) (γ {𝓤} ua₀ ua₁ {I = I} F)
+≺-is-well-order ua₀ ua₁ pt₀ pt₁ {I = I} F x = (pt₁).∥∥-rec I (is-well-order {𝓤, 𝓤} {X = ⟨inf⟩ {𝓤} {I = I} F} (◌≺◌ {𝓤} {I = I} F)) (being-well-order-is-prop {𝓤, 𝓤} {X = ⟨inf⟩ {𝓤} {I = I} F} (◌≺◌ {𝓤} {I = I} F) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓤, 𝓤 ⊔ 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀)) (γ {𝓤} ua₀ ua₁ {I = I} F) x
 
 -- @generated inf-Ord
 abbrev pub inf-Ord {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (F : I → Ordinal {𝓤}) → (x : (pt₀).∥◌∥ I) → Ordinal {𝓤}

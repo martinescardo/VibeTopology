@@ -52,11 +52,11 @@ abbrev pub δ {𝓤 𝓥} : {N : ◌̇ {𝓤}} → (𝕡 : N → Ω₀ {𝓤, �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated γ₇
 abbrev pub γ₇ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {N : ◌̇ {𝓤}} → (𝕡 : N → Ω₀ {𝓤, 𝓥}) → (𝕦 : Ω₀ {𝓤, 𝓥}) → (φ : (n : N) → ◌≤Ω◌ {𝓤 ⊔ 𝓥} (𝕡 n) 𝕦) → (x : Exists {𝓤, 𝓤 ⊔ 𝓥} pt₀ N (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) → ◌holds {𝓤 ⊔ 𝓥} 𝕦
-γ₇ pt₀ pt₁ {N = N} 𝕡 𝕦 φ = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓥} {X = N} (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) (◌holds {𝓤 ⊔ 𝓥} 𝕦) (holds-is-prop {𝓤 ⊔ 𝓥} 𝕦) (δ {𝓤, 𝓥} {N = N} 𝕡 𝕦 φ)
+γ₇ pt₀ pt₁ {N = N} 𝕡 𝕦 φ x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓥} {X = N} (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) (◌holds {𝓤 ⊔ 𝓥} 𝕦) (holds-is-prop {𝓤 ⊔ 𝓥} 𝕦) (δ {𝓤, 𝓥} {N = N} 𝕡 𝕦 φ) x
 
 -- @generated ⋁Ω
 abbrev pub ⋁Ω {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {N : ◌̇ {𝓤}} → (x : N → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
@@ -88,7 +88,7 @@ Q P i {N = N} 𝕢 n = ◌holds {𝓤 ⊔ 𝓥} (𝕢 n)
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} Y = PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} Y
 
 -- @generated β
 abbrev pub β {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (P : ◌̇ {𝓤 ⊔ 𝓥}) → (i : is-prop {𝓤 ⊔ 𝓥} P) → {N : ◌̇ {𝓤}} → (𝕢 : N → Ω₀ {𝓤, 𝓥}) → (x : Exists {𝓤, 𝓤 ⊔ 𝓥} pt₀ N (λ n. ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} P (Q {𝓤, 𝓥} P i {N = N} 𝕢 n))) → ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} P (∃ {𝓤, 𝓤 ⊔ 𝓥} pt₀ {X = N} (Q {𝓤, 𝓥} P i {N = N} 𝕢))

@@ -157,7 +157,7 @@ abbrev pub ≃ₒ-trans {𝓤 𝓥 𝓦} : (α : Ordinal {𝓤}) → (β : Ordin
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated surjective-simulations-are-order-equivs
 abbrev pub surjective-simulations-are-order-equivs {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (fe : FunExt {𝓥, 𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (f : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (x : is-simulation {𝓤, 𝓥} α β f) → (x' : is-surjection {𝓤, 𝓥} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} {Y = (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β} f) → is-order-equiv {𝓤, 𝓥} α β f

@@ -44,15 +44,15 @@ AC₀-gives-AC₃ pt₀ pt₁ pe fe ac X X_is_set = ac (inhabited-subsets.𝓟�
 
 -- @generated is-inhabited
 abbrev pub is-inhabited {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (x : UF⋅Powerset-MultiUniverse.𝓟 {𝓥, 𝓤} X) → ◌̇ {𝓤 ⊔ 𝓥}
-is-inhabited pt = inhabited-subsets.is-inhabited {𝓤, 𝓥} pt
+is-inhabited pt X x = inhabited-subsets.is-inhabited {𝓤, 𝓥} pt X x
 
 -- @generated 𝓟⁺
 abbrev pub 𝓟⁺ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤 + 1}
-𝓟⁺ pt = inhabited-subsets.𝓟⁺ {𝓤} pt
+𝓟⁺ pt x = inhabited-subsets.𝓟⁺ {𝓤} pt x
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated I₁
 abbrev pub I₁ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (em : EM {𝓤}) → (X : ◌̇ {𝓤}) → (c : Choice-Function {𝓤} pt₀ pt₁ X) → (s : ∥◌∥ {𝓤} pt₀ X) → (x : Sigma {𝓤 + 1, 𝓤 + 1} (𝓟⁺ {𝓤} pt₀ X → X) (λ ε⁺. (patternInTele0 : 𝓟⁺ {𝓤} pt₀ X) → ◌∈◌ {𝓤, 𝓤} {X = X} (ε⁺ patternInTele0) (patternInTele0).pr₁)) → Sigma {𝓤 + 1, 𝓤 + 1} (𝓟⁺ {𝓤} pt₀ X → X) (λ ε⁺. (A : 𝓟 {𝓤} X) → (i : is-inhabited {𝓤, 𝓤} pt₀ X A) → ◌∈◌ {𝓤, 𝓤} {X = X} (ε⁺ record { pr₁ = A ; pr₂ = i }) A)
@@ -114,7 +114,7 @@ Choice-gives-Choice₄ pt₀ pt₁ pt₂ pt₃ pe fe₀ fe₁ fe₂ fe₃ ac₀ 
 
 -- @generated ◌∈⁺◌
 abbrev pub ◌∈⁺◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x'' : inhabited-subsets.𝓟⁺ {𝓤} pt X) → ◌̇ {𝓤}
-◌∈⁺◌ pt = inhabited-subsets.◌∈⁺◌ {𝓤} pt
+◌∈⁺◌ pt {X = X} x x'' = inhabited-subsets.◌∈⁺◌ {𝓤} pt {X = X} x x''
 
 -- @generated X'
 abbrev pub X' {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ac₃ : AC₃ {𝓤 ⊔ 𝓥} pt₀ pt₁) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (X_is_set : is-set {𝓤} X) → (A_is_set_valued : (x : X) → is-set {𝓥} (A x)) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -122,7 +122,7 @@ X' pt₀ pt₁ ac₃ X A X_is_set A_is_set_valued = Sigma {𝓤, 𝓥} X A
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated I
 abbrev pub I {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ac₃ : AC₃ {𝓤 ⊔ 𝓥} pt₀ pt₁) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (X_is_set : is-set {𝓤} X) → (A_is_set_valued : (x : X) → is-set {𝓥} (A x)) → Exists {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} pt₁ (𝓟⁺ {𝓤 ⊔ 𝓥} pt₀ (X' {𝓤, 𝓥} pt₀ pt₁ ac₃ X A X_is_set A_is_set_valued) → X' {𝓤, 𝓥} pt₀ pt₁ ac₃ X A X_is_set A_is_set_valued) (λ ε''. (𝓐 : 𝓟⁺ {𝓤 ⊔ 𝓥} pt₀ (X' {𝓤, 𝓥} pt₀ pt₁ ac₃ X A X_is_set A_is_set_valued)) → ◌∈⁺◌ {𝓤 ⊔ 𝓥} pt₀ {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (ε'' 𝓐) 𝓐)

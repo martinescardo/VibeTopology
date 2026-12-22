@@ -1,0 +1,11 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use transport⁻¹
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Naturals.Order use Order-ℕ-ℕ, unique-least, ≤-split
+
+-- OVERRIDE (hand-written). Agda's where-function of ω-chains-increase: the case
+-- analysis ω-chains-increase-step, given the recursive call at m.
+abbrev pub I {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (c : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ n (succ m)) → (x : ◌+◌ {0, 0} ((Order-ℕ-ℕ).◌≤◌ n m) (◌＝◌ {0} {X = ℕ} n (succ m))) → -⊑- (α n) (α (succ m))
+I -⊑- r t α c n m l x = ω-chains-increase-step {𝓥, 𝓤, 𝓣} -⊑- r t α c n m (λ k. ω-chains-increase {𝓥, 𝓤, 𝓣} -⊑- r t α c n m k) x

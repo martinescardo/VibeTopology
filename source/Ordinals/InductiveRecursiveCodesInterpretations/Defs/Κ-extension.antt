@@ -17,7 +17,7 @@ from VibeTopology.UF.PropIndexedPiSigma use Π-proj⁻¹, ε, η
 
 -- @generated ϕ
 abbrev pub ϕ : (fe : FunExt {0, 0}) → (ν : E fe) → (A : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν) → E fe) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)} {J = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe ν)} (λ x'. Κ fe (A x')) (Κ-split-tuple fe (ν).pr₁ (ν).pr₂).pr₂ (ι fe ν x))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe (A x)))
-ϕ fe ν A = topped-ordinals-injectivity.↗-propertyₒ {0, 0, 0} fe {I = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe ν)) (λ x. Κ fe (A x)) (Κ-split-tuple fe (ν).pr₁ (ν).pr₂).pr₂
+ϕ fe ν A x = topped-ordinals-injectivity.↗-propertyₒ {0, 0, 0} fe {I = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe ν)) (λ x'. Κ fe (A x')) (Κ-split-tuple fe (ν).pr₁ (ν).pr₂).pr₂ x
 
 -- @generated φ⁻¹
 abbrev pub φ⁻¹ : (fe : FunExt {0, 0}) → (ν : E fe) → (A : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν) → E fe) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)) → (x' : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe (A x))) → (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ fe ν)} {J = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe ν)} (λ x''. Κ fe (A x'')) (Κ-split-tuple fe (ν).pr₁ (ν).pr₂).pr₂ (ι fe ν x))

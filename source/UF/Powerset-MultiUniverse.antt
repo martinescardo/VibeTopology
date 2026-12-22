@@ -98,7 +98,7 @@ abbrev pub 𝕋-to-carrier-section-of-image-as-subset' {𝓤 𝓥} : {X : ◌̇ 
 
 -- @generated 𝕋-to-carrier-section-of-image-as-subset
 abbrev pub 𝕋-to-carrier-section-of-image-as-subset {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (A : 𝓟 {𝓤 ⊔ 𝓥, 𝓤} X) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = X → Ω {(𝓤 ⊔ 𝓥) ⊔ 𝓤}} (image-as-subset {𝓤, 𝓤 ⊔ 𝓥, 𝓤} X pt₀ (𝕋 {𝓤, 𝓤 ⊔ 𝓥} X A) {Y = X} (𝕋-to-carrier {𝓤, 𝓤 ⊔ 𝓥} {X = X} A)) A
-𝕋-to-carrier-section-of-image-as-subset {X = X} pt₀ pt₁ ua₀ ua₁ ua₂ = 𝕋-to-carrier-section-of-image-as-subset' {𝓤, 𝓥} {X = X} pt₀ pt₁ (univalence-gives-propext {𝓤 ⊔ 𝓥} ua₁) (Univalence-gives-FunExt {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁)
+𝕋-to-carrier-section-of-image-as-subset {X = X} pt₀ pt₁ ua₀ ua₁ ua₂ A = 𝕋-to-carrier-section-of-image-as-subset' {𝓤, 𝓥} {X = X} pt₀ pt₁ (univalence-gives-propext {𝓤 ⊔ 𝓥} ua₁) (Univalence-gives-FunExt {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) A
 
 -- @generated 𝓟-image-𝓟-image
 abbrev pub 𝓟-image-𝓟-image {𝓤 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : 𝓟 {𝓦, 𝓤} X) → 𝓟 {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓥} Y

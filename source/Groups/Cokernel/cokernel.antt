@@ -34,7 +34,7 @@ has-triv-coker pt₀ pt₁ fe sq₀ sq₁ X Y f isf normf = is-iso {𝓤 ⊔ �
 
 -- @generated π≈
 abbrev pub π≈ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (fe : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓥, 𝓤 ⊔ 𝓥}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} sq₀) → (X : Group {𝓤}) → (Y : Group {𝓥}) → (f : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (isf : is-hom {𝓤, 𝓥} X Y f) → (normf : has-normal-image {𝓤, 𝓥} X Y f isf pt₀ pt₁) → (i : has-triv-coker {𝓤, 𝓥} pt₀ pt₁ fe sq₀ sq₁ X Y f isf normf) → (y : ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (x : ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (sq₀).◌/◌ (⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) (≋ {𝓤, 𝓥} pt₀ pt₁ X Y f isf)
-π≈ pt₀ pt₁ fe sq₀ sq₁ X Y f isf normf i y = (sq₀).η/ (⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) (≋ {𝓤, 𝓥} pt₀ pt₁ X Y f isf)
+π≈ pt₀ pt₁ fe sq₀ sq₁ X Y f isf normf i y x = (sq₀).η/ (⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) (≋ {𝓤, 𝓥} pt₀ pt₁ X Y f isf) x
 
 -- @generated Y≈
 abbrev pub Y≈ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (fe : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓥, 𝓤 ⊔ 𝓥}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} sq₀) → (X : Group {𝓤}) → (Y : Group {𝓥}) → (f : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (isf : is-hom {𝓤, 𝓥} X Y f) → (normf : has-normal-image {𝓤, 𝓥} X Y f isf pt₀ pt₁) → (i : has-triv-coker {𝓤, 𝓥} pt₀ pt₁ fe sq₀ sq₁ X Y f isf normf) → (y : ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → ◌̇ {𝓤 ⊔ 𝓥}

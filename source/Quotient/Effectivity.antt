@@ -25,7 +25,7 @@ X/ₗR X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₂ X' R x y p = (lsq₂ {𝓤, 𝓥
 
 -- @generated ηₗ
 abbrev pub ηₗ {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (fe₀ : Fun-Ext {𝓤₁, 𝓥₁ + 1}) → (fe₁ : Fun-Ext {𝓤₁ ⊔ (𝓥₁ + 1), 𝓤₁ ⊔ (𝓥₁ + 1)}) → (fe₂ : Fun-Ext {𝓥₁, 𝓥₁}) → (pe : Prop-Ext {𝓥₁}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤₁, 𝓥₁}) → (sq₁ : general-set-quotients-exist⁼₂ {𝓤₁ ⊔ (𝓥₁ + 1), 0}) → (sq₂ : general-set-quotients-exist⁼₃ {𝓤₁ ⊔ (𝓥₁ + 1), 0, 𝓤₁ ⊔ (𝓥₁ + 1)} sq₁) → (X' : ◌̇ {𝓤₁}) → (R : EqRel {𝓤₁, 𝓥₁} X') → (x : X') → (y : X') → (p : ◌＝◌ {𝓤₁ ⊔ 𝓥₁} {X = (sq₀).◌/◌ X' R} ((sq₀).η/ X' R x) ((sq₀).η/ X' R y)) → (x' : X') → X/ₗR {𝓤, 𝓥, 𝓤₁, 𝓥₁} X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₂ X' R x y p
-ηₗ X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₂ X' R x y p = (lsq₂ {𝓤, 𝓥, 𝓤₁, 𝓥₁} X fe₀ fe₁ fe₂ pe sq₁ sq₂).η/ X' R
+ηₗ X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₂ X' R x y p x' = (lsq₂ {𝓤, 𝓥, 𝓤₁, 𝓥₁} X fe₀ fe₁ fe₂ pe sq₁ sq₂).η/ X' R x'
 
 -- @generated X/R
 abbrev pub X/R {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (sq : general-set-quotients-exist⁼₂ {𝓤₁, 𝓥₁}) → (X' : ◌̇ {𝓤₁}) → (R : EqRel {𝓤₁, 𝓥₁} X') → (x : X') → (y : X') → (p : ◌＝◌ {𝓤₁ ⊔ 𝓥₁} {X = (sq).◌/◌ X' R} ((sq).η/ X' R x) ((sq).η/ X' R y)) → ◌̇ {𝓤₁ ⊔ 𝓥₁}
@@ -33,7 +33,7 @@ X/R X sq X' R x y p = (sq).◌/◌ X' R
 
 -- @generated η
 abbrev pub η {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (sq : general-set-quotients-exist⁼₂ {𝓤₁, 𝓥₁}) → (X' : ◌̇ {𝓤₁}) → (R : EqRel {𝓤₁, 𝓥₁} X') → (x : X') → (y : X') → (p : ◌＝◌ {𝓤₁ ⊔ 𝓥₁} {X = (sq).◌/◌ X' R} ((sq).η/ X' R x) ((sq).η/ X' R y)) → (x' : X') → X/R {𝓤, 𝓥, 𝓤₁, 𝓥₁} X sq X' R x y p
-η X sq X' R x y p = (sq).η/ X' R
+η X sq X' R x y p x' = (sq).η/ X' R x'
 
 -- @generated e
 abbrev pub e {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (fe₀ : Fun-Ext {𝓤₁, 𝓥₁ + 1}) → (fe₁ : Fun-Ext {𝓤₁ ⊔ (𝓥₁ + 1), 𝓤₁ ⊔ (𝓥₁ + 1)}) → (fe₂ : Fun-Ext {𝓥₁, 𝓥₁}) → (pe : Prop-Ext {𝓥₁}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤₁, 𝓥₁}) → (sq₁ : general-set-quotients-exist⁼₂ {𝓤₁ ⊔ (𝓥₁ + 1), 0}) → (sq₂ : general-set-quotients-exist⁼₃ {𝓤₁, 𝓥₁, 𝓤₁ ⊔ (𝓥₁ + 1)} sq₀) → (sq₃ : general-set-quotients-exist⁼₃ {𝓤₁ ⊔ (𝓥₁ + 1), 0, 𝓤₁ ⊔ (𝓥₁ + 1)} sq₁) → (X' : ◌̇ {𝓤₁}) → (R : EqRel {𝓤₁, 𝓥₁} X') → (x : X') → (y : X') → (p : ◌＝◌ {𝓤₁ ⊔ 𝓥₁} {X = (sq₀).◌/◌ X' R} ((sq₀).η/ X' R x) ((sq₀).η/ X' R y)) → existsUnique {𝓤₁ ⊔ (𝓥₁ + 1), 𝓤₁ ⊔ (𝓥₁ + 1)} (X/R {𝓤, 𝓥, 𝓤₁, 𝓥₁} X sq₀ X' R x y p → X/ₗR {𝓤, 𝓥, 𝓤₁, 𝓥₁} X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₃ X' R x y p) (λ f'. ◌∼◌ {𝓤₁, 𝓤₁ ⊔ (𝓥₁ + 1)} X' (λ x'. X/ₗR {𝓤, 𝓥, 𝓤₁, 𝓥₁} X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₃ X' R x y p) (◌∘◌ {𝓤₁, 𝓤₁ ⊔ 𝓥₁, 𝓤₁ ⊔ (𝓥₁ + 1)} {X = X'} {Y = X/R {𝓤, 𝓥, 𝓤₁, 𝓥₁} X sq₀ X' R x y p} {Z = λ x'. X/ₗR {𝓤, 𝓥, 𝓤₁, 𝓥₁} X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₃ X' R x y p} f' (η {𝓤, 𝓥, 𝓤₁, 𝓥₁} X sq₀ X' R x y p)) (ηₗ {𝓤, 𝓥, 𝓤₁, 𝓥₁} X fe₀ fe₁ fe₂ pe sq₀ sq₁ sq₃ X' R x y p))

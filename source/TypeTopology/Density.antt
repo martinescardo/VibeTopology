@@ -27,7 +27,7 @@ is-dense {X = X} {Y = Y} f = ¬◌ {𝓤 ⊔ 𝓥} (Sigma {𝓥, 𝓤 ⊔ 𝓥} 
 
 -- @generated complement-of-image
 abbrev pub complement-of-image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-complement-of-image pt = UF⋅ImageAndSurjection.complement-of-image {𝓤, 𝓥} pt
+complement-of-image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.complement-of-image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated γ
 abbrev pub γ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-empty {𝓤 ⊔ 𝓥} (complement-of-image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f)) → is-dense {𝓤, 𝓥} {X = X} {Y = Y} f

@@ -233,11 +233,11 @@ abbrev pub ∈-behaviour' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univ
 
 -- @generated image
 abbrev pub image {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X Y
 
 -- @generated A₁
 abbrev pub A₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (IH : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (IH' : (x : X) → P (ϕ x)) → 𝕍 {𝓤}
@@ -345,5 +345,5 @@ abbrev pub 𝕍-induction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ :
 
 -- @generated ∈-induction
 abbrev pub ∈-induction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (x : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (A' : 𝕍 {𝓤}) → P A'
-∈-induction ua₀ ua₁ P IH = 𝕍-induction {𝓤, 𝓥} ua₀ ua₁ P (f₁ {𝓤, 𝓥} ua₀ ua₁ P IH)
+∈-induction ua₀ ua₁ P IH A' = 𝕍-induction {𝓤, 𝓥} ua₀ ua₁ P (f₁ {𝓤, 𝓥} ua₀ ua₁ P IH) A'
 

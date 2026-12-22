@@ -74,7 +74,7 @@ decidable-embedding-preserves-ι-property {X = X} {Y = Y} j j_is_embedding j_is_
 
 -- @generated 𝕍-root
 abbrev pub 𝕍-root {𝓤} : (x : Iterative⋅Sets.𝕍 {𝓤}) → ◌̇ {𝓤}
-𝕍-root = Iterative⋅Sets.𝕍-root {𝓤}
+𝕍-root x = Iterative⋅Sets.𝕍-root {𝓤} x
 
 -- @generated pe
 abbrev pub pe {𝓤} : (ua : Univalence {𝓤}) → Prop-Ext {𝓤}
@@ -88,13 +88,17 @@ fe ua₀ ua₁ X A = Univalence-gives-Fun-Ext {𝓤, 𝓥} ua₀ ua₁ X A
 abbrev pub 𝟘ⱽ {𝓤} : Iterative⋅Sets-Addendum.𝕍 {𝓤}
 𝟘ⱽ = Iterative⋅Sets-Addendum.𝟘ⱽ {𝓤}
 
--- @generated empty-gives-equal-𝟘ⱽ
-abbrev pub empty-gives-equal-𝟘ⱽ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pr₁ : 𝕄 {𝓤}) → (pr₂ : is-iterative-set {𝓤} pr₁) → (x : ¬◌ {𝓤} (𝕍-root {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ })) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = 𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = pr₁ ; pr₂ = pr₂ } (𝟘ⱽ {𝓤})
-empty-gives-equal-𝟘ⱽ ua₀ ua₁ (ssup X φ) i ν = let r = empty-types-are-＝-𝟘 {𝓤, 0} (pe {𝓤} ua₀) {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} ν in let r' = Idtofun {𝓤} {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} {Y = 𝟘 {𝓤}} r in to-𝕍-＝ {𝓤} ua₀ ua₁ (𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }) (𝟘 {𝓤}) φ (unique-from-𝟘 {𝓤 + 1, 𝓤} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)}) record { pr₁ = r ; pr₂ = dfunext {𝓤, 𝓤 + 1} (fe {𝓤, 𝓤 + 1} ua₀ ua₁) (𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }) (λ x. Iterative⋅Sets.𝕄 {𝓤}) φ (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} {Y = 𝟘 {𝓤}} {Z = λ x. Iterative⋅Sets.𝕄 {𝓤}} (unique-from-𝟘 {𝓤 + 1, 𝓤} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)}) r') (λ x. 𝟘-elim {𝓤 + 1, 0} {A = ◌＝◌ {𝓤 + 1} {X = Iterative⋅Sets.𝕄 {𝓤}} (φ x) (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} {Y = 𝟘 {𝓤}} {Z = λ x'. Iterative⋅Sets.𝕄 {𝓤}} (unique-from-𝟘 {𝓤 + 1, 𝓤} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')}) r' x)} (ν x)) } i (𝟘ᴹ-is-iset {𝓤})
+-- @generated empty-gives-equal-𝟘ⱽ-split
+abbrev pub empty-gives-equal-𝟘ⱽ-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pr₁ : 𝕄 {𝓤}) → (pr₂ : is-iterative-set {𝓤} pr₁) → (x : ¬◌ {𝓤} (𝕍-root {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ })) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = 𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = pr₁ ; pr₂ = pr₂ } (𝟘ⱽ {𝓤})
+empty-gives-equal-𝟘ⱽ-split ua₀ ua₁ (ssup X φ) i ν = let r = empty-types-are-＝-𝟘 {𝓤, 0} (pe {𝓤} ua₀) {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} ν in let r' = Idtofun {𝓤} {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} {Y = 𝟘 {𝓤}} r in to-𝕍-＝ {𝓤} ua₀ ua₁ (𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }) (𝟘 {𝓤}) φ (unique-from-𝟘 {𝓤 + 1, 𝓤} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)}) record { pr₁ = r ; pr₂ = dfunext {𝓤, 𝓤 + 1} (fe {𝓤, 𝓤 + 1} ua₀ ua₁) (𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }) (λ x. Iterative⋅Sets.𝕄 {𝓤}) φ (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} {Y = 𝟘 {𝓤}} {Z = λ x. Iterative⋅Sets.𝕄 {𝓤}} (unique-from-𝟘 {𝓤 + 1, 𝓤} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)}) r') (λ x. 𝟘-elim {𝓤 + 1, 0} {A = ◌＝◌ {𝓤 + 1} {X = Iterative⋅Sets.𝕄 {𝓤}} (φ x) (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} record { pr₁ = ssup X φ ; pr₂ = i }} {Y = 𝟘 {𝓤}} {Z = λ x'. Iterative⋅Sets.𝕄 {𝓤}} (unique-from-𝟘 {𝓤 + 1, 𝓤} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')}) r' x)} (ν x)) } i (𝟘ᴹ-is-iset {𝓤})
 
 -- @generated 𝕍
 abbrev pub 𝕍 {𝓤} : ◌̇ {𝓤 + 1}
 𝕍 = Iterative⋅Sets.𝕍 {𝓤}
+
+-- @generated empty-gives-equal-𝟘ⱽ
+abbrev pub empty-gives-equal-𝟘ⱽ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A : 𝕍 {𝓤}) → (x : ¬◌ {𝓤} (𝕍-root {𝓤} A)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = 𝕄 {𝓤}} (is-iterative-set {𝓤})} A (𝟘ⱽ {𝓤})
+empty-gives-equal-𝟘ⱽ ua₀ ua₁ A x5 = empty-gives-equal-𝟘ⱽ-split {𝓤} ua₀ ua₁ (A).pr₁ (A).pr₂ x5
 
 -- @generated 𝟘ₒ
 abbrev pub 𝟘ₒ {𝓤 𝓤₁} : Ordinal {𝓤₁}
@@ -130,7 +134,7 @@ w {X = X} x₀ x₁ x₀_stable ι ι_property gs = ◌·◌ {𝓥, 𝓤} {X = X
 
 -- @generated I₁
 abbrev pub I₁ {𝓥 𝓤} : {X : ◌̇ {𝓥}} → (x₀ : X) → (x₁ : X) → (x₀_stable : (x : X) → ¬¬-stable {𝓥} (◌＝◌ {𝓥} {X = X} x x₀)) → (ι : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → X) → (ι_property : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌↔◌ {𝓤, 𝓥} P (◌＝◌ {𝓥} {X = X} (ι P i) x₁)) → (gs : Group-structure {𝓥} X) → ◌＝◌ {𝓥} {X = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs (w {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs) x₁) x₀
-I₁ {X = X} x₀ x₁ x₀_stable ι ι_property gs = let r = ◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁) x₁ in let r' = ◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀ (unit {𝓥} record { pr₁ = X ; pr₂ = gs }) in ◌＝⟨◌⟩◌ {𝓥} {X = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀ (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁)) x₁) {y = multiplication {𝓥} record { pr₁ = X ; pr₂ = gs } x₀ (multiplication {𝓥} record { pr₁ = X ; pr₂ = gs } (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁) x₁)} {z = x₀} (assoc {𝓥} record { pr₁ = X ; pr₂ = gs } x₀ (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁) x₁) (◌＝⟨◌⟩◌ {𝓥} {X = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀ r) {y = r'} {z = x₀} (ap {𝓥, 𝓥} {X = ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} record { pr₁ = X ; pr₂ = gs }} {Y = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀) {x = r} {x' = unit {𝓥} record { pr₁ = X ; pr₂ = gs }} (inv-left {𝓥} record { pr₁ = X ; pr₂ = gs } x₁)) (◌＝⟨◌⟩◌ {𝓥} {X = X} r' {y = x₀} {z = x₀} (unit-right {𝓥} record { pr₁ = X ; pr₂ = gs } x₀) (refl {x = x₀})))
+I₁ {X = X} x₀ x₁ x₀_stable ι ι_property gs = ◌＝⟨◌⟩◌ {𝓥} {X = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀ (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁)) x₁) {y = multiplication {𝓥} record { pr₁ = X ; pr₂ = gs } x₀ (multiplication {𝓥} record { pr₁ = X ; pr₂ = gs } (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁) x₁)} {z = x₀} (assoc {𝓥} record { pr₁ = X ; pr₂ = gs } x₀ (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁) x₁) (◌＝⟨◌⟩◌ {𝓥} {X = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀ (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁) x₁)) {y = ◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀ (unit {𝓥} record { pr₁ = X ; pr₂ = gs })} {z = x₀} (ap {𝓥, 𝓥} {X = ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} record { pr₁ = X ; pr₂ = gs }} {Y = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀) {x = ◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs (inv {𝓥} record { pr₁ = X ; pr₂ = gs } x₁) x₁} {x' = unit {𝓥} record { pr₁ = X ; pr₂ = gs }} (inv-left {𝓥} record { pr₁ = X ; pr₂ = gs } x₁)) (◌＝⟨◌⟩◌ {𝓥} {X = X} (◌·◌ {𝓥, 𝓤} {X = X} x₀ x₁ x₀_stable ι ι_property gs x₀ (unit {𝓥} record { pr₁ = X ; pr₂ = gs })) {y = x₀} {z = x₀} (unit-right {𝓥} record { pr₁ = X ; pr₂ = gs } x₀) (refl {x = x₀})))
 
 -- @generated I
 abbrev pub I {𝓥 𝓤} : {X : ◌̇ {𝓥}} → (x₀ : X) → (x₁ : X) → (x₀_stable : (x : X) → ¬¬-stable {𝓥} (◌＝◌ {𝓥} {X = X} x x₀)) → (ι : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → X) → (ι_property : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌↔◌ {𝓤, 𝓥} P (◌＝◌ {𝓥} {X = X} (ι P i) x₁)) → (f : X → X) → (lc : left-cancellable {𝓥, 𝓥} {X = X} {Y = X} f) → (e : ◌＝◌ {𝓥} {X = X} (f x₁) x₀) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x : P) → ◌＝◌ {𝓥} {X = X} (f (ι P i)) x₀
@@ -154,7 +158,7 @@ group-structure-gives-EM ua {X = X} x₀ x₁ x₀_stable ι ι_property gs = lc
 
 -- @generated group-structure-gives-EM-along-decidable-embedding
 abbrev pub group-structure-gives-EM-along-decidable-embedding {𝓥 𝓦 𝓤} : (ua : Univalence {𝓤}) → {X : ◌̇ {𝓥}} → {Y : ◌̇ {𝓦}} → (j : X → Y) → (j_is_embedding : is-embedding {𝓥, 𝓦} {X = X} {Y = Y} j) → (j_is_decidable : each-fiber-of {𝓥, 𝓦, 𝓥 ⊔ 𝓦} {X = X} {Y = Y} j (is-decidable {𝓥 ⊔ 𝓦})) → (x₀ : X) → (x₁ : X) → (x₀_stable : (x : X) → ¬¬-stable {𝓥} (◌＝◌ {𝓥} {X = X} x x₀)) → (ι : (P : ◌̇ {𝓤}) → is-prop {𝓤} P → X) → (ι_property : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌↔◌ {𝓤, 𝓥} P (◌＝◌ {𝓥} {X = X} (ι P i) x₁)) → (x : Group-structure {𝓦} Y) → EM {𝓤}
-group-structure-gives-EM-along-decidable-embedding ua {X = X} {Y = Y} j j_is_embedding j_is_decidable x₀ x₁ x₀_stable ι ι_property = group-structure-gives-EM {𝓦, 𝓤} ua {X = Y} (j x₀) (j x₁) (decidable-embedding-preserves-stability {𝓥, 𝓦, 𝓤} {X = X} {Y = Y} j j_is_embedding j_is_decidable x₀ x₁ x₀_stable ι ι_property) (λ P i. j (ι P i)) (decidable-embedding-preserves-ι-property {𝓥, 𝓦, 𝓤} {X = X} {Y = Y} j j_is_embedding j_is_decidable x₀ x₁ x₀_stable ι ι_property)
+group-structure-gives-EM-along-decidable-embedding ua {X = X} {Y = Y} j j_is_embedding j_is_decidable x₀ x₁ x₀_stable ι ι_property x = group-structure-gives-EM {𝓦, 𝓤} ua {X = Y} (j x₀) (j x₁) (decidable-embedding-preserves-stability {𝓥, 𝓦, 𝓤} {X = X} {Y = Y} j j_is_embedding j_is_decidable x₀ x₁ x₀_stable ι ι_property) (λ P i. j (ι P i)) (decidable-embedding-preserves-ι-property {𝓥, 𝓦, 𝓤} {X = X} {Y = Y} j j_is_embedding j_is_decidable x₀ x₁ x₀_stable ι ι_property) x
 
 -- @generated 𝟙ₒ
 abbrev pub 𝟙ₒ {𝓤 𝓤₁} : Ordinal {𝓤₁}
@@ -162,7 +166,7 @@ abbrev pub 𝟙ₒ {𝓤 𝓤₁} : Ordinal {𝓤₁}
 
 -- @generated prop-ordinal
 abbrev pub prop-ordinal {𝓤 𝓤₁} : (P : ◌̇ {𝓤₁}) → (x : is-prop {𝓤₁} P) → Ordinal {𝓤₁}
-prop-ordinal = Ordinals⋅Arithmetic.prop-ordinal
+prop-ordinal P x = Ordinals⋅Arithmetic.prop-ordinal {𝓤₁} P x
 
 -- @generated prop-ordinal-equal-𝟙ₒ
 abbrev pub prop-ordinal-equal-𝟙ₒ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → ◌↔◌ {𝓤, 𝓤 + 1} P (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (prop-ordinal {𝓤, 𝓤} P i) (𝟙ₒ {𝓤, 𝓤}))
@@ -170,7 +174,7 @@ prop-ordinal-equal-𝟙ₒ ua₀ ua₁ P i = let r = MLTT⋅Sigma-Type.Σ {𝓤 
 
 -- @generated group-structure-on-ordinals-gives-EM
 abbrev pub group-structure-on-ordinals-gives-EM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Group-structure {𝓤 + 1} (Ordinal {𝓤})) → EM {𝓤}
-group-structure-on-ordinals-gives-EM ua₀ ua₁ = group-structure-gives-EM {𝓤 + 1, 𝓤} ua₀ {X = Ordinal {𝓤}} (Ordinals⋅Arithmetic.𝟘ₒ {𝓤}) (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) (equal-𝟘ₒ-is-¬¬-stable {𝓤} ua₀ ua₁) (Ordinals⋅Arithmetic.prop-ordinal {𝓤}) (prop-ordinal-equal-𝟙ₒ {𝓤} ua₀ ua₁)
+group-structure-on-ordinals-gives-EM ua₀ ua₁ x = group-structure-gives-EM {𝓤 + 1, 𝓤} ua₀ {X = Ordinal {𝓤}} (Ordinals⋅Arithmetic.𝟘ₒ {𝓤}) (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) (equal-𝟘ₒ-is-¬¬-stable {𝓤} ua₀ ua₁) (Ordinals⋅Arithmetic.prop-ordinal {𝓤}) (prop-ordinal-equal-𝟙ₒ {𝓤} ua₀ ua₁) x
 
 -- @generated ∥𝓤∥₀
 abbrev pub ∥𝓤∥₀ {𝓤} : (te : general-truncations-exist₁ {𝓤 + 1}) → ◌̇ {𝓤 + 1}
@@ -190,11 +194,11 @@ I₃ ua te₀ te₁ X e x = 𝟘-elim {0, 𝓤} {A = 𝟘 {0}} (general-truncati
 
 -- @generated II₂
 abbrev pub II₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (te₀ : general-truncations-exist₁ {𝓤 + 1}) → (te₁ : general-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} te₀) → (t : ∥𝓤∥₀ {𝓤} te₀) → ¬¬-stable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))
-II₂ ua₀ ua₁ te₀ te₁ = (te₁).∥∥ₙ-ind (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint) (λ x. ¬¬-stable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} x (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))) (λ t. sets-are-0-truncated {𝓤 + 1} (¬¬◌ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤}))) → ◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) (succ (succ −2))} t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤}))) (props-are-sets {𝓤 + 1} (Π {𝓤 + 1, 𝓤 + 1} {X = ¬¬◌ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))} (λ x. ◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((Decimal-ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))) (Π-is-prop {𝓤 + 1, 𝓤 + 1} (fe {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) {X = ¬¬◌ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))} (λ x. ◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((Decimal-ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤}))) (λ x x' x''. ((te₀).∥∥ₙ-is-truncated (◌̇ {𝓤}) (succ −1) t (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})) x' x'').pr₁)))) (λ X ϕ. ap {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = ∥𝓤∥₀ {𝓤} te₀} (∣◌∣₀ {𝓤} te₀) {x = X} {x' = 𝟘 {𝓤}} (empty-types-are-＝-𝟘 {𝓤, 0} (pe {𝓤} ua₀) {X = X} (λ x. ϕ (λ e. I₃ {𝓤} ua₀ te₀ te₁ X e x))))
+II₂ ua₀ ua₁ te₀ te₁ t = (te₁).∥∥ₙ-ind (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint) (λ x. ¬¬-stable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} x (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))) (λ t'. sets-are-0-truncated {𝓤 + 1} (¬¬◌ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t' (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤}))) → ◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) (succ (succ −2))} t' (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤}))) (props-are-sets {𝓤 + 1} (Π {𝓤 + 1, 𝓤 + 1} {X = ¬¬◌ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t' (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))} (λ x. ◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((Decimal-ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t' (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))) (Π-is-prop {𝓤 + 1, 𝓤 + 1} (fe {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) {X = ¬¬◌ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((make-decimal-with-no-constraint {0} {A = ℕ₋₂} ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t' (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})))} (λ x. ◌＝◌ {𝓤 + 1} {X = (te₀).∥◌∥[◌]' (◌̇ {𝓤}) ((Decimal-ℕ-to-ℕ₋₂).fromℕ zero really-no-constraint)} t' (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤}))) (λ x x' x''. ((te₀).∥∥ₙ-is-truncated (◌̇ {𝓤}) (succ −1) t' (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})) x' x'').pr₁)))) (λ X ϕ. ap {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = ∥𝓤∥₀ {𝓤} te₀} (∣◌∣₀ {𝓤} te₀) {x = X} {x' = 𝟘 {𝓤}} (empty-types-are-＝-𝟘 {𝓤, 0} (pe {𝓤} ua₀) {X = X} (λ x. ϕ (λ e. I₃ {𝓤} ua₀ te₀ te₁ X e x)))) t
 
 -- @generated group-structure-on-set-truncation-of-universe-gives-EM
 abbrev pub group-structure-on-set-truncation-of-universe-gives-EM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (te₀ : general-truncations-exist₁ {𝓤 + 1}) → (te₁ : general-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} te₀) → (x : Group-structure {𝓤 + 1} (∥𝓤∥₀ {𝓤} te₀)) → EM {𝓤}
-group-structure-on-set-truncation-of-universe-gives-EM ua₀ ua₁ te₀ te₁ = group-structure-gives-EM {𝓤 + 1, 𝓤} ua₀ {X = ∥𝓤∥₀ {𝓤} te₀} (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})) (∣◌∣₀ {𝓤} te₀ (𝟙 {𝓤})) (II₂ {𝓤} ua₀ ua₁ te₀ te₁) (λ P x. ∣◌∣₀ {𝓤} te₀ P) (III₁ {𝓤} ua₀ te₀ te₁)
+group-structure-on-set-truncation-of-universe-gives-EM ua₀ ua₁ te₀ te₁ x = group-structure-gives-EM {𝓤 + 1, 𝓤} ua₀ {X = ∥𝓤∥₀ {𝓤} te₀} (∣◌∣₀ {𝓤} te₀ (𝟘 {𝓤})) (∣◌∣₀ {𝓤} te₀ (𝟙 {𝓤})) (II₂ {𝓤} ua₀ ua₁ te₀ te₁) (λ P x'. ∣◌∣₀ {𝓤} te₀ P) (III₁ {𝓤} ua₀ te₀ te₁) x
 
 -- @generated FA
 abbrev pub FA {𝓤} : ◌̇ {𝓤 + 1}
@@ -202,7 +206,7 @@ FA = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤})
 
 -- @generated group-structure-on-words-over-ordinals-gives-EM
 abbrev pub group-structure-on-words-over-ordinals-gives-EM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Group-structure {𝓤 + 1} (FA {𝓤})) → EM {𝓤}
-group-structure-on-words-over-ordinals-gives-EM ua₀ ua₁ = group-structure-gives-EM-along-decidable-embedding {𝓤 + 1, 𝓤 + 1, 𝓤} ua₀ {X = Ordinal {𝓤}} {Y = FA {𝓤}} (λ a. ◌∷◌ record { pr₁ = ₀ ; pr₂ = a } []) (free-group-construction.η-is-embedding {𝓤 + 1} (Ordinal {𝓤})) (free-group-construction.η-is-decidable {𝓤 + 1} (Ordinal {𝓤})) (Ordinals⋅Arithmetic.𝟘ₒ {𝓤}) (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) (equal-𝟘ₒ-is-¬¬-stable {𝓤} ua₀ ua₁) (Ordinals⋅Arithmetic.prop-ordinal {𝓤}) (prop-ordinal-equal-𝟙ₒ {𝓤} ua₀ ua₁)
+group-structure-on-words-over-ordinals-gives-EM ua₀ ua₁ x = group-structure-gives-EM-along-decidable-embedding {𝓤 + 1, 𝓤 + 1, 𝓤} ua₀ {X = Ordinal {𝓤}} {Y = FA {𝓤}} (λ a. ◌∷◌ record { pr₁ = ₀ ; pr₂ = a } []) (free-group-construction.η-is-embedding {𝓤 + 1} (Ordinal {𝓤})) (free-group-construction.η-is-decidable {𝓤 + 1} (Ordinal {𝓤})) (Ordinals⋅Arithmetic.𝟘ₒ {𝓤}) (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}) (equal-𝟘ₒ-is-¬¬-stable {𝓤} ua₀ ua₁) (Ordinals⋅Arithmetic.prop-ordinal {𝓤}) (prop-ordinal-equal-𝟙ₒ {𝓤} ua₀ ua₁) x
 
 -- @generated 𝟙ⱽ
 abbrev pub 𝟙ⱽ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → Iterative⋅Sets-Addendum.𝕍 {𝓤}
@@ -218,11 +222,11 @@ II₁ ua₀ ua₁ P i = record { pr₁ = λ p. to-𝕍-＝ {𝓤} ua₀ ua₁ P 
 
 -- @generated I₂
 abbrev pub I₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A : 𝕍 {𝓤}) → ¬¬-stable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = 𝕄 {𝓤}} (is-iterative-set {𝓤})} A (𝟘ⱽ {𝓤}))
-I₂ ua₀ ua₁ A ϕ = empty-gives-equal-𝟘ⱽ {𝓤} ua₀ ua₁ (A).pr₁ (A).pr₂ (λ x. ϕ (λ e. equal-𝟘ⱽ-gives-empty {𝓤} A e x))
+I₂ ua₀ ua₁ A ϕ = empty-gives-equal-𝟘ⱽ {𝓤} ua₀ ua₁ A (λ x. ϕ (λ e. equal-𝟘ⱽ-gives-empty {𝓤} A e x))
 
 -- @generated group-structure-on-𝕍-gives-EM
 abbrev pub group-structure-on-𝕍-gives-EM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Group-structure {𝓤 + 1} (𝕍 {𝓤})) → EM {𝓤}
-group-structure-on-𝕍-gives-EM ua₀ ua₁ = group-structure-gives-EM {𝓤 + 1, 𝓤} ua₀ {X = 𝕍 {𝓤}} (Iterative⋅Sets-Addendum.𝟘ⱽ {𝓤}) (Iterative⋅Sets-Addendum.𝟙ⱽ {𝓤} ua₀ ua₁) (I₂ {𝓤} ua₀ ua₁) (prop-iset {𝓤} ua₀ ua₁) (II₁ {𝓤} ua₀ ua₁)
+group-structure-on-𝕍-gives-EM ua₀ ua₁ x = group-structure-gives-EM {𝓤 + 1, 𝓤} ua₀ {X = 𝕍 {𝓤}} (Iterative⋅Sets-Addendum.𝟘ⱽ {𝓤}) (Iterative⋅Sets-Addendum.𝟙ⱽ {𝓤} ua₀ ua₁) (I₂ {𝓤} ua₀ ua₁) (prop-iset {𝓤} ua₀ ua₁) (II₁ {𝓤} ua₀ ua₁) x
 
 -- @generated unit-stability-gives-EM
 abbrev pub unit-stability-gives-EM {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (G : Group {𝓥}) → (h : Ordinal {𝓤} → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} G) → (x : left-cancellable {𝓤 + 1, 𝓥} {X = Ordinal {𝓤}} {Y = ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} G} h) → (x' : (g : ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} G) → ¬¬-stable {𝓥} (◌＝◌ {𝓥} {X = (G).pr₁} g (unit {𝓥} G))) → EM {𝓤}
@@ -234,5 +238,5 @@ abbrev pub 𝓕 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {�
 
 -- @generated unit-stability-in-free-group-on-ordinals-gives-EM
 abbrev pub unit-stability-in-free-group-on-ordinals-gives-EM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (pt₆ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 2} pt₁) → (pt₇ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 1} pt₂) → (pt₈ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₂) → (x : (g : ⟨◌⟩ {𝓤 + 1, 𝓤 + 1} {S = Group-structure {𝓤 + 1}} (𝓕 {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈)) → ¬¬-stable {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤}) → Ω {𝓤}} (λ y. ◌∈image◌ {𝓤 + 1, 𝓤 + 1} pt₁ {X = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤})} {Y = free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤}) → Ω {𝓤}} y (large-quotient.equiv-rel {𝓤 + 1, 𝓤} (free-group-construction.FA {𝓤 + 1} (Ordinal {𝓤})) (resize-free-group.-∥≏∥- {𝓤} pt₀ pt₁ pt₃ pt₄ pt₅ (Ordinal {𝓤}) (λ x y'. (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (fe {𝓤, 𝓤} ua₀ ua₀) (fe {𝓤, 𝓤 + 1} ua₀ ua₁) x y').pr₁) (λ x. ＝⟦◌⟧-refl {𝓤 + 1, 𝓤} (Ordinal {𝓤}) (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (fe {𝓤, 𝓤} ua₀ ua₀) (fe {𝓤, 𝓤 + 1} ua₀ ua₁)) x) (λ x x'. ＝⟦◌⟧-gives-＝ {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} (the-type-of-ordinals-is-locally-small {𝓤} ua₀ (fe {𝓤, 𝓤} ua₀ ua₀) (fe {𝓤, 𝓤 + 1} ua₀ ua₁)) {x = x} {y = x'}))))} g (unit {𝓤 + 1} (𝓕 {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈)))) → EM {𝓤}
-unit-stability-in-free-group-on-ordinals-gives-EM ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈ = let r = free-group-on-ordinals₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈ in unit-stability-gives-EM {𝓤, 𝓤 + 1} ua₀ ua₁ (r).𝓕 (r).η (embeddings-are-lc {𝓤 + 1, 𝓤 + 1} {X = Ordinal {𝓤}} {Y = ⟨◌⟩ {𝓤 + 1, 𝓤 + 1} {S = Group-structure {𝓤 + 1}} (r).𝓕} (r).η ((r).η-is-embedding (the-type-of-ordinals-is-a-set {𝓤} ua₀ (fe {𝓤, 𝓤} ua₀ ua₀) (fe {𝓤, 𝓤 + 1} ua₀ ua₁))))
+unit-stability-in-free-group-on-ordinals-gives-EM ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈ x = let r = free-group-on-ordinals₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ pt₆ pt₇ pt₈ in unit-stability-gives-EM {𝓤, 𝓤 + 1} ua₀ ua₁ (r).𝓕 (r).η (embeddings-are-lc {𝓤 + 1, 𝓤 + 1} {X = Ordinal {𝓤}} {Y = ⟨◌⟩ {𝓤 + 1, 𝓤 + 1} {S = Group-structure {𝓤 + 1}} (r).𝓕} (r).η ((r).η-is-embedding (the-type-of-ordinals-is-a-set {𝓤} ua₀ (fe {𝓤, 𝓤} ua₀ ua₀) (fe {𝓤, 𝓤 + 1} ua₀ ua₁)))) x
 

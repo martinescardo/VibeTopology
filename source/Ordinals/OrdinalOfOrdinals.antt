@@ -649,15 +649,15 @@ f'₁ P' f'' α' g' = f'' α' (λ a'. g' (◌↓◌ {𝓤} α' a') record { pr�
 
 -- @generated transfinite-induction-on-OO-behaviour
 abbrev pub transfinite-induction-on-OO-behaviour {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ 𝓥}) → (P' : Ordinal {𝓤} → ◌̇ {𝓥}) → (f'' : (α' : Ordinal {𝓤}) → ((a' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → P' (◌↓◌ {𝓤} α' a')) → P' α') → (α' : Ordinal {𝓤}) → ◌＝◌ {𝓥} {X = P' α'} (transfinite-induction-on-OO {𝓤, 𝓥} ua₀ ua₁ P' f'' α') (f'' α' (λ a'. transfinite-induction-on-OO {𝓤, 𝓥} ua₀ ua₁ P' f'' (◌↓◌ {𝓤} α' a')))
-transfinite-induction-on-OO-behaviour ua₀ ua₁ ua₂ P' f'' = Transfinite-induction-behaviour {𝓤 + 1, 𝓥} (fe {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (fe {𝓤 + 1, (𝓤 + 1) ⊔ 𝓥} ua₁ ua₂) (fe {𝓤 + 1, 𝓥} ua₁ ua₂) (OO {𝓤} ua₀ ua₁) P' (f'₁ {𝓤, 𝓥} P' f'')
+transfinite-induction-on-OO-behaviour ua₀ ua₁ ua₂ P' f'' α' = Transfinite-induction-behaviour {𝓤 + 1, 𝓥} (fe {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (fe {𝓤 + 1, (𝓤 + 1) ⊔ 𝓥} ua₁ ua₂) (fe {𝓤 + 1, 𝓥} ua₁ ua₂) (OO {𝓤} ua₀ ua₁) P' (f'₁ {𝓤, 𝓥} P' f'') α'
 
 -- @generated transfinite-recursion-on-OO
 abbrev pub transfinite-recursion-on-OO {𝓥 𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓥}) → (x'' : (α' : Ordinal {𝓤}) → ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α' → X) → X) → (x''' : Ordinal {𝓤}) → X
-transfinite-recursion-on-OO ua₀ ua₁ X = transfinite-induction-on-OO {𝓤, 𝓥} ua₀ ua₁ (λ x''. X)
+transfinite-recursion-on-OO ua₀ ua₁ X x'' x''' = transfinite-induction-on-OO {𝓤, 𝓥} ua₀ ua₁ (λ x''''. X) x'' x'''
 
 -- @generated transfinite-recursion-on-OO-behaviour
 abbrev pub transfinite-recursion-on-OO-behaviour {𝓥 𝓤} : (ua₀ : Univalence {𝓥 ⊔ (𝓤 + 1)}) → (ua₁ : Univalence {𝓤}) → (ua₂ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓥}) → (f'' : (α' : Ordinal {𝓤}) → ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α' → X) → X) → (α' : Ordinal {𝓤}) → ◌＝◌ {𝓥} {X = X} (transfinite-recursion-on-OO {𝓥, 𝓤} ua₁ ua₂ X f'' α') (f'' α' (λ a'. transfinite-recursion-on-OO {𝓥, 𝓤} ua₁ ua₂ X f'' (◌↓◌ {𝓤} α' a')))
-transfinite-recursion-on-OO-behaviour ua₀ ua₁ ua₂ X f'' = transfinite-induction-on-OO-behaviour {𝓤, 𝓥} ua₁ ua₂ ua₀ (λ x''. X) f''
+transfinite-recursion-on-OO-behaviour ua₀ ua₁ ua₂ X f'' α' = transfinite-induction-on-OO-behaviour {𝓤, 𝓥} ua₁ ua₂ ua₀ (λ x''. X) f'' α'
 
 -- @generated transfinite-recursion-on-OO-bundled
 abbrev pub transfinite-recursion-on-OO-bundled {𝓥 𝓤} : (ua₀ : Univalence {𝓥 ⊔ (𝓤 + 1)}) → (ua₁ : Univalence {𝓤}) → (ua₂ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓥}) → (f'' : (α' : Ordinal {𝓤}) → ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α' → X) → X) → Sigma {𝓥 ⊔ (𝓤 + 1), 𝓥 ⊔ (𝓤 + 1)} (Ordinal {𝓤} → X) (λ r'. (α' : Ordinal {𝓤}) → ◌＝◌ {𝓥} {X = X} (r' α') (f'' α' (λ a'. r' (◌↓◌ {𝓤} α' a'))))
@@ -893,7 +893,7 @@ abbrev pub ϕ {𝓤} : (α' : Ordinal {𝓤}) → (x'' : (a' : (underlying-type-
 
 -- @generated ordinal-with-no-minimal-element-is-empty
 abbrev pub ordinal-with-no-minimal-element-is-empty {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α' : Ordinal {𝓤}) → (x'' : has-no-minimal-element {𝓤} α') → is-empty {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α')
-ordinal-with-no-minimal-element-is-empty ua₀ ua₁ = transfinite-induction-on-OO {𝓤, 𝓤} ua₀ ua₁ (P {𝓤}) (ϕ {𝓤})
+ordinal-with-no-minimal-element-is-empty ua₀ ua₁ α' x'' = transfinite-induction-on-OO {𝓤, 𝓤} ua₀ ua₁ (P {𝓤}) (ϕ {𝓤}) α' x''
 
 -- @generated i₅
 abbrev pub i₅ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α' : Ordinal {𝓤}) → (n' : is-nonempty {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α')) → ¬◌ {𝓤} (has-no-minimal-element {𝓤} α')
@@ -1025,11 +1025,11 @@ abbrev pub ↓-is-embedding {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Un
 
 -- @generated ↓-lc-bis
 abbrev pub ↓-lc-bis {𝓤} : (ua : Univalence {𝓤}) → (α' : Ordinal {𝓤}) → (a' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (x'' : ◌≃ₒ◌ {𝓤, 𝓤} (◌↓◌ {𝓤} α' a') (◌↓◌ {𝓤} α' b')) → ◌＝◌ {𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α'} a' b'
-↓-lc-bis ua α' = isomorphic-initial-segments-gives-simulations-pointwise-equal {𝓤, 𝓤, 𝓤} ua ua ua ua ua α' α' α' record { pr₁ = λ x''. x'' ; pr₂ = record { pr₁ = λ x'' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x'' y' l''. l'' } } record { pr₁ = λ x''. x'' ; pr₂ = record { pr₁ = λ x'' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x'' y' l''. l'' } }
+↓-lc-bis ua α' a' b' x'' = isomorphic-initial-segments-gives-simulations-pointwise-equal {𝓤, 𝓤, 𝓤} ua ua ua ua ua α' α' α' record { pr₁ = λ x'''. x''' ; pr₂ = record { pr₁ = λ x''' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x''' y' l''. l'' } } record { pr₁ = λ x'''. x''' ; pr₂ = record { pr₁ = λ x''' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x''' y' l''. l'' } } a' b' x''
 
 -- @generated ↓-⊴-lc-bis
 abbrev pub ↓-⊴-lc-bis {𝓤} : (ua : Univalence {𝓤}) → (α' : Ordinal {𝓤}) → (a' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (b' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α') → (x'' : ◌⊴◌ {𝓤, 𝓤} (◌↓◌ {𝓤} α' a') (◌↓◌ {𝓤} α' b')) → underlying-porder₁ {𝓤} {O = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (underlying-type-of-ordinal {𝓤}) α' a' b'
-↓-⊴-lc-bis ua α' = initial-segments-⊴-gives-simulations-pointwise-≼ {𝓤, 𝓤, 𝓤} ua ua ua α' α' α' record { pr₁ = λ x''. x'' ; pr₂ = record { pr₁ = λ x'' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x'' y' l''. l'' } } record { pr₁ = λ x''. x'' ; pr₂ = record { pr₁ = λ x'' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x'' y' l''. l'' } }
+↓-⊴-lc-bis ua α' a' b' x'' = initial-segments-⊴-gives-simulations-pointwise-≼ {𝓤, 𝓤, 𝓤} ua ua ua α' α' α' record { pr₁ = λ x'''. x''' ; pr₂ = record { pr₁ = λ x''' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x''' y' l''. l'' } } record { pr₁ = λ x'''. x''' ; pr₂ = record { pr₁ = λ x''' z l''. record { pr₁ = z ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z} } } ; pr₂ = λ x''' y' l''. l'' } } a' b' x''
 
 -- @generated ⊲-witness
 abbrev pub ⊲-witness {𝓤} : (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (x'' : ◌⊲◌ {𝓤} α' β') → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β'

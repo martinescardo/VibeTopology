@@ -46,7 +46,7 @@ fattened-family {I = I'} β = cases {𝓤, 𝓤, 𝓤 + 1} {X = 𝟙 {𝓤}} {Y 
 
 -- @generated β⁺₁
 abbrev pub β⁺₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (F : Ordinal {𝓤} → Ordinal {𝓤}) → (α : Ordinal {𝓤}) → (σ : preserves-inhabited-suprema {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr F) → (eq' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (F (𝟘ₒ {𝓤})) α) → {I : ◌̇ {𝓤}} → (β : I → Ordinal {𝓤}) → (x : ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) I) → Ordinal {𝓤}
-β⁺₁ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr F α σ eq' {I = I'} β = fattened-family {𝓤} {I = I'} β
+β⁺₁ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr F α σ eq' {I = I'} β x = fattened-family {𝓤} {I = I'} β x
 
 -- @generated e
 abbrev pub e {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (F : Ordinal {𝓤} → Ordinal {𝓤}) → (α : Ordinal {𝓤}) → (σ : preserves-inhabited-suprema {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr F) → (eq' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (F (𝟘ₒ {𝓤})) α) → {I : ◌̇ {𝓤}} → (β : I → Ordinal {𝓤}) → ◌∼◌ {𝓤, 𝓤 + 1} (◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) I) (λ x. Ordinal {𝓤}) (◌∘◌ {𝓤, 𝓤 + 1, 𝓤 + 1} {X = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) I} {Y = Ordinal {𝓤}} {Z = λ x. Ordinal {𝓤}} F (β⁺₁ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr F α σ eq' {I = I} β)) (F⁺ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr F α σ eq' I β I β)
@@ -54,11 +54,11 @@ e ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr F α σ eq' {I = I'} β = dep-cases {�
 
 -- @generated β⁺
 abbrev pub β⁺ {𝓤} : {I : ◌̇ {𝓤}} → (β : I → Ordinal {𝓤}) → (x : ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) I) → Ordinal {𝓤}
-β⁺ {I = I'} β = fattened-family {𝓤} {I = I'} β
+β⁺ {I = I'} β x = fattened-family {𝓤} {I = I'} β x
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated fattened-family-is-inhabited
 abbrev pub fattened-family-is-inhabited {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {I : ◌̇ {𝓤}} → (β : I → Ordinal {𝓤}) → ∥◌∥ {𝓤} pt (domain {𝓤, 𝓤 + 1} (◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) I) (λ x. Ordinal {𝓤}) (β⁺ {𝓤} {I = I} β))
@@ -66,15 +66,15 @@ fattened-family-is-inhabited pt {I = I'} β = (pt).∣◌∣ (◌+◌ {𝓤, �
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated ⦅2⦆
 abbrev pub ⦅2⦆ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (β : I → Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} β) (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) I} (β⁺ {𝓤} {I = I} β))

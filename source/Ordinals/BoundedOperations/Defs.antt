@@ -38,19 +38,19 @@ abbrev pub ◌greatest-satisfying◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' 
 
 -- @generated preserves-suprema-up-to-join
 abbrev pub preserves-suprema-up-to-join {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (x : Ordinal {𝓤} → Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-preserves-suprema-up-to-join ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅SupremaPreservation.preserves-suprema-up-to-join {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+preserves-suprema-up-to-join ua₀ ua₁ pt₀ pt₁ pt₂ sr x x' = Ordinals⋅SupremaPreservation.preserves-suprema-up-to-join {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr x x'
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α
 
 -- @generated closed-under-suprema
 abbrev pub closed-under-suprema {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (P : Ordinal {𝓤} → ◌̇ {𝓥}) → ◌̇ {(𝓤 + 1) ⊔ 𝓥}
@@ -58,7 +58,7 @@ closed-under-suprema ua₀ ua₁ pt₀ pt₁ pt₂ sr P = (I' : ◌̇ {𝓤}) �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated antitone
 abbrev pub antitone {𝓤 𝓥} : (P : Ordinal {𝓤} → ◌̇ {𝓥}) → ◌̇ {(𝓤 + 1) ⊔ 𝓥}
@@ -78,11 +78,11 @@ p'' ua₀ ua₁ pt₀ pt₁ pt₂ sr P P_is_prop P_bounded P_antitone P_closed_u
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated I
 abbrev pub I {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (P : Ordinal {𝓤} → ◌̇ {𝓤}) → (P_is_prop : is-prop-valued-family {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} P) → (P_bounded : bounded {𝓤, 𝓤} pt₀ P) → (P_antitone : antitone {𝓤, 𝓤} P) → (P_closed_under_sup : closed-under-suprema {𝓤, 𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P) → (δ : Ordinal {𝓤}) → (δ_bound : (α : Ordinal {𝓤}) → P α → ◌⊴◌ {𝓤, 𝓤} α δ) → (α : Ordinal {𝓤}) → (p : P α) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Sigma {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ δ) (λ bₐ'. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} α a) (◌↓◌ {𝓤} δ bₐ'))
-I ua₀ ua₁ pt₀ pt₁ pt₂ sr P P_is_prop P_bounded P_antitone P_closed_under_sup δ δ_bound α p = from-≼ {𝓤} ua₀ ua₁ α δ (⊴-gives-≼ {𝓤} ua₀ ua₁ α δ (δ_bound α p))
+I ua₀ ua₁ pt₀ pt₁ pt₂ sr P P_is_prop P_bounded P_antitone P_closed_under_sup δ δ_bound α p a = from-≼ {𝓤} ua₀ ua₁ α δ (⊴-gives-≼ {𝓤} ua₀ ua₁ α δ (δ_bound α p)) a
 
 -- @generated II₁
 abbrev pub II₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (P : Ordinal {𝓤} → ◌̇ {𝓤}) → (P_is_prop : is-prop-valued-family {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} P) → (P_bounded : bounded {𝓤, 𝓤} pt₀ P) → (P_antitone : antitone {𝓤, 𝓤} P) → (P_closed_under_sup : closed-under-suprema {𝓤, 𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P) → (δ : Ordinal {𝓤}) → (δ_bound : (α : Ordinal {𝓤}) → P α → ◌⊴◌ {𝓤, 𝓤} α δ) → (α : Ordinal {𝓤}) → (p : P α) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} α a) (◌↓◌ {𝓤} δ (I {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P P_is_prop P_bounded P_antitone P_closed_under_sup δ δ_bound α p a).pr₁)
@@ -114,7 +114,7 @@ II₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr P P_is_prop P_bounded P_antitone P_closed
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated II
 abbrev pub II {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (P : Ordinal {𝓤} → ◌̇ {𝓤}) → (P_is_prop : is-prop-valued-family {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} P) → (P_bounded : bounded {𝓤, 𝓤} pt₀ P) → (P_antitone : antitone {𝓤, 𝓤} P) → (P_closed_under_sup : closed-under-suprema {𝓤, 𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P) → (δ : Ordinal {𝓤}) → (δ_bound : (α : Ordinal {𝓤}) → P α → ◌⊴◌ {𝓤, 𝓤} α δ) → (α : Ordinal {𝓤}) → (p : P α) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌⊲◌ {𝓤} (◌↓◌ {𝓤} α a) (γ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P P_is_prop P_bounded P_antitone P_closed_under_sup δ δ_bound)

@@ -18,11 +18,11 @@ pub mod operation-by-cases-framework
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated preserves-suprema-up-to-join
 abbrev pub preserves-suprema-up-to-join {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (x : Ordinal {𝓤} → Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-preserves-suprema-up-to-join ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅SupremaPreservation.preserves-suprema-up-to-join {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+preserves-suprema-up-to-join ua₀ ua₁ pt₀ pt₁ pt₂ sr x x' = Ordinals⋅SupremaPreservation.preserves-suprema-up-to-join {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr x x'
 
 -- @generated extended-sup
 abbrev pub extended-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (L : I → Ordinal {𝓤}) → (Z : Ordinal {𝓤}) → Ordinal {𝓤}
@@ -34,9 +34,9 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated canonical-spec-by-cases
 abbrev pub canonical-spec-by-cases {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (S : Ordinal {𝓤} → Ordinal {𝓤}) → (Z : Ordinal {𝓤}) → (x : Ordinal {𝓤}) → Ordinal {𝓤}
-canonical-spec-by-cases ua₀ ua₁ pt₀ pt₁ pt₂ sr S Z = transfinite-recursion-on-OO {𝓤 + 1, 𝓤} ua₀ ua₁ (Ordinal {𝓤}) (λ β ih. extended-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} (λ b. S (ih b)) Z)
+canonical-spec-by-cases ua₀ ua₁ pt₀ pt₁ pt₂ sr S Z x = transfinite-recursion-on-OO {𝓤 + 1, 𝓤} ua₀ ua₁ (Ordinal {𝓤}) (λ β ih. extended-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} (λ b. S (ih b)) Z) x
 

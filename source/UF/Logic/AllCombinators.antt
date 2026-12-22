@@ -17,133 +17,133 @@ from VibeTopology.UF.SubtypeClassifier use Ω, ⊤, ⊥, ◌holds
 
 -- @generated ◌⇒◌
 abbrev pub ◌⇒◌ {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-◌⇒◌ fe = Implication.◌⇒◌ {𝓤, 𝓥} fe
+◌⇒◌ fe x x' = Implication.◌⇒◌ {𝓤, 𝓥} fe x x'
 
 -- @generated ◌⇔◌
 abbrev pub ◌⇔◌ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-◌⇔◌ fe₀ fe₁ = Implication.◌⇔◌ {𝓤, 𝓥} fe₀ fe₁
+◌⇔◌ fe₀ fe₁ x x' = Implication.◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ x x'
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-◌∨'◌ pt = Disjunction.◌∨'◌ {𝓤, 𝓥} pt
+◌∨'◌ pt x x' = Disjunction.◌∨'◌ {𝓤, 𝓥} pt x x'
 
 -- @generated ◌≢◌
 abbrev pub ◌≢◌ {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : X) → Ω {𝓤}
-◌≢◌ fe = Negation-of-equality-◌≢◌ {𝓤} fe
+◌≢◌ fe {X = X} x x' = Negation-of-equality-◌≢◌ {𝓤} fe {X = X} x x'
 
 -- @generated anything-implies-itself-is-⊤
 abbrev pub anything-implies-itself-is-⊤ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇒◌ {𝓤, 𝓤} fe p p) (⊤ {𝓤})
-anything-implies-itself-is-⊤ fe = Implication.anything-implies-itself-is-⊤ {𝓤} fe
+anything-implies-itself-is-⊤ fe pe p = Implication.anything-implies-itself-is-⊤ {𝓤} fe pe p
 
 -- @generated biimplication-backward
 abbrev pub biimplication-backward {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (x : ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ P Q)) → ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇒◌ {𝓥, 𝓤} fe₁ Q P)
-biimplication-backward fe₀ fe₁ = Implication.biimplication-backward {𝓤, 𝓥} fe₀ fe₁
+biimplication-backward fe₀ fe₁ P Q x = Implication.biimplication-backward {𝓤, 𝓥} fe₀ fe₁ P Q x
 
 -- @generated biimplication-forward
 abbrev pub biimplication-forward {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (x : ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ P Q)) → ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇒◌ {𝓤, 𝓥} fe₀ P Q)
-biimplication-forward fe₀ fe₁ = Implication.biimplication-forward {𝓤, 𝓥} fe₀ fe₁
+biimplication-forward fe₀ fe₁ P Q x = Implication.biimplication-forward {𝓤, 𝓥} fe₀ fe₁ P Q x
 
 -- @generated ¬¬¬ₚ◌
 abbrev pub ¬¬¬ₚ◌ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (x : Ω {𝓤}) → Ω {𝓤}
-¬¬¬ₚ◌ fe = Implication.¬¬¬ₚ◌ {𝓤} fe
+¬¬¬ₚ◌ fe x = Implication.¬¬¬ₚ◌ {𝓤} fe x
 
 -- @generated ¬¬ₚ◌
 abbrev pub ¬¬ₚ◌ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (x : Ω {𝓤}) → Ω {𝓤}
-¬¬ₚ◌ fe = Implication.¬¬ₚ◌ {𝓤} fe
+¬¬ₚ◌ fe x = Implication.¬¬ₚ◌ {𝓤} fe x
 
 -- @generated ¬ₚ◌
 abbrev pub ¬ₚ◌ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (x : Ω {𝓤}) → Ω {𝓤}
-¬ₚ◌ fe = Implication.¬ₚ◌ {𝓤} fe
+¬ₚ◌ fe x = Implication.¬ₚ◌ {𝓤} fe x
 
 -- @generated ⇔-equiv-to-＝
 abbrev pub ⇔-equiv-to-＝ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe p q) (⊤ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p q)
-⇔-equiv-to-＝ fe = Implication.⇔-equiv-to-＝ {𝓤} fe
+⇔-equiv-to-＝ fe pe p q = Implication.⇔-equiv-to-＝ {𝓤} fe pe p q
 
 -- @generated ⇔-gives-⇐
 abbrev pub ⇔-gives-⇐ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (x : ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ P Q)) → ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇒◌ {𝓥, 𝓤} fe₁ Q P)
-⇔-gives-⇐ fe₀ fe₁ = Implication.⇔-gives-⇐ {𝓤, 𝓥} fe₀ fe₁
+⇔-gives-⇐ fe₀ fe₁ P Q x = Implication.⇔-gives-⇐ {𝓤, 𝓥} fe₀ fe₁ P Q x
 
 -- @generated ⇔-gives-⇒
 abbrev pub ⇔-gives-⇒ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (x : ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ P Q)) → ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇒◌ {𝓤, 𝓥} fe₀ P Q)
-⇔-gives-⇒ fe₀ fe₁ = Implication.⇔-gives-⇒ {𝓤, 𝓥} fe₀ fe₁
+⇔-gives-⇒ fe₀ fe₁ P Q x = Implication.⇔-gives-⇒ {𝓤, 𝓥} fe₀ fe₁ P Q x
 
 -- @generated ⇔-gives-＝
 abbrev pub ⇔-gives-＝ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe p q) (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p q
-⇔-gives-＝ fe = Implication.⇔-gives-＝ {𝓤} fe
+⇔-gives-＝ fe pe p q x = Implication.⇔-gives-＝ {𝓤} fe pe p q x
 
 -- @generated ⇔-refl
 abbrev pub ⇔-refl {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe p p) (⊤ {𝓤})
-⇔-refl fe = Implication.⇔-refl {𝓤} fe
+⇔-refl fe pe p = Implication.⇔-refl {𝓤} fe pe p
 
 -- @generated ⇔-swap
 abbrev pub ⇔-swap {𝓤 𝓥} : (pe : propext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓥}) → (x : ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ p q)) → ◌holds {𝓤 ⊔ 𝓥} (Implication.◌⇔◌ {𝓥, 𝓤} fe₁ fe₀ q p)
-⇔-swap pe fe₀ fe₁ = Implication.⇔-swap {𝓤, 𝓥} pe fe₀ fe₁
+⇔-swap pe fe₀ fe₁ p q x = Implication.⇔-swap {𝓤, 𝓥} pe fe₀ fe₁ p q x
 
 -- @generated ⇔-swap'
 abbrev pub ⇔-swap' {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe p q) (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe q p) (⊤ {𝓤})
-⇔-swap' fe = Implication.⇔-swap' {𝓤} fe
+⇔-swap' fe pe p q x = Implication.⇔-swap' {𝓤} fe pe p q x
 
 -- @generated ⇔-sym
 abbrev pub ⇔-sym {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe p q) (Implication.◌⇔◌ {𝓤, 𝓤} fe fe q p)
-⇔-sym fe = Implication.⇔-sym {𝓤} fe
+⇔-sym fe pe p q = Implication.⇔-sym {𝓤} fe pe p q
 
 -- @generated ∀[]-syntax
 abbrev pub ∀[]-syntax {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → {I : ◌̇ {𝓤}} → (x : I → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-∀[]-syntax fe = Universal.∀[]-syntax {𝓤, 𝓥} fe
+∀[]-syntax fe {I = I} x = Universal.∀[]-syntax {𝓤, 𝓥} fe {I = I} x
 
 -- @generated ∀[꞉]-syntax
 abbrev pub ∀[꞉]-syntax {𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-∀[꞉]-syntax fe = Universal.∀[꞉]-syntax {𝓤, 𝓥} fe
+∀[꞉]-syntax fe I x = Universal.∀[꞉]-syntax {𝓤, 𝓥} fe I x
 
 -- @generated ∀₂[꞉]-syntax
 abbrev pub ∀₂[꞉]-syntax {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : Fun-Ext {𝓤, 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → I → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-∀₂[꞉]-syntax fe₀ fe₁ = Universal.∀₂[꞉]-syntax {𝓤, 𝓥} fe₀ fe₁
+∀₂[꞉]-syntax fe₀ fe₁ I x = Universal.∀₂[꞉]-syntax {𝓤, 𝓥} fe₀ fe₁ I x
 
 -- @generated ∀₃[꞉]-syntax
 abbrev pub ∀₃[꞉]-syntax {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : Fun-Ext {𝓤, 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → I → I → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-∀₃[꞉]-syntax fe₀ fe₁ = Universal.∀₃[꞉]-syntax {𝓤, 𝓥} fe₀ fe₁
+∀₃[꞉]-syntax fe₀ fe₁ I x = Universal.∀₃[꞉]-syntax {𝓤, 𝓥} fe₀ fe₁ I x
 
 -- @generated ∃[]-syntax
 abbrev pub ∃[]-syntax {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {I : ◌̇ {𝓤}} → (x : I → ◌̇ {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-∃[]-syntax pt = Existential.∃[]-syntax {𝓤, 𝓥} pt
+∃[]-syntax pt {I = I} x = Existential.∃[]-syntax {𝓤, 𝓥} pt {I = I} x
 
 -- @generated ∃[꞉]-syntax
 abbrev pub ∃[꞉]-syntax {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → ◌̇ {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-∃[꞉]-syntax pt = Existential.∃[꞉]-syntax {𝓤, 𝓥} pt
+∃[꞉]-syntax pt I x = Existential.∃[꞉]-syntax {𝓤, 𝓥} pt I x
 
 -- @generated ∃ₚ[꞉]-syntax
 abbrev pub ∃ₚ[꞉]-syntax {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
-∃ₚ[꞉]-syntax pt = Existential.∃ₚ[꞉]-syntax {𝓤, 𝓥} pt
+∃ₚ[꞉]-syntax pt I x = Existential.∃ₚ[꞉]-syntax {𝓤, 𝓥} pt I x
 
 -- @generated ∥◌∥Ω
 abbrev pub ∥◌∥Ω {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → Ω {𝓤}
-∥◌∥Ω pt = Truncation-∥◌∥Ω {𝓤} pt
+∥◌∥Ω pt x = Truncation-∥◌∥Ω {𝓤} pt x
 
 -- @generated ∥∥Ω-rec
 abbrev pub ∥∥Ω-rec {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : Ω {𝓥}) → (x : X → ◌holds {𝓥} P) → (x' : (pt₀).∥◌∥ X) → ◌holds {𝓥} P
-∥∥Ω-rec pt₀ pt₁ = Truncation-∥∥Ω-rec {𝓤, 𝓥} pt₀ pt₁
+∥∥Ω-rec pt₀ pt₁ {X = X} P x x' = Truncation-∥∥Ω-rec {𝓤, 𝓥} pt₀ pt₁ {X = X} P x x'
 
 -- @generated ∨-elim
 abbrev pub ∨-elim {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} pt₀) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (R : Ω {𝓦}) → (x : ◌holds {𝓤} P → ◌holds {𝓦} R) → (x' : ◌holds {𝓥} Q → ◌holds {𝓦} R) → (x'' : ◌holds {𝓤 ⊔ 𝓥} (Disjunction.◌∨'◌ {𝓤, 𝓥} pt₀ P Q)) → ◌holds {𝓦} R
-∨-elim pt₀ pt₁ = Disjunction.∨-elim {𝓤, 𝓥, 𝓦} pt₀ pt₁
+∨-elim pt₀ pt₁ P Q R x x' x'' = Disjunction.∨-elim {𝓤, 𝓥, 𝓦} pt₀ pt₁ P Q R x x' x''
 
 -- @generated ⊤-⇔-neutral
 abbrev pub ⊤-⇔-neutral {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe p (⊤ {𝓤})) p
-⊤-⇔-neutral fe = Implication.⊤-⇔-neutral {𝓤} fe
+⊤-⇔-neutral fe pe p = Implication.⊤-⇔-neutral {𝓤} fe pe p
 
 -- @generated ⊤-⇔-neutral'
 abbrev pub ⊤-⇔-neutral' {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe (⊤ {𝓤}) p) p
-⊤-⇔-neutral' fe = Implication.⊤-⇔-neutral' {𝓤} fe
+⊤-⇔-neutral' fe pe p = Implication.⊤-⇔-neutral' {𝓤} fe pe p
 
 -- @generated ⊤⇒anything-is-the-thing
 abbrev pub ⊤⇒anything-is-the-thing {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇒◌ {𝓤, 𝓤} fe (⊤ {𝓤}) p) p
-⊤⇒anything-is-the-thing fe = Implication.⊤⇒anything-is-the-thing {𝓤} fe
+⊤⇒anything-is-the-thing fe pe p = Implication.⊤⇒anything-is-the-thing {𝓤} fe pe p
 
 -- @generated ⊥⇒anything-is-⊤
 abbrev pub ⊥⇒anything-is-⊤ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇒◌ {𝓤, 𝓤} fe (⊥ {𝓤}) p) (⊤ {𝓤})
-⊥⇒anything-is-⊤ fe = Implication.⊥⇒anything-is-⊤ {𝓤} fe
+⊥⇒anything-is-⊤ fe pe p = Implication.⊥⇒anything-is-⊤ {𝓤} fe pe p
 
 -- @generated ＝-gives-⇔
 abbrev pub ＝-gives-⇔ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p q) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (Implication.◌⇔◌ {𝓤, 𝓤} fe fe p q) (⊤ {𝓤})
-＝-gives-⇔ fe = Implication.＝-gives-⇔ {𝓤} fe
+＝-gives-⇔ fe pe p q x = Implication.＝-gives-⇔ {𝓤} fe pe p q x
 

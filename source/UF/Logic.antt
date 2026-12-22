@@ -28,7 +28,7 @@ Negation-of-equality-◌≢◌ fe {X = X} x y = record { pr₁ = ◌≠◌ {𝓤
 
 -- @generated Truncation-∥∥Ω-rec
 abbrev pub Truncation-∥∥Ω-rec {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → (P : Ω {𝓥}) → (x : X → ◌holds {𝓥} P) → (x' : (pt₀).∥◌∥ X) → ◌holds {𝓥} P
-Truncation-∥∥Ω-rec pt₀ pt₁ {X = X} P = (pt₁).∥∥-rec X (◌holds {𝓥} P) (holds-is-prop {𝓥} P)
+Truncation-∥∥Ω-rec pt₀ pt₁ {X = X} P x x' = (pt₁).∥∥-rec X (◌holds {𝓥} P) (holds-is-prop {𝓥} P) x x'
 
 -- @generated Negation-⇁◌
 abbrev pub Negation-⇁◌ {𝓤} : (fe : funext {𝓤, 0}) → (x : Ω {𝓤}) → Ω {𝓤}

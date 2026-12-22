@@ -70,7 +70,7 @@ GList pt {A = A} R = GraysonList {𝓤, 𝓥} pt {A = A} {B = 𝟙 {𝓤}} R (λ
 
 -- @generated ◌≺◌
 abbrev pub ◌≺◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {A : ◌̇ {𝓤}} → (R : A → A → ◌̇ {𝓥}) → (x : GList {𝓤, 𝓥} pt {A = A} R) → (x' : GList {𝓤, 𝓥} pt {A = A} R) → ◌̇ {𝓤 ⊔ 𝓥}
-◌≺◌ pt {A = A} R = Grayson-order {𝓤, 𝓥} pt {A = A} {B = 𝟙 {𝓤}} R (λ x x'. 𝟘 {𝓥})
+◌≺◌ pt {A = A} R x x' = Grayson-order {𝓤, 𝓥} pt {A = A} {B = 𝟙 {𝓤}} R (λ x'' x'''. 𝟘 {𝓥}) x x'
 
 -- @generated A⁺
 abbrev pub A⁺ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {A : ◌̇ {𝓤}} → (R : A → A → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ (𝓤 ⊔ 𝓥)}
@@ -120,7 +120,7 @@ GraysonList-is-ordinal-if-base-zero pt β = order-transfer-lemma₄.well-order�
 
 -- @generated has-trichotomous-least-element
 abbrev pub has-trichotomous-least-element {𝓤} : (x : Ordinal {𝓤}) → ◌̇ {𝓤}
-has-trichotomous-least-element = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element
+has-trichotomous-least-element x = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element {𝓤} x
 
 -- @generated ◌≺β◌₁
 abbrev pub ◌≺β◌₁ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (h : has-trichotomous-least-element {𝓤} α) → (l : GraysonList {𝓤, 𝓤} pt {A = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} {B = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} ((underlying-type-of-ordinal {𝓤}).underlying-order α) ((underlying-type-of-ordinal {𝓤}).underlying-order β)) → (l' : GraysonList {𝓤, 𝓤} pt {A = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} {B = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} ((underlying-type-of-ordinal {𝓤}).underlying-order α) ((underlying-type-of-ordinal {𝓤}).underlying-order β)) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → ◌̇ {𝓤}
@@ -237,7 +237,7 @@ is-positively-non-minimal-iff-positive pt₀ pt₁ α r x = record { pr₁ = (pt
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated II₇
 abbrev pub II₇ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (α : Ordinal {𝓤}) → (⊥ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (τ : is-trichotomous-least {𝓤} α ⊥) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x' : (underlying-type-of-ordinal {𝓤}).underlying-order α ⊥ x) → Exists {𝓤, 𝓤} pt₀ ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ a. (underlying-type-of-ordinal {𝓤}).underlying-order α a x)
@@ -253,7 +253,7 @@ III₂ pt₀ pt₁ α ⊥ τ x = logically-equivalent-props-are-equivalent {𝓤
 
 -- @generated ◌⁺[◌]'
 abbrev pub ◌⁺[◌]' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (x : Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element {𝓤} α) → Ordinal {𝓤}
-◌⁺[◌]' ua₀ ua₁ = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.◌⁺[◌]' {𝓤} ua₀ ua₁
+◌⁺[◌]' ua₀ ua₁ α x = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.◌⁺[◌]' {𝓤} ua₀ ua₁ α x
 
 -- @generated trichotomous-least-implies-positive-and-pos-non-minimal-coincide
 abbrev pub trichotomous-least-implies-positive-and-pos-non-minimal-coincide {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (α : Ordinal {𝓤}) → (h : has-trichotomous-least-element {𝓤} α) → ◌≃◌ {𝓤, 𝓤} (Positively-non-minimal {𝓤, 𝓤} pt₀ {A = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α)) ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌⁺[◌]' {𝓤} ua₀ ua₁ α h))
@@ -277,7 +277,7 @@ abbrev pub 𝕘 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {�
 
 -- @generated exponentiationᴸ
 abbrev pub exponentiationᴸ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 ⊔ 𝓥}) → (ua₃ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (x : Ordinals⋅Exponentiation⋅DecreasingList.has-trichotomous-least-element {𝓤} α) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-exponentiationᴸ ua₀ ua₁ ua₂ ua₃ = Ordinals⋅Exponentiation⋅DecreasingList.exponentiationᴸ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃
+exponentiationᴸ ua₀ ua₁ ua₂ ua₃ α x x' = Ordinals⋅Exponentiation⋅DecreasingList.exponentiationᴸ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ α x x'
 
 -- @generated GraysonList'-is-concrete-exp-for-trichotomous-least-base
 abbrev pub GraysonList'-is-concrete-exp-for-trichotomous-least-base {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (h : has-trichotomous-least-element {𝓤} α) → ◌≃◌ {𝓤, 𝓤} (GraysonList' {𝓤, 𝓤} pt₀ {A = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} {B = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} ((underlying-type-of-ordinal {𝓤}).underlying-order α) ((underlying-type-of-ordinal {𝓤}).underlying-order β)) ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (exponentiationᴸ {𝓤, 𝓤} ua₀ ua₁ ua₀ ua₀ α h β))
@@ -375,7 +375,7 @@ GraysonList-is-ordinal-if-base-has-trichotomous-least ua₀ ua₁ pt₀ pt₁ α
 
 -- @generated has-trichotomous-least-element-or-is-zero
 abbrev pub has-trichotomous-least-element-or-is-zero {𝓤} : (x : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-has-trichotomous-least-element-or-is-zero = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element-or-is-zero
+has-trichotomous-least-element-or-is-zero x = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element-or-is-zero {𝓤} x
 
 -- @generated I₁₃
 abbrev pub I₁₃ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (em : EM {𝓤}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : has-trichotomous-least-element-or-is-zero {𝓤} α) → is-well-order {𝓤, 𝓤 ⊔ 𝓤} {X = GraysonList {𝓤, 𝓤} pt₀ {A = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} {B = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} ((underlying-type-of-ordinal {𝓤}).underlying-order α) ((underlying-type-of-ordinal {𝓤}).underlying-order β)} (Grayson-order {𝓤, 𝓤} pt₀ {A = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} {B = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} ((underlying-type-of-ordinal {𝓤}).underlying-order α) ((underlying-type-of-ordinal {𝓤}).underlying-order β))
@@ -509,7 +509,7 @@ abbrev pub Ωₒ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-trunc
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated I₆
 abbrev pub I₆ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤 + 2}) → (hyp : (α : Ordinal {𝓤 + 2}) → has-least {𝓤 + 2} α → is-well-order {𝓤 + 2, 𝓤 + 2} {X = Sigma {𝓤 + 2, (𝓤 + 2) ⊔ (𝓤 + 2)} ((underlying-type-of-ordinal {𝓤 + 2}).⟨◌⟩ α) (is-positively-non-minimal {𝓤 + 2, 𝓤 + 2} pt {A = (underlying-type-of-ordinal {𝓤 + 2}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤 + 2}).underlying-order α))} (subtype-order {𝓤 + 2, (𝓤 + 2) ⊔ (𝓤 + 2)} α (is-positively-non-minimal {𝓤 + 2, 𝓤 + 2} pt {A = (underlying-type-of-ordinal {𝓤 + 2}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤 + 2}).underlying-order α)))) → ◌≃ₒ◌ {𝓤, 𝓤 + 1} (𝟘ₒ {𝓤}) (◌↓◌ {𝓤 + 1} (Ωₒ {𝓤} ua pt hyp) (⊥ {𝓤}))
@@ -565,7 +565,7 @@ I'-split ua₀ ua₁ ua₂ pt hyp γ p pr₁ pr₁' pr₂ = I'-split-reordered {
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated I'₁
 abbrev pub I'₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt : propositional-truncations-exist₁ {𝓤 + 2}) → (hyp : (α : Ordinal {𝓤 + 2}) → has-least {𝓤 + 2} α → is-well-order {𝓤 + 2, 𝓤 + 2} {X = Sigma {𝓤 + 2, (𝓤 + 2) ⊔ (𝓤 + 2)} ((underlying-type-of-ordinal {𝓤 + 2}).⟨◌⟩ α) (is-positively-non-minimal {𝓤 + 2, 𝓤 + 2} pt {A = (underlying-type-of-ordinal {𝓤 + 2}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤 + 2}).underlying-order α))} (subtype-order {𝓤 + 2, (𝓤 + 2) ⊔ (𝓤 + 2)} α (is-positively-non-minimal {𝓤 + 2, 𝓤 + 2} pt {A = (underlying-type-of-ordinal {𝓤 + 2}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤 + 2}).underlying-order α)))) → (γ : Ordinal {𝓤 + 1}) → (p : PropositionalTruncation.Exists {𝓤 + 2, 𝓤 + 2} pt (Ordinal {𝓤 + 1}) (λ a. Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤 + 1} a γ)) → (x : MLTT⋅Sigma-Type.Σ {𝓤 + 2, 𝓤 + 2} {X = Ordinal {𝓤 + 1}} (λ a. ◌⊲◌ {𝓤 + 1} a γ)) → ◌↔◌ {𝓤 + 2, 𝓤 + 2} (◌<◌ {𝓤} ua₁ ua₂ pt hyp record { pr₁ = γ ; pr₂ = p } (Ωₚ {𝓤} ua₀ ua₁ ua₂ pt hyp)) (◌<◌ {𝓤} ua₁ ua₂ pt hyp record { pr₁ = γ ; pr₂ = p } (𝟚ₚ {𝓤} ua₁ ua₂ pt hyp))

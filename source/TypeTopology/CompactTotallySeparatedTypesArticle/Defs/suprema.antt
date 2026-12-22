@@ -12,13 +12,13 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α
 
 -- @generated sum-to-sup
 abbrev pub sum-to-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i))) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α)
-sum-to-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sum-to-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sum-to-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α x = suprema.sum-to-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α x
 
 -- @generated sup-is-upper-bound
 abbrev pub sup-is-upper-bound {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (i : I) → ◌⊴◌ {𝓤, 𝓤} (α i) (suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α)
-sup-is-upper-bound ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup-is-upper-bound ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α i = suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α i
 

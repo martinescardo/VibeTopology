@@ -37,7 +37,7 @@ abbrev pub ◌has-a-repetition {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {
 
 -- @generated is-finite
 abbrev pub is-finite {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-finite pt = finiteness.is-finite {𝓤} pt
+is-finite pt x = finiteness.is-finite {𝓤} pt x
 
 -- @generated ◌↑◌
 abbrev pub ◌↑◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (φ : is-finite {𝓤} pt X) → (-·- : X → X → X) → (lc : (x : X) → left-cancellable {𝓤, 𝓤} {X = X} {Y = X} (-·- x)) → (e : X) → (x : X) → (x' : ℕ) → X
@@ -163,7 +163,7 @@ pigeonhole-principle m' n f'' g' = γ₁ m' n f'' g'
 
 -- @generated cardinality
 abbrev pub cardinality {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (x : finiteness.is-finite {𝓤} pt X) → ℕ
-cardinality pt = finiteness.cardinality {𝓤} pt
+cardinality pt X x = finiteness.cardinality {𝓤} pt X x
 
 -- @generated f'₂
 abbrev pub f'₂ {𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → (m' : ℕ) → {Y : ◌̇ {𝓥}} → (f'' : Fin m' → Y) → (n : ℕ) → (t : finiteness.◌has-cardinality◌ {𝓥} pt Y n) → (b' : ◌>◌ {0, 0, 0} {X = ℕ} {Y = ℕ} Strict-Order-ℕ-ℕ m' (cardinality {𝓥} pt Y record { pr₁ = n ; pr₂ = t })) → (h' : Y → Fin n) → (e : is-equiv {𝓥, 0} {X = Y} {Y = Fin n} h') → (x : Fin m') → Fin n

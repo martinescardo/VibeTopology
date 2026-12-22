@@ -47,7 +47,7 @@ l₁ pt x ε 0<ε p p<x q x<q = ℚ<-difference-positive p q (p<q pt x ε 0<ε p
 
 -- @generated ⟨2/3⟩^◌
 abbrev pub ⟨2/3⟩^◌ : (x : ℕ) → ℚ
-⟨2/3⟩^◌ = Rationals⋅Limits.⟨2/3⟩^◌
+⟨2/3⟩^◌ x = Rationals⋅Limits.⟨2/3⟩^◌ x
 
 -- @generated III
 abbrev pub III : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (p<x : (Strict-Order-ℚ-ℝ pt).◌<◌ p x) → (q : ℚ) → (x<q : (Strict-Order-ℝ-ℚ pt).◌<◌ x q) → Sigma {0, 0} ℕ (λ n'. (Strict-Order-ℚ-ℚ₊).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n') (Rationals⋅Negation.◌-◌ q p)) record { pr₁ = ε ; pr₂ = 0<ε })
@@ -79,7 +79,7 @@ abbrev pub α₁ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated γ₃
 abbrev pub γ₃ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (p<x : (Strict-Order-ℚ-ℝ pt₀).◌<◌ p x) → (q : ℚ) → (x<q : (Strict-Order-ℝ-ℚ pt₀).◌<◌ x q) → (n' : ℕ) → (p' : ℚ) → (q' : ℚ) → (p<x' : (Strict-Order-ℚ-ℝ pt₀).◌<◌ p' x) → (x<q' : (Strict-Order-ℝ-ℚ pt₀).◌<◌ x q') → (u : ℚ) → (v : ℚ) → (p<u : (Strict-Order-ℚ-ℚ).◌<◌ p' u) → (u<v' : (Strict-Order-ℚ-ℚ).◌<◌ u v) → (v<q : (Strict-Order-ℚ-ℚ).◌<◌ v q') → (e₁ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ q' u) (Rationals⋅Multiplication.◌*◌ 2/3 (Rationals⋅Negation.◌-◌ q' p'))) → (e₂ : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ v p') (Rationals⋅Multiplication.◌*◌ 2/3 (Rationals⋅Negation.◌-◌ q' p'))) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ (succ n')) (Rationals⋅Negation.◌-◌ q' p')) ε) → (rec : (Strict-Order-ℝ-ℚ pt₀).◌<◌ x v → (Strict-Order-ℝ-ℚ pt₀).◌<◌ x v → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n') (Rationals⋅Negation.◌-◌ v p')) ε → Exists {0, 0} pt₀ (◌×'◌ {0, 0} ℚ ℚ) (λ patternInTele0. ◌×'◌ {0, 0} ((Strict-Order-Chain-ℚ-ℝ-ℚ pt₀).◌<◌<◌ (patternInTele0).pr₁ x (patternInTele0).pr₂) ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (patternInTele0).pr₂ (patternInTele0).pr₁) ε))) → (x' : (Strict-Order-ℝ-ℚ pt₀).◌<◌ x v) → Exists {0, 0} pt₀ (◌×'◌ {0, 0} ℚ ℚ) (λ patternInTele0. ◌×'◌ {0, 0} ((Strict-Order-Chain-ℚ-ℝ-ℚ pt₀).◌<◌<◌ (patternInTele0).pr₁ x (patternInTele0).pr₂) ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (patternInTele0).pr₂ (patternInTele0).pr₁) ε))

@@ -79,7 +79,7 @@ abbrev pub ℕ∞ᵒ : (fe : FunExt {0, 0}) → Ordinals⋅ToppedArithmetic.Ord�
 
 -- @generated has-infs-of-complemented-subsets
 abbrev pub has-infs-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-infs-of-complemented-subsets = Ordinals⋅ToppedType.has-infs-of-complemented-subsets
+has-infs-of-complemented-subsets x = Ordinals⋅ToppedType.has-infs-of-complemented-subsets {𝓤} x
 
 -- @generated Ordᵀ
 abbrev pub Ordᵀ : ◌̇ {1}
@@ -87,7 +87,7 @@ Ordᵀ = Ordinals⋅ToppedArithmetic.Ordᵀ
 
 -- @generated ◌↗◌
 abbrev pub ◌↗◌ {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (x : I → topped-ordinals-injectivity.Ordinalᵀ {𝓦}) → (x'' : ◌↪◌ {𝓤, 𝓥} I J) → (x''' : J) → topped-ordinals-injectivity.Ordinalᵀ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌↗◌ fe = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} fe
+◌↗◌ fe {I = I'} {J = J''} x x'' x''' = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I'} {J = J''} x x'' x'''
 
 -- @generated a₃
 abbrev pub a₃ : (fe : FunExt {0, 0}) → (pe : propext {0}) → (τ : ℕ → Ordᵀ) → (ε' : (n : ℕ) → has-infs-of-complemented-subsets {0} (τ n)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ℕ∞ᵒ fe)) → has-infs-of-complemented-subsets {0} (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ℕ∞} τ (embedding-ℕ-to-ℕ∞ (fe₀ fe)) x)
@@ -103,7 +103,7 @@ abbrev pub ℕ∞ᵒ-has-infs-of-complemented-subsets : (fe₀' : FunExt {0, 0})
 
 -- @generated ∑
 abbrev pub ∑ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (τ : Ordinalᵀ {𝓤}) → (x : (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ → Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-∑ fe = Ordinals⋅ToppedArithmetic.∑ {𝓤} fe
+∑ fe τ x = Ordinals⋅ToppedArithmetic.∑ {𝓤} fe τ x
 
 -- @generated ◌≤◌₁
 abbrev pub ◌≤◌₁ : (fe : FunExt {0, 0}) → (pe : propext {0}) → (τ : Ordᵀ) → (υ : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → Ordᵀ) → (ε' : has-infs-of-complemented-subsets {0} τ) → (δ' : (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) → has-infs-of-complemented-subsets {0} (υ x)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑ {0} fe τ υ)) → (x'' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑ {0} fe τ υ)) → ◌̇ {0}
@@ -143,7 +143,7 @@ abbrev pub ∑-has-infs-of-complemented-subsets : (fe₀' : FunExt {0, 0}) → (
 
 -- @generated ∑¹
 abbrev pub ∑¹ : (fe : FunExt {0, 0}) → (x : ℕ → Ordinals⋅ToppedArithmetic.Ordᵀ) → Ordinals⋅ToppedArithmetic.Ordᵀ
-∑¹ fe = Ordinals⋅ToppedArithmetic.∑¹ fe
+∑¹ fe x = Ordinals⋅ToppedArithmetic.∑¹ fe x
 
 -- @generated ∑¹-has-infs-of-complemented-subsets
 abbrev pub ∑¹-has-infs-of-complemented-subsets : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0, 1}) → (x : propext {0}) → (τ : ℕ → Ordᵀ) → (x'' : (n : ℕ) → has-infs-of-complemented-subsets {0} (τ n)) → has-infs-of-complemented-subsets {0} (∑¹ fe₀' τ)
@@ -232,15 +232,15 @@ abbrev pub 𝟚ᵒ-has-infs-of-complemented-subsets : has-infs-of-complemented-s
 
 -- @generated ∑₁
 abbrev pub ∑₁ : (fe : FunExt {0, 0}) → (x : ℕ → Ordinals⋅ToppedArithmetic.Ordᵀ) → Ordinals⋅ToppedArithmetic.Ordᵀ
-∑₁ fe = Ordinals⋅ToppedArithmetic.∑₁ fe
+∑₁ fe x = Ordinals⋅ToppedArithmetic.∑₁ fe x
 
 -- @generated ∑-up
 abbrev pub ∑-up : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ fe τ)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑¹ fe τ)
-∑-up fe τ = Σ-up {0} fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n))
+∑-up fe τ x = Σ-up {0} fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) x
 
 -- @generated ∑↑
 abbrev pub ∑↑ : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ fe τ)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑¹ fe υ)
-∑↑ fe τ υ = Σ↑ {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑ fe τ υ f' x = Σ↑ {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) f' x
 
 -- @generated f₅
 abbrev pub f₅ : (fe : FunExt {0, 0}) → (I' : ◌̇ {0}) → {J : ◌̇ {0}} → (𝓮 : ◌↪◌ {0, 0} I' J) → (j' : J) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = I'} {J = J} (λ x. 𝟙ᵒ {0}) 𝓮 j')) → 𝟙 {0}
@@ -305,7 +305,7 @@ abbrev pub ω : Ord
 
 -- @generated succₒ
 abbrev pub succₒ {𝓤} : (x : Ordinal {𝓤}) → Ordinalᵀ {𝓤}
-succₒ = Ordinals⋅ToppedArithmetic.succₒ
+succₒ x = Ordinals⋅ToppedArithmetic.succₒ {𝓤} x
 
 -- @generated ∑₁-of-𝟙ᵒ
 abbrev pub ∑₁-of-𝟙ᵒ : (fe : FunExt {0, 0}) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (∑₁ fe (λ x. 𝟙ᵒ {0}))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (succₒ {0} ω))
@@ -317,7 +317,7 @@ abbrev pub ∑¹-of-𝟙ᵒ : (fe : FunExt {0, 0}) → ◌≃ₒ◌ {0, 0} (-'�
 
 -- @generated top
 abbrev pub top {𝓤} : (τ : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ
-top = Ordinals⋅ToppedType.top
+top τ = Ordinals⋅ToppedType.top {𝓤} τ
 
 -- @generated ∑₁-top-is-isolated
 abbrev pub ∑₁-top-is-isolated : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → is-isolated {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = (Ordinals⋅ToppedArithmetic.succₒ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } }).pr₁.pr₁} (λ x. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.succₒ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } })} τ record { pr₁ = inl ; pr₂ = inl-is-embedding {0, 0} ℕ (𝟙 {0}) } x))} (top {0} (∑₁ fe τ))
@@ -403,7 +403,7 @@ abbrev pub ∑-≃ₒ : (fe : FunExt {0, 0}) → (τ : Ordᵀ) → (υ : (Ordina
 
 -- @generated over
 abbrev pub over : (x : ℕ) → ◌+◌ {0, 0} ℕ (𝟙 {0})
-over = TypeTopology⋅SquashedSum.over
+over x = TypeTopology⋅SquashedSum.over x
 
 -- @generated ◌/◌
 abbrev pub ◌/◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → ◌̇ {𝓦}) → (x'' : X → Y) → (x''' : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
@@ -411,7 +411,7 @@ abbrev pub ◌/◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} 
 
 -- @generated a₁
 abbrev pub a₁ {𝓤} : (fe : FunExt {0, 𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (ρ : (n : ℕ) → retract◌of◌ {𝓤, 0} (X n) ℕ) → (z : ◌+◌ {0, 0} ℕ (𝟙 {0})) → retract◌of◌ {𝓤, 0} (◌/◌ {0, 0, 𝓤} {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} X over z) (◌/◌ {0, 0, 0} {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} (λ x. ℕ) over z)
-a₁ fe X ρ = retract-extension {0, 0, 𝓤, 0} fe {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} X (λ x. ℕ) inl ρ
+a₁ fe X ρ z = retract-extension {0, 0, 𝓤, 0} fe {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} X (λ x. ℕ) inl ρ z
 
 -- @generated Σ₁
 abbrev pub Σ₁ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -562,7 +562,7 @@ abbrev pub ∑-up-is-order-reflecting : (fe : FunExt {0, 0}) → (τ : ℕ → O
 
 -- @generated ◌+ᵒ◌
 abbrev pub ◌+ᵒ◌ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (x : Ordinalᵀ {𝓤}) → (x'' : Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-◌+ᵒ◌ fe = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} fe
+◌+ᵒ◌ fe x x'' = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} fe x x''
 
 -- @generated κ
 abbrev pub κ : (fe : FunExt {0, 0}) → (f' : (underlying-type-of-ordinal {0}).⟨◌⟩ (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (succₒ {0} ω) (𝟙ᵒ {0}))) → (underlying-type-of-ordinal {0}).⟨◌⟩ (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (ℕ∞ᵒ fe) (𝟙ᵒ {0})))) → (f_init : is-initial-segment {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (succₒ {0} ω) (𝟙ᵒ {0}))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (ℕ∞ᵒ fe) (𝟙ᵒ {0}))) f') → (f_op : Ordinals⋅Maps.is-order-preserving {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (succₒ {0} ω) (𝟙ᵒ {0}))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (ℕ∞ᵒ fe) (𝟙ᵒ {0}))) f') → Ordᵀ
@@ -718,7 +718,7 @@ abbrev pub ε : (fe : FunExt {0, 0}) → (ua : Univalence {0}) → (f' : (underl
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x'' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x'' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x''
 
 -- @generated ω+𝟚-⊴-ℕ∞+𝟙-gives-LPO
 abbrev pub ω+𝟚-⊴-ℕ∞+𝟙-gives-LPO : (fe : FunExt {0, 0}) → (ua : Univalence {0}) → (x : ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (succₒ {0} ω) (𝟙ᵒ {0}))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (ℕ∞ᵒ fe) (𝟙ᵒ {0})))) → LPO
@@ -770,7 +770,7 @@ abbrev pub ≃ₒ-gives-has-least-roots {𝓤 𝓥} : (α : Ordinal {𝓤}) → 
 
 -- @generated has-least-roots-of-complemented-subsets
 abbrev pub has-least-roots-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-least-roots-of-complemented-subsets = Ordinals⋅ToppedType.has-least-roots-of-complemented-subsets
+has-least-roots-of-complemented-subsets x = Ordinals⋅ToppedType.has-least-roots-of-complemented-subsets {𝓤} x
 
 -- @generated p₃
 abbrev pub p₃ : (h' : has-least-roots-of-complemented-subsets {0} (succₒ {0} ω)) → (α : ℕ → 𝟚) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (succₒ {0} ω)) → 𝟚
@@ -796,11 +796,11 @@ succₒ-ω-least-roots-gives-LPO fe h' = compact-ℕ-gives-LPO (fe₀ fe) (c₄ 
 
 -- @generated ∑↑-is-equiv
 abbrev pub ∑↑-is-equiv : (fe : FunExt {0, 0}) → (x : is-equiv {0, 0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Y = ℕ∞} ι𝟙) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x'' : (n : ℕ) → is-equiv {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)} (f' n)) → is-equiv {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ fe τ)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑¹ fe υ)} (∑↑ fe τ υ f')
-∑↑-is-equiv fe j' τ υ = Σ↑-is-equiv {0} fe fe j' (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-is-equiv fe j' τ υ f' x = Σ↑-is-equiv {0} fe fe j' (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) f' x
 
 -- @generated Overᵒ
 abbrev pub Overᵒ : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (z : ◌+◌ {0, 0} ℕ (𝟙 {0})) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } z)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} υ record { pr₁ = over ; pr₂ = over-embedding } z)
-Overᵒ fe τ υ = Over {0} fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+Overᵒ fe τ υ f' z x = Over {0} fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) f' z x
 
 -- @generated Overᵒ-is-order-reflecting-split
 abbrev pub Overᵒ-is-order-reflecting-split : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (n : ℕ) → is-order-reflecting (τ n) (υ n) (f' n)) → (z : ◌+◌ {0, 0} ℕ (𝟙 {0})) → (x'' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } z)) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } z)) → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (over pr₁) z) → (pr₂' : (topped-ordinals-injectivity.underlying-type-of-topped-ordinal {0}).underlying-order (υ pr₁) (Overᵒ fe τ υ f' z x'' record { pr₁ = pr₁ ; pr₂ = pr₂ }) (Overᵒ fe τ υ f' z y record { pr₁ = pr₁ ; pr₂ = pr₂ })) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).underlying-order (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } z) x'' y
@@ -813,7 +813,7 @@ Overᵒ-is-order-reflecting fe τ υ f' x5 z x y x9 = Overᵒ-is-order-reflectin
 
 -- @generated ∑₁-functor
 abbrev pub ∑₁-functor : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ fe τ)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ fe υ)
-∑₁-functor fe τ ν'' = Σ₁-functor {0} fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν'' n))
+∑₁-functor fe τ ν'' f' x = Σ₁-functor {0} fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (ν'' n)) f' x
 
 -- @generated ∑₁-functor-is-order-reflecting
 abbrev pub ∑₁-functor-is-order-reflecting : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (n : ℕ) → is-order-reflecting (τ n) (υ n) (f' n)) → is-order-reflecting (∑₁ fe τ) (∑₁ fe υ) (∑₁-functor fe τ υ f')
@@ -850,15 +850,15 @@ abbrev pub ∑↑-is-order-preserving : (fe : FunExt {0, 0}) → (τ : ℕ → O
 
 -- @generated ∑↑-limit-point
 abbrev pub ∑↑-limit-point : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (n : ℕ) → is-compact∙ {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))) → (φ' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } (inr record {  }))) → is-limit-point {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe).pr₁.pr₁} (λ x''. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe)} υ (embedding-ℕ-to-ℕ∞ (Ordinals⋅ToppedArithmetic.fe₀ fe)) x''))} (∑↑ fe τ υ f' record { pr₁ = inr record {  } ; pr₂ = φ' })
-∑↑-limit-point fe τ υ = Σ↑-limit-point {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-limit-point fe τ υ f' x φ' = Σ↑-limit-point {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) f' x φ'
 
 -- @generated ∑↑-reflects-isolatedness
 abbrev pub ∑↑-reflects-isolatedness : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (n : ℕ) → (φ' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } (inl n))) → (x : is-isolated {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe).pr₁.pr₁} (λ x. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe)} υ (embedding-ℕ-to-ℕ∞ (Ordinals⋅ToppedArithmetic.fe₀ fe)) x))} (∑↑ fe τ υ f' record { pr₁ = inl n ; pr₂ = φ' })) → is-isolated {0} {X = (υ n).pr₁.pr₁} (f' n (φ' record { pr₁ = n ; pr₂ = refl {x = over n} }))
-∑↑-reflects-isolatedness fe τ υ = Σ↑-reflects-isolatedness {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-reflects-isolatedness fe τ υ f' n φ' x = Σ↑-reflects-isolatedness {0} fe fe (λ n'. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n')) (λ n'. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n')) f' n φ' x
 
 -- @generated ∑↑-preserves-isolatedness
 abbrev pub ∑↑-preserves-isolatedness : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (n : ℕ) → (φ' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } (inl n))) → (x : is-isolated {0} {X = (υ n).pr₁.pr₁} (f' n (φ' record { pr₁ = n ; pr₂ = refl {x = over n} }))) → is-isolated {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe).pr₁.pr₁} (λ x''. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe)} υ (embedding-ℕ-to-ℕ∞ (Ordinals⋅ToppedArithmetic.fe₀ fe)) x''))} (∑↑ fe τ υ f' record { pr₁ = inl n ; pr₂ = φ' })
-∑↑-preserves-isolatedness fe τ υ = Σ↑-preserves-isolatedness {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-preserves-isolatedness fe τ υ f' n φ' x = Σ↑-preserves-isolatedness {0} fe fe (λ n'. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n')) (λ n'. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n')) f' n φ' x
 
 -- @generated Cantor
 abbrev pub Cantor : ◌̇ {0}
@@ -899,19 +899,19 @@ abbrev pub +-retract-of-Cantor : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0
 
 -- @generated ∑↑-embedding
 abbrev pub ∑↑-embedding : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (n : ℕ) → is-embedding {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)} (f' n)) → is-embedding {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ fe τ)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑¹ fe υ)} (∑↑ fe τ υ f')
-∑↑-embedding fe τ υ = Σ↑-embedding {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-embedding fe τ υ f' x = Σ↑-embedding {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) f' x
 
 -- @generated ∑↑-dense
 abbrev pub ∑↑-dense : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (n : ℕ) → is-dense {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)} (f' n)) → is-dense {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ fe τ)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑¹ fe υ)} (∑↑ fe τ υ f')
-∑↑-dense fe τ υ = Σ↑-dense {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-dense fe τ υ f' x = Σ↑-dense {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) f' x
 
 -- @generated ∑↑-limit-point⁺
 abbrev pub ∑↑-limit-point⁺ : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (x : (n : ℕ) → is-compact∙ {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))) → (φ' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } (inr record {  }))) → is-limit-point⁺ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe).pr₁.pr₁} (λ x''. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe)} υ (embedding-ℕ-to-ℕ∞ (Ordinals⋅ToppedArithmetic.fe₀ fe)) x''))} (∑↑ fe τ υ f' record { pr₁ = inr record {  } ; pr₂ = φ' })
-∑↑-limit-point⁺ fe τ υ = Σ↑-limit-point⁺ {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-limit-point⁺ fe τ υ f' x φ' = Σ↑-limit-point⁺ {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) f' x φ'
 
 -- @generated ∑↑-reflects-weak-isolatedness
 abbrev pub ∑↑-reflects-weak-isolatedness : (fe : FunExt {0, 0}) → (τ : ℕ → Ordᵀ) → (υ : ℕ → Ordᵀ) → (f' : (n : ℕ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n)) → (n : ℕ) → (φ' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ record { pr₁ = over ; pr₂ = over-embedding } (inl n))) → (x : is-weakly-isolated {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe).pr₁.pr₁} (λ x. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} fe {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.ℕ∞ᵒ fe)} υ (embedding-ℕ-to-ℕ∞ (Ordinals⋅ToppedArithmetic.fe₀ fe)) x))} (∑↑ fe τ υ f' record { pr₁ = inl n ; pr₂ = φ' })) → is-weakly-isolated {0} {X = (υ n).pr₁.pr₁} (f' n (φ' record { pr₁ = n ; pr₂ = refl {x = over n} }))
-∑↑-reflects-weak-isolatedness fe τ υ = Σ↑-reflects-weak-isolatedness {0} fe fe (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n)) (λ n. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n))
+∑↑-reflects-weak-isolatedness fe τ υ f' n φ' x = Σ↑-reflects-weak-isolatedness {0} fe fe (λ n'. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (τ n')) (λ n'. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (υ n')) f' n φ' x
 
 -- @generated b₁
 abbrev pub b₁ : (τ : Ordᵀ) → (υ : Ordᵀ) → (ε' : retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) Cantor) → (δ' : retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) Cantor) → retract◌of◌ {0, 0} (◌×'◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ)) (◌×'◌ {0, 0} Cantor Cantor)
@@ -919,7 +919,7 @@ b₁ τ υ ε' δ' = ×-retract {0, 0, 0, 0} ((Ordinals⋅ToppedType.underlying-
 
 -- @generated ◌×ᵒ◌
 abbrev pub ◌×ᵒ◌ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (x : Ordinalᵀ {𝓤}) → (x'' : Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-◌×ᵒ◌ fe = Ordinals⋅ToppedArithmetic.◌×ᵒ◌ {𝓤} fe
+◌×ᵒ◌ fe x x'' = Ordinals⋅ToppedArithmetic.◌×ᵒ◌ {𝓤} fe x x''
 
 -- @generated ×-retract-of-Cantor
 abbrev pub ×-retract-of-Cantor : (fe : FunExt {0, 0}) → (τ : Ordᵀ) → (υ : Ordᵀ) → (x : retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) Cantor) → (x'' : retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) Cantor) → retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌×ᵒ◌ {0} fe τ υ)) Cantor

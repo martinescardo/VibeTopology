@@ -88,7 +88,7 @@ H fe {X = X} u r y y' = dfunext {0, 0} (fe₀ fe) ℕ (λ x. ◌＝◌ {0} {X = 
 
 -- @generated agreement-lemma
 abbrev pub agreement-lemma : (fe : FunExt {0, 0}) → (X : ℕ → ◌̇ {0}) → (u : ℕ∞) → ◌≃◌ {0, 0} (◌/◌ {0, 0, 0} {X = ℕ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} X (Canonical-Map-ℕ-ℕ∞).ι u) (Π {0, 0} {X = ℕ} (λ x. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι x) u → X x))
-agreement-lemma fe X = 2nd-Π-extension-formula {0, 0, 0} fe fe {X = ℕ} {Y = ℕ∞} X (Canonical-Map-ℕ-ℕ∞).ι
+agreement-lemma fe X u = 2nd-Π-extension-formula {0, 0, 0} fe fe {X = ℕ} {Y = ℕ∞} X (Canonical-Map-ℕ-ℕ∞).ι u
 
 -- @generated Σᴵ
 abbrev pub Σᴵ : (x : ℕ → ◌̇ {0}) → ◌̇ {0}
@@ -116,7 +116,7 @@ claim₁₁ X ε u p n r e = (ε n (λ x. p (F X n u r x))).pr₂
 
 -- @generated claim₂
 abbrev pub claim₂ : (fe : FunExt {0, 0}) → (X : ℕ → ◌̇ {0}) → (ε : (n : ℕ) → is-compact∙ {0} (X n)) → (u : ℕ∞) → (p : ◌['◌]' X u → 𝟚) → (n : ℕ) → (r : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι n) u) → (e : ◌＝◌ {0} {X = 𝟚} (p (y₀ X ε u p)) ₁) → (x : X n) → ◌＝◌ {0} {X = 𝟚} (p (F X n u r x)) ₁
-claim₂ fe X ε u p n r e = claim₁₁ X ε u p n r e (◌∙◌ {0} {X = 𝟚} {x = p (F X n u r (G X n u r (y₀ X ε u p)))} {y = p (y₀ X ε u p)} {z = ₁} (claim₀₁ fe X ε u p n r e (y₀ X ε u p)) e)
+claim₂ fe X ε u p n r e x = claim₁₁ X ε u p n r e (◌∙◌ {0} {X = 𝟚} {x = p (F X n u r (G X n u r (y₀ X ε u p)))} {y = p (y₀ X ε u p)} {z = ₁} (claim₀₁ fe X ε u p n r e (y₀ X ε u p)) e) x
 
 -- @generated claim₃
 abbrev pub claim₃ : (fe : FunExt {0, 0}) → (X : ℕ → ◌̇ {0}) → (ε : (n : ℕ) → is-compact∙ {0} (X n)) → (u : ℕ∞) → (p : ◌['◌]' X u → 𝟚) → (n : ℕ) → (r : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι n) u) → (e : ◌＝◌ {0} {X = 𝟚} (p (y₀ X ε u p)) ₁) → (y : Y X ε u p) → ◌＝◌ {0} {X = 𝟚} (p y) ₁
@@ -124,7 +124,7 @@ claim₃ fe X ε u p n r e y = ◌∙◌ {0} {X = 𝟚} {x = p y} {y = p (F X n 
 
 -- @generated lemma₁₁
 abbrev pub lemma₁₁ : (fe : FunExt {0, 0}) → (X : ℕ → ◌̇ {0}) → (ε : (n : ℕ) → is-compact∙ {0} (X n)) → (u : ℕ∞) → (p : ◌['◌]' X u → 𝟚) → (n : ℕ) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι n) u) → (x' : ◌＝◌ {0} {X = 𝟚} (p (y₀ X ε u p)) ₁) → (y : Y X ε u p) → ◌＝◌ {0} {X = 𝟚} (p y) ₁
-lemma₁₁ fe X ε u p n r e = claim₃ fe X ε u p n r e
+lemma₁₁ fe X ε u p n r e y = claim₃ fe X ε u p n r e y
 
 -- @generated lemma₁'
 abbrev pub lemma₁' : (fe : FunExt {0, 0}) → (X : ℕ → ◌̇ {0}) → (ε : (n : ℕ) → is-compact∙ {0} (X n)) → (u : ℕ∞) → (p : ◌['◌]' X u → 𝟚) → (x : ◌＝◌ {0} {X = 𝟚} (p (y₀ X ε u p)) ₁) → (y : Y X ε u p) → (x' : ◌＝◌ {0} {X = 𝟚} (p y) ₀) → (n : ℕ) → ◌≠◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι n) u

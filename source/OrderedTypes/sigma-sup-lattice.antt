@@ -69,7 +69,7 @@ abbrev pub ⟨◌⟩-order {𝓤 𝓥} : (𝓐 : σ-SupLat {𝓤, 𝓥}) → (x 
 
 -- @generated order
 abbrev pub order {𝓤 𝓥} : (𝓐 : σ-SupLat {𝓤, 𝓥}) → (x : sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → (x' : sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → ◌̇ {𝓥}
-order = ⟨◌⟩-order {𝓤, 𝓥}
+order 𝓐 x x' = ⟨◌⟩-order {𝓤, 𝓥} 𝓐 x x'
 
 -- @generated ⋁⟨◌⟩
 abbrev pub ⋁⟨◌⟩ {𝓤 𝓥} : (𝓐 : σ-SupLat {𝓤, 𝓥}) → (x : ℕ → sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐) → sip.⟨◌⟩ {𝓤, 𝓤 ⊔ (𝓥 + 1)} {S = λ X. Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} (σ-suplat-structure {𝓤} X) (σ-suplat-axiom {𝓤, 𝓥} X)} 𝓐

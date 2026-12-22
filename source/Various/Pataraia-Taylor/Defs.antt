@@ -13,15 +13,15 @@ pub mod fixed-point-induction
 
 -- @generated is-monotone
 abbrev pub is-monotone {𝓤 𝓤₁ 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣'}) → (𝓓 : DomainTheory⋅Basics⋅Miscelanea.DCPO {𝓤, 𝓤₁, 𝓣} pt₀ pt₁) → (𝓔 : DomainTheory⋅Basics⋅Miscelanea.DCPO {𝓤, 𝓤', 𝓣'} pt₀ pt₂) → (x : DomainTheory⋅Basics⋅Miscelanea.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓 → DomainTheory⋅Basics⋅Miscelanea.⟨◌⟩ {𝓤, 𝓤', 𝓣'} pt₀ pt₂ 𝓔) → ◌̇ {(𝓤₁ ⊔ 𝓣) ⊔ 𝓣'}
-is-monotone pt₀ pt₁ pt₂ = DomainTheory⋅Basics⋅Miscelanea.is-monotone {𝓤, 𝓤₁, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂
+is-monotone pt₀ pt₁ pt₂ 𝓓 𝓔 x = DomainTheory⋅Basics⋅Miscelanea.is-monotone {𝓤, 𝓤₁, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂ 𝓓 𝓔 x
 
 -- @generated ⟨◌⟩
 abbrev pub ⟨◌⟩ {𝓤 𝓤₁ 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (x : DomainTheory⋅Basics⋅Dcpo.DCPO {𝓤, 𝓤₁, 𝓣} pt₀ pt₁) → ◌̇ {𝓤₁}
-⟨◌⟩ pt₀ pt₁ = DomainTheory⋅Basics⋅Dcpo.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁
+⟨◌⟩ pt₀ pt₁ x = DomainTheory⋅Basics⋅Dcpo.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ x
 
 -- @generated has-bottom
 abbrev pub has-bottom {𝓤 𝓤₁ 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (x : DomainTheory⋅Basics⋅Dcpo.DCPO {𝓤, 𝓤₁, 𝓣} pt₀ pt₁) → ◌̇ {𝓤₁ ⊔ 𝓣}
-has-bottom pt₀ pt₁ = DomainTheory⋅Basics⋅Dcpo.has-bottom {𝓤, 𝓤₁, 𝓣} pt₀ pt₁
+has-bottom pt₀ pt₁ x = DomainTheory⋅Basics⋅Dcpo.has-bottom {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ x
 
 -- @generated DCPO
 abbrev pub DCPO {𝓤 𝓤₁ 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → ◌̇ {((𝓤₁ + 1) ⊔ (𝓤 + 1)) ⊔ (𝓣 + 1)}
@@ -29,7 +29,7 @@ DCPO pt₀ pt₁ = DomainTheory⋅Basics⋅Dcpo.DCPO {𝓤, 𝓤₁, 𝓣} pt₀
 
 -- @generated ∐
 abbrev pub ∐ {𝓤 𝓤₁ 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (𝓓 : DomainTheory⋅Basics⋅Dcpo.DCPO {𝓤, 𝓤₁, 𝓣} pt₀ pt₁) → (I : ◌̇ {𝓤}) → (α : I → DomainTheory⋅Basics⋅Dcpo.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓) → (x : is-Directed {𝓤, 𝓤₁, 𝓣, 𝓤} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I} α) → DomainTheory⋅Basics⋅Dcpo.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓
-∐ pt₀ pt₁ = DomainTheory⋅Basics⋅Dcpo.∐ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁
+∐ pt₀ pt₁ 𝓓 I α x = DomainTheory⋅Basics⋅Dcpo.∐ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓 I α x
 
 -- @generated is-closed-under-directed-sups
 abbrev pub is-closed-under-directed-sups {𝓤 𝓤₁ 𝓣 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (𝓓 : DomainTheory⋅Basics⋅Miscelanea.DCPO {𝓤, 𝓤₁, 𝓣} pt₀ pt₁) → (x : DomainTheory⋅Basics⋅Miscelanea.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓 → ◌̇ {𝓦}) → ◌̇ {(((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓣) ⊔ 𝓦}
@@ -37,5 +37,5 @@ is-closed-under-directed-sups pt₀ pt₁ 𝓓 x = DomainTheory⋅Basics⋅Misce
 
 -- @generated lemma₂·₁-MI
 abbrev pub lemma₂·₁-MI {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓔 : Various⋅Pataraia.DCPO {𝓤, 𝓤, 𝓤} pt pt) → ◌̇ {𝓤}
-lemma₂·₁-MI pt = lemma₂·₁.MI {𝓤} pt
+lemma₂·₁-MI pt 𝓔 = lemma₂·₁.MI {𝓤} pt 𝓔
 

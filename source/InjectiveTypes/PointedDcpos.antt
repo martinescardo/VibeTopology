@@ -12,7 +12,7 @@ from VibeTopology.UF.Subsingletons use is-prop
 
 -- @generated ⟪◌⟫
 abbrev pub ⟪◌⟫ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (x : DomainTheory⋅Basics⋅Pointed.DCPO⊥ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → ◌̇ {𝓤}
-⟪◌⟫ pt₀ pt₁ = DomainTheory⋅Basics⋅Pointed.⟪◌⟫ {𝓥, 𝓤, 𝓣} pt₀ pt₁
+⟪◌⟫ pt₀ pt₁ x = DomainTheory⋅Basics⋅Pointed.⟪◌⟫ {𝓥, 𝓤, 𝓣} pt₀ pt₁ x
 
 -- @generated DCPO⊥
 abbrev pub DCPO⊥ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → ◌̇ {((𝓥 + 1) ⊔ (𝓤 + 1)) ⊔ (𝓣 + 1)}

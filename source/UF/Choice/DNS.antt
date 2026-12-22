@@ -58,7 +58,7 @@ DNA = (X : ◌̇ {𝓤}) → (A' : X → ◌̇ {𝓤}) → is-set {𝓤} X → (
 
 -- @generated DNA-gives-DNS₀
 abbrev pub DNA-gives-DNS₀ {𝓤 𝓥} : (x : DNA {𝓤, 𝓥}) → DNS₀ {𝓤, 𝓤}
-DNA-gives-DNS₀ = TChoice.TAC'-gives-TAC {𝓤, 𝓤} (is-set {𝓤}) (¬¬◌ {𝓤 ⊔ 𝓤}) (¬¬◌ {𝓤}) (λ X Y x p x'. p (λ x''. x' (x x''))) (is-set {𝓤})
+DNA-gives-DNS₀ x = TChoice.TAC'-gives-TAC {𝓤, 𝓤} (is-set {𝓤}) (¬¬◌ {𝓤 ⊔ 𝓤}) (¬¬◌ {𝓤}) (λ X Y x' p x''. p (λ x'''. x'' (x' x'''))) (is-set {𝓤}) x
 
 -- @generated γ
 abbrev pub γ {𝓤} : (fe : FunExt {𝓤, 0}) → (X : ◌̇ {𝓤}) → is-set {𝓤} (¬¬◌ {𝓤} X)
@@ -70,7 +70,7 @@ abbrev pub δ {𝓤 𝓥} : (fe : FunExt {𝓤, 𝓥}) → (X : ◌̇ {𝓤}) �
 
 -- @generated DNS₀-gives-DNA
 abbrev pub DNS₀-gives-DNA {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (x : DNS₀ {𝓤, 𝓤}) → DNA {𝓤, 𝓥}
-DNS₀-gives-DNA fe₀ fe₁ = TChoice.TAC-gives-TAC' {𝓤} (¬¬◌ {𝓤}) (is-set {𝓤}) (δ {𝓤, 𝓤} fe₁) (γ {𝓤} fe₀)
+DNS₀-gives-DNA fe₀ fe₁ x = TChoice.TAC-gives-TAC' {𝓤} (¬¬◌ {𝓤}) (is-set {𝓤}) (δ {𝓤, 𝓤} fe₁) (γ {𝓤} fe₀) x
 
 -- @generated DNS₋₁
 abbrev pub DNS₋₁ {𝓤 𝓥} : ◌̇ {(𝓤 ⊔ 𝓥) + 1}

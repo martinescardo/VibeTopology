@@ -224,7 +224,7 @@ yoneda-equivalence fe₀ fe₁ {X = X} x A' = record { pr₁ = yoneda-nat {𝓤,
 
 -- @generated Yoneda-equivalence
 abbrev pub Yoneda-equivalence {𝓤 𝓥} : (-₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (-₁ : FunExt {𝓤, 𝓥}) → {X : ◌̇ {𝓤}} → (x : X) → (A' : X → ◌̇ {𝓥}) → ◌≃◌ {𝓥, 𝓤 ⊔ 𝓥} (A' x) ((y : X) → ◌＝◌ {𝓤} {X = X} x y → A' y)
-Yoneda-equivalence -₀ -₁ = yoneda-equivalence {𝓤, 𝓥} -₀ -₁
+Yoneda-equivalence -₀ -₁ {X = X} x A' = yoneda-equivalence {𝓤, 𝓥} -₀ -₁ {X = X} x A'
 
 -- @generated fiberwise-equiv-criterion
 abbrev pub fiberwise-equiv-criterion {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A' : X → ◌̇ {𝓥}) → (x : X) → (x' : (y : X) → ◌◁◌ {𝓥, 𝓤} (A' y) (◌＝◌ {𝓤} {X = X} x y)) → (τ : Nat {𝓤, 𝓤, 𝓥} {X = X} (Id {𝓤} {X = X} x) A') → is-fiberwise-equiv {𝓤, 𝓤, 𝓥} X (Id {𝓤} {X = X} x) A' τ
@@ -364,7 +364,7 @@ nats-are-uniquely-transports fe₀ fe₁ {X = X} x A' = equivs-are-vv-equivs {�
 
 -- @generated adj-obs
 abbrev pub adj-obs {𝓤 𝓥} : (fe₀ : FunExt {𝓥, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (g' : Y → X) → (x : X) → (η'' : (y : Y) → ◌＝◌ {𝓥} {X = Y} (f' x) y → ◌＝◌ {𝓤} {X = X} (g' y) x) → existsUnique {𝓤, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓤} {X = X} (g' (f' x)) x) (λ q'. ◌＝◌ {𝓤 ⊔ 𝓥} {X = (y : Y) → ◌＝◌ {𝓥} {X = Y} (f' x) y → ◌＝◌ {𝓤} {X = X} (g' y) x} (λ y p'. transport {𝓥, 𝓤} {X = Y} (λ -'. ◌＝◌ {𝓤} {X = X} (g' -') x) {x = f' x} {y = y} p' q') η'')
-adj-obs fe₀ fe₁ {X = X} {Y = Y} f' g' x = nats-are-uniquely-transports {𝓥, 𝓤} fe₁ fe₀ {X = Y} (f' x) (λ y. ◌＝◌ {𝓤} {X = X} (g' y) x)
+adj-obs fe₀ fe₁ {X = X} {Y = Y} f' g' x η'' = nats-are-uniquely-transports {𝓥, 𝓤} fe₁ fe₀ {X = Y} (f' x) (λ y. ◌＝◌ {𝓤} {X = X} (g' y) x) η''
 
 -- @generated ext-assoc
 abbrev pub ext-assoc {𝓤} : {X : ◌̇ {𝓤}} → {z : X} → {t : X} → (r'' : ◌＝◌ {𝓤} {X = X} z t) → ◌＝◌ {𝓤} {X = (x : X) → (y : X) → ◌＝◌ {𝓤} {X = X} x y → ◌＝◌ {𝓤} {X = X} y z → ◌＝◌ {𝓤} {X = X} x t} (λ x y p' q'. ◌∙◌ {𝓤} {X = X} {x = x} {y = z} {z = t} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p' q') r'') (λ x y p' q'. ◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = t} p' (◌∙◌ {𝓤} {X = X} {x = y} {y = z} {z = t} q' r''))

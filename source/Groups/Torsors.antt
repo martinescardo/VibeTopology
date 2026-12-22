@@ -32,7 +32,7 @@ TORS fe pt G = Sigma {𝓤 + 1, 𝓤} (Action {𝓤} G) (is-torsor {𝓤} fe pt 
 
 -- @generated Tors
 abbrev pub Tors {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → ◌̇ {𝓤 + 1}
-Tors fe pt = TORS {𝓤} fe pt
+Tors fe pt G = TORS {𝓤} fe pt G
 
 -- @generated Hom
 abbrev pub Hom {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (x : Tors {𝓤} fe pt G) → (x' : Tors {𝓤} fe pt G) → ◌̇ {𝓤}
@@ -44,15 +44,15 @@ TORS' fe pt G = Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ X'. Sigma {𝓤, 𝓤}
 
 -- @generated Tors'
 abbrev pub Tors' {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → ◌̇ {𝓤 + 1}
-Tors' fe pt = TORS' {𝓤} fe pt
+Tors' fe pt G = TORS' {𝓤} fe pt G
 
 -- @generated Torsor
 abbrev pub Torsor {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → ◌̇ {𝓤 + 1}
-Torsor fe pt = TORS {𝓤} fe pt
+Torsor fe pt G = TORS {𝓤} fe pt G
 
 -- @generated Torsor'
 abbrev pub Torsor' {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → ◌̇ {𝓤 + 1}
-Torsor' fe pt = TORS' {𝓤} fe pt
+Torsor' fe pt G = TORS' {𝓤} fe pt G
 
 -- @generated is-torsor-is-prop
 abbrev pub is-torsor-is-prop {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (𝕏' : ◌Sets {𝓤} G) → is-prop {𝓤} (is-torsor {𝓤} fe pt G 𝕏')
@@ -220,7 +220,7 @@ l fe pt G X' φ' a x = (torsor-division {𝓤} fe pt G X' ((φ').pr₁ x) x).pr�
 
 -- @generated q₅
 abbrev pub q₅ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (X' : Tors {𝓤} fe pt G) → (φ' : Hom {𝓤} fe pt G X' X') → (a : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁) → ◌＝◌ {𝓤} {X = (X').pr₁.pr₁} (◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G (j {𝓤} fe pt G X' φ' (◌·◌ {𝓤} fe pt G X' φ' a x a x)) a) x) (◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x)
-q₅ fe pt G X' φ' a x = let r' = ◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x in let r'' = action-op {𝓤} G (X').pr₁ (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x in let r''' = action-op {𝓤} G (X').pr₁ (j {𝓤} fe pt G X' φ' (action-op {𝓤} G (X').pr₁ a x)) (action-op {𝓤} G (X').pr₁ a x) in let r'''' = action-op {𝓤} G (X').pr₁ a (◌·◌ {𝓤} fe pt G X' φ' a x (j {𝓤} fe pt G X' φ' x) x) in let r''''' = action-op {𝓤} G (X').pr₁ a (action-op {𝓤} G (X').pr₁ (j {𝓤} fe pt G X' φ' x) x) in ◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} (action-op {𝓤} G (X').pr₁ (multiplication {𝓤} G (j {𝓤} fe pt G X' φ' (action-op {𝓤} G (X').pr₁ a x)) a) x) {y = r'''} {z = r'} (action-assoc {𝓤} G (X').pr₁ (j {𝓤} fe pt G X' φ' (action-op {𝓤} G (X').pr₁ a x)) a x) (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} r''' {y = (φ').pr₁ (action-op {𝓤} G (X').pr₁ a x)} {z = r'} (torsor-division {𝓤} fe pt G X' ((φ').pr₁ (action-op {𝓤} G (X').pr₁ a x)) (action-op {𝓤} G (X').pr₁ a x)).pr₁.pr₂ (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} ((φ').pr₁ (action-op {𝓤} G (X').pr₁ a x)) {y = ◌*◌ {𝓤} G (𝕏 {𝓤} fe pt G X' φ' a x) (𝕏 {𝓤} fe pt G X' φ' a x) (f {𝓤} fe pt G X' φ' a x) a (f {𝓤} fe pt G X' φ' a x x)} {z = r'} ((φ').pr₂ a x) (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} (action-op {𝓤} G (X').pr₁ a ((φ').pr₁ x)) {y = r''''} {z = r'} (◌⁻¹ {𝓤} {X = (X').pr₁.pr₁} {x = r''''} {y = action-op {𝓤} G (X').pr₁ a ((φ').pr₁ x)} (ap {𝓤, 𝓤} {X = ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (𝕏 {𝓤} fe pt G X' φ' a x)} {Y = (X').pr₁.pr₁} (action-op {𝓤} G (X').pr₁ a) {x = ◌·◌ {𝓤} fe pt G X' φ' a x (j {𝓤} fe pt G X' φ' x) x} {x' = (φ').pr₁ x} (l {𝓤} fe pt G X' φ' a x))) (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} r''''' {y = r''} {z = r'} (◌⁻¹ {𝓤} {X = (X').pr₁.pr₁} {x = r''} {y = r'''''} (action-assoc {𝓤} G (X').pr₁ a (j {𝓤} fe pt G X' φ' x) x)) (refl {x = r''})))))
+q₅ fe pt G X' φ' a x = let r' = action-op {𝓤} G (X').pr₁ (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x in let r'' = action-op {𝓤} G (X').pr₁ (j {𝓤} fe pt G X' φ' (action-op {𝓤} G (X').pr₁ a x)) (action-op {𝓤} G (X').pr₁ a x) in let r''' = action-op {𝓤} G (X').pr₁ a (◌·◌ {𝓤} fe pt G X' φ' a x (j {𝓤} fe pt G X' φ' x) x) in let r'''' = action-op {𝓤} G (X').pr₁ a (action-op {𝓤} G (X').pr₁ (j {𝓤} fe pt G X' φ' x) x) in ◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} (action-op {𝓤} G (X').pr₁ (multiplication {𝓤} G (j {𝓤} fe pt G X' φ' (action-op {𝓤} G (X').pr₁ a x)) a) x) {y = r''} {z = ◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x} (action-assoc {𝓤} G (X').pr₁ (j {𝓤} fe pt G X' φ' (action-op {𝓤} G (X').pr₁ a x)) a x) (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} r'' {y = (φ').pr₁ (action-op {𝓤} G (X').pr₁ a x)} {z = ◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x} (torsor-division {𝓤} fe pt G X' ((φ').pr₁ (action-op {𝓤} G (X').pr₁ a x)) (action-op {𝓤} G (X').pr₁ a x)).pr₁.pr₂ (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} ((φ').pr₁ (action-op {𝓤} G (X').pr₁ a x)) {y = ◌*◌ {𝓤} G (𝕏 {𝓤} fe pt G X' φ' a x) (𝕏 {𝓤} fe pt G X' φ' a x) (f {𝓤} fe pt G X' φ' a x) a (f {𝓤} fe pt G X' φ' a x x)} {z = ◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x} ((φ').pr₂ a x) (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} (action-op {𝓤} G (X').pr₁ a ((φ').pr₁ x)) {y = r'''} {z = ◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x} (◌⁻¹ {𝓤} {X = (X').pr₁.pr₁} {x = r'''} {y = action-op {𝓤} G (X').pr₁ a ((φ').pr₁ x)} (ap {𝓤, 𝓤} {X = ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (𝕏 {𝓤} fe pt G X' φ' a x)} {Y = (X').pr₁.pr₁} (action-op {𝓤} G (X').pr₁ a) {x = ◌·◌ {𝓤} fe pt G X' φ' a x (j {𝓤} fe pt G X' φ' x) x} {x' = (φ').pr₁ x} (l {𝓤} fe pt G X' φ' a x))) (◌＝⟨◌⟩◌ {𝓤} {X = (X').pr₁.pr₁} r'''' {y = r'} {z = ◌·◌ {𝓤} fe pt G X' φ' a x (multiplication {𝓤} G a (j {𝓤} fe pt G X' φ' x)) x} (◌⁻¹ {𝓤} {X = (X').pr₁.pr₁} {x = r'} {y = r''''} (action-assoc {𝓤} G (X').pr₁ a (j {𝓤} fe pt G X' φ' x) x)) (refl {x = r'})))))
 
 -- @generated trivial-torsor
 abbrev pub trivial-torsor {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → Tors {𝓤} fe pt G
@@ -236,7 +236,7 @@ univ-function-equivariant fe pt G X' x = λ g' a. ◌＝⟨◌⟩◌ {𝓤} {X =
 
 -- @generated triv-map-equivariant
 abbrev pub triv-map-equivariant {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (X' : Tors {𝓤} fe pt G) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁) → is-equivariant {𝓤} G (trivial-torsor {𝓤} fe pt G).pr₁ (X').pr₁ (univ-function {𝓤} fe pt G X' x)
-triv-map-equivariant fe pt = univ-function-equivariant {𝓤} fe pt
+triv-map-equivariant fe pt G X' x = univ-function-equivariant {𝓤} fe pt G X' x
 
 -- @generated eqv
 abbrev pub eqv {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (X' : Tors {𝓤} fe pt G) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁) → is-equivariant {𝓤} G (trivial-torsor {𝓤} fe pt G).pr₁ (X').pr₁ (univ-function {𝓤} fe pt G X' x)
@@ -248,7 +248,7 @@ triv-map fe pt = λ G X'. right-mult {𝓤} G (X').pr₁
 
 -- @generated t
 abbrev pub t {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (X' : Tors {𝓤} fe pt G) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁) → (x' : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (trivial-torsor {𝓤} fe pt G).pr₁) → ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁
-t fe pt G X' x = triv-map {𝓤} fe pt G X' x
+t fe pt G X' x x' = triv-map {𝓤} fe pt G X' x x'
 
 -- @generated X
 abbrev pub X {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (𝕏' : Action {𝓤} G) → (tx : is-torsor {𝓤} fe pt G 𝕏') → (𝕐 : Action {𝓤} G) → (ty : is-torsor {𝓤} fe pt G 𝕐) → (f' : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} 𝕏' → ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} 𝕐) → (is : is-equivariant {𝓤} G 𝕏' 𝕐 f') → ◌̇ {𝓤}
@@ -292,7 +292,7 @@ triv-iso fe pt₀ pt₁ G X' x = record { pr₁ = record { pr₁ = t {𝓤} fe p
 
 -- @generated t₂
 abbrev pub t₂ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (X' : Tors {𝓤} fe pt G) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁) → (x' : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (trivial-torsor {𝓤} fe pt G).pr₁) → ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁
-t₂ fe pt G X' x = triv-map {𝓤} fe pt G X' x
+t₂ fe pt G X' x x' = triv-map {𝓤} fe pt G X' x x'
 
 -- @generated j-equivariance
 abbrev pub j-equivariance {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (G : Group {𝓤}) → (X' : Tors {𝓤} fe pt₀ G) → (φ' : Hom {𝓤} fe pt₀ G X' X') → (a : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁) → ◌＝◌ {𝓤} {X = (G).pr₁} (multiplication {𝓤} G (j {𝓤} fe pt₀ G X' φ' (action-op {𝓤} G (X').pr₁ a x)) a) (multiplication {𝓤} G a (j {𝓤} fe pt₀ G X' φ' x))
@@ -300,7 +300,7 @@ j-equivariance fe pt₀ pt₁ G X' φ' a x = equivs-are-lc {𝓤, 𝓤} {X = ⟨
 
 -- @generated ρ
 abbrev pub ρ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (a : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G) → ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G
-ρ fe pt G a = triv-map {𝓤} fe pt G (trivial-torsor {𝓤} fe pt G) a
+ρ fe pt G a x = triv-map {𝓤} fe pt G (trivial-torsor {𝓤} fe pt G) a x
 
 -- @generated 𝕏₁
 abbrev pub 𝕏₁ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (G : Group {𝓤}) → (X' : Tors {𝓤} fe pt G) → (φ' : Hom {𝓤} fe pt G X' X') → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (X').pr₁) → (g' : ⟨◌⟩ {𝓤, 𝓤} {S = Action-structure {𝓤} G} (trivial-torsor {𝓤} fe pt G).pr₁) → Action {𝓤} G
@@ -508,7 +508,7 @@ r₄ fe pt G r' = (r').pr₁.pr₁ (unit {𝓤} G)
 
 -- @generated t₁
 abbrev pub t₁ {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (G : Group {𝓤}) → (x : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G) → Action-Iso {𝓤} G (trivial-torsor {𝓤} fe pt₀ G).pr₁ (trivial-torsor {𝓤} fe pt₀ G).pr₁
-t₁ fe pt₀ pt₁ G = triv-torsor-Auto {𝓤} fe pt₀ pt₁ G
+t₁ fe pt₀ pt₁ G x = triv-torsor-Auto {𝓤} fe pt₀ pt₁ G x
 
 -- @generated ∣x∣'
 abbrev pub ∣x∣' {𝓤} : (fe : funext {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (G : Group {𝓤}) → (x : Action-Iso {𝓤} G (trivial-torsor {𝓤} fe pt₀ G).pr₁ (trivial-torsor {𝓤} fe pt₀ G).pr₁) → ◌≃◌ {𝓤, 𝓤} (⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G) (⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G)

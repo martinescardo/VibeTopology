@@ -411,9 +411,9 @@ WEM-gives-decomposition-of-ordinals-type⁺ wem = WEM-gives-decomposition-of-two
 
 -- @generated decomposition-of-ordinals-type-gives-WEM-bis
 abbrev pub decomposition-of-ordinals-type-gives-WEM-bis {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (fe₂ : FunExt {𝓤, 𝓤 + 1}) → (x : is-univalent {𝓤}) → (x' : decomposition {𝓤 + 1} (Ordinal {𝓤})) → typal-WEM {𝓤}
-decomposition-of-ordinals-type-gives-WEM-bis fe₀ fe₁ fe₂ ua = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} fe₀ fe₁ (univalence-gives-propext {𝓤} ua) (Ordinal {𝓤}) (ordinals-injectivity.Ordinal-is-ainjective {𝓤, 𝓤} fe₁ fe₂ ua)
+decomposition-of-ordinals-type-gives-WEM-bis fe₀ fe₁ fe₂ ua x = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} fe₀ fe₁ (univalence-gives-propext {𝓤} ua) (Ordinal {𝓤}) (ordinals-injectivity.Ordinal-is-ainjective {𝓤, 𝓤} fe₁ fe₂ ua) x
 
 -- @generated decomposition-of-universe-gives-WEM
 abbrev pub decomposition-of-universe-gives-WEM {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (x : is-univalent {𝓤}) → (x' : decomposition {𝓤 + 1} (◌̇ {𝓤})) → typal-WEM {𝓤}
-decomposition-of-universe-gives-WEM fe₀ fe₁ ua = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} fe₀ fe₁ (univalence-gives-propext {𝓤} ua) (◌̇ {𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} fe₁ ua)
+decomposition-of-universe-gives-WEM fe₀ fe₁ ua x = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} fe₀ fe₁ (univalence-gives-propext {𝓤} ua) (◌̇ {𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} fe₁ ua) x
 

@@ -58,7 +58,7 @@ universes-are-Flabby-Σ = record { pr₁ = λ p. MLTT⋅Sigma-Type.Σ {𝓤, �
 
 -- @generated ρΣ
 abbrev pub ρΣ {𝓤 𝓥} : (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S' X})) → (p : Ω {𝓤}) → (A' : ◌holds {𝓤} p → ◌̇ {𝓤}) → (x : S' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌holds {𝓤} p} A')) → (h : ◌holds {𝓤} p) → S' (A' h)
-ρΣ S' T' T_refl = compatibility-data-construction.derived-ρ {𝓤, 𝓥} S' T' T_refl (universes-are-Flabby-Σ {𝓤})
+ρΣ S' T' T_refl p A' x h = compatibility-data-construction.derived-ρ {𝓤, 𝓥} S' T' T_refl (universes-are-Flabby-Σ {𝓤}) p A' x h
 
 -- @generated compatibility-data-Σ
 abbrev pub compatibility-data-Σ {𝓤 𝓥} : (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S' X})) → ◌̇ {(𝓤 + 1) ⊔ 𝓥}
@@ -70,7 +70,7 @@ graph'-structure R X = X → X → R
 
 -- @generated S₅
 abbrev pub S₅ {𝓥 𝓤 𝓤₁} : (R : ◌̇ {𝓥}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓥 ⊔ 𝓤₁}
-S₅ R = graph'-structure {𝓥, _} R
+S₅ R x = graph'-structure {𝓥, 𝓤₁} R x
 
 -- @generated σ₆
 abbrev pub σ₆ {𝓥 𝓤} : (R : ◌̇ {𝓥}) → (p : Ω {𝓤}) → (A' : ◌holds {𝓤} p → ◌̇ {𝓤}) → (x : (h : ◌holds {𝓤} p) → S₅ {𝓥, 𝓤, 𝓤} R (A' h)) → S₅ {𝓥, 𝓤, 𝓤} R (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌holds {𝓤} p} A')
@@ -102,7 +102,7 @@ universes-are-flabby-Σ ua = to-aflabby {𝓤} ua (universes-are-Flabby-Σ {𝓤
 
 -- @generated Σ-construction
 abbrev pub Σ-construction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S' X})) → (x : compatibility-data-Σ {𝓤, 𝓥} S' T' T_refl) → compatibility-data {𝓤 + 1, 𝓥, 𝓤} {X = ◌̇ {𝓤}} S' (universes-are-flabby-Σ {𝓤} ua₀)
-Σ-construction ua₀ ua₁ S' T' T_refl = compatibility-data-construction.construction {𝓤, 𝓥} ua₀ ua₁ S' T' T_refl (universes-are-Flabby-Σ {𝓤})
+Σ-construction ua₀ ua₁ S' T' T_refl x = compatibility-data-construction.construction {𝓤, 𝓥} ua₀ ua₁ S' T' T_refl (universes-are-Flabby-Σ {𝓤}) x
 
 -- @generated Graph'-Σ-data
 abbrev pub Graph'-Σ-data {𝓥 𝓤} : (R : ◌̇ {𝓥}) → (ua₀ : Univalence {𝓥 ⊔ 𝓤}) → (ua₁ : Univalence {𝓤}) → compatibility-data {𝓤 + 1, 𝓥 ⊔ 𝓤, 𝓤} {X = ◌̇ {𝓤}} (graph'-structure {𝓥, 𝓤} R) (universes-are-flabby-Σ {𝓤} ua₁)
@@ -110,7 +110,7 @@ Graph'-Σ-data R ua₀ ua₁ = Σ-construction {𝓤, 𝓥 ⊔ 𝓤} ua₁ ua₀
 
 -- @generated aflabbiness-of-type-of-structured-types
 abbrev pub aflabbiness-of-type-of-structured-types {𝓤 𝓥} : (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (ϕ : aflabby {𝓤 + 1, 𝓤} (◌̇ {𝓤})) → (x : compatibility-data {𝓤 + 1, 𝓥, 𝓤} {X = ◌̇ {𝓤}} S' ϕ) → aflabby {(𝓤 + 1) ⊔ 𝓥, 𝓤} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S')
-aflabbiness-of-type-of-structured-types S' ϕ = Σ-is-aflabby {𝓤 + 1, 𝓥, 𝓤} {X = ◌̇ {𝓤}} S' ϕ
+aflabbiness-of-type-of-structured-types S' ϕ x = Σ-is-aflabby {𝓤 + 1, 𝓥, 𝓤} {X = ◌̇ {𝓤}} S' ϕ x
 
 -- @generated ainjective-type
 abbrev pub ainjective-type {𝓦 𝓤 𝓥} : (x : ◌̇ {𝓦}) → ◌̇ {((𝓤 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓦}
@@ -130,7 +130,7 @@ ainjectivity-of-Graph' R ua₀ ua₁ X Y = ainjectivity-of-type-of-structures {�
 
 -- @generated metric-axioms
 abbrev pub metric-axioms {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (M : ◌̇ {𝓤}) → (d' : M → M → MetricSpaces⋅StandardDefinition.ℝ pt₀) → ◌̇ {1 ⊔ 𝓤}
-metric-axioms pt₀ pt₁ = MetricSpaces⋅StandardDefinition.metric-axioms pt₀ pt₁
+metric-axioms pt₀ pt₁ M d' = MetricSpaces⋅StandardDefinition.metric-axioms {𝓤} pt₀ pt₁ M d'
 
 -- @generated ℝ
 abbrev pub ℝ : (pt : propositional-truncations-exist₁ {0}) → ◌̇ {1}
@@ -146,11 +146,11 @@ dₚ pt₀ pt₁ p A' α F {h = h} = α h
 
 -- @generated ◌+◌
 abbrev pub ◌+◌ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : DedekindReals⋅Addition.ℝ pt₀) → (x' : DedekindReals⋅Addition.ℝ pt₀) → DedekindReals⋅Addition.ℝ pt₀
-◌+◌ pt₀ pt₁ = DedekindReals⋅Addition.◌+◌ pt₀ pt₁
+◌+◌ pt₀ pt₁ x x' = DedekindReals⋅Addition.◌+◌ pt₀ pt₁ x x'
 
 -- @generated ◌≤ℝ◌
 abbrev pub ◌≤ℝ◌ : (pt : propositional-truncations-exist₁ {0}) → (x : DedekindReals⋅Order.ℝ pt) → (x' : DedekindReals⋅Order.ℝ pt) → ◌̇ {0}
-◌≤ℝ◌ pt = DedekindReals⋅Order.◌≤ℝ◌ pt
+◌≤ℝ◌ pt x x' = DedekindReals⋅Order.◌≤ℝ◌ pt x x'
 
 -- @generated III₁₁
 abbrev pub III₁₁ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (p : Ω {𝓤₁}) → (A' : ◌holds {𝓤₁} p → ◌̇ {𝓤₁}) → (α : (h : ◌holds {𝓤₁} p) → graph'-structure {1, 𝓤₁} (ℝ pt₀) (A' h)) → (F : (h : ◌holds {𝓤₁} p) → metric-axioms {𝓤₁} pt₀ pt₁ (A' h) (α h)) → (h₁ : ◌holds {𝓤₁} p) → (a₁ : A' h₁) → (h₂ : ◌holds {𝓤₁} p) → (a₂ : A' h₂) → (h₃ : ◌holds {𝓤₁} p) → (a₃ : A' h₃) → ◌≤ℝ◌ pt₀ (◌+◌ pt₀ pt₁ (dₚ {𝓤, 𝓤₁} pt₀ pt₁ p A' α F {h = h₂} (τ {𝓤, 𝓤₁} pt₀ pt₁ p A' α F {h = h₁} {h' = h₂} a₁) a₂) (dₚ {𝓤, 𝓤₁} pt₀ pt₁ p A' α F {h = h₂} a₂ (τ {𝓤, 𝓤₁} pt₀ pt₁ p A' α F {h = h₃} {h' = h₂} a₃))) (dₚ {𝓤, 𝓤₁} pt₀ pt₁ p A' α F {h = h₂} (τ {𝓤, 𝓤₁} pt₀ pt₁ p A' α F {h = h₁} {h' = h₂} a₁) (τ {𝓤, 𝓤₁} pt₀ pt₁ p A' α F {h = h₃} {h' = h₂} a₃))
@@ -186,7 +186,7 @@ abbrev pub σ₇ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {0}) 
 
 -- @generated triangle-inequality
 abbrev pub triangle-inequality {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (M : ◌̇ {𝓤}) → (d' : M → M → MetricSpaces⋅StandardDefinition.ℝ pt₀) → ◌̇ {𝓤}
-triangle-inequality pt₀ pt₁ = MetricSpaces⋅StandardDefinition.triangle-inequality pt₀ pt₁
+triangle-inequality pt₀ pt₁ M d' = MetricSpaces⋅StandardDefinition.triangle-inequality {𝓤} pt₀ pt₁ M d'
 
 -- @generated III₃
 abbrev pub III₃ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (ua₀ : Univalence {1 ⊔ 𝓤₁}) → (ua₁ : Univalence {𝓤₁}) → (p : Ω {𝓤₁}) → (A' : ◌holds {𝓤₁} p → ◌̇ {𝓤₁}) → (α : (h : ◌holds {𝓤₁} p) → graph'-structure {1, 𝓤₁} (ℝ pt₀) (A' h)) → (F : (h : ◌holds {𝓤₁} p) → metric-axioms {𝓤₁} pt₀ pt₁ (A' h) (α h)) → triangle-inequality {𝓤₁} pt₀ pt₁ (MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓤₁} {X = ◌holds {𝓤₁} p} A') (σ₇ {𝓤, 𝓤₁} pt₀ ua₀ ua₁ p A' α)
@@ -194,7 +194,7 @@ III₃ pt₀ pt₁ ua₀ ua₁ p A' α F r' r'' r''' = III₂₁ {𝓤, 𝓤₁}
 
 -- @generated symmetry
 abbrev pub symmetry {𝓤} : (pt : propositional-truncations-exist₁ {0}) → (M : ◌̇ {𝓤}) → (d' : M → M → MetricSpaces⋅StandardDefinition.ℝ pt) → ◌̇ {1 ⊔ 𝓤}
-symmetry pt = MetricSpaces⋅StandardDefinition.symmetry pt
+symmetry pt M d' = MetricSpaces⋅StandardDefinition.symmetry {𝓤} pt M d'
 
 -- @generated II₇
 abbrev pub II₇ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (p : Ω {𝓤₁}) → (A' : ◌holds {𝓤₁} p → ◌̇ {𝓤₁}) → (α : (h : ◌holds {𝓤₁} p) → graph'-structure {1, 𝓤₁} (ℝ pt₀) (A' h)) → (F : (h : ◌holds {𝓤₁} p) → metric-axioms {𝓤₁} pt₀ pt₁ (A' h) (α h)) → symmetry {𝓤₁} pt₀ (MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓤₁} {X = ◌holds {𝓤₁} p} A') (d {𝓤, 𝓤₁} pt₀ pt₁ p A' α F)
@@ -214,7 +214,7 @@ I₁₃ pt₀ pt₁ p A' α F h₁ a h₂ a' e' = to-Σ-＝ {𝓤₁, 𝓤₁} {
 
 -- @generated reflexivity
 abbrev pub reflexivity {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (M : ◌̇ {𝓤}) → (d' : M → M → MetricSpaces⋅StandardDefinition.ℝ pt₀) → ◌̇ {1 ⊔ 𝓤}
-reflexivity pt₀ pt₁ = MetricSpaces⋅StandardDefinition.reflexivity pt₀ pt₁
+reflexivity pt₀ pt₁ M d' = MetricSpaces⋅StandardDefinition.reflexivity {𝓤} pt₀ pt₁ M d'
 
 -- @generated I₈
 abbrev pub I₈ {𝓤 𝓤₁} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (ua₀ : Univalence {1 ⊔ 𝓤₁}) → (ua₁ : Univalence {𝓤₁}) → (p : Ω {𝓤₁}) → (A' : ◌holds {𝓤₁} p → ◌̇ {𝓤₁}) → (α : (h : ◌holds {𝓤₁} p) → graph'-structure {1, 𝓤₁} (ℝ pt₀) (A' h)) → (F : (h : ◌holds {𝓤₁} p) → metric-axioms {𝓤₁} pt₀ pt₁ (A' h) (α h)) → reflexivity {𝓤₁} pt₀ pt₁ (MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓤₁} {X = ◌holds {𝓤₁} p} A') (σ₇ {𝓤, 𝓤₁} pt₀ ua₀ ua₁ p A' α)
@@ -246,7 +246,7 @@ graph-structure X = X → X → ◌̇ {𝓤}
 
 -- @generated S₃
 abbrev pub S₃ {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁ + 1}
-S₃ = graph-structure
+S₃ x = graph-structure {𝓤₁} x
 
 -- @generated II₁₂
 abbrev pub II₁₂ {𝓤} : (ua : Univalence {𝓤}) → (p : Ω {𝓤}) → (A' : ◌holds {𝓤} p → ◌̇ {𝓤}) → (g : (h : ◌holds {𝓤} p) → S₃ {𝓤, 𝓤} (A' h)) → (h : ◌holds {𝓤} p) → (a : A' h) → (a' : A' h) → ◌＝◌ {𝓤 + 1} {X = ◌̇ {𝓤}} (g h (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A' h} {Y = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Z = λ v. A' h} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' h} (Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A' h)) (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' h} (Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A' h)) a) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A' h} {Y = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Z = λ v. A' h} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' h} (Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A' h)) (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' h} (Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A' h)) a')) (g h (id {𝓤} {X = A' h} a) (id {𝓤} {X = A' h} a'))
@@ -302,7 +302,7 @@ universes-are-Flabby-Π ua = record { pr₁ = λ p. Π {𝓤, 𝓤} {X = ◌hold
 
 -- @generated ρΠ
 abbrev pub ρΠ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S' X})) → (p : Ω {𝓤}) → (A' : ◌holds {𝓤} p → ◌̇ {𝓤}) → (x : S' (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A')) → (h : ◌holds {𝓤} p) → S' (A' h)
-ρΠ ua S' T' T_refl = compatibility-data-construction.derived-ρ {𝓤, 𝓥} S' T' T_refl (universes-are-Flabby-Π {𝓤} ua)
+ρΠ ua S' T' T_refl p A' x h = compatibility-data-construction.derived-ρ {𝓤, 𝓥} S' T' T_refl (universes-are-Flabby-Π {𝓤} ua) p A' x h
 
 -- @generated compatibility-data-Π
 abbrev pub compatibility-data-Π {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S' X})) → ◌̇ {(𝓤 + 1) ⊔ 𝓥}
@@ -318,7 +318,7 @@ universes-are-flabby-Π ua = to-aflabby {𝓤} ua (universes-are-Flabby-Π {𝓤
 
 -- @generated Π-construction
 abbrev pub Π-construction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S' X})) → (x : compatibility-data-Π {𝓤, 𝓥} ua₀ S' T' T_refl) → compatibility-data {𝓤 + 1, 𝓥, 𝓤} {X = ◌̇ {𝓤}} S' (universes-are-flabby-Π {𝓤} ua₀)
-Π-construction ua₀ ua₁ S' T' T_refl = compatibility-data-construction.construction {𝓤, 𝓥} ua₀ ua₁ S' T' T_refl (universes-are-Flabby-Π {𝓤} ua₀)
+Π-construction ua₀ ua₁ S' T' T_refl x = compatibility-data-construction.construction {𝓤, 𝓥} ua₀ ua₁ S' T' T_refl (universes-are-Flabby-Π {𝓤} ua₀) x
 
 -- @generated Graph-Π-data
 abbrev pub Graph-Π-data {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → compatibility-data {𝓤 + 1, 𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (graph-structure {𝓤}) (universes-are-flabby-Π {𝓤} ua₀)
@@ -394,7 +394,7 @@ Fam-structure X = X → ◌̇ {𝓤}
 
 -- @generated S₂
 abbrev pub S₂ {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁ + 1}
-S₂ = Fam-structure
+S₂ x = Fam-structure {𝓤₁} x
 
 -- @generated II₁₁
 abbrev pub II₁₁ {𝓤} : (ua : Univalence {𝓤}) → (p : Ω {𝓤}) → (A' : ◌holds {𝓤} p → ◌̇ {𝓤}) → (g : (h : ◌holds {𝓤} p) → S₂ {𝓤, 𝓤} (A' h)) → (h : ◌holds {𝓤} p) → (a : A' h) → ◌＝◌ {𝓤 + 1} {X = ◌̇ {𝓤}} (g h (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A' h} {Y = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Z = λ v. A' h} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' h} (Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A' h)) (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' h} (Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A' h)) a)) (g h (id {𝓤} {X = A' h} a))
@@ -518,7 +518,7 @@ Pointed-Π-data ua = Π-construction {𝓤, 𝓤} ua ua (λ X. X) (λ X Y. T {�
 
 -- @generated π
 abbrev pub π {𝓤} : (ua : Univalence {𝓤}) → (p : Ω {𝓤}) → (A' : ◌holds {𝓤} p → ◌̇ {𝓤}) → (h : ◌holds {𝓤} p) → ◌≃◌ {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A') (A' h)
-π ua p A' = Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A'
+π ua p A' h = Π-𝕡𝕣𝕠𝕛 {𝓤} ua p A' h
 
 -- @generated ∞-magma-structure
 abbrev pub ∞-magma-structure {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -526,7 +526,7 @@ abbrev pub ∞-magma-structure {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
 
 -- @generated S₁
 abbrev pub S₁ {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-S₁ = ∞-magma-structure
+S₁ x = ∞-magma-structure {𝓤₁} x
 
 -- @generated II₁
 abbrev pub II₁ {𝓤} : (ua : Univalence {𝓤}) → (p : Ω {𝓤}) → (A' : ◌holds {𝓤} p → ◌̇ {𝓤}) → (g : (h : ◌holds {𝓤} p) → S₁ {𝓤, 𝓤} (A' h)) → ◌＝◌ {𝓤} {X = (x : ◌holds {𝓤} p) → A' x → A' x → A' x} (λ x x' x''. g x (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A' x} {Y = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Z = λ v. A' x} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' x} (π {𝓤} ua p A' x)) (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' x} (π {𝓤} ua p A' x)) x') (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A' x} {Y = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Z = λ v. A' x} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' x} (π {𝓤} ua p A' x)) (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A'} {Y = A' x} (π {𝓤} ua p A' x)) x'')) (λ x x' x''. g x (id {𝓤} {X = A' x} x') (id {𝓤} {X = A' x} x''))
@@ -650,11 +650,11 @@ ainjectivity-of-∞-Magma∙ ua X Y = ainjectivity-of-type-of-structures {𝓤, 
 
 -- @generated decomposition
 abbrev pub decomposition {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-decomposition = Taboos⋅Decomposability.decomposition
+decomposition x = Taboos⋅Decomposability.decomposition {𝓤} x
 
 -- @generated decomposition-of-∞-Magma-gives-WEM
 abbrev pub decomposition-of-∞-Magma-gives-WEM {𝓤} : (ua : Univalence {𝓤}) → (x : decomposition {𝓤 + 1} (∞-Magma {𝓤})) → typal-WEM {𝓤}
-decomposition-of-∞-Magma-gives-WEM ua = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} (fe {𝓤, 0} ua ua) (fe {𝓤, 𝓤} ua ua) (univalence-gives-propext {𝓤} ua) (∞-Magma {𝓤}) (ainjectivity-of-∞-Magma {𝓤} ua)
+decomposition-of-∞-Magma-gives-WEM ua x = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} (fe {𝓤, 0} ua ua) (fe {𝓤, 𝓤} ua ua) (univalence-gives-propext {𝓤} ua) (∞-Magma {𝓤}) (ainjectivity-of-∞-Magma {𝓤} ua) x
 
 -- @generated from-afabbly
 abbrev pub from-afabbly {𝓤} : (x : aflabby {𝓤 + 1, 𝓤} (◌̇ {𝓤})) → Flabby {𝓤}

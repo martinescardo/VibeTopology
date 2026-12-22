@@ -60,7 +60,7 @@ g₂ pt {X = X} x y z r = h {𝓤} pt {X = X} x y z (r).pr₁ (r).pr₂ (discret
 
 -- @generated is-cotransitive
 abbrev pub is-cotransitive {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-is-cotransitive pt = Apartness.is-cotransitive {𝓤, 𝓥} pt
+is-cotransitive pt {X = X} x = Apartness.is-cotransitive {𝓤, 𝓥} pt {X = X} x
 
 -- @generated d
 abbrev pub d {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → is-cotransitive {𝓤, 𝓤} pt₀ {X = X} (◌♯₂◌ {𝓤} pt₀ {X = X})
@@ -88,7 +88,7 @@ a pt X x y = (pt).∥∥-is-prop (MLTT⋅Sigma-Type.Σ {𝓤, 0} {X = X → 𝟚
 
 -- @generated is-apartness
 abbrev pub is-apartness {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-is-apartness pt = Apartness.is-apartness {𝓤, 𝓥} pt
+is-apartness pt {X = X} x = Apartness.is-apartness {𝓤, 𝓥} pt {X = X} x
 
 -- @generated ♯₂-is-apartness
 abbrev pub ♯₂-is-apartness {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → is-apartness {𝓤, 𝓤} pt₀ {X = X} (◌♯₂◌ {𝓤} pt₀ {X = X})
@@ -108,5 +108,5 @@ tight-apartness-contained-in-♯₂-gives-total-separatedness pt₀ pt₁ pt₂ 
 
 -- @generated ♯₂-is-tight
 abbrev pub ♯₂-is-tight {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (x : is-totally-separated {𝓤} X) → is-totally-separated₃ {𝓤} pt X
-♯₂-is-tight pt = totally-separated-gives-totally-separated₃ {𝓤} pt
+♯₂-is-tight pt X x = totally-separated-gives-totally-separated₃ {𝓤} pt X x
 

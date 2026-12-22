@@ -39,7 +39,7 @@ a ua₀ ua₁ α 𝕗 = ≃ₒ-sym {𝓤, 𝓤 + 1} α (Ordinals⋅OrdinalOfOrdi
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated c
 abbrev pub c {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (𝕗 : ◌≃ₒ◌ {𝓤, 𝓤 + 1} α (OO {𝓤} ua₀ ua₁)) → ◌≃ₒ◌ {𝓤 + 1, 𝓤 + 1} (OO {𝓤} ua₀ ua₁) (◌↓◌ {𝓤 + 1} (OO {𝓤} ua₀ ua₁) α)
@@ -55,7 +55,7 @@ d ua₀ ua₁ ua₂ α 𝕗 = eqtoidₒ {𝓤 + 1} ua₁ (fe' {𝓤 + 1, 𝓤 + 
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated e
 abbrev pub e {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (α : Ordinal {𝓤}) → (𝕗 : ◌≃ₒ◌ {𝓤, 𝓤 + 1} α (OO {𝓤} ua₀ ua₁)) → ◌⊲◌ {𝓤 + 1} (OO {𝓤} ua₀ ua₁) (OO {𝓤} ua₀ ua₁)

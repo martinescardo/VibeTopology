@@ -26,11 +26,11 @@ from VibeTopology.UF.Univalence use is-univalent, univalence-gives-propext
 
 -- @generated 𝓛
 abbrev pub 𝓛 {𝓣 𝓤} : (ua : is-univalent {𝓣}) → (x : ◌̇ {𝓤}) → ◌̇ {(𝓣 + 1) ⊔ 𝓤}
-𝓛 ua = package.VibeTopology.InjectiveTypes.CharacterizationViaLifting.ainjectivity-of-Lifting.𝓛 {𝓣, _}
+𝓛 ua x = package.VibeTopology.InjectiveTypes.CharacterizationViaLifting.ainjectivity-of-Lifting.𝓛 {𝓣, 𝓤} x
 
 -- @generated η
 abbrev pub η {𝓣 𝓤} : (ua : is-univalent {𝓣}) → {X : ◌̇ {𝓤}} → (x : X) → Lifting⋅Construction.𝓛 {𝓣, 𝓤} X
-η ua = package.VibeTopology.InjectiveTypes.CharacterizationViaLifting.ainjectivity-of-Lifting.η {𝓣, _}
+η ua {X = X} x = package.VibeTopology.InjectiveTypes.CharacterizationViaLifting.ainjectivity-of-Lifting.η {𝓣, 𝓤} {X = X} x
 
 -- @generated η-is-small-map
 abbrev pub η-is-small-map {𝓣 𝓤} : (fe₀ : FunExt {𝓣, 𝓣}) → (ua : is-univalent {𝓣}) → (fe₁ : FunExt {𝓣, 𝓤}) → (fe₂ : FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤}) → (X : ◌̇ {𝓤}) → ◌is◌small-map {𝓤, (𝓣 + 1) ⊔ 𝓤, 𝓣} {X = X} {Y = 𝓛 {𝓣, 𝓤} ua X} (-id {(𝓣 + 1) ⊔ 𝓤} (X → 𝓛 {𝓣, 𝓤} ua X) (η {𝓣, 𝓤} ua {X = X}))
@@ -38,7 +38,7 @@ abbrev pub η-is-small-map {𝓣 𝓤} : (fe₀ : FunExt {𝓣, 𝓣}) → (ua :
 
 -- @generated ainjective-is-retract-of-free-𝓛-algebra'
 abbrev pub ainjective-is-retract-of-free-𝓛-algebra' {𝓣 𝓤 𝓥 𝓦} : (fe₀ : FunExt {𝓣, 𝓣}) → (ua : is-univalent {𝓣}) → (fe₁ : FunExt {𝓣, 𝓤}) → (fe₂ : FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤}) → (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓣 ⊔ 𝓥, 𝓦} D) → retract◌of◌ {𝓤, (𝓣 + 1) ⊔ 𝓤} D (𝓛 {𝓣, 𝓤} ua D)
-ainjective-is-retract-of-free-𝓛-algebra' fe₀ ua fe₁ fe₂ D = embedding-retract' {𝓤, (𝓣 + 1) ⊔ 𝓤, 𝓦, 𝓣, 𝓥} D (Lifting⋅Construction.𝓛 {𝓣, 𝓤} D) (Lifting⋅Construction.η {𝓣, 𝓤} {X = D}) (η-is-embedding' {𝓣, 𝓤} D ua (fe' {𝓣, 𝓤} fe₁)) (η-is-small-map {𝓣, 𝓤} fe₀ ua fe₁ fe₂ D)
+ainjective-is-retract-of-free-𝓛-algebra' fe₀ ua fe₁ fe₂ D x = embedding-retract' {𝓤, (𝓣 + 1) ⊔ 𝓤, 𝓦, 𝓣, 𝓥} D (Lifting⋅Construction.𝓛 {𝓣, 𝓤} D) (Lifting⋅Construction.η {𝓣, 𝓤} {X = D}) (η-is-embedding' {𝓣, 𝓤} D ua (fe' {𝓣, 𝓤} fe₁)) (η-is-small-map {𝓣, 𝓤} fe₀ ua fe₁ fe₂ D) x
 
 -- @generated b
 abbrev pub b {𝓣 𝓤} : (fe₀ : FunExt {𝓣, 𝓣}) → (ua : is-univalent {𝓣}) → (fe₁ : FunExt {𝓣, (𝓣 + 1) ⊔ 𝓤}) → (D : ◌̇ {𝓤}) → (x : Sigma {𝓤 + 1, (𝓣 + 1) ⊔ 𝓤} (◌̇ {𝓤}) (λ X. retract◌of◌ {𝓤, (𝓣 + 1) ⊔ 𝓤} D (𝓛 {𝓣, 𝓤} ua X))) → ainjective-type {𝓤, 𝓣, 𝓣} D
@@ -54,11 +54,11 @@ ainjectives-in-terms-of-free-𝓛-algebras' fe₀ ua fe₁ fe₂ fe₃ D = recor
 
 -- @generated ainjectives-in-terms-of-free-𝓛-algebras⁺
 abbrev pub ainjectives-in-terms-of-free-𝓛-algebras⁺ {𝓣} : (fe₀ : FunExt {𝓣, 𝓣}) → (fe₁ : FunExt {𝓣, 𝓣 + 1}) → (fe₂ : FunExt {𝓣 + 1, 𝓣 + 1}) → (ua : is-univalent {𝓣}) → (D : ◌̇ {𝓣 + 1}) → ◌↔◌ {𝓣 + 1, 𝓣 + 2} (ainjective-type {𝓣 + 1, 𝓣, 𝓣} D) (Sigma {𝓣 + 2, 𝓣 + 1} (◌̇ {𝓣 + 1}) (λ X. retract◌of◌ {𝓣 + 1, 𝓣 + 1} D (𝓛 {𝓣, 𝓣 + 1} ua X)))
-ainjectives-in-terms-of-free-𝓛-algebras⁺ fe₀ fe₁ fe₂ ua = ainjectives-in-terms-of-free-𝓛-algebras' {𝓣, 𝓣 + 1} fe₀ ua fe₁ fe₁ fe₂
+ainjectives-in-terms-of-free-𝓛-algebras⁺ fe₀ fe₁ fe₂ ua D = ainjectives-in-terms-of-free-𝓛-algebras' {𝓣, 𝓣 + 1} fe₀ ua fe₁ fe₁ fe₂ D
 
 -- @generated 𝓛-alg
 abbrev pub 𝓛-alg {𝓣 𝓤} : (ua : is-univalent {𝓣}) → (x : ◌̇ {𝓤}) → ◌̇ {(𝓣 + 1) ⊔ 𝓤}
-𝓛-alg ua = package.VibeTopology.InjectiveTypes.CharacterizationViaLifting.ainjectivity-of-Lifting.𝓛-alg {𝓣, _}
+𝓛-alg ua x = package.VibeTopology.InjectiveTypes.CharacterizationViaLifting.ainjectivity-of-Lifting.𝓛-alg {𝓣, 𝓤} x
 
 -- @generated b₁
 abbrev pub b₁ {𝓣 𝓤} : (fe₀ : FunExt {𝓣, 𝓣}) → (ua : is-univalent {𝓣}) → (fe₁ : FunExt {𝓣, (𝓣 + 1) ⊔ 𝓤}) → (D : ◌̇ {𝓤}) → (x : Sigma {(𝓣 + 2) ⊔ (𝓤 + 1), (𝓣 + 1) ⊔ 𝓤} (◌̇ {(𝓣 + 1) ⊔ 𝓤}) (λ A. ◌×'◌ {(𝓣 + 1) ⊔ 𝓤, (𝓣 + 1) ⊔ 𝓤} (𝓛-alg {𝓣, (𝓣 + 1) ⊔ 𝓤} ua A) (retract◌of◌ {𝓤, (𝓣 + 1) ⊔ 𝓤} D A))) → ainjective-type {𝓤, 𝓣, 𝓣} D
@@ -74,5 +74,5 @@ ainjectives-in-terms-of-𝓛-algebras fe₀ ua fe₁ fe₂ fe₃ D = record { pr
 
 -- @generated ainjectives-in-terms-of-𝓛-algebras⁺
 abbrev pub ainjectives-in-terms-of-𝓛-algebras⁺ {𝓣} : (fe₀ : FunExt {𝓣, 𝓣}) → (fe₁ : FunExt {𝓣, 𝓣 + 1}) → (fe₂ : FunExt {𝓣 + 1, 𝓣 + 1}) → (ua : is-univalent {𝓣}) → (D : ◌̇ {𝓣 + 1}) → ◌↔◌ {𝓣 + 1, 𝓣 + 2} (ainjective-type {𝓣 + 1, 𝓣, 𝓣} D) (Sigma {𝓣 + 2, 𝓣 + 1} (◌̇ {𝓣 + 1}) (λ A. ◌×'◌ {𝓣 + 1, 𝓣 + 1} (𝓛-alg {𝓣, 𝓣 + 1} ua A) (retract◌of◌ {𝓣 + 1, 𝓣 + 1} D A)))
-ainjectives-in-terms-of-𝓛-algebras⁺ fe₀ fe₁ fe₂ ua = ainjectives-in-terms-of-𝓛-algebras {𝓣, 𝓣 + 1} fe₀ ua fe₁ fe₁ fe₂
+ainjectives-in-terms-of-𝓛-algebras⁺ fe₀ fe₁ fe₂ ua D = ainjectives-in-terms-of-𝓛-algebras {𝓣, 𝓣 + 1} fe₀ ua fe₁ fe₁ fe₂ D
 

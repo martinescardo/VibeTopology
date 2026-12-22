@@ -3,7 +3,7 @@
 How long the translation of TypeTopology into AnTT took, the main
 difficulties met, and the decisions taken along the way, with who took
 each. Martin Escardo directed the work and Claude carried it out. The
-full account is `how-it-was-done.md`.
+full account is [`how-it-was-done.md`](how-it-was-done.md).
 
 ## How long it took
 
@@ -23,7 +23,9 @@ hours, most of them Agda's type checking of TypeTopology.
 hours. `source/Various` took a little over 2 hours, its installation
 included, `source/UF` a little over 1½ hours, likewise, and
 `source/InjectiveTypes` with the ten directories that it rests on about
-2 hours.
+2 hours. `source/DomainTheory` and `source/Locales` took about 3 hours,
+2¼ on the evening of 21 December and ¾ on the morning of 22 December,
+and their regeneration 1½ hours more.
 
 ## Difficulties
 
@@ -57,13 +59,19 @@ included, `source/UF` a little over 1½ hours, likewise, and
 9. **The proved kernel.** AnTT's second kernel, whose soundness is
    proved in Lean, rechecks through AnTT's cache, which does not work on
    macOS. The library has so far been checked by the main kernel only.
+10. **Generalized levels.** `Locales.Frame` declares its levels as
+    variables that Agda generalizes, and Agda elaborates them into
+    records of levels, which AnTT does not have. The modules of
+    `source/Locales` that use frames all rest on this.
 
 ## Decisions taken by Martin
 
 1. **What to translate, and in what order:** the safe part of
    TypeTopology, starting with MLTT, then `source/TypeTopology`, then
    `source/Ordinals` and `source/Groups`, with `source/TypeTopology` to
-   be completed before Ordinals.
+   be completed before Ordinals, then `source/Factorial`, `source/Fin`,
+   `source/Various`, `source/UF`, `source/InjectiveTypes`, and
+   `source/DomainTheory` with `source/Locales`.
 2. **The universe `𝓤ω`.** Of the three options Claude put forward, a
    hypothesis becomes one argument for each level instance at which a
    definition uses it. This keeps TypeTopology's discipline that every
@@ -138,3 +146,13 @@ included, `source/UF` a little over 1½ hours, likewise, and
 12. **Regeneration in parallel.** Agda type-checks TypeTopology once,
     and several copies of the result are translated at the same time,
     the modules with the most imports first.
+13. **A repair that keeps to the setting without K.** In
+    `Locales.SIP.DistributiveLatticeSIP` Agda matches against `refl` a
+    path whose two ends it had already identified, which AnTT would
+    accept only with axiom K. The repair gives the two helpers that do
+    this as constant functions, which compute to `refl` at `refl` as the
+    rest of the proof needs, and the statement stays the same.
+14. **A bound on unfolding.** The translator reads the type of a
+    function by unfolding definitions, and after one change to this
+    made a test run loop, each reading of a type unfolds at most 200
+    times.

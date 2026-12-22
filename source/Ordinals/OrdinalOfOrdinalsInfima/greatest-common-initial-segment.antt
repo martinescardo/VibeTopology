@@ -58,7 +58,7 @@ being-common-lower-segment-is-prop ua pt {I = I} δ F i₀ x = Π-is-prop {𝓤,
 
 -- @generated inf-Ord
 abbrev pub inf-Ord {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (δ : (pt₀).∥◌∥ I) → (F : I → Ordinal {𝓤}) → (i₀ : I) → (x : (pt₀).∥◌∥ I) → Ordinal {𝓤}
-inf-Ord ua₀ ua₁ pt₀ pt₁ {I = I} δ F i₀ = inf-construction.inf-Ord {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} F
+inf-Ord ua₀ ua₁ pt₀ pt₁ {I = I} δ F i₀ x = inf-construction.inf-Ord {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} F x
 
 -- @generated from-gcis
 abbrev pub from-gcis {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (δ : (pt₀).∥◌∥ I) → (F : I → Ordinal {𝓤}) → (i₀ : I) → (x : GCIS {𝓤} pt₀ {I = I} δ F i₀) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (inf-Ord {𝓤} ua₀ ua₁ pt₀ pt₁ {I = I} δ F i₀ δ)

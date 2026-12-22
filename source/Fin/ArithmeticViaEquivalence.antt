@@ -40,7 +40,7 @@ abbrev pub δ₁ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤 𝓤₁} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-∥◌∥ X pt = (pt).∥◌∥
+∥◌∥ X pt x = (pt).∥◌∥ x
 
 -- @generated γ₁
 abbrev pub γ₁ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓥, 𝓤 ⊔ 𝓥} pt₂) → (Y : ◌̇ {𝓥}) → (m : ℕ) → (α : finiteness.◌has-cardinality◌ {𝓤} pt₀ X m) → (n : ℕ) → (β : finiteness.◌has-cardinality◌ {𝓥} pt₂ Y n) → ∥◌∥ {𝓤, 𝓤 ⊔ 𝓥} X pt₁ (◌≃◌ {𝓤 ⊔ 𝓥, 0} (◌+◌ {𝓤, 𝓥} X Y) (Fin (◌+'◌ m n)))
@@ -48,7 +48,7 @@ abbrev pub γ₁ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤
 
 -- @generated is-finite
 abbrev pub is-finite {𝓤 𝓤₁} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-is-finite X pt = finiteness.is-finite {𝓤₁} pt
+is-finite X pt x = finiteness.is-finite {𝓤₁} pt x
 
 -- @generated +finite
 abbrev pub +finite {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓥, 𝓤 ⊔ 𝓥} pt₂) → (Y : ◌̇ {𝓥}) → (x : is-finite {𝓤, 𝓤} X pt₀ X) → (x' : is-finite {𝓤, 𝓥} X pt₂ Y) → is-finite {𝓤, 𝓤 ⊔ 𝓥} X pt₁ (◌+◌ {𝓤, 𝓥} X Y)
@@ -60,7 +60,7 @@ abbrev pub +step : (m : ℕ) → (n : ℕ) → ◌＝◌ {0} {X = ℕ} (◌+'◌
 
 -- @generated ◌!
 abbrev pub ◌! {𝓤} : (fe : FunExt {0, 0}) → (X : ◌̇ {𝓤}) → (x : ℕ) → ℕ
-◌! fe X = exponentiation-and-factorial.◌! fe
+◌! fe X x = exponentiation-and-factorial.◌! fe x
 
 -- @generated δ
 abbrev pub δ {𝓤} : (fe₀ : FunExt {0, 0}) → (pt : propositional-truncations-exist₁ {𝓤}) → (fe₁ : FunExt {0, 𝓤}) → (fe₂ : FunExt {𝓤, 0}) → (fe₃ : FunExt {𝓤, 𝓤}) → (X : ◌̇ {𝓤}) → (n : ℕ) → (α : finiteness.◌has-cardinality◌ {𝓤} pt X n) → (x : ◌≃◌ {𝓤, 0} X (Fin n)) → ◌≃◌ {𝓤, 0} (Aut {𝓤} X) (Fin (◌! {𝓤} fe₀ X n))
@@ -190,7 +190,7 @@ abbrev pub Σ-construction : (n : ℕ) → (a : Fin n → ℕ) → Sigma {0, 0} 
 
 -- @generated ◌^◌
 abbrev pub ◌^◌ {𝓤} : (fe : FunExt {0, 0}) → (X : ◌̇ {𝓤}) → (x : ℕ) → (x' : ℕ) → ℕ
-◌^◌ fe X = exponentiation-and-factorial.◌^◌ fe
+◌^◌ fe X x x' = exponentiation-and-factorial.◌^◌ fe x x'
 
 -- @generated δ₃
 abbrev pub δ₃ {𝓤 𝓥} : (fe₀ : FunExt {0, 0}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → (Y : ◌̇ {𝓥}) → (m : ℕ) → (α : finiteness.◌has-cardinality◌ {𝓤} pt₀ X m) → (n : ℕ) → (β : finiteness.◌has-cardinality◌ {𝓥} pt₁ Y n) → (x : ◌≃◌ {𝓤, 0} X (Fin m)) → (x' : ◌≃◌ {𝓥, 0} Y (Fin n)) → ◌≃◌ {𝓤 ⊔ 𝓥, 0} (X → Y) (Fin (◌^◌ {𝓤} fe₀ X n m))

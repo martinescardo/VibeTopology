@@ -75,7 +75,7 @@ i pt₀ pt₁ {X = X} {Y = Y} Y_is_set f f_is_wconstant = wconstant-maps-to-sets
 
 -- @generated f''
 abbrev pub f'' {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓥} pt₁) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (Y_is_set : is-set {𝓥} Y) → (f : X → Y) → (f_is_wconstant : wconstant {𝓤, 𝓥} {X = X} {Y = Y} f) → (x : (pt₀).∥◌∥ X) → image {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f
-f'' pt₀ pt₁ pt₂ pt₃ {X = X} {Y = Y} Y_is_set f f_is_wconstant = (pt₂).∥∥-rec X (image {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f) (i {𝓤, 𝓥} pt₁ pt₃ {X = X} {Y = Y} Y_is_set f f_is_wconstant) (corestriction {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f)
+f'' pt₀ pt₁ pt₂ pt₃ {X = X} {Y = Y} Y_is_set f f_is_wconstant x = (pt₂).∥∥-rec X (image {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f) (i {𝓤, 𝓥} pt₁ pt₃ {X = X} {Y = Y} Y_is_set f f_is_wconstant) (corestriction {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f) x
 
 -- @generated restriction
 abbrev pub restriction {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : image {𝓤, 𝓥} pt {X = X} {Y = Y} f) → Y
@@ -107,7 +107,7 @@ abbrev pub γ₂₁ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist�
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated γ₁₁
 abbrev pub γ₁₁ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} pt₀) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g' : Y → Z) → (σ' : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → (τ : is-surjection {𝓥, 𝓦} pt₂ {X = Y} {Y = Z} g') → (z : Z) → (x : Sigma {𝓥, 𝓦} Y (λ y. ◌＝◌ {𝓦} {X = Z} (g' y) z)) → Exists {𝓤, 𝓦} pt₁ X (λ x'. ◌＝◌ {𝓦} {X = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x''. Z} g' f x') z)
@@ -171,7 +171,7 @@ h₃ pt {X = X} {Y = Y} f e x = let r' = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = 
 
 -- @generated f'₁
 abbrev pub f'₁ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (x : domain {𝓤, 𝓥} X (λ x. Y) f) → image {𝓤, 𝓥} pt {X = X} {Y = Y} f
-f'₁ pt {X = X} {Y = Y} f e = corestriction {𝓤, 𝓥} pt {X = X} {Y = Y} f
+f'₁ pt {X = X} {Y = Y} f e x = corestriction {𝓤, 𝓥} pt {X = X} {Y = Y} f x
 
 -- @generated σ₁
 abbrev pub σ₁ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (y : Y) → (p : ◌∈image◌ {𝓤, 𝓥} pt {X = X} {Y = Y} y f) → (x : domain {𝓤, 𝓥} X (λ x. Y) f) → (x' : ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (λ y'. ◌∈image◌ {𝓤, 𝓥} pt {X = X} {Y = Y} y' f)} (f'₁ {𝓤, 𝓥} pt {X = X} {Y = Y} f e x) record { pr₁ = y ; pr₂ = p }) → ◌＝◌ {𝓥} {X = Y} (f x) y

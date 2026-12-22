@@ -20,11 +20,11 @@ abbrev pub γ : (f'' : ℕ → ℕ) → (x : basic-arithmetic-and-order.root f''
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = basic-truncation-development.∥◌∥ {𝓤} pt
+∥◌∥ pt x = basic-truncation-development.∥◌∥ {𝓤} pt x
 
 -- @generated g
 abbrev pub g : (pt₀ : subsingleton-truncations-exist₁ {0}) → (pt₁ : subsingleton-truncations-exist₂ {0, 0} pt₀) → (f'' : ℕ → ℕ) → (x : ∥◌∥ {0} pt₀ (basic-arithmetic-and-order.root f'')) → fix {0} {X = basic-arithmetic-and-order.root f''} (find-hidden-root.μρ f'')
-g pt₀ pt₁ f'' = (pt₁).∥∥-recursion (basic-arithmetic-and-order.root f'') (fix {0} {X = basic-arithmetic-and-order.root f''} (find-hidden-root.μρ f'')) (fix-is-subsingleton {0} {X = basic-arithmetic-and-order.root f''} (find-hidden-root.μρ f'') (find-hidden-root.μρ-wconstant f'')) (γ f'')
+g pt₀ pt₁ f'' x = (pt₁).∥∥-recursion (basic-arithmetic-and-order.root f'') (fix {0} {X = basic-arithmetic-and-order.root f''} (find-hidden-root.μρ f'')) (fix-is-subsingleton {0} {X = basic-arithmetic-and-order.root f''} (find-hidden-root.μρ f'') (find-hidden-root.μρ-wconstant f'')) (γ f'') x
 
 -- @generated k
 abbrev pub k : (pt₀ : subsingleton-truncations-exist₁ {0}) → (pt₁ : subsingleton-truncations-exist₂ {0, 0} pt₀) → (f'' : ℕ → ℕ) → (x : ∥◌∥ {0} pt₀ (basic-arithmetic-and-order.root f'')) → basic-arithmetic-and-order.root f''
@@ -32,15 +32,15 @@ k pt₀ pt₁ f'' = λ x. pr₁ (g pt₀ pt₁ f'' x)
 
 -- @generated -∃
 abbrev pub -∃ {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
--∃ pt = basic-truncation-development.-∃ {𝓤, 𝓥} pt
+-∃ pt X Y = basic-truncation-development.-∃ {𝓤, 𝓥} pt X Y
 
 -- @generated find-∥∥-existing-root
 abbrev pub find-∥∥-existing-root : (pt₀ : subsingleton-truncations-exist₁ {0}) → (pt₁ : subsingleton-truncations-exist₂ {0, 0} pt₀) → (f'' : ℕ → ℕ) → (x : -∃ {0, 0} pt₀ ℕ (λ n. ◌＝◌ {0} {X = ℕ} (f'' n) zero)) → -Σ {0, 0} ℕ (λ n. ◌＝◌ {0} {X = ℕ} (f'' n) zero)
-find-∥∥-existing-root pt₀ pt₁ f'' = k pt₀ pt₁ f''
+find-∥∥-existing-root pt₀ pt₁ f'' x = k pt₀ pt₁ f'' x
 
 -- @generated γ₁
 abbrev pub γ₁ {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (f'' : X → X) → (κ' : wconstant {𝓤, 𝓤} {X = X} {Y = X} f'') → (x : ∥◌∥ {𝓤} pt₀ X) → fix {𝓤} {X = X} f''
-γ₁ pt₀ pt₁ {X = X} f'' κ' = (pt₁).∥∥-recursion X (fix {𝓤} {X = X} f'') (fix-is-subsingleton {𝓤} {X = X} f'' κ') (to-fix {𝓤} {X = X} f'' κ')
+γ₁ pt₀ pt₁ {X = X} f'' κ' x = (pt₁).∥∥-recursion X (fix {𝓤} {X = X} f'') (fix-is-subsingleton {𝓤} {X = X} f'' κ') (to-fix {𝓤} {X = X} f'' κ') x
 
 -- @generated wconstant-endomap-gives-∥∥-choice-function
 abbrev pub wconstant-endomap-gives-∥∥-choice-function {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (x : wconstant-endomap {𝓤} X) → (x' : ∥◌∥ {𝓤} pt₀ X) → X
@@ -76,7 +76,7 @@ i pt₀ pt₁ X Y s f'' κ' r r' = to-subtype-＝ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} 
 
 -- @generated g₁
 abbrev pub g₁ {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : subsingleton-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓥} pt₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (s : is-set {𝓥} Y) → (f'' : X → Y) → (κ' : wconstant {𝓤, 𝓥} {X = X} {Y = Y} f'') → (x : ∥◌∥ {𝓤} pt₀ X) → P {𝓤, 𝓥} pt₁ X Y s f'' κ'
-g₁ pt₀ pt₁ pt₂ pt₃ X Y s f'' κ' = (pt₂).∥∥-recursion X (P {𝓤, 𝓥} pt₁ X Y s f'' κ') (i {𝓤, 𝓥} pt₁ pt₃ X Y s f'' κ') (basic-truncation-development.corestriction {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f'')
+g₁ pt₀ pt₁ pt₂ pt₃ X Y s f'' κ' x = (pt₂).∥∥-recursion X (P {𝓤, 𝓥} pt₁ X Y s f'' κ') (i {𝓤, 𝓥} pt₁ pt₃ X Y s f'' κ') (basic-truncation-development.corestriction {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f'') x
 
 -- @generated f'
 abbrev pub f' {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : subsingleton-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓥} pt₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (s : is-set {𝓥} Y) → (f'' : X → Y) → (κ' : wconstant {𝓤, 𝓥} {X = X} {Y = Y} f'') → (x : ∥◌∥ {𝓤} pt₀ X) → Y
@@ -84,7 +84,7 @@ f' pt₀ pt₁ pt₂ pt₃ X Y s f'' κ' = λ x. basic-truncation-development.re
 
 -- @generated ∥∥-recursion-set
 abbrev pub ∥∥-recursion-set {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : subsingleton-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓥} pt₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-set {𝓥} Y) → (f'' : X → Y) → (x' : wconstant {𝓤, 𝓥} {X = X} {Y = Y} f'') → (x'' : ∥◌∥ {𝓤} pt₀ X) → Y
-∥∥-recursion-set pt₀ pt₁ pt₂ pt₃ X Y s f'' κ' = f' {𝓤, 𝓥} pt₀ pt₁ pt₂ pt₃ X Y s f'' κ'
+∥∥-recursion-set pt₀ pt₁ pt₂ pt₃ X Y s f'' κ' x = f' {𝓤, 𝓥} pt₀ pt₁ pt₂ pt₃ X Y s f'' κ' x
 
 -- @generated find-∥∥-existing-root-example-f
 abbrev pub find-∥∥-existing-root-example-f : (x : ℕ) → ℕ
@@ -100,7 +100,7 @@ find-∥∥-existing-root-example-f (succ (succ (succ (succ (succ (succ (succ (s
 
 -- @generated ∥∥-recursion
 abbrev pub ∥∥-recursion {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓥}} → (x : is-subsingleton {𝓥} P) → (x' : X → P) → (x'' : (pt₀).∥◌∥ X) → P
-∥∥-recursion pt₀ pt₁ = basic-truncation-development.∥∥-recursion {𝓤, 𝓥} pt₀ pt₁
+∥∥-recursion pt₀ pt₁ {X = X} {P = P'} x x' x'' = basic-truncation-development.∥∥-recursion {𝓤, 𝓥} pt₀ pt₁ {X = X} {P = P'} x x' x''
 
 -- @generated find-∥∥-existing-root-example-NB
 abbrev pub find-∥∥-existing-root-example-NB : (pt₀ : subsingleton-truncations-exist₁ {0}) → (pt₁ : subsingleton-truncations-exist₂ {0, 0} pt₀) → ◌＝◌ {0} {X = -∃ {0, 0} pt₀ ℕ (λ n. ◌＝◌ {0} {X = ℕ} (find-∥∥-existing-root-example-f n) zero) → -Σ {0, 0} ℕ (λ n. ◌＝◌ {0} {X = ℕ} (find-∥∥-existing-root-example-f n) zero)} (find-∥∥-existing-root pt₀ pt₁ find-∥∥-existing-root-example-f) (◌∘◌ {0, 0, 0} {X = (pt₀).∥◌∥ (basic-arithmetic-and-order.root find-∥∥-existing-root-example-f)} {Y = fix {0} {X = basic-arithmetic-and-order.root find-∥∥-existing-root-example-f} (find-hidden-root.μρ find-∥∥-existing-root-example-f)} {Z = λ x. basic-arithmetic-and-order.root find-∥∥-existing-root-example-f} (from-fix {0} {X = basic-arithmetic-and-order.root find-∥∥-existing-root-example-f} (find-hidden-root.μρ find-∥∥-existing-root-example-f)) (∥∥-recursion {0, 0} pt₀ pt₁ {X = basic-arithmetic-and-order.root find-∥∥-existing-root-example-f} {P = fix {0} {X = basic-arithmetic-and-order.root find-∥∥-existing-root-example-f} (find-hidden-root.μρ find-∥∥-existing-root-example-f)} (fix-is-subsingleton {0} {X = basic-arithmetic-and-order.root find-∥∥-existing-root-example-f} (find-hidden-root.μρ find-∥∥-existing-root-example-f) (find-hidden-root.μρ-wconstant find-∥∥-existing-root-example-f)) (to-fix {0} {X = basic-arithmetic-and-order.root find-∥∥-existing-root-example-f} (find-hidden-root.μρ find-∥∥-existing-root-example-f) (find-hidden-root.μρ-wconstant find-∥∥-existing-root-example-f))))

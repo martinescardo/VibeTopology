@@ -35,11 +35,11 @@ from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositi
 
 -- @generated is-pre-stone-type
 abbrev pub is-pre-stone-type {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-pre-stone-type = TypeTopology⋅StoneTypes.is-pre-stone-type
+is-pre-stone-type x = TypeTopology⋅StoneTypes.is-pre-stone-type {𝓤} x
 
 -- @generated Y
 abbrev pub Y {𝓤} : (X : ℕ → ◌̇ {𝓤}) → (κ : (n : ℕ) → is-compact∙ {𝓤} (X n)) → (ζ : (n : ℕ) → is-pre-stone-type {𝓤} (X n)) → (x : ℕ∞) → ◌̇ {𝓤}
-Y X κ ζ = ◌/◌ {0, 0, 𝓤} {X = ℕ} {Y = ℕ∞} X (Canonical-Map-ℕ-ℕ∞).ι
+Y X κ ζ x = ◌/◌ {0, 0, 𝓤} {X = ℕ} {Y = ℕ∞} X (Canonical-Map-ℕ-ℕ∞).ι x
 
 -- @generated component
 abbrev pub component {𝓤} : (X : ℕ → ◌̇ {𝓤}) → (κ : (n : ℕ) → is-compact∙ {𝓤} (X n)) → (ζ : (n : ℕ) → is-pre-stone-type {𝓤} (X n)) → (v : ℕ∞) → (y : Y {𝓤} X κ ζ v) → (k : ℕ) → (x : is-decidable {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι k) v)) → X k
@@ -65,7 +65,7 @@ transfer-at-u fe₀ fe₁ X κ ζ u y = dfunext {0, 𝓤} fe₁ (fiber {0, 0} {X
 
 -- @generated ◌ϵ◌
 abbrev pub ◌ϵ◌ {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (x' : TypeTopology⋅StoneTypes.Clopen {𝓤} X) → 𝟚
-◌ϵ◌ = TypeTopology⋅StoneTypes.◌ϵ◌
+◌ϵ◌ {X = X} x x' = TypeTopology⋅StoneTypes.◌ϵ◌ {𝓤} {X = X} x x'
 
 -- @generated Σ¹
 abbrev pub Σ¹ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -73,7 +73,7 @@ abbrev pub Σ¹ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
 
 -- @generated Clopen
 abbrev pub Clopen {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Clopen = TypeTopology⋅StoneTypes.Clopen
+Clopen x = TypeTopology⋅StoneTypes.Clopen {𝓤} x
 
 -- @generated B
 abbrev pub B {𝓤} : (fe : Fun-Ext {0, 0}) → (X : ℕ → ◌̇ {𝓤}) → (κ : (n : ℕ) → is-compact∙ {𝓤} (X n)) → (ζ : (n : ℕ) → is-pre-stone-type {𝓤} (X n)) → (u : ℕ∞) → (A : Y {𝓤} X κ ζ u → 𝟚) → Clopen {𝓤} (Σ¹ {𝓤} X)
@@ -93,7 +93,7 @@ extension-has-extendable-clopens fe₀ fe₁ X κ ζ u A = record { pr₁ = B {�
 
 -- @generated is-stone-type
 abbrev pub is-stone-type {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-stone-type = TypeTopology⋅StoneTypes.is-stone-type
+is-stone-type x = TypeTopology⋅StoneTypes.is-stone-type {𝓤} x
 
 -- @generated extension-is-stone-type
 abbrev pub extension-is-stone-type {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 𝓤}) → (fe₂ : Fun-Ext {𝓤, 0}) → (fe₃ : Fun-Ext {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ℕ → ◌̇ {𝓤}) → (κ : (n : ℕ) → is-compact∙ {𝓤} (X n)) → (ζ : (n : ℕ) → is-pre-stone-type {𝓤} (X n)) → (u : ℕ∞) → is-stone-type {𝓤} (Y {𝓤} X κ ζ u)
@@ -118,7 +118,7 @@ abbrev pub Σ-over-two-is-stone-type {𝓤 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤, 
 
 -- @generated Κ
 abbrev pub Κ : (fe : Fun-Ext {0, 0}) → (x : Ordinals⋅BrouwerCodes.B) → Ordᵀ
-Κ fe = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ fe
+Κ fe x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ fe x
 
 -- @generated Κ-is-stone-type
 abbrev pub Κ-is-stone-type : (fe : Fun-Ext {0, 0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ¬◌ {0} WLPO) → (b : Ordinals⋅BrouwerCodes.B) → is-stone-type {0} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ fe b))

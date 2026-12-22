@@ -9,7 +9,7 @@ from VibeTopology.UF.Subsingletons use is-prop
 
 -- @generated ∥∥-to-∥∥⌜◌⌝
 abbrev pub ∥∥-to-∥∥⌜◌⌝ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (c : collapsible {𝓤} X) → (x : (pt₀).∥◌∥ X) → ∥◌∥⌜◌⌝ {𝓤} X c
-∥∥-to-∥∥⌜◌⌝ pt₀ pt₁ X c = (pt₁).∥∥-rec X (∥◌∥⌜◌⌝ {𝓤} X c) (∥∥⌜◌⌝-is-prop {𝓤} X c) (λ section. ∣◌∣⌜◌⌝ {𝓤} {X = X} section c)
+∥∥-to-∥∥⌜◌⌝ pt₀ pt₁ X c x = (pt₁).∥∥-rec X (∥◌∥⌜◌⌝ {𝓤} X c) (∥∥⌜◌⌝-is-prop {𝓤} X c) (λ section. ∣◌∣⌜◌⌝ {𝓤} {X = X} section c) x
 
 -- @generated collapsible-types-have-split-support
 abbrev pub collapsible-types-have-split-support {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (c : collapsible {𝓤} X) → (x : (pt₀).∥◌∥ X) → X
@@ -21,11 +21,11 @@ abbrev pub ∣◌∣ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) �
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated ∥∥-is-prop
 abbrev pub ∥∥-is-prop {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} ((pt).∥◌∥ X)
-∥∥-is-prop pt = (pt).∥∥-is-prop
+∥∥-is-prop pt X = (pt).∥∥-is-prop X
 
 -- @generated ∥∥-rec
 abbrev pub ∥∥-rec {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓥}} → (x : is-prop {𝓥} P) → (x' : X → P) → (x'' : (pt₀).∥◌∥ X) → P

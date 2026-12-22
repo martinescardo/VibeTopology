@@ -24,109 +24,109 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated brouwer-code
 abbrev pub brouwer-code : (x : ℕ∞) → B
-brouwer-code = Ordinals⋅FailureOfTrichotomy.brouwer-code
+brouwer-code x = Ordinals⋅FailureOfTrichotomy.brouwer-code x
 
 -- @generated comparison₀₃-gives-LPO
 abbrev pub comparison₀₃-gives-LPO : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → ◌⊴◌ {0, 0} (⟦◌⟧₀ ua₀ ua₁ pt₁ pt₃ pt₄ sr b) (-'◌-' (canonical-map-Ordinal₃-Ordinal {0}) (⟦◌⟧₃ ua₀ b))) → LPO
-comparison₀₃-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = Ordinals⋅FailureOfTrichotomy.comparison₀₃-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+comparison₀₃-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x = Ordinals⋅FailureOfTrichotomy.comparison₀₃-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x
 
 -- @generated discreteness-lemma
 abbrev pub discreteness-lemma : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (u : ℕ∞) → (x : is-discrete {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (sup {0} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₁ pt₃ pt₄ sr u)))) → is-decidable {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ∞)
-discreteness-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = Ordinals⋅FailureOfTrichotomy.discreteness-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+discreteness-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x = Ordinals⋅FailureOfTrichotomy.discreteness-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x
 
 -- @generated discreteness-of-the-standard-interpretation-gives-WLPO
 abbrev pub discreteness-of-the-standard-interpretation-gives-WLPO : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → is-discrete {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧₀ ua₀ ua₁ pt₁ pt₃ pt₄ sr b))) → WLPO
-discreteness-of-the-standard-interpretation-gives-WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = Ordinals⋅FailureOfTrichotomy.discreteness-of-the-standard-interpretation-gives-WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+discreteness-of-the-standard-interpretation-gives-WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x = Ordinals⋅FailureOfTrichotomy.discreteness-of-the-standard-interpretation-gives-WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x
 
 -- @generated finite-gives-𝟙ₒ⊲supα
 abbrev pub finite-gives-𝟙ₒ⊲supα : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (x : is-finite u) → ◌⊲◌ {0} (𝟙ₒ {0}) (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u))
-finite-gives-𝟙ₒ⊲supα ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.finite-gives-𝟙ₒ⊲supα ua₀ ua₁ pt₀ pt₁ pt₂ sr
+finite-gives-𝟙ₒ⊲supα ua₀ ua₁ pt₀ pt₁ pt₂ sr u x = Ordinals⋅FailureOfTrichotomy.finite-gives-𝟙ₒ⊲supα ua₀ ua₁ pt₀ pt₁ pt₂ sr u x
 
 -- @generated g
 abbrev pub g : (u : ℕ∞) → (x : ℕ) → B
-g = Ordinals⋅FailureOfTrichotomy.g
+g u x = Ordinals⋅FailureOfTrichotomy.g u x
 
 -- @generated h
 abbrev pub h : (u : ℕ∞) → (x : ℕ) → B
-h = Ordinals⋅FailureOfTrichotomy.h
+h u x = Ordinals⋅FailureOfTrichotomy.h u x
 
 -- @generated lower-set-of-y₀-is-𝟙ₒ
 abbrev pub lower-set-of-y₀-is-𝟙ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (◌↓◌ {0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) (Ordinals⋅FailureOfTrichotomy.y₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) (𝟙ₒ {0})
-lower-set-of-y₀-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.lower-set-of-y₀-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+lower-set-of-y₀-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.lower-set-of-y₀-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated lower-set-of-y₁-is-supα
 abbrev pub lower-set-of-y₁-is-supα : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (◌↓◌ {0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) (Ordinals⋅FailureOfTrichotomy.y₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u))
-lower-set-of-y₁-is-supα ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.lower-set-of-y₁-is-supα ua₀ ua₁ pt₀ pt₁ pt₂ sr
+lower-set-of-y₁-is-supα ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.lower-set-of-y₁-is-supα ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated main-lemma
 abbrev pub main-lemma : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (u : ℕ∞) → (x : is-trichotomous {0} (sup {0} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₁ pt₃ pt₄ sr u))) → is-decidable {0} (is-finite u)
-main-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = Ordinals⋅FailureOfTrichotomy.main-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+main-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x = Ordinals⋅FailureOfTrichotomy.main-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x
 
 -- @generated supα⊲supβ
 abbrev pub supα⊲supβ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → ◌⊲◌ {0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u))
-supα⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.supα⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+supα⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.supα⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated supα⊲β₁
 abbrev pub supα⊲β₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → ◌⊲◌ {0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u (succ zero))
-supα⊲β₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.supα⊲β₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+supα⊲β₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.supα⊲β₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated trichotomy-of-the-standard-interpretation-gives-LPO
 abbrev pub trichotomy-of-the-standard-interpretation-gives-LPO : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → is-trichotomous {0} (⟦◌⟧₀ ua₀ ua₁ pt₁ pt₃ pt₄ sr b)) → LPO
-trichotomy-of-the-standard-interpretation-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = Ordinals⋅FailureOfTrichotomy.trichotomy-of-the-standard-interpretation-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+trichotomy-of-the-standard-interpretation-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x = Ordinals⋅FailureOfTrichotomy.trichotomy-of-the-standard-interpretation-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x
 
 -- @generated x₀
 abbrev pub x₀ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (underlying-type-of-ordinal {0}).⟨◌⟩ (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u))
-x₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.x₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+x₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.x₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated y₀
 abbrev pub y₀ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (underlying-type-of-ordinal {0}).⟨◌⟩ (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u))
-y₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.y₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+y₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.y₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated y₀-equal-to-y₁-gives-not-finite
 abbrev pub y₀-equal-to-y₁-gives-not-finite : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (x : ◌＝◌ {0} {X = (suprema.sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u)).pr₁} (Ordinals⋅FailureOfTrichotomy.y₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr u) (Ordinals⋅FailureOfTrichotomy.y₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) → ¬◌ {0} (is-finite u)
-y₀-equal-to-y₁-gives-not-finite ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.y₀-equal-to-y₁-gives-not-finite ua₀ ua₁ pt₀ pt₁ pt₂ sr
+y₀-equal-to-y₁-gives-not-finite ua₀ ua₁ pt₀ pt₁ pt₂ sr u x = Ordinals⋅FailureOfTrichotomy.y₀-equal-to-y₁-gives-not-finite ua₀ ua₁ pt₀ pt₁ pt₂ sr u x
 
 -- @generated y₁
 abbrev pub y₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (underlying-type-of-ordinal {0}).⟨◌⟩ (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u))
-y₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.y₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+y₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.y₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated ¬supα⊲𝟙ₒ
 abbrev pub ¬supα⊲𝟙ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → ¬◌ {1} (◌⊲◌ {0} (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u)) (𝟙ₒ {0}))
-¬supα⊲𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.¬supα⊲𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+¬supα⊲𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.¬supα⊲𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated α
 abbrev pub α : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (x : ℕ) → Ordinal {0}
-α ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr
+α ua₀ ua₁ pt₀ pt₁ pt₂ sr u x = Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u x
 
 -- @generated α-is-𝟙ₒ
 abbrev pub α-is-𝟙ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (i : ℕ) → (x : ◌＝◌ {0} {X = 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι u i) ₁) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u i) (𝟙ₒ {0})
-α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u i x = Ordinals⋅FailureOfTrichotomy.α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u i x
 
 -- @generated α-is-𝟚ₒ
 abbrev pub α-is-𝟚ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (i : ℕ) → (x : ◌＝◌ {0} {X = 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι u i) ₀) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₀ pt₁ pt₂ sr u i) (𝟚ₒ {0})
-α-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.α-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+α-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u i x = Ordinals⋅FailureOfTrichotomy.α-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u i x
 
 -- @generated β
 abbrev pub β : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → (x : ℕ) → Ordinal {0}
-β ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr
+β ua₀ ua₁ pt₀ pt₁ pt₂ sr u x = Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u x
 
 -- @generated β₀-is-𝟚ₒ
 abbrev pub β₀-is-𝟚ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u zero) (𝟚ₒ {0})
-β₀-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.β₀-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+β₀-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.β₀-is-𝟚ₒ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated ∞-gives-sup-α-is-𝟙ₒ
 abbrev pub ∞-gives-sup-α-is-𝟙ₒ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (u : ℕ∞) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ∞) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (sup {0} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₁ pt₃ pt₄ sr u)) (𝟙ₒ {0})
-∞-gives-sup-α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = Ordinals⋅FailureOfTrichotomy.∞-gives-sup-α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+∞-gives-sup-α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x = Ordinals⋅FailureOfTrichotomy.∞-gives-sup-α-is-𝟙ₒ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x
 
 -- @generated 𝟙ₒ⊲supα-gives-finite
 abbrev pub 𝟙ₒ⊲supα-gives-finite : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (u : ℕ∞) → (x : ◌⊲◌ {0} (𝟙ₒ {0}) (sup {0} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.α ua₀ ua₁ pt₁ pt₃ pt₄ sr u))) → is-finite u
-𝟙ₒ⊲supα-gives-finite ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = Ordinals⋅FailureOfTrichotomy.𝟙ₒ⊲supα-gives-finite ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+𝟙ₒ⊲supα-gives-finite ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x = Ordinals⋅FailureOfTrichotomy.𝟙ₒ⊲supα-gives-finite ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x
 
 -- @generated 𝟙ₒ⊲supβ
 abbrev pub 𝟙ₒ⊲supβ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (u : ℕ∞) → ◌⊲◌ {0} (𝟙ₒ {0}) (sup {0} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = ℕ} (Ordinals⋅FailureOfTrichotomy.β ua₀ ua₁ pt₀ pt₁ pt₂ sr u))
-𝟙ₒ⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅FailureOfTrichotomy.𝟙ₒ⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+𝟙ₒ⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr u = Ordinals⋅FailureOfTrichotomy.𝟙ₒ⊲supβ ua₀ ua₁ pt₀ pt₁ pt₂ sr u
 
 -- @generated 𝟚-to-B
 abbrev pub 𝟚-to-B : (u : ℕ∞) → (x : 𝟚) → B
-𝟚-to-B = Ordinals⋅FailureOfTrichotomy.𝟚-to-B
+𝟚-to-B u x = Ordinals⋅FailureOfTrichotomy.𝟚-to-B u x
 

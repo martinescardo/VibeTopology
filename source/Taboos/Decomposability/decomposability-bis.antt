@@ -18,7 +18,7 @@ from VibeTopology.UF.Subsingletons use propext
 
 -- @generated decomposable
 abbrev pub decomposable {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-decomposable pt = decomposability.decomposable {𝓤} pt
+decomposable pt x = decomposability.decomposable {𝓤} pt x
 
 -- @generated ainjective-type-decomposable-iff-WEM
 abbrev pub ainjective-type-decomposable-iff-WEM {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (fe₂ : FunExt {𝓤 + 1, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (x : propext {𝓤}) → (D : ◌̇ {𝓤}) → (x' : ainjective-type {𝓤, 𝓤, 𝓥} D) → (x'' : has-two-distinct-points {𝓤} D) → ◌↔◌ {𝓤, 𝓤 + 1} (decomposable {𝓤} pt₀ D) (typal-WEM {𝓤})

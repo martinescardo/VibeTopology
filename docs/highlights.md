@@ -1,11 +1,13 @@
 # Highlights
 
 The important steps of the translation of TypeTopology into AnTT, 19 to
-21 December 2026. The full account is `how-it-was-done.md`.
+21 December 2026. The full account is
+[`how-it-was-done.md`](how-it-was-done.md).
 
-1. **Built-in types.** TypeTopology binds Agda's built-in notions to
-   its own `ℕ`, `Bool`, `List`, `Maybe` and `ℤ`, and the translator's
-   reflection needs Agda's own. `builtins.patch` makes them Agda's,
+1. **Built-in types.** TypeTopology binds Agda's built-in notions to its
+   own `ℕ`, `Bool`, `List`, `Maybe` and `ℤ`, and the translator's
+   reflection needs Agda's own.
+   [`builtins.patch`](../translation/builtins.patch) makes them Agda's,
    under TypeTopology's names.
 2. **MLTT first.** Three small translator changes took the MLTT
    modules from 281 admitted declarations to 615, and hand repairs of
@@ -35,9 +37,9 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
    on which everything using commutativity of multiplication rests.
 9. **Induction-recursion.** By Martin's decision the codes of
    `Ordinals.InductiveRecursiveCodesInterpretations` became an indexed
-   family (`ir-codes.patch`, moving them to `𝓤₁`), and mutually defined
-   functions became one function into a Σ type (`nested.rs`,
-   `tuple.rs`).
+   family ([`ir-codes.patch`](../translation/ir-codes.patch), moving
+   them to `𝓤₁`), and mutually defined functions became one function
+   into a Σ type (`nested.rs`, `tuple.rs`).
 10. **First installation.** The closure of `source/TypeTopology` at
     11,380 of 11,388 admitted, with 10,025 declarations installed in
     VibeTopology.
@@ -97,3 +99,11 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
     came with them, whole but for six declarations about open questions
     stated in `𝓤ω`. The library holds 30,320 declarations in 867
     modules, with 41 files of hand repairs.
+22. **`source/DomainTheory` and `source/Locales`.** Their 138 modules
+    were admitted whole after a new pass of the translator,
+    `gentel.rs`, which makes the levels that `Locales.Frame` generalizes
+    hidden level arguments, six more changes to the translator, and
+    seven hand repairs. The translation has 4,991 declarations of
+    `source/DomainTheory` and 6,697 of `source/Locales`. The library
+    holds 42,138 declarations in 1,259 modules, with 49 files of hand
+    repairs.

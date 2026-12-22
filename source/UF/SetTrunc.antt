@@ -18,5 +18,5 @@ pub record set-truncations-exist₂ {𝓤 𝓥} (r : set-truncations-exist₁ {�
 
 -- @generated set-truncations-exist-set-trunc-rec
 abbrev pub set-truncations-exist-set-trunc-rec {𝓤 𝓥} : (r₀ : set-truncations-exist₁ {𝓤}) → (r₁ : set-truncations-exist₂ {𝓤, 𝓥} r₀) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : is-set {𝓥} Y) → (x' : X → Y) → (x'' : (r₀).set-trunc X) → Y
-set-truncations-exist-set-trunc-rec r₀ r₁ {X = X} Y Y_set = (r₁).set-trunc-ind X (λ v. Y) (λ x. Y_set)
+set-truncations-exist-set-trunc-rec r₀ r₁ {X = X} Y Y_set x x' = (r₁).set-trunc-ind X (λ v. Y) (λ x''. Y_set) x x'
 

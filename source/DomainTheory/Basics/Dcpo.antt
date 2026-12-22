@@ -2,36 +2,50 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 pub use VibeTopology.DomainTheory.Basics.Dcpo.Defs.PosetAxioms
-from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use transport⁻¹
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Naturals.Order use Order-ℕ-ℕ, unique-least, ≤-split
+from VibeTopology.MLTT.Pi use Π
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+use VibeTopology.Naturals.Addition as Naturals⋅Addition
+from VibeTopology.Naturals.Addition use addition-commutativity
+from VibeTopology.Naturals.Subtraction use cosubtraction
+from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁
 use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.Subsingletons use is-prop, prop-criterion, to-subtype-＝, ×-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop, Π₂-is-prop, Π₃-is-prop
+from VibeTopology.UF.SubtypeClassifier use Ω
 mod Defs
 
 -- @generated is-lowerbound-of-upperbounds
 abbrev pub is-lowerbound-of-upperbounds {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → {I : ◌̇ {𝓦}} → (u : D) → (α : I → D) → ◌̇ {(𝓦 ⊔ 𝓤) ⊔ 𝓣}
-is-lowerbound-of-upperbounds {D = D} -⊑- {I = I} u α = (v : D) → ((i : I) → -⊑- (α i) v) → -⊑- u v
+is-lowerbound-of-upperbounds {D = D} -⊑- {I = I'} u α = (v : D) → ((i : I') → -⊑- (α i) v) → -⊑- u v
 
 -- @generated is-sup
 abbrev pub is-sup {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → {I : ◌̇ {𝓦}} → (x : D) → (x' : I → D) → ◌̇ {(𝓤 ⊔ 𝓦) ⊔ 𝓣}
-is-sup {D = D} -⊑- {I = I} s α = ◌×'◌ {𝓣 ⊔ 𝓦, (𝓤 ⊔ 𝓣) ⊔ 𝓦} ((i : I) → -⊑- (α i) s) (is-lowerbound-of-upperbounds {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I} s α)
+is-sup {D = D} -⊑- {I = I'} s α = ◌×'◌ {𝓣 ⊔ 𝓦, (𝓤 ⊔ 𝓣) ⊔ 𝓦} ((i : I') → -⊑- (α i) s) (is-lowerbound-of-upperbounds {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} s α)
 
 -- @generated has-sup
 abbrev pub has-sup {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → {I : ◌̇ {𝓦}} → (x : I → D) → ◌̇ {(𝓤 ⊔ 𝓦) ⊔ 𝓣}
-has-sup {D = D} -⊑- {I = I} α = Sigma {𝓤, (𝓤 ⊔ 𝓣) ⊔ 𝓦} D (λ s. is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I} s α)
+has-sup {D = D} -⊑- {I = I'} α = Sigma {𝓤, (𝓤 ⊔ 𝓣) ⊔ 𝓦} D (λ s. is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} s α)
 
 -- @generated is-semidirected
 abbrev pub is-semidirected {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → {I : ◌̇ {𝓦}} → (x : I → D) → ◌̇ {𝓦 ⊔ 𝓣}
-is-semidirected {D = D} -⊑- pt {I = I} α = (i : I) → (j : I) → PropositionalTruncation.Exists {𝓦, 𝓣} pt I (λ k. ◌×'◌ {𝓣, 𝓣} (-⊑- (α i) (α k)) (-⊑- (α j) (α k)))
+is-semidirected {D = D} -⊑- pt {I = I'} α = (i : I') → (j : I') → PropositionalTruncation.Exists {𝓦, 𝓣} pt I' (λ k. ◌×'◌ {𝓣, 𝓣} (-⊑- (α i) (α k)) (-⊑- (α j) (α k)))
 
 -- @generated is-directed
 abbrev pub is-directed {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦}) → {I : ◌̇ {𝓦}} → (x : I → D) → ◌̇ {𝓦 ⊔ 𝓣}
-is-directed {D = D} -⊑- pt₀ pt₁ {I = I} α = ◌×'◌ {𝓦, 𝓣 ⊔ 𝓦} ((pt₁).∥◌∥ I) (is-semidirected {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ {I = I} α)
+is-directed {D = D} -⊑- pt₀ pt₁ {I = I'} α = ◌×'◌ {𝓦, 𝓣 ⊔ 𝓦} ((pt₁).∥◌∥ I') (is-semidirected {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ {I = I'} α)
 
 -- @generated is-directed-complete
 abbrev pub is-directed-complete {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → ◌̇ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓣}
-is-directed-complete pt₀ pt₁ {D = D} -⊑- = (I : ◌̇ {𝓥}) → (α : I → D) → is-directed {𝓥, 𝓤, 𝓣, 𝓥} {D = D} -⊑- pt₁ pt₀ {I = I} α → has-sup {𝓥, 𝓤, 𝓣, 𝓥} {D = D} -⊑- {I = I} α
+is-directed-complete pt₀ pt₁ {D = D} -⊑- = (I' : ◌̇ {𝓥}) → (α : I' → D) → is-directed {𝓥, 𝓤, 𝓣, 𝓥} {D = D} -⊑- pt₁ pt₀ {I = I'} α → has-sup {𝓥, 𝓤, 𝓣, 𝓥} {D = D} -⊑- {I = I'} α
 
 -- @generated dcpo-axioms
 abbrev pub dcpo-axioms {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → ◌̇ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓣}
@@ -67,31 +81,31 @@ is-least {D = D} -⊑- x = (y : D) → -⊑- x y
 
 -- @generated is-Directed
 abbrev pub is-Directed {𝓥 𝓤 𝓣 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₁ {𝓦}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → {I : ◌̇ {𝓦}} → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → ◌̇ {𝓦 ⊔ 𝓣}
-is-Directed pt₀ pt₁ pt₂ pt₃ 𝓓 {I = I} α = is-directed {𝓥, 𝓤, 𝓣, 𝓦} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) pt₂ pt₃ {I = I} α
+is-Directed pt₀ pt₁ pt₂ pt₃ 𝓓 {I = I'} α = is-directed {𝓥, 𝓤, 𝓣, 𝓦} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) pt₂ pt₃ {I = I'} α
 
 -- @generated directed-completeness
 abbrev pub directed-completeness {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → is-directed-complete {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓)
 directed-completeness pt₀ pt₁ r = ((r).pr₂.pr₂).pr₂
 
 -- @generated ∐
-abbrev pub ∐ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I : ◌̇ {𝓥}) → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (x : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I} α) → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓
-∐ pt₀ pt₁ 𝓓 I α δ = (directed-completeness {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I α δ).pr₁
+abbrev pub ∐ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I' : ◌̇ {𝓥}) → (α : I' → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (x : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I'} α) → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓
+∐ pt₀ pt₁ 𝓓 I' α δ = (directed-completeness {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ).pr₁
 
 -- @generated ∐-is-sup
-abbrev pub ∐-is-sup {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I : ◌̇ {𝓥}) → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (δ : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I} α) → is-sup {𝓥, 𝓤, 𝓣, 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) {I = I} (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I α δ) α
-∐-is-sup pt₀ pt₁ 𝓓 I α δ = (directed-completeness {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I α δ).pr₂
+abbrev pub ∐-is-sup {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I' : ◌̇ {𝓥}) → (α : I' → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (δ : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I'} α) → is-sup {𝓥, 𝓤, 𝓣, 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) {I = I'} (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ) α
+∐-is-sup pt₀ pt₁ 𝓓 I' α δ = (directed-completeness {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ).pr₂
 
 -- @generated is-upperbound
 abbrev pub is-upperbound {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → {I : ◌̇ {𝓦}} → (u : D) → (α : I → D) → ◌̇ {𝓦 ⊔ 𝓣}
-is-upperbound {D = D} -⊑- {I = I} u α = (i : I) → -⊑- (α i) u
+is-upperbound {D = D} -⊑- {I = I'} u α = (i : I') → -⊑- (α i) u
 
 -- @generated ∐-is-upperbound
-abbrev pub ∐-is-upperbound {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I : ◌̇ {𝓥}) → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (δ : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I} α) → is-upperbound {𝓥, 𝓤, 𝓣, 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) {I = I} (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I α δ) α
-∐-is-upperbound pt₀ pt₁ 𝓓 I α δ = (∐-is-sup {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I α δ).pr₁
+abbrev pub ∐-is-upperbound {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I' : ◌̇ {𝓥}) → (α : I' → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (δ : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I'} α) → is-upperbound {𝓥, 𝓤, 𝓣, 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) {I = I'} (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ) α
+∐-is-upperbound pt₀ pt₁ 𝓓 I' α δ = (∐-is-sup {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ).pr₁
 
 -- @generated ∐-is-lowerbound-of-upperbounds
-abbrev pub ∐-is-lowerbound-of-upperbounds {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I : ◌̇ {𝓥}) → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (δ : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I} α) → is-lowerbound-of-upperbounds {𝓥, 𝓤, 𝓣, 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) {I = I} (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I α δ) α
-∐-is-lowerbound-of-upperbounds pt₀ pt₁ 𝓓 I α δ = (∐-is-sup {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I α δ).pr₂
+abbrev pub ∐-is-lowerbound-of-upperbounds {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (I' : ◌̇ {𝓥}) → (α : I' → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (δ : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I'} α) → is-lowerbound-of-upperbounds {𝓥, 𝓤, 𝓣, 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) {I = I'} (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ) α
+∐-is-lowerbound-of-upperbounds pt₀ pt₁ 𝓓 I' α δ = (∐-is-sup {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ).pr₂
 
 -- @generated antisymmetry
 abbrev pub antisymmetry {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → PosetAxioms.is-antisymmetric {𝓥, 𝓤, 𝓣} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓)
@@ -119,5 +133,170 @@ sethood pt₀ pt₁ r' = λ x y. (r').pr₂.pr₂.pr₁.pr₁ x y
 
 -- @generated is-Semidirected
 abbrev pub is-Semidirected {𝓥 𝓤 𝓣 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → {I : ◌̇ {𝓦}} → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → ◌̇ {𝓦 ⊔ 𝓣}
-is-Semidirected pt₀ pt₁ pt₂ 𝓓 {I = I} α = is-semidirected {𝓥, 𝓤, 𝓣, 𝓦} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) pt₂ {I = I} α
+is-Semidirected pt₀ pt₁ pt₂ 𝓓 {I = I'} α = is-semidirected {𝓥, 𝓤, 𝓣, 𝓦} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) pt₂ {I = I'} α
+
+-- @generated axioms-of-dcpo
+abbrev pub axioms-of-dcpo {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → dcpo-axioms {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓)
+axioms-of-dcpo pt₀ pt₁ r = (r).pr₂.pr₂
+
+-- @generated γ
+abbrev pub γ {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (fe₀ : Fun-Ext {𝓤, 𝓣 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓦, 𝓣}) → (fe₂ : Fun-Ext {𝓦, 𝓣}) → (s : is-set {𝓤} D) → (p : package.VibeTopology.OrderedTypes.Poset.PosetAxioms.is-prop-valued {𝓤, 𝓣} {D = D} -⊑-) → (r : (x : D) → -⊑- x x) → (t : package.VibeTopology.OrderedTypes.Poset.PosetAxioms.is-transitive {𝓤, 𝓣} {D = D} -⊑-) → (a : package.VibeTopology.OrderedTypes.Poset.PosetAxioms.is-antisymmetric {𝓤, 𝓣} {D = D} -⊑-) → {I : ◌̇ {𝓦}} → (d : D) → (α : I → D) → is-prop {(𝓤 ⊔ 𝓣) ⊔ 𝓦} (is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I} d α)
+γ {D = D} -⊑- fe₀ fe₁ fe₂ s p r t a {I = I'} d α = ×-is-prop {𝓣 ⊔ 𝓦, (𝓤 ⊔ 𝓣) ⊔ 𝓦} (Π {𝓦, 𝓣} {X = I'} (λ x. -⊑- (α x) d)) ((x : D) → ((i : I') → -⊑- (α i) x) → -⊑- d x) (Π-is-prop {𝓦, 𝓣} fe₂ {X = I'} (λ x. -⊑- (α x) d) (λ i. p (α i) d)) (Π₂-is-prop {𝓤, 𝓣 ⊔ 𝓦, 𝓣} fe₀ fe₁ {X = D} {Y = λ x. (i : I') → -⊑- (α i) x} (λ x x'. -⊑- d x) (λ x l. p d x))
+
+-- @generated is-sup-is-prop
+abbrev pub is-sup-is-prop {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (fe₀ : Fun-Ext {𝓤, 𝓣 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓦, 𝓣}) → (fe₂ : Fun-Ext {𝓦, 𝓣}) → (x : PosetAxioms.poset-axioms {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → {I : ◌̇ {𝓦}} → (d : D) → (α : I → D) → is-prop {(𝓤 ⊔ 𝓣) ⊔ 𝓦} (is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I} d α)
+is-sup-is-prop {D = D} -⊑- fe₀ fe₁ fe₂ r' {I = I'} d α = γ {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- fe₀ fe₁ fe₂ (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂.pr₂ {I = I'} d α
+
+-- @generated being-semidirected-is-prop
+abbrev pub being-semidirected-is-prop {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (fe : Fun-Ext {𝓦, 𝓣 ⊔ 𝓦}) → {I : ◌̇ {𝓦}} → (α : I → D) → is-prop {𝓣 ⊔ 𝓦} (is-semidirected {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt {I = I} α)
+being-semidirected-is-prop {D = D} -⊑- pt fe {I = I'} α = Π₂-is-prop {𝓦, 𝓦, 𝓣 ⊔ 𝓦} fe fe {X = I'} {Y = λ x. I'} (λ x x'. (pt).∥◌∥ (MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = I'} (λ k. ◌×'◌ {𝓣, 𝓣} (-⊑- (α x) (α k)) (-⊑- (α x') (α k))))) (λ i j. (pt).∥∥-is-prop (MLTT⋅Sigma-Type.Σ {𝓦, 𝓣} {X = I'} (λ k. ◌×'◌ {𝓣, 𝓣} (-⊑- (α i) (α k)) (-⊑- (α j) (α k)))))
+
+-- @generated is-inhabited
+abbrev pub is-inhabited {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt : propositional-truncations-exist₁ {𝓦}) → (X : ◌̇ {𝓦}) → ◌̇ {𝓦}
+is-inhabited {D = D} -⊑- pt X = (pt).∥◌∥ X
+
+-- @generated being-directed-is-prop
+abbrev pub being-directed-is-prop {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦}) → (fe : Fun-Ext {𝓦, 𝓣 ⊔ 𝓦}) → {I : ◌̇ {𝓦}} → (α : I → D) → is-prop {𝓣 ⊔ 𝓦} (is-directed {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ pt₁ {I = I} α)
+being-directed-is-prop {D = D} -⊑- pt₀ pt₁ fe {I = I'} α = ×-is-prop {𝓦, 𝓣 ⊔ 𝓦} (is-inhabited {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₁ I') (is-semidirected {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ {I = I'} α) ((pt₁).∥∥-is-prop I') (being-semidirected-is-prop {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ fe {I = I'} α)
+
+-- @generated is-continuous
+abbrev pub is-continuous {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (𝓔 : DCPO {𝓥, 𝓤', 𝓣'} pt₀ pt₂) → (x : ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 → ⟨◌⟩ {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔) → ◌̇ {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}
+is-continuous pt₀ pt₁ pt₂ 𝓓 𝓔 f = (I' : ◌̇ {𝓥}) → (α : I' → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (δ : is-Directed {𝓥, 𝓤, 𝓣, 𝓥} pt₀ pt₁ pt₁ pt₀ 𝓓 {I = I'} α) → is-sup {𝓥, 𝓤', 𝓣', 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔} (underlying-order {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔) {I = I'} (f (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ)) (λ x. f (α x))
+
+-- @generated DCPO[◌-◌]'
+abbrev pub DCPO[◌-◌]' {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (x : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (x' : DCPO {𝓥, 𝓤', 𝓣'} pt₀ pt₂) → ◌̇ {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}
+DCPO[◌-◌]' pt₀ pt₁ pt₂ 𝓓 𝓔 = Sigma {𝓤 ⊔ 𝓤', ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'} (⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 → ⟨◌⟩ {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔) (is-continuous {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂ 𝓓 𝓔)
+
+-- @generated underlying-function
+abbrev pub underlying-function {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (𝓔 : DCPO {𝓥, 𝓤', 𝓣'} pt₀ pt₂) → (x : DCPO[◌-◌]' {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂ 𝓓 𝓔) → (x' : ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → ⟨◌⟩ {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔
+underlying-function pt₀ pt₁ pt₂ 𝓓 𝓔 r = (r).pr₁
+
+-- @generated being-continuous-is-prop
+abbrev pub being-continuous-is-prop {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (fe₀ : Fun-Ext {𝓥, 𝓣'}) → (fe₁ : Fun-Ext {𝓥 ⊔ 𝓤, ((𝓥 ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₂ : Fun-Ext {𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤') ⊔ 𝓣'}) → (fe₃ : Fun-Ext {𝓥 ⊔ 𝓣', 𝓣'}) → (fe₄ : Fun-Ext {𝓥 + 1, (((𝓥 ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₅ : Fun-Ext {𝓤', 𝓥 ⊔ 𝓣'}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (𝓔 : DCPO {𝓥, 𝓤', 𝓣'} pt₀ pt₂) → (f : ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 → ⟨◌⟩ {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔) → is-prop {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'} (is-continuous {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂ 𝓓 𝓔 f)
+being-continuous-is-prop pt₀ pt₁ pt₂ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ 𝓓 𝓔 f = Π₃-is-prop {𝓥 + 1, 𝓥 ⊔ 𝓤, 𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤') ⊔ 𝓣'} fe₄ fe₁ fe₂ {X = ◌̇ {𝓥}} {Y = λ x. x → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} {Z = λ x x'. MLTT⋅Sigma-Type.Σ {𝓥, 𝓥 ⊔ 𝓣} {X = (pt₀).∥◌∥ x} (λ x''. (i : x) → (j : x) → (pt₁).∥◌∥ (MLTT⋅Sigma-Type.Σ {𝓥, 𝓣} {X = x} (λ k. MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = (𝓓).pr₂.pr₁ (x' i) (x' k)} (λ x'''. (𝓓).pr₂.pr₁ (x' j) (x' k)))))} (λ x y x'. is-sup {𝓥, 𝓤', 𝓣', 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔} (underlying-order {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔) {I = x} (f (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 x y x')) (λ x''. f (y x''))) (λ I' α δ. is-sup-is-prop {𝓥, 𝓤', 𝓣', 𝓥} {D = ⟨◌⟩ {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔} (underlying-order {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔) fe₅ fe₃ fe₀ (axioms-of-dcpo {𝓥, 𝓤', 𝓣'} pt₀ pt₂ 𝓔).pr₁ {I = I'} (f (∐ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 I' α δ)) (λ x. f (α x)))
+
+-- @generated poset-axioms-of-dcpo
+abbrev pub poset-axioms-of-dcpo {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → PosetAxioms.poset-axioms {𝓥, 𝓤, 𝓣} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓)
+poset-axioms-of-dcpo pt₀ pt₁ r = ((r).pr₂.pr₂).pr₁
+
+-- @generated sups-are-unique
+abbrev pub sups-are-unique {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x' : PosetAxioms.poset-axioms {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → {I : ◌̇ {𝓦}} → (α : I → D) → {x : D} → {y : D} → (x'' : is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I} x α) → (x''' : is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I} y α) → ◌＝◌ {𝓤} {X = D} x y
+sups-are-unique {D = D} -⊑- r' {I = I'} α {x = x} {y = y} x_is_sup y_is_sup = (r').pr₂.pr₂.pr₂.pr₂ x y ((x_is_sup).pr₂ y (y_is_sup).pr₁) ((y_is_sup).pr₂ x (x_is_sup).pr₁)
+
+-- @generated having-sup-is-prop
+abbrev pub having-sup-is-prop {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (fe₀ : Fun-Ext {𝓤, 𝓣 ⊔ 𝓦}) → (fe₁ : Fun-Ext {𝓣 ⊔ 𝓦, 𝓣}) → (fe₂ : Fun-Ext {𝓦, 𝓣}) → (x : PosetAxioms.poset-axioms {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → {I : ◌̇ {𝓦}} → (α : I → D) → is-prop {(𝓤 ⊔ 𝓣) ⊔ 𝓦} (has-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I} α)
+having-sup-is-prop {D = D} -⊑- fe₀ fe₁ fe₂ ax {I = I'} α σ τ = to-subtype-＝ {𝓤, (𝓤 ⊔ 𝓣) ⊔ 𝓦} {X = D} {A = λ s. is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} s α} {x = (σ).pr₁} {y = (τ).pr₁} {a = (σ).pr₂} {b = (τ).pr₂} (λ x. is-sup-is-prop {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- fe₀ fe₁ fe₂ ax {I = I'} x α) (sups-are-unique {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- ax {I = I'} α {x = (σ).pr₁} {y = (τ).pr₁} (σ).pr₂ (τ).pr₂)
+
+-- @generated being-directed-complete-is-prop
+abbrev pub being-directed-complete-is-prop {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (fe₀ : Fun-Ext {𝓥, 𝓣}) → (fe₁ : Fun-Ext {𝓥 ⊔ 𝓤, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₂ : Fun-Ext {𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₃ : Fun-Ext {𝓥 ⊔ 𝓣, 𝓣}) → (fe₄ : Fun-Ext {𝓥 + 1, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₅ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : dcpo-axioms {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = D} -⊑-) → is-prop {((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} (is-directed-complete {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = D} -⊑-)
+being-directed-complete-is-prop pt₀ pt₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {D = D} -⊑- a = Π₃-is-prop {𝓥 + 1, 𝓥 ⊔ 𝓤, 𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤) ⊔ 𝓣} fe₄ fe₁ fe₂ {X = ◌̇ {𝓥}} {Y = λ x. x → D} {Z = λ x. is-directed {𝓥, 𝓤, 𝓣, 𝓥} {D = D} -⊑- pt₁ pt₀ {I = x}} (λ x y x'. has-sup {𝓥, 𝓤, 𝓣, 𝓥} {D = D} -⊑- {I = x} y) (λ I' α δ. having-sup-is-prop {𝓥, 𝓤, 𝓣, 𝓥} {D = D} -⊑- fe₅ fe₃ fe₀ (a).pr₁ {I = I'} α)
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓥, 𝓣}) → (fe₂ : Fun-Ext {𝓥 ⊔ 𝓤, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₃ : Fun-Ext {𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₄ : Fun-Ext {𝓥 ⊔ 𝓣, 𝓣}) → (fe₅ : Fun-Ext {𝓥 + 1, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₆ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓣}) → (fe₇ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₈ : Fun-Ext {𝓤, 𝓣}) → (fe₉ : Fun-Ext {𝓣, 𝓤}) → (fe₁₀ : Fun-Ext {𝓣, 𝓤 ⊔ 𝓣}) → (fe₁₁ : Fun-Ext {𝓣, 𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : dcpo-axioms {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = D} -⊑-) → is-prop {((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} (dcpo-axioms {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = D} -⊑-)
+γ₁ pt₀ fe₀ pt₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ fe₈ fe₉ fe₁₀ fe₁₁ {D = D} -⊑- a = ×-is-prop {𝓤 ⊔ 𝓣, ((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} (package.VibeTopology.OrderedTypes.Poset.PosetAxioms.poset-axioms {𝓤, 𝓣} {D = D} -⊑-) (is-directed-complete {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = D} -⊑-) (package.VibeTopology.OrderedTypes.Poset.PosetAxioms.poset-axioms-is-prop {𝓤, 𝓣} fe₀ fe₇ fe₈ fe₉ fe₁₀ fe₁₁ {D = D} -⊑-) (being-directed-complete-is-prop {𝓥, 𝓤, 𝓣} pt₀ pt₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ {D = D} -⊑- a)
+
+-- @generated dcpo-axioms-is-prop
+abbrev pub dcpo-axioms-is-prop {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓥, 𝓣}) → (fe₂ : Fun-Ext {𝓥 ⊔ 𝓤, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₃ : Fun-Ext {𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₄ : Fun-Ext {𝓥 ⊔ 𝓣, 𝓣}) → (fe₅ : Fun-Ext {𝓥 + 1, (𝓥 ⊔ 𝓤) ⊔ 𝓣}) → (fe₆ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓣}) → (fe₇ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₈ : Fun-Ext {𝓤, 𝓣}) → (fe₉ : Fun-Ext {𝓣, 𝓤}) → (fe₁₀ : Fun-Ext {𝓣, 𝓤 ⊔ 𝓣}) → (fe₁₁ : Fun-Ext {𝓣, 𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → is-prop {((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} (dcpo-axioms {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = D} -⊑-)
+dcpo-axioms-is-prop pt₀ fe₀ pt₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ fe₈ fe₉ fe₁₀ fe₁₁ {D = D} -⊑- = prop-criterion {((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣} {X = dcpo-axioms {𝓥, 𝓤, 𝓣} pt₀ pt₁ {D = D} -⊑-} (γ₁ {𝓥, 𝓤, 𝓣} pt₀ fe₀ pt₁ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ fe₈ fe₉ fe₁₀ fe₁₁ {D = D} -⊑-)
+
+-- @generated continuity-of-function
+abbrev pub continuity-of-function {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (𝓔 : DCPO {𝓥, 𝓤', 𝓣'} pt₀ pt₂) → (f : DCPO[◌-◌]' {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂ 𝓓 𝓔) → is-continuous {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂ 𝓓 𝓔 (underlying-function {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ pt₂ 𝓓 𝓔 f)
+continuity-of-function pt₀ pt₁ pt₂ 𝓓 𝓔 r = (r).pr₂
+
+-- @generated being-inhabited-is-prop
+abbrev pub being-inhabited-is-prop {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt : propositional-truncations-exist₁ {𝓦}) → (I' : ◌̇ {𝓦}) → is-prop {𝓦} (is-inhabited {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt I')
+being-inhabited-is-prop {D = D} -⊑- pt I' = (pt).∥∥-is-prop I'
+
+-- @generated dcpo-equalityₚ
+abbrev pub dcpo-equalityₚ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (x : ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (x' : ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → Ω {𝓤}
+dcpo-equalityₚ pt₀ pt₁ 𝓓 x y = record { pr₁ = ◌＝◌ {𝓤} {X = (𝓓).pr₁} x y ; pr₂ = sethood {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓 x y }
+
+-- @generated ∥◌∥
+abbrev pub ∥◌∥ {𝓥 𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+∥◌∥ pt x = (pt).∥◌∥ x
+
+-- @generated inhabited-if-Directed
+abbrev pub inhabited-if-Directed {𝓥 𝓤 𝓣 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₁ {𝓦}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → {I : ◌̇ {𝓦}} → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (x : is-Directed {𝓥, 𝓤, 𝓣, 𝓦} pt₀ pt₁ pt₂ pt₃ 𝓓 {I = I} α) → ∥◌∥ {𝓥, 𝓦} pt₃ I
+inhabited-if-Directed pt₀ pt₁ pt₂ pt₃ 𝓓 {I = I'} α = λ r. (r).pr₁
+
+-- @generated inhabited-if-directed
+abbrev pub inhabited-if-directed {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦}) → {I : ◌̇ {𝓦}} → (α : I → D) → (x : is-directed {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ pt₁ {I = I} α) → ∥◌∥ {𝓥, 𝓦} pt₁ I
+inhabited-if-directed {D = D} -⊑- pt₀ pt₁ {I = I'} α = λ r. (r).pr₁
+
+-- @generated is-ω-chain
+abbrev pub is-ω-chain {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : ℕ → D) → ◌̇ {𝓣}
+is-ω-chain {D = D} -⊑- α = (n : ℕ) → -⊑- (α n) (α (succ n))
+
+-- @generated is-ω-complete
+abbrev pub is-ω-complete {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → ◌̇ {𝓤 ⊔ 𝓣}
+is-ω-complete {D = D} -⊑- = (α : ℕ → D) → is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α → has-sup {𝓥, 𝓤, 𝓣, 0} {D = D} -⊑- {I = ℕ} α
+
+-- @generated semidirected-if-Directed
+abbrev pub semidirected-if-Directed {𝓥 𝓤 𝓣 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₁ {𝓦}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → {I : ◌̇ {𝓦}} → (α : I → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓) → (x : is-Directed {𝓥, 𝓤, 𝓣, 𝓦} pt₀ pt₁ pt₂ pt₃ 𝓓 {I = I} α) → is-Semidirected {𝓥, 𝓤, 𝓣, 𝓦} pt₀ pt₁ pt₂ 𝓓 {I = I} α
+semidirected-if-Directed pt₀ pt₁ pt₂ pt₃ 𝓓 {I = I'} α = λ r. (r).pr₂
+
+-- @generated Exists
+abbrev pub Exists {𝓥 𝓤 𝓥₁} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥₁}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥₁}) → ◌̇ {𝓤 ⊔ 𝓥₁}
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥₁} pt X Y
+
+-- @generated semidirected-if-directed
+abbrev pub semidirected-if-directed {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₁ {𝓦}) → {I : ◌̇ {𝓦}} → (α : I → D) → (x : is-directed {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- pt₀ pt₁ {I = I} α) → (i : I) → (j : I) → Exists {𝓥, 𝓦, 𝓣} pt₀ I (λ k. ◌×'◌ {𝓣, 𝓣} (-⊑- (α i) (α k)) (-⊑- (α j) (α k)))
+semidirected-if-directed {D = D} -⊑- pt₀ pt₁ {I = I'} α = λ r. (r).pr₂
+
+-- @generated sup-is-lowerbound-of-upperbounds
+abbrev pub sup-is-lowerbound-of-upperbounds {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (I' : ◌̇ {𝓦}) → {s : D} → (α : I' → D) → (x : is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} s α) → (u : D) → (x' : is-upperbound {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} u α) → -⊑- s u
+sup-is-lowerbound-of-upperbounds {D = D} -⊑- I' {s = s} α i = (i).pr₂
+
+-- @generated sup-is-upperbound
+abbrev pub sup-is-upperbound {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (I' : ◌̇ {𝓦}) → (s : D) → (α : I' → D) → (x : is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} s α) → is-upperbound {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} s α
+sup-is-upperbound {D = D} -⊑- I' s α i = (i).pr₁
+
+-- @generated the-sup
+abbrev pub the-sup {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (I' : ◌̇ {𝓦}) → (α : I' → D) → (x : has-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} α) → D
+the-sup {D = D} -⊑- I' α r = (r).pr₁
+
+-- @generated sup-property
+abbrev pub sup-property {𝓥 𝓤 𝓣 𝓦} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (I' : ◌̇ {𝓦}) → (α : I' → D) → (h : has-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} α) → is-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- {I = I'} (the-sup {𝓥, 𝓤, 𝓣, 𝓦} {D = D} -⊑- I' α h) α
+sup-property {D = D} -⊑- I' α r = (r).pr₂
+
+-- @generated ω-chains-increase
+-- OVERRIDE (hand-written: overrides/DomainTheory.Basics.Dcpo/ω-chains-increase.antt)
+-- OVERRIDE (hand-written). Agda's where-function I matches refl on n ＝ succ m and
+-- calls ω-chains-increase at m. Here the case analysis is a function of its own,
+-- ω-chains-increase-step, which takes that recursive call as an argument, so that
+-- ω-chains-increase recurses directly on m.
+abbrev ω-chains-increase-step {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (c : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → (rec : (Order-ℕ-ℕ).◌≤◌ n m → -⊑- (α n) (α m)) → (x : ◌+◌ {0, 0} ((Order-ℕ-ℕ).◌≤◌ n m) (◌＝◌ {0} {X = ℕ} n (succ m))) → -⊑- (α n) (α (succ m))
+ω-chains-increase-step -⊑- r t α c n m rec (inl k) = t (α n) (α m) (α (succ m)) (rec k) (c m)
+ω-chains-increase-step -⊑- r t α c _ m rec (inr refl) = r (α (succ m))
+
+abbrev pub ω-chains-increase {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (x : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ n m) → -⊑- (α n) (α m)
+ω-chains-increase -⊑- r t α c n zero l = transport⁻¹ {0, 𝓣} {X = ℕ} (λ k. -⊑- (α k) (α zero)) {x = n} {y = zero} (unique-least n l) (r (α zero))
+ω-chains-increase -⊑- r t α c n (succ m) l = ω-chains-increase-step {𝓥, 𝓤, 𝓣} -⊑- r t α c n m (λ k. ω-chains-increase {𝓥, 𝓤, 𝓣} -⊑- r t α c n m k) (≤-split n m l)
+
+-- @generated III
+abbrev pub III {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (c : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → -⊑- (α m) (α (Naturals⋅Addition.◌+◌ n m))
+III {D = D} -⊑- ⊑_refl ⊑_trans α c n m = ω-chains-increase {𝓥, 𝓤, 𝓣} {D = D} -⊑- ⊑_refl ⊑_trans α c m (Naturals⋅Addition.◌+◌ n m) (cosubtraction m (Naturals⋅Addition.◌+◌ n m) record { pr₁ = n ; pr₂ = refl {x = Naturals⋅Addition.◌+◌ n m} })
+
+-- @generated II
+abbrev pub II {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (c : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → -⊑- (α n) (α (Naturals⋅Addition.◌+◌ n m))
+II {D = D} -⊑- ⊑_refl ⊑_trans α c n m = ω-chains-increase {𝓥, 𝓤, 𝓣} {D = D} -⊑- ⊑_refl ⊑_trans α c n (Naturals⋅Addition.◌+◌ n m) (cosubtraction n (Naturals⋅Addition.◌+◌ n m) record { pr₁ = m ; pr₂ = addition-commutativity m n })
+
+-- @generated I₁
+abbrev pub I₁ {𝓥 𝓤 𝓣} : (pt : propositional-truncations-exist₁ {𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (c : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → is-semidirected {𝓥, 𝓤, 𝓣, 0} {D = D} -⊑- pt {I = ℕ} α
+I₁ pt {D = D} -⊑- ⊑_refl ⊑_trans α c n m = (pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 𝓣} {X = ℕ} (λ k. ◌×'◌ {𝓣, 𝓣} (-⊑- (α n) (α k)) (-⊑- (α m) (α k)))) record { pr₁ = Naturals⋅Addition.◌+◌ n m ; pr₂ = record { pr₁ = II {𝓥, 𝓤, 𝓣} {D = D} -⊑- ⊑_refl ⊑_trans α c n m ; pr₂ = III {𝓥, 𝓤, 𝓣} {D = D} -⊑- ⊑_refl ⊑_trans α c n m } }
+
+-- @generated ω-chains-are-directed
+abbrev pub ω-chains-are-directed {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (x : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → is-directed {𝓥, 𝓤, 𝓣, 0} {D = D} -⊑- pt₁ pt₀ {I = ℕ} α
+ω-chains-are-directed pt₀ pt₁ {D = D} -⊑- ⊑_refl ⊑_trans α c = record { pr₁ = (pt₀).∣◌∣ ℕ zero ; pr₂ = I₁ {𝓥, 𝓤, 𝓣} pt₁ {D = D} -⊑- ⊑_refl ⊑_trans α c }
+
+-- @generated ω-chains-are-Directed
+abbrev pub ω-chains-are-Directed {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₃ : propositional-truncations-exist₁ {𝓣}) → (𝓓 : DCPO {𝓥, 𝓤, 𝓣} pt₁ pt₂) → (α : ℕ → ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₁ pt₂ 𝓓) → (x : is-ω-chain {𝓥, 𝓤, 𝓣} {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₁ pt₂ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₁ pt₂ 𝓓) α) → is-Directed {𝓥, 𝓤, 𝓣, 0} pt₁ pt₂ pt₃ pt₀ 𝓓 {I = ℕ} α
+ω-chains-are-Directed pt₀ pt₁ pt₂ pt₃ 𝓓 α x = ω-chains-are-directed {𝓥, 𝓤, 𝓣} pt₀ pt₃ {D = ⟨◌⟩ {𝓥, 𝓤, 𝓣} pt₁ pt₂ 𝓓} (underlying-order {𝓥, 𝓤, 𝓣} pt₁ pt₂ 𝓓) (reflexivity {𝓥, 𝓤, 𝓣} pt₁ pt₂ 𝓓) (transitivity {𝓥, 𝓤, 𝓣} pt₁ pt₂ 𝓓) α x
+
+-- @generated I
+-- OVERRIDE (hand-written: overrides/DomainTheory.Basics.Dcpo/I.antt)
+-- OVERRIDE (hand-written). Agda's where-function of ω-chains-increase: the case
+-- analysis ω-chains-increase-step, given the recursive call at m.
+abbrev pub I {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (⊑_refl : PosetAxioms.is-reflexive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (⊑_trans : PosetAxioms.is-transitive {𝓥, 𝓤, 𝓣} {D = D} -⊑-) → (α : ℕ → D) → (c : is-ω-chain {𝓥, 𝓤, 𝓣} {D = D} -⊑- α) → (n : ℕ) → (m : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ n (succ m)) → (x : ◌+◌ {0, 0} ((Order-ℕ-ℕ).◌≤◌ n m) (◌＝◌ {0} {X = ℕ} n (succ m))) → -⊑- (α n) (α (succ m))
+I -⊑- r t α c n m l x = ω-chains-increase-step {𝓥, 𝓤, 𝓣} -⊑- r t α c n m (λ k. ω-chains-increase {𝓥, 𝓤, 𝓣} -⊑- r t α c n m k) x
 

@@ -44,7 +44,7 @@ abbrev pub ◌≈̇◌₁ {𝓤 𝓥 𝓦} : (A : ◌̇ {𝓤}) → (X : ◌̇ {
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated g₁
 abbrev pub g₁ {𝓤 𝓥 𝓦} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓥}) → (-≈- : X → X → ◌̇ {𝓦}) → (φ : A → A → X) → (s : (g' : A → X) → Exists {𝓤, 𝓤 ⊔ 𝓦} pt A (λ a. ◌≈̇◌₁ {𝓤, 𝓥, 𝓦} A X -≈- (φ a) g')) → (f : X → X) → (x : A) → X

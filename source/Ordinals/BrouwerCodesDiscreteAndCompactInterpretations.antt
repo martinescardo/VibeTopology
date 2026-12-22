@@ -60,7 +60,7 @@ abbrev pub Κ : (fe : FunExt {0, 0}) → (x : B) → Ordᵀ
 
 -- @generated has-infs-of-complemented-subsets
 abbrev pub has-infs-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-infs-of-complemented-subsets = Ordinals⋅ToppedType.has-infs-of-complemented-subsets
+has-infs-of-complemented-subsets x = Ordinals⋅ToppedType.has-infs-of-complemented-subsets {𝓤} x
 
 -- @generated Κ-has-infs-of-complemented-subsets
 abbrev pub Κ-has-infs-of-complemented-subsets : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0, 1}) → (x : propext {0}) → (b : B) → has-infs-of-complemented-subsets {0} (Κ fe₀' b)
@@ -68,7 +68,7 @@ abbrev pub Κ-has-infs-of-complemented-subsets : (fe₀' : FunExt {0, 0}) → (f
 
 -- @generated has-least-roots-of-complemented-subsets
 abbrev pub has-least-roots-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-least-roots-of-complemented-subsets = Ordinals⋅ToppedType.has-least-roots-of-complemented-subsets
+has-least-roots-of-complemented-subsets x = Ordinals⋅ToppedType.has-least-roots-of-complemented-subsets {𝓤} x
 
 -- @generated Κ-has-least-roots-of-complemented-subsets
 abbrev pub Κ-has-least-roots-of-complemented-subsets : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {0, 1}) → (x : propext {0}) → (b : B) → has-least-roots-of-complemented-subsets {0} (Κ fe₀' b)
@@ -130,7 +130,7 @@ abbrev pub ℕ∞ᵒ : (fe : FunExt {0, 0}) → Ordinals⋅ToppedArithmetic.Ord�
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated II
 abbrev pub II : (fe : FunExt {0, 0}) → ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (ℕ∞ᵒ fe)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe ⌜ω+𝟙⌝))
@@ -142,7 +142,7 @@ abbrev pub ω : Ord
 
 -- @generated succₒ
 abbrev pub succₒ {𝓤} : (x : Ordinal {𝓤}) → Ordinalᵀ {𝓤}
-succₒ = Ordinals⋅ToppedArithmetic.succₒ
+succₒ x = Ordinals⋅ToppedArithmetic.succₒ {𝓤} x
 
 -- @generated I₁
 abbrev pub I₁ : (fe : FunExt {0, 0}) → ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ fe ⌜ω+𝟙⌝)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (succₒ {0} ω))
@@ -186,7 +186,7 @@ abbrev pub 𝟙ᵒ {𝓤} : Ordinalᵀ {𝓤}
 
 -- @generated ◌+ᵒ◌
 abbrev pub ◌+ᵒ◌ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (x : Ordinalᵀ {𝓤}) → (x' : Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-◌+ᵒ◌ fe = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} fe
+◌+ᵒ◌ fe x x' = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} fe x x'
 
 -- @generated II₁
 abbrev pub II₁ : (fe : FunExt {0, 0}) → (h : ◌⊴◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ fe ⌜ω+𝟚⌝)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe ⌜ω+𝟚⌝))) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe ⌜ω+𝟚⌝)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} fe (ℕ∞ᵒ fe) (𝟙ᵒ {0})))

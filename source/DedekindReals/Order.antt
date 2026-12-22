@@ -30,7 +30,7 @@ from VibeTopology.UF.SubtypeClassifier use holds-is-prop
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated I₄
 abbrev pub I₄ : (pt : propositional-truncations-exist₁ {0}) → (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x : Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p k q)) → Exists {0, 0} pt ℚ (λ k. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p k q)
@@ -168,7 +168,7 @@ III₂ pt₀ pt₁ x y ν = ℝ-not-less-is-greater-or-equal pt₀ pt₁ y x (II
 
 -- @generated ≤-ℝ-ℝ-antisym
 abbrev pub ≤-ℝ-ℝ-antisym : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : (Order-ℝ-ℝ pt₀).◌≤◌ x y) → (x'' : (Order-ℝ-ℝ pt₀).◌≤◌ y x) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y
-≤-ℝ-ℝ-antisym fe₀ fe₁ pe pt₀ pt₁ = ℝ-equality-from-left-cut' fe₀ fe₁ pe pt₀ pt₁
+≤-ℝ-ℝ-antisym fe₀ fe₁ pe pt₀ pt₁ x y x' x'' = ℝ-equality-from-left-cut' fe₀ fe₁ pe pt₀ pt₁ x y x' x''
 
 -- @generated ♯-is-tight
 abbrev pub ♯-is-tight : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : ¬◌ {0} (◌♯◌ pt₀ x y)) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y

@@ -91,7 +91,7 @@ section-embedding-gives-collapsible {X = X} {A = A'} r' s' η' = split-via-embed
 
 -- @generated has-split-support
 abbrev pub has-split-support {𝓤} : (pe : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-has-split-support pe = split-support-and-collapsibility.has-split-support {𝓤} pe
+has-split-support pe x = split-support-and-collapsibility.has-split-support {𝓤} pe x
 
 -- @generated section-embedding-gives-split-support
 abbrev pub section-embedding-gives-split-support {𝓤 𝓥} : (pe₀ : propositional-truncations-exist₁ {𝓤}) → (pe₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pe₀) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (r' : X → A) → (s' : A → X) → (η' : ◌∼◌ {𝓥, 𝓥} A (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓥} {X = A} {Y = X} {Z = λ x. A} r' s') (id {𝓥} {X = A})) → (x : is-embedding {𝓥, 𝓤} {X = A} {Y = X} s') → (x' : X) → has-split-support {𝓤} pe₀ (◌＝◌ {𝓤} {X = X} (s' (r' x')) x')

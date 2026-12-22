@@ -20,7 +20,7 @@ abbrev pub ∥◌∥ {𝓤} : (sq : general-set-quotients-exist⁼₂ {𝓤, 0})
 
 -- @generated ∣◌∣
 abbrev pub ∣◌∣ {𝓤} : (sq : general-set-quotients-exist⁼₂ {𝓤, 0}) → {X : ◌̇ {𝓤}} → (x : X) → ∥◌∥ {𝓤} sq X
-∣◌∣ sq {X = X} = (sq).η/ X record { pr₁ = λ x y. 𝟙 {0} ; pr₂ = record { pr₁ = λ x y. 𝟙-is-prop {0} ; pr₂ = record { pr₁ = λ x. record {  } ; pr₂ = record { pr₁ = λ x y x'. record {  } ; pr₂ = λ x y z x' x''. record {  } } } } }
+∣◌∣ sq {X = X} x = (sq).η/ X record { pr₁ = λ x' y. 𝟙 {0} ; pr₂ = record { pr₁ = λ x' y. 𝟙-is-prop {0} ; pr₂ = record { pr₁ = λ x'. record {  } ; pr₂ = record { pr₁ = λ x' y x''. record {  } ; pr₂ = λ x' y z x'' x'''. record {  } } } } } x
 
 -- @generated ∥∥-is-prop
 abbrev pub ∥∥-is-prop {𝓤} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 0, 𝓤} sq₀) → (X : ◌̇ {𝓤}) → (x : funext {𝓤, 𝓤}) → is-prop {𝓤} (∥◌∥ {𝓤} sq₀ X)

@@ -37,7 +37,7 @@ well-order fe {X = X} {A = A} Y j j_is_embedding -<- a o = pip.well-order {𝓤 
 
 -- @generated order
 abbrev pub order {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (Y : X → ◌̇ {𝓦}) → (j : X → A) → (j_is_embedding : is-embedding {𝓤, 𝓥} {X = X} {Y = A} j) → (-<- : (x : X) → Y x → Y x → ◌̇ {𝓦}) → (a : A) → (x : ◌/◌ {𝓤, 𝓥, 𝓦, 𝓤, 𝓥, 𝓦} X {A = A} Y j j_is_embedding -<- a X A Y j a) → (x' : ◌/◌ {𝓤, 𝓥, 𝓦, 𝓤, 𝓥, 𝓦} X {A = A} Y j j_is_embedding -<- a X A Y j a) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-order {X = X} {A = A} Y j j_is_embedding -<- a = ◌≺◌ {𝓤, 𝓥, 𝓦} {X = X} {A = A} Y j j_is_embedding -<- a
+order {X = X} {A = A} Y j j_is_embedding -<- a x x' = ◌≺◌ {𝓤, 𝓥, 𝓦} {X = X} {A = A} Y j j_is_embedding -<- a x x'
 
 -- @generated decidable-fibers-give-trichotomy
 abbrev pub decidable-fibers-give-trichotomy {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (Y : X → ◌̇ {𝓦}) → (j : X → A) → (j_is_embedding : is-embedding {𝓤, 𝓥} {X = X} {Y = A} j) → (-<- : (x : X) → Y x → Y x → ◌̇ {𝓦}) → (a : A) → (x : is-decidable {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = A} j a)) → (x' : (x' : X) → is-trichotomous-order {𝓦, 𝓦} {X = Y x'} (-<- x')) → is-trichotomous-order {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = ◌/◌ {𝓤, 𝓥, 𝓦, 𝓤, 𝓥, 𝓦} X {A = A} Y j j_is_embedding -<- a X A Y j a} (◌≺◌ {𝓤, 𝓥, 𝓦} {X = X} {A = A} Y j j_is_embedding -<- a)

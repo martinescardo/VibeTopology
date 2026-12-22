@@ -16,15 +16,15 @@ at-most-one-extending-hom {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 
 
 -- @generated at-most-one-extending-hom'
 abbrev pub at-most-one-extending-hom' {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓣, 𝓤} A) → (𝓑 : 𝓛-alg {𝓣, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i) → (patternInTele0 : Hom {𝓣, 𝓤, 𝓥} A B 𝓐 𝓑) → (patternInTele1 : Hom {𝓣, 𝓤, 𝓥} A B 𝓐 𝓑) → (x : ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤, 𝓥} {X = G} {Y = A} {Z = λ x. B} (patternInTele0).pr₁ i) j) → (x' : ◌∼◌ {𝓦, 𝓥} G (λ x'. B) (◌∘◌ {𝓦, 𝓤, 𝓥} {X = G} {Y = A} {Z = λ x'. B} (patternInTele1).pr₁ i) j) → ◌∼◌ {𝓤, 𝓥} A (λ x''. B) (patternInTele0).pr₁ (patternInTele1).pr₁
-at-most-one-extending-hom' {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = free-algebra-eliminators.at-most-one-extending-hom' {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j
+at-most-one-extending-hom' {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 patternInTele1 x x' = free-algebra-eliminators.at-most-one-extending-hom' {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j patternInTele0 patternInTele1 x x'
 
 -- @generated the-only-hom-extension
 abbrev pub the-only-hom-extension {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓣, 𝓤} A) → (𝓑 : 𝓛-alg {𝓣, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i) → (patternInTele0 : Hom {𝓣, 𝓤, 𝓥} A B 𝓐 𝓑) → (x : ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤, 𝓥} {X = G} {Y = A} {Z = λ x. B} (patternInTele0).pr₁ i) j) → ◌∼◌ {𝓤, 𝓥} A (λ x'. B) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j)
-the-only-hom-extension {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = free-algebra-eliminators.the-only-hom-extension {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j
+the-only-hom-extension {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 x = free-algebra-eliminators.the-only-hom-extension {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j patternInTele0 x
 
 -- @generated unique-hom
 abbrev pub unique-hom {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓣, 𝓤} A) → (𝓑 : 𝓛-alg {𝓣, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i) → (x : A) → B
-unique-hom {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j
+unique-hom {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ x = free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j x
 
 -- @generated unique-hom-is-extension
 abbrev pub unique-hom-is-extension {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓣, 𝓤} A) → (𝓑 : 𝓛-alg {𝓣, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i) → ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤, 𝓥} {X = G} {Y = A} {Z = λ x. B} (free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j) i) j

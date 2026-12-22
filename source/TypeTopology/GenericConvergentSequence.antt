@@ -339,7 +339,7 @@ abbrev pub ℕ∞-is-totally-separated : (x : funext₀) → is-totally-separate
 
 -- @generated stays-zero
 abbrev pub stays-zero : (u : ℕ∞) → (n : ℕ) → (x : ◌＝◌ {0} {X = 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι u n) ₀) → ◌＝◌ {0} {X = 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι u (succ n)) ₀
-stays-zero r n p' = ₀-minimal {b = (canonical-map-ℕ∞-ℕ→𝟚).ι record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } (succ n)} (transport {0, 0} {X = 𝟚} (◌≤₂◌ ((r).pr₁ (succ n))) {x = (canonical-map-ℕ∞-ℕ→𝟚).ι record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } n} {y = ₀} p' ((r).pr₂ n))
+stays-zero r n p' = ₀-minimal {b = (canonical-map-ℕ∞-ℕ→𝟚).ι r (succ n)} (transport {0, 0} {X = 𝟚} (◌≤₂◌ ((r).pr₁ (succ n))) {x = (canonical-map-ℕ∞-ℕ→𝟚).ι r n} {y = ₀} p' ((r).pr₂ n))
 
 -- @generated +-stays-zero
 abbrev pub +-stays-zero : (u : ℕ∞) → (n₀ : ℕ) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι n₀) u) → (n : ℕ) → ◌＝◌ {0} {X = 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι u (Naturals⋅Addition.◌+◌ n₀ n)) ₀
@@ -832,7 +832,7 @@ abbrev pub ℕ∞-cases-Zero {𝓤} : (fe : funext₀) → {X : ◌̇ {𝓤}} �
 abbrev pub max-fin : (x : funext₀) → (m' : ℕ) → (n : ℕ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} ((Canonical-Map-ℕ-ℕ∞).ι (Naturals⋅Order.max m' n)) (max ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n))
 max-fin fe zero n = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} {x = max ((Canonical-Map-ℕ-ℕ∞).ι zero) ((Canonical-Map-ℕ-ℕ∞).ι n)} {y = (Canonical-Map-ℕ-ℕ∞).ι (Naturals⋅Order.max zero n)} (max0-property ((Canonical-Map-ℕ-ℕ∞).ι n))
 max-fin fe (succ m') zero = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} {x = max ((Canonical-Map-ℕ-ℕ∞).ι (succ m')) ((Canonical-Map-ℕ-ℕ∞).ι zero)} {y = (Canonical-Map-ℕ-ℕ∞).ι (Naturals⋅Order.max (succ m') zero)} (max0-property' fe ((Canonical-Map-ℕ-ℕ∞).ι (succ m')))
-max-fin fe (succ m') (succ n) = let r = max ((Canonical-Map-ℕ-ℕ∞).ι (succ m')) ((Canonical-Map-ℕ-ℕ∞).ι (succ n)) in let r' = Succ (max ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n)) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (Succ ((Canonical-Map-ℕ-ℕ∞).ι (Naturals⋅Order.max m' n))) {y = r'} {z = r} (ap {0, 0} {X = ℕ∞} {Y = ℕ∞} Succ {x = (Canonical-Map-ℕ-ℕ∞).ι (Naturals⋅Order.max m' n)} {x' = max ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n)} (max-fin fe m' n)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} r' {y = max (Succ ((Canonical-Map-ℕ-ℕ∞).ι m')) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n))} {z = r} (max-Succ fe ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n)) (refl {x = r}))
+max-fin fe (succ m') (succ n) = let r = max ((Canonical-Map-ℕ-ℕ∞).ι (succ m')) ((Canonical-Map-ℕ-ℕ∞).ι (succ n)) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (Succ ((Canonical-Map-ℕ-ℕ∞).ι (Naturals⋅Order.max m' n))) {y = Succ (max ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n))} {z = r} (ap {0, 0} {X = ℕ∞} {Y = ℕ∞} Succ {x = (Canonical-Map-ℕ-ℕ∞).ι (Naturals⋅Order.max m' n)} {x' = max ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n)} (max-fin fe m' n)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (Succ (max ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n))) {y = max (Succ ((Canonical-Map-ℕ-ℕ∞).ι m')) (Succ ((Canonical-Map-ℕ-ℕ∞).ι n))} {z = r} (max-Succ fe ((Canonical-Map-ℕ-ℕ∞).ι m') ((Canonical-Map-ℕ-ℕ∞).ι n)) (refl {x = r}))
 
 -- @generated ◌≣◌
 abbrev pub ◌≣◌ : (x : ℕ∞) → (x' : ℕ) → ◌̇ {0}

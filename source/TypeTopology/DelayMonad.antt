@@ -327,11 +327,11 @@ k̅ {X = X} {Y = Y} k = λ x. forget-value {𝓤, 𝓥} {X = X} {Y = Y} (k x)
 
 -- @generated 𝟙+
 abbrev pub 𝟙+ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : ◌+◌ {0, 𝓤} (𝟙 {0}) X) → ◌+◌ {0, 𝓥} (𝟙 {0}) Y
-𝟙+ = CoNaturals⋅UniversalProperty.𝟙+
+𝟙+ {X = X} {Y = Y} x x' = CoNaturals⋅UniversalProperty.𝟙+ {𝓤, 𝓥} {X = X} {Y = Y} x x'
 
 -- @generated SUCC
 abbrev pub SUCC : (x : ◌+◌ {0, 0} (𝟙 {0}) ℕ∞) → ℕ∞
-SUCC = CoNaturals⋅UniversalProperty.SUCC
+SUCC x = CoNaturals⋅UniversalProperty.SUCC x
 
 -- @generated time-SUCC
 abbrev pub time-SUCC {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (k : Y → ◌+◌ {𝓤, 𝓥} X Y) → (t : Y → ℕ∞) → (w : ◌+◌ {𝓤, 𝓥} X Y) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (time {𝓤, 𝓥} {X = X} {Y = Y} k t w) (SUCC (𝟙+ {𝓥, 0} {X = Y} {Y = ℕ∞} t (forget-value {𝓤, 𝓥} {X = X} {Y = Y} w)))
@@ -340,7 +340,7 @@ time-SUCC {X = X} {Y = Y} k t (inr y') = refl {x = time {𝓤, 𝓥} {X = X} {Y 
 
 -- @generated is-homomorphism
 abbrev pub is-homomorphism {𝓤} : {X : ◌̇ {𝓤}} → (x : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → (x' : X → ℕ∞) → ◌̇ {𝓤}
-is-homomorphism = CoNaturals⋅UniversalProperty.is-homomorphism
+is-homomorphism {X = X} x x' = CoNaturals⋅UniversalProperty.is-homomorphism {𝓤} {X = X} x x'
 
 -- @generated g
 abbrev pub g {𝓤 𝓥} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {𝓥, 0}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (k : Y → ◌+◌ {𝓤, 𝓥} X Y) → (t : Y → ℕ∞) → (x : is-homomorphism {𝓥} {X = Y} (k̅ {𝓤, 𝓥} {X = X} {Y = Y} k) t) → ◌∼◌ {𝓥, 0} Y (λ x'. ℕ∞) t (time* {𝓤, 𝓥} {X = X} {Y = Y} k t)

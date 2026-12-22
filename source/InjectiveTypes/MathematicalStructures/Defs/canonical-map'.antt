@@ -23,7 +23,7 @@ I ua₀ ua₁ S T T_refl p A s = dfunext {𝓤, 𝓥} (fe' {𝓤, 𝓥} ua₀ ua
 
 -- @generated ρ
 abbrev pub ρ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (x : S (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A)) → (h : ◌holds {𝓤} p) → S (A h)
-ρ ua S T T_refl p A = canonical-map.ρ {𝓤, 𝓥} ua S p A
+ρ ua S T T_refl p A x h = canonical-map.ρ {𝓤, 𝓥} ua S p A x h
 
 -- @generated ρ-and-τ-agree
 abbrev pub ρ-and-τ-agree {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓤 ⊔ 𝓥} (S (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A)) (λ x. (h : ◌holds {𝓤} p) → S (A h)) (ρ {𝓤, 𝓥} ua₀ S T T_refl p A) (τ {𝓤, 𝓥} ua₀ S T T_refl p A)
@@ -31,7 +31,7 @@ abbrev pub ρ-and-τ-agree {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ 
 
 -- @generated π
 abbrev pub π {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (h : ◌holds {𝓤} p) → ◌≃◌ {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A) (A h)
-π ua S T T_refl p A = canonical-map.π {𝓤, 𝓥} ua S p A
+π ua S T T_refl p A h = canonical-map.π {𝓤, 𝓥} ua S p A h
 
 -- @generated hp
 abbrev pub hp {𝓤 𝓥} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → is-prop {𝓤} (◌holds {𝓤} p)
@@ -39,17 +39,17 @@ hp S T T_refl p A = canonical-map.hp {𝓤, 𝓥} S p A
 
 -- @generated remark-π
 abbrev pub remark-π {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (h : ◌holds {𝓤} p) → (α : Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A) → ◌＝◌ {𝓤} {X = A h} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A} {Y = A h} (canonical-map.π {𝓤, 𝓥} ua S p A h) α) (α h)
-remark-π ua S T T_refl p A = canonical-map.remark-π {𝓤, 𝓥} ua S p A
+remark-π ua S T T_refl p A h α = canonical-map.remark-π {𝓤, 𝓥} ua S p A h α
 
 -- @generated remark-π⁻¹
 abbrev pub remark-π⁻¹ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (h : ◌holds {𝓤} p) → (a : A h) → ◌＝◌ {𝓤} {X = (x : ◌holds {𝓤} p) → A x} (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A} {Y = A h} (canonical-map.π {𝓤, 𝓥} ua S p A h) a) (λ h'. transport {𝓤, 𝓤} {X = ◌holds {𝓤} p} A {x = h} {y = h'} (canonical-map.hp {𝓤, 𝓥} S p A h h') a)
-remark-π⁻¹ ua S T T_refl p A = canonical-map.remark-π⁻¹ {𝓤, 𝓥} ua S p A
+remark-π⁻¹ ua S T T_refl p A h a = canonical-map.remark-π⁻¹ {𝓤, 𝓥} ua S p A h a
 
 -- @generated remark-ρ
 abbrev pub remark-ρ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (s : S (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A)) → (h : ◌holds {𝓤} p) → ◌＝◌ {𝓥} {X = S (A h)} (canonical-map.ρ {𝓤, 𝓥} ua S p A s h) (transport {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S {x = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A} {y = A h} (eqtoid {𝓤} ua (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A) (A h) (canonical-map.π {𝓤, 𝓥} ua S p A h)) s)
-remark-ρ ua S T T_refl p A = canonical-map.remark-ρ {𝓤, 𝓥} ua S p A
+remark-ρ ua S T T_refl p A s h = canonical-map.remark-ρ {𝓤, 𝓥} ua S p A s h
 
 -- @generated ϕ
 abbrev pub ϕ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (T_refl : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (h : ◌holds {𝓤} p) → ◌＝◌ {𝓤 + 1} {X = Type (𝓤 ⊔ 𝓤)} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A) (A h)
-ϕ ua S T T_refl p A = canonical-map.ϕ {𝓤, 𝓥} ua S p A
+ϕ ua S T T_refl p A h = canonical-map.ϕ {𝓤, 𝓥} ua S p A h
 

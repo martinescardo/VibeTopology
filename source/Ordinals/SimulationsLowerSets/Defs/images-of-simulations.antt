@@ -23,7 +23,7 @@ f α β 𝕗 = (𝕗).pr₁
 
 -- @generated image-as-subset
 abbrev pub image-as-subset {𝓤 𝓤₁ 𝓥} : (α : Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → 𝓟 {𝓤₁ ⊔ 𝓥, 𝓥} Y
-image-as-subset α pt = 𝓟-image-image-as-subset {𝓤₁, 𝓥} pt
+image-as-subset α pt {X = X} {Y = Y} f' = 𝓟-image-image-as-subset {𝓤₁, 𝓥} pt {X = X} {Y = Y} f'
 
 -- @generated II
 abbrev pub II {𝓤} : (α : Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (β : Ordinal {𝓤}) → (𝕗 : ◌⊴◌ {𝓤, 𝓤} β α) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → (a_in_im : ◌holds {𝓤} (image-as-subset {𝓤, 𝓤, 𝓤} α pt {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} (f {𝓤} α β 𝕗) (f {𝓤} α β 𝕗 y))) → (l : (underlying-type-of-ordinal {𝓤}).underlying-order α a (f {𝓤} α β 𝕗 y)) → Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) (λ x. ◌×'◌ {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).underlying-order β x y) (◌＝◌ {𝓤} {X = (α).pr₁} (f {𝓤} α β 𝕗 x) a))
@@ -55,7 +55,7 @@ abbrev pub σ {𝓤} : (α : Ordinal {𝓤}) → (pt₀ : propositional-truncati
 
 -- @generated ι
 abbrev pub ι {𝓤} : (α : Ordinal {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (β : Ordinal {𝓤}) → (f' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (f_sim : is-simulation {𝓤, 𝓤} β α f') → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (σ {𝓤} α pt₀ pt₁ β f' f_sim)
-ι α pt₀ pt₁ β f' f_sim = corestriction {𝓤, 𝓤} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} f'
+ι α pt₀ pt₁ β f' f_sim x = corestriction {𝓤, 𝓤} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} f' x
 
 -- @generated III
 abbrev pub III {𝓤} : (α : Ordinal {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (β : Ordinal {𝓤}) → (f' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (f_sim : is-simulation {𝓤, 𝓤} β α f') → is-order-reflecting {𝓤, 𝓤} β (σ {𝓤} α pt₀ pt₁ β f' f_sim) (ι {𝓤} α pt₀ pt₁ β f' f_sim)
@@ -75,5 +75,5 @@ image-of-simulation-ordinal-≃ₒ ua α pt₀ pt₁ β r = record { pr₁ = ι 
 
 -- @generated 𝓟-image
 abbrev pub 𝓟-image {𝓤 𝓤₁ 𝓥 𝓦} : (α : Ordinal {𝓤}) → (pt : propositional-truncations-exist₁ {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : 𝓟 {𝓦, 𝓤₁} X) → 𝓟 {(𝓤₁ ⊔ 𝓥) ⊔ 𝓦, 𝓥} Y
-𝓟-image α pt = 𝓟-image-𝓟-image {𝓤₁, 𝓥, 𝓦} pt
+𝓟-image α pt {X = X} {Y = Y} x x' = 𝓟-image-𝓟-image {𝓤₁, 𝓥, 𝓦} pt {X = X} {Y = Y} x x'
 

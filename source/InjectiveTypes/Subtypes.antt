@@ -68,7 +68,7 @@ necessary-condition-for-injectivity-of-subtype D P P_is_prop_valued = λ x. (can
 
 -- @generated ainjective-subtype-if-retract
 abbrev pub ainjective-subtype-if-retract {𝓤 𝓥 𝓦 𝓣} : (D : ◌̇ {𝓤}) → (P : D → ◌̇ {𝓥}) → (P_is_prop_valued : (d : D) → is-prop {𝓥} (P d)) → (x : ainjective-type {𝓤, 𝓦, 𝓣} D) → (x' : retract◌of◌ {𝓤 ⊔ 𝓥, 𝓤} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P) D) → ainjective-type {𝓤 ⊔ 𝓥, 𝓦, 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P)
-ainjective-subtype-if-retract D P P_is_prop_valued = retract-of-ainjective {𝓤 ⊔ 𝓥, 𝓤, 𝓦, 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P) D
+ainjective-subtype-if-retract D P P_is_prop_valued x x' = retract-of-ainjective {𝓤 ⊔ 𝓥, 𝓤, 𝓦, 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P) D x x'
 
 -- @generated I₁
 abbrev pub I₁ {𝓤 𝓥} : (D : ◌̇ {𝓤}) → (P : D → ◌̇ {𝓥}) → (P_is_prop_valued : (d : D) → is-prop {𝓥} (P d)) → (h : endomap-with-values-and-fixed-point-conditions {𝓤, 𝓥} D P P_is_prop_valued) → has-retraction {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P} {Y = D} (s {𝓤, 𝓥} D P P_is_prop_valued)

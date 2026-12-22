@@ -36,11 +36,11 @@ is-defined X K K_is_set = Lifting⋅Construction.is-defined {𝓣, _}
 
 -- @generated Exists
 abbrev pub Exists {𝓣 𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X' : ◌̇ {𝓤₁}) → (Y : X' → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-Exists X K K_is_set pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+Exists X K K_is_set pt X' Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X' Y
 
 -- @generated I₂
 abbrev pub I₂ {𝓣 𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (P : ◌̇ {𝓣}) → (i : is-prop {𝓣} P) → (φ : P → A {𝓣, 𝓤} X K K_is_set) → (x : Exists {𝓣, 𝓤, 𝓣, 𝓣} X K K_is_set pt₀ X (λ x. Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (φ p' x)))) → Sigma {𝓣, 𝓣} P (λ p'. Exists {𝓣, 𝓤, 𝓣, 𝓣} X K K_is_set pt₀ X (λ x'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x') (φ p' x')))
-I₂ pt₀ pt₁ X K K_is_set P i φ = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x. Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (φ p' x)))) (Sigma {𝓣, 𝓣} P (λ p'. Exists {𝓣, 𝓤, 𝓣, 𝓣} X K K_is_set pt₀ X (λ x. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (φ p' x)))) (Σ-is-prop {𝓣, 𝓣} {X = P} (λ x. PropositionalTruncation.∃ {𝓣, 𝓣} pt₀ {X = X} (λ x'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x') (φ x x'))) i (λ x. PropositionalTruncation.∃-is-prop {𝓣, 𝓣} pt₀ X (λ x'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x') (φ x x')))) (λ patternInTele0. record { pr₁ = (patternInTele0).pr₂.pr₁ ; pr₂ = (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ v. (φ (patternInTele0).pr₂.pr₁ v).pr₁)) record { pr₁ = (patternInTele0).pr₁ ; pr₂ = (patternInTele0).pr₂.pr₂ } })
+I₂ pt₀ pt₁ X K K_is_set P i φ x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x'. Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x') (φ p' x')))) (Sigma {𝓣, 𝓣} P (λ p'. Exists {𝓣, 𝓤, 𝓣, 𝓣} X K K_is_set pt₀ X (λ x'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x') (φ p' x')))) (Σ-is-prop {𝓣, 𝓣} {X = P} (λ x'. PropositionalTruncation.∃ {𝓣, 𝓣} pt₀ {X = X} (λ x''. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x'') (φ x' x''))) i (λ x'. PropositionalTruncation.∃-is-prop {𝓣, 𝓣} pt₀ X (λ x''. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x'') (φ x' x'')))) (λ patternInTele0. record { pr₁ = (patternInTele0).pr₂.pr₁ ; pr₂ = (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ v. (φ (patternInTele0).pr₂.pr₁ v).pr₁)) record { pr₁ = (patternInTele0).pr₁ ; pr₂ = (patternInTele0).pr₂.pr₂ } }) x
 
 -- @generated 𝓛
 abbrev pub 𝓛 {𝓣 𝓤 𝓤₁} : (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (x : ◌̇ {𝓤₁}) → ◌̇ {(𝓣 + 1) ⊔ 𝓤₁}
@@ -104,7 +104,7 @@ G-is-set fe₀ pe pt fe₁ fe₂ X K K_is_set x y = Σ-is-set {(𝓣 + 1) ⊔ �
 
 -- @generated free-algebras-in-the-category-of-sets-⨆
 abbrev pub free-algebras-in-the-category-of-sets-⨆ {𝓣 𝓤 𝓤₁} : (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (X' : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X') → Lifting⋅Algebras.extension-op {𝓣, (𝓣 + 1) ⊔ 𝓤₁} (Lifting⋅Algebras.𝓛 {𝓣, 𝓤₁} X')
-free-algebras-in-the-category-of-sets-⨆ X K K_is_set = free-algebras-in-the-category-of-sets.⨆ {𝓣, _}
+free-algebras-in-the-category-of-sets-⨆ X K K_is_set X' X_is_set = free-algebras-in-the-category-of-sets.⨆ {𝓣, 𝓤₁} X' X_is_set
 
 -- @generated ⨆
 abbrev pub ⨆ {𝓣 𝓤} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (fe₁ : Fun-Ext {𝓣, (𝓣 + 1) ⊔ 𝓤}) → (fe₂ : Fun-Ext {𝓣, 𝓤}) → (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → Lifting⋅Algebras.extension-op {𝓣, (𝓣 + 1) ⊔ 𝓤} (Lifting⋅Algebras.𝓛 {𝓣, (𝓣 + 1) ⊔ 𝓤} (G {𝓣, 𝓤} pt X K K_is_set))
@@ -144,7 +144,7 @@ abbrev pub ι {𝓣 𝓤} : (pt : propositional-truncations-exist₁ {𝓣}) →
 
 -- @generated I₁
 abbrev pub I₁ {𝓣 𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (P : ◌̇ {𝓣}) → (φ : P → G {𝓣, 𝓤} pt₀ X K K_is_set) → (i : is-prop {𝓣} P) → (x : Exists {𝓣, 𝓤, 𝓣, 𝓣} X K K_is_set pt₀ X (λ x. Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (ι {𝓣, 𝓤} pt₀ X K K_is_set (φ p') x)))) → P
-I₁ pt₀ pt₁ X K K_is_set P φ i = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x. Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (ι {𝓣, 𝓤} pt₀ X K K_is_set (φ p') x)))) P i (λ patternInTele0. (patternInTele0).pr₂.pr₁)
+I₁ pt₀ pt₁ X K K_is_set P φ i x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x'. Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x') (ι {𝓣, 𝓤} pt₀ X K K_is_set (φ p') x')))) P i (λ patternInTele0. (patternInTele0).pr₂.pr₁) x
 
 -- @generated III₀
 abbrev pub III₀ {𝓣 𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (P : ◌̇ {𝓣}) → (φ : P → G {𝓣, 𝓤} pt₀ X K K_is_set) → (i : is-prop {𝓣} P) → (e : Exists {𝓣, 𝓤, 𝓣, 𝓣} X K K_is_set pt₀ X (λ x. Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (ι {𝓣, 𝓤} pt₀ X K K_is_set (φ p') x)))) → (x : X) → (x' : Sigma {𝓣, 𝓣} P (λ p'. is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (ι {𝓣, 𝓤} pt₀ X K K_is_set (φ p') x))) → is-defined {𝓣, 𝓤, 𝓤} X K K_is_set (K x) (ι {𝓣, 𝓤} pt₀ X K K_is_set (φ (I₁ {𝓣, 𝓤} pt₀ pt₁ X K K_is_set P φ i e)) x)
@@ -176,7 +176,7 @@ III fe₀ pe pt₀ pt₁ fe₁ fe₂ X K K_is_set P φ i e = dfunext {𝓣, (�
 
 -- @generated h
 abbrev pub h {𝓣 𝓤} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (fe₁ : Fun-Ext {𝓣, (𝓣 + 1) ⊔ 𝓤}) → (fe₂ : Fun-Ext {𝓣, 𝓤}) → (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (x : 𝓛 {𝓣, 𝓤, (𝓣 + 1) ⊔ 𝓤} X K K_is_set (G {𝓣, 𝓤} pt X K K_is_set)) → A {𝓣, 𝓤} X K K_is_set
-h fe₀ pe pt fe₁ fe₂ X K K_is_set = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, (𝓣 + 1) ⊔ 𝓤, (𝓣 + 1) ⊔ 𝓤} (G {𝓣, 𝓤} pt X K K_is_set) (G-is-set {𝓣, 𝓤} fe₀ pe pt fe₁ fe₂ X K K_is_set) {A = A {𝓣, 𝓤} X K K_is_set} (A-is-set {𝓣, 𝓤} fe₀ pe fe₁ fe₂ X K K_is_set) (𝓐 {𝓣, 𝓤} fe₀ pe fe₁ fe₂ X K K_is_set) (λ r. (r).pr₁)
+h fe₀ pe pt fe₁ fe₂ X K K_is_set x = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, (𝓣 + 1) ⊔ 𝓤, (𝓣 + 1) ⊔ 𝓤} (G {𝓣, 𝓤} pt X K K_is_set) (G-is-set {𝓣, 𝓤} fe₀ pe pt fe₁ fe₂ X K K_is_set) {A = A {𝓣, 𝓤} X K K_is_set} (A-is-set {𝓣, 𝓤} fe₀ pe fe₁ fe₂ X K K_is_set) (𝓐 {𝓣, 𝓤} fe₀ pe fe₁ fe₂ X K K_is_set) (λ r. (r).pr₁) x
 
 -- @generated IV
 abbrev pub IV {𝓣 𝓤} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (fe₁ : Fun-Ext {𝓣, (𝓣 + 1) ⊔ 𝓤}) → (fe₂ : Fun-Ext {𝓣, 𝓤}) → (X : ◌̇ {𝓣}) → (K : X → ◌̇ {𝓤}) → (K_is_set : (x : X) → is-set {𝓤} (K x)) → (P : ◌̇ {𝓣}) → (φ : P → G {𝓣, 𝓤} pt₀ X K K_is_set) → (i : is-prop {𝓣} P) → ◌∼◌ {𝓣, (𝓣 + 1) ⊔ 𝓤} (Lifting⋅Construction.is-defined {𝓣, (𝓣 + 1) ⊔ 𝓤} (G {𝓣, 𝓤} pt₀ X K K_is_set) (h⁻¹ {𝓣, 𝓤} pt₀ X K K_is_set (h {𝓣, 𝓤} fe₀ pe pt₀ fe₁ fe₂ X K K_is_set record { pr₁ = P ; pr₂ = record { pr₁ = φ ; pr₂ = i } }))) (λ x. G {𝓣, 𝓤} pt₀ X K K_is_set) (value {𝓣, 𝓤, (𝓣 + 1) ⊔ 𝓤} X K K_is_set (G {𝓣, 𝓤} pt₀ X K K_is_set) (h⁻¹ {𝓣, 𝓤} pt₀ X K K_is_set (h {𝓣, 𝓤} fe₀ pe pt₀ fe₁ fe₂ X K K_is_set record { pr₁ = P ; pr₂ = record { pr₁ = φ ; pr₂ = i } }))) (λ x. φ (I₁ {𝓣, 𝓤} pt₀ pt₁ X K K_is_set P φ i x))

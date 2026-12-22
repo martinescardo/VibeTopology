@@ -13,11 +13,11 @@ pub mod construction-using-quotient
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated fe
 abbrev pub fe {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → FunExt {𝓤, 𝓥}
@@ -29,11 +29,11 @@ fe' ua₀ ua₁ X A = fe {𝓤, 𝓥} ua₀ ua₁ X A
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated -'◌-◌-⟨◌⟩
 abbrev pub -'◌-◌-⟨◌⟩ {𝓤 𝓥} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (x : Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} α β) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β
--'◌-◌-⟨◌⟩ = Ordinals⋅OrdinalOfOrdinals.-'◌-◌-⟨◌⟩
+-'◌-◌-⟨◌⟩ α β x x' = Ordinals⋅OrdinalOfOrdinals.-'◌-◌-⟨◌⟩ {𝓤, 𝓥} α β x x'
 
 -- @generated pe
 abbrev pub pe {𝓤} : (ua : Univalence {𝓤}) → PropExt {𝓤}

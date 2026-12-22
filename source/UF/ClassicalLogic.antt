@@ -111,7 +111,7 @@ WEM-gives-typal-WEM fe wem' A = Cases {𝓤, 𝓤, 𝓤} {X = ¬◌ {𝓤} (¬�
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} Y = PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} Y
 
 -- @generated γ
 abbrev pub γ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (em : EM {𝓤 ⊔ 𝓥}) → (f' : ¬◌ {𝓤 ⊔ 𝓥} ((x : X) → ¬◌ {𝓥} (A x))) → ¬¬◌ {𝓤 ⊔ 𝓥} (∃ {𝓤, 𝓥} pt {X = X} A)
@@ -119,7 +119,7 @@ abbrev pub γ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated not-Π-not-implies-∃
 abbrev pub not-Π-not-implies-∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (x : EM {𝓤 ⊔ 𝓥}) → (x' : ¬◌ {𝓤 ⊔ 𝓥} ((x' : X) → ¬◌ {𝓥} (A x'))) → Exists {𝓤, 𝓥} pt X A
@@ -191,7 +191,7 @@ non-contradiction X r = (r).pr₂ (r).pr₁
 
 -- @generated ◌∨'◌
 abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌∨'◌ pt = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt
+◌∨'◌ pt x x' = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt x x'
 
 -- @generated I₃
 abbrev pub I₃ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe : funext {𝓤, 0}) → (dm : De-Morgan {𝓤} pt) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (x : ¬◌ {𝓤} (◌×'◌ {𝓤, 𝓤} P (¬◌ {𝓤} P))) → ◌∨'◌ {𝓤, 𝓤} pt (¬◌ {𝓤} P) (¬¬◌ {𝓤} P)

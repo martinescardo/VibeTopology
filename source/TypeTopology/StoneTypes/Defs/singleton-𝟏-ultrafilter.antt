@@ -36,7 +36,7 @@ VII {P = P} P_is_prop c A B e e₀ x = max𝟚-lemma-converse {a = A x} {b = B x
 
 -- @generated singleton-𝟏-property₂
 abbrev pub singleton-𝟏-property₂ {𝓤} : {P : ◌̇ {𝓤}} → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (A : Clopen {𝓤} P) → (x : (x : P) → ◌∈◌ {𝓤} {X = P} x A) → ◌∈◌ {𝓤} {X = P → 𝟚} A (singleton-𝟏 {𝓤} P P_is_prop c)
-singleton-𝟏-property₂ {P = P} P_is_prop c = characteristic-clopen-property₂ {𝓤, 𝓤} {X = P → 𝟚} (λ x. (x' : P) → ◌＝◌ {0} {X = 𝟚} (x x') ₁) c
+singleton-𝟏-property₂ {P = P} P_is_prop c A x = characteristic-clopen-property₂ {𝓤, 𝓤} {X = P → 𝟚} (λ x'. (x'' : P) → ◌＝◌ {0} {X = 𝟚} (x' x'') ₁) c A x
 
 -- @generated II₂
 abbrev pub II₂ {𝓤} : (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (A : Clopen {𝓤} P) → (B : Clopen {𝓤} P) → (x : ◌＝◌ {0} {X = 𝟚} (max𝟚 (◌ϵ◌ {𝓤} {X = P → 𝟚} A (singleton-𝟏 {𝓤} P P_is_prop c)) (◌ϵ◌ {𝓤} {X = P → 𝟚} B (singleton-𝟏 {𝓤} P P_is_prop c))) ₁) → ◌∈◌ {𝓤} {X = P → 𝟚} (◌∪◌ {𝓤} P A B) (singleton-𝟏 {𝓤} P P_is_prop c)
@@ -52,7 +52,7 @@ VI P P_is_prop c A B e e₀ e₁ = max𝟚-lemma-converse {a = (which-of {𝓤, 
 
 -- @generated σ₁
 abbrev pub σ₁ {𝓤} : {P : ◌̇ {𝓤}} → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (A : Clopen {𝓤} P) → (B : Clopen {𝓤} P) → (e : ◌∈◌ {𝓤} {X = P → 𝟚} (◌∪◌ {𝓤} P A B) (singleton-𝟏 {𝓤} P P_is_prop c)) → (x : P) → ◌∈◌ {𝓤} {X = P} x (◌∪◌ {𝓤} P A B)
-σ₁ {P = P} P_is_prop c A B e = singleton-𝟏-property₁ {𝓤} {P = P} P_is_prop c (λ x. max𝟚 (A x) (B x)) e
+σ₁ {P = P} P_is_prop c A B e x = singleton-𝟏-property₁ {𝓤} {P = P} P_is_prop c (λ x'. max𝟚 (A x') (B x')) e x
 
 -- @generated singleton-𝟏-property₀
 abbrev pub singleton-𝟏-property₀ {𝓤} : (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (A : Clopen {𝓤} P) → (x : ◌∉◌ {𝓤} {X = P → 𝟚} A (singleton-𝟏 {𝓤} P P_is_prop c)) → ¬◌ {𝓤} ((x' : P) → ◌∈◌ {𝓤} {X = P} x' A)
@@ -108,7 +108,7 @@ II₁ P P_is_prop c A B e = singleton-𝟏-property₂ {𝓤} {P = P} P_is_prop 
 
 -- @generated σ
 abbrev pub σ {𝓤} : {P : ◌̇ {𝓤}} → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (A : Clopen {𝓤} P) → (B : Clopen {𝓤} P) → (e : ◌∈◌ {𝓤} {X = P → 𝟚} (◌∩◌ {𝓤} P A B) (singleton-𝟏 {𝓤} P P_is_prop c)) → (x : P) → ◌∈◌ {𝓤} {X = P} x (◌∩◌ {𝓤} P A B)
-σ {P = P} P_is_prop c A B e = singleton-𝟏-property₁ {𝓤} {P = P} P_is_prop c (λ x. min𝟚 (A x) (B x)) e
+σ {P = P} P_is_prop c A B e x = singleton-𝟏-property₁ {𝓤} {P = P} P_is_prop c (λ x'. min𝟚 (A x') (B x')) e x
 
 -- @generated IV₁
 abbrev pub IV₁ {𝓤} : (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (A : Clopen {𝓤} P) → (B : Clopen {𝓤} P) → (e : ◌∈◌ {𝓤} {X = P → 𝟚} (◌∩◌ {𝓤} P A B) (singleton-𝟏 {𝓤} P P_is_prop c)) → ◌∈◌ {𝓤} {X = P → 𝟚} B (singleton-𝟏 {𝓤} P P_is_prop c)
@@ -128,7 +128,7 @@ singleton-𝟏-preserves-∧ P P_is_prop c A B = ＝₂-criterion {a = ◌ϵ◌ 
 
 -- @generated singleton-𝟏-property₃
 abbrev pub singleton-𝟏-property₃ {𝓤} : (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (A : Clopen {𝓤} P) → (x : ¬◌ {𝓤} ((x : P) → ◌∈◌ {𝓤} {X = P} x A)) → ◌∉◌ {𝓤} {X = P → 𝟚} A (singleton-𝟏 {𝓤} P P_is_prop c)
-singleton-𝟏-property₃ P P_is_prop c = characteristic-clopen-property₃ {𝓤, 𝓤} {X = P → 𝟚} (λ x. (x' : P) → ◌＝◌ {0} {X = 𝟚} (x x') ₁) c
+singleton-𝟏-property₃ P P_is_prop c A x = characteristic-clopen-property₃ {𝓤, 𝓤} {X = P → 𝟚} (λ x'. (x'' : P) → ◌＝◌ {0} {X = 𝟚} (x' x'') ₁) c A x
 
 -- @generated I₃
 abbrev pub I₃ {𝓤} : (P : ◌̇ {𝓤}) → (P_is_prop : is-prop {𝓤} P) → (c : is-Π-compact {𝓤} P) → (ν : ¬¬◌ {𝓤} P) → ◌∉◌ {𝓤} {X = P → 𝟚} (∅ {𝓤} P) (singleton-𝟏 {𝓤} P P_is_prop c)

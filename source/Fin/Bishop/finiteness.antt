@@ -38,7 +38,7 @@ abbrev pub α {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X :
 
 -- @generated β
 abbrev pub β {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → (m : ℕ) → (d : ◌has-cardinality◌ {𝓤} pt₀ X m) → (n : ℕ) → (e : ◌has-cardinality◌ {𝓤} pt₀ X n) → (m' : ℕ) → (n' : ℕ) → (x : (pt₀).∥◌∥ (◌≃◌ {𝓤, 0} X (Fin m'))) → (x' : (pt₀).∥◌∥ (◌≃◌ {𝓤, 0} X (Fin n'))) → ◌＝◌ {0} {X = ℕ} m' n'
-β pt₀ pt₁ X m d n e m' n' = PropositionalTruncation.∥∥-rec₂ {0, 𝓤, 𝓤} pt₀ pt₁ pt₀ pt₁ {X = ◌≃◌ {𝓤, 0} X (Fin m')} {Y = ◌≃◌ {𝓤, 0} X (Fin n')} {P = ◌＝◌ {0} {X = ℕ} m' n'} (ℕ-is-set m' n') (α {𝓤} pt₀ X m d n e m' n')
+β pt₀ pt₁ X m d n e m' n' x x' = PropositionalTruncation.∥∥-rec₂ {0, 𝓤, 𝓤} pt₀ pt₁ pt₀ pt₁ {X = ◌≃◌ {𝓤, 0} X (Fin m')} {Y = ◌≃◌ {𝓤, 0} X (Fin n')} {P = ◌＝◌ {0} {X = ℕ} m' n'} (ℕ-is-set m' n') (α {𝓤} pt₀ X m d n e m' n') x x'
 
 -- @generated γ
 abbrev pub γ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → (m : ℕ) → (d : ◌has-cardinality◌ {𝓤} pt₀ X m) → (n : ℕ) → (e : ◌has-cardinality◌ {𝓤} pt₀ X n) → ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ v. (pt₀).∥◌∥ (◌≃◌ {𝓤, 0} X (Fin v)))} record { pr₁ = m ; pr₂ = d } record { pr₁ = n ; pr₂ = e }
@@ -62,7 +62,7 @@ abbrev pub γ₁ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (
 
 -- @generated finite'-gives-finite
 abbrev pub finite'-gives-finite {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-finite' {𝓤} pt₀ X) → is-finite {𝓤} pt₀ X
-finite'-gives-finite pt₀ pt₁ pt₂ X = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ n. ◌≃◌ {𝓤, 0} X (Fin n))) (is-finite {𝓤} pt₀ X) (being-finite-is-prop {𝓤} pt₀ pt₁ X) (γ₁ {𝓤} pt₀ X)
+finite'-gives-finite pt₀ pt₁ pt₂ X x = (pt₂).∥∥-rec (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ n. ◌≃◌ {𝓤, 0} X (Fin n))) (is-finite {𝓤} pt₀ X) (being-finite-is-prop {𝓤} pt₀ pt₁ X) (γ₁ {𝓤} pt₀ X) x
 
 -- @generated finite-gives-finite'
 abbrev pub finite-gives-finite' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-finite {𝓤} pt₀ X) → is-finite' {𝓤} pt₀ X

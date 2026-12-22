@@ -34,7 +34,7 @@ abbrev pub Ω {𝓣} : ◌̇ {𝓣 + 1}
 
 -- @generated ∀[꞉]-syntax
 abbrev pub ∀[꞉]-syntax {𝓣 𝓤 𝓥} : (fe : Fun-Ext {𝓤, 𝓥}) → (I : ◌̇ {𝓤}) → (x : I → UF⋅SubtypeClassifier.Ω {𝓥}) → UF⋅SubtypeClassifier.Ω {𝓤 ⊔ 𝓥}
-∀[꞉]-syntax fe = Universal.∀[꞉]-syntax {𝓤, 𝓥} fe
+∀[꞉]-syntax fe I x = Universal.∀[꞉]-syntax {𝓤, 𝓥} fe I x
 
 -- @generated ⊥
 abbrev pub ⊥ {𝓣 𝓤} : (X : ◌̇ {𝓤}) → Lifting⋅Construction.𝓛 {𝓣, 𝓤} X
@@ -54,5 +54,5 @@ is-def = Lifting⋅Construction.is-def {𝓣, _}
 
 -- @generated ¬ₚ◌
 abbrev pub ¬ₚ◌ {𝓣 𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (x : UF⋅SubtypeClassifier.Ω {𝓤}) → UF⋅SubtypeClassifier.Ω {𝓤}
-¬ₚ◌ fe = Implication.¬ₚ◌ {𝓤} fe
+¬ₚ◌ fe x = Implication.¬ₚ◌ {𝓤} fe x
 

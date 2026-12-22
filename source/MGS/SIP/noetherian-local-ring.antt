@@ -19,7 +19,7 @@ from VibeTopology.MLTT.Universes use ◌̇
 
 -- @generated ⟨◌⟩
 abbrev pub ⟨◌⟩ {𝓤} : (𝓡 : ring.Rng {𝓤}) → ◌̇ {𝓤}
-⟨◌⟩ = ring.⟨◌⟩ {𝓤}
+⟨◌⟩ 𝓡 = ring.⟨◌⟩ {𝓤} 𝓡
 
 -- @generated Rng
 abbrev pub Rng {𝓤} : ◌̇ {𝓤 + 1}
@@ -43,7 +43,7 @@ abbrev pub ◌≅[LNRng]◌ {𝓤} : (pt : subsingleton-truncations-exist₁ {�
 
 -- @generated is-ideal
 abbrev pub is-ideal {𝓤} : (R : ◌̇ {𝓤}) → (𝟏 : R) → (-+- : R → R → R) → (-·- : R → R → R) → (i_vii : ring.rng-axioms {𝓤} R record { pr₁ = -+- ; pr₂ = -·- }) → (viii : ring.VIII {𝓤} R 𝟏 -+- -·-) → (x : 𝓟 {𝓤} (⟨◌⟩ {𝓤} record { pr₁ = R ; pr₂ = record { pr₁ = record { pr₁ = -+- ; pr₂ = -·- } ; pr₂ = i_vii } })) → ◌̇ {𝓤}
-is-ideal R 𝟏 -+- -·- i_vii viii = is-left-ideal {𝓤} record { pr₁ = R ; pr₂ = record { pr₁ = record { pr₁ = -+- ; pr₂ = -·- } ; pr₂ = i_vii } }
+is-ideal R 𝟏 -+- -·- i_vii viii x = is-left-ideal {𝓤} record { pr₁ = R ; pr₂ = record { pr₁ = record { pr₁ = -+- ; pr₂ = -·- } ; pr₂ = i_vii } } x
 
 -- @generated is-proper-ideal
 abbrev pub is-proper-ideal {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤}) → (R : ◌̇ {𝓤}) → (𝟏 : R) → (-+- : R → R → R) → (-·- : R → R → R) → (i_vii : ring.rng-axioms {𝓤} R record { pr₁ = -+- ; pr₂ = -·- }) → (viii : ring.VIII {𝓤} R 𝟏 -+- -·-) → (x : 𝓟 {𝓤} R) → ◌̇ {𝓤}
@@ -83,7 +83,7 @@ forget-LN pt r = (r).pr₁
 
 -- @generated ◌≅[Rng]◌
 abbrev pub ◌≅[Rng]◌ {𝓤} : (x : ring.Rng {𝓤}) → (x' : ring.Rng {𝓤}) → ◌̇ {𝓤}
-◌≅[Rng]◌ = ring.◌≅[Rng]◌ {𝓤}
+◌≅[Rng]◌ x x' = ring.◌≅[Rng]◌ {𝓤} x x'
 
 -- @generated NB
 abbrev pub NB {𝓤} : (pt : subsingleton-truncations-exist₁ {𝓤 + 1}) → (𝓡 : LNRng {𝓤} pt) → (𝓡' : LNRng {𝓤} pt) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌≅[LNRng]◌ {𝓤} pt 𝓡 𝓡') (◌≅[Rng]◌ {𝓤} (forget-LN {𝓤} pt 𝓡) (forget-LN {𝓤} pt 𝓡'))
@@ -95,7 +95,7 @@ forget-NL pt₀ pt₁ r = (r).pr₁
 
 -- @generated ◌≅[Ring]◌
 abbrev pub ◌≅[Ring]◌ {𝓤} : (x : ring.Ring {𝓤}) → (x' : ring.Ring {𝓤}) → ◌̇ {𝓤}
-◌≅[Ring]◌ = ring.◌≅[Ring]◌ {𝓤}
+◌≅[Ring]◌ x x' = ring.◌≅[Ring]◌ {𝓤} x x'
 
 -- @generated NB'
 abbrev pub NB' {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₁ {𝓤 + 1}) → (𝓡 : NL-Ring {𝓤} pt₀ pt₁) → (𝓡' : NL-Ring {𝓤} pt₀ pt₁) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (◌≅[NL]◌ {𝓤} pt₀ pt₁ 𝓡 𝓡') (◌≅[Ring]◌ {𝓤} (forget-NL {𝓤} pt₀ pt₁ 𝓡) (forget-NL {𝓤} pt₀ pt₁ 𝓡'))

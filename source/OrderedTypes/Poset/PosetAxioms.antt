@@ -2,10 +2,14 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Pi use Π
 from VibeTopology.MLTT.Sigma use ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Subsingletons use is-prop
+from VibeTopology.UF.Sets-Properties use being-set-is-prop
+from VibeTopology.UF.Subsingletons use is-prop, prop-criterion, ×₅-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, Π-is-prop, Π₂-is-prop, Π₄-is-prop, Π₅-is-prop
 
 -- @generated is-antisymmetric
 abbrev pub is-antisymmetric {𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → ◌̇ {𝓤 ⊔ 𝓣}
@@ -26,4 +30,16 @@ poset-axioms {D = D} -⊑- = ◌×'◌ {𝓤, 𝓤 ⊔ 𝓣} (is-set {𝓤} D) (
 -- @generated is-reflexive
 abbrev pub is-reflexive {𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → ◌̇ {𝓤 ⊔ 𝓣}
 is-reflexive {D = D} -⊑- = (x : D) → -⊑- x x
+
+-- @generated γ
+abbrev pub γ {𝓤 𝓣} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₂ : Fun-Ext {𝓤, 𝓣}) → (fe₃ : Fun-Ext {𝓣, 𝓤}) → (fe₄ : Fun-Ext {𝓣, 𝓤 ⊔ 𝓣}) → (fe₅ : Fun-Ext {𝓣, 𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : poset-axioms {𝓤, 𝓣} {D = D} -⊑-) → is-prop {𝓤 ⊔ 𝓣} (poset-axioms {𝓤, 𝓣} {D = D} -⊑-)
+γ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {D = D} -⊑- r' = ×₅-is-prop {𝓤, 𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣} (is-set {𝓤} D) ((x : D) → (y : D) → is-prop {𝓣} (-⊑- x y)) (Π {𝓤, 𝓣} {X = D} (λ x. -⊑- x x)) ((a : D) → (b : D) → (c : D) → -⊑- a b → -⊑- b c → -⊑- a c) ((a : D) → (b : D) → -⊑- a b → -⊑- b a → ◌＝◌ {𝓤} {X = D} a b) (being-set-is-prop {𝓤} fe₀ D) (Π₂-is-prop {𝓤, 𝓤, 𝓣} fe₁ fe₂ {X = D} {Y = λ x. D} (λ x x'. is-prop {𝓣} (-⊑- x x')) (λ x y. being-prop-is-prop {𝓣} (-⊑- x y) fe₅)) (Π-is-prop {𝓤, 𝓣} fe₂ {X = D} (λ x. -⊑- x x) (λ x. (r').pr₂.pr₁ x x)) (Π₅-is-prop {𝓤, 𝓤, 𝓤, 𝓣, 𝓣, 𝓣} fe₁ fe₁ fe₂ fe₅ fe₅ {A = D} {B = λ x. D} {C = λ a x. D} {D = λ a b x. -⊑- a b} {E = λ a b c x. -⊑- b c} (λ a b c d x. -⊑- a c) (λ x y z k l. (r').pr₂.pr₁ x z)) (Π₄-is-prop {𝓤, 𝓤, 𝓣, 𝓣, 𝓤} fe₁ fe₁ fe₄ fe₃ {A = D} {B = λ x. D} {C = -⊑-} {D = λ a b x. -⊑- b a} (λ a b c x. ◌＝◌ {𝓤} {X = D} a b) (λ x y k l. (r').pr₁ x y))
+
+-- @generated poset-axioms-is-prop
+abbrev pub poset-axioms-is-prop {𝓤 𝓣} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₂ : Fun-Ext {𝓤, 𝓣}) → (fe₃ : Fun-Ext {𝓣, 𝓤}) → (fe₄ : Fun-Ext {𝓣, 𝓤 ⊔ 𝓣}) → (fe₅ : Fun-Ext {𝓣, 𝓣}) → {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → is-prop {𝓤 ⊔ 𝓣} (poset-axioms {𝓤, 𝓣} {D = D} -⊑-)
+poset-axioms-is-prop fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {D = D} -⊑- = prop-criterion {𝓤 ⊔ 𝓣} {X = poset-axioms {𝓤, 𝓣} {D = D} -⊑-} (γ {𝓤, 𝓣} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {D = D} -⊑-)
+
+-- @generated is-greatest
+abbrev pub is-greatest {𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : D) → ◌̇ {𝓤 ⊔ 𝓣}
+is-greatest {D = D} -⊑- x = (y : D) → -⊑- y x
 

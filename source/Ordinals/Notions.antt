@@ -696,7 +696,7 @@ nonempty-has-minimal' {X = X} -<- fe₀ em₀ fe₁ fe₂ fe₃ fe₄ em₁ em�
 
 -- @generated Exists₁
 abbrev pub Exists₁ {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓥}) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥₁}) → (X' : ◌̇ {𝓤₁}) → (Y : X' → ◌̇ {𝓥₁}) → ◌̇ {𝓤₁ ⊔ 𝓥₁}
-Exists₁ X -<- pt = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} pt
+Exists₁ X -<- pt X' Y = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} pt X' Y
 
 -- @generated nonempty-has-minimal
 abbrev pub nonempty-has-minimal {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : Fun-Ext {𝓥, 0}) → (em₀ : Excluded-Middle {𝓥}) → (fe₁ : Fun-Ext {𝓤, 𝓥 ⊔ 𝓦}) → (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 0}) → (fe₃ : Fun-Ext {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (fe₄ : Fun-Ext {𝓦, 𝓥}) → (em₁ : Excluded-Middle {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (em₂ : Excluded-Middle {𝓦}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 0} pt₀) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → (A' : X → ◌̇ {𝓦}) → (x' : (x' : X) → is-prop {𝓦} (A' x')) → (x'' : Exists₁ {𝓤, 𝓥, 𝓤, 𝓦} X -<- pt₀ X A') → Sigma {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦} X (λ x'''. ◌×'◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (A' x''') ((y : X) → A' y → ◌≼◌ {𝓤, 𝓥} {X = X} -<- x''' y))
@@ -710,7 +710,7 @@ abbrev pub γ₅ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {
 
 -- @generated not-<-gives-≼
 abbrev pub not-<-gives-≼ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : funext {𝓤 ⊔ 𝓥, 0}) → (x' : excluded-middle {𝓤 ⊔ 𝓥}) → (x'' : is-well-order {𝓤, 𝓥} {X = X} -<-) → (x''' : X) → (y : X) → (x'''' : ¬◌ {𝓥} (-<- x''' y)) → ◌≼◌ {𝓤, 𝓥} {X = X} -<- y x'''
-not-<-gives-≼ {X = X} -<- fe em r x y = γ₅ {𝓤, 𝓥} {X = X} -<- fe em (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ x y (trichotomy {𝓤, 𝓥} {X = X} -<- fe em record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } } } x y)
+not-<-gives-≼ {X = X} -<- fe em r x y = γ₅ {𝓤, 𝓥} {X = X} -<- fe em (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ x y (trichotomy {𝓤, 𝓥} {X = X} -<- fe em r x y)
 
 -- @generated transfinite-recursion
 abbrev pub transfinite-recursion {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-founded {𝓤, 𝓥} {X = X} -<-) → {Y : ◌̇ {𝓦}} → (x' : (x' : X) → ((x'' : X) → -<- x'' x' → Y) → Y) → (x'' : X) → Y
@@ -718,7 +718,7 @@ transfinite-recursion {X = X} -<- w {Y = Y} = transfinite-induction {𝓤, 𝓥,
 
 -- @generated transfinite-recursion-behaviour
 abbrev pub transfinite-recursion-behaviour {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓥, 𝓤 ⊔ 𝓥}) → (w : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (fe₂ : FunExt {𝓤, 𝓥 ⊔ 𝓦}) → (fe₃ : FunExt {𝓥, 𝓦}) → {Y : ◌̇ {𝓦}} → (f' : (x : X) → ((y : X) → -<- y x → Y) → Y) → (x : X) → ◌＝◌ {𝓦} {X = Y} (transfinite-recursion {𝓤, 𝓥, 𝓦} {X = X} -<- w {Y = Y} f' x) (f' x (λ y x'. transfinite-recursion {𝓤, 𝓥, 𝓦} {X = X} -<- w {Y = Y} f' y))
-transfinite-recursion-behaviour {X = X} -<- fe₀ fe₁ w fe₂ fe₃ {Y = Y} = transfinite-induction-behaviour {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ fe₁ w fe₂ fe₃ (λ x. Y)
+transfinite-recursion-behaviour {X = X} -<- fe₀ fe₁ w fe₂ fe₃ {Y = Y} f' x = transfinite-induction-behaviour {𝓤, 𝓥, 𝓦} {X = X} -<- fe₀ fe₁ w fe₂ fe₃ (λ x'. Y) f' x
 
 -- @generated trichotomy-is-prop
 abbrev pub trichotomy-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (fe₀ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₁ : FunExt {𝓤, 𝓥}) → (fe₂ : FunExt {𝓥, 𝓥}) → (wo : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-prop {𝓤 ⊔ 𝓥} (is-trichotomous-order {𝓤, 𝓥} {X = X} -<-)
@@ -734,7 +734,7 @@ abbrev pub ≦-is-prop {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (-<- : X → X → ◌̇ {𝓥}) → (f_e : Fun-Ext {𝓤₁ ⊔ 𝓥₁, 0}) → (X' : ◌̇ {𝓤₁}) → (Y : X' → ◌̇ {𝓥₁}) → ◌̇ {𝓤₁ ⊔ 𝓥₁}
-Exists X -<- f_e = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} (fe-and-em-give-propositional-truncations₁ {𝓤₁ ⊔ 𝓥₁} f_e)
+Exists X -<- f_e X' Y = PropositionalTruncation.Exists {𝓤₁, 𝓥₁} (fe-and-em-give-propositional-truncations₁ {𝓤₁ ⊔ 𝓥₁} f_e) X' Y
 
 -- @generated lem-consequence
 abbrev pub lem-consequence {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (f_e : Fun-Ext {𝓤 ⊔ 𝓥, 0}) → (em : Excluded-Middle {𝓤 ⊔ 𝓥}) → (x : is-well-order {𝓤, 𝓥} {X = X} -<-) → (u : X) → (v : X) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Exists {𝓤, 𝓥, 𝓤, 𝓥} X -<- f_e X (λ i'. ◌×'◌ {𝓥, 𝓥} (-<- i' u) (¬◌ {𝓥} (-<- i' v)))) (◌≼◌ {𝓤, 𝓥} {X = X} -<- u v)

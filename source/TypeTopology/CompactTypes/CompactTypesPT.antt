@@ -22,7 +22,7 @@ from VibeTopology.UF.Subsingletons-FunExt use decidability-of-prop-is-prop, nega
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated B
 abbrev pub B {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (fe : funext {𝓥, 0}) → (i : is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} f) → (c : is-Compact {𝓤, 𝓥} X) → (A' : Y → ◌̇ {𝓥}) → (δ' : is-complemented {𝓥, 𝓥} {X = Y} A') → (x : X) → ◌̇ {𝓥}
@@ -47,7 +47,7 @@ surjection-Compact pt₀ pt₁ {X = X} {Y = Y} f fe i c A' δ' = γ {𝓤, 𝓥}
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated image-Compact
 abbrev pub image-Compact {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (x : funext {𝓤 ⊔ 𝓥, 0}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x' : is-Compact {𝓤, 𝓤 ⊔ 𝓥} X) → is-Compact {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f)
@@ -55,7 +55,7 @@ image-Compact pt₀ pt₁ fe {X = X} {Y = Y} f c = surjection-Compact {𝓤, �
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} Y = PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} Y
 
 -- @generated γ₁
 abbrev pub γ₁ {𝓤 X} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ X}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ X, 0} pt₀) → (X' : ◌̇ {𝓤}) → (c : is-Compact {𝓤, X} X') → (A' : X' → ◌̇ {X}) → (δ' : is-complemented {𝓤, X} {X = X'} A') → (x : is-decidable {𝓤 ⊔ X} (MLTT⋅Sigma-Type.Σ {𝓤, X} {X = X'} A')) → is-decidable {𝓤 ⊔ X} (∃ {𝓤, X} pt₀ {X = X'} A')
@@ -76,7 +76,7 @@ A pt {P = P} i κ p = 𝟙 {𝓤}
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated β
 abbrev pub β {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤, 𝓤} P pt) → is-decidable {𝓤} (Exists {𝓤, 𝓤} pt P (A {𝓤} pt {P = P} i κ))
@@ -137,5 +137,5 @@ abbrev pub ∃-Compactness-is-prop {𝓤 𝓥} : (pt : propositional-truncations
 
 -- @generated ∥Compact∥-gives-∃-Compact
 abbrev pub ∥Compact∥-gives-∃-Compact {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} pt₁) → (fe₀ : Fun-Ext {𝓤 ⊔ 𝓥, 0}) → (fe₁ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₂ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (x : (pt₁).∥◌∥ (is-Compact {𝓤, 𝓥} X)) → is-∃-Compact {𝓤, 𝓥} X pt₀
-∥Compact∥-gives-∃-Compact pt₀ pt₁ pt₂ pt₃ fe₀ fe₁ fe₂ X = (pt₃).∥∥-rec (is-Compact {𝓤, 𝓥} X) (is-∃-Compact {𝓤, 𝓥} X pt₀) (∃-Compactness-is-prop {𝓤, 𝓥} pt₀ fe₀ fe₁ fe₂ X) (Compactness-gives-∃-Compactness {𝓤, 𝓥} pt₀ pt₂ X)
+∥Compact∥-gives-∃-Compact pt₀ pt₁ pt₂ pt₃ fe₀ fe₁ fe₂ X x = (pt₃).∥∥-rec (is-Compact {𝓤, 𝓥} X) (is-∃-Compact {𝓤, 𝓥} X pt₀) (∃-Compactness-is-prop {𝓤, 𝓥} pt₀ fe₀ fe₁ fe₂ X) (Compactness-gives-∃-Compactness {𝓤, 𝓥} pt₀ pt₂ X) x
 

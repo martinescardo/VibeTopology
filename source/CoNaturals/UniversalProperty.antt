@@ -263,11 +263,11 @@ PRED-is-the-homotopy-final-coalgebra fe₀' fe₁ {X = X} κ = record { pr₁ = 
 
 -- @generated Coalg-morphism-Succ
 abbrev pub Coalg-morphism-Succ {𝓤} : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → {X : ◌̇ {𝓤}} → (κ : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → (x : X) → (x' : X) → (x'' : ◌＝◌ {𝓤 ⊔ 0} {X = ◌+◌ {0, 𝓤} (𝟙 {0}) X} (κ x) (inr x')) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-corec {𝓤} fe₀' fe₁ {X = X} κ x) (Succ (ℕ∞-corec {𝓤} fe₀' fe₁ {X = X} κ x'))
-Coalg-morphism-Succ fe₀' fe₁ {X = X} κ = coalg-morphism-Succ {𝓤} fe₀' {X = X} κ (ℕ∞-corec {𝓤} fe₀' fe₁ {X = X} κ) (ℕ∞-corec-homomorphism {𝓤} fe₀' fe₁ {X = X} κ)
+Coalg-morphism-Succ fe₀' fe₁ {X = X} κ x x' x'' = coalg-morphism-Succ {𝓤} fe₀' {X = X} κ (ℕ∞-corec {𝓤} fe₀' fe₁ {X = X} κ) (ℕ∞-corec-homomorphism {𝓤} fe₀' fe₁ {X = X} κ) x x' x''
 
 -- @generated Coalg-morphism-Zero
 abbrev pub Coalg-morphism-Zero {𝓤} : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → {X : ◌̇ {𝓤}} → (κ : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → (x : X) → (s : 𝟙 {0}) → (x' : ◌＝◌ {𝓤 ⊔ 0} {X = ◌+◌ {0, 𝓤} (𝟙 {0}) X} (κ x) (inl s)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-corec {𝓤} fe₀' fe₁ {X = X} κ x) Zero
-Coalg-morphism-Zero fe₀' fe₁ {X = X} κ = coalg-morphism-Zero {𝓤} fe₀' {X = X} κ (ℕ∞-corec {𝓤} fe₀' fe₁ {X = X} κ) (ℕ∞-corec-homomorphism {𝓤} fe₀' fe₁ {X = X} κ)
+Coalg-morphism-Zero fe₀' fe₁ {X = X} κ x s x' = coalg-morphism-Zero {𝓤} fe₀' {X = X} κ (ℕ∞-corec {𝓤} fe₀' fe₁ {X = X} κ) (ℕ∞-corec-homomorphism {𝓤} fe₀' fe₁ {X = X} κ) x s x'
 
 -- @generated coalg-mophism→
 abbrev pub coalg-mophism→ {𝓤} : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → {X : ◌̇ {𝓤}} → (κ : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → (h' : X → ℕ∞) → (x : is-homomorphism {𝓤} {X = X} κ h') → ◌＝◌ {𝓤} {X = X → ℕ∞} h' (◌∘◌ {𝓤, 𝓤, 0} {X = X} {Y = ◌+◌ {0, 𝓤} (𝟙 {0}) X} {Z = λ x'. ℕ∞} (◌∘◌ {𝓤, 0, 0} {X = ◌+◌ {0, 𝓤} (𝟙 {0}) X} {Y = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} {Z = λ x'. ℕ∞} SUCC (𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h')) κ)

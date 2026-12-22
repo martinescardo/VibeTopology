@@ -48,7 +48,7 @@ DP-gives-pointed-DP pt dp X' x = dp X' (λ e. e x)
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X' : ◌̇ {𝓤}) → (Y : X' → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X' Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X' Y
 
 -- @generated I
 abbrev pub I {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (em : EM {𝓤}) → (X' : ◌̇ {𝓤}) → (X_is_non_empty : ¬◌ {𝓤} (is-empty {𝓤} X')) → (drinks' : X' → Ω {𝓤}) → ◌+◌ {𝓤, 𝓤} (Exists {𝓤, 𝓤} pt X' (λ x. ¬◌ {𝓤} (◌holds {𝓤} (drinks' x)))) ((x : X') → ◌holds {𝓤} (drinks' x))

@@ -21,7 +21,7 @@ h pt 𝓔 x f fm fi g gm gi = λ x'. g (f x')
 
 -- @generated ◌⊑◌
 abbrev pub ◌⊑◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓔 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (x : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓔) → (x' : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓔) → ◌̇ {𝓤}
-◌⊑◌ pt 𝓔 = underlying-order {𝓤, 𝓤, 𝓤} pt pt 𝓔
+◌⊑◌ pt 𝓔 x x' = underlying-order {𝓤, 𝓤, 𝓤} pt pt 𝓔 x x'
 
 -- @generated g-le-h
 abbrev pub g-le-h {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (𝓔 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (x : E {𝓤} pt 𝓔) → (f : E {𝓤} pt 𝓔 → E {𝓤} pt 𝓔) → (fm : is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓔 𝓔 f) → (fi : is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓔 f) → (g : E {𝓤} pt 𝓔 → E {𝓤} pt 𝓔) → (gm : is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓔 𝓔 g) → (gi : is-inflationary {𝓤, 𝓤, 𝓤} pt pt 𝓔 g) → ◌⊑◌ {𝓤} pt 𝓔 (g x) (h {𝓤} pt 𝓔 x f fm fi g gm gi x)

@@ -38,7 +38,7 @@ B pt {X = X} -≺- em' iwo' A' A_is_prop_valued A_is_inhabited = Sigma {𝓤, �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated claim
 abbrev pub claim {𝓤 𝓣} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → {X : ◌̇ {𝓤}} → (-≺- : X → X → ◌̇ {𝓣}) → (em' : excluded-middle {𝓤 ⊔ 𝓣}) → (iwo' : is-well-order {𝓤, 𝓣} {X = X} -≺-) → (A' : X → ◌̇ {𝓤 ⊔ 𝓣}) → (A_is_prop_valued : (x' : X) → is-prop {𝓤 ⊔ 𝓣} (A' x')) → (A_is_inhabited : PropositionalTruncation.Exists {𝓤, 𝓤 ⊔ 𝓣} pt X A') → (f' : ¬◌ {𝓤 ⊔ 𝓣} (B {𝓤, 𝓣} pt {X = X} -≺- em' iwo' A' A_is_prop_valued A_is_inhabited)) → (x' : X) → (h : (y : X) → -≺- y x' → ¬◌ {𝓤 ⊔ 𝓣} (A' y)) → (a : A' x') → Exists {𝓤 ⊔ 𝓣, 𝓣} pt (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓣} {X = X} A') (λ σ'. -≺- (σ').pr₁ x')
@@ -279,7 +279,7 @@ B₂ pt₀ pt₁ CWO P P_is_prop -≺- trans trich min l x' = 𝟚-cases {(𝓤 
 
 -- @generated ∃
 abbrev pub ∃ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-∃ pt = PropositionalTruncation.∃ {𝓤, 𝓥} pt
+∃ pt {X = X} Y = PropositionalTruncation.∃ {𝓤, 𝓥} pt {X = X} Y
 
 -- @generated B-is-inhabited
 abbrev pub B-is-inhabited {𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓣 + 1)}) → (CWO : classical-well-order-on-every-set {𝓤, 𝓣} pt₀ pt₁) → (P : ◌̇ {𝓤 ⊔ 𝓣}) → (P_is_prop : is-prop {𝓤 ⊔ 𝓣} P) → (-≺- : 𝟚' {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop → 𝟚' {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop → ◌̇ {𝓣}) → (trans : is-transitive {𝓤, 𝓣} {X = 𝟚' {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop} -≺-) → (trich : is-uniquely-trichotomous {𝓤, 𝓣} {X = 𝟚' {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop} -≺-) → (min : inhabited-has-minimal {𝓤, 𝓣} pt₀ {X = 𝟚' {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop} -≺-) → (l : -≺- (ι {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop ₁) (ι {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop ₀)) → ∃ {𝓤, 𝓤 ⊔ 𝓣} pt₀ {X = 𝟚' {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop} (B₂ {𝓤, 𝓣} pt₀ pt₁ CWO P P_is_prop -≺- trans trich min l)

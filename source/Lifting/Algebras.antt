@@ -156,11 +156,11 @@ abbrev pub ∘-is-hom {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ 
 
 -- @generated h⁻¹
 abbrev pub h⁻¹ {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓣, 𝓤} A) → (𝓑' : 𝓛-alg {𝓣, 𝓥} B) → (γ' : is-free-𝓛-alg {𝓣, 𝓥, 𝓦, 𝓤} {F = B} 𝓑' G j) → (x : B) → A
-h⁻¹ {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑' γ' = free-algebra-eliminators.unique-hom {𝓣, 𝓥, 𝓦, 𝓤} {F = B'} 𝓑' G j γ' {A = A'} A_is_set 𝓐 i
+h⁻¹ {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑' γ' x = free-algebra-eliminators.unique-hom {𝓣, 𝓥, 𝓦, 𝓤} {F = B'} 𝓑' G j γ' {A = A'} A_is_set 𝓐 i x
 
 -- @generated h
 abbrev pub h {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓣, 𝓤} A) → (𝓑' : 𝓛-alg {𝓣, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i) → (x : A) → B
-h {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑' ϕ = free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓦, 𝓥} {F = A'} 𝓐 G i ϕ {A = B'} B_is_set 𝓑' j
+h {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑' ϕ x = free-algebra-eliminators.unique-hom {𝓣, 𝓤, 𝓦, 𝓥} {F = A'} 𝓐 G i ϕ {A = B'} B_is_set 𝓑' j x
 
 -- @generated II₁
 abbrev pub II₁ {𝓣 𝓤 𝓥 𝓦} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓣, 𝓤} A) → (𝓑' : 𝓛-alg {𝓣, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓣, 𝓤, 𝓦, 𝓥} {F = A} 𝓐 G i) → (γ' : is-free-𝓛-alg {𝓣, 𝓥, 𝓦, 𝓤} {F = B} 𝓑' G j) → is-hom {𝓣, 𝓥, 𝓥} {A = B} {B = B} 𝓑' 𝓑' (◌∘◌ {𝓥, 𝓤, 𝓥} {X = B} {Y = A} {Z = λ x. B} (h {𝓣, 𝓤, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑' ϕ) (h⁻¹ {𝓣, 𝓤, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑' γ'))
@@ -332,7 +332,7 @@ abbrev pub 𝓛-alg-const {𝓣 𝓤} : {X : ◌̇ {𝓤}} → (A' : 𝓛-alg {�
 
 -- @generated h₁
 abbrev pub h₁ {𝓣 𝓥 𝓦} : {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (G : ◌̇ {𝓦}) → (G_is_set : is-set {𝓦} G) → (ι' : G → A) → (𝓐 : 𝓛-alg {𝓣, 𝓥} A) → (x : 𝓛 {𝓣, 𝓦} G) → A
-h₁ {A = A'} A_is_set G G_is_set ι' 𝓐 = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, 𝓦, 𝓥} G G_is_set {A = A'} A_is_set 𝓐 ι'
+h₁ {A = A'} A_is_set G G_is_set ι' 𝓐 x = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, 𝓦, 𝓥} G G_is_set {A = A'} A_is_set 𝓐 ι' x
 
 -- @generated 𝓛G
 abbrev pub 𝓛G {𝓣 𝓥 𝓦} : (pe : Prop-Ext {𝓣}) → (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓦}) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (G : ◌̇ {𝓦}) → (G_is_set : is-set {𝓦} G) → (ι' : G → A) → (𝓐 : 𝓛-alg {𝓣, 𝓥} A) → 𝓛-alg {𝓣, (𝓣 + 1) ⊔ 𝓦} (𝓛 {𝓣, 𝓦} G)

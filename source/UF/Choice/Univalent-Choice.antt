@@ -22,7 +22,7 @@ AC₀ pt₀ pt₁ = (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (P : (x 
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated g
 abbrev pub g {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓥, 𝓥} pt₁) → (ac : AC₀ {𝓤, 𝓥} pt₀ pt₁) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (i : is-set {𝓤} X) → (j : (x : X) → is-set {𝓥} (A x)) → (f : Pi {𝓤, 𝓥} X (λ x. (pt₁).∥◌∥ (A x))) → Exists {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ (Π {𝓤, 𝓥} {X = X} A) (λ f'. X → 𝟙 {𝓥})
@@ -46,7 +46,7 @@ AC₂ pt₀ pt₁ = (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → is-set {
 
 -- @generated AC₁-gives-AC₂
 abbrev pub AC₁-gives-AC₂ {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (x : AC₁ {𝓤, 𝓤} pt pt) → AC₂ {𝓤, 𝓤} pt pt
-AC₁-gives-AC₂ fe pt = TChoice.TAC-gives-TAC' {𝓤} (pt).∥◌∥ (is-set {𝓤}) (λ X Y Y_is_set. Π-is-set {𝓤, 𝓤} fe {X = X} (λ x. Y) (λ x. Y_is_set)) (λ X. props-are-sets {𝓤} ((pt).∥◌∥ X) ((pt).∥∥-is-prop X))
+AC₁-gives-AC₂ fe pt x = TChoice.TAC-gives-TAC' {𝓤} (pt).∥◌∥ (is-set {𝓤}) (λ X Y Y_is_set. Π-is-set {𝓤, 𝓤} fe {X = X} (λ x'. Y) (λ x'. Y_is_set)) (λ X. props-are-sets {𝓤} ((pt).∥◌∥ X) ((pt).∥∥-is-prop X)) x
 
 -- @generated Axiom-of-Choice
 abbrev pub Axiom-of-Choice {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → Type _
@@ -62,7 +62,7 @@ AC₁-gives-AC₀ pt₀ pt₁ pt₂ ac₁ X A P s t i f = PropositionalTruncatio
 
 -- @generated AC₂-gives-AC₁
 abbrev pub AC₂-gives-AC₁ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (x : AC₂ {𝓤, 𝓥} pt₀ pt₁) → AC₁ {𝓤, 𝓥} pt₀ pt₁
-AC₂-gives-AC₁ pt₀ pt₁ pt₂ = TChoice.TAC'-gives-TAC {𝓤, 𝓥} (is-set {𝓤}) (pt₀).∥◌∥ (pt₁).∥◌∥ (λ X Y. PropositionalTruncation.∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ pt₀ pt₂ {X = X} {Y = Y}) (is-set {𝓥})
+AC₂-gives-AC₁ pt₀ pt₁ pt₂ x = TChoice.TAC'-gives-TAC {𝓤, 𝓥} (is-set {𝓤}) (pt₀).∥◌∥ (pt₁).∥◌∥ (λ X Y. PropositionalTruncation.∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ pt₀ pt₂ {X = X} {Y = Y}) (is-set {𝓥}) x
 
 -- @generated Axiom-of-Choice₁
 abbrev pub Axiom-of-Choice₁ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → Type _
@@ -74,5 +74,5 @@ Axiom-of-Choice₂ pt₀ pt₁ = AC₂ {𝓤, 𝓥} pt₀ pt₁
 
 -- @generated secretly-revealing-secrets
 abbrev pub secretly-revealing-secrets {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : AC₁ {𝓤, 𝓤} pt pt) → (B : ◌̇ {𝓤}) → (x' : is-set {𝓤} B) → (pt).∥◌∥ ((pt).∥◌∥ B → B)
-secretly-revealing-secrets pt = TChoice.T-lemma {𝓤} (pt).∥◌∥ (is-set {𝓤}) (λ X. props-are-sets {𝓤} ((pt).∥◌∥ X) ((pt).∥∥-is-prop X))
+secretly-revealing-secrets pt x B x' = TChoice.T-lemma {𝓤} (pt).∥◌∥ (is-set {𝓤}) (λ X. props-are-sets {𝓤} ((pt).∥◌∥ X) ((pt).∥∥-is-prop X)) x B x'
 

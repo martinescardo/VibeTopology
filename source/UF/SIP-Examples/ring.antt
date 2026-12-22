@@ -291,11 +291,11 @@ abbrev pub ∣◌∣ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated ∥∥-is-prop
 abbrev pub ∥∥-is-prop {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {𝓤₁}) → (X : ◌̇ {𝓤₁}) → is-prop {𝓤₁} ((pt).∥◌∥ X)
-∥∥-is-prop pt = (pt).∥∥-is-prop
+∥∥-is-prop pt X = (pt).∥∥-is-prop X
 
 -- @generated ∥∥-rec
 abbrev pub ∥∥-rec {𝓤 𝓤₁ 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓥} pt₀) → {X : ◌̇ {𝓤₁}} → {P : ◌̇ {𝓥}} → (x : is-prop {𝓥} P) → (x' : X → P) → (x'' : (pt₀).∥◌∥ X) → P

@@ -58,11 +58,11 @@ abbrev pub ◌≾◌-explicitly {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X
 
 -- @generated 2nd-Π-extension-formula
 abbrev pub 2nd-Π-extension-formula {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (y : Y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j y) (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x. ◌＝◌ {𝓥} {X = Y} (j x) y → f x))
-2nd-Π-extension-formula ua₀ ua₁ ua₂ = InjectiveTypes⋅Blackboard.2nd-Π-extension-formula {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥 ⊔ 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₂)
+2nd-Π-extension-formula ua₀ ua₁ ua₂ {X = X} {Y = Y} f j y = InjectiveTypes⋅Blackboard.2nd-Π-extension-formula {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥 ⊔ 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₂) {X = X} {Y = Y} f j y
 
 -- @generated 2nd-Π-extension-formula'
 abbrev pub 2nd-Π-extension-formula' {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (y : Y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j y) (InjectiveTypes⋅Blackboard.◌≾◌ {𝓤, 𝓥, 𝓦} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (j x) y) f)
-2nd-Π-extension-formula' ua₀ ua₁ ua₂ = InjectiveTypes⋅Blackboard.2nd-Π-extension-formula' {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥 ⊔ 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₂)
+2nd-Π-extension-formula' ua₀ ua₁ ua₂ {X = X} {Y = Y} f j y = InjectiveTypes⋅Blackboard.2nd-Π-extension-formula' {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥 ⊔ 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₂) {X = X} {Y = Y} f j y
 
 -- @generated 2nd-Σ-extension-formula
 abbrev pub 2nd-Σ-extension-formula {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (y : Y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f∖j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j y) (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {𝓥} {X = Y} (j x) y) (f x)))
@@ -70,7 +70,7 @@ abbrev pub 2nd-Σ-extension-formula {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y
 
 -- @generated EM-gives-pointed-types-aflabby
 abbrev pub EM-gives-pointed-types-aflabby {𝓦 𝓤} : (D : ◌̇ {𝓦}) → (x : EM {𝓤}) → (x' : D) → InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓤} D
-EM-gives-pointed-types-aflabby = InjectiveTypes⋅Blackboard.EM-gives-pointed-types-aflabby
+EM-gives-pointed-types-aflabby D x x' = InjectiveTypes⋅Blackboard.EM-gives-pointed-types-aflabby {𝓦, 𝓤} D x x'
 
 -- @generated EM-gives-pointed-types-ainjective
 abbrev pub EM-gives-pointed-types-ainjective {𝓤 𝓥 𝓦} : (x : EM {𝓤 ⊔ 𝓥}) → (D : ◌̇ {𝓦}) → (x' : D) → InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D
@@ -90,19 +90,19 @@ aflabby x = InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓤} x
 
 -- @generated aflabby-EM-lemma
 abbrev pub aflabby-EM-lemma {𝓦} : (ua : Univalence {𝓦}) → (P : ◌̇ {𝓦}) → (x : is-prop {𝓦} P) → (x' : InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓦} (◌+◌ {𝓦, 𝓦} (◌+◌ {𝓦, 𝓦} P (¬◌ {𝓦} P)) (𝟙 {𝓦}))) → ◌+◌ {𝓦, 𝓦} P (¬◌ {𝓦} P)
-aflabby-EM-lemma ua = InjectiveTypes⋅Blackboard.aflabby-EM-lemma {𝓦} (Univalence-gives-FunExt {𝓦, 0} ua ua)
+aflabby-EM-lemma ua P x x' = InjectiveTypes⋅Blackboard.aflabby-EM-lemma {𝓦} (Univalence-gives-FunExt {𝓦, 0} ua ua) P x x'
 
 -- @generated aflabby-embedding-retract
 abbrev pub aflabby-embedding-retract {𝓤 𝓥} : (D : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j : D → Y) → (x : is-embedding {𝓤, 𝓥} {X = D} {Y = Y} j) → (x' : InjectiveTypes⋅Blackboard.aflabby {𝓤, 𝓤 ⊔ 𝓥} D) → retract◌of◌ {𝓤, 𝓥} D Y
-aflabby-embedding-retract = InjectiveTypes⋅Blackboard.aflabby-embedding-retract
+aflabby-embedding-retract D Y j x x' = InjectiveTypes⋅Blackboard.aflabby-embedding-retract {𝓤, 𝓥} D Y j x x'
 
 -- @generated aflabby-extension
 abbrev pub aflabby-extension {𝓦 𝓤} : {D : ◌̇ {𝓦}} → (x : InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓤} D) → (p : Ω {𝓤}) → (x' : ◌holds {𝓤} p → D) → D
-aflabby-extension = InjectiveTypes⋅Blackboard.aflabby-extension
+aflabby-extension {D = D} x p x' = InjectiveTypes⋅Blackboard.aflabby-extension {𝓦, 𝓤} {D = D} x p x'
 
 -- @generated aflabby-extension-property
 abbrev pub aflabby-extension-property {𝓦 𝓤} : {D : ◌̇ {𝓦}} → (ϕ : InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓤} D) → (p : Ω {𝓤}) → (f : ◌holds {𝓤} p → D) → (h : ◌holds {𝓤} p) → ◌＝◌ {𝓦} {X = D} (InjectiveTypes⋅Blackboard.aflabby-extension {𝓦, 𝓤} {D = D} ϕ p f) (f h)
-aflabby-extension-property = InjectiveTypes⋅Blackboard.aflabby-extension-property
+aflabby-extension-property {D = D} ϕ p f h = InjectiveTypes⋅Blackboard.aflabby-extension-property {𝓦, 𝓤} {D = D} ϕ p f h
 
 -- @generated aflabby-pointed
 abbrev pub aflabby-pointed {𝓦 𝓤} : (D : ◌̇ {𝓦}) → (x : InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓤} D) → D
@@ -114,11 +114,11 @@ aflabby-types-are-ainjective D x = InjectiveTypes⋅Blackboard.aflabby-types-are
 
 -- @generated ainjective-characterization
 abbrev pub ainjective-characterization {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : is-univalent {𝓤}) → (x' : propositional-resizing {𝓤 + 1, 𝓤}) → (D : ◌̇ {𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤} D) (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. retract◌of◌ {𝓤, 𝓤 + 1} D (X → ◌̇ {𝓤})))
-ainjective-characterization ua₀ ua₁ = InjectiveTypes⋅Blackboard.ainjective-characterization {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁)
+ainjective-characterization ua₀ ua₁ x x' D = InjectiveTypes⋅Blackboard.ainjective-characterization {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) x x' D
 
 -- @generated ainjective-is-retract-of-power-of-universe
 abbrev pub ainjective-is-retract-of-power-of-universe {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (D : ◌̇ {𝓤}) → (x : is-univalent {𝓤}) → (x' : InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤 + 1} D) → retract◌of◌ {𝓤, 𝓤 + 1} D (D → ◌̇ {𝓤})
-ainjective-is-retract-of-power-of-universe ua₀ ua₁ = InjectiveTypes⋅Blackboard.ainjective-is-retract-of-power-of-universe {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁)
+ainjective-is-retract-of-power-of-universe ua₀ ua₁ D x x' = InjectiveTypes⋅Blackboard.ainjective-is-retract-of-power-of-universe {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) D x x'
 
 -- @generated ainjective-resizing
 abbrev pub ainjective-resizing {𝓤 𝓥 𝓤' 𝓥' 𝓦} : (x : propositional-resizing {𝓤' ⊔ 𝓥', 𝓤}) → (D : ◌̇ {𝓦}) → (x' : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D) → InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤', 𝓥'} D
@@ -126,7 +126,7 @@ ainjective-resizing x D x' = InjectiveTypes⋅Blackboard.ainjective-resizing {�
 
 -- @generated ainjective-resizing₀
 abbrev pub ainjective-resizing₀ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (x' : InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤 + 1} D) → InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤} D
-ainjective-resizing₀ ua₀ ua₁ = InjectiveTypes⋅Blackboard.ainjective-resizing₀ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁)
+ainjective-resizing₀ ua₀ ua₁ x D x' = InjectiveTypes⋅Blackboard.ainjective-resizing₀ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) x D x'
 
 -- @generated ainjective-resizing₁
 abbrev pub ainjective-resizing₁ {𝓦 𝓤 𝓣 𝓥} : (D : ◌̇ {𝓦}) → (x : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤 ⊔ 𝓣, 𝓥} D) → InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓣} D
@@ -150,7 +150,7 @@ ainjective-types-are-aflabby D x = InjectiveTypes⋅Blackboard.ainjective-types-
 
 -- @generated embedding-retract
 abbrev pub embedding-retract {𝓦 𝓥} : (D : ◌̇ {𝓦}) → (Y : ◌̇ {𝓥}) → (j : D → Y) → (x : is-embedding {𝓦, 𝓥} {X = D} {Y = Y} j) → (x' : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓦, 𝓥} D) → retract◌of◌ {𝓦, 𝓥} D Y
-embedding-retract = InjectiveTypes⋅Blackboard.embedding-retract
+embedding-retract D Y j x x' = InjectiveTypes⋅Blackboard.embedding-retract {𝓦, 𝓥} D Y j x x'
 
 -- @generated equiv-to-ainjective
 abbrev pub equiv-to-ainjective {𝓦' 𝓦 𝓤 𝓥} : (D' : ◌̇ {𝓦'}) → (D : ◌̇ {𝓦}) → (x : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D) → (x' : ◌≃◌ {𝓦', 𝓦} D' D) → InjectiveTypes⋅Blackboard.ainjective-type {𝓦', 𝓤, 𝓥} D'
@@ -158,23 +158,23 @@ equiv-to-ainjective D' D x x' = InjectiveTypes⋅Blackboard.equiv-to-ainjective 
 
 -- @generated every-type-can-be-embedded-into-an-ainjective-type
 abbrev pub every-type-can-be-embedded-into-an-ainjective-type {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤 ⊔ 𝓥}) → Sigma {(𝓤 + 2) ⊔ (𝓥 + 2), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌̇ {(𝓤 ⊔ 𝓥) + 1}) (λ D. Sigma {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} (◌↪◌ {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} X D) (λ e. InjectiveTypes⋅Blackboard.ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} D))
-every-type-can-be-embedded-into-an-ainjective-type ua₀ ua₁ = InjectiveTypes⋅Blackboard.every-type-can-be-embedded-into-an-ainjective-type {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₁)
+every-type-can-be-embedded-into-an-ainjective-type ua₀ ua₁ x X = InjectiveTypes⋅Blackboard.every-type-can-be-embedded-into-an-ainjective-type {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₁) x X
 
 -- @generated extension
 abbrev pub extension {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {D : ◌̇ {𝓦}} → (x : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D) → (j : X → Y) → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (x'' : X → D) → (x''' : Y) → D
-extension = InjectiveTypes⋅Blackboard.extension
+extension {X = X} {Y = Y} {D = D} x j x' x'' x''' = InjectiveTypes⋅Blackboard.extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {D = D} x j x' x'' x'''
 
 -- @generated extension'
 abbrev pub extension' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {D : ◌̇ {𝓦}} → (x : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D) → (𝕛 : ◌↪◌ {𝓤, 𝓥} X Y) → (x' : X → D) → (x'' : Y) → D
-extension' = InjectiveTypes⋅Blackboard.extension'
+extension' {X = X} {Y = Y} {D = D} x 𝕛 x' x'' = InjectiveTypes⋅Blackboard.extension' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {D = D} x 𝕛 x' x''
 
 -- @generated extension-property
 abbrev pub extension-property {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {D : ◌̇ {𝓦}} → (a : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D) → (j : X → Y) → (i : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (f : X → D) → ◌∼◌ {𝓤, 𝓦} X (λ x. D) (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ v. D} (InjectiveTypes⋅Blackboard.extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {D = D} a j i f) j) f
-extension-property = InjectiveTypes⋅Blackboard.extension-property
+extension-property {X = X} {Y = Y} {D = D} a j i f = InjectiveTypes⋅Blackboard.extension-property {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {D = D} a j i f
 
 -- @generated extension-property'
 abbrev pub extension-property' {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → {D : ◌̇ {𝓦}} → (a : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D) → (𝕛 : ◌↪◌ {𝓤, 𝓥} X Y) → (f : X → D) → ◌∼◌ {𝓤, 𝓦} X (λ x. D) (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ v. D} (InjectiveTypes⋅Blackboard.extension' {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {D = D} a 𝕛 f) (⌊◌⌋ {𝓤, 𝓥} {X = X} {Y = Y} 𝕛)) f
-extension-property' = InjectiveTypes⋅Blackboard.extension-property'
+extension-property' {X = X} Y {D = D} a 𝕛 f = InjectiveTypes⋅Blackboard.extension-property' {𝓤, 𝓥, 𝓦} {X = X} Y {D = D} a 𝕛 f
 
 -- @generated inverse-image
 abbrev pub inverse-image {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : Y → ◌̇ {𝓦}) → (x'' : X) → ◌̇ {𝓦}
@@ -182,11 +182,11 @@ inverse-image {X = X} {Y = Y} x x' x'' = InjectiveTypes⋅Blackboard.inverse-ima
 
 -- @generated iterated-extension
 abbrev pub iterated-extension {𝓤 𝓥 𝓦 𝓣} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥 ⊔ 𝓦}) → (ua₂ : Univalence {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣}) → (ua₃ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓣}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (A : X → ◌̇ {𝓣}) → (j : X → Y) → (k : Y → Z) → (z : Z) → ◌≃◌ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, (𝓤 ⊔ 𝓦) ⊔ 𝓣} (InjectiveTypes⋅Blackboard.◌/◌ {𝓥, 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓣} {X = Y} {Y = Z} (InjectiveTypes⋅Blackboard.◌/◌ {𝓤, 𝓥, 𝓣} {X = X} {Y = Y} A j) k z) (InjectiveTypes⋅Blackboard.◌/◌ {𝓤, 𝓦, 𝓣} {X = X} {Y = Z} A (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x. Z} k j) z)
-iterated-extension ua₀ ua₁ ua₂ ua₃ = InjectiveTypes⋅Blackboard.iterated-extension {𝓤, 𝓥, 𝓦, 𝓣} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓣} ua₀ ua₃) (Univalence-gives-FunExt {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓣} ua₁ ua₂)
+iterated-extension ua₀ ua₁ ua₂ ua₃ {X = X} {Y = Y} {Z = Z} A j k z = InjectiveTypes⋅Blackboard.iterated-extension {𝓤, 𝓥, 𝓦, 𝓣} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓣} ua₀ ua₃) (Univalence-gives-FunExt {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓣} ua₁ ua₂) {X = X} {Y = Y} {Z = Z} A j k z
 
 -- @generated pointed-types-aflabby-gives-EM
 abbrev pub pointed-types-aflabby-gives-EM {𝓦} : (ua : Univalence {𝓦}) → (x : (D : ◌̇ {𝓦}) → D → InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓦} D) → EM {𝓦}
-pointed-types-aflabby-gives-EM ua = InjectiveTypes⋅Blackboard.pointed-types-aflabby-gives-EM {𝓦} (Univalence-gives-FunExt {𝓦, 0} ua ua)
+pointed-types-aflabby-gives-EM ua x = InjectiveTypes⋅Blackboard.pointed-types-aflabby-gives-EM {𝓦} (Univalence-gives-FunExt {𝓦, 0} ua ua) x
 
 -- @generated pointed-types-ainjective-gives-EM
 abbrev pub pointed-types-ainjective-gives-EM {𝓦 𝓤} : (ua : Univalence {𝓦}) → (x : (D : ◌̇ {𝓦}) → D → InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓦, 𝓤} D) → EM {𝓦}
@@ -210,7 +210,7 @@ retract-of-ainjective D' D x x' = InjectiveTypes⋅Blackboard.retract-of-ainject
 
 -- @generated same-Π
 abbrev pub same-Π {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (ua₂ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → ◌≃◌ {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Π {𝓤, 𝓦} {X = X} f) (Π {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j))
-same-Π ua₀ ua₁ ua₂ = InjectiveTypes⋅Blackboard.same-Π {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₁ ua₂)
+same-Π ua₀ ua₁ ua₂ {X = X} {Y = Y} f j = InjectiveTypes⋅Blackboard.same-Π {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₁ ua₂) {X = X} {Y = Y} f j
 
 -- @generated same-Σ
 abbrev pub same-Σ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → ◌≃◌ {𝓤 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓦} {X = X} f) (MLTT⋅Sigma-Type.Σ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} (f∖j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j))
@@ -222,15 +222,15 @@ universe-retract ua -₀ -₁ x = InjectiveTypes⋅Blackboard.universe-retract {
 
 -- @generated universes-are-ainjective
 abbrev pub universes-are-ainjective {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → InjectiveTypes⋅Blackboard.ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (◌̇ {𝓤 ⊔ 𝓥})
-universes-are-ainjective ua = InjectiveTypes⋅Blackboard.universes-are-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua)
+universes-are-ainjective ua x = InjectiveTypes⋅Blackboard.universes-are-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua) x
 
 -- @generated universes-are-ainjective-Π
 abbrev pub universes-are-ainjective-Π {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → InjectiveTypes⋅Blackboard.ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (◌̇ {𝓤 ⊔ 𝓥})
-universes-are-ainjective-Π ua = InjectiveTypes⋅Blackboard.universes-are-ainjective-Π {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua)
+universes-are-ainjective-Π ua x = InjectiveTypes⋅Blackboard.universes-are-ainjective-Π {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua) x
 
 -- @generated universes-are-ainjective-Π'
 abbrev pub universes-are-ainjective-Π' {𝓤} : (ua : Univalence {𝓤}) → (x : is-univalent {𝓤}) → InjectiveTypes⋅Blackboard.ainjective-type {𝓤 + 1, 𝓤, 𝓤} (◌̇ {𝓤})
-universes-are-ainjective-Π' ua = InjectiveTypes⋅Blackboard.universes-are-ainjective-Π' {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+universes-are-ainjective-Π' ua x = InjectiveTypes⋅Blackboard.universes-are-ainjective-Π' {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) x
 
 -- @generated universes-are-ainjective-Σ
 abbrev pub universes-are-ainjective-Σ {𝓤 𝓥} : (x : is-univalent {𝓤 ⊔ 𝓥}) → InjectiveTypes⋅Blackboard.ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (◌̇ {𝓤 ⊔ 𝓥})
@@ -246,19 +246,19 @@ abbrev pub Π-extension {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {�
 
 -- @generated Π-extension-equivalence
 abbrev pub Π-extension-equivalence {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (x' : X) → is-equiv {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} {X = Π {𝓤 ⊔ 𝓥, 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x''. ◌＝◌ {𝓥} {X = Y} (j x'') (j x'))} (λ x''. f (x'').pr₁)} {Y = f x'} (Π-proj {𝓤 ⊔ 𝓥, 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x''. ◌＝◌ {𝓥} {X = Y} (j x'') (j x'))} (λ x''. f (x'').pr₁) record { pr₁ = x' ; pr₂ = refl {x = j x'} })
-Π-extension-equivalence ua₀ ua₁ = InjectiveTypes⋅Blackboard.Π-extension-equivalence {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁)
+Π-extension-equivalence ua₀ ua₁ {X = X} {Y = Y} f j x x' = InjectiveTypes⋅Blackboard.Π-extension-equivalence {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = Y} f j x x'
 
 -- @generated Π-extension-is-extension
 abbrev pub Π-extension-is-extension {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (f : X → ◌̇ {𝓤 ⊔ 𝓥}) → ◌∼◌ {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)} X (λ x''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}) (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (InjectiveTypes⋅Blackboard.◌/◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f j) j) f
-Π-extension-is-extension ua = InjectiveTypes⋅Blackboard.Π-extension-is-extension {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua)
+Π-extension-is-extension ua x {X = X} {Y = Y} j x' f = InjectiveTypes⋅Blackboard.Π-extension-is-extension {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua) x {X = X} {Y = Y} j x' f
 
 -- @generated Π-extension-is-extension'
 abbrev pub Π-extension-is-extension' {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → (x' : funext {𝓤, (𝓤 ⊔ 𝓥) + 1}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x'' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (f : X → ◌̇ {𝓤 ⊔ 𝓥}) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = X → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (InjectiveTypes⋅Blackboard.◌/◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f j) j) f
-Π-extension-is-extension' ua = InjectiveTypes⋅Blackboard.Π-extension-is-extension' {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua)
+Π-extension-is-extension' ua x x' {X = X} {Y = Y} j x'' f = InjectiveTypes⋅Blackboard.Π-extension-is-extension' {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua) x x' {X = X} {Y = Y} j x'' f
 
 -- @generated Π-extension-is-extension''
 abbrev pub Π-extension-is-extension'' {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → (x' : funext {(𝓤 ⊔ 𝓥) + 1, (𝓤 ⊔ 𝓥) + 1}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x'' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = (X → ◌̇ {𝓤 ⊔ 𝓥}) → X → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (λ f. ◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (InjectiveTypes⋅Blackboard.◌/◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f j) j) (id {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = X → ◌̇ {𝓤 ⊔ 𝓥}})
-Π-extension-is-extension'' ua = InjectiveTypes⋅Blackboard.Π-extension-is-extension'' {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua)
+Π-extension-is-extension'' ua x x' {X = X} {Y = Y} j x'' = InjectiveTypes⋅Blackboard.Π-extension-is-extension'' {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua) x x' {X = X} {Y = Y} j x''
 
 -- @generated Π-extension-out-of-range
 abbrev pub Π-extension-out-of-range {𝓤 𝓥 𝓦 𝓦₁} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (y : Y) → (x : (x : X) → ◌≠◌ {𝓥} {X = Y} (j x) y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦₁} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j y) (𝟙 {𝓦₁})
@@ -266,11 +266,11 @@ abbrev pub Π-extension-out-of-range {𝓤 𝓥 𝓦 𝓦₁} : (ua₀ : Univale
 
 -- @generated Π-extension-property
 abbrev pub Π-extension-property {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (x' : X) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j (j x')) (f x')
-Π-extension-property ua₀ ua₁ = InjectiveTypes⋅Blackboard.Π-extension-property {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁)
+Π-extension-property ua₀ ua₁ {X = X} {Y = Y} f j x x' = InjectiveTypes⋅Blackboard.Π-extension-property {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = Y} f j x x'
 
 -- @generated Π-extension-right-Kan
 abbrev pub Π-extension-right-Kan {𝓤 𝓥 𝓦 𝓣} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (ua₃ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (ua₄ : Univalence {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣}) → (ua₅ : Univalence {(𝓤 ⊔ 𝓦) ⊔ 𝓣}) → (ua₆ : Univalence {𝓦 ⊔ 𝓣}) → (ua₇ : Univalence {𝓣}) → (g : Y → ◌̇ {𝓣}) → ◌≃◌ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, (𝓤 ⊔ 𝓦) ⊔ 𝓣} (InjectiveTypes⋅Blackboard.◌≾◌ {𝓥, 𝓣, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = Y} g (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j)) (InjectiveTypes⋅Blackboard.◌≾◌ {𝓤, 𝓣, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓣 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓣}} g j) f)
-Π-extension-right-Kan ua₀ ua₁ ua₂ ua₃ {X = X} {Y = Y} f j ua₄ ua₅ ua₆ ua₇ = InjectiveTypes⋅Blackboard.Π-extension-right-Kan {𝓤, 𝓥, 𝓦, 𝓣} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₃) {X = X} {Y = Y} f j (Univalence-gives-FunExt {𝓤, 𝓦 ⊔ 𝓣} ua₀ ua₅) (Univalence-gives-FunExt {𝓥, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} ua₂ ua₄) (Univalence-gives-FunExt {𝓣, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₇ ua₄) (Univalence-gives-FunExt {𝓣, 𝓦} ua₇ ua₆)
+Π-extension-right-Kan ua₀ ua₁ ua₂ ua₃ {X = X} {Y = Y} f j ua₄ ua₅ ua₆ ua₇ g = InjectiveTypes⋅Blackboard.Π-extension-right-Kan {𝓤, 𝓥, 𝓦, 𝓣} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₃) {X = X} {Y = Y} f j (Univalence-gives-FunExt {𝓤, 𝓦 ⊔ 𝓣} ua₀ ua₅) (Univalence-gives-FunExt {𝓥, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} ua₂ ua₄) (Univalence-gives-FunExt {𝓣, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₇ ua₄) (Univalence-gives-FunExt {𝓣, 𝓦} ua₇ ua₆) g
 
 -- @generated Π-image
 abbrev pub Π-image {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → (x' : X → ◌̇ {𝓦}) → (x'' : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
@@ -278,7 +278,7 @@ abbrev pub Π-image {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}}
 
 -- @generated Π-observation
 abbrev pub Π-observation {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (a : X) → ◌≃◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f a) (Pi {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. ◌＝◌ {𝓥} {X = Y} (j x') (j a) → f x'))
-Π-observation ua₀ ua₁ ua₂ = InjectiveTypes⋅Blackboard.Π-observation {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥 ⊔ 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₂)
+Π-observation ua₀ ua₁ ua₂ {X = X} {Y = Y} f j x a = InjectiveTypes⋅Blackboard.Π-observation {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥 ⊔ 𝓦} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₁ ua₂) {X = X} {Y = Y} f j x a
 
 -- @generated Σ-extension
 abbrev pub Σ-extension {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (x : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
@@ -286,19 +286,19 @@ abbrev pub Σ-extension {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {�
 
 -- @generated Σ-extension-is-extension
 abbrev pub Σ-extension-is-extension {𝓤 𝓥} : (x : is-univalent {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (f : X → ◌̇ {𝓤 ⊔ 𝓥}) → ◌∼◌ {𝓤, (𝓤 + 1) ⊔ (𝓥 + 1)} X (λ x''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}) (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (InjectiveTypes⋅Blackboard.◌∖◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f j) j) f
-Σ-extension-is-extension = InjectiveTypes⋅Blackboard.Σ-extension-is-extension
+Σ-extension-is-extension x {X = X} {Y = Y} j x' f = InjectiveTypes⋅Blackboard.Σ-extension-is-extension {𝓤, 𝓥} x {X = X} {Y = Y} j x' f
 
 -- @generated Σ-extension-is-extension'
 abbrev pub Σ-extension-is-extension' {𝓤 𝓥} : (x : is-univalent {𝓤 ⊔ 𝓥}) → (x' : funext {𝓤, (𝓤 ⊔ 𝓥) + 1}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x'' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (f : X → ◌̇ {𝓤 ⊔ 𝓥}) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = X → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (InjectiveTypes⋅Blackboard.◌∖◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f j) j) f
-Σ-extension-is-extension' = InjectiveTypes⋅Blackboard.Σ-extension-is-extension'
+Σ-extension-is-extension' x x' {X = X} {Y = Y} j x'' f = InjectiveTypes⋅Blackboard.Σ-extension-is-extension' {𝓤, 𝓥} x x' {X = X} {Y = Y} j x'' f
 
 -- @generated Σ-extension-is-extension''
 abbrev pub Σ-extension-is-extension'' {𝓤 𝓥} : (x : is-univalent {𝓤 ⊔ 𝓥}) → (x' : funext {(𝓤 ⊔ 𝓥) + 1, (𝓤 ⊔ 𝓥) + 1}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x'' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = (X → ◌̇ {𝓤 ⊔ 𝓥}) → X → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (λ f. ◌∘◌ {𝓤, 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = X} {Y = Y} {Z = λ x'''. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓤 ⊔ 𝓥)}} (InjectiveTypes⋅Blackboard.◌∖◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} f j) j) (id {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = X → ◌̇ {𝓤 ⊔ 𝓥}})
-Σ-extension-is-extension'' = InjectiveTypes⋅Blackboard.Σ-extension-is-extension''
+Σ-extension-is-extension'' x x' {X = X} {Y = Y} j x'' = InjectiveTypes⋅Blackboard.Σ-extension-is-extension'' {𝓤, 𝓥} x x' {X = X} {Y = Y} j x''
 
 -- @generated Σ-extension-left-Kan
 abbrev pub Σ-extension-left-Kan {𝓤 𝓥 𝓦 𝓣} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓥}) → (ua₂ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (ua₃ : Univalence {𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (ua₄ : Univalence {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣}) → (ua₅ : Univalence {(𝓤 ⊔ 𝓦) ⊔ 𝓣}) → (ua₆ : Univalence {𝓦 ⊔ 𝓣}) → (g : Y → ◌̇ {𝓣}) → ◌≃◌ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, (𝓤 ⊔ 𝓦) ⊔ 𝓣} (InjectiveTypes⋅Blackboard.◌≾◌ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} {X = Y} (f∖j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j) g) (InjectiveTypes⋅Blackboard.◌≾◌ {𝓤, 𝓦, 𝓣} {X = X} f (◌∘◌ {𝓤, 𝓥, 𝓣 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓣}} g j))
-Σ-extension-left-Kan ua₀ ua₁ ua₂ ua₃ {X = X} {Y = Y} f j ua₄ ua₅ ua₆ = InjectiveTypes⋅Blackboard.Σ-extension-left-Kan {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} f j (Univalence-gives-FunExt {𝓤, 𝓦 ⊔ 𝓣} ua₀ ua₅) (Univalence-gives-FunExt {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} ua₂ ua₄) (Univalence-gives-FunExt {𝓥, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} ua₁ ua₄) (Univalence-gives-FunExt {𝓦, 𝓣} ua₃ ua₆)
+Σ-extension-left-Kan ua₀ ua₁ ua₂ ua₃ {X = X} {Y = Y} f j ua₄ ua₅ ua₆ g = InjectiveTypes⋅Blackboard.Σ-extension-left-Kan {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} f j (Univalence-gives-FunExt {𝓤, 𝓦 ⊔ 𝓣} ua₀ ua₅) (Univalence-gives-FunExt {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} ua₂ ua₄) (Univalence-gives-FunExt {𝓥, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} ua₁ ua₄) (Univalence-gives-FunExt {𝓦, 𝓣} ua₃ ua₆) g
 
 -- @generated Σ-extension-out-of-range
 abbrev pub Σ-extension-out-of-range {𝓤 𝓥 𝓦 𝓦₁} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (y : Y) → (x : (x : X) → ◌≠◌ {𝓥} {X = Y} (j x) y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦₁} (f∖j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j y) (𝟘 {𝓦₁})
@@ -314,19 +314,19 @@ abbrev pub Σ-image {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}}
 
 -- @generated Σ-image-of-singleton
 abbrev pub Σ-image-of-singleton {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (x : is-univalent {𝓤}) → (j : X → Y) → (x' : X) → ◌＝◌ {𝓤 + 1} {X = Y → ◌̇ {(𝓤 ⊔ 𝓤) ⊔ 𝓤}} (InjectiveTypes⋅Blackboard.Σ-image {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} j (Id {𝓤} {X = X} x')) (Id {𝓤} {X = Y} (j x'))
-Σ-image-of-singleton ua₀ ua₁ = InjectiveTypes⋅Blackboard.Σ-image-of-singleton {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁)
+Σ-image-of-singleton ua₀ ua₁ {X = X} {Y = Y} x j x' = InjectiveTypes⋅Blackboard.Σ-image-of-singleton {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) {X = X} {Y = Y} x j x'
 
 -- @generated Σ-image-of-singleton'
 abbrev pub Σ-image-of-singleton' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (x : is-univalent {𝓤}) → (j : X → Y) → (x' : X) → ◌＝◌ {𝓤 + 1} {X = Y → ◌̇ {(𝓤 ⊔ 𝓤) ⊔ 𝓤}} (InjectiveTypes⋅Blackboard.◌∖◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} (Id {𝓤} {X = X} x') j) (Id {𝓤} {X = Y} (j x'))
-Σ-image-of-singleton' ua₀ ua₁ = InjectiveTypes⋅Blackboard.Σ-image-of-singleton' {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁)
+Σ-image-of-singleton' ua₀ ua₁ {X = X} {Y = Y} x j x' = InjectiveTypes⋅Blackboard.Σ-image-of-singleton' {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) {X = X} {Y = Y} x j x'
 
 -- @generated Σ-image-of-singleton-lemma
 abbrev pub Σ-image-of-singleton-lemma {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x : X) → (y : Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓥} (InjectiveTypes⋅Blackboard.Σ-image {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} j (Id {𝓤} {X = X} x) y) (Id {𝓥} {X = Y} (j x) y)
-Σ-image-of-singleton-lemma = InjectiveTypes⋅Blackboard.Σ-image-of-singleton-lemma
+Σ-image-of-singleton-lemma {X = X} {Y = Y} j x y = InjectiveTypes⋅Blackboard.Σ-image-of-singleton-lemma {𝓤, 𝓥} {X = X} {Y = Y} j x y
 
 -- @generated Σ-image-of-singleton-lemma'
 abbrev pub Σ-image-of-singleton-lemma' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (j : X → Y) → (x : X) → (y : Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓥} (InjectiveTypes⋅Blackboard.◌∖◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} (Id {𝓤} {X = X} x) j y) (◌＝◌ {𝓥} {X = Y} (j x) y)
-Σ-image-of-singleton-lemma' = InjectiveTypes⋅Blackboard.Σ-image-of-singleton-lemma'
+Σ-image-of-singleton-lemma' {X = X} {Y = Y} j x y = InjectiveTypes⋅Blackboard.Σ-image-of-singleton-lemma' {𝓤, 𝓥} {X = X} {Y = Y} j x y
 
 -- @generated Σ-observation
 abbrev pub Σ-observation {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (a : X) → ◌≃◌ {𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (f a) (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. ◌×'◌ {𝓥, 𝓦} (◌＝◌ {𝓥} {X = Y} (j x') (j a)) (f x')))
@@ -338,11 +338,11 @@ abbrev pub Σ→Π {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} 
 
 -- @generated Ω-aflabby
 abbrev pub Ω-aflabby {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (x : propext {𝓤 ⊔ 𝓥}) → InjectiveTypes⋅Blackboard.aflabby {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤} (Ω {𝓤 ⊔ 𝓥})
-Ω-aflabby ua₀ ua₁ = InjectiveTypes⋅Blackboard.Ω-aflabby {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁)
+Ω-aflabby ua₀ ua₁ x = InjectiveTypes⋅Blackboard.Ω-aflabby {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₁ ua₁) x
 
 -- @generated Ω-ainjective
 abbrev pub Ω-ainjective {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (x : propext {𝓤 ⊔ 𝓥}) → InjectiveTypes⋅Blackboard.ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (Ω {𝓤 ⊔ 𝓥})
-Ω-ainjective ua = InjectiveTypes⋅Blackboard.Ω-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua)
+Ω-ainjective ua x = InjectiveTypes⋅Blackboard.Ω-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua ua) x
 
 -- @generated ηΠ
 abbrev pub ηΠ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j : X → Y) → InjectiveTypes⋅Blackboard.◌≾◌ {𝓤, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, ((𝓤 + 1) ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)} {X = X} {Y = Y} {Z = λ x. ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}} (f/j {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j) j) f
@@ -358,147 +358,147 @@ abbrev pub ≾-naturality {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → �
 
 -- @generated ∖-extension-is-embedding-special-case-C
 abbrev pub ∖-extension-is-embedding-special-case-C {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌̇ {𝓤 + 1}
-∖-extension-is-embedding-special-case-C = ∖-extension-is-embedding-special-case.C
+∖-extension-is-embedding-special-case-C P i fe' ua = ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua
 
 -- @generated ∖-extension-is-embedding-special-case-r
 abbrev pub ∖-extension-is-embedding-special-case-r {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : ◌̇ {𝓤}) → (x' : P) → ◌̇ {𝓤}
-∖-extension-is-embedding-special-case-r = ∖-extension-is-embedding-special-case.r
+∖-extension-is-embedding-special-case-r P i fe' ua x x' = ∖-extension-is-embedding-special-case.r {𝓤} P i fe' ua x x'
 
 -- @generated ∖-extension-is-embedding-special-case-rs
 abbrev pub ∖-extension-is-embedding-special-case-rs {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (A : P → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = P → ◌̇ {𝓤}} (∖-extension-is-embedding-special-case.r {𝓤} P i fe' ua (∖-extension-is-embedding-special-case.s {𝓤} P i fe' ua A)) A
-∖-extension-is-embedding-special-case-rs = ∖-extension-is-embedding-special-case.rs
+∖-extension-is-embedding-special-case-rs P i fe' ua A = ∖-extension-is-embedding-special-case.rs {𝓤} P i fe' ua A
 
 -- @generated ∖-extension-is-embedding-special-case-s
 abbrev pub ∖-extension-is-embedding-special-case-s {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : P → ◌̇ {𝓤}) → ◌̇ {𝓤}
-∖-extension-is-embedding-special-case-s = ∖-extension-is-embedding-special-case.s
+∖-extension-is-embedding-special-case-s P i fe' ua x = ∖-extension-is-embedding-special-case.s {𝓤} P i fe' ua x
 
 -- @generated ∖-extension-is-embedding-special-case-s-is-comp
 abbrev pub ∖-extension-is-embedding-special-case-s-is-comp {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌＝◌ {𝓤 + 1} {X = (P → ◌̇ {𝓤}) → ◌̇ {𝓤}} (∖-extension-is-embedding-special-case.s {𝓤} P i fe' ua) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua} {Z = λ x. ◌̇ {𝓤}} (∖-extension-is-embedding-special-case.ψ {𝓤} P i fe' ua) (∖-extension-is-embedding-special-case.φ {𝓤} P i fe' ua))
-∖-extension-is-embedding-special-case-s-is-comp = ∖-extension-is-embedding-special-case.s-is-comp
+∖-extension-is-embedding-special-case-s-is-comp P i fe' ua = ∖-extension-is-embedding-special-case.s-is-comp {𝓤} P i fe' ua
 
 -- @generated ∖-extension-is-embedding-special-case-s-is-embedding
 abbrev pub ∖-extension-is-embedding-special-case-s-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = ◌̇ {𝓤}} (∖-extension-is-embedding-special-case.s {𝓤} P i fe' ua')
-∖-extension-is-embedding-special-case-s-is-embedding ua = ∖-extension-is-embedding-special-case.s-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∖-extension-is-embedding-special-case-s-is-embedding ua P i fe' ua' = ∖-extension-is-embedding-special-case.s-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated ∖-extension-is-embedding-special-case-sr
 abbrev pub ∖-extension-is-embedding-special-case-sr {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (X : ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (∖-extension-is-embedding-special-case.s {𝓤} P i fe' ua (∖-extension-is-embedding-special-case.r {𝓤} P i fe' ua X)) (◌×'◌ {𝓤, 𝓤} P X)
-∖-extension-is-embedding-special-case-sr = ∖-extension-is-embedding-special-case.sr
+∖-extension-is-embedding-special-case-sr P i fe' ua X = ∖-extension-is-embedding-special-case.sr {𝓤} P i fe' ua X
 
 -- @generated ∖-extension-is-embedding-special-case-γ
 abbrev pub ∖-extension-is-embedding-special-case-γ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua) → (x' : P) → ◌̇ {𝓤}
-∖-extension-is-embedding-special-case-γ = ∖-extension-is-embedding-special-case.γ
+∖-extension-is-embedding-special-case-γ P i fe' ua x x' = ∖-extension-is-embedding-special-case.γ {𝓤} P i fe' ua x x'
 
 -- @generated ∖-extension-is-embedding-special-case-γφ
 abbrev pub ∖-extension-is-embedding-special-case-γφ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (A : P → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = P → ◌̇ {𝓤}} (∖-extension-is-embedding-special-case.γ {𝓤} P i fe' ua (∖-extension-is-embedding-special-case.φ {𝓤} P i fe' ua A)) A
-∖-extension-is-embedding-special-case-γφ = ∖-extension-is-embedding-special-case.γφ
+∖-extension-is-embedding-special-case-γφ P i fe' ua A = ∖-extension-is-embedding-special-case.γφ {𝓤} P i fe' ua A
 
 -- @generated ∖-extension-is-embedding-special-case-κ
 abbrev pub ∖-extension-is-embedding-special-case-κ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (X : ◌̇ {𝓤}) → (x : ∖-extension-is-embedding-special-case.s {𝓤} P i fe' ua (∖-extension-is-embedding-special-case.r {𝓤} P i fe' ua X)) → X
-∖-extension-is-embedding-special-case-κ = ∖-extension-is-embedding-special-case.κ
+∖-extension-is-embedding-special-case-κ P i fe' ua X x = ∖-extension-is-embedding-special-case.κ {𝓤} P i fe' ua X x
 
 -- @generated ∖-extension-is-embedding-special-case-φ
 abbrev pub ∖-extension-is-embedding-special-case-φ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : P → ◌̇ {𝓤}) → ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua
-∖-extension-is-embedding-special-case-φ = ∖-extension-is-embedding-special-case.φ
+∖-extension-is-embedding-special-case-φ P i fe' ua x = ∖-extension-is-embedding-special-case.φ {𝓤} P i fe' ua x
 
 -- @generated ∖-extension-is-embedding-special-case-φ-is-embedding
 abbrev pub ∖-extension-is-embedding-special-case-φ-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua'} (∖-extension-is-embedding-special-case.φ {𝓤} P i fe' ua')
-∖-extension-is-embedding-special-case-φ-is-embedding ua = ∖-extension-is-embedding-special-case.φ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∖-extension-is-embedding-special-case-φ-is-embedding ua P i fe' ua' = ∖-extension-is-embedding-special-case.φ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated ∖-extension-is-embedding-special-case-φ-is-equiv
 abbrev pub ∖-extension-is-embedding-special-case-φ-is-equiv {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua'} (∖-extension-is-embedding-special-case.φ {𝓤} P i fe' ua')
-∖-extension-is-embedding-special-case-φ-is-equiv ua = ∖-extension-is-embedding-special-case.φ-is-equiv {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∖-extension-is-embedding-special-case-φ-is-equiv ua P i fe' ua' = ∖-extension-is-embedding-special-case.φ-is-equiv {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated ∖-extension-is-embedding-special-case-φγ
 abbrev pub ∖-extension-is-embedding-special-case-φγ {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → (c : ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua') → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (λ X. is-equiv {𝓤, 𝓤} {X = ∖-extension-is-embedding-special-case.s {𝓤} P i fe' ua' (∖-extension-is-embedding-special-case.r {𝓤} P i fe' ua' X)} {Y = X} (λ r. (r).pr₂))} (∖-extension-is-embedding-special-case.φ {𝓤} P i fe' ua' (∖-extension-is-embedding-special-case.γ {𝓤} P i fe' ua' c)) c
-∖-extension-is-embedding-special-case-φγ ua = ∖-extension-is-embedding-special-case.φγ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∖-extension-is-embedding-special-case-φγ ua P i fe' ua' c = ∖-extension-is-embedding-special-case.φγ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua' c
 
 -- @generated ∖-extension-is-embedding-special-case-ψ
 abbrev pub ∖-extension-is-embedding-special-case-ψ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua) → ◌̇ {𝓤}
-∖-extension-is-embedding-special-case-ψ = ∖-extension-is-embedding-special-case.ψ
+∖-extension-is-embedding-special-case-ψ P i fe' ua x = ∖-extension-is-embedding-special-case.ψ {𝓤} P i fe' ua x
 
 -- @generated ∖-extension-is-embedding-special-case-ψ-is-embedding
 abbrev pub ∖-extension-is-embedding-special-case-ψ-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = ∖-extension-is-embedding-special-case.C {𝓤} P i fe' ua'} {Y = ◌̇ {𝓤}} (∖-extension-is-embedding-special-case.ψ {𝓤} P i fe' ua')
-∖-extension-is-embedding-special-case-ψ-is-embedding ua = ∖-extension-is-embedding-special-case.ψ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∖-extension-is-embedding-special-case-ψ-is-embedding ua P i fe' ua' = ∖-extension-is-embedding-special-case.ψ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated ∖-extension-is-embedding-M
 abbrev pub ∖-extension-is-embedding-M {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌̇ {𝓤 + 1}
-∖-extension-is-embedding-M = ∖-extension-is-embedding.M
+∖-extension-is-embedding-M X Y j i fe' ua = ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua
 
 -- @generated ∖-extension-is-embedding-feuu
 abbrev pub ∖-extension-is-embedding-feuu {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → funext {𝓤, 𝓤}
-∖-extension-is-embedding-feuu = ∖-extension-is-embedding.feuu
+∖-extension-is-embedding-feuu X Y j i fe' ua = ∖-extension-is-embedding.feuu {𝓤} X Y j i fe' ua
 
 -- @generated ∖-extension-is-embedding-r
 abbrev pub ∖-extension-is-embedding-r {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : Y → ◌̇ {𝓤}) → (x' : X) → ◌̇ {𝓤}
-∖-extension-is-embedding-r = ∖-extension-is-embedding.r
+∖-extension-is-embedding-r X Y j i fe' ua x x' = ∖-extension-is-embedding.r {𝓤} X Y j i fe' ua x x'
 
 -- @generated ∖-extension-is-embedding-rs
 abbrev pub ∖-extension-is-embedding-rs {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (∖-extension-is-embedding.r {𝓤} X Y j i fe' ua (∖-extension-is-embedding.s {𝓤} X Y j i fe' ua f)) f
-∖-extension-is-embedding-rs = ∖-extension-is-embedding.rs
+∖-extension-is-embedding-rs X Y j i fe' ua f = ∖-extension-is-embedding.rs {𝓤} X Y j i fe' ua f
 
 -- @generated ∖-extension-is-embedding-s
 abbrev pub ∖-extension-is-embedding-s {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : X → ◌̇ {𝓤}) → (x' : Y) → ◌̇ {𝓤}
-∖-extension-is-embedding-s = ∖-extension-is-embedding.s
+∖-extension-is-embedding-s X Y j i fe' ua x x' = ∖-extension-is-embedding.s {𝓤} X Y j i fe' ua x x'
 
 -- @generated ∖-extension-is-embedding-s-is-comp
 abbrev pub ∖-extension-is-embedding-s-is-comp {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌＝◌ {𝓤 + 1} {X = (X → ◌̇ {𝓤}) → Y → ◌̇ {𝓤}} (∖-extension-is-embedding.s {𝓤} X Y j i fe' ua) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua} {Z = λ x. Y → ◌̇ {𝓤}} (∖-extension-is-embedding.ψ {𝓤} X Y j i fe' ua) (∖-extension-is-embedding.φ {𝓤} X Y j i fe' ua))
-∖-extension-is-embedding-s-is-comp = ∖-extension-is-embedding.s-is-comp
+∖-extension-is-embedding-s-is-comp X Y j i fe' ua = ∖-extension-is-embedding.s-is-comp {𝓤} X Y j i fe' ua
 
 -- @generated ∖-extension-is-embedding-s-is-embedding
 abbrev pub ∖-extension-is-embedding-s-is-embedding {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = Y → ◌̇ {𝓤}} (∖-extension-is-embedding.s {𝓤} X Y j i fe' ua)
-∖-extension-is-embedding-s-is-embedding = ∖-extension-is-embedding.s-is-embedding
+∖-extension-is-embedding-s-is-embedding X Y j i fe' ua = ∖-extension-is-embedding.s-is-embedding {𝓤} X Y j i fe' ua
 
 -- @generated ∖-extension-is-embedding-sr
 abbrev pub ∖-extension-is-embedding-sr {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (g : Y → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Y → ◌̇ {𝓤}} (∖-extension-is-embedding.s {𝓤} X Y j i fe' ua (∖-extension-is-embedding.r {𝓤} X Y j i fe' ua g)) (InjectiveTypes⋅Blackboard.◌∖◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓤}} g j) j)
-∖-extension-is-embedding-sr = ∖-extension-is-embedding.sr
+∖-extension-is-embedding-sr X Y j i fe' ua g = ∖-extension-is-embedding.sr {𝓤} X Y j i fe' ua g
 
 -- @generated ∖-extension-is-embedding-γ
 abbrev pub ∖-extension-is-embedding-γ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua) → (x' : X) → ◌̇ {𝓤}
-∖-extension-is-embedding-γ = ∖-extension-is-embedding.γ
+∖-extension-is-embedding-γ X Y j i fe' ua x x' = ∖-extension-is-embedding.γ {𝓤} X Y j i fe' ua x x'
 
 -- @generated ∖-extension-is-embedding-γφ
 abbrev pub ∖-extension-is-embedding-γφ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (f : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (∖-extension-is-embedding.γ {𝓤} X Y j i fe' ua (∖-extension-is-embedding.φ {𝓤} X Y j i fe' ua f)) f
-∖-extension-is-embedding-γφ = ∖-extension-is-embedding.γφ
+∖-extension-is-embedding-γφ X Y j i fe' ua f = ∖-extension-is-embedding.γφ {𝓤} X Y j i fe' ua f
 
 -- @generated ∖-extension-is-embedding-κ
 abbrev pub ∖-extension-is-embedding-κ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (g : Y → ◌̇ {𝓤}) → InjectiveTypes⋅Blackboard.◌≾◌ {𝓤, 𝓤, 𝓤} {X = Y} (∖-extension-is-embedding.s {𝓤} X Y j i fe' ua (∖-extension-is-embedding.r {𝓤} X Y j i fe' ua g)) g
-∖-extension-is-embedding-κ = ∖-extension-is-embedding.κ
+∖-extension-is-embedding-κ X Y j i fe' ua g = ∖-extension-is-embedding.κ {𝓤} X Y j i fe' ua g
 
 -- @generated ∖-extension-is-embedding-φ
 abbrev pub ∖-extension-is-embedding-φ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : X → ◌̇ {𝓤}) → ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua
-∖-extension-is-embedding-φ = ∖-extension-is-embedding.φ
+∖-extension-is-embedding-φ X Y j i fe' ua x = ∖-extension-is-embedding.φ {𝓤} X Y j i fe' ua x
 
 -- @generated ∖-extension-is-embedding-φ-is-embedding
 abbrev pub ∖-extension-is-embedding-φ-is-embedding {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua} (∖-extension-is-embedding.φ {𝓤} X Y j i fe' ua)
-∖-extension-is-embedding-φ-is-embedding = ∖-extension-is-embedding.φ-is-embedding
+∖-extension-is-embedding-φ-is-embedding X Y j i fe' ua = ∖-extension-is-embedding.φ-is-embedding {𝓤} X Y j i fe' ua
 
 -- @generated ∖-extension-is-embedding-φ-is-equiv
 abbrev pub ∖-extension-is-embedding-φ-is-equiv {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua} (∖-extension-is-embedding.φ {𝓤} X Y j i fe' ua)
-∖-extension-is-embedding-φ-is-equiv = ∖-extension-is-embedding.φ-is-equiv
+∖-extension-is-embedding-φ-is-equiv X Y j i fe' ua = ∖-extension-is-embedding.φ-is-equiv {𝓤} X Y j i fe' ua
 
 -- @generated ∖-extension-is-embedding-φγ
 abbrev pub ∖-extension-is-embedding-φγ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (m : ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Y → ◌̇ {𝓤}} (λ g. (y : Y) → is-equiv {𝓤, 𝓤} {X = ∖-extension-is-embedding.s {𝓤} X Y j i fe' ua (∖-extension-is-embedding.r {𝓤} X Y j i fe' ua g) y} {Y = g y} (∖-extension-is-embedding.κ {𝓤} X Y j i fe' ua g y))} (∖-extension-is-embedding.φ {𝓤} X Y j i fe' ua (∖-extension-is-embedding.γ {𝓤} X Y j i fe' ua m)) m
-∖-extension-is-embedding-φγ = ∖-extension-is-embedding.φγ
+∖-extension-is-embedding-φγ X Y j i fe' ua m = ∖-extension-is-embedding.φγ {𝓤} X Y j i fe' ua m
 
 -- @generated ∖-extension-is-embedding-ψ
 abbrev pub ∖-extension-is-embedding-ψ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua) → (x' : Y) → ◌̇ {𝓤}
-∖-extension-is-embedding-ψ = ∖-extension-is-embedding.ψ
+∖-extension-is-embedding-ψ X Y j i fe' ua x x' = ∖-extension-is-embedding.ψ {𝓤} X Y j i fe' ua x x'
 
 -- @generated ∖-extension-is-embedding-ψ-is-embedding
 abbrev pub ∖-extension-is-embedding-ψ-is-embedding {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = ∖-extension-is-embedding.M {𝓤} X Y j i fe' ua} {Y = Y → ◌̇ {𝓤}} (∖-extension-is-embedding.ψ {𝓤} X Y j i fe' ua)
-∖-extension-is-embedding-ψ-is-embedding = ∖-extension-is-embedding.ψ-is-embedding
+∖-extension-is-embedding-ψ-is-embedding X Y j i fe' ua = ∖-extension-is-embedding.ψ-is-embedding {𝓤} X Y j i fe' ua
 
 -- @generated injective-EM-gives-pointed-types-injective
 abbrev pub injective-EM-gives-pointed-types-injective {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : EM {𝓤}) → (D : ◌̇ {𝓤}) → (x' : D) → injective.injective-type {𝓤, 𝓤, 𝓤} D pt
-injective-EM-gives-pointed-types-injective pt = injective.EM-gives-pointed-types-injective {𝓤} pt
+injective-EM-gives-pointed-types-injective pt x D x' = injective.EM-gives-pointed-types-injective {𝓤} pt x D x'
 
 -- @generated injective-ainjective-gives-injective
 abbrev pub injective-ainjective-gives-injective {𝓦 𝓤 𝓥} : (pt : propositional-truncations-exist₁ {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (D : ◌̇ {𝓦}) → (x : InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D) → injective.injective-type {𝓦, 𝓤, 𝓥} D pt
-injective-ainjective-gives-injective pt = injective.ainjective-gives-injective {𝓦, 𝓤, 𝓥} pt
+injective-ainjective-gives-injective pt D x = injective.ainjective-gives-injective {𝓦, 𝓤, 𝓥} pt D x
 
 -- @generated injective-embedding-∥retract∥
 abbrev pub injective-embedding-∥retract∥ {𝓦 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓦 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓦 ⊔ 𝓥, 𝓦 ⊔ 𝓥} pt₀) → (D : ◌̇ {𝓦}) → (Y : ◌̇ {𝓥}) → (j : D → Y) → (x : is-embedding {𝓦, 𝓥} {X = D} {Y = Y} j) → (x' : injective.injective-type {𝓦, 𝓦, 𝓥} D pt₀) → (pt₀).∥◌∥ (retract◌of◌ {𝓦, 𝓥} D Y)
-injective-embedding-∥retract∥ pt₀ pt₁ = injective.embedding-∥retract∥ {𝓦, 𝓥} pt₀ pt₁
+injective-embedding-∥retract∥ pt₀ pt₁ D Y j x x' = injective.embedding-∥retract∥ {𝓦, 𝓥} pt₀ pt₁ D Y j x x'
 
 -- @generated injective-flabby
 abbrev pub injective-flabby {𝓦 𝓤} : (x : ◌̇ {𝓦}) → (pt : propositional-truncations-exist₁ {𝓦 ⊔ 𝓤}) → ◌̇ {𝓦 ⊔ (𝓤 + 1)}
@@ -506,11 +506,11 @@ injective-flabby x pt = injective.flabby {𝓦, 𝓤} x pt
 
 -- @generated injective-injective-gives-∥ainjective∥
 abbrev pub injective-injective-gives-∥ainjective∥ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (x : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (x' : injective.injective-type {𝓤, 𝓤, 𝓤 + 1} D pt₀) → (pt₀).∥◌∥ (InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤} D)
-injective-injective-gives-∥ainjective∥ ua₀ ua₁ pt₀ pt₁ = injective.injective-gives-∥ainjective∥ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) pt₀ pt₁
+injective-injective-gives-∥ainjective∥ ua₀ ua₁ pt₀ pt₁ x D x' = injective.injective-gives-∥ainjective∥ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) pt₀ pt₁ x D x'
 
 -- @generated injective-injective-resizing
 abbrev pub injective-injective-resizing {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (x : is-univalent {𝓤}) → (x' : Ω-resizing {𝓤}) → (D : ◌̇ {𝓤}) → (x'' : injective.injective-type {𝓤, 𝓤, 𝓤} D pt₀) → (ua₂ : Univalence {𝓤 ⊔ 𝓥}) → (ua₃ : Univalence {𝓥 + 1}) → (ua₄ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (ua₅ : Univalence {(𝓤 ⊔ 𝓥) ⊔ (𝓦 + 1)}) → (ua₆ : Univalence {(𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)}) → (ua₇ : Univalence {𝓥 ⊔ 𝓦}) → (ua₈ : Univalence {𝓦 + 1}) → (pt₅ : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (pt₆ : propositional-truncations-exist₁ {(𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)}) → (pt₇ : propositional-truncations-exist₂ {(𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)} pt₆) → (pt₈ : propositional-truncations-exist₂ {𝓤 + 1, (𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)} pt₁) → (x''' : propositional-resizing {𝓥 ⊔ 𝓦, 𝓤}) → injective.injective-type {𝓤, 𝓥, 𝓦} D pt₅
-injective-injective-resizing ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ x x' D x'' ua₂ ua₃ ua₄ ua₅ ua₆ ua₇ ua₈ pt₅ pt₆ pt₇ pt₈ = injective.injective-resizing {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ x x' D x'' (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₂ ua₄) (Univalence-gives-FunExt {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₇ ua₄) (Univalence-gives-FunExt {𝓥 + 1, (𝓤 ⊔ 𝓥) ⊔ (𝓦 + 1)} ua₃ ua₆) (Univalence-gives-FunExt {𝓦 + 1, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₈ ua₅) pt₅ pt₆ pt₇ pt₈
+injective-injective-resizing ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ x x' D x'' ua₂ ua₃ ua₄ ua₅ ua₆ ua₇ ua₈ pt₅ pt₆ pt₇ pt₈ x''' = injective.injective-resizing {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ x x' D x'' (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₂ ua₄) (Univalence-gives-FunExt {𝓥 ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₇ ua₄) (Univalence-gives-FunExt {𝓥 + 1, (𝓤 ⊔ 𝓥) ⊔ (𝓦 + 1)} ua₃ ua₆) (Univalence-gives-FunExt {𝓦 + 1, (𝓤 ⊔ 𝓥) ⊔ 𝓦} ua₈ ua₅) pt₅ pt₆ pt₇ pt₈ x'''
 
 -- @generated injective-injective-type
 abbrev pub injective-injective-type {𝓦 𝓤 𝓥} : (x : ◌̇ {𝓦}) → (pt : propositional-truncations-exist₁ {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → ◌̇ {((𝓤 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓦}
@@ -518,19 +518,19 @@ injective-injective-type x pt = injective.injective-type {𝓦, 𝓤, 𝓥} x pt
 
 -- @generated injective-injective-types-are-flabby
 abbrev pub injective-injective-types-are-flabby {𝓦 𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓦 ⊔ 𝓤}) → (pt₁ : propositional-truncations-exist₁ {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₂ {(𝓦 ⊔ 𝓤) ⊔ 𝓥, 𝓦 ⊔ 𝓤} pt₁) → (D : ◌̇ {𝓦}) → (x : injective.injective-type {𝓦, 𝓤, 𝓥} D pt₁) → injective.flabby {𝓦, 𝓤} D pt₀
-injective-injective-types-are-flabby pt₀ pt₁ pt₂ = injective.injective-types-are-flabby {𝓦, 𝓤, 𝓥} pt₀ pt₁ pt₂
+injective-injective-types-are-flabby pt₀ pt₁ pt₂ D x = injective.injective-types-are-flabby {𝓦, 𝓤, 𝓥} pt₀ pt₁ pt₂ D x
 
 -- @generated injective-injective-∥retract∥-of-power-of-universe
 abbrev pub injective-injective-∥retract∥-of-power-of-universe {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (D : ◌̇ {𝓤}) → (x : is-univalent {𝓤}) → (x' : injective.injective-type {𝓤, 𝓤, 𝓤 + 1} D pt₀) → (pt₀).∥◌∥ (retract◌of◌ {𝓤, 𝓤 + 1} D (D → ◌̇ {𝓤}))
-injective-injective-∥retract∥-of-power-of-universe ua₀ ua₁ pt₀ pt₁ = injective.injective-∥retract∥-of-power-of-universe {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) pt₀ pt₁
+injective-injective-∥retract∥-of-power-of-universe ua₀ ua₁ pt₀ pt₁ D x x' = injective.injective-∥retract∥-of-power-of-universe {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) pt₀ pt₁ D x x'
 
 -- @generated injective-injectivity-in-terms-of-ainjectivity
 abbrev pub injective-injectivity-in-terms-of-ainjectivity {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (x : Ω-resizing {𝓤}) → (x' : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (injective.injective-type {𝓤, 𝓤, 𝓤} D pt₀) ((pt₁).∥◌∥ (InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤} D))
-injective-injectivity-in-terms-of-ainjectivity ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ = injective.injectivity-in-terms-of-ainjectivity {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄
+injective-injectivity-in-terms-of-ainjectivity ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ x x' D = injective.injectivity-in-terms-of-ainjectivity {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ x x' D
 
 -- @generated injective-injectivity-in-terms-of-ainjectivity'
 abbrev pub injective-injectivity-in-terms-of-ainjectivity' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 2} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₁) → (x : is-univalent {𝓤}) → (x' : propositional-resizing {𝓤 + 1, 𝓤}) → (D : ◌̇ {𝓤}) → ◌↔◌ {𝓤 + 2, 𝓤 + 2} (injective.injective-type {𝓤, 𝓤, 𝓤 + 1} D pt₀) ((pt₁).∥◌∥ (InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤 + 1} D))
-injective-injectivity-in-terms-of-ainjectivity' ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ = injective.injectivity-in-terms-of-ainjectivity' {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 2} ua₁ ua₂) (Univalence-gives-FunExt {𝓤 + 2, 𝓤 + 1} ua₂ ua₂) pt₀ pt₁ pt₂ pt₃ pt₄
+injective-injectivity-in-terms-of-ainjectivity' ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ pt₄ x x' D = injective.injectivity-in-terms-of-ainjectivity' {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 2} ua₁ ua₂) (Univalence-gives-FunExt {𝓤 + 2, 𝓤 + 1} ua₂ ua₂) pt₀ pt₁ pt₂ pt₃ pt₄ x x' D
 
 -- @generated injective-injectivity-is-prop
 abbrev pub injective-injectivity-is-prop {𝓦 𝓤 𝓥} : (D : ◌̇ {𝓦}) → (ua₀ : Univalence {𝓦 ⊔ 𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (ua₃ : Univalence {(𝓦 ⊔ 𝓤) ⊔ (𝓥 + 1)}) → (ua₄ : Univalence {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)}) → (ua₅ : Univalence {𝓤 ⊔ 𝓥}) → (ua₆ : Univalence {𝓥 + 1}) → (pt : propositional-truncations-exist₁ {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → is-prop {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)} (injective.injective-type {𝓦, 𝓤, 𝓥} D pt)
@@ -538,23 +538,23 @@ injective-injectivity-is-prop D ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt = i
 
 -- @generated injective-pointed-types-injective-gives-EM
 abbrev pub injective-pointed-types-injective-gives-EM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (x : Ω-resizing {𝓤}) → (x' : is-univalent {𝓤}) → (x'' : (D : ◌̇ {𝓤}) → D → injective.injective-type {𝓤, 𝓤, 𝓤} D pt₀) → EM {𝓤}
-injective-pointed-types-injective-gives-EM ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ = injective.pointed-types-injective-gives-EM {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ pt₅
+injective-pointed-types-injective-gives-EM ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ x x' x'' = injective.pointed-types-injective-gives-EM {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ x x' x''
 
 -- @generated injective-power-of-injective
 abbrev pub injective-power-of-injective {𝓣 𝓦 𝓤 𝓥} : (ua₀ : Univalence {𝓣}) → (ua₁ : Univalence {𝓣 ⊔ 𝓦}) → (pt₀ : propositional-truncations-exist₁ {((𝓣 ⊔ 𝓦) ⊔ 𝓤) ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {((𝓣 ⊔ 𝓦) ⊔ 𝓤) ⊔ 𝓥, ((𝓣 ⊔ 𝓦) ⊔ 𝓤) ⊔ 𝓥} pt₀) → (A : ◌̇ {𝓣}) → (D : ◌̇ {𝓣 ⊔ 𝓦}) → (x : injective.injective-type {𝓣 ⊔ 𝓦, 𝓤 ⊔ 𝓣, 𝓥 ⊔ 𝓣} D pt₀) → injective.injective-type {𝓣 ⊔ 𝓦, 𝓤 ⊔ 𝓣, 𝓥 ⊔ 𝓣} (A → D) pt₀
-injective-power-of-injective ua₀ ua₁ pt₀ pt₁ = injective.power-of-injective {𝓣, 𝓦, 𝓤, 𝓥} (Univalence-gives-FunExt {𝓣, 𝓣 ⊔ 𝓦} ua₀ ua₁) pt₀ pt₁
+injective-power-of-injective ua₀ ua₁ pt₀ pt₁ A D x = injective.power-of-injective {𝓣, 𝓦, 𝓤, 𝓥} (Univalence-gives-FunExt {𝓣, 𝓣 ⊔ 𝓦} ua₀ ua₁) pt₀ pt₁ A D x
 
 -- @generated injective-retract-of-injective
 abbrev pub injective-retract-of-injective {𝓤 𝓥 𝓦 𝓣} : (pt₀ : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓦) ⊔ 𝓣}) → (pt₁ : propositional-truncations-exist₁ {(𝓥 ⊔ 𝓦) ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₂ {(𝓥 ⊔ 𝓦) ⊔ 𝓣, (𝓤 ⊔ 𝓦) ⊔ 𝓣} pt₁) → (D' : ◌̇ {𝓤}) → (D : ◌̇ {𝓥}) → (x : injective.injective-type {𝓥, 𝓦, 𝓣} D pt₁) → (x' : retract◌of◌ {𝓤, 𝓥} D' D) → injective.injective-type {𝓤, 𝓦, 𝓣} D' pt₀
-injective-retract-of-injective pt₀ pt₁ pt₂ = injective.retract-of-injective {𝓤, 𝓥, 𝓦, 𝓣} pt₀ pt₁ pt₂
+injective-retract-of-injective pt₀ pt₁ pt₂ D' D x x' = injective.retract-of-injective {𝓤, 𝓥, 𝓦, 𝓣} pt₀ pt₁ pt₂ D' D x x'
 
 -- @generated injective-set-injectivity-in-terms-of-ainjectivity
 abbrev pub injective-set-injectivity-in-terms-of-ainjectivity {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (x : Ω-resizing₀ {𝓤}) → (x' : PropExt {𝓤}) → (D : ◌̇ {𝓤}) → (i : is-set {𝓤} D) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (injective.injective-type {𝓤, 𝓤, 𝓤} D pt₀) ((pt₁).∥◌∥ (InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤} D))
-injective-set-injectivity-in-terms-of-ainjectivity ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ x x' = injective.set-injectivity-in-terms-of-ainjectivity {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ x x'
+injective-set-injectivity-in-terms-of-ainjectivity ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ x x' D i = injective.set-injectivity-in-terms-of-ainjectivity {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤} ua₁ ua₁) (Univalence-gives-FunExt {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ x x' D i
 
 -- @generated injective-∥ainjective∥-gives-injective
 abbrev pub injective-∥ainjective∥-gives-injective {𝓦 𝓤 𝓥} : (ua₀ : Univalence {𝓦 ⊔ 𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (ua₃ : Univalence {(𝓦 ⊔ 𝓤) ⊔ (𝓥 + 1)}) → (ua₄ : Univalence {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)}) → (ua₅ : Univalence {𝓤 ⊔ 𝓥}) → (ua₆ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₂ {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1), (𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)} pt₁) → (D : ◌̇ {𝓦}) → (x : (pt₁).∥◌∥ (InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, 𝓥} D)) → injective.injective-type {𝓦, 𝓤, 𝓥} D pt₀
-injective-∥ainjective∥-gives-injective ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt₀ pt₁ pt₂ = injective.∥ainjective∥-gives-injective {𝓦, 𝓤, 𝓥} (Univalence-gives-FunExt {𝓦 ⊔ 𝓤, (𝓦 ⊔ 𝓤) ⊔ 𝓥} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓦 ⊔ 𝓤) ⊔ 𝓥} ua₅ ua₂) (Univalence-gives-FunExt {𝓤 + 1, (𝓦 ⊔ 𝓤) ⊔ (𝓥 + 1)} ua₁ ua₄) (Univalence-gives-FunExt {𝓥 + 1, (𝓦 ⊔ 𝓤) ⊔ 𝓥} ua₆ ua₃) pt₀ pt₁ pt₂
+injective-∥ainjective∥-gives-injective ua₀ ua₁ ua₂ ua₃ ua₄ ua₅ ua₆ pt₀ pt₁ pt₂ D x = injective.∥ainjective∥-gives-injective {𝓦, 𝓤, 𝓥} (Univalence-gives-FunExt {𝓦 ⊔ 𝓤, (𝓦 ⊔ 𝓤) ⊔ 𝓥} ua₀ ua₂) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓦 ⊔ 𝓤) ⊔ 𝓥} ua₅ ua₂) (Univalence-gives-FunExt {𝓤 + 1, (𝓦 ⊔ 𝓤) ⊔ (𝓥 + 1)} ua₁ ua₄) (Univalence-gives-FunExt {𝓥 + 1, (𝓦 ⊔ 𝓤) ⊔ 𝓥} ua₆ ua₃) pt₀ pt₁ pt₂ D x
 
 -- @generated ainjectivity-of-Lifting-Hom
 abbrev pub ainjectivity-of-Lifting-Hom {𝓤 𝓤₁ 𝓥} : (A : ◌̇ {𝓤₁}) → (B : ◌̇ {𝓥}) → (x : 𝓛-alg {𝓤, 𝓤₁} A) → (x' : 𝓛-alg {𝓤, 𝓥} B) → ◌̇ {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}
@@ -562,11 +562,11 @@ ainjectivity-of-Lifting-Hom A B x x' = ainjectivity-of-Lifting.Hom {𝓤, 𝓤�
 
 -- @generated ainjectivity-of-Lifting-ainjective-is-retract-of-free-𝓛-algebra
 abbrev pub ainjectivity-of-Lifting-ainjective-is-retract-of-free-𝓛-algebra {𝓤} : (D : ◌̇ {𝓤}) → (x : is-univalent {𝓤}) → (x' : InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤 + 1} D) → retract◌of◌ {𝓤, 𝓤 + 1} D (ainjectivity-of-Lifting.𝓛 {𝓤, 𝓤} D)
-ainjectivity-of-Lifting-ainjective-is-retract-of-free-𝓛-algebra = ainjectivity-of-Lifting.ainjective-is-retract-of-free-𝓛-algebra
+ainjectivity-of-Lifting-ainjective-is-retract-of-free-𝓛-algebra D x x' = ainjectivity-of-Lifting.ainjective-is-retract-of-free-𝓛-algebra {𝓤} D x x'
 
 -- @generated ainjectivity-of-Lifting-ainjectives-in-terms-of-free-𝓛-algebras
 abbrev pub ainjectivity-of-Lifting-ainjectives-in-terms-of-free-𝓛-algebras {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : is-univalent {𝓤}) → (x' : funext {𝓤, 𝓤 + 1}) → (x'' : propositional-resizing {𝓤 + 1, 𝓤}) → (D : ◌̇ {𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (InjectiveTypes⋅Blackboard.ainjective-type {𝓤, 𝓤, 𝓤} D) (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. retract◌of◌ {𝓤, 𝓤 + 1} D (ainjectivity-of-Lifting.𝓛 {𝓤, 𝓤} X)))
-ainjectivity-of-Lifting-ainjectives-in-terms-of-free-𝓛-algebras ua₀ ua₁ = ainjectivity-of-Lifting.ainjectives-in-terms-of-free-𝓛-algebras {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁)
+ainjectivity-of-Lifting-ainjectives-in-terms-of-free-𝓛-algebras ua₀ ua₁ x x' x'' D = ainjectivity-of-Lifting.ainjectives-in-terms-of-free-𝓛-algebras {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) x x' x'' D
 
 -- @generated ainjectivity-of-Lifting-being-defined-is-prop
 abbrev pub ainjectivity-of-Lifting-being-defined-is-prop {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (l : Lifting⋅Construction.𝓛 {𝓤, 𝓤₁} X) → is-prop {𝓤} (is-defined {𝓤, 𝓤₁} X l)
@@ -574,15 +574,15 @@ ainjectivity-of-Lifting-being-defined-is-prop X l = ainjectivity-of-Lifting.bein
 
 -- @generated ainjectivity-of-Lifting-being-hom-is-prop
 abbrev pub ainjectivity-of-Lifting-being-hom-is-prop {𝓤 𝓤₁ 𝓥} : (-₀ : Fun-Ext {𝓤, (𝓤 ⊔ 𝓤₁) ⊔ 𝓥}) → (-₁ : Fun-Ext {𝓤 ⊔ 𝓤₁, 𝓥}) → (-₂ : Fun-Ext {𝓤 + 1, (𝓤 ⊔ 𝓤₁) ⊔ 𝓥}) → {A : ◌̇ {𝓤₁}} → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → {B : ◌̇ {𝓥}} → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (x : is-set {𝓥} B) → (h : A → B) → is-prop {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥} (is-hom {𝓤, 𝓤₁, 𝓥} {A = A} {B = B} 𝓐 𝓑 h)
-ainjectivity-of-Lifting-being-hom-is-prop -₀ -₁ -₂ = ainjectivity-of-Lifting.being-hom-is-prop {𝓤, 𝓤₁, 𝓥} -₀ -₁ -₂
+ainjectivity-of-Lifting-being-hom-is-prop -₀ -₁ -₂ {A = A} 𝓐 {B = B} 𝓑 x h = ainjectivity-of-Lifting.being-hom-is-prop {𝓤, 𝓤₁, 𝓥} -₀ -₁ -₂ {A = A} 𝓐 {B = B} 𝓑 x h
 
 -- @generated ainjectivity-of-Lifting-being-positive-is-prop
 abbrev pub ainjectivity-of-Lifting-being-positive-is-prop {𝓤 𝓤₁} : (-₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓤₁}) → (-₁ : Fun-Ext {𝓤 + 1, 𝓤 ⊔ 𝓤₁}) → (-₂ : Fun-Ext {𝓤₁, 𝓤}) → {A : ◌̇ {𝓤₁}} → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (a : A) → is-prop {(𝓤 + 1) ⊔ 𝓤₁} (is-positive {𝓤, 𝓤₁} {A = A} 𝓐 a)
-ainjectivity-of-Lifting-being-positive-is-prop -₀ -₁ -₂ = ainjectivity-of-Lifting.being-positive-is-prop {𝓤, 𝓤₁} -₀ -₁ -₂
+ainjectivity-of-Lifting-being-positive-is-prop -₀ -₁ -₂ {A = A} 𝓐 a = ainjectivity-of-Lifting.being-positive-is-prop {𝓤, 𝓤₁} -₀ -₁ -₂ {A = A} 𝓐 a
 
 -- @generated ainjectivity-of-Lifting-change-of-variables-in-extension
 abbrev pub ainjectivity-of-Lifting-change-of-variables-in-extension {𝓤 𝓤₁} : {X : ◌̇ {𝓤₁}} → (∐ : extension-op {𝓤, 𝓤₁} X) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (Q : ◌̇ {𝓤}) → (j : is-prop {𝓤} Q) → (h : P → Q) → (k : Q → P) → (φ : P → X) → (x : is-univalent {𝓤}) → ◌＝◌ {𝓤₁} {X = X} (∐ P i φ) (∐ Q j (◌∘◌ {𝓤, 𝓤, 𝓤₁} {X = Q} {Y = P} {Z = λ x'. X} φ k))
-ainjectivity-of-Lifting-change-of-variables-in-extension = ainjectivity-of-Lifting.change-of-variables-in-extension
+ainjectivity-of-Lifting-change-of-variables-in-extension {X = X} ∐ P i Q j h k φ x = ainjectivity-of-Lifting.change-of-variables-in-extension {𝓤, 𝓤₁} {X = X} ∐ P i Q j h k φ x
 
 -- @generated ainjectivity-of-Lifting-double-𝓛-charac
 abbrev pub ainjectivity-of-Lifting-double-𝓛-charac {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → ◌≃◌ {(𝓤 + 1) ⊔ 𝓤₁, (𝓤 + 1) ⊔ 𝓤₁} (𝓛 {𝓤, (𝓤 + 1) ⊔ 𝓤₁} (𝓛 {𝓤, 𝓤₁} X)) (Sigma {𝓤 + 1, (𝓤 + 1) ⊔ 𝓤₁} (◌̇ {𝓤}) (λ P. ◌×'◌ {(𝓤 + 1) ⊔ 𝓤₁, 𝓤} (Sigma {𝓤 + 1, 𝓤 ⊔ 𝓤₁} (P → ◌̇ {𝓤}) (λ Q. ◌×'◌ {𝓤 ⊔ 𝓤₁, 𝓤} ((p : P) → Q p → X) ((p : P) → is-prop {𝓤} (Q p)))) (is-prop {𝓤} P)))
@@ -594,11 +594,11 @@ ainjectivity-of-Lifting-extension-op x = ainjectivity-of-Lifting.extension-op {�
 
 -- @generated ainjectivity-of-Lifting-free-𝓛-algebra
 abbrev pub ainjectivity-of-Lifting-free-𝓛-algebra {𝓤 𝓤₁} : (x : is-univalent {𝓤}) → (X : ◌̇ {𝓤₁}) → 𝓛-algebra {𝓤, (𝓤 + 1) ⊔ 𝓤₁} (𝓛 {𝓤, 𝓤₁} X)
-ainjectivity-of-Lifting-free-𝓛-algebra = ainjectivity-of-Lifting.free-𝓛-algebra
+ainjectivity-of-Lifting-free-𝓛-algebra x X = ainjectivity-of-Lifting.free-𝓛-algebra {𝓤, 𝓤₁} x X
 
 -- @generated ainjectivity-of-Lifting-free-𝓛-algebra-ainjective
 abbrev pub ainjectivity-of-Lifting-free-𝓛-algebra-ainjective {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {(𝓤 + 1) ⊔ 𝓥}) → (x : is-univalent {𝓤}) → (X : ◌̇ {𝓥}) → InjectiveTypes⋅Blackboard.ainjective-type {(𝓤 + 1) ⊔ 𝓥, 𝓤, 𝓤} (ainjectivity-of-Lifting.𝓛 {𝓤, 𝓥} X)
-ainjectivity-of-Lifting-free-𝓛-algebra-ainjective ua₀ ua₁ = ainjectivity-of-Lifting.free-𝓛-algebra-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, (𝓤 + 1) ⊔ 𝓥} ua₀ ua₁)
+ainjectivity-of-Lifting-free-𝓛-algebra-ainjective ua₀ ua₁ x X = ainjectivity-of-Lifting.free-𝓛-algebra-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, (𝓤 + 1) ⊔ 𝓥} ua₀ ua₁) x X
 
 -- @generated ainjectivity-of-Lifting-id-is-hom
 abbrev pub ainjectivity-of-Lifting-id-is-hom {𝓤 𝓤₁} : (A : ◌̇ {𝓤₁}) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → is-hom {𝓤, 𝓤₁, 𝓤₁} {A = A} {B = A} 𝓐 𝓐 (id {𝓤₁} {X = A})
@@ -638,11 +638,11 @@ ainjectivity-of-Lifting-unique-hom-is-equiv {A = A} {B = B} G A_is_set B_is_set 
 
 -- @generated ainjectivity-of-Lifting-universe-is-algebra-Π
 abbrev pub ainjectivity-of-Lifting-universe-is-algebra-Π {𝓤} : (x : is-univalent {𝓤}) → 𝓛-alg {𝓤, 𝓤 + 1} (◌̇ {𝓤})
-ainjectivity-of-Lifting-universe-is-algebra-Π = ainjectivity-of-Lifting.universe-is-algebra-Π
+ainjectivity-of-Lifting-universe-is-algebra-Π x = ainjectivity-of-Lifting.universe-is-algebra-Π {𝓤} x
 
 -- @generated ainjectivity-of-Lifting-universe-is-algebra-Σ
 abbrev pub ainjectivity-of-Lifting-universe-is-algebra-Σ {𝓤} : (x : is-univalent {𝓤}) → 𝓛-alg {𝓤, 𝓤 + 1} (◌̇ {𝓤})
-ainjectivity-of-Lifting-universe-is-algebra-Σ = ainjectivity-of-Lifting.universe-is-algebra-Σ
+ainjectivity-of-Lifting-universe-is-algebra-Σ x = ainjectivity-of-Lifting.universe-is-algebra-Σ {𝓤} x
 
 -- @generated ainjectivity-of-Lifting-value
 abbrev pub ainjectivity-of-Lifting-value {𝓤 𝓤₁} : {X : ◌̇ {𝓤₁}} → (l : Lifting⋅Construction.𝓛 {𝓤, 𝓤₁} X) → (x : is-defined {𝓤, 𝓤₁} X l) → X
@@ -658,7 +658,7 @@ ainjectivity-of-Lifting-η {X = X} x = ainjectivity-of-Lifting.η {𝓤, 𝓤₁
 
 -- @generated ainjectivity-of-Lifting-η-is-embedding'
 abbrev pub ainjectivity-of-Lifting-η-is-embedding' {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (x : is-univalent {𝓤}) → (x' : funext {𝓤, 𝓤₁}) → is-embedding {𝓤₁, (𝓤 + 1) ⊔ 𝓤₁} {X = X} {Y = Lifting⋅Construction.𝓛 {𝓤, 𝓤₁} X} (Lifting⋅EmbeddingViaSIP.η {𝓤, 𝓤₁, 𝓤₁} X X)
-ainjectivity-of-Lifting-η-is-embedding' = ainjectivity-of-Lifting.η-is-embedding'
+ainjectivity-of-Lifting-η-is-embedding' X x x' = ainjectivity-of-Lifting.η-is-embedding' {𝓤, 𝓤₁} X x x'
 
 -- @generated ainjectivity-of-Lifting-∘-is-hom
 abbrev pub ainjectivity-of-Lifting-∘-is-hom {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (𝓒 : 𝓛-alg {𝓤, 𝓦} C) → (h : A → B) → (k : B → C) → (x : is-hom {𝓤, 𝓤₁, 𝓥} {A = A} {B = B} 𝓐 𝓑 h) → (x' : is-hom {𝓤, 𝓥, 𝓦} {A = B} {B = C} 𝓑 𝓒 k) → is-hom {𝓤, 𝓤₁, 𝓦} {A = A} {B = C} 𝓐 𝓒 (◌∘◌ {𝓤₁, 𝓥, 𝓦} {X = A} {Y = B} {Z = λ x''. C} k h)
@@ -698,7 +698,7 @@ ainjectivity-of-Lifting-𝓛-alg-Law₀'-gives₀ X ∐ x = ainjectivity-of-Lift
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-Law₀-gives₀'
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-Law₀-gives₀' {𝓤 𝓤₁} : (x : propext {𝓤}) → (x' : funext {𝓤, 𝓤}) → (x'' : funext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (∐ : extension-op {𝓤, 𝓤₁} X) → (x''' : 𝓛-alg-Law₀ {𝓤, 𝓤₁} X ∐) → 𝓛-alg-Law₀' {𝓤, 𝓤₁} X ∐
-ainjectivity-of-Lifting-𝓛-alg-Law₀-gives₀' = ainjectivity-of-Lifting.𝓛-alg-Law₀-gives₀'
+ainjectivity-of-Lifting-𝓛-alg-Law₀-gives₀' x x' x'' X ∐ x''' = ainjectivity-of-Lifting.𝓛-alg-Law₀-gives₀' {𝓤, 𝓤₁} x x' x'' X ∐ x'''
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-Law₁
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-Law₁ {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (x : extension-op {𝓤, 𝓤₁} X) → ◌̇ {(𝓤 + 1) ⊔ 𝓤₁}
@@ -710,7 +710,7 @@ ainjectivity-of-Lifting-𝓛-alg-Law₁' X x = ainjectivity-of-Lifting.𝓛-alg-
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-Law₁'-gives₁
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-Law₁'-gives₁ {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (∐ : extension-op {𝓤, 𝓤₁} X) → (x : is-univalent {𝓤}) → (x' : funext {𝓤, 𝓤₁}) → (x'' : 𝓛-alg-Law₁' {𝓤, 𝓤₁} X ∐) → 𝓛-alg-Law₁ {𝓤, 𝓤₁} X ∐
-ainjectivity-of-Lifting-𝓛-alg-Law₁'-gives₁ = ainjectivity-of-Lifting.𝓛-alg-Law₁'-gives₁
+ainjectivity-of-Lifting-𝓛-alg-Law₁'-gives₁ X ∐ x x' x'' = ainjectivity-of-Lifting.𝓛-alg-Law₁'-gives₁ {𝓤, 𝓤₁} X ∐ x x' x''
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-Law₁-gives₁'
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-Law₁-gives₁' {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (∐ : extension-op {𝓤, 𝓤₁} X) → (x : 𝓛-alg-Law₁ {𝓤, 𝓤₁} X ∐) → 𝓛-alg-Law₁' {𝓤, 𝓤₁} X ∐
@@ -718,11 +718,11 @@ ainjectivity-of-Lifting-𝓛-alg-Law₁-gives₁' X ∐ x = ainjectivity-of-Lift
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-aflabby
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-aflabby {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (x : propext {𝓤}) → (A : ◌̇ {𝓥}) → (x' : ainjectivity-of-Lifting.𝓛-alg {𝓤, 𝓥} A) → InjectiveTypes⋅Blackboard.aflabby {𝓥, 𝓤} A
-ainjectivity-of-Lifting-𝓛-alg-aflabby ua₀ ua₁ = ainjectivity-of-Lifting.𝓛-alg-aflabby {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁)
+ainjectivity-of-Lifting-𝓛-alg-aflabby ua₀ ua₁ x A x' = ainjectivity-of-Lifting.𝓛-alg-aflabby {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) x A x'
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-ainjective
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-ainjective {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (x : propext {𝓤}) → (A : ◌̇ {𝓥}) → (x' : ainjectivity-of-Lifting.𝓛-alg {𝓤, 𝓥} A) → InjectiveTypes⋅Blackboard.ainjective-type {𝓥, 𝓤, 𝓤} A
-ainjectivity-of-Lifting-𝓛-alg-ainjective ua₀ ua₁ = ainjectivity-of-Lifting.𝓛-alg-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁)
+ainjectivity-of-Lifting-𝓛-alg-ainjective ua₀ ua₁ x A x' = ainjectivity-of-Lifting.𝓛-alg-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) x A x'
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-charac
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-charac {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → ◌≃◌ {(𝓤 + 1) ⊔ 𝓤₁, (𝓤 + 1) ⊔ 𝓤₁} (𝓛-algebra {𝓤, 𝓤₁} X) (𝓛-alg {𝓤, 𝓤₁} X)
@@ -742,7 +742,7 @@ ainjectivity-of-Lifting-𝓛-alg-isomorphic-to-free-𝓛-alg-is-itself-free pe f
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-iterated
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-iterated {𝓤 𝓤₁} : {X : ◌̇ {𝓤₁}} → (A : 𝓛-alg {𝓤, 𝓤₁} X) → (P : ◌̇ {𝓤}) → (Q : P → ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (j : (p : P) → is-prop {𝓤} (Q p)) → (φ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = P} Q → X) → ◌＝◌ {𝓤₁} {X = X} (∐ {𝓤, 𝓤₁} X A (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = P} Q) (Σ-is-prop {𝓤, 𝓤} {X = P} Q i j) φ) (∐ {𝓤, 𝓤₁} X A P i (λ p. ∐ {𝓤, 𝓤₁} X A (Q p) (j p) (λ q. φ record { pr₁ = p ; pr₂ = q })))
-ainjectivity-of-Lifting-𝓛-alg-iterated = ainjectivity-of-Lifting.𝓛-alg-iterated
+ainjectivity-of-Lifting-𝓛-alg-iterated {X = X} A P Q i j φ = ainjectivity-of-Lifting.𝓛-alg-iterated {𝓤, 𝓤₁} {X = X} A P Q i j φ
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-law₀
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-law₀ {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} X) → 𝓛-alg-Law₀ {𝓤, 𝓤₁} X (𝓛-alg-structure-map {𝓤, 𝓤₁} X 𝓐)
@@ -754,7 +754,7 @@ ainjectivity-of-Lifting-𝓛-alg-law₁ X 𝓐 = ainjectivity-of-Lifting.𝓛-al
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-self-distr
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-self-distr {𝓤 𝓤₁} : {X : ◌̇ {𝓤₁}} → (∐ : extension-op {𝓤, 𝓤₁} X) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (Q : ◌̇ {𝓤}) → (j : is-prop {𝓤} Q) → (x : is-univalent {𝓤}) → (x' : 𝓛-alg-Law₁' {𝓤, 𝓤₁} X ∐) → (φ : ◌×'◌ {𝓤, 𝓤} P Q → X) → ◌＝◌ {𝓤₁} {X = X} (∐ P i (λ p. ∐ Q j (λ q. φ record { pr₁ = p ; pr₂ = q }))) (∐ Q j (λ q. ∐ P i (λ p. φ record { pr₁ = p ; pr₂ = q })))
-ainjectivity-of-Lifting-𝓛-alg-self-distr = ainjectivity-of-Lifting.𝓛-alg-self-distr
+ainjectivity-of-Lifting-𝓛-alg-self-distr {X = X} ∐ P i Q j x x' φ = ainjectivity-of-Lifting.𝓛-alg-self-distr {𝓤, 𝓤₁} {X = X} ∐ P i Q j x x' φ
 
 -- @generated ainjectivity-of-Lifting-𝓛-alg-structure-map
 abbrev pub ainjectivity-of-Lifting-𝓛-alg-structure-map {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (x : 𝓛-alg {𝓤, 𝓤₁} X) → extension-op {𝓤, 𝓤₁} X
@@ -774,7 +774,7 @@ ainjectivity-of-Lifting-𝓛-is-equiv-to-𝓛' X = ainjectivity-of-Lifting.𝓛-
 
 -- @generated ainjectivity-of-Lifting-𝓛-is-set
 abbrev pub ainjectivity-of-Lifting-𝓛-is-set {𝓤 𝓤₁} : (x : funext {𝓤, 𝓤}) → (x' : funext {𝓤, 𝓤₁}) → (x'' : propext {𝓤}) → (X : ◌̇ {𝓤₁}) → (x''' : is-set {𝓤₁} X) → is-set {(𝓤 + 1) ⊔ 𝓤₁} (Lifting⋅Construction.𝓛 {𝓤, 𝓤₁} X)
-ainjectivity-of-Lifting-𝓛-is-set = ainjectivity-of-Lifting.𝓛-is-set
+ainjectivity-of-Lifting-𝓛-is-set x x' x'' X x''' = ainjectivity-of-Lifting.𝓛-is-set {𝓤, 𝓤₁} x x' x'' X x'''
 
 -- @generated ainjectivity-of-Lifting-𝓛-morphism-charac
 abbrev pub ainjectivity-of-Lifting-𝓛-morphism-charac {𝓤 𝓤₁ 𝓥} : {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (s : 𝓛 {𝓤, 𝓤₁} X → X) → (t : 𝓛 {𝓤, 𝓥} Y → Y) → (h : X → Y) → ◌≃◌ {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥} (◌∼◌ {(𝓤 + 1) ⊔ 𝓤₁, 𝓥} (𝓛 {𝓤, 𝓤₁} X) (λ x. Y) (◌∘◌ {(𝓤 + 1) ⊔ 𝓤₁, 𝓤₁, 𝓥} {X = 𝓛 {𝓤, 𝓤₁} X} {Y = X} {Z = λ x. Y} h s) (◌∘◌ {(𝓤 + 1) ⊔ 𝓤₁, (𝓤 + 1) ⊔ 𝓥, 𝓥} {X = Lifting⋅Monad.𝓛 {𝓤, 𝓤₁} X} {Y = 𝓛 {𝓤, 𝓥} Y} {Z = λ x. Y} t (𝓛̇ {𝓤, 𝓤₁, 𝓥} {X = X} {Y = Y} h))) ((P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (φ : P → X) → ◌＝◌ {𝓥} {X = Y} (h (⋁ {𝓤, 𝓤₁} {X = X} s P i φ)) (⋁ {𝓤, 𝓥} {X = Y} t P i (λ p. h (φ p))))
@@ -782,39 +782,39 @@ ainjectivity-of-Lifting-𝓛-morphism-charac {X = X} {Y = Y} s t h = ainjectivit
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-canonical-free-algebra
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-canonical-free-algebra {𝓤 𝓤₁} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → 𝓛-alg {𝓤, (𝓤 + 1) ⊔ 𝓤₁} (𝓛 {𝓤, 𝓤₁} X)
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-canonical-free-algebra pe fe₀ fe₁ = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-canonical-free-algebra {𝓤, 𝓤₁} pe fe₀ fe₁
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-canonical-free-algebra pe fe₀ fe₁ X X_is_set = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-canonical-free-algebra {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join {𝓤 𝓤₁} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (l : 𝓛 {𝓤, 𝓤₁} X) → ◌＝◌ {(𝓤 + 1) ⊔ 𝓤₁} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 ⊔ 𝓤₁} {X = ◌̇ {𝓤}} (λ P. ◌×'◌ {𝓤 ⊔ 𝓤₁, 𝓤} (P → X) (is-prop {𝓤} P))} l (free-algebras-in-the-category-of-sets.⨆ {𝓤, 𝓤₁} X X_is_set (l).pr₁ (l).pr₂.pr₂ (◌∘◌ {𝓤, 𝓤₁, (𝓤 + 1) ⊔ 𝓤₁} {X = (l).pr₁} {Y = X} {Z = λ x. Lifting⋅Construction.𝓛 {𝓤, 𝓤₁} X} (η {𝓤, 𝓤₁} {X = X}) (l).pr₂.pr₁))
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join pe fe₀ fe₁ = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join {𝓤, 𝓤₁} pe fe₀ fe₁
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join pe fe₀ fe₁ X X_is_set l = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set l
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-free-algebra-universal-property
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-free-algebra-universal-property {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₃ : Fun-Ext {𝓤 + 1, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₄ : Fun-Ext {(𝓤 + 1) ⊔ 𝓤₁, 𝓥}) → (fe₅ : Fun-Ext {𝓤₁, 𝓥}) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → is-singleton {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥} (free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f)
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-free-algebra-universal-property pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-free-algebra-universal-property {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-free-algebra-universal-property pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A} A_is_set 𝓐 f = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-free-algebra-universal-property {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A} A_is_set 𝓐 f
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-hom-agreement
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-hom-agreement {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤₁, 𝓥}) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → (patternInTele0 : free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f) → (patternInTele1 : free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f) → ◌∼◌ {(𝓤 + 1) ⊔ 𝓤₁, 𝓥} (𝓛 {𝓤, 𝓤₁} X) (λ x. A) (patternInTele0).pr₁.pr₁ (patternInTele1).pr₁.pr₁
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-hom-agreement pe fe₀ fe₁ X X_is_set fe₂ = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-hom-agreement {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-hom-agreement pe fe₀ fe₁ X X_is_set fe₂ {A = A} A_is_set 𝓐 f patternInTele0 patternInTele1 = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-hom-agreement {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ {A = A} A_is_set 𝓐 f patternInTele0 patternInTele1
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₃ : Fun-Ext {𝓤 + 1, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₄ : Fun-Ext {(𝓤 + 1) ⊔ 𝓤₁, 𝓥}) → (fe₅ : Fun-Ext {𝓤₁, 𝓥}) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → is-prop {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥} (free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f)
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A} A_is_set 𝓐 f = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A} A_is_set 𝓐 f
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-⨆
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-⨆ {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → extension-op {𝓤, (𝓤 + 1) ⊔ 𝓤₁} (𝓛 {𝓤, 𝓤₁} X)
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-⨆ = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-⨆ {𝓤, _}
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-⨆ X X_is_set = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-⨆ {𝓤, 𝓤₁} X X_is_set
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → (x : 𝓛 {𝓤, 𝓤₁} X) → A
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-𝓛-extension {𝓤, _, _}
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension X X_is_set {A = A} A_is_set 𝓐 f x = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-𝓛-extension {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f x
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-extends
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-extends {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → ◌∼◌ {𝓤₁, 𝓥} X (λ x. A) (◌∘◌ {𝓤₁, (𝓤 + 1) ⊔ 𝓤₁, 𝓥} {X = X} {Y = 𝓛 {𝓤, 𝓤₁} X} {Z = λ x. A} (free-algebras-in-the-category-of-sets.f̅ {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f) (η {𝓤, 𝓤₁} {X = X})) f
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-extends = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-𝓛-extension-extends {𝓤, _, _}
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-extends X X_is_set {A = A} A_is_set 𝓐 f = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-𝓛-extension-extends {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-is-hom
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-is-hom {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : 𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → is-hom {𝓤, (𝓤 + 1) ⊔ 𝓤₁, 𝓥} {A = 𝓛 {𝓤, 𝓤₁} X} {B = A} (free-algebras-in-the-category-of-sets.𝓕 {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set) 𝓐 (free-algebras-in-the-category-of-sets.f̅ {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f)
-ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-is-hom pe fe₀ fe₁ = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-𝓛-extension-is-hom {𝓤, 𝓤₁, _} pe fe₀ fe₁
+ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-extension-is-hom pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f = ainjectivity-of-Lifting.free-algebras-in-the-category-of-sets-𝓛-extension-is-hom {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f
 
 -- @generated ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-is-free
 abbrev pub ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-is-free {𝓤 𝓤₁ 𝓦} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓦}) → (fe₃ : Fun-Ext {𝓤 + 1, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓦}) → (fe₄ : Fun-Ext {(𝓤 + 1) ⊔ 𝓤₁, 𝓦}) → (fe₅ : Fun-Ext {𝓤₁, 𝓦}) → is-free-𝓛-alg {𝓤, (𝓤 + 1) ⊔ 𝓤₁, 𝓤₁, 𝓦} {F = 𝓛 {𝓤, 𝓤₁} X} (free-algebras-in-the-category-of-sets.canonical-free-algebra {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set) X (η {𝓤, 𝓤₁} {X = X})
@@ -822,27 +822,27 @@ ainjectivity-of-Lifting-free-algebras-in-the-category-of-sets-𝓛-is-free pe fe
 
 -- @generated ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom
 abbrev pub ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : 𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → is-prop {(((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥) ⊔ 𝓦} (Sigma {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) (λ patternInTele0. ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f))
-ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom {F = F} 𝓕 X ι 𝓕_is_free = ainjectivity-of-Lifting.free-algebra-eliminators-at-most-one-extending-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f = ainjectivity-of-Lifting.free-algebra-eliminators-at-most-one-extending-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f
 
 -- @generated ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom'
 abbrev pub ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom' {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : 𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → (patternInTele0 : Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) → (patternInTele1 : Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) → (x : ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f) → (x' : ◌∼◌ {𝓥, 𝓦} X (λ x'. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x'. A} (patternInTele1).pr₁ ι) f) → ◌∼◌ {𝓤₁, 𝓦} F (λ x''. A) (patternInTele0).pr₁ (patternInTele1).pr₁
-ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom' {F = F} 𝓕 X ι 𝓕_is_free = ainjectivity-of-Lifting.free-algebra-eliminators-at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+ainjectivity-of-Lifting-free-algebra-eliminators-at-most-one-extending-hom' {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 patternInTele1 x x' = ainjectivity-of-Lifting.free-algebra-eliminators-at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 patternInTele1 x x'
 
 -- @generated ainjectivity-of-Lifting-free-algebra-eliminators-the-only-hom-extension
 abbrev pub ainjectivity-of-Lifting-free-algebra-eliminators-the-only-hom-extension {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : 𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → (patternInTele0 : Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) → (x : ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f) → ◌∼◌ {𝓤₁, 𝓦} F (λ x'. A) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f)
-ainjectivity-of-Lifting-free-algebra-eliminators-the-only-hom-extension {F = F} 𝓕 X ι 𝓕_is_free = ainjectivity-of-Lifting.free-algebra-eliminators-the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+ainjectivity-of-Lifting-free-algebra-eliminators-the-only-hom-extension {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 x = ainjectivity-of-Lifting.free-algebra-eliminators-the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f patternInTele0 x
 
 -- @generated ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom
 abbrev pub ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : 𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → (x : F) → A
-ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom {F = F} 𝓕 X ι 𝓕_is_free = ainjectivity-of-Lifting.free-algebra-eliminators-unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f x = ainjectivity-of-Lifting.free-algebra-eliminators-unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f x
 
 -- @generated ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-extension
 abbrev pub ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-extension {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : 𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f) ι) f
-ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-extension {F = F} 𝓕 X ι 𝓕_is_free = ainjectivity-of-Lifting.free-algebra-eliminators-unique-hom-is-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-extension {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f = ainjectivity-of-Lifting.free-algebra-eliminators-unique-hom-is-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f
 
 -- @generated ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-hom
 abbrev pub ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-hom {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : 𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : 𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → is-hom {𝓤, 𝓤₁, 𝓦} {A = F} {B = A} 𝓕 𝓐 (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f)
-ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-hom {F = F} 𝓕 X ι 𝓕_is_free = ainjectivity-of-Lifting.free-algebra-eliminators-unique-hom-is-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+ainjectivity-of-Lifting-free-algebra-eliminators-unique-hom-is-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f = ainjectivity-of-Lifting.free-algebra-eliminators-unique-hom-is-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f
 
 -- @generated ainjectivity-of-Lifting-algebra-repackaging-Extension-op
 abbrev pub ainjectivity-of-Lifting-algebra-repackaging-Extension-op {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {(𝓤 + 1) ⊔ 𝓤₁}
@@ -870,15 +870,15 @@ ainjectivity-of-Lifting-B-at-most-one-extending-hom {A = A} {B = B} G A_is_set B
 
 -- @generated ainjectivity-of-Lifting-B-at-most-one-extending-hom'
 abbrev pub ainjectivity-of-Lifting-B-at-most-one-extending-hom' {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (γ : is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → (patternInTele0 : Hom {𝓤, 𝓥, 𝓤₁} B A 𝓑 𝓐) → (patternInTele1 : Hom {𝓤, 𝓥, 𝓤₁} B A 𝓑 𝓐) → (x : ◌∼◌ {𝓦, 𝓤₁} G (λ x. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x. A} (patternInTele0).pr₁ j) i) → (x' : ◌∼◌ {𝓦, 𝓤₁} G (λ x'. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x'. A} (patternInTele1).pr₁ j) i) → ◌∼◌ {𝓥, 𝓤₁} B (λ x''. A) (patternInTele0).pr₁ (patternInTele1).pr₁
-ainjectivity-of-Lifting-B-at-most-one-extending-hom' {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ = ainjectivity-of-Lifting.B-at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ
+ainjectivity-of-Lifting-B-at-most-one-extending-hom' {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ patternInTele0 patternInTele1 x x' = ainjectivity-of-Lifting.B-at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ patternInTele0 patternInTele1 x x'
 
 -- @generated ainjectivity-of-Lifting-B-the-only-hom-extension
 abbrev pub ainjectivity-of-Lifting-B-the-only-hom-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (γ : is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → (patternInTele0 : Hom {𝓤, 𝓥, 𝓤₁} B A 𝓑 𝓐) → (x : ◌∼◌ {𝓦, 𝓤₁} G (λ x. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x. A} (patternInTele0).pr₁ j) i) → ◌∼◌ {𝓥, 𝓤₁} B (λ x'. A) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j γ {A = A} A_is_set 𝓐 i)
-ainjectivity-of-Lifting-B-the-only-hom-extension {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ = ainjectivity-of-Lifting.B-the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ
+ainjectivity-of-Lifting-B-the-only-hom-extension {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ patternInTele0 x = ainjectivity-of-Lifting.B-the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ patternInTele0 x
 
 -- @generated ainjectivity-of-Lifting-B-unique-hom
 abbrev pub ainjectivity-of-Lifting-B-unique-hom {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (γ : is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → (x : B) → A
-ainjectivity-of-Lifting-B-unique-hom {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ = ainjectivity-of-Lifting.B-unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ
+ainjectivity-of-Lifting-B-unique-hom {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ x = ainjectivity-of-Lifting.B-unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ x
 
 -- @generated ainjectivity-of-Lifting-B-unique-hom-is-extension
 abbrev pub ainjectivity-of-Lifting-B-unique-hom-is-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (γ : is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → ◌∼◌ {𝓦, 𝓤₁} G (λ x. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x. A} (free-algebra-eliminators.unique-hom {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j γ {A = A} A_is_set 𝓐 i) j) i
@@ -894,15 +894,15 @@ ainjectivity-of-Lifting-A-at-most-one-extending-hom {A = A} {B = B} G A_is_set B
 
 -- @generated ainjectivity-of-Lifting-A-at-most-one-extending-hom'
 abbrev pub ainjectivity-of-Lifting-A-at-most-one-extending-hom' {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → (patternInTele0 : Hom {𝓤, 𝓤₁, 𝓥} A B 𝓐 𝓑) → (patternInTele1 : Hom {𝓤, 𝓤₁, 𝓥} A B 𝓐 𝓑) → (x : ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x. B} (patternInTele0).pr₁ i) j) → (x' : ◌∼◌ {𝓦, 𝓥} G (λ x'. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x'. B} (patternInTele1).pr₁ i) j) → ◌∼◌ {𝓤₁, 𝓥} A (λ x''. B) (patternInTele0).pr₁ (patternInTele1).pr₁
-ainjectivity-of-Lifting-A-at-most-one-extending-hom' {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = ainjectivity-of-Lifting.A-at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ
+ainjectivity-of-Lifting-A-at-most-one-extending-hom' {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 patternInTele1 x x' = ainjectivity-of-Lifting.A-at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 patternInTele1 x x'
 
 -- @generated ainjectivity-of-Lifting-A-the-only-hom-extension
 abbrev pub ainjectivity-of-Lifting-A-the-only-hom-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → (patternInTele0 : Hom {𝓤, 𝓤₁, 𝓥} A B 𝓐 𝓑) → (x : ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x. B} (patternInTele0).pr₁ i) j) → ◌∼◌ {𝓤₁, 𝓥} A (λ x'. B) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j)
-ainjectivity-of-Lifting-A-the-only-hom-extension {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = ainjectivity-of-Lifting.A-the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ
+ainjectivity-of-Lifting-A-the-only-hom-extension {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 x = ainjectivity-of-Lifting.A-the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 x
 
 -- @generated ainjectivity-of-Lifting-A-unique-hom
 abbrev pub ainjectivity-of-Lifting-A-unique-hom {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → (x : A) → B
-ainjectivity-of-Lifting-A-unique-hom {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = ainjectivity-of-Lifting.A-unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ
+ainjectivity-of-Lifting-A-unique-hom {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ x = ainjectivity-of-Lifting.A-unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A} {B = B} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ x
 
 -- @generated ainjectivity-of-Lifting-A-unique-hom-is-extension
 abbrev pub ainjectivity-of-Lifting-A-unique-hom-is-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : 𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : 𝓛-alg {𝓤, 𝓥} B) → (ϕ : is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x. B} (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j) i) j
@@ -914,137 +914,137 @@ ainjectivity-of-Lifting-A-unique-hom-is-hom {A = A} {B = B} G A_is_set B_is_set 
 
 -- @generated /-extension-is-embedding-special-case-M
 abbrev pub /-extension-is-embedding-special-case-M {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌̇ {𝓤 + 1}
-/-extension-is-embedding-special-case-M = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M
+/-extension-is-embedding-special-case-M P i fe' ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua
 
 -- @generated /-extension-is-embedding-special-case-feuu
 abbrev pub /-extension-is-embedding-special-case-feuu {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → funext {𝓤, 𝓤}
-/-extension-is-embedding-special-case-feuu = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-feuu
+/-extension-is-embedding-special-case-feuu P i fe' ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-feuu {𝓤} P i fe' ua
 
 -- @generated /-extension-is-embedding-special-case-r
 abbrev pub /-extension-is-embedding-special-case-r {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : ◌̇ {𝓤}) → (x' : P) → ◌̇ {𝓤}
-/-extension-is-embedding-special-case-r = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-r
+/-extension-is-embedding-special-case-r P i fe' ua x x' = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-r {𝓤} P i fe' ua x x'
 
 -- @generated /-extension-is-embedding-special-case-rs
 abbrev pub /-extension-is-embedding-special-case-rs {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (A : P → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = P → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-r {𝓤} P i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s {𝓤} P i fe' ua A)) A
-/-extension-is-embedding-special-case-rs = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-rs
+/-extension-is-embedding-special-case-rs P i fe' ua A = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-rs {𝓤} P i fe' ua A
 
 -- @generated /-extension-is-embedding-special-case-s
 abbrev pub /-extension-is-embedding-special-case-s {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : P → ◌̇ {𝓤}) → ◌̇ {𝓤}
-/-extension-is-embedding-special-case-s = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s
+/-extension-is-embedding-special-case-s P i fe' ua x = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s {𝓤} P i fe' ua x
 
 -- @generated /-extension-is-embedding-special-case-s-is-comp
 abbrev pub /-extension-is-embedding-special-case-s-is-comp {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌＝◌ {𝓤 + 1} {X = (P → ◌̇ {𝓤}) → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s {𝓤} P i fe' ua) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua} {Z = λ x. ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-ψ {𝓤} P i fe' ua) (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ {𝓤} P i fe' ua))
-/-extension-is-embedding-special-case-s-is-comp = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s-is-comp
+/-extension-is-embedding-special-case-s-is-comp P i fe' ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s-is-comp {𝓤} P i fe' ua
 
 -- @generated /-extension-is-embedding-special-case-s-is-embedding
 abbrev pub /-extension-is-embedding-special-case-s-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s {𝓤} P i fe' ua')
-/-extension-is-embedding-special-case-s-is-embedding ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-special-case-s-is-embedding ua P i fe' ua' = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated /-extension-is-embedding-special-case-sr
 abbrev pub /-extension-is-embedding-special-case-sr {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (X : ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s {𝓤} P i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-r {𝓤} P i fe' ua X)) (P → X)
-/-extension-is-embedding-special-case-sr = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-sr
+/-extension-is-embedding-special-case-sr P i fe' ua X = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-sr {𝓤} P i fe' ua X
 
 -- @generated /-extension-is-embedding-special-case-γ
 abbrev pub /-extension-is-embedding-special-case-γ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua) → (x' : P) → ◌̇ {𝓤}
-/-extension-is-embedding-special-case-γ = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-γ
+/-extension-is-embedding-special-case-γ P i fe' ua x x' = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-γ {𝓤} P i fe' ua x x'
 
 -- @generated /-extension-is-embedding-special-case-γφ
 abbrev pub /-extension-is-embedding-special-case-γφ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (A : P → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = P → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-γ {𝓤} P i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ {𝓤} P i fe' ua A)) A
-/-extension-is-embedding-special-case-γφ = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-γφ
+/-extension-is-embedding-special-case-γφ P i fe' ua A = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-γφ {𝓤} P i fe' ua A
 
 -- @generated /-extension-is-embedding-special-case-κ
 abbrev pub /-extension-is-embedding-special-case-κ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (X : ◌̇ {𝓤}) → (x : X) → InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s {𝓤} P i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-r {𝓤} P i fe' ua X)
-/-extension-is-embedding-special-case-κ = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-κ
+/-extension-is-embedding-special-case-κ P i fe' ua X x = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-κ {𝓤} P i fe' ua X x
 
 -- @generated /-extension-is-embedding-special-case-φ
 abbrev pub /-extension-is-embedding-special-case-φ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : P → ◌̇ {𝓤}) → InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua
-/-extension-is-embedding-special-case-φ = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ
+/-extension-is-embedding-special-case-φ P i fe' ua x = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ {𝓤} P i fe' ua x
 
 -- @generated /-extension-is-embedding-special-case-φ-is-embedding
 abbrev pub /-extension-is-embedding-special-case-φ-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua'} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ {𝓤} P i fe' ua')
-/-extension-is-embedding-special-case-φ-is-embedding ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-special-case-φ-is-embedding ua P i fe' ua' = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated /-extension-is-embedding-special-case-φ-is-equiv
 abbrev pub /-extension-is-embedding-special-case-φ-is-equiv {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = P → ◌̇ {𝓤}} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua'} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ {𝓤} P i fe' ua')
-/-extension-is-embedding-special-case-φ-is-equiv ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ-is-equiv {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-special-case-φ-is-equiv ua P i fe' ua' = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ-is-equiv {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated /-extension-is-embedding-special-case-φγ
 abbrev pub /-extension-is-embedding-special-case-φγ {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → (m : InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua') → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (λ X. is-equiv {𝓤, 𝓤} {X = X} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-s {𝓤} P i fe' ua' (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-r {𝓤} P i fe' ua' X)} (λ x p. x))} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φ {𝓤} P i fe' ua' (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-γ {𝓤} P i fe' ua' m)) m
-/-extension-is-embedding-special-case-φγ ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φγ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-special-case-φγ ua P i fe' ua' m = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-φγ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua' m
 
 -- @generated /-extension-is-embedding-special-case-ψ
 abbrev pub /-extension-is-embedding-special-case-ψ {𝓤} : (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua) → ◌̇ {𝓤}
-/-extension-is-embedding-special-case-ψ = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-ψ
+/-extension-is-embedding-special-case-ψ P i fe' ua x = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-ψ {𝓤} P i fe' ua x
 
 -- @generated /-extension-is-embedding-special-case-ψ-is-embedding
 abbrev pub /-extension-is-embedding-special-case-ψ-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-M {𝓤} P i fe' ua'} {Y = ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-ψ {𝓤} P i fe' ua')
-/-extension-is-embedding-special-case-ψ-is-embedding ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-ψ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-special-case-ψ-is-embedding ua P i fe' ua' = InjectiveTypes⋅Blackboard./-extension-is-embedding-special-case-ψ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) P i fe' ua'
 
 -- @generated /-extension-is-embedding-M
 abbrev pub /-extension-is-embedding-M {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌̇ {𝓤 + 1}
-/-extension-is-embedding-M = InjectiveTypes⋅Blackboard./-extension-is-embedding-M
+/-extension-is-embedding-M X Y j i fe' ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua
 
 -- @generated /-extension-is-embedding-feuu
 abbrev pub /-extension-is-embedding-feuu {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → funext {𝓤, 𝓤}
-/-extension-is-embedding-feuu = InjectiveTypes⋅Blackboard./-extension-is-embedding-feuu
+/-extension-is-embedding-feuu X Y j i fe' ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-feuu {𝓤} X Y j i fe' ua
 
 -- @generated /-extension-is-embedding-r
 abbrev pub /-extension-is-embedding-r {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : Y → ◌̇ {𝓤}) → (x' : X) → ◌̇ {𝓤}
-/-extension-is-embedding-r = InjectiveTypes⋅Blackboard./-extension-is-embedding-r
+/-extension-is-embedding-r X Y j i fe' ua x x' = InjectiveTypes⋅Blackboard./-extension-is-embedding-r {𝓤} X Y j i fe' ua x x'
 
 -- @generated /-extension-is-embedding-rs
 abbrev pub /-extension-is-embedding-rs {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → (f : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-r {𝓤} X Y j i fe' ua' (InjectiveTypes⋅Blackboard./-extension-is-embedding-s {𝓤} X Y j i fe' ua' f)) f
-/-extension-is-embedding-rs ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-rs {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-rs ua X Y j i fe' ua' f = InjectiveTypes⋅Blackboard./-extension-is-embedding-rs {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) X Y j i fe' ua' f
 
 -- @generated /-extension-is-embedding-s
 abbrev pub /-extension-is-embedding-s {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : X → ◌̇ {𝓤}) → (x' : Y) → ◌̇ {𝓤}
-/-extension-is-embedding-s = InjectiveTypes⋅Blackboard./-extension-is-embedding-s
+/-extension-is-embedding-s X Y j i fe' ua x x' = InjectiveTypes⋅Blackboard./-extension-is-embedding-s {𝓤} X Y j i fe' ua x x'
 
 -- @generated /-extension-is-embedding-s-is-comp
 abbrev pub /-extension-is-embedding-s-is-comp {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → ◌＝◌ {𝓤 + 1} {X = (X → ◌̇ {𝓤}) → Y → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-s {𝓤} X Y j i fe' ua) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua} {Z = λ x. Y → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-ψ {𝓤} X Y j i fe' ua) (InjectiveTypes⋅Blackboard./-extension-is-embedding-φ {𝓤} X Y j i fe' ua))
-/-extension-is-embedding-s-is-comp = InjectiveTypes⋅Blackboard./-extension-is-embedding-s-is-comp
+/-extension-is-embedding-s-is-comp X Y j i fe' ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-s-is-comp {𝓤} X Y j i fe' ua
 
 -- @generated /-extension-is-embedding-s-is-embedding
 abbrev pub /-extension-is-embedding-s-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = Y → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-s {𝓤} X Y j i fe' ua')
-/-extension-is-embedding-s-is-embedding ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-s-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-s-is-embedding ua X Y j i fe' ua' = InjectiveTypes⋅Blackboard./-extension-is-embedding-s-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) X Y j i fe' ua'
 
 -- @generated /-extension-is-embedding-sr
 abbrev pub /-extension-is-embedding-sr {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (g : Y → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Y → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-s {𝓤} X Y j i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-r {𝓤} X Y j i fe' ua g)) (InjectiveTypes⋅Blackboard.◌/◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. ◌̇ {𝓤}} g j) j)
-/-extension-is-embedding-sr = InjectiveTypes⋅Blackboard./-extension-is-embedding-sr
+/-extension-is-embedding-sr X Y j i fe' ua g = InjectiveTypes⋅Blackboard./-extension-is-embedding-sr {𝓤} X Y j i fe' ua g
 
 -- @generated /-extension-is-embedding-γ
 abbrev pub /-extension-is-embedding-γ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua) → (x' : X) → ◌̇ {𝓤}
-/-extension-is-embedding-γ = InjectiveTypes⋅Blackboard./-extension-is-embedding-γ
+/-extension-is-embedding-γ X Y j i fe' ua x x' = InjectiveTypes⋅Blackboard./-extension-is-embedding-γ {𝓤} X Y j i fe' ua x x'
 
 -- @generated /-extension-is-embedding-γφ
 abbrev pub /-extension-is-embedding-γφ {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → (f : X → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = X → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-γ {𝓤} X Y j i fe' ua' (InjectiveTypes⋅Blackboard./-extension-is-embedding-φ {𝓤} X Y j i fe' ua' f)) f
-/-extension-is-embedding-γφ ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-γφ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-γφ ua X Y j i fe' ua' f = InjectiveTypes⋅Blackboard./-extension-is-embedding-γφ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) X Y j i fe' ua' f
 
 -- @generated /-extension-is-embedding-κ
 abbrev pub /-extension-is-embedding-κ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (g : Y → ◌̇ {𝓤}) → InjectiveTypes⋅Blackboard.◌≾◌ {𝓤, 𝓤, 𝓤} {X = Y} g (InjectiveTypes⋅Blackboard./-extension-is-embedding-s {𝓤} X Y j i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-r {𝓤} X Y j i fe' ua g))
-/-extension-is-embedding-κ = InjectiveTypes⋅Blackboard./-extension-is-embedding-κ
+/-extension-is-embedding-κ X Y j i fe' ua g = InjectiveTypes⋅Blackboard./-extension-is-embedding-κ {𝓤} X Y j i fe' ua g
 
 -- @generated /-extension-is-embedding-φ
 abbrev pub /-extension-is-embedding-φ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : X → ◌̇ {𝓤}) → InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua
-/-extension-is-embedding-φ = InjectiveTypes⋅Blackboard./-extension-is-embedding-φ
+/-extension-is-embedding-φ X Y j i fe' ua x = InjectiveTypes⋅Blackboard./-extension-is-embedding-φ {𝓤} X Y j i fe' ua x
 
 -- @generated /-extension-is-embedding-φ-is-embedding
 abbrev pub /-extension-is-embedding-φ-is-embedding {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua'} (InjectiveTypes⋅Blackboard./-extension-is-embedding-φ {𝓤} X Y j i fe' ua')
-/-extension-is-embedding-φ-is-embedding ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-φ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-φ-is-embedding ua X Y j i fe' ua' = InjectiveTypes⋅Blackboard./-extension-is-embedding-φ-is-embedding {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) X Y j i fe' ua'
 
 -- @generated /-extension-is-embedding-φ-is-equiv
 abbrev pub /-extension-is-embedding-φ-is-equiv {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua' : is-univalent {𝓤}) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = X → ◌̇ {𝓤}} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua'} (InjectiveTypes⋅Blackboard./-extension-is-embedding-φ {𝓤} X Y j i fe' ua')
-/-extension-is-embedding-φ-is-equiv ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-φ-is-equiv {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+/-extension-is-embedding-φ-is-equiv ua X Y j i fe' ua' = InjectiveTypes⋅Blackboard./-extension-is-embedding-φ-is-equiv {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) X Y j i fe' ua'
 
 -- @generated /-extension-is-embedding-φγ
 abbrev pub /-extension-is-embedding-φγ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (m : InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Y → ◌̇ {𝓤}} (λ g. (y : Y) → is-equiv {𝓤, 𝓤} {X = g y} {Y = InjectiveTypes⋅Blackboard./-extension-is-embedding-s {𝓤} X Y j i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-r {𝓤} X Y j i fe' ua g) y} (InjectiveTypes⋅Blackboard./-extension-is-embedding-κ {𝓤} X Y j i fe' ua g y))} (InjectiveTypes⋅Blackboard./-extension-is-embedding-φ {𝓤} X Y j i fe' ua (InjectiveTypes⋅Blackboard./-extension-is-embedding-γ {𝓤} X Y j i fe' ua m)) m
-/-extension-is-embedding-φγ = InjectiveTypes⋅Blackboard./-extension-is-embedding-φγ
+/-extension-is-embedding-φγ X Y j i fe' ua m = InjectiveTypes⋅Blackboard./-extension-is-embedding-φγ {𝓤} X Y j i fe' ua m
 
 -- @generated /-extension-is-embedding-ψ
 abbrev pub /-extension-is-embedding-ψ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (x : InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua) → (x' : Y) → ◌̇ {𝓤}
-/-extension-is-embedding-ψ = InjectiveTypes⋅Blackboard./-extension-is-embedding-ψ
+/-extension-is-embedding-ψ X Y j i fe' ua x x' = InjectiveTypes⋅Blackboard./-extension-is-embedding-ψ {𝓤} X Y j i fe' ua x x'
 
 -- @generated /-extension-is-embedding-ψ-is-embedding
 abbrev pub /-extension-is-embedding-ψ-is-embedding {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (j : X → Y) → (i : is-embedding {𝓤, 𝓤} {X = X} {Y = Y} j) → (fe' : funext {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = InjectiveTypes⋅Blackboard./-extension-is-embedding-M {𝓤} X Y j i fe' ua} {Y = Y → ◌̇ {𝓤}} (InjectiveTypes⋅Blackboard./-extension-is-embedding-ψ {𝓤} X Y j i fe' ua)
-/-extension-is-embedding-ψ-is-embedding = InjectiveTypes⋅Blackboard./-extension-is-embedding-ψ-is-embedding
+/-extension-is-embedding-ψ-is-embedding X Y j i fe' ua = InjectiveTypes⋅Blackboard./-extension-is-embedding-ψ-is-embedding {𝓤} X Y j i fe' ua
 

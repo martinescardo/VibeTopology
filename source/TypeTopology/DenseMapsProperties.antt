@@ -31,7 +31,7 @@ use VibeTopology.Various.LawvereFPT.retract-version
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x' : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x' = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x'
 
 -- @generated surjections-are-dense
 abbrev pub surjections-are-dense {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x' : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → is-dense {𝓤, 𝓥} {X = X} {Y = Y} f
@@ -195,7 +195,7 @@ equiv-Π-Compact' X Y r = equiv-Π-Compact {𝓤, 𝓥, 𝓦} X Y (r).pr₁ (r).
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x' : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x' = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x'
 
 -- @generated surjection-Compact'
 abbrev pub surjection-Compact' {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x' : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → (x'' : is-Compact {𝓤, 𝓦} X) → is-Compact {𝓥, 𝓦} Y
@@ -203,7 +203,7 @@ surjection-Compact' pt₀ pt₁ {X = X} {Y = Y} f i = dense-map-Compact {𝓤, �
 
 -- @generated image-Compact'
 abbrev pub image-Compact' {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x' : is-Compact {𝓤, 𝓦} X) → is-Compact {𝓤 ⊔ 𝓥, 𝓦} (image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f)
-image-Compact' pt₀ pt₁ pt₂ {X = X} {Y = Y} f = surjection-Compact' {𝓤, 𝓤 ⊔ 𝓥, 𝓦} pt₀ pt₁ {X = X} {Y = image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f} (corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) (corestrictions-are-surjections {𝓤, 𝓥} pt₀ pt₂ {X = X} {Y = Y} f)
+image-Compact' pt₀ pt₁ pt₂ {X = X} {Y = Y} f x' = surjection-Compact' {𝓤, 𝓤 ⊔ 𝓥, 𝓦} pt₀ pt₁ {X = X} {Y = image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f} (corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) (corestrictions-are-surjections {𝓤, 𝓥} pt₀ pt₂ {X = X} {Y = Y} f) x'
 
 -- @generated surjection-Π-Compact
 abbrev pub surjection-Π-Compact {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x' : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → (x'' : is-Π-Compact {𝓤, 𝓦} X) → is-Π-Compact {𝓥, 𝓦} Y

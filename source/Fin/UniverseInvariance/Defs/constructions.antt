@@ -26,7 +26,7 @@ p X₀ pt ua Y t e = (ua (Lift {0, 𝓤} X₀) Y).pr₁.pr₁ (d {𝓤} X₀ pt 
 
 -- @generated δ
 abbrev pub δ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (X₀ : ◌̇ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (X : ◌̇ {0}) → (x : ∥◌∥ {0} pt₀ (◌≃◌ {0, 0} X X₀)) → ∥◌∥ {𝓤} pt₁ (◌≃◌ {𝓤, 0} (Lift {0, 𝓤} X) X₀)
-δ pt₀ X₀ pt₁ pt₂ X = PropositionalTruncation.∥∥-functor {0, 𝓤} pt₀ pt₁ pt₂ {X = ◌≃◌ {0, 0} X X₀} {Y = ◌≃◌ {𝓤, 0} (Lift {0, 𝓤} X) X₀} (◌●◌ {𝓤, 0, 0} (Lift {0, 𝓤} X) X X₀ (Lift-≃ {0, 𝓤} X))
+δ pt₀ X₀ pt₁ pt₂ X x = PropositionalTruncation.∥∥-functor {0, 𝓤} pt₀ pt₁ pt₂ {X = ◌≃◌ {0, 0} X X₀} {Y = ◌≃◌ {𝓤, 0} (Lift {0, 𝓤} X) X₀} (◌●◌ {𝓤, 0, 0} (Lift {0, 𝓤} X) X X₀ (Lift-≃ {0, 𝓤} X)) x
 
 -- @generated q
 abbrev pub q {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (X₀ : ◌̇ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (ua : Univalence {𝓤}) → (Y : ◌̇ {𝓤}) → (t : (pt₁).∥◌∥ (◌≃◌ {𝓤, 0} Y X₀)) → (e : ◌≃◌ {𝓤, 0} Y X₀) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Type (0 ⊔ 𝓤)} (λ v. (pt₁).∥◌∥ (◌≃◌ {𝓤, 0} v X₀))} record { pr₁ = Lift {0, 𝓤} X₀ ; pr₂ = δ {𝓤} pt₀ X₀ pt₁ pt₂ X₀ (∣◌∣ {0} pt₀ {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = X₀ → X₀} (is-equiv {0, 0} {X = X₀} {Y = X₀})} (≃-refl {0} X₀)) } record { pr₁ = Y ; pr₂ = t }

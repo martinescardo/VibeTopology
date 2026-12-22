@@ -12,7 +12,7 @@ from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositi
 
 -- @generated g
 abbrev pub g {𝓤} : (pe₀ : propositional-truncations-exist₁ {𝓤}) → (pe₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pe₀) → {X : ◌̇ {𝓤}} → (f' : X → X) → (κ' : wconstant {𝓤, 𝓤} {X = X} {Y = X} f') → (s : (pe₀).∥◌∥ X) → (x' : (pe₀).∥◌∥ X) → fix {𝓤} {X = X} f'
-g pe₀ pe₁ {X = X} f' κ' s = (pe₁).∥∥-rec X (fix {𝓤} {X = X} f') (fix-is-prop {𝓤} {X = X} f' κ') (to-fix {𝓤} {X = X} f' κ')
+g pe₀ pe₁ {X = X} f' κ' s x' = (pe₁).∥∥-rec X (fix {𝓤} {X = X} f') (fix-is-prop {𝓤} {X = X} f' κ') (to-fix {𝓤} {X = X} f' κ') x'
 
 -- @generated x
 abbrev pub x {𝓤} : (pe₀ : propositional-truncations-exist₁ {𝓤}) → (pe₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pe₀) → {X : ◌̇ {𝓤}} → (f' : X → X) → (κ' : wconstant {𝓤, 𝓤} {X = X} {Y = X} f') → (s : (pe₀).∥◌∥ X) → X

@@ -16,5 +16,5 @@ abbrev pub † {𝓤 𝓥 𝓦} : (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (R : �
 
 -- @generated ∨-elim
 abbrev pub ∨-elim {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓦} pt₀) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (R : Ω {𝓦}) → (x : ◌holds {𝓤} P → ◌holds {𝓦} R) → (x' : ◌holds {𝓥} Q → ◌holds {𝓦} R) → (x'' : ◌holds {𝓤 ⊔ 𝓥} (◌∨'◌ {𝓤, 𝓥} pt₀ P Q)) → ◌holds {𝓦} R
-∨-elim pt₀ pt₁ P Q R φ ψ = (pt₁).∥∥-rec (◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q)) (◌holds {𝓦} R) (holds-is-prop {𝓦} R) († {𝓤, 𝓥, 𝓦} P Q R φ ψ)
+∨-elim pt₀ pt₁ P Q R φ ψ x = (pt₁).∥∥-rec (◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q)) (◌holds {𝓦} R) (holds-is-prop {𝓦} R) († {𝓤, 𝓥, 𝓦} P Q R φ ψ) x
 

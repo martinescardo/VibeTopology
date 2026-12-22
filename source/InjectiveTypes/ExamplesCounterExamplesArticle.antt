@@ -101,7 +101,7 @@ extension X A ϕ X' x p x' = InjectiveTypes⋅Sigma.extension {𝓤₁, 𝓦₁}
 
 -- @generated Corollary-4-16
 abbrev pub Corollary-4-16 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓥 ⊔ 𝓦}) → (ua₁ : Univalence {𝓦}) → (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (ϕ : aflabby {𝓤, 𝓦} X) → (x : (x : X) → is-prop {𝓥} (A x)) → (x' : (P : Ω {𝓦}) → (f : ◌holds {𝓦} P → X) → Pi {𝓦, 𝓥} (◌holds {𝓦} P) (λ p. A (f p)) → A (extension {𝓤, 𝓥, 𝓦, 𝓤, 𝓦} X A ϕ X ϕ P f)) → aflabby {𝓤 ⊔ 𝓥, 𝓦} (Sigma {𝓤, 𝓥} X A)
-Corollary-4-16 ua₀ ua₁ X A ϕ = subtype-is-aflabby {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓦, 𝓥} ua₁ ua₀) {X = X} A ϕ
+Corollary-4-16 ua₀ ua₁ X A ϕ x x' = subtype-is-aflabby {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓦, 𝓥} ua₁ ua₀) {X = X} A ϕ x x'
 
 -- @generated ainjective-type
 abbrev pub ainjective-type {𝓦 𝓤 𝓥} : (x : ◌̇ {𝓦}) → ◌̇ {((𝓤 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓦}
@@ -113,7 +113,7 @@ abbrev pub [3]⇒[2] {𝓤 𝓥 𝓦 𝓣} : (D : ◌̇ {𝓤}) → (D_ainj : ai
 
 -- @generated [2]⇒[1]
 abbrev pub [2]⇒[1] {𝓤 𝓥 𝓦 𝓣} : (D : ◌̇ {𝓤}) → (D_ainj : ainjective-type {𝓤, 𝓥 ⊔ 𝓦, 𝓣} D) → (P : D → ◌̇ {𝓥}) → (P_prop : (d : D) → is-prop {𝓥} (P d)) → (x : retract◌of◌ {𝓤 ⊔ 𝓥, 𝓤} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P) D) → ainjective-type {𝓤 ⊔ 𝓥, 𝓥 ⊔ 𝓦, 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P)
-[2]⇒[1] D D_ainj P P_prop = ainjective-subtype-if-retract {𝓤, 𝓥, 𝓥 ⊔ 𝓦, 𝓣} D P P_prop D_ainj
+[2]⇒[1] D D_ainj P P_prop x = ainjective-subtype-if-retract {𝓤, 𝓥, 𝓥 ⊔ 𝓦, 𝓣} D P P_prop D_ainj x
 
 -- @generated Theorem-4-26
 abbrev pub Theorem-4-26 {𝓤 𝓥 𝓦 𝓣} : (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓥 ⊔ 𝓦, 𝓣} D) → (P : D → ◌̇ {𝓥}) → (x' : (d : D) → is-prop {𝓥} (P d)) → ◌×'◌ {((𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)) ⊔ (𝓣 + 1), 𝓤 ⊔ 𝓥} (◌↔◌ {((𝓤 ⊔ (𝓥 + 1)) ⊔ (𝓦 + 1)) ⊔ (𝓣 + 1), 𝓤 ⊔ 𝓥} (ainjective-type {𝓤 ⊔ 𝓥, 𝓥 ⊔ 𝓦, 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P)) (retract◌of◌ {𝓤 ⊔ 𝓥, 𝓤} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P) D)) (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (retract◌of◌ {𝓤 ⊔ 𝓥, 𝓤} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P) D) (has-retraction {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P} {Y = D} (-id {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P → D) (λ r. (r).pr₁)))) (◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (has-retraction {𝓤 ⊔ 𝓥, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P} {Y = D} (-id {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P → D) (λ r. (r).pr₁))) (Sigma {𝓤, 𝓤 ⊔ 𝓥} (D → D) (λ f. ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((d : D) → P (f d)) ((d : D) → P d → ◌＝◌ {𝓤} {X = D} (f d) d)))))
@@ -149,7 +149,7 @@ Theorem-7-7-2 ua pt wem X X_loc_small htdp = WEM-gives-that-type-with-two-distin
 
 -- @generated Theorem-7-6
 abbrev pub Theorem-7-6 {𝓤 𝓣 𝓦 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (ua : Univalence {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓣} pt₀) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓥, 𝓤} pt₂) → (X : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓣, 𝓦} X) → (x' : Nontrivial-Apartness {𝓤, 𝓥} X pt₂) → typal-WEM {𝓣}
-Theorem-7-6 pt₀ ua pt₁ pt₂ pt₃ X = ainjective-type-with-non-trivial-apartness-gives-WEM {𝓤, 𝓣, 𝓦, 𝓥} pt₀ ua pt₁ pt₂ pt₃ X
+Theorem-7-6 pt₀ ua pt₁ pt₂ pt₃ X x x' = ainjective-type-with-non-trivial-apartness-gives-WEM {𝓤, 𝓣, 𝓦, 𝓥} pt₀ ua pt₁ pt₂ pt₃ X x x'
 
 -- @generated Corollary-7-8
 abbrev pub Corollary-7-8 {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (Nontrivial-Apartness {𝓤 + 1, 𝓤} (◌̇ {𝓤}) pt₀) (typal-WEM {𝓤})
@@ -157,7 +157,7 @@ Corollary-7-8 ua pt₀ pt₁ pt₂ pt₃ = record { pr₁ = Theorem-7-6 {𝓤 + 
 
 -- @generated Corollary-7-9
 abbrev pub Corollary-7-9 {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ◌̇ {0}) → (x : simple-type₂ X) → (x' : ainjective-type {0, 𝓤, 𝓤} X) → typal-WEM {𝓤}
-Corollary-7-9 ua₀ ua₁ = simple-type₂-injective-gives-WEM {𝓤} ua₀ ua₁
+Corollary-7-9 ua₀ ua₁ X x x' = simple-type₂-injective-gives-WEM {𝓤} ua₀ ua₁ X x x'
 
 -- @generated Counterexample-7-1
 abbrev pub Counterexample-7-1 {𝓤} : (ua : Univalence {𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (ainjective-type {0, 𝓤, 𝓤} 𝟚) (typal-WEM {𝓤})
@@ -165,11 +165,15 @@ Counterexample-7-1 ua = record { pr₁ = 𝟚-ainjective-gives-WEM {𝓤, 𝓤} 
 
 -- @generated Counterexample-7-3-1
 abbrev pub Counterexample-7-3-1 : (ua : Univalence {0}) → (x : ainjective-type {0, 0, 0} ℕ∞) → WLPO
-Counterexample-7-3-1 ua = ℕ∞-injective-gives-WLPO ua
+Counterexample-7-3-1 ua x = ℕ∞-injective-gives-WLPO ua x
 
 -- @generated Counterexample-7-3-2
 abbrev pub Counterexample-7-3-2 {𝓤 𝓥} : (ua : Univalence {𝓤}) → (x : ainjective-type {0, 𝓤, 𝓥} ℕ∞) → typal-WEM {𝓤}
-Counterexample-7-3-2 ua = ℕ∞-injective-gives-WEM {𝓤, 𝓥} ua
+Counterexample-7-3-2 ua x = ℕ∞-injective-gives-WEM {𝓤, 𝓥} ua x
+
+-- @generated ℝ
+abbrev pub ℝ : (pt : propositional-truncations-exist₁ {0}) → ◌̇ {1}
+ℝ pt = DedekindReals⋅Type'.ℝ pt
 
 -- @generated 1ℝ
 abbrev pub 1ℝ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → DedekindReals⋅Type'.ℝ pt₀
@@ -179,17 +183,13 @@ abbrev pub 1ℝ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : 
 abbrev pub 0ℝ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → DedekindReals⋅Type'.ℝ pt₀
 0ℝ pt₀ pt₁ = DedekindReals⋅Type'.0ℝ pt₀ pt₁
 
--- @generated ℝ
-abbrev pub ℝ : (pt : propositional-truncations-exist₁ {0}) → ◌̇ {1}
-ℝ pt = DedekindReals⋅Type'.ℝ pt
-
 -- @generated Counterexample-7-4-1
 abbrev pub Counterexample-7-4-1 : (ua : Univalence {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ainjective-type {1, 1, 1} (ℝ pt₀)) → Sigma {1, 1} (ℝ pt₀ → ℝ pt₀) (λ H. (x' : ℝ pt₀) → ◌×'◌ {1, 1} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x' (0ℝ pt₀ pt₁) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} (H x') (0ℝ pt₀ pt₁)) (◌≥◌₁ {1, 1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} (Order-ℝ-ℝ pt₀) x' (0ℝ pt₀ pt₁) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} (H x') (1ℝ pt₀ pt₁)))
-Counterexample-7-4-1 ua pt₀ pt₁ = ℝ-ainjective-gives-Heaviside-function ua pt₀ pt₁
+Counterexample-7-4-1 ua pt₀ pt₁ x = ℝ-ainjective-gives-Heaviside-function ua pt₀ pt₁ x
 
 -- @generated Counterexample-7-4-2
 abbrev pub Counterexample-7-4-2 {𝓤 𝓥} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (ua₂ : Univalence {𝓤}) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₂) → (x : ainjective-type {1, 𝓤, 𝓥} (ℝ pt₀)) → typal-WEM {𝓤}
-Counterexample-7-4-2 ua₀ ua₁ pt₀ pt₁ ua₂ pt₂ pt₃ pt₄ = ℝ-ainjective-gives-WEM {𝓤, 𝓥} ua₀ ua₁ pt₀ pt₁ ua₂ pt₂ pt₃ pt₄
+Counterexample-7-4-2 ua₀ ua₁ pt₀ pt₁ ua₂ pt₂ pt₃ pt₄ x = ℝ-ainjective-gives-WEM {𝓤, 𝓥} ua₀ ua₁ pt₀ pt₁ ua₂ pt₂ pt₃ pt₄ x
 
 -- @generated Definition-2-1
 abbrev pub Definition-2-1 {𝓤} : ◌̇ {𝓤 + 1}
@@ -205,15 +205,15 @@ Definition-3-2 D = InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓤} D
 
 -- @generated Definition-4-14
 abbrev pub Definition-4-14 {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (ϕ : aflabby {𝓤, 𝓦} X) → (P : Ω {𝓦}) → (f : ◌holds {𝓦} P → X) → (x : A (extension {𝓤, 𝓥, 𝓦, 𝓤, 𝓦} X A ϕ X ϕ P f)) → Pi {𝓦, 𝓥} (◌holds {𝓦} P) (λ p. A (f p))
-Definition-4-14 X A ϕ = InjectiveTypes⋅Sigma.ρ {𝓤, 𝓥, 𝓦} {X = X} A ϕ
+Definition-4-14 X A ϕ P f x = InjectiveTypes⋅Sigma.ρ {𝓤, 𝓥, 𝓦} {X = X} A ϕ P f x
 
 -- @generated Definition-4-20-i
 abbrev pub Definition-4-20-i {𝓤 𝓥} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (P : Ω {𝓤}) → (A : ◌holds {𝓤} P → ◌̇ {𝓤}) → (x : S (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌holds {𝓤} P} A)) → Pi {𝓤, 𝓥} (◌holds {𝓤} P) (λ p. S (A p))
-Definition-4-20-i S T' r = ρΣ {𝓤, 𝓥} S T' r
+Definition-4-20-i S T' r P A x = ρΣ {𝓤, 𝓥} S T' r P A x
 
 -- @generated Σ-𝕚𝕟
 abbrev pub Σ-𝕚𝕟 {𝓤 𝓥 𝓤₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤₁}) → (A : ◌holds {𝓤₁} p → ◌̇ {𝓤₁}) → (h : ◌holds {𝓤₁} p) → ◌≃◌ {𝓤₁, 𝓤₁} (A h) (MLTT⋅Sigma-Type.Σ {𝓤₁, 𝓤₁} {X = ◌holds {𝓤₁} p} A)
-Σ-𝕚𝕟 S T' r = InjectiveTypes⋅MathematicalStructuresMoreGeneral.Σ-𝕚𝕟
+Σ-𝕚𝕟 S T' r p A h = InjectiveTypes⋅MathematicalStructuresMoreGeneral.Σ-𝕚𝕟 {𝓤₁} p A h
 
 -- @generated Definition-4-20-ii
 abbrev pub Definition-4-20-ii {𝓤 𝓥} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (P : Ω {𝓤}) → (A : ◌holds {𝓤} P → ◌̇ {𝓤}) → (s : S (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌holds {𝓤} P} A)) → (p : ◌holds {𝓤} P) → ◌＝◌ {𝓥} {X = S (A p)} (Definition-4-20-i {𝓤, 𝓥} S T' r P A s p) (T' (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌holds {𝓤} P} A) (A p) (≃-sym {𝓤, 𝓤} (A p) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌holds {𝓤} P} A) (Σ-𝕚𝕟 {𝓤, 𝓥, 𝓤} S T' r P A p)) s)
@@ -229,15 +229,15 @@ Definition-4-8 ua S = InjectiveTypes⋅MathematicalStructures.closed-under-prop-
 
 -- @generated Definition-6-1
 abbrev pub Definition-6-1 {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Definition-6-1 = Taboos⋅Decomposability.decomposition {𝓤}
+Definition-6-1 x = Taboos⋅Decomposability.decomposition {𝓤} x
 
 -- @generated Definition-6-5-i
 abbrev pub Definition-6-5-i {𝓤 𝓥} : (X : ◌̇ {𝓥}) → (x : X) → (x' : X) → ◌̇ {(𝓤 + 1) ⊔ 𝓥}
-Definition-6-5-i X = Ω-Path {𝓥, 𝓤} {X = X}
+Definition-6-5-i X x x' = Ω-Path {𝓥, 𝓤} {X = X} x x'
 
 -- @generated Definition-6-5-ii
 abbrev pub Definition-6-5-ii {𝓤 𝓥} : (X : ◌̇ {𝓥}) → ◌̇ {(𝓤 + 1) ⊔ 𝓥}
-Definition-6-5-ii = Taboos⋅Decomposability.has-Ω-paths {𝓥, 𝓤}
+Definition-6-5-ii X = Taboos⋅Decomposability.has-Ω-paths {𝓥, 𝓤} X
 
 -- @generated Definition-7-5
 abbrev pub Definition-7-5 {𝓤 𝓥} : (x : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓥}) → ◌̇ {(𝓥 + 1) ⊔ 𝓤}
@@ -317,23 +317,23 @@ Lemma-2-3-i₂ ua₀ ua₁ {X = X} a Y i = refl {x = ⌜◌⌝⁻¹ {𝓤 ⊔ �
 
 -- @generated Lemma-3-3-i
 abbrev pub Lemma-3-3-i {𝓦 𝓤 𝓥} : (D : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D) → aflabby {𝓦, 𝓤} D
-Lemma-3-3-i = ainjective-types-are-aflabby {𝓦, 𝓤, 𝓥}
+Lemma-3-3-i D x = ainjective-types-are-aflabby {𝓦, 𝓤, 𝓥} D x
 
 -- @generated Lemma-3-3-ii
 abbrev pub Lemma-3-3-ii {𝓦 𝓤 𝓥} : (D : ◌̇ {𝓦}) → (x : aflabby {𝓦, 𝓤 ⊔ 𝓥} D) → ainjective-type {𝓦, 𝓤, 𝓥} D
-Lemma-3-3-ii = aflabby-types-are-ainjective {𝓦, 𝓤, 𝓥}
+Lemma-3-3-ii D x = aflabby-types-are-ainjective {𝓦, 𝓤, 𝓥} D x
 
 -- @generated Lemma-3-4
 abbrev pub Lemma-3-4 {𝓦 𝓤 𝓥} : (D : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓤, 𝓥} D) → (D' : ◌̇ {𝓦}) → (x' : retract◌of◌ {𝓦, 𝓦} D' D) → ainjective-type {𝓦, 𝓤, 𝓥} D'
-Lemma-3-4 D ainj D' = retract-of-ainjective {𝓦, 𝓦, 𝓤, 𝓥} D' D ainj
+Lemma-3-4 D ainj D' x = retract-of-ainjective {𝓦, 𝓦, 𝓤, 𝓥} D' D ainj x
 
 -- @generated Lemma-3-5
 abbrev pub Lemma-3-5 {𝓦 𝓣 𝓤 𝓥} : (D : ◌̇ {𝓦}) → (x : aflabby {𝓦, 𝓣} D) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j : X → Y) → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (x'' : ◌is◌small-map {𝓤, 𝓥, 𝓣} {X = X} {Y = Y} j) → (f : X → D) → Sigma {𝓦 ⊔ 𝓥, 𝓦 ⊔ 𝓤} (Y → D) (λ f'. ◌∼◌ {𝓤, 𝓦} X (λ x'''. D) (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'''. D} f' j) f)
-Lemma-3-5 D aflab X Y = aflabbiness-gives-injectivity-over-small-maps {𝓦, 𝓣, 𝓤, 𝓥} D aflab {X = X} {Y = Y}
+Lemma-3-5 D aflab X Y j x x' f = aflabbiness-gives-injectivity-over-small-maps {𝓦, 𝓣, 𝓤, 𝓥} D aflab {X = X} {Y = Y} j x x' f
 
 -- @generated Lemma-3-6
 abbrev pub Lemma-3-6 {𝓦 𝓤 𝓥 𝓣₀ 𝓣₁ 𝓣₂} : (D : ◌̇ {𝓦}) → (x : ainjective-type {𝓦, 𝓣₀ ⊔ 𝓣₁, 𝓣₂} D) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (j : X → Y) → (x' : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j) → (x'' : ◌is◌small-map {𝓤, 𝓥, 𝓣₀} {X = X} {Y = Y} j) → (f : X → D) → Sigma {𝓦 ⊔ 𝓥, 𝓦 ⊔ 𝓤} (Y → D) (λ f'. ◌∼◌ {𝓤, 𝓦} X (λ x'''. D) (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'''. D} f' j) f)
-Lemma-3-6 D ainj X Y j = ainjectivity-over-small-maps {𝓤, 𝓥, 𝓦, 𝓣₀, 𝓣₂, 𝓣₁} D ainj {X = X} {Y = Y} j
+Lemma-3-6 D ainj X Y j x x' f = ainjectivity-over-small-maps {𝓤, 𝓥, 𝓦, 𝓣₀, 𝓣₂, 𝓣₁} D ainj {X = X} {Y = Y} j x x' f
 
 -- @generated Lemma-3-7-i
 abbrev pub Lemma-3-7-i {𝓤 𝓥 𝓣₀ 𝓣₁ 𝓣₂} : (D : ◌̇ {𝓤}) → (ainj : ainjective-type {𝓤, 𝓣₀ ⊔ 𝓣₁, 𝓣₂} D) → (Y : ◌̇ {𝓥}) → (j : D → Y) → (j_emb : is-embedding {𝓤, 𝓥} {X = D} {Y = Y} j) → (j_small : ◌is◌small-map {𝓤, 𝓥, 𝓣₀} {X = D} {Y = Y} j) → retract◌of◌ {𝓤, 𝓥} D Y
@@ -345,11 +345,11 @@ Lemma-3-7-ii D ainj Y j j_emb j_small = refl {x = section {𝓤, 𝓥} {X = D} {
 
 -- @generated η
 abbrev pub η {𝓣 𝓤} : {X : ◌̇ {𝓤}} → (x : X) → Lifting⋅Construction.𝓛 {𝓣, 𝓤} X
-η = ainjectivity-of-Lifting.η {𝓣, _}
+η {X = X} x = ainjectivity-of-Lifting.η {𝓣, 𝓤} {X = X} x
 
 -- @generated 𝓛
 abbrev pub 𝓛 {𝓣 𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {(𝓣 + 1) ⊔ 𝓤}
-𝓛 = ainjectivity-of-Lifting.𝓛 {𝓣, _}
+𝓛 x = ainjectivity-of-Lifting.𝓛 {𝓣, 𝓤} x
 
 -- @generated Lemma-3-8
 abbrev pub Lemma-3-8 {𝓣 𝓤} : (ua₀ : Univalence {𝓣}) → (ua₁ : Univalence {𝓣 ⊔ 𝓤}) → (ua₂ : Univalence {(𝓣 + 1) ⊔ 𝓤}) → (ua₃ : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → ◌is◌small-map {𝓤, (𝓣 + 1) ⊔ 𝓤, 𝓣} {X = X} {Y = 𝓛 {𝓣, 𝓤} X} (-id {(𝓣 + 1) ⊔ 𝓤} (X → 𝓛 {𝓣, 𝓤} X) (η {𝓣, 𝓤} {X = X}))
@@ -357,7 +357,7 @@ Lemma-3-8 ua₀ ua₁ ua₂ ua₃ X = ainjectivity-of-Lifting'.η-is-small-map {
 
 -- @generated Lemma-3-9
 abbrev pub Lemma-3-9 {𝓣 𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓣}) → (ua₁ : Univalence {𝓣 ⊔ 𝓤}) → (ua₂ : Univalence {(𝓣 + 1) ⊔ 𝓤}) → (ua₃ : Univalence {𝓤}) → (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓥 ⊔ 𝓣, 𝓦} D) → retract◌of◌ {𝓤, (𝓣 + 1) ⊔ 𝓤} D (𝓛 {𝓣, 𝓤} D)
-Lemma-3-9 ua₀ ua₁ ua₂ ua₃ = ainjectivity-of-Lifting'.ainjective-is-retract-of-free-𝓛-algebra' {𝓣, 𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓣, 𝓣} ua₀ ua₀) ua₀ (Univalence-gives-FunExt {𝓣, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤} ua₃ ua₂)
+Lemma-3-9 ua₀ ua₁ ua₂ ua₃ D x = ainjectivity-of-Lifting'.ainjective-is-retract-of-free-𝓛-algebra' {𝓣, 𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓣, 𝓣} ua₀ ua₀) ua₀ (Univalence-gives-FunExt {𝓣, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤} ua₃ ua₂) D x
 
 -- @generated treq
 abbrev pub treq {𝓤 𝓥 𝓤₁ 𝓥₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (ua : Univalence {𝓤₁}) → (S' : ◌̇ {𝓤₁} → ◌̇ {𝓥₁}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓤₁}} → (x : ◌≃◌ {𝓤₁, 𝓤₁} X Y) → (x' : S' X) → S' Y
@@ -365,7 +365,7 @@ treq S ua S' {X = X} {Y = Y} x x' = InjectiveTypes⋅MathematicalStructures.treq
 
 -- @generated Lemma-4-10-i
 abbrev pub Lemma-4-10-i {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (h : ◌≃◌ {𝓤, 𝓤} X Y) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S Y) (T' X Y h) (treq {𝓤, 𝓥, 𝓤, 𝓥} S ua S {X = X} {Y = Y} h)
-Lemma-4-10-i ua S T' r X Y = transport-eqtoid {𝓤, 𝓥} ua S T' r X Y
+Lemma-4-10-i ua S T' r X Y h = transport-eqtoid {𝓤, 𝓥} ua S T' r X Y h
 
 -- @generated canonical-map'-π
 abbrev pub canonical-map'-π {𝓤 𝓥 𝓤₁ 𝓥₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (ua : Univalence {𝓤₁}) → (S' : ◌̇ {𝓤₁} → ◌̇ {𝓥₁}) → (T' : (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓤₁}) → ◌≃◌ {𝓤₁, 𝓤₁} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤₁}) → ◌∼◌ {𝓥₁, 𝓥₁} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤₁} X)) (id {𝓥₁} {X = S' X})) → (p : Ω {𝓤₁}) → (A : ◌holds {𝓤₁} p → ◌̇ {𝓤₁}) → (h : ◌holds {𝓤₁} p) → ◌≃◌ {𝓤₁, 𝓤₁} (Π {𝓤₁, 𝓤₁} {X = ◌holds {𝓤₁} p} A) (A h)
@@ -373,7 +373,7 @@ canonical-map'-π S ua S' T' T_refl p A h = canonical-map'.π {𝓤₁, 𝓥₁}
 
 -- @generated π
 abbrev pub π {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (h : ◌holds {𝓤} p) → ◌≃◌ {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A) (A h)
-π ua S T' r p A = canonical-map'-π {𝓤, 𝓥, 𝓤, 𝓥} S ua S T' r p A
+π ua S T' r p A h = canonical-map'-π {𝓤, 𝓥, 𝓤, 𝓥} S ua S T' r p A h
 
 -- @generated canonical-map'-ρ
 abbrev pub canonical-map'-ρ {𝓤 𝓥 𝓤₁ 𝓥₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (ua : Univalence {𝓤₁}) → (S' : ◌̇ {𝓤₁} → ◌̇ {𝓥₁}) → (T' : (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓤₁}) → ◌≃◌ {𝓤₁, 𝓤₁} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤₁}) → ◌∼◌ {𝓥₁, 𝓥₁} (S' X) (λ x. S' X) (T' X X (≃-refl {𝓤₁} X)) (id {𝓥₁} {X = S' X})) → (p : Ω {𝓤₁}) → (A : ◌holds {𝓤₁} p → ◌̇ {𝓤₁}) → (x : S' (Π {𝓤₁, 𝓤₁} {X = ◌holds {𝓤₁} p} A)) → (h : ◌holds {𝓤₁} p) → S' (A h)
@@ -381,7 +381,7 @@ canonical-map'-ρ S ua S' T' T_refl p A x h = canonical-map'.ρ {𝓤₁, 𝓥�
 
 -- @generated ρ
 abbrev pub ρ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (x : S (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A)) → (h : ◌holds {𝓤} p) → S (A h)
-ρ ua S T' r p A = canonical-map'-ρ {𝓤, 𝓥, 𝓤, 𝓥} S ua S T' r p A
+ρ ua S T' r p A x h = canonical-map'-ρ {𝓤, 𝓥, 𝓤, 𝓥} S ua S T' r p A x h
 
 -- @generated Lemma-4-10-ii
 abbrev pub Lemma-4-10-ii {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (P : Ω {𝓤}) → (A : ◌holds {𝓤} P → ◌̇ {𝓤}) → (s : S (Π {𝓤, 𝓤} {X = ◌holds {𝓤} P} A)) → (p : ◌holds {𝓤} P) → ◌＝◌ {𝓥} {X = S (A p)} (ρ {𝓤, 𝓥} ua₀ S T' r P A s p) (T' (Π {𝓤, 𝓤} {X = ◌holds {𝓤} P} A) (A p) (π {𝓤, 𝓥} ua₀ S T' r P A p) s)
@@ -393,7 +393,7 @@ closed-under-prop-Π₁ ua S = InjectiveTypes⋅MathematicalStructures.closed-un
 
 -- @generated Lemma-4-11
 abbrev pub Lemma-4-11 {𝓤 𝓥₁ 𝓥₂} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥₁) ⊔ 𝓥₂}) → (S₁ : ◌̇ {𝓤} → ◌̇ {𝓥₁}) → (S₂ : ◌̇ {𝓤} → ◌̇ {𝓥₂}) → (x : closed-under-prop-Π₁ {𝓤, 𝓥₁} ua₀ S₁) → (x' : closed-under-prop-Π₁ {𝓤, 𝓥₂} ua₀ S₂) → closed-under-prop-Π₁ {𝓤, 𝓥₁ ⊔ 𝓥₂} ua₀ (λ X. ◌×'◌ {𝓥₁, 𝓥₂} (S₁ X) (S₂ X))
-Lemma-4-11 ua₀ ua₁ S₁ S₂ = closure-under-prop-Π-× {𝓤, 𝓥₁, 𝓥₂} ua₀ ua₁ S₁ S₂
+Lemma-4-11 ua₀ ua₁ S₁ S₂ x x' = closure-under-prop-Π-× {𝓤, 𝓥₁, 𝓥₂} ua₀ ua₁ S₁ S₂ x x'
 
 -- @generated canonical-map-ρ
 abbrev pub canonical-map-ρ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (p : Ω {𝓤}) → (A : ◌holds {𝓤} p → ◌̇ {𝓤}) → (x : S (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p} A)) → (h : ◌holds {𝓤} p) → S (A h)
@@ -401,7 +401,7 @@ canonical-map-ρ ua S p A x h = canonical-map.ρ {𝓤, 𝓥} ua S p A x h
 
 -- @generated Lemma-4-12
 abbrev pub Lemma-4-12 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (S_closed : closed-under-prop-Π₁ {𝓤, 𝓥} ua₀ S) → (𝔞 : (X : ◌̇ {𝓤}) → S X → Ω {𝓦}) → (x : (P : Ω {𝓤}) → (A : ◌holds {𝓤} P → ◌̇ {𝓤}) → (α : (p : ◌holds {𝓤} P) → S (A p)) → ((p : ◌holds {𝓤} P) → ◌holds {𝓦} (𝔞 (A p) (α p))) → ◌holds {𝓦} (𝔞 (Π {𝓤, 𝓤} {X = ◌holds {𝓤} P} A) (inverse {𝓥, 𝓤 ⊔ 𝓥} {X = S (Π {𝓤, 𝓤} {X = ◌holds {𝓤} P} A)} {Y = (h : ◌holds {𝓤} P) → S (A h)} (canonical-map-ρ {𝓤, 𝓥} ua₀ S P A) (S_closed P A) α))) → closed-under-prop-Π₁ {𝓤, 𝓥 ⊔ 𝓦} ua₀ (λ X. Sigma {𝓥, 𝓦} (S X) (λ s. ◌holds {𝓦} (𝔞 X s)))
-Lemma-4-12 ua₀ ua₁ S S_closed 𝔞 = closure-under-prop-Π-with-axioms {𝓤, 𝓥, 𝓦} ua₀ ua₁ S S_closed (λ X s. ◌holds {𝓦} (𝔞 X s)) (λ X s. holds-is-prop {𝓦} (𝔞 X s))
+Lemma-4-12 ua₀ ua₁ S S_closed 𝔞 x = closure-under-prop-Π-with-axioms {𝓤, 𝓥, 𝓦} ua₀ ua₁ S S_closed (λ X s. ◌holds {𝓦} (𝔞 X s)) (λ X s. holds-is-prop {𝓦} (𝔞 X s)) x
 
 -- @generated compatibility-data₁
 abbrev pub compatibility-data₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (ϕ : InjectiveTypes⋅Sigma.aflabby {𝓤, 𝓦} X) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓦 + 1)}
@@ -409,7 +409,7 @@ compatibility-data₁ {X = X} A ϕ = InjectiveTypes⋅Sigma.compatibility-data {
 
 -- @generated Lemma-4-18-i
 abbrev pub Lemma-4-18-i {𝓤 𝓥₁ 𝓥₂ 𝓦} : (ua₀ : Univalence {(𝓥₁ ⊔ 𝓥₂) ⊔ 𝓦}) → (ua₁ : Univalence {𝓦}) → (X : ◌̇ {𝓤}) → (ϕ : aflabby {𝓤, 𝓦} X) → (A₁ : X → ◌̇ {𝓥₁}) → (A₂ : X → ◌̇ {𝓥₂}) → (x : compatibility-data₁ {𝓤, 𝓥₁, 𝓦} {X = X} A₁ ϕ) → (x' : compatibility-data₁ {𝓤, 𝓥₂, 𝓦} {X = X} A₂ ϕ) → compatibility-data₁ {𝓤, 𝓥₁ ⊔ 𝓥₂, 𝓦} {X = X} (λ x''. ◌×'◌ {𝓥₁, 𝓥₂} (A₁ x'') (A₂ x'')) ϕ
-Lemma-4-18-i ua₀ ua₁ X = compatibility-data-× {𝓤, 𝓥₁, 𝓥₂, 𝓦} (Univalence-gives-FunExt {𝓦, 𝓥₁ ⊔ 𝓥₂} ua₁ ua₀) X
+Lemma-4-18-i ua₀ ua₁ X ϕ A₁ A₂ x x' = compatibility-data-× {𝓤, 𝓥₁, 𝓥₂, 𝓦} (Univalence-gives-FunExt {𝓦, 𝓥₁ ⊔ 𝓥₂} ua₁ ua₀) X ϕ A₁ A₂ x x'
 
 -- @generated compatibility-condition
 abbrev pub compatibility-condition {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (ϕ : InjectiveTypes⋅Sigma.aflabby {𝓤, 𝓦} X) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ (𝓦 + 1)}
@@ -417,7 +417,7 @@ compatibility-condition {X = X} A ϕ = InjectiveTypes⋅Sigma.compatibility-cond
 
 -- @generated Lemma-4-18-ii
 abbrev pub Lemma-4-18-ii {𝓤 𝓥₁ 𝓥₂ 𝓦} : (ua₀ : Univalence {(𝓥₁ ⊔ 𝓥₂) ⊔ 𝓦}) → (ua₁ : Univalence {𝓦}) → (X : ◌̇ {𝓤}) → (ϕ : aflabby {𝓤, 𝓦} X) → (A₁ : X → ◌̇ {𝓥₁}) → (A₂ : X → ◌̇ {𝓥₂}) → (x : compatibility-condition {𝓤, 𝓥₁, 𝓦} {X = X} A₁ ϕ) → (x' : compatibility-condition {𝓤, 𝓥₂, 𝓦} {X = X} A₂ ϕ) → compatibility-condition {𝓤, 𝓥₁ ⊔ 𝓥₂, 𝓦} {X = X} (λ x''. ◌×'◌ {𝓥₁, 𝓥₂} (A₁ x'') (A₂ x'')) ϕ
-Lemma-4-18-ii ua₀ ua₁ X = compatibility-condition-× {𝓤, 𝓥₁, 𝓥₂, 𝓦} (Univalence-gives-FunExt {𝓦, 𝓥₁ ⊔ 𝓥₂} ua₁ ua₀) X
+Lemma-4-18-ii ua₀ ua₁ X ϕ A₁ A₂ x x' = compatibility-condition-× {𝓤, 𝓥₁, 𝓥₂, 𝓦} (Univalence-gives-FunExt {𝓦, 𝓥₁ ⊔ 𝓥₂} ua₁ ua₀) X ϕ A₁ A₂ x x'
 
 -- @generated ρ₁
 abbrev pub ρ₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (ϕ : InjectiveTypes⋅Sigma.aflabby {𝓤, 𝓦} X) → (p : Ω {𝓦}) → (f : ◌holds {𝓦} p → X) → (x : A (InjectiveTypes⋅Sigma.extension {𝓤, 𝓦} {X = X} ϕ p f)) → (h : ◌holds {𝓦} p) → A (f h)
@@ -425,19 +425,23 @@ abbrev pub ρ₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {�
 
 -- @generated extension₁
 abbrev pub extension₁ {𝓤 𝓦} : {X : ◌̇ {𝓤}} → (x : InjectiveTypes⋅Sigma.aflabby {𝓤, 𝓦} X) → (p : Ω {𝓦}) → (x' : ◌holds {𝓦} p → X) → X
-extension₁ = InjectiveTypes⋅Sigma.extension
+extension₁ {X = X} x p x' = InjectiveTypes⋅Sigma.extension {𝓤, 𝓦} {X = X} x p x'
 
 -- @generated Lemma-4-19-i
 abbrev pub Lemma-4-19-i {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓥}) → (ua₁ : Univalence {𝓥 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (ϕ : aflabby {𝓤, 𝓥} X) → (A : X → ◌̇ {𝓦}) → (ρ_has_section : compatibility-data₁ {𝓤, 𝓦, 𝓥} {X = X} A ϕ) → (B : (x : X) → A x → ◌̇ {𝓥}) → (B_is_prop_valued : (x : X) → (a : A x) → is-prop {𝓥} (B x a)) → (B_is_closed_under_extension : (p : Ω {𝓥}) → (f : ◌holds {𝓥} p → X) → (α : (h : ◌holds {𝓥} p) → A (f h)) → ((h : ◌holds {𝓥} p) → B (f h) (α h)) → B (extension₁ {𝓤, 𝓥} {X = X} ϕ p f) (section-map {𝓦, 𝓥 ⊔ 𝓦} {X = A (InjectiveTypes⋅Sigma.extension {𝓤, 𝓥} {X = X} ϕ p f)} {Y = (h : ◌holds {𝓥} p) → A (f h)} (ρ₁ {𝓤, 𝓦, 𝓥} {X = X} A ϕ p f) (ρ_has_section p f) α)) → compatibility-data₁ {𝓤, 𝓥 ⊔ 𝓦, 𝓥} {X = X} (λ x. Sigma {𝓦, 𝓥} (A x) (B x)) ϕ
-Lemma-4-19-i ua₀ ua₁ {X = X} = compatibility-data-with-axioms {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓥, 𝓥 ⊔ 𝓦} ua₀ ua₁) {X = X}
+Lemma-4-19-i ua₀ ua₁ {X = X} ϕ A ρ_has_section B B_is_prop_valued B_is_closed_under_extension = compatibility-data-with-axioms {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓥, 𝓥 ⊔ 𝓦} ua₀ ua₁) {X = X} ϕ A ρ_has_section B B_is_prop_valued B_is_closed_under_extension
 
 -- @generated Lemma-4-19-ii
 abbrev pub Lemma-4-19-ii {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓥}) → (ua₁ : Univalence {𝓥 ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (ϕ : aflabby {𝓤, 𝓥} X) → (A : X → ◌̇ {𝓦}) → (ρ_is_equiv : compatibility-condition {𝓤, 𝓦, 𝓥} {X = X} A ϕ) → (B : (x : X) → A x → ◌̇ {𝓥}) → (B_is_prop_valued : (x : X) → (a : A x) → is-prop {𝓥} (B x a)) → (B_is_closed_under_extension : (p : Ω {𝓥}) → (f : ◌holds {𝓥} p → X) → (α : (h : ◌holds {𝓥} p) → A (f h)) → ((h : ◌holds {𝓥} p) → B (f h) (α h)) → B (extension₁ {𝓤, 𝓥} {X = X} ϕ p f) (inverse {𝓦, 𝓥 ⊔ 𝓦} {X = A (InjectiveTypes⋅Sigma.extension {𝓤, 𝓥} {X = X} ϕ p f)} {Y = (h : ◌holds {𝓥} p) → A (f h)} (ρ₁ {𝓤, 𝓦, 𝓥} {X = X} A ϕ p f) (ρ_is_equiv p f) α)) → compatibility-condition {𝓤, 𝓥 ⊔ 𝓦, 𝓥} {X = X} (λ x. Sigma {𝓦, 𝓥} (A x) (B x)) ϕ
-Lemma-4-19-ii ua₀ ua₁ {X = X} = compatibility-condition-with-axioms {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓥, 𝓥 ⊔ 𝓦} ua₀ ua₁) {X = X}
+Lemma-4-19-ii ua₀ ua₁ {X = X} ϕ A ρ_is_equiv B B_is_prop_valued B_is_closed_under_extension = compatibility-condition-with-axioms {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓥, 𝓥 ⊔ 𝓦} ua₀ ua₁) {X = X} ϕ A ρ_is_equiv B B_is_prop_valued B_is_closed_under_extension
 
 -- @generated Lemma-4-2
 abbrev pub Lemma-4-2 {𝓣 𝓤} : (P : ◌̇ {𝓣}) → (X : P → ◌̇ {𝓤}) → (x : is-prop {𝓣} P) → (x' : Pi {𝓣, 𝓤} P (λ p. ¬¬◌ {𝓤} (X p))) → ¬¬◌ {𝓣 ⊔ 𝓤} (Π {𝓣, 𝓤} {X = P} X)
 Lemma-4-2 = DNS-for-prop-indexed-families {𝓣, 𝓤}
+
+-- @generated compatibility-data-Σ
+abbrev pub compatibility-data-Σ {𝓤 𝓥 𝓤₁ 𝓥₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (S' : ◌̇ {𝓤₁} → ◌̇ {𝓥₁}) → (T'' : (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓤₁}) → ◌≃◌ {𝓤₁, 𝓤₁} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤₁}) → ◌∼◌ {𝓥₁, 𝓥₁} (S' X) (λ x. S' X) (T'' X X (≃-refl {𝓤₁} X)) (id {𝓥₁} {X = S' X})) → ◌̇ {(𝓤₁ + 1) ⊔ 𝓥₁}
+compatibility-data-Σ S T' r S' T'' T_refl = InjectiveTypes⋅MathematicalStructuresMoreGeneral.compatibility-data-Σ {𝓤₁, 𝓥₁} S' T'' T_refl
 
 -- @generated universes-are-flabby-Σ
 abbrev pub universes-are-flabby-Σ {𝓤 𝓥 𝓤₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (ua : Univalence {𝓤₁}) → InjectiveTypes⋅MathematicalStructuresMoreGeneral.aflabby {𝓤₁ + 1, 𝓤₁} (◌̇ {𝓤₁})
@@ -447,21 +451,17 @@ universes-are-flabby-Σ S T' r ua = InjectiveTypes⋅MathematicalStructuresMoreG
 abbrev pub compatibility-data₂ {𝓤 𝓥 𝓤₁ 𝓥₁ 𝓦} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → {X : ◌̇ {𝓤₁}} → (A : X → ◌̇ {𝓥₁}) → (ϕ : InjectiveTypes⋅Sigma.aflabby {𝓤₁, 𝓦} X) → ◌̇ {(𝓤₁ ⊔ 𝓥₁) ⊔ (𝓦 + 1)}
 compatibility-data₂ S T' r {X = X} A ϕ = InjectiveTypes⋅Sigma.compatibility-data {𝓤₁, 𝓥₁, 𝓦} {X = X} A ϕ
 
--- @generated compatibility-data-Σ
-abbrev pub compatibility-data-Σ {𝓤 𝓥 𝓤₁ 𝓥₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (S' : ◌̇ {𝓤₁} → ◌̇ {𝓥₁}) → (T'' : (X : ◌̇ {𝓤₁}) → (Y : ◌̇ {𝓤₁}) → ◌≃◌ {𝓤₁, 𝓤₁} X Y → S' X → S' Y) → (T_refl : (X : ◌̇ {𝓤₁}) → ◌∼◌ {𝓥₁, 𝓥₁} (S' X) (λ x. S' X) (T'' X X (≃-refl {𝓤₁} X)) (id {𝓥₁} {X = S' X})) → ◌̇ {(𝓤₁ + 1) ⊔ 𝓥₁}
-compatibility-data-Σ S T' r S' T'' T_refl = InjectiveTypes⋅MathematicalStructuresMoreGeneral.compatibility-data-Σ {𝓤₁, 𝓥₁} S' T'' T_refl
-
 -- @generated Lemma-4-22
 abbrev pub Lemma-4-22 {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (x : compatibility-data-Σ {𝓤, 𝓥, 𝓤, 𝓥} S T' r S T' r) → compatibility-data₂ {𝓤, 𝓥, 𝓤 + 1, 𝓥, 𝓤} S T' r {X = ◌̇ {𝓤}} S (universes-are-flabby-Σ {𝓤, 𝓥, 𝓤} S T' r ua₀)
-Lemma-4-22 ua₀ ua₁ S T' r = Σ-construction {𝓤, 𝓥} ua₀ ua₁ S T' r
+Lemma-4-22 ua₀ ua₁ S T' r x = Σ-construction {𝓤, 𝓥} ua₀ ua₁ S T' r x
 
 -- @generated Lemma-4-25
 abbrev pub Lemma-4-25 {𝓤 𝓥} : (D : ◌̇ {𝓤}) → (P : D → ◌̇ {𝓥}) → (x : (d : D) → is-prop {𝓥} (P d)) → ◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (has-retraction {𝓤 ⊔ 𝓥, 𝓤} {X = Sigma {𝓤, 𝓥} D P} {Y = D} (-id {𝓤 ⊔ 𝓥} (Sigma {𝓤, 𝓥} D P → D) (λ r. (r).pr₁))) (Sigma {𝓤, 𝓤 ⊔ 𝓥} (D → D) (λ f. ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ((d : D) → P (f d)) ((d : D) → P d → ◌＝◌ {𝓤} {X = D} (f d) d)))
-Lemma-4-25 = canonical-embedding-has-retraction-reformulation {𝓤, 𝓥}
+Lemma-4-25 D P x = canonical-embedding-has-retraction-reformulation {𝓤, 𝓥} D P x
 
 -- @generated Lemma-4-27
 abbrev pub Lemma-4-27 {𝓤 𝓦 𝓣 𝓥} : (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓦, 𝓣} D) → (P : D → ◌̇ {𝓥}) → (x' : (d : D) → is-prop {𝓥} (P d)) → (x'' : retract◌of◌ {𝓤 ⊔ 𝓥, 𝓤} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P) D) → ainjective-type {𝓤 ⊔ 𝓥, 𝓦, 𝓣} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = D} P)
-Lemma-4-27 D D_ainj P P_prop = ainjective-subtype-if-retract {𝓤, 𝓥, 𝓦, 𝓣} D P P_prop D_ainj
+Lemma-4-27 D D_ainj P P_prop x = ainjective-subtype-if-retract {𝓤, 𝓥, 𝓦, 𝓣} D P P_prop D_ainj x
 
 -- @generated closed-under-prop-Π
 abbrev pub closed-under-prop-Π {𝓤 𝓥 𝓤₁ 𝓥₁} : (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (ua : Univalence {𝓤₁}) → (S' : ◌̇ {𝓤₁} → ◌̇ {𝓥₁}) → ◌̇ {(𝓤₁ + 1) ⊔ 𝓥₁}
@@ -469,7 +469,7 @@ closed-under-prop-Π S ua S' = InjectiveTypes⋅MathematicalStructures.closed-un
 
 -- @generated Lemma-4-9
 abbrev pub Lemma-4-9 {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (x : closed-under-prop-Π {𝓤, 𝓥, 𝓤, 𝓥} S ua S) → aflabby {(𝓤 + 1) ⊔ 𝓥, 𝓤} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S)
-Lemma-4-9 ua S = aflabbiness-of-type-of-structured-types {𝓤, 𝓥} ua S
+Lemma-4-9 ua S x = aflabbiness-of-type-of-structured-types {𝓤, 𝓥} ua S x
 
 -- @generated I₁
 abbrev pub I₁ {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (x : is-prop {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} A B)) → ◌×'◌ {𝓤, (𝓤 ⊔ 𝓥) ⊔ 0} (is-prop {𝓤} A) (◌×'◌ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 0} (is-prop {𝓥} B) (A → B → 𝟘 {0}))
@@ -485,15 +485,15 @@ Lemma-5-3 ua = untruncated-De-Morgan-has-at-least-two-witnesses-if-it-has-one {�
 
 -- @generated Lemma-6-2
 abbrev pub Lemma-6-2 {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (ua₂ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (Sigma {𝓤 + 1, 𝓤} (𝟚 → ◌̇ {𝓤}) (λ Y. ◌≃◌ {𝓤, 𝓤} (◌+◌ {𝓤, 𝓤} (Y ₀) (Y MLTT⋅Two.₁)) X)) (X → 𝟚)
-Lemma-6-2 ua₀ ua₁ ua₂ = decomposition-lemma {𝓤} (Univalence-gives-FunExt {0, 𝓤 + 1} ua₀ ua₂) (Univalence-gives-FunExt {𝓤, 𝓤} ua₁ ua₁) ua₁
+Lemma-6-2 ua₀ ua₁ ua₂ X = decomposition-lemma {𝓤} (Univalence-gives-FunExt {0, 𝓤 + 1} ua₀ ua₂) (Univalence-gives-FunExt {𝓤, 𝓤} ua₁ ua₁) ua₁ X
 
 -- @generated decomposition
 abbrev pub decomposition {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-decomposition = Taboos⋅Decomposability.decomposition
+decomposition x = Taboos⋅Decomposability.decomposition {𝓤} x
 
 -- @generated Lemma-6-6
 abbrev pub Lemma-6-6 {𝓤} : (ua : Univalence {𝓤}) → (x : decomposition {𝓤 + 1} (Ω {𝓤})) → typal-WEM {𝓤}
-Lemma-6-6 ua = decomposition-of-Ω-gives-WEM {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) (Univalence-gives-PropExt {𝓤} ua)
+Lemma-6-6 ua x = decomposition-of-Ω-gives-WEM {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) (Univalence-gives-PropExt {𝓤} ua) x
 
 -- @generated has-Ω-paths
 abbrev pub has-Ω-paths {𝓤 𝓥} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤 ⊔ (𝓥 + 1)}
@@ -501,23 +501,23 @@ has-Ω-paths x = Taboos⋅Decomposability.has-Ω-paths {𝓤, 𝓥} x
 
 -- @generated Lemma-6-7
 abbrev pub Lemma-6-7 {𝓤 𝓥} : (ua : Univalence {𝓥}) → (X : ◌̇ {𝓤}) → (x : decomposition {𝓤} X) → (x' : has-Ω-paths {𝓤, 𝓥} X) → typal-WEM {𝓥}
-Lemma-6-7 ua X = decomposition-of-type-with-Ω-paths-gives-WEM {𝓥, 𝓤} (Univalence-gives-FunExt {𝓥, 0} ua ua) (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) (Univalence-gives-PropExt {𝓥} ua) X
+Lemma-6-7 ua X x x' = decomposition-of-type-with-Ω-paths-gives-WEM {𝓥, 𝓤} (Univalence-gives-FunExt {𝓥, 0} ua ua) (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) (Univalence-gives-PropExt {𝓥} ua) X x x'
 
 -- @generated Lemma-6-8
 abbrev pub Lemma-6-8 {𝓤 𝓦} : (ua : Univalence {𝓦}) → (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 0, 𝓦 + 1} D) → has-Ω-paths {𝓤, 𝓦} D
-Lemma-6-8 ua = ainjective-types-have-Ω-paths-naive {𝓦, 𝓤} (Univalence-gives-FunExt {𝓦, 𝓦} ua ua) (Univalence-gives-PropExt {𝓦} ua)
+Lemma-6-8 ua D x = ainjective-types-have-Ω-paths-naive {𝓦, 𝓤} (Univalence-gives-FunExt {𝓦, 𝓦} ua ua) (Univalence-gives-PropExt {𝓦} ua) D x
 
 -- @generated Lemma-6-9
 abbrev pub Lemma-6-9 {𝓤 𝓥 𝓦} : (ua : Univalence {𝓥}) → (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓥, 𝓦} D) → has-Ω-paths {𝓤, 𝓥} D
-Lemma-6-9 ua = ainjective-types-have-Ω-paths {𝓥, 𝓤, 𝓦} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) (Univalence-gives-PropExt {𝓥} ua)
+Lemma-6-9 ua D x = ainjective-types-have-Ω-paths {𝓥, 𝓤, 𝓦} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) (Univalence-gives-PropExt {𝓥} ua) D x
 
 -- @generated has-split-support
 abbrev pub has-split-support {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-has-split-support pt = split-support-and-collapsibility.has-split-support {𝓤} pt
+has-split-support pt x = split-support-and-collapsibility.has-split-support {𝓤} pt x
 
 -- @generated Lemma-7-14
 abbrev pub Lemma-7-14 {𝓤 𝓥 𝓦 𝓣 𝓥' 𝓦'} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓥, 𝓦} D) → (T' : D → ◌̇ {𝓣}) → (x' : ainjective-type {𝓤 ⊔ 𝓣, 𝓣 ⊔ 𝓥', 𝓦'} (Sigma {𝓤, 𝓣} D (λ d. (pt₀).∥◌∥ (T' d)))) → (d : D) → (pt₀).∥◌∥ (has-split-support {𝓣} pt₀ (T' d))
-Lemma-7-14 pt₀ pt₁ = family-has-unspecified-split-support-if-total-space-of-truncation-is-ainjective {𝓤, 𝓥, 𝓦, 𝓣, 𝓥', 𝓦'} pt₀ pt₁
+Lemma-7-14 pt₀ pt₁ D x T' x' d = family-has-unspecified-split-support-if-total-space-of-truncation-is-ainjective {𝓤, 𝓥, 𝓦, 𝓣, 𝓥', 𝓦'} pt₀ pt₁ D x T' x' d
 
 -- @generated WSAC
 abbrev pub WSAC {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥}) → ◌̇ {(𝓤 ⊔ 𝓥) + 1}
@@ -579,25 +579,25 @@ Propositions-Are-Projective pt = InjectiveTypes⋅InhabitedTypesTaboo.Propositio
 abbrev pub Proposition-4-17 {𝓤 𝓥 𝓦 𝓤₁} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (ϕ : aflabby {𝓤, 𝓦} X) → (ua : Univalence {𝓤₁}) → (pt₀ : propositional-truncations-exist₁ {𝓤₁}) → (pt₁ : propositional-truncations-exist₂ {𝓤₁, 𝓤₁} pt₀) → Sigma {𝓤₁ + 2, 𝓤₁ + 1} (◌̇ {𝓤₁ + 1}) (λ X'. Sigma {𝓤₁ + 1, 𝓤₁ + 1} (X' → ◌̇ {𝓤₁}) (λ A'. ◌×'◌ {𝓤₁ + 1, 𝓤₁ + 1} (ainjective-type {𝓤₁ + 1, 𝓤₁, 𝓤₁} (Sigma {𝓤₁ + 1, 𝓤₁} X' A')) (ainjective-type {𝓤₁ + 1, 𝓤₁, 𝓤₁} X' → Propositions-Are-Projective {𝓤₁} pt₀)))
 Proposition-4-17 X A ϕ ua pt₀ pt₁ = example-of-injective-sum-whose-index-type-may-not-be-injective {𝓤₁} pt₀ pt₁ ua
 
--- @generated ⟪◌⟫
-abbrev pub ⟪◌⟫ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (x : DomainTheory⋅Basics⋅Pointed.DCPO⊥ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → ◌̇ {𝓤}
-⟪◌⟫ pt₀ pt₁ = DomainTheory⋅Basics⋅Pointed.⟪◌⟫ {𝓥, 𝓤, 𝓣} pt₀ pt₁
-
 -- @generated DCPO⊥
 abbrev pub DCPO⊥ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → ◌̇ {((𝓥 + 1) ⊔ (𝓤 + 1)) ⊔ (𝓣 + 1)}
 DCPO⊥ pt₀ pt₁ = DomainTheory⋅Basics⋅Pointed.DCPO⊥ {𝓥, 𝓤, 𝓣} pt₀ pt₁
 
+-- @generated ⟪◌⟫
+abbrev pub ⟪◌⟫ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (x : DomainTheory⋅Basics⋅Pointed.DCPO⊥ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → ◌̇ {𝓤}
+⟪◌⟫ pt₀ pt₁ x = DomainTheory⋅Basics⋅Pointed.⟪◌⟫ {𝓥, 𝓤, 𝓣} pt₀ pt₁ x
+
 -- @generated Proposition-4-3
 abbrev pub Proposition-4-3 {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓣} pt₁) → (𝓓 : DCPO⊥ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → ainjective-type {𝓤, 𝓥, 𝓥} (⟪◌⟫ {𝓥, 𝓤, 𝓣} pt₀ pt₁ 𝓓)
-Proposition-4-3 pt₀ pt₁ pt₂ = pointed-dcpos-are-ainjective-types {𝓥, 𝓤, 𝓣} pt₀ pt₁ pt₂
+Proposition-4-3 pt₀ pt₁ pt₂ 𝓓 = pointed-dcpos-are-ainjective-types {𝓥, 𝓤, 𝓣} pt₀ pt₁ pt₂ 𝓓
 
 -- @generated decomposability-decomposable
 abbrev pub decomposability-decomposable {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-decomposability-decomposable pt = decomposability.decomposable {𝓤} pt
+decomposability-decomposable pt x = decomposability.decomposable {𝓤} pt x
 
 -- @generated decomposable
 abbrev pub decomposable {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-decomposable pt = decomposability-decomposable {𝓤} pt
+decomposable pt x = decomposability-decomposable {𝓤} pt x
 
 -- @generated Proposition-6-11
 abbrev pub Proposition-6-11 {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓤, 𝓥} D) → (x' : has-two-distinct-points {𝓤} D) → ◌↔◌ {𝓤, 𝓤} (decomposable {𝓤} pt₀ D) (decomposition {𝓤} D)
@@ -605,7 +605,7 @@ Proposition-6-11 ua₀ ua₁ pt₀ pt₁ D ainj htdp = record { pr₁ = decompos
 
 -- @generated Proposition-6-4
 abbrev pub Proposition-6-4 {𝓤} : (x : typal-WEM {𝓤}) → (X : ◌̇ {𝓤}) → (x' : has-two-distinct-points {𝓤} X) → decomposition {𝓤} X
-Proposition-6-4 = WEM-gives-decomposition-of-two-pointed-types {𝓤}
+Proposition-6-4 x X x' = WEM-gives-decomposition-of-two-pointed-types {𝓤} x X x'
 
 -- @generated Proposition-7-11
 abbrev pub Proposition-7-11 {𝓤 𝓣 𝓦} : (ua : Univalence {𝓣}) → (X : ◌̇ {𝓤}) → (x : ◌×'◌ {𝓤, 𝓤} (is-totally-separated {𝓤} X) (¬◌ {𝓤} (is-subsingleton {𝓤} X))) → (x' : ainjective-type {𝓤, 𝓣, 𝓦} X) → ¬¬◌ {𝓣 + 1} (typal-WEM {𝓣})
@@ -621,15 +621,15 @@ Remark-6-3 ua₀ ua₁ ua₂ X = record { pr₁ = decompositions-agree {𝓤} (U
 
 -- @generated Theorem-3-10
 abbrev pub Theorem-3-10 {𝓣 𝓤} : (ua₀ : Univalence {𝓣}) → (ua₁ : Univalence {𝓣 ⊔ 𝓤}) → (ua₂ : Univalence {(𝓣 + 1) ⊔ 𝓤}) → (ua₃ : Univalence {𝓤}) → (D : ◌̇ {𝓤}) → ◌↔◌ {(𝓣 + 1) ⊔ 𝓤, (𝓣 + 1) ⊔ (𝓤 + 1)} (ainjective-type {𝓤, 𝓣, 𝓣} D) (Sigma {𝓤 + 1, (𝓣 + 1) ⊔ 𝓤} (◌̇ {𝓤}) (λ X. retract◌of◌ {𝓤, (𝓣 + 1) ⊔ 𝓤} D (𝓛 {𝓣, 𝓤} X)))
-Theorem-3-10 ua₀ ua₁ ua₂ ua₃ = ainjectivity-of-Lifting'.ainjectives-in-terms-of-free-𝓛-algebras' {𝓣, 𝓤} (Univalence-gives-FunExt {𝓣, 𝓣} ua₀ ua₀) ua₀ (Univalence-gives-FunExt {𝓣, (𝓣 + 1) ⊔ 𝓤} ua₀ ua₂) (Univalence-gives-FunExt {𝓣, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤} ua₃ ua₂)
+Theorem-3-10 ua₀ ua₁ ua₂ ua₃ D = ainjectivity-of-Lifting'.ainjectives-in-terms-of-free-𝓛-algebras' {𝓣, 𝓤} (Univalence-gives-FunExt {𝓣, 𝓣} ua₀ ua₀) ua₀ (Univalence-gives-FunExt {𝓣, (𝓣 + 1) ⊔ 𝓤} ua₀ ua₂) (Univalence-gives-FunExt {𝓣, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤} ua₃ ua₂) D
 
 -- @generated 𝓛-alg
 abbrev pub 𝓛-alg {𝓣 𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {(𝓣 + 1) ⊔ 𝓤}
-𝓛-alg = ainjectivity-of-Lifting.𝓛-alg {𝓣, _}
+𝓛-alg x = ainjectivity-of-Lifting.𝓛-alg {𝓣, 𝓤} x
 
 -- @generated Theorem-3-11
 abbrev pub Theorem-3-11 {𝓣 𝓤} : (ua₀ : Univalence {𝓣}) → (ua₁ : Univalence {𝓣 ⊔ 𝓤}) → (ua₂ : Univalence {(𝓣 + 1) ⊔ 𝓤}) → (ua₃ : Univalence {𝓤}) → (D : ◌̇ {𝓤}) → ◌↔◌ {(𝓣 + 1) ⊔ 𝓤, (𝓣 + 2) ⊔ (𝓤 + 1)} (ainjective-type {𝓤, 𝓣, 𝓣} D) (Sigma {(𝓣 + 2) ⊔ (𝓤 + 1), (𝓣 + 1) ⊔ 𝓤} (◌̇ {(𝓣 + 1) ⊔ 𝓤}) (λ A. ◌×'◌ {(𝓣 + 1) ⊔ 𝓤, (𝓣 + 1) ⊔ 𝓤} (𝓛-alg {𝓣, (𝓣 + 1) ⊔ 𝓤} A) (retract◌of◌ {𝓤, (𝓣 + 1) ⊔ 𝓤} D A)))
-Theorem-3-11 ua₀ ua₁ ua₂ ua₃ = ainjectivity-of-Lifting'.ainjectives-in-terms-of-𝓛-algebras {𝓣, 𝓤} (Univalence-gives-FunExt {𝓣, 𝓣} ua₀ ua₀) ua₀ (Univalence-gives-FunExt {𝓣, (𝓣 + 1) ⊔ 𝓤} ua₀ ua₂) (Univalence-gives-FunExt {𝓣, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤} ua₃ ua₂)
+Theorem-3-11 ua₀ ua₁ ua₂ ua₃ D = ainjectivity-of-Lifting'.ainjectives-in-terms-of-𝓛-algebras {𝓣, 𝓤} (Univalence-gives-FunExt {𝓣, 𝓣} ua₀ ua₀) ua₀ (Univalence-gives-FunExt {𝓣, (𝓣 + 1) ⊔ 𝓤} ua₀ ua₂) (Univalence-gives-FunExt {𝓣, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, (𝓣 + 1) ⊔ 𝓤} ua₃ ua₂) D
 
 -- @generated compatibility-data
 abbrev pub compatibility-data {𝓤 𝓥 𝓦 𝓤₁ 𝓥₁ 𝓦₁} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (ϕ : aflabby {𝓤, 𝓦} X) → (X' : ◌̇ {𝓤₁}) → (A' : X' → ◌̇ {𝓥₁}) → (ϕ' : InjectiveTypes⋅Sigma.aflabby {𝓤₁, 𝓦₁} X') → ◌̇ {(𝓤₁ ⊔ 𝓥₁) ⊔ (𝓦₁ + 1)}
@@ -637,7 +637,7 @@ compatibility-data X A ϕ X' A' ϕ' = InjectiveTypes⋅Sigma.compatibility-data 
 
 -- @generated Theorem-4-15
 abbrev pub Theorem-4-15 {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (ϕ : aflabby {𝓤, 𝓦} X) → (x : compatibility-data {𝓤, 𝓥, 𝓦, 𝓤, 𝓥, 𝓦} X A ϕ X A ϕ) → aflabby {𝓤 ⊔ 𝓥, 𝓦} (Sigma {𝓤, 𝓥} X A)
-Theorem-4-15 X A ϕ = Σ-is-aflabby {𝓤, 𝓥, 𝓦} {X = X} A ϕ
+Theorem-4-15 X A ϕ x = Σ-is-aflabby {𝓤, 𝓥, 𝓦} {X = X} A ϕ x
 
 -- @generated Theorem-4-23
 abbrev pub Theorem-4-23 {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (S : ◌̇ {𝓤} → ◌̇ {𝓥}) → (T' : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} X Y → S X → S Y) → (r : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓥, 𝓥} (S X) (λ x. S X) (T' X X (≃-refl {𝓤} X)) (id {𝓥} {X = S X})) → (x : compatibility-data-Σ {𝓤, 𝓥, 𝓤, 𝓥} S T' r S T' r) → aflabby {(𝓤 + 1) ⊔ 𝓥, 𝓤} (Sigma {𝓤 + 1, 𝓥} (◌̇ {𝓤}) S)
@@ -657,7 +657,7 @@ Theorem-4-7 ua₀ ua₁ pt₀ pt₁ sqe₀ sqe₁ sqe₂ sqe₃ sqe₄ sqe₅ X 
 
 -- @generated [3]⇒[1]
 abbrev pub [3]⇒[1] {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : De-Morgan {𝓤} pt₀) → WEM {𝓤}
-[3]⇒[1] ua pt₀ pt₁ = De-Morgan-gives-WEM {𝓤} pt₀ pt₁ (Univalence-gives-FunExt {𝓤, 0} ua ua)
+[3]⇒[1] ua pt₀ pt₁ x = De-Morgan-gives-WEM {𝓤} pt₀ pt₁ (Univalence-gives-FunExt {𝓤, 0} ua ua) x
 
 -- @generated [1]⇒[2]
 abbrev pub [1]⇒[2] {𝓤} : (ua : Univalence {𝓤}) → (x : WEM {𝓤}) → typal-WEM {𝓤}
@@ -673,7 +673,7 @@ Theorem-5-2-ii ua₀ ua₁ pt = record { pr₁ = WEM-is-prop {𝓤} (Univalence-
 
 -- @generated Theorem-6-10
 abbrev pub Theorem-6-10 {𝓤 𝓥 𝓦} : (ua : Univalence {𝓥}) → (D : ◌̇ {𝓤}) → (x : ainjective-type {𝓤, 𝓥, 𝓦} D) → (x' : decomposition {𝓤} D) → typal-WEM {𝓥}
-Theorem-6-10 ua = decomposition-of-ainjective-type-gives-WEM {𝓥, 𝓤, 𝓦} (Univalence-gives-FunExt {𝓥, 0} ua ua) (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) (Univalence-gives-PropExt {𝓥} ua)
+Theorem-6-10 ua D x x' = decomposition-of-ainjective-type-gives-WEM {𝓥, 𝓤, 𝓦} (Univalence-gives-FunExt {𝓥, 0} ua ua) (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) (Univalence-gives-PropExt {𝓥} ua) D x x'
 
 -- @generated Tight-Apartness
 abbrev pub Tight-Apartness {𝓤 𝓥} : (x : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓥}) → ◌̇ {(𝓥 + 1) ⊔ 𝓤}
@@ -685,31 +685,31 @@ Theorem-7-10 pt₀ pt₁ pt₂ ua pt₃ X r ainj = non-trivial-ainjective-type-w
 
 -- @generated Theorem-7-12
 abbrev pub Theorem-7-12 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Shulman's-Splitting-Construction {𝓤, 𝓤 + 1}) → (D : ◌̇ {𝓤}) → (x' : ainjective-type {𝓤, 𝓤 ⊔ 𝓥, 𝓦} D) → (x'' : has-two-distinct-points {𝓤} D) → is-small {𝓤} (Ω¬¬ {𝓤})
-Theorem-7-12 ua₀ ua₁ x = small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing {𝓤, 𝓥, 𝓦} ua₀ ua₁ x
-
--- @generated Inhabited
-abbrev pub Inhabited {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
-Inhabited pt = InjectiveTypes⋅InhabitedTypesTaboo.Inhabited {𝓤} pt
+Theorem-7-12 ua₀ ua₁ x D x' x'' = small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing {𝓤, 𝓥, 𝓦} ua₀ ua₁ x D x' x''
 
 -- @generated Unspecified-Split-Support
 abbrev pub Unspecified-Split-Support {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
 Unspecified-Split-Support pt = InjectiveTypes⋅InhabitedTypesTaboo.Unspecified-Split-Support {𝓤} pt
 
+-- @generated Inhabited
+abbrev pub Inhabited {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → ◌̇ {𝓤 + 1}
+Inhabited pt = InjectiveTypes⋅InhabitedTypesTaboo.Inhabited {𝓤} pt
+
 -- @generated [4]⇒[2]
 abbrev pub [4]⇒[2] {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (x : Unspecified-Split-Support {𝓤} pt) → retract◌of◌ {𝓤 + 1, 𝓤 + 1} (Inhabited {𝓤} pt) (◌̇ {𝓤})
-[4]⇒[2] ua pt = unspecified-split-support-gives-retract {𝓤} pt ua
+[4]⇒[2] ua pt x = unspecified-split-support-gives-retract {𝓤} pt ua x
 
 -- @generated [2]⇒[1]₁
 abbrev pub [2]⇒[1]₁ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (x : retract◌of◌ {𝓤 + 1, 𝓤 + 1} (Inhabited {𝓤} pt) (◌̇ {𝓤})) → ainjective-type {𝓤 + 1, 𝓤, 𝓤} (Inhabited {𝓤} pt)
-[2]⇒[1]₁ ua pt = retract-gives-injectivity {𝓤} pt ua
+[2]⇒[1]₁ ua pt x = retract-gives-injectivity {𝓤} pt ua x
 
 -- @generated [1]⇒[3]
 abbrev pub [1]⇒[3] {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (x : ainjective-type {𝓤 + 1, 𝓤, 𝓤} (Inhabited {𝓤} pt₀)) → Propositions-Are-Projective {𝓤} pt₀
-[1]⇒[3] pt₀ pt₁ = injectivity-gives-projective-propositions {𝓤} pt₀ pt₁
+[1]⇒[3] pt₀ pt₁ x = injectivity-gives-projective-propositions {𝓤} pt₀ pt₁ x
 
 -- @generated [3]⇒[4]
 abbrev pub [3]⇒[4] {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : Propositions-Are-Projective {𝓤} pt) → Unspecified-Split-Support {𝓤} pt
-[3]⇒[4] pt = projective-propositions-gives-unspecified-split-support {𝓤} pt
+[3]⇒[4] pt x = projective-propositions-gives-unspecified-split-support {𝓤} pt x
 
 -- @generated Theorem-7-13
 abbrev pub Theorem-7-13 {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → ◌×'◌ {𝓤 + 1, 𝓤 + 1} (◌↔◌ {𝓤 + 1, 𝓤 + 1} (ainjective-type {𝓤 + 1, 𝓤, 𝓤} (Inhabited {𝓤} pt₀)) (retract◌of◌ {𝓤 + 1, 𝓤 + 1} (Inhabited {𝓤} pt₀) (◌̇ {𝓤}))) (◌×'◌ {𝓤 + 1, 𝓤 + 1} (◌↔◌ {𝓤 + 1, 𝓤 + 1} (retract◌of◌ {𝓤 + 1, 𝓤 + 1} (Inhabited {𝓤} pt₀) (◌̇ {𝓤})) (Propositions-Are-Projective {𝓤} pt₀)) (◌↔◌ {𝓤 + 1, 𝓤 + 1} (Propositions-Are-Projective {𝓤} pt₀) (Unspecified-Split-Support {𝓤} pt₀)))
@@ -721,7 +721,7 @@ abbrev pub ℝP∞ : (pt : propositional-truncations-exist₁ {0}) → ◌̇ {1}
 
 -- @generated Theorem-7-16
 abbrev pub Theorem-7-16 {𝓥 𝓦} : (ua : Univalence {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ainjective-type {1, 𝓥, 𝓦} (ℝP∞ pt₀)) → WSAC' {0} pt₀
-Theorem-7-16 ua pt₀ pt₁ = ℝP∞-ainjective-implies-WSAC {𝓥, 𝓦} ua pt₀ pt₁
+Theorem-7-16 ua pt₀ pt₁ x = ℝP∞-ainjective-implies-WSAC {𝓥, 𝓦} ua pt₀ pt₁ x
 
 -- @generated Theorem-7-7-1
 abbrev pub Theorem-7-7-1 {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (x : typal-WEM {𝓤}) → (X : ◌̇ {𝓤}) → (x' : has-two-distinct-points {𝓤} X) → Nontrivial-Apartness {𝓤, 𝓤} X pt

@@ -84,5 +84,5 @@ abbrev pub γ {𝓤} : (ua : is-univalent {𝓤}) → (X : ◌̇ {𝓤}) → (Y 
 
 -- @generated transport-ordinal-structure
 abbrev pub transport-ordinal-structure {𝓤} : (x : is-univalent {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (x' : ◌≃◌ {𝓤, 𝓤} X Y) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (OrdinalStructure {𝓤} X) (OrdinalStructure {𝓤} Y)
-transport-ordinal-structure ua X Y = γ {𝓤} ua X Y
+transport-ordinal-structure ua X Y x = γ {𝓤} ua X Y x
 

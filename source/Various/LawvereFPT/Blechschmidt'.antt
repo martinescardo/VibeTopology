@@ -33,7 +33,7 @@ abbrev pub ρ {𝓤 𝓥} : (fe' : funext {(𝓤 + 1) ⊔ 𝓥, 𝓤 + 1}) → (
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated b
 abbrev pub b {𝓥 𝓤 𝓦} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (fe : funext {𝓥, (𝓤 ⊔ 𝓦) + 1}) → (fe' : funext {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦}) → (pe : propext {𝓤 ⊔ 𝓦}) → {A : ◌̇ {𝓤}} → (X : A → ◌̇ {𝓥}) → (a₀ : A) → (ishi : is-h-isolated {𝓤} {X = A} a₀) → (φ' : X a₀ → Ω {𝓤 ⊔ 𝓦}) → (x₀ : X a₀) → (x : ◌holds {𝓤 ⊔ 𝓦} (φ' x₀)) → Exists {𝓤, 𝓤 ⊔ 𝓦} pt (◌＝◌ {𝓤} {X = A} a₀ a₀) (λ p. ◌holds {𝓤 ⊔ 𝓦} (φ' (transport {𝓤, 𝓥} {X = A} X {x = a₀} {y = a₀} p x₀)))
@@ -53,7 +53,7 @@ f fe fe' pe {A = A} X a₀ ishi φ' x₀ r' = transport {(𝓤 + 1) ⊔ (𝓦 + 
 
 -- @generated a
 abbrev pub a {𝓥 𝓤 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} pt₀) → (fe : funext {𝓥, (𝓤 ⊔ 𝓦) + 1}) → (fe' : funext {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦}) → (pe : propext {𝓤 ⊔ 𝓦}) → {A : ◌̇ {𝓤}} → (X : A → ◌̇ {𝓥}) → (a₀ : A) → (ishi : is-h-isolated {𝓤} {X = A} a₀) → (φ' : X a₀ → Ω {𝓤 ⊔ 𝓦}) → (x₀ : X a₀) → (x : Exists {𝓤, 𝓤 ⊔ 𝓦} pt₀ (◌＝◌ {𝓤} {X = A} a₀ a₀) (λ p. ◌holds {𝓤 ⊔ 𝓦} (φ' (transport {𝓤, 𝓥} {X = A} X {x = a₀} {y = a₀} p x₀)))) → ◌holds {𝓤 ⊔ 𝓦} (φ' x₀)
-a pt₀ pt₁ fe fe' pe {A = A} X a₀ ishi φ' x₀ = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓦} {X = ◌＝◌ {𝓤} {X = A} a₀ a₀} (λ p. ◌holds {𝓤 ⊔ 𝓦} (φ' (transport {𝓤, 𝓥} {X = A} X {x = a₀} {y = a₀} p x₀)))) (◌holds {𝓤 ⊔ 𝓦} (φ' x₀)) (holds-is-prop {𝓤 ⊔ 𝓦} (φ' x₀)) (f {𝓥, 𝓤, 𝓦} fe fe' pe {A = A} X a₀ ishi φ' x₀)
+a pt₀ pt₁ fe fe' pe {A = A} X a₀ ishi φ' x₀ x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓦} {X = ◌＝◌ {𝓤} {X = A} a₀ a₀} (λ p. ◌holds {𝓤 ⊔ 𝓦} (φ' (transport {𝓤, 𝓥} {X = A} X {x = a₀} {y = a₀} p x₀)))) (◌holds {𝓤 ⊔ 𝓦} (φ' x₀)) (holds-is-prop {𝓤 ⊔ 𝓦} (φ' x₀)) (f {𝓥, 𝓤, 𝓦} fe fe' pe {A = A} X a₀ ishi φ' x₀) x
 
 -- @generated γ
 abbrev pub γ {𝓥 𝓤 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} pt₀) → (fe : funext {𝓥, (𝓤 ⊔ 𝓦) + 1}) → (fe' : funext {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦}) → (pe : propext {𝓤 ⊔ 𝓦}) → {A : ◌̇ {𝓤}} → (X : A → ◌̇ {𝓥}) → (a₀ : A) → (ishi : is-h-isolated {𝓤} {X = A} a₀) → (φ' : X a₀ → Ω {𝓤 ⊔ 𝓦}) → (x₀ : X a₀) → ◌＝◌ {((𝓤 + 1) ⊔ (𝓦 + 1)) ⊔ (𝓤 ⊔ 𝓦)} {X = MLTT⋅Sigma-Type.Σ {(𝓤 + 1) ⊔ (𝓦 + 1), 𝓤 ⊔ 𝓦} {X = Type (𝓤 ⊔ (𝓤 ⊔ 𝓦))} (is-prop {𝓤 ⊔ 𝓦})} record { pr₁ = Exists {𝓤, 𝓤 ⊔ 𝓦} pt₀ (◌＝◌ {𝓤} {X = A} a₀ a₀) (λ p. ◌holds {𝓤 ⊔ 𝓦} (φ' (transport {𝓤, 𝓥} {X = A} X {x = a₀} {y = a₀} p x₀))) ; pr₂ = (pt₀).∥∥-is-prop (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓦} {X = ◌＝◌ {𝓤} {X = A} a₀ a₀} (λ p. ◌holds {𝓤 ⊔ 𝓦} (φ' (transport {𝓤, 𝓥} {X = A} X {x = a₀} {y = a₀} p x₀)))) } (φ' x₀)
@@ -101,7 +101,7 @@ universe-set-regular pt₀ pt₁ fe' fe fe₀ pe A A_is_set X = γ₂ {𝓤, �
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated B₁
 abbrev pub B₁ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₁ {(𝓤 + 2) ⊔ (𝓥 + 1)}) → (fe' : funext {(𝓤 + 1) ⊔ 𝓥, 𝓤 + 1}) → (fe : funext {𝓤, 𝓤}) → (fe₀ : funext {𝓤, 0}) → (pe : propext {𝓤}) → (A : ◌̇ {𝓤}) → (A_is_set : is-set {𝓤} A) → (X : A → ◌̇ {(𝓤 + 1) ⊔ 𝓥}) → (s' : is-surjection {𝓤, (𝓤 + 2) ⊔ (𝓥 + 1)} pt₂ {X = A} {Y = ◌̇ {(𝓤 + 1) ⊔ 𝓥}} X) → ◌̇ {(𝓤 + 1) ⊔ 𝓥}

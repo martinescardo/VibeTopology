@@ -1,3 +1,11 @@
+pub mod Curry
 pub mod Dcpo
+pub mod Exponential
+pub mod FunctionComposition
+pub mod LeastFixedPoint
 pub mod Miscelanea
 pub mod Pointed
+pub mod Products
+pub mod ProductsContinuity
+pub mod SupComplete
+pub mod WayBelow

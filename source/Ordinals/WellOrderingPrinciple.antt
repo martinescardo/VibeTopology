@@ -51,7 +51,7 @@ from VibeTopology.UF.Univalence use Univalence, Univalence-gives-Prop-Ext
 
 -- @generated is-inhabited
 abbrev pub is-inhabited {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (x : UF⋅Powerset-MultiUniverse.𝓟 {𝓥, 𝓤} X) → ◌̇ {𝓤 ⊔ 𝓥}
-is-inhabited pt = inhabited-subsets.is-inhabited {𝓤, 𝓥} pt
+is-inhabited pt X x = inhabited-subsets.is-inhabited {𝓤, 𝓥} pt X x
 
 -- @generated ϕ
 abbrev pub ϕ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → X) → X
@@ -59,7 +59,7 @@ abbrev pub ϕ {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncati
 
 -- @generated f
 abbrev pub f {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (x : Ordinal {𝓤}) → X
-f ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour = transfinite-recursion-on-OO {𝓤, 𝓤} ua₀ ua₁ X (ϕ {𝓤} ua₀ pt {X = X} X_is_set ε' ε_behaviour)
+f ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour x = transfinite-recursion-on-OO {𝓤, 𝓤} ua₀ ua₁ X (ϕ {𝓤} ua₀ pt {X = X} X_is_set ε' ε_behaviour) x
 
 -- @generated A
 abbrev pub A {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (x : Ordinal {𝓤}) → 𝓟 {𝓤} X
@@ -67,7 +67,7 @@ A ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α = λ x. Universal.∀[꞉]
 
 -- @generated f-behaviour
 abbrev pub f-behaviour {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (ε' (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α))
-f-behaviour ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour = transfinite-recursion-on-OO-behaviour {𝓤, 𝓤} ua₁ ua₀ ua₁ X (ϕ {𝓤} ua₀ pt {X = X} X_is_set ε' ε_behaviour)
+f-behaviour ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α = transfinite-recursion-on-OO-behaviour {𝓤, 𝓤} ua₁ ua₀ ua₁ X (ϕ {𝓤} ua₀ pt {X = X} X_is_set ε' ε_behaviour) α
 
 -- @generated I
 abbrev pub I {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (i : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (p : ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a))) → ◌＝◌ {𝓤} {X = X} (ε' (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a))
@@ -75,7 +75,7 @@ I ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a p = let r = f {𝓤} u
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated II
 abbrev pub II {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (i : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (p : ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a))) → ◌∈◌ {𝓤, 𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (◌↓◌ {𝓤} α a)) (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)
@@ -85,23 +85,27 @@ II ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a p = transport {𝓤, 
 abbrev pub III {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (i : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (p : ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a))) → 𝟘 {0}
 III ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a p = II {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a p a (refl {x = f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α a)})
 
--- @generated f-lemma-reordered
-abbrev pub f-lemma-reordered {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (x : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (pr₁ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (β : Ordinal {𝓤}) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} β (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α pr₁)) → (x' : ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)) → 𝟘 {0}
-f-lemma-reordered ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a _ refl p = III {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a p
+-- @generated f-lemma-split-reordered
+abbrev pub f-lemma-split-reordered {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (x : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (pr₁ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (β : Ordinal {𝓤}) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} β (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α pr₁)) → (x' : ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)) → 𝟘 {0}
+f-lemma-split-reordered ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a _ refl p = III {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i a p
 
--- @generated f-lemma
-abbrev pub f-lemma {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (x : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (β : Ordinal {𝓤}) → (pr₁ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} β (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α pr₁)) → (x' : ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)) → 𝟘 {0}
-f-lemma ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α x10 β pr₁ pr₂ x14 = f-lemma-reordered {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α x10 pr₁ β pr₂ x14
+-- @generated f-lemma-split
+abbrev pub f-lemma-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (x : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (β : Ordinal {𝓤}) → (pr₁ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} β (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α pr₁)) → (x' : ◌＝◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)) → 𝟘 {0}
+f-lemma-split ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α x10 β pr₁ pr₂ x14 = f-lemma-split-reordered {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α x10 pr₁ β pr₂ x14
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
+
+-- @generated f-lemma
+abbrev pub f-lemma {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (x : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (β : Ordinal {𝓤}) → (x' : ◌⊲◌ {𝓤} β α) → ◌≠◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)
+f-lemma ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α x10 β x12 x13 = f-lemma-split {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α x10 β (x12).pr₁ (x12).pr₂ x13
 
 -- @generated I₁
 abbrev pub I₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (i : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (j : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)) → (ν : ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α β) → (x : ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌⊲◌ {𝓤} α β) (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α β) (◌⊲◌ {𝓤} β α))) → ◌≠◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)
-I₁ ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α β i j ν (inl l) = ≠-sym {𝓤} X (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f-lemma {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β j α (l).pr₁ (l).pr₂)
+I₁ ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α β i j ν (inl l) = ≠-sym {𝓤} X (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f-lemma {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β j α l)
 I₁ ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α β i j ν (inr (inl p)) = 𝟘-elim {𝓤, 0} {A = ◌≠◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)} (ν p)
-I₁ ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α β i j ν (inr (inr m)) = f-lemma {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i β (m).pr₁ (m).pr₂
+I₁ ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α β i j ν (inr (inr m)) = f-lemma {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α i β m
 
 -- @generated f-is-conditionally-1-1
 abbrev pub f-is-conditionally-1-1 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → (em' : Excluded-Middle {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α)) → (x' : is-inhabited {𝓤, 𝓤} pt X (A {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)) → (x'' : ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α β) → ◌≠◌ {𝓤} {X = X} (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour α) (f {𝓤} ua₀ ua₁ pt {X = X} X_is_set ε' ε_behaviour β)
@@ -125,7 +129,7 @@ X' ua₀ ua₁ pt₀ pt₁ {X = X} X_is_set ε' ε_behaviour ϕ' = image {𝓤 +
 
 -- @generated f'
 abbrev pub f' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt₀ X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (ϕ' : (α : Ordinal {𝓤}) → is-inhabited {𝓤, 𝓤} pt₀ X (A {𝓤} ua₀ ua₁ pt₀ {X = X} X_is_set ε' ε_behaviour α)) → (x : Ordinal {𝓤}) → X' {𝓤} ua₀ ua₁ pt₀ pt₁ {X = X} X_is_set ε' ε_behaviour ϕ'
-f' ua₀ ua₁ pt₀ pt₁ {X = X} X_is_set ε' ε_behaviour ϕ' = corestriction {𝓤 + 1, 𝓤} pt₁ {X = Ordinal {𝓤}} {Y = X} (f {𝓤} ua₀ ua₁ pt₀ {X = X} X_is_set ε' ε_behaviour)
+f' ua₀ ua₁ pt₀ pt₁ {X = X} X_is_set ε' ε_behaviour ϕ' x = corestriction {𝓤 + 1, 𝓤} pt₁ {X = Ordinal {𝓤}} {Y = X} (f {𝓤} ua₀ ua₁ pt₀ {X = X} X_is_set ε' ε_behaviour) x
 
 -- @generated f'-is-equiv
 abbrev pub f'-is-equiv {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (em' : Excluded-Middle {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt₀ X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → (ϕ' : (α : Ordinal {𝓤}) → is-inhabited {𝓤, 𝓤} pt₀ X (A {𝓤} ua₀ ua₁ pt₀ {X = X} X_is_set ε' ε_behaviour α)) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = Ordinal {𝓤}} {Y = X' {𝓤} ua₀ ua₁ pt₀ pt₁ {X = X} X_is_set ε' ε_behaviour ϕ'} (f' {𝓤} ua₀ ua₁ pt₀ pt₁ {X = X} X_is_set ε' ε_behaviour ϕ')
@@ -177,7 +181,7 @@ I₂ ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ em' {X = X} X_is_set ε' ε_behaviour �
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated II₁
 abbrev pub II₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (em' : Excluded-Middle {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt₀ X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → Exists {𝓤 + 1, 𝓤} pt₁ (Ordinal {𝓤}) (λ α. ¬◌ {𝓤} (is-inhabited {𝓤, 𝓤} pt₀ X (A {𝓤} ua₀ ua₁ pt₀ {X = X} X_is_set ε' ε_behaviour α)))
@@ -193,7 +197,7 @@ A-is-somewhere-empty ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ em' {X = X} X_is_set ε
 
 -- @generated ◌≼◌
 abbrev pub ◌≼◌ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌≼◌ ua₀ ua₁ = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁
+◌≼◌ ua₀ ua₁ x x' = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁ x x'
 
 -- @generated A-is-eventually-empty
 abbrev pub A-is-eventually-empty {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 0} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (em₀ : Excluded-Middle {𝓤}) → (em₁' : Excluded-Middle {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt₀ X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ α₀'. ◌×'◌ {𝓤, 𝓤 + 1} (is-empty-subset {𝓤, 𝓤} X (A {𝓤} ua₀ ua₁ pt₀ {X = X} X_is_set ε' ε_behaviour α₀')) ((α : Ordinal {𝓤}) → is-empty-subset {𝓤, 𝓤} X (A {𝓤} ua₀ ua₁ pt₀ {X = X} X_is_set ε' ε_behaviour α) → ◌≼◌ {𝓤} ua₀ ua₁ α₀' α))
@@ -213,7 +217,7 @@ f₀ ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ em₀ em₁' {X = X} X_is_set ε'
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated f₀-is-surjection
 abbrev pub f₀-is-surjection {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 + 2}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 0} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (em₀ : Excluded-Middle {𝓤}) → (em₁' : Excluded-Middle {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (ε' : 𝓟 {𝓤} X → X) → (ε_behaviour : (A' : 𝓟 {𝓤} X) → is-inhabited {𝓤, 𝓤} pt₀ X A' → ◌∈◌ {𝓤, 𝓤} {X = X} (ε' A') A') → is-surjection {𝓤, 𝓤} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ em₀ em₁' {X = X} X_is_set ε' ε_behaviour)} {Y = X} (f₀ {𝓤} ua₀ ua₁ ua₂ pt₀ pt₁ pt₂ pt₃ em₀ em₁' {X = X} X_is_set ε' ε_behaviour)
@@ -309,11 +313,11 @@ em₁ ua₀ ua₁ pt₀ pt₁ pt₂ w = InductiveWellOrder.inductive-well-order-
 
 -- @generated ◌∈⁺◌
 abbrev pub ◌∈⁺◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : inhabited-subsets.𝓟⁺ {𝓤} pt X) → ◌̇ {𝓤}
-◌∈⁺◌ pt = inhabited-subsets.◌∈⁺◌ {𝓤} pt
+◌∈⁺◌ pt {X = X} x x' = inhabited-subsets.◌∈⁺◌ {𝓤} pt {X = X} x x'
 
 -- @generated 𝓟⁺
 abbrev pub 𝓟⁺ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤 + 1}
-𝓟⁺ pt = inhabited-subsets.𝓟⁺ {𝓤} pt
+𝓟⁺ pt x = inhabited-subsets.𝓟⁺ {𝓤} pt x
 
 -- @generated μ
 abbrev pub μ {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (em' : Excluded-Middle {𝓤}) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (-<- : X → X → ◌̇ {𝓤}) → (w : is-well-order {𝓤, 𝓤} {X = X} -<-) → (𝓐 : 𝓟⁺ {𝓤} pt₀ X) → Sigma {𝓤, 𝓤} X (λ x₀. ◌×'◌ {𝓤, 𝓤} (◌∈⁺◌ {𝓤} pt₀ {X = X} x₀ 𝓐) ((y : X) → ◌holds {𝓤} ((𝓐).pr₁ y) → Ordinals⋅Notions.◌≼◌ {𝓤, 𝓤} {X = X} -<- x₀ y))

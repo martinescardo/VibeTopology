@@ -17,7 +17,7 @@ mod Defs
 
 -- @generated underlying-order
 abbrev pub underlying-order {𝓤 𝓤₁ 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (𝓓 : DomainTheory⋅Basics⋅Dcpo.DCPO {𝓤, 𝓤₁, 𝓣} pt₀ pt₁) → (x : DomainTheory⋅Basics⋅Dcpo.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓) → (x' : DomainTheory⋅Basics⋅Dcpo.⟨◌⟩ {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓) → ◌̇ {𝓣}
-underlying-order pt₀ pt₁ = DomainTheory⋅Basics⋅Dcpo.underlying-order {𝓤, 𝓤₁, 𝓣} pt₀ pt₁
+underlying-order pt₀ pt₁ 𝓓 x x' = DomainTheory⋅Basics⋅Dcpo.underlying-order {𝓤, 𝓤₁, 𝓣} pt₀ pt₁ 𝓓 x x'
 
 -- @generated Theorem
 abbrev pub Theorem {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe : Fun-Ext {𝓤, 𝓤}) → (𝓓 : DCPO {𝓤, 𝓤, 𝓤} pt pt) → (x : has-bottom {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (f : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓 → ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → (x' : is-monotone {𝓤, 𝓤, 𝓤, 𝓤, 𝓤} pt pt pt 𝓓 𝓓 f) → Sigma {𝓤, 𝓤} (⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) (λ x''. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = (𝓓).pr₁} (f x'') x'') ((y : ⟨◌⟩ {𝓤, 𝓤, 𝓤} pt pt 𝓓) → ◌＝◌ {𝓤} {X = (𝓓).pr₁} (f y) y → underlying-order {𝓤, 𝓤, 𝓤} pt pt 𝓓 x'' y))

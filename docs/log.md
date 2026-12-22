@@ -3,11 +3,11 @@
 A dated account of the translation of TypeTopology into AnTT: what was
 done, the figures after each step, and the decisions taken, as it was
 kept during the work. The list of changes to the translator is in
-`translator/CHANGES.md`, the hand repairs and the changes to
-TypeTopology's source are described in the README, and
-`how-it-was-done.md` tells the story as a whole. Paths such as
-`~/claude/...` and `~/.cache/...` are those of the machines the work was
-done on.
+[`translator/CHANGES.md`](../translator/CHANGES.md), the hand repairs
+and the changes to TypeTopology's source are described in the
+[README](../README.md), and [`how-it-was-done.md`](how-it-was-done.md)
+tells the story as a whole. Paths such as `~/claude/...` and
+`~/.cache/...` are those of the machines the work was done on.
 
 The figures count the declarations of the translation of a set of
 roots together with everything they use. A declaration is admitted when
@@ -1011,6 +1011,19 @@ State at the pause:
 - DomainTheory and Locales: 138 modules, all type-check with Agda; 29
   dumped before the stop, the other 109 being dumped, two at a time.
 
+- 2026-12-22, morning: committed and pushed as 6053ad8, with Martin's
+  approval, the InjectiveTypes version: 30,320 declarations in 867
+  modules. The work of the next stage (seven override folders, 138 roots,
+  seven entries of CHANGES.md) stays in the working copy, out of the
+  commit.
+
+- 2026-12-22, morning: at Martin's request, the README of VibeTopology
+  now indexes and links the whole project: every folder and file it
+  names, each of the eight other markdown files, and each row of its
+  table, which leads to the translated folder. The documents link the
+  first mention of each project file or folder they name. 95 links, all
+  resolving. Not yet committed.
+
 ## 2026-12-21, night: source/DomainTheory and source/Locales (test runs)
 
 - 138 modules, type-checked with Agda; dumps in ~/.cache/VibeTopology-dlall.
@@ -1074,3 +1087,30 @@ State at the pause:
   hypotheses written in).
   Runs: dl10 14,540, dl12 14,565, dl14 14,617, dl16 14,660, dl17 14,892,
   dl19 14,973, dl21 14,979, then with the overrides 14,992.
+
+## 2026-12-22, late morning: source/DomainTheory and source/Locales installed
+
+- The regeneration with dl21 (JOBS=3) ran from 09:20 to 10:51, exit 0,
+  and was installed at 10:55: 42,138 declarations in 1,259 modules, all
+  admitted, checked together in 2.9 seconds. DomainTheory 4,991 in 135
+  modules, Locales 6,697 in 248. Left out: 71, the 70 of before and the
+  record propositional-truncations-exist of UF.PropTrunc (a hole, by
+  design: its two records over levels stand for it). Ordinals and Groups
+  count one declaration more each (f-lemma and empty-gives-equal-𝟘ⱽ now
+  take a pair through a -split helper); 356 files of earlier libraries
+  changed, mostly copies η-expanded by this stage's omega.rs change.
+- The patch remade (14,109 added lines, eleven new passes with
+  gentel.rs) and copied to translator/; it applies cleanly to the
+  pristine translator. README (intro, Where it stands, table, residue
+  list, hand repairs for the seven new ones, regeneration time),
+  changes-needed.md (70 changes, 49 files, the new passes and repairs,
+  71 left out), highlights.md (item 22), difficulties-and-decisions.md
+  (time, difficulty 10, Claude's decisions 13 and 14, Martin's order),
+  how-it-was-done.md (the stage, its run table, figures, timeline, and
+  stale counts in Hand repairs and What it leaves out) and
+  translator/README.md updated. The README's sentence on repairs that
+  depart from Agda's clauses now also names backward-is-order-preserving'.
+  The date of the copies.rs entry of CHANGES.md corrected to 2026-12-21.
+- html rendered again with --originals (TypeTopology's module list from
+  the regeneration's copy, giving the same 449 buttons as before).
+- Not yet committed: Martin is asked.

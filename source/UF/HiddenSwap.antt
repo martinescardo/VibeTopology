@@ -84,7 +84,7 @@ V' fe₀ fe₁ pt₀ pt₁ X s x = V₂ {𝓤} fe₀ fe₁ pt₀ pt₁ {X = X} s
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated VI₀
 abbrev pub VI₀ {𝓤} : (fe₀ : Fun-Ext {𝓤, 0}) → (fe₁ : Fun-Ext {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (s : (pt₀).∥◌∥ (◌≃◌ {𝓤, 0} X 𝟚)) → (p : ◌＝◌ {𝓤} {X = X → X} (f {𝓤} fe₀ fe₁ pt₀ pt₁ {X = X} s) (id {𝓤} {X = X})) → Exists {𝓤, 𝓤} pt₀ X (λ x. ◌≠◌ {𝓤} {X = X} x (f {𝓤} fe₀ fe₁ pt₀ pt₁ {X = X} s x))

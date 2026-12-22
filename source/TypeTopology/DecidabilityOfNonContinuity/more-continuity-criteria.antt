@@ -43,7 +43,7 @@ traditional-continuity-gives-traditional-continuity-data fe pt₀ pt₁ f f_cts 
 
 -- @generated traditional-uniform-continuity-data-gives-traditional-uniform-continuity
 abbrev pub traditional-uniform-continuity-data-gives-traditional-uniform-continuity : (fe : funext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (f : ℕ∞ → ℕ) → (x : traditional-uniform-continuity-data fe f) → is-traditionally-uniformly-continuous fe pt f
-traditional-uniform-continuity-data-gives-traditional-uniform-continuity fe pt f = (pt).∣◌∣ (traditional-uniform-continuity-data fe f)
+traditional-uniform-continuity-data-gives-traditional-uniform-continuity fe pt f x = (pt).∣◌∣ (traditional-uniform-continuity-data fe f) x
 
 -- @generated U
 abbrev pub U : (fe : funext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (f : ℕ∞ → ℕ) → (f_uc : is-traditionally-uniformly-continuous fe pt f) → (x : ℕ) → ◌̇ {0}

@@ -61,7 +61,7 @@ Hom = Lifting⋅Algebras.Hom {𝓤, _, _}
 
 -- @generated ainjective-is-retract-of-free-𝓛-algebra
 abbrev pub ainjective-is-retract-of-free-𝓛-algebra {𝓤} : (D : ◌̇ {𝓤}) → (x : is-univalent {𝓤}) → (x' : ainjective-type {𝓤, 𝓤, 𝓤 + 1} D) → retract◌of◌ {𝓤, 𝓤 + 1} D (𝓛 {𝓤, 𝓤} D)
-ainjective-is-retract-of-free-𝓛-algebra D ua = embedding-retract {𝓤, 𝓤 + 1} D (Lifting⋅Construction.𝓛 {𝓤, 𝓤} D) (Lifting⋅Construction.η {𝓤, 𝓤} {X = D}) (Lifting⋅EmbeddingViaSIP.η-is-embedding' {𝓤, 𝓤} D ua (univalence-gives-funext {𝓤} ua))
+ainjective-is-retract-of-free-𝓛-algebra D ua x = embedding-retract {𝓤, 𝓤 + 1} D (Lifting⋅Construction.𝓛 {𝓤, 𝓤} D) (Lifting⋅Construction.η {𝓤, 𝓤} {X = D}) (Lifting⋅EmbeddingViaSIP.η-is-embedding' {𝓤, 𝓤} D ua (univalence-gives-funext {𝓤} ua)) x
 
 -- @generated b
 abbrev pub b {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (ua : is-univalent {𝓤}) → (fe : funext {𝓤, 𝓤 + 1}) → (R : propositional-resizing {𝓤 + 1, 𝓤}) → (D : ◌̇ {𝓤}) → (x : Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. retract◌of◌ {𝓤, 𝓤 + 1} D (𝓛 {𝓤, 𝓤} X))) → ainjective-type {𝓤, 𝓤, 𝓤} D
@@ -81,11 +81,11 @@ being-defined-is-prop = Lifting⋅Construction.being-defined-is-prop {𝓤, _}
 
 -- @generated being-hom-is-prop
 abbrev pub being-hom-is-prop {𝓤 𝓤₁ 𝓥} : (-₀ : Fun-Ext {𝓤, (𝓤 ⊔ 𝓤₁) ⊔ 𝓥}) → (-₁ : Fun-Ext {𝓤 ⊔ 𝓤₁, 𝓥}) → (-₂ : Fun-Ext {𝓤 + 1, (𝓤 ⊔ 𝓤₁) ⊔ 𝓥}) → {A : ◌̇ {𝓤₁}} → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → {B : ◌̇ {𝓥}} → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (x : is-set {𝓥} B) → (h : A → B) → is-prop {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥} (Lifting⋅Algebras.is-hom {𝓤, 𝓤₁, 𝓥} {A = A} {B = B} 𝓐 𝓑 h)
-being-hom-is-prop -₀ -₁ -₂ = Lifting⋅Algebras.being-hom-is-prop {𝓤, 𝓤₁, 𝓥} -₀ -₁ -₂
+being-hom-is-prop -₀ -₁ -₂ {A = A'} 𝓐 {B = B'} 𝓑 x h = Lifting⋅Algebras.being-hom-is-prop {𝓤, 𝓤₁, 𝓥} -₀ -₁ -₂ {A = A'} 𝓐 {B = B'} 𝓑 x h
 
 -- @generated being-positive-is-prop
 abbrev pub being-positive-is-prop {𝓤 𝓤₁} : (-₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓤₁}) → (-₁ : Fun-Ext {𝓤 + 1, 𝓤 ⊔ 𝓤₁}) → (-₂ : Fun-Ext {𝓤₁, 𝓤}) → {A : ◌̇ {𝓤₁}} → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (a' : A) → is-prop {(𝓤 + 1) ⊔ 𝓤₁} (Lifting⋅Algebras.is-positive {𝓤, 𝓤₁} {A = A} 𝓐 a')
-being-positive-is-prop -₀ -₁ -₂ = Lifting⋅Algebras.being-positive-is-prop {𝓤, 𝓤₁} -₀ -₁ -₂
+being-positive-is-prop -₀ -₁ -₂ {A = A'} 𝓐 a' = Lifting⋅Algebras.being-positive-is-prop {𝓤, 𝓤₁} -₀ -₁ -₂ {A = A'} 𝓐 a'
 
 -- @generated change-of-variables-in-extension
 abbrev pub change-of-variables-in-extension {𝓤 𝓤₁} : {X : ◌̇ {𝓤₁}} → (∐ : Lifting⋅Algebras.extension-op {𝓤, 𝓤₁} X) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (Q : ◌̇ {𝓤}) → (j : is-prop {𝓤} Q) → (h : P → Q) → (k : Q → P) → (φ : P → X) → (x : is-univalent {𝓤}) → ◌＝◌ {𝓤₁} {X = X} (∐ P i φ) (∐ Q j (◌∘◌ {𝓤, 𝓤, 𝓤₁} {X = Q} {Y = P} {Z = λ x'. X} φ k))
@@ -269,39 +269,39 @@ abbrev pub 𝓛-morphism-charac {𝓤 𝓤₁ 𝓥} : {X : ◌̇ {𝓤₁}} → 
 
 -- @generated free-algebras-in-the-category-of-sets-canonical-free-algebra
 abbrev pub free-algebras-in-the-category-of-sets-canonical-free-algebra {𝓤 𝓤₁} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → Lifting⋅Algebras.𝓛-alg {𝓤, (𝓤 + 1) ⊔ 𝓤₁} (Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X)
-free-algebras-in-the-category-of-sets-canonical-free-algebra pe fe₀ fe₁ = free-algebras-in-the-category-of-sets.canonical-free-algebra {𝓤, 𝓤₁} pe fe₀ fe₁
+free-algebras-in-the-category-of-sets-canonical-free-algebra pe fe₀ fe₁ X X_is_set = free-algebras-in-the-category-of-sets.canonical-free-algebra {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set
 
 -- @generated free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join
 abbrev pub free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join {𝓤 𝓤₁} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (l : Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X) → ◌＝◌ {(𝓤 + 1) ⊔ 𝓤₁} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 ⊔ 𝓤₁} {X = ◌̇ {𝓤}} (λ P. ◌×'◌ {𝓤 ⊔ 𝓤₁, 𝓤} (P → X) (is-prop {𝓤} P))} l (free-algebras-in-the-category-of-sets.⨆ {𝓤, 𝓤₁} X X_is_set (l).pr₁ (l).pr₂.pr₂ (◌∘◌ {𝓤, 𝓤₁, (𝓤 + 1) ⊔ 𝓤₁} {X = (l).pr₁} {Y = X} {Z = λ x. Lifting⋅Construction.𝓛 {𝓤, 𝓤₁} X} (Lifting⋅Algebras.η {𝓤, 𝓤₁} {X = X}) (l).pr₂.pr₁))
-free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join pe fe₀ fe₁ = free-algebras-in-the-category-of-sets.every-element-of-𝓛-is-a-positive-join {𝓤, 𝓤₁} pe fe₀ fe₁
+free-algebras-in-the-category-of-sets-every-element-of-𝓛-is-a-positive-join pe fe₀ fe₁ X X_is_set l = free-algebras-in-the-category-of-sets.every-element-of-𝓛-is-a-positive-join {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set l
 
 -- @generated free-algebras-in-the-category-of-sets-free-algebra-universal-property
 abbrev pub free-algebras-in-the-category-of-sets-free-algebra-universal-property {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₃ : Fun-Ext {𝓤 + 1, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₄ : Fun-Ext {(𝓤 + 1) ⊔ 𝓤₁, 𝓥}) → (fe₅ : Fun-Ext {𝓤₁, 𝓥}) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → is-singleton {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥} (free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f)
-free-algebras-in-the-category-of-sets-free-algebra-universal-property pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ = free-algebras-in-the-category-of-sets.free-algebra-universal-property {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅
+free-algebras-in-the-category-of-sets-free-algebra-universal-property pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A'} A_is_set 𝓐 f = free-algebras-in-the-category-of-sets.free-algebra-universal-property {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A'} A_is_set 𝓐 f
 
 -- @generated free-algebras-in-the-category-of-sets-hom-agreement
 abbrev pub free-algebras-in-the-category-of-sets-hom-agreement {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤₁, 𝓥}) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → (patternInTele0 : free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f) → (patternInTele1 : free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f) → ◌∼◌ {(𝓤 + 1) ⊔ 𝓤₁, 𝓥} (Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X) (λ x. A) (patternInTele0).pr₁.pr₁ (patternInTele1).pr₁.pr₁
-free-algebras-in-the-category-of-sets-hom-agreement pe fe₀ fe₁ X X_is_set fe₂ = free-algebras-in-the-category-of-sets.hom-agreement {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂
+free-algebras-in-the-category-of-sets-hom-agreement pe fe₀ fe₁ X X_is_set fe₂ {A = A'} A_is_set 𝓐 f patternInTele0 patternInTele1 = free-algebras-in-the-category-of-sets.hom-agreement {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ {A = A'} A_is_set 𝓐 f patternInTele0 patternInTele1
 
 -- @generated free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop
 abbrev pub free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₃ : Fun-Ext {𝓤 + 1, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥}) → (fe₄ : Fun-Ext {(𝓤 + 1) ⊔ 𝓤₁, 𝓥}) → (fe₅ : Fun-Ext {𝓤₁, 𝓥}) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → is-prop {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥} (free-algebras-in-the-category-of-sets.H {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A} A_is_set 𝓐 f)
-free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ = free-algebras-in-the-category-of-sets.homomorphic-𝓛-extensions-form-a-prop {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅
+free-algebras-in-the-category-of-sets-homomorphic-𝓛-extensions-form-a-prop pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A'} A_is_set 𝓐 f = free-algebras-in-the-category-of-sets.homomorphic-𝓛-extensions-form-a-prop {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set fe₂ fe₃ fe₄ fe₅ {A = A'} A_is_set 𝓐 f
 
 -- @generated free-algebras-in-the-category-of-sets-⨆
 abbrev pub free-algebras-in-the-category-of-sets-⨆ {𝓤 𝓤₁} : (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → Lifting⋅Algebras.extension-op {𝓤, (𝓤 + 1) ⊔ 𝓤₁} (Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X)
-free-algebras-in-the-category-of-sets-⨆ = free-algebras-in-the-category-of-sets.⨆ {𝓤, _}
+free-algebras-in-the-category-of-sets-⨆ X X_is_set = free-algebras-in-the-category-of-sets.⨆ {𝓤, 𝓤₁} X X_is_set
 
 -- @generated free-algebras-in-the-category-of-sets-𝓛-extension
 abbrev pub free-algebras-in-the-category-of-sets-𝓛-extension {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → (x : Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X) → A
-free-algebras-in-the-category-of-sets-𝓛-extension = free-algebras-in-the-category-of-sets.𝓛-extension {𝓤, _, _}
+free-algebras-in-the-category-of-sets-𝓛-extension X X_is_set {A = A'} A_is_set 𝓐 f x = free-algebras-in-the-category-of-sets.𝓛-extension {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A'} A_is_set 𝓐 f x
 
 -- @generated free-algebras-in-the-category-of-sets-𝓛-extension-extends
 abbrev pub free-algebras-in-the-category-of-sets-𝓛-extension-extends {𝓤 𝓤₁ 𝓥} : (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → ◌∼◌ {𝓤₁, 𝓥} X (λ x. A) (◌∘◌ {𝓤₁, (𝓤 + 1) ⊔ 𝓤₁, 𝓥} {X = X} {Y = Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X} {Z = λ x. A} (free-algebras-in-the-category-of-sets.f̅ {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f) (Lifting⋅Algebras.η {𝓤, 𝓤₁} {X = X})) f
-free-algebras-in-the-category-of-sets-𝓛-extension-extends = free-algebras-in-the-category-of-sets.𝓛-extension-extends {𝓤, _, _}
+free-algebras-in-the-category-of-sets-𝓛-extension-extends X X_is_set {A = A'} A_is_set 𝓐 f = free-algebras-in-the-category-of-sets.𝓛-extension-extends {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A'} A_is_set 𝓐 f
 
 -- @generated free-algebras-in-the-category-of-sets-𝓛-extension-is-hom
 abbrev pub free-algebras-in-the-category-of-sets-𝓛-extension-is-hom {𝓤 𝓤₁ 𝓥} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → {A : ◌̇ {𝓥}} → (A_is_set : is-set {𝓥} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} A) → (f : X → A) → Lifting⋅Algebras.is-hom {𝓤, (𝓤 + 1) ⊔ 𝓤₁, 𝓥} {A = Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X} {B = A} (free-algebras-in-the-category-of-sets.𝓕 {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set) 𝓐 (free-algebras-in-the-category-of-sets.f̅ {𝓤, 𝓤₁, 𝓥} X X_is_set {A = A} A_is_set 𝓐 f)
-free-algebras-in-the-category-of-sets-𝓛-extension-is-hom pe fe₀ fe₁ = free-algebras-in-the-category-of-sets.𝓛-extension-is-hom {𝓤, 𝓤₁, _} pe fe₀ fe₁
+free-algebras-in-the-category-of-sets-𝓛-extension-is-hom pe fe₀ fe₁ X X_is_set {A = A'} A_is_set 𝓐 f = free-algebras-in-the-category-of-sets.𝓛-extension-is-hom {𝓤, 𝓤₁, 𝓥} pe fe₀ fe₁ X X_is_set {A = A'} A_is_set 𝓐 f
 
 -- @generated free-algebras-in-the-category-of-sets-𝓛-is-free
 abbrev pub free-algebras-in-the-category-of-sets-𝓛-is-free {𝓤 𝓤₁ 𝓦} : (pe : Prop-Ext {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤₁}) → (X : ◌̇ {𝓤₁}) → (X_is_set : is-set {𝓤₁} X) → (fe₂ : Fun-Ext {𝓤, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓦}) → (fe₃ : Fun-Ext {𝓤 + 1, ((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓦}) → (fe₄ : Fun-Ext {(𝓤 + 1) ⊔ 𝓤₁, 𝓦}) → (fe₅ : Fun-Ext {𝓤₁, 𝓦}) → Lifting⋅Algebras.is-free-𝓛-alg {𝓤, (𝓤 + 1) ⊔ 𝓤₁, 𝓤₁, 𝓦} {F = Lifting⋅Algebras.𝓛 {𝓤, 𝓤₁} X} (free-algebras-in-the-category-of-sets.canonical-free-algebra {𝓤, 𝓤₁} pe fe₀ fe₁ X X_is_set) X (Lifting⋅Algebras.η {𝓤, 𝓤₁} {X = X})
@@ -309,27 +309,27 @@ free-algebras-in-the-category-of-sets-𝓛-is-free pe fe₀ fe₁ X X_is_set fe�
 
 -- @generated free-algebra-eliminators-at-most-one-extending-hom
 abbrev pub free-algebra-eliminators-at-most-one-extending-hom {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → is-prop {(((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓥) ⊔ 𝓦} (Sigma {((𝓤 + 1) ⊔ 𝓤₁) ⊔ 𝓦, 𝓥 ⊔ 𝓦} (Lifting⋅Algebras.Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) (λ patternInTele0. ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f))
-free-algebra-eliminators-at-most-one-extending-hom {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.at-most-one-extending-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+free-algebra-eliminators-at-most-one-extending-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f = free-algebra-eliminators.at-most-one-extending-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f
 
 -- @generated free-algebra-eliminators-at-most-one-extending-hom'
 abbrev pub free-algebra-eliminators-at-most-one-extending-hom' {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → (patternInTele0 : Lifting⋅Algebras.Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) → (patternInTele1 : Lifting⋅Algebras.Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) → (x : ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f) → (x' : ◌∼◌ {𝓥, 𝓦} X (λ x'. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x'. A} (patternInTele1).pr₁ ι) f) → ◌∼◌ {𝓤₁, 𝓦} F (λ x''. A) (patternInTele0).pr₁ (patternInTele1).pr₁
-free-algebra-eliminators-at-most-one-extending-hom' {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+free-algebra-eliminators-at-most-one-extending-hom' {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f patternInTele0 patternInTele1 x x' = free-algebra-eliminators.at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f patternInTele0 patternInTele1 x x'
 
 -- @generated free-algebra-eliminators-the-only-hom-extension
 abbrev pub free-algebra-eliminators-the-only-hom-extension {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → (patternInTele0 : Lifting⋅Algebras.Hom {𝓤, 𝓤₁, 𝓦} F A 𝓕 𝓐) → (x : ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (patternInTele0).pr₁ ι) f) → ◌∼◌ {𝓤₁, 𝓦} F (λ x'. A) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f)
-free-algebra-eliminators-the-only-hom-extension {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+free-algebra-eliminators-the-only-hom-extension {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f patternInTele0 x = free-algebra-eliminators.the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f patternInTele0 x
 
 -- @generated free-algebra-eliminators-unique-hom
 abbrev pub free-algebra-eliminators-unique-hom {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → (x : F) → A
-free-algebra-eliminators-unique-hom {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+free-algebra-eliminators-unique-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f x = free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f x
 
 -- @generated free-algebra-eliminators-unique-hom-is-extension
 abbrev pub free-algebra-eliminators-unique-hom-is-extension {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → ◌∼◌ {𝓥, 𝓦} X (λ x. A) (◌∘◌ {𝓥, 𝓤₁, 𝓦} {X = X} {Y = F} {Z = λ x. A} (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f) ι) f
-free-algebra-eliminators-unique-hom-is-extension {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.unique-hom-is-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+free-algebra-eliminators-unique-hom-is-extension {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f = free-algebra-eliminators.unique-hom-is-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f
 
 -- @generated free-algebra-eliminators-unique-hom-is-hom
 abbrev pub free-algebra-eliminators-unique-hom-is-hom {𝓤 𝓤₁ 𝓥 𝓦} : {F : ◌̇ {𝓤₁}} → (𝓕 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} F) → (X : ◌̇ {𝓥}) → (ι : X → F) → (𝓕_is_free : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι) → {A : ◌̇ {𝓦}} → (i : is-set {𝓦} A) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓦} A) → (f : X → A) → Lifting⋅Algebras.is-hom {𝓤, 𝓤₁, 𝓦} {A = F} {B = A} 𝓕 𝓐 (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A} i 𝓐 f)
-free-algebra-eliminators-unique-hom-is-hom {F = F} 𝓕 X ι 𝓕_is_free = free-algebra-eliminators.unique-hom-is-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free
+free-algebra-eliminators-unique-hom-is-hom {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f = free-algebra-eliminators.unique-hom-is-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {F = F} 𝓕 X ι 𝓕_is_free {A = A'} i 𝓐 f
 
 -- @generated algebra-repackaging-Extension-op
 abbrev pub algebra-repackaging-Extension-op {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {(𝓤 + 1) ⊔ 𝓤₁}
@@ -357,15 +357,15 @@ B-at-most-one-extending-hom {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j �
 
 -- @generated B-at-most-one-extending-hom'
 abbrev pub B-at-most-one-extending-hom' {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (γ' : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → (patternInTele0 : Lifting⋅Algebras.Hom {𝓤, 𝓥, 𝓤₁} B A 𝓑 𝓐) → (patternInTele1 : Lifting⋅Algebras.Hom {𝓤, 𝓥, 𝓤₁} B A 𝓑 𝓐) → (x : ◌∼◌ {𝓦, 𝓤₁} G (λ x. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x. A} (patternInTele0).pr₁ j) i) → (x' : ◌∼◌ {𝓦, 𝓤₁} G (λ x'. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x'. A} (patternInTele1).pr₁ j) i) → ◌∼◌ {𝓥, 𝓤₁} B (λ x''. A) (patternInTele0).pr₁ (patternInTele1).pr₁
-B-at-most-one-extending-hom' {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' = B.at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ'
+B-at-most-one-extending-hom' {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' patternInTele0 patternInTele1 x x' = B.at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' patternInTele0 patternInTele1 x x'
 
 -- @generated B-the-only-hom-extension
 abbrev pub B-the-only-hom-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (γ' : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → (patternInTele0 : Lifting⋅Algebras.Hom {𝓤, 𝓥, 𝓤₁} B A 𝓑 𝓐) → (x : ◌∼◌ {𝓦, 𝓤₁} G (λ x. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x. A} (patternInTele0).pr₁ j) i) → ◌∼◌ {𝓥, 𝓤₁} B (λ x'. A) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j γ' {A = A} A_is_set 𝓐 i)
-B-the-only-hom-extension {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' = B.the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ'
+B-the-only-hom-extension {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' patternInTele0 x = B.the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' patternInTele0 x
 
 -- @generated B-unique-hom
 abbrev pub B-unique-hom {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (γ' : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → (x : B) → A
-B-unique-hom {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' = B.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ'
+B-unique-hom {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' x = B.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 γ' x
 
 -- @generated B-unique-hom-is-extension
 abbrev pub B-unique-hom-is-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (γ' : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j) → ◌∼◌ {𝓦, 𝓤₁} G (λ x. A) (◌∘◌ {𝓦, 𝓥, 𝓤₁} {X = G} {Y = B} {Z = λ x. A} (free-algebra-eliminators.unique-hom {𝓤, 𝓥, 𝓦, 𝓤₁} {F = B} 𝓑 G j γ' {A = A} A_is_set 𝓐 i) j) i
@@ -381,15 +381,15 @@ A-at-most-one-extending-hom {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j �
 
 -- @generated A-at-most-one-extending-hom'
 abbrev pub A-at-most-one-extending-hom' {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (ϕ : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → (patternInTele0 : Lifting⋅Algebras.Hom {𝓤, 𝓤₁, 𝓥} A B 𝓐 𝓑) → (patternInTele1 : Lifting⋅Algebras.Hom {𝓤, 𝓤₁, 𝓥} A B 𝓐 𝓑) → (x : ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x. B} (patternInTele0).pr₁ i) j) → (x' : ◌∼◌ {𝓦, 𝓥} G (λ x'. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x'. B} (patternInTele1).pr₁ i) j) → ◌∼◌ {𝓤₁, 𝓥} A (λ x''. B) (patternInTele0).pr₁ (patternInTele1).pr₁
-A-at-most-one-extending-hom' {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = A.at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ
+A-at-most-one-extending-hom' {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 patternInTele1 x x' = A.at-most-one-extending-hom' {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 patternInTele1 x x'
 
 -- @generated A-the-only-hom-extension
 abbrev pub A-the-only-hom-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (ϕ : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → (patternInTele0 : Lifting⋅Algebras.Hom {𝓤, 𝓤₁, 𝓥} A B 𝓐 𝓑) → (x : ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x. B} (patternInTele0).pr₁ i) j) → ◌∼◌ {𝓤₁, 𝓥} A (λ x'. B) (patternInTele0).pr₁ (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j)
-A-the-only-hom-extension {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = A.the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ
+A-the-only-hom-extension {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 x = A.the-only-hom-extension {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ patternInTele0 x
 
 -- @generated A-unique-hom
 abbrev pub A-unique-hom {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (ϕ : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → (x : A) → B
-A-unique-hom {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ = A.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ
+A-unique-hom {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ x = A.unique-hom {𝓤, 𝓤₁, 𝓥, 𝓦} {A = A'} {B = B'} G A_is_set B_is_set G_is_set i j 𝓐 𝓑 ϕ x
 
 -- @generated A-unique-hom-is-extension
 abbrev pub A-unique-hom-is-extension {𝓤 𝓤₁ 𝓥 𝓦} : {A : ◌̇ {𝓤₁}} → {B : ◌̇ {𝓥}} → (G : ◌̇ {𝓦}) → (A_is_set : is-set {𝓤₁} A) → (B_is_set : is-set {𝓥} B) → (G_is_set : is-set {𝓦} G) → (i : G → A) → (j : G → B) → (𝓐 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓤₁} A) → (𝓑 : Lifting⋅Algebras.𝓛-alg {𝓤, 𝓥} B) → (ϕ : Lifting⋅Algebras.is-free-𝓛-alg {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i) → ◌∼◌ {𝓦, 𝓥} G (λ x. B) (◌∘◌ {𝓦, 𝓤₁, 𝓥} {X = G} {Y = A} {Z = λ x. B} (free-algebra-eliminators.unique-hom {𝓤, 𝓤₁, 𝓦, 𝓥} {F = A} 𝓐 G i ϕ {A = B} B_is_set 𝓑 j) i) j

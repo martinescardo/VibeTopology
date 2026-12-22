@@ -56,7 +56,7 @@ abbrev pub 𝟘ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated is-continuous
 abbrev pub is-continuous {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (x : Ordinal {𝓤} → Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-is-continuous ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅SupremaPreservation.is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+is-continuous ua₀ ua₁ pt₀ pt₁ pt₂ sr x = Ordinals⋅SupremaPreservation.is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated I₃
 abbrev pub I₃ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (S : Ordinal {𝓤} → Ordinal {𝓤}) → (G : Ordinal {𝓤} → Ordinal {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr G) (preserves-suprema-up-to-join {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr G (𝟘ₒ {𝓤}))
@@ -76,19 +76,19 @@ multiplication-by-fixed-ordinal-×ₒ-is-uniquely-specified' ua₀ ua₁ pt₀ p
 
 -- @generated suprema-sup
 abbrev pub suprema-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+suprema-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α = suprema-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α
 
 -- @generated ◌×ₒ◌
 abbrev pub ◌×ₒ◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌×ₒ◌ ua = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua)
+◌×ₒ◌ ua x x' = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) x x'
 
 -- @generated exp-specification-zero-sup-combined
 abbrev pub exp-specification-zero-sup-combined {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (α : Ordinal {𝓤}) → (F : Ordinal {𝓤} → Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-exp-specification-zero-sup-combined ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅Exponentiation⋅Specification.exp-specification-zero-sup-combined {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+exp-specification-zero-sup-combined ua₀ ua₁ pt₀ pt₁ pt₂ sr α F = Ordinals⋅Exponentiation⋅Specification.exp-specification-zero-sup-combined {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr α F
 
 -- @generated exp-specification-succ
 abbrev pub exp-specification-succ {𝓤 𝓥} : (ua : Univalence {𝓤}) → (α : Ordinal {𝓤}) → (F : Ordinal {𝓥} → Ordinal {𝓤 ⊔ 𝓥}) → ◌̇ {(𝓤 ⊔ 𝓥) + 1}
@@ -100,7 +100,7 @@ exponentiation-is-uniquely-specified ua₀ ua₁ pt₀ pt₁ pt₂ sr α = uniqu
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated ^ₒ-is-uniquely-specified
 abbrev pub ^ₒ-is-uniquely-specified {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α : Ordinal {𝓤}) → (x : ◌⊴◌ {𝓤, 𝓤} (𝟙ₒ {𝓤}) α) → existsUnique {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤} → Ordinal {𝓤}) (λ exp. ◌×'◌ {𝓤 + 1, 𝓤 + 1} (exp-specification-succ {𝓤, 𝓤} ua₀ α exp) (exp-specification-zero-sup-combined {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr α exp))

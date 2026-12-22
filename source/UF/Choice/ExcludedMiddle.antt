@@ -49,15 +49,15 @@ ac₂ pt₀ pt₁ fe ac X i a = Univalent-Choice.AC₁-gives-AC₂ {𝓤} fe pt�
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated r
 abbrev pub r {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (a : 𝟚 → X) → (c : (x : X) → Exists {0, 𝓤} pt 𝟚 (λ i. ◌＝◌ {𝓤} {X = X} (a i) x) → Sigma {0, 𝓤} 𝟚 (λ i. ◌＝◌ {𝓤} {X = X} (a i) x)) → (x : 𝟚) → image {0, 𝓤} pt {X = 𝟚} {Y = X} a
-r pt {X = X} a c = corestriction {0, 𝓤} pt {X = 𝟚} {Y = X} a
+r pt {X = X} a c x = corestriction {0, 𝓤} pt {X = 𝟚} {Y = X} a x
 
 -- @generated f
 abbrev pub f {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (a : 𝟚 → X) → (c : (x : X) → Exists {0, 𝓤} pt 𝟚 (λ i. ◌＝◌ {𝓤} {X = X} (a i) x) → Sigma {0, 𝓤} 𝟚 (λ i. ◌＝◌ {𝓤} {X = X} (a i) x)) → (x : X) → (t : ◌∈image◌ {0, 𝓤} pt {X = 𝟚} {Y = X} x a) → (x' : Sigma {0, 𝓤} 𝟚 (λ i. ◌＝◌ {𝓤} {X = X} (a i) x)) → Sigma {0, 𝓤} 𝟚 (λ i. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ y. ◌∈image◌ {0, 𝓤} pt {X = 𝟚} {Y = X} y a)} (r {𝓤} pt {X = X} a c i) record { pr₁ = x ; pr₂ = t })
@@ -106,11 +106,11 @@ decidability-lemma pt {X = X} a c = claim {𝓤} pt {X = X} a c (𝟚-is-discret
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated decidability-lemma₂
 abbrev pub decidability-lemma₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : FunExt {𝓤, 0}) → {X : ◌̇ {𝓤}} → (x : is-set {𝓤} X) → (a : 𝟚 → X) → (x' : ∥◌∥ {𝓤} pt₀ ((x' : X) → Exists {0, 𝓤} pt₀ 𝟚 (λ i. ◌＝◌ {𝓤} {X = X} (a i) x') → Sigma {0, 𝓤} 𝟚 (λ i. ◌＝◌ {𝓤} {X = X} (a i) x'))) → is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} (a ₀) (a ₁))
-decidability-lemma₂ pt₀ pt₁ fe {X = X} i a = (pt₁).∥∥-rec ((x : X) → Exists {0, 𝓤} pt₀ 𝟚 (λ i'. ◌＝◌ {𝓤} {X = X} (a i') x) → Sigma {0, 𝓤} 𝟚 (λ i'. ◌＝◌ {𝓤} {X = X} (a i') x)) (is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} (a ₀) (a ₁))) (decidability-of-prop-is-prop {𝓤} fe (◌＝◌ {𝓤} {X = X} (a ₀) (a ₁)) (i (a ₀) (a ₁))) (decidability-lemma {𝓤} pt₀ {X = X} a)
+decidability-lemma₂ pt₀ pt₁ fe {X = X} i a x = (pt₁).∥∥-rec ((x' : X) → Exists {0, 𝓤} pt₀ 𝟚 (λ i'. ◌＝◌ {𝓤} {X = X} (a i') x') → Sigma {0, 𝓤} 𝟚 (λ i'. ◌＝◌ {𝓤} {X = X} (a i') x')) (is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} (a ₀) (a ₁))) (decidability-of-prop-is-prop {𝓤} fe (◌＝◌ {𝓤} {X = X} (a ₀) (a ₁)) (i (a ₀) (a ₁))) (decidability-lemma {𝓤} pt₀ {X = X} a) x
 
 -- @generated AC₀-renders-all-sets-discrete'
 abbrev pub AC₀-renders-all-sets-discrete' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (x : AC₀ {𝓤, 𝓤} pt₀ pt₀) → (X : ◌̇ {𝓤}) → (x' : is-set {𝓤} X) → (a : 𝟚 → X) → is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} (a ₀) (a ₁))

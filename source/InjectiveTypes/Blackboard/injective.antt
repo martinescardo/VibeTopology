@@ -66,11 +66,11 @@ embedding-∥retract∥ pt₀ pt₁ D Y j e' i = PropositionalTruncation.∥∥-
 
 -- @generated injective-∥retract∥-of-power-of-universe
 abbrev pub injective-∥retract∥-of-power-of-universe {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (D : ◌̇ {𝓤}) → (x : is-univalent {𝓤}) → (x' : injective-type {𝓤, 𝓤, 𝓤 + 1} D pt₀) → (pt₀).∥◌∥ (retract◌of◌ {𝓤, 𝓤 + 1} D (D → ◌̇ {𝓤}))
-injective-∥retract∥-of-power-of-universe fe₀ fe₁ pt₀ pt₁ D ua = embedding-∥retract∥ {𝓤, 𝓤 + 1} pt₀ pt₁ D (D → ◌̇ {𝓤}) (Id {𝓤} {X = D}) (UA-Id-embedding {𝓤} ua fe₀ fe₁ D)
+injective-∥retract∥-of-power-of-universe fe₀ fe₁ pt₀ pt₁ D ua x = embedding-∥retract∥ {𝓤, 𝓤 + 1} pt₀ pt₁ D (D → ◌̇ {𝓤}) (Id {𝓤} {X = D}) (UA-Id-embedding {𝓤} ua fe₀ fe₁ D) x
 
 -- @generated φ₃
 abbrev pub φ₃ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤 + 1}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (i : injective-type {𝓤, 𝓤, 𝓤 + 1} D pt) → (x : retract◌of◌ {𝓤, 𝓤 + 1} D (D → ◌̇ {𝓤})) → ainjective-type {𝓤, 𝓤, 𝓤} D
-φ₃ fe₀ fe₁ pt ua D i = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D (D → ◌̇ {𝓤}) (power-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} fe₁ D (◌̇ {𝓤 ⊔ 𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} fe₀ ua))
+φ₃ fe₀ fe₁ pt ua D i x = retract-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} D (D → ◌̇ {𝓤}) (power-of-ainjective {𝓤, 𝓤 + 1, 𝓤, 𝓤} fe₁ D (◌̇ {𝓤 ⊔ 𝓤}) (universes-are-ainjective-Π {𝓤, 𝓤} fe₀ ua)) x
 
 -- @generated γ₂
 abbrev pub γ₂ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (i : injective-type {𝓤, 𝓤, 𝓤 + 1} D pt₀) → (pt₀).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤} D)
@@ -82,7 +82,7 @@ injective-gives-∥ainjective∥ fe₀ fe₁ pt₀ pt₁ ua D i = γ₂ {𝓤} f
 
 -- @generated ∥ainjective∥-gives-injective
 abbrev pub ∥ainjective∥-gives-injective {𝓦 𝓤 𝓥} : (fe₀ : FunExt {𝓦 ⊔ 𝓤, (𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (fe₁ : FunExt {𝓤 ⊔ 𝓥, (𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (fe₂ : FunExt {𝓤 + 1, (𝓦 ⊔ 𝓤) ⊔ (𝓥 + 1)}) → (fe₃ : FunExt {𝓥 + 1, (𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (pt₀ : propositional-truncations-exist₁ {(𝓦 ⊔ 𝓤) ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₂ {(𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1), (𝓦 ⊔ (𝓤 + 1)) ⊔ (𝓥 + 1)} pt₁) → (D : ◌̇ {𝓦}) → (x : (pt₁).∥◌∥ (ainjective-type {𝓦, 𝓤, 𝓥} D)) → injective-type {𝓦, 𝓤, 𝓥} D pt₀
-∥ainjective∥-gives-injective fe₀ fe₁ fe₂ fe₃ pt₀ pt₁ pt₂ D = (pt₂).∥∥-rec (ainjective-type {𝓦, 𝓤, 𝓥} D) (injective-type {𝓦, 𝓤, 𝓥} D pt₀) (injectivity-is-prop {𝓦, 𝓤, 𝓥} D fe₀ fe₁ fe₂ fe₃ pt₀) (ainjective-gives-injective {𝓦, 𝓤, 𝓥} pt₀ D)
+∥ainjective∥-gives-injective fe₀ fe₁ fe₂ fe₃ pt₀ pt₁ pt₂ D x = (pt₂).∥∥-rec (ainjective-type {𝓦, 𝓤, 𝓥} D) (injective-type {𝓦, 𝓤, 𝓥} D pt₀) (injectivity-is-prop {𝓦, 𝓤, 𝓥} D fe₀ fe₁ fe₂ fe₃ pt₀) (ainjective-gives-injective {𝓦, 𝓤, 𝓥} pt₀ D) x
 
 -- @generated L
 abbrev pub L {𝓤} : (ω₀ : Ω-resizing {𝓤}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -90,7 +90,7 @@ L ω₀ ua D = (𝓛-resizing {𝓤} ω₀ D).pr₁
 
 -- @generated 𝓛
 abbrev pub 𝓛 {𝓤 𝓤₁} : (ω₀ : Ω-resizing {𝓤}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (x : ◌̇ {𝓤₁}) → ◌̇ {(𝓤 + 1) ⊔ 𝓤₁}
-𝓛 ω₀ ua D = ainjectivity-of-Lifting.𝓛 {𝓤, _}
+𝓛 ω₀ ua D x = ainjectivity-of-Lifting.𝓛 {𝓤, 𝓤₁} x
 
 -- @generated e
 abbrev pub e {𝓤} : (ω₀ : Ω-resizing {𝓤}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (𝓛 {𝓤, 𝓤} ω₀ ua D D) (L {𝓤} ω₀ ua D)
@@ -114,7 +114,7 @@ abbrev pub ε-is-embedding {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (ω₀ : Ω-r
 
 -- @generated injective-retract-of-L
 abbrev pub injective-retract-of-L {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (ω₀ : Ω-resizing {𝓤}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (x : injective-type {𝓤, 𝓤, 𝓤} D pt₀) → (pt₀).∥◌∥ (retract◌of◌ {𝓤, 𝓤} D (L {𝓤} ω₀ ua D))
-injective-retract-of-L fe pt₀ pt₁ ω₀ ua D = embedding-∥retract∥ {𝓤, 𝓤} pt₀ pt₁ D (𝓛-resizing {𝓤} ω₀ D).pr₁ (ε {𝓤} ω₀ ua D) (ε-is-embedding {𝓤} fe ω₀ ua D)
+injective-retract-of-L fe pt₀ pt₁ ω₀ ua D x = embedding-∥retract∥ {𝓤, 𝓤} pt₀ pt₁ D (𝓛-resizing {𝓤} ω₀ D).pr₁ (ε {𝓤} ω₀ ua D) (ε-is-embedding {𝓤} fe ω₀ ua D) x
 
 -- @generated L-injective
 abbrev pub L-injective {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (ω₀ : Ω-resizing {𝓤}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → ainjective-type {𝓤, 𝓤, 𝓤} (L {𝓤} ω₀ ua D)
@@ -122,7 +122,7 @@ L-injective fe₀ fe₁ ω₀ ua D X Y = equiv-to-ainjective {𝓤, 𝓤 + 1, �
 
 -- @generated φ₅
 abbrev pub φ₅ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (pt : propositional-truncations-exist₁ {𝓤}) → (ω₀ : Ω-resizing {𝓤}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (j : injective-type {𝓤, 𝓤, 𝓤} D pt) → (x : retract◌of◌ {𝓤, 𝓤} D (L {𝓤} ω₀ ua D)) → ainjective-type {𝓤, 𝓤, 𝓤} D
-φ₅ fe₀ fe₁ pt ω₀ ua D j = retract-of-ainjective {𝓤, 𝓤, 𝓤, 𝓤} D (𝓛-resizing {𝓤} ω₀ D).pr₁ (L-injective {𝓤} fe₀ fe₁ ω₀ ua D)
+φ₅ fe₀ fe₁ pt ω₀ ua D j x = retract-of-ainjective {𝓤, 𝓤, 𝓤, 𝓤} D (𝓛-resizing {𝓤} ω₀ D).pr₁ (L-injective {𝓤} fe₀ fe₁ ω₀ ua D) x
 
 -- @generated γ₄
 abbrev pub γ₄ {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (ω₀ : Ω-resizing {𝓤}) → (ua : is-univalent {𝓤}) → (D : ◌̇ {𝓤}) → (x : injective-type {𝓤, 𝓤, 𝓤} D pt₀) → (pt₁).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤} D)
@@ -154,7 +154,7 @@ injective-types-are-flabby pt₀ pt₁ pt₂ D i P isp f = PropositionalTruncati
 
 -- @generated b
 abbrev pub b {𝓤} : (fe₀ : FunExt {𝓤, 𝓤 + 1}) → (fe₁ : FunExt {𝓤 + 1, 𝓤 + 1}) → (fe₂ : FunExt {𝓤 + 1, 𝓤 + 2}) → (fe₃ : FunExt {𝓤 + 2, 𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 2, 𝓤 + 2} pt₁) → (ua : is-univalent {𝓤}) → (R : propositional-resizing {𝓤 + 1, 𝓤}) → (D : ◌̇ {𝓤}) → (x : (pt₁).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤 + 1} D)) → injective-type {𝓤, 𝓤, 𝓤 + 1} D pt₀
-b fe₀ fe₁ fe₂ fe₃ pt₀ pt₁ pt₂ ua R D = ∥ainjective∥-gives-injective {𝓤, 𝓤, 𝓤 + 1} fe₀ fe₁ fe₂ fe₃ pt₀ pt₁ pt₂ D
+b fe₀ fe₁ fe₂ fe₃ pt₀ pt₁ pt₂ ua R D x = ∥ainjective∥-gives-injective {𝓤, 𝓤, 𝓤 + 1} fe₀ fe₁ fe₂ fe₃ pt₀ pt₁ pt₂ D x
 
 -- @generated a
 abbrev pub a {𝓤} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 2}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 2} pt₀) → (ua : is-univalent {𝓤}) → (R : propositional-resizing {𝓤 + 1, 𝓤}) → (D : ◌̇ {𝓤}) → (x : injective-type {𝓤, 𝓤, 𝓤 + 1} D pt₀) → (pt₁).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤 + 1} D)
@@ -202,7 +202,7 @@ c pt {A = A} {D = D} i {X = X} {Y = Y} j e' f = pair-fun-is-embedding {𝓣 ⊔ 
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated ψ
 abbrev pub ψ {𝓣 𝓦 𝓤 𝓥} : (pt : propositional-truncations-exist₁ {((𝓣 ⊔ 𝓦) ⊔ 𝓤) ⊔ 𝓥}) → {A : ◌̇ {𝓣}} → {D : ◌̇ {𝓣 ⊔ 𝓦}} → (i : injective-type {𝓣 ⊔ 𝓦, 𝓤 ⊔ 𝓣, 𝓥 ⊔ 𝓣} D pt) → {X : ◌̇ {𝓤 ⊔ 𝓣}} → {Y : ◌̇ {𝓥 ⊔ 𝓣}} → (j : X → Y) → (e' : is-embedding {𝓤 ⊔ 𝓣, 𝓥 ⊔ 𝓣} {X = X} {Y = Y} j) → (f : X → A → D) → Exists {(𝓣 ⊔ 𝓦) ⊔ 𝓥, (𝓣 ⊔ 𝓦) ⊔ 𝓤} pt (◌×'◌ {𝓣 ⊔ 𝓥, 𝓣} Y A → D) (λ g'. ◌∼◌ {𝓣 ⊔ 𝓤, 𝓣 ⊔ 𝓦} (◌×'◌ {𝓣 ⊔ 𝓤, 𝓣} X A) (λ x. D) (◌∘◌ {𝓣 ⊔ 𝓤, 𝓣 ⊔ 𝓥, 𝓣 ⊔ 𝓦} {X = ◌×'◌ {𝓣 ⊔ 𝓤, 𝓣} X A} {Y = ◌×'◌ {𝓣 ⊔ 𝓥, 𝓣} Y A} {Z = λ x. D} g' (k {𝓣, 𝓦, 𝓤, 𝓥} pt {A = A} {D = D} i {X = X} {Y = Y} j e' f)) (g {𝓣, 𝓦, 𝓤, 𝓥} pt {A = A} {D = D} i {X = X} {Y = Y} j e' f))
@@ -254,7 +254,7 @@ Id-set₀-is-embedding fe₀ fe₁ Ω₀ e₀ pe D i = ∘-is-embedding {𝓤, �
 
 -- @generated injective-set-retract-of-powerset
 abbrev pub injective-set-retract-of-powerset {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (Ω₀ : ◌̇ {0}) → (e₀ : ◌≃◌ {0, 𝓤 + 1} Ω₀ (Ω {𝓤})) → (pe : PropExt {𝓤}) → (D : ◌̇ {𝓤}) → (i : is-set {𝓤} D) → (x : injective-type {𝓤, 𝓤, 𝓤} D pt₀) → (pt₀).∥◌∥ (retract◌of◌ {𝓤, 𝓤} D (D → Ω₀))
-injective-set-retract-of-powerset fe₀ fe₁ pt₀ pt₁ Ω₀ e₀ pe D i = embedding-∥retract∥ {𝓤, 𝓤} pt₀ pt₁ D (D → Ω₀) (Id-set₀ {𝓤} fe₀ fe₁ Ω₀ e₀ D i) (Id-set₀-is-embedding {𝓤} fe₀ fe₁ Ω₀ e₀ pe D i)
+injective-set-retract-of-powerset fe₀ fe₁ pt₀ pt₁ Ω₀ e₀ pe D i x = embedding-∥retract∥ {𝓤, 𝓤} pt₀ pt₁ D (D → Ω₀) (Id-set₀ {𝓤} fe₀ fe₁ Ω₀ e₀ D i) (Id-set₀-is-embedding {𝓤} fe₀ fe₁ Ω₀ e₀ pe D i) x
 
 -- @generated Ω₀-injective
 abbrev pub Ω₀-injective {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (Ω₀ : ◌̇ {0}) → (e₀ : ◌≃◌ {0, 𝓤 + 1} Ω₀ (Ω {𝓤})) → (pe : PropExt {𝓤}) → (D : ◌̇ {𝓤}) → (i : is-set {𝓤} D) → ainjective-type {0, 𝓤, 𝓤} Ω₀
@@ -262,7 +262,7 @@ abbrev pub Ω₀-injective {𝓤} : (fe : FunExt {𝓤, 𝓤}) → (Ω₀ : ◌�
 
 -- @generated φ₄
 abbrev pub φ₄ {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (Ω₀ : ◌̇ {0}) → (e₀ : ◌≃◌ {0, 𝓤 + 1} Ω₀ (Ω {𝓤})) → (pe : PropExt {𝓤}) → (D : ◌̇ {𝓤}) → (i : is-set {𝓤} D) → (j : injective-type {𝓤, 𝓤, 𝓤} D pt) → (x : retract◌of◌ {𝓤, 𝓤} D (D → Ω₀)) → ainjective-type {𝓤, 𝓤, 𝓤} D
-φ₄ fe₀ fe₁ pt Ω₀ e₀ pe D i j = retract-of-ainjective {𝓤, 𝓤, 𝓤, 𝓤} D (D → Ω₀) (power-of-ainjective {𝓤, 0, 𝓤, 𝓤} fe₀ D Ω₀ (Ω₀-injective {𝓤} fe₁ Ω₀ e₀ pe D i))
+φ₄ fe₀ fe₁ pt Ω₀ e₀ pe D i j x = retract-of-ainjective {𝓤, 𝓤, 𝓤, 𝓤} D (D → Ω₀) (power-of-ainjective {𝓤, 0, 𝓤, 𝓤} fe₀ D Ω₀ (Ω₀-injective {𝓤} fe₁ Ω₀ e₀ pe D i)) x
 
 -- @generated γ₃
 abbrev pub γ₃ {𝓤} : (fe₀ : FunExt {𝓤, 0}) → (fe₁ : FunExt {𝓤, 𝓤}) → (fe₂ : FunExt {𝓤, 𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (Ω₀ : ◌̇ {0}) → (e₀ : ◌≃◌ {0, 𝓤 + 1} Ω₀ (Ω {𝓤})) → (pe : PropExt {𝓤}) → (D : ◌̇ {𝓤}) → (i : is-set {𝓤} D) → (x : injective-type {𝓤, 𝓤, 𝓤} D pt₀) → (pt₁).∥◌∥ (ainjective-type {𝓤, 𝓤, 𝓤} D)

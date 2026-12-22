@@ -49,7 +49,7 @@ x'-is-x pt₀ pt₁ pt₂ CWO X Y X_is_set Y_is_set_valued -≺- pr₁ pr₁' mi
 
 -- @generated is-classical-well-order
 abbrev pub is-classical-well-order {𝓤 𝓣} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → {X : ◌̇ {𝓤}} → (-≺- : X → X → ◌̇ {𝓣}) → ◌̇ {(𝓤 ⊔ 𝓣) + 1}
-is-classical-well-order pt = ClassicalWellOrder.is-classical-well-order {𝓤, 𝓣} pt
+is-classical-well-order pt {X = X} -≺- = ClassicalWellOrder.is-classical-well-order {𝓤, 𝓣} pt {X = X} -≺-
 
 -- @generated f
 abbrev pub f {𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓣}) → (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓣 + 1)}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣} pt₀) → (CWO : classical-well-order-on-every-set {𝓤 ⊔ 𝓣, 𝓣} pt₀ pt₁) → (X : ◌̇ {𝓤 ⊔ 𝓣}) → (Y : X → ◌̇ {𝓤 ⊔ 𝓣}) → (X_is_set : is-set {𝓤 ⊔ 𝓣} X) → (Y_is_set_valued : (x : X) → is-set {𝓤 ⊔ 𝓣} (Y x)) → (x : Sigma {𝓤 ⊔ (𝓣 + 1), (𝓤 + 1) ⊔ (𝓣 + 1)} (MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣} {X = X} Y → MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣} {X = X} Y → ◌̇ {𝓣}) (is-classical-well-order {𝓤 ⊔ 𝓣, 𝓣} pt₀ {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓣, 𝓤 ⊔ 𝓣} {X = X} Y})) → (x'' : X) → (x''' : (pt₀).∥◌∥ (Y x'')) → Y x''
@@ -69,7 +69,7 @@ classical-well-ordering-implies-ac pt₀ pt₁ pt₂ pt₃ CWO = Univalent-Choic
 
 -- @generated classical-well-ordering-implies-ac-corollary
 abbrev pub classical-well-ordering-implies-ac-corollary {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (x : classical-well-order-on-every-set {𝓤, 𝓤} pt₀ pt₁) → AC₀ {𝓤, 𝓤} pt₀ pt₀
-classical-well-ordering-implies-ac-corollary pt₀ pt₁ pt₂ pt₃ = classical-well-ordering-implies-ac {𝓤, 𝓤} pt₀ pt₁ pt₂ pt₃
+classical-well-ordering-implies-ac-corollary pt₀ pt₁ pt₂ pt₃ x = classical-well-ordering-implies-ac {𝓤, 𝓤} pt₀ pt₁ pt₂ pt₃ x
 
 -- @generated goal
 abbrev pub goal {𝓤 𝓣} : {X : ◌̇ {𝓤}} → (-≺- : X → X → ◌̇ {𝓣}) → (at_most_one_min : having-at-most-one-minimal-element {𝓤, 𝓣} {X = X} -≺-) → (x : X) → (y : X) → (x_min : (a : X) → ¬◌ {𝓣} (-≺- a x)) → (y_min : (a : X) → ¬◌ {𝓣} (-≺- a y)) → (x_y_ext : (a : X) → ◌↔◌ {𝓣, 𝓣} (-≺- a x) (-≺- a y)) → ◌＝◌ {𝓤} {X = X} x y
@@ -89,5 +89,5 @@ inductive-well-ordering-implies-ac fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ pe 
 
 -- @generated inductive-well-ordering-implies-ac-corollary
 abbrev pub inductive-well-ordering-implies-ac-corollary {𝓤} : (fe₀ : Fun-Ext {𝓤, 0}) → (fe₁ : Fun-Ext {𝓤, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 0}) → (fe₃ : Fun-Ext {𝓤 + 1, 𝓤}) → (pe : Prop-Ext {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (x : inductive-well-order-on-every-set {𝓤 + 1, 𝓤} pt₁) → AC₀ {𝓤, 𝓤} pt₀ pt₀
-inductive-well-ordering-implies-ac-corollary fe₀ fe₁ fe₂ fe₃ pe pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ = inductive-well-ordering-implies-ac {𝓤, 𝓤} fe₀ fe₁ fe₁ fe₂ fe₃ fe₀ fe₁ pe pt₀ pt₁ pt₁ pt₂ pt₃ pt₅ pt₄ pt₅ pt₅
+inductive-well-ordering-implies-ac-corollary fe₀ fe₁ fe₂ fe₃ pe pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ x = inductive-well-ordering-implies-ac {𝓤, 𝓤} fe₀ fe₁ fe₁ fe₂ fe₃ fe₀ fe₁ pe pt₀ pt₁ pt₁ pt₂ pt₃ pt₅ pt₄ pt₅ pt₅ x
 

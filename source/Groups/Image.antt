@@ -100,7 +100,7 @@ group-image-srj-is-hom pt₀ pt₁ X Y f isf x₁ x₂ = let r = multiplication 
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated group-image-srj-is-surjection
 abbrev pub group-image-srj-is-surjection {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (X : Group {𝓤}) → (Y : Group {𝓥}) → (f : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X → ⟨◌⟩ {𝓥, 𝓥} {S = Group-structure {𝓥}} Y) → (isf : is-hom {𝓤, 𝓥} X Y f) → is-surjection {𝓤, 𝓤 ⊔ 𝓥} pt₀ {X = ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} X} {Y = ⟨◌⟩ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {S = Group-structure {𝓤 ⊔ 𝓥}} (group-image {𝓤, 𝓥} pt₀ pt₁ X Y f isf)} (group-image-srj {𝓤, 𝓥} pt₀ pt₁ X Y f isf)

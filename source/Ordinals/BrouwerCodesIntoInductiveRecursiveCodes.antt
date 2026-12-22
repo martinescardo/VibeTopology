@@ -98,11 +98,11 @@ B-to-E-is-embedding fe₀' fe₁ = lc-maps-into-sets-are-embeddings {0, 1} {X = 
 
 -- @generated Δ₁
 abbrev pub Δ₁ : (fe : FunExt {0, 0}) → (x : Ordinals⋅InductiveRecursiveCodesInterpretations.E fe) → Ordinals⋅InductiveRecursiveCodesInterpretations.Ordᵀ
-Δ₁ fe = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ fe
+Δ₁ fe x = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ fe x
 
 -- @generated Δ
 abbrev pub Δ : (fe : FunExt {0, 0}) → (x : B) → Ordᵀ
-Δ fe = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ fe
+Δ fe x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Δ fe x
 
 -- @generated over-embedding
 abbrev pub over-embedding : is-embedding {0, 0} {X = ℕ} {Y = ◌+◌ {0, 0} ℕ (𝟙 {0})} TypeTopology⋅SquashedSum.over
@@ -110,11 +110,11 @@ over-embedding = TypeTopology⋅SquashedSum.over-embedding
 
 -- @generated over
 abbrev pub over : (x : ℕ) → ◌+◌ {0, 0} ℕ (𝟙 {0})
-over = TypeTopology⋅SquashedSum.over
+over x = TypeTopology⋅SquashedSum.over x
 
 -- @generated ◌↗◌
 abbrev pub ◌↗◌ {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (x : I → topped-ordinals-injectivity.Ordinalᵀ {𝓦}) → (x' : ◌↪◌ {𝓤, 𝓥} I J) → (x'' : J) → topped-ordinals-injectivity.Ordinalᵀ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌↗◌ fe = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} fe
+◌↗◌ fe {I = I'} {J = J''} x x' x'' = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I'} {J = J''} x x' x''
 
 -- @generated I₁
 abbrev pub I₁ : (fe : FunExt {0, 0}) → (b : ℕ → B) → (rec : (n : ℕ) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ fe (b n))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ₁ fe (B-to-E fe (b n))))) → (z : ◌+◌ {0, 0} ℕ (𝟙 {0})) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} (◌∘◌ {0, 0, 1} {X = ℕ} {Y = B} {Z = λ x. Ordᵀ} (Δ fe) b) record { pr₁ = over ; pr₂ = over-embedding } z)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ₁ fe (cases {0, 0, 1} {X = ℕ} {Y = 𝟙 {0}} {A = MLTT⋅Sigma-Type.Σ {1, 1} {X = Ordinals⋅InductiveRecursiveCodesInterpretations.Ordᵀ} (E' fe)} (λ n. B-to-E fe (b n)) (λ x. record { pr₁ = 𝟙ᵒ {0} ; pr₂ = ⌜𝟙⌝' }) z)))
@@ -127,11 +127,11 @@ abbrev pub Δ-agreement : (fe : FunExt {0, 0}) → (b : B) → ◌≃ₒ◌ {0, 
 
 -- @generated Κ
 abbrev pub Κ : (fe : FunExt {0, 0}) → (x : B) → Ordᵀ
-Κ fe = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ fe
+Κ fe x = Ordinals⋅BrouwerCodesDiscreteAndCompactInterpretations.Κ fe x
 
 -- @generated Κ₁
 abbrev pub Κ₁ : (fe : FunExt {0, 0}) → (x : Ordinals⋅InductiveRecursiveCodesInterpretations.E fe) → Ordinals⋅InductiveRecursiveCodesInterpretations.Ordᵀ
-Κ₁ fe = Ordinals⋅InductiveRecursiveCodesInterpretations.Κ fe
+Κ₁ fe x = Ordinals⋅InductiveRecursiveCodesInterpretations.Κ fe x
 
 -- @generated κᴱ
 abbrev pub κᴱ : (fe : FunExt {0, 0}) → (b : ℕ → B) → (x : ℕ) → Ordinal {0}
@@ -156,7 +156,7 @@ f-split fe b u rec φ (inr _) p = record {  }
 
 -- @generated 𝓚
 abbrev pub 𝓚 : (fe : FunExt {0, 0}) → (ν : Ordinals⋅InductiveRecursiveCodesInterpretations.E fe) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Δ fe ν) → Ordinals⋅InductiveRecursiveCodesInterpretations.E fe) → (x' : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ fe ν)) → Ordinals⋅InductiveRecursiveCodesInterpretations.Ordᵀ
-𝓚 fe = Ordinals⋅InductiveRecursiveCodesInterpretations.𝓚 fe
+𝓚 fe ν x x' = Ordinals⋅InductiveRecursiveCodesInterpretations.𝓚 fe ν x x'
 
 -- @generated f
 abbrev pub f : (fe : FunExt {0, 0}) → (b : ℕ → B) → (u : ℕ∞) → (rec : (n : (ω).pr₁) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe (b n))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ₁ fe (B-to-E fe (b n))))) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ℕ∞} (◌∘◌ {0, 0, 1} {X = ℕ} {Y = B} {Z = λ x. Ordᵀ} (Κ fe) b) (embedding-ℕ-to-ℕ∞ (fe₀ fe)) u)) → (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (𝓚 fe record { pr₁ = succₒ {0} ω ; pr₂ = ⌜ω+𝟙⌝' } (A fe b) u)
@@ -173,7 +173,7 @@ f-is-order-reflecting-split fe b u rec φ φ' (inr _) p l = 𝟘-elim {0, 0} {A 
 
 -- @generated is-order-reflecting
 abbrev pub is-order-reflecting : (τ : Ordinals⋅Closure.Ordᵀ) → (υ : Ordinals⋅Closure.Ordᵀ) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → (underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) → ◌̇ {0}
-is-order-reflecting = Ordinals⋅Closure.is-order-reflecting
+is-order-reflecting τ υ x = Ordinals⋅Closure.is-order-reflecting τ υ x
 
 -- @generated f-is-order-reflecting
 abbrev pub f-is-order-reflecting : (fe : FunExt {0, 0}) → (b : ℕ → B) → (u : ℕ∞) → (rec : (n : (ω).pr₁) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe (b n))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ₁ fe (B-to-E fe (b n))))) → is-order-reflecting (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ℕ∞} (◌∘◌ {0, 0, 1} {X = ℕ} {Y = B} {Z = λ x. Ordᵀ} (Κ fe) b) (embedding-ℕ-to-ℕ∞ (fe₀ fe)) u) (𝓚 fe record { pr₁ = succₒ {0} ω ; pr₂ = ⌜ω+𝟙⌝' } (A fe b) u) (f fe b u rec)
@@ -181,7 +181,7 @@ f-is-order-reflecting fe b u rec x y x7 = f-is-order-reflecting-split fe b u rec
 
 -- @generated is-order-preserving
 abbrev pub is-order-preserving : (τ : Ordinals⋅Closure.Ordᵀ) → (υ : Ordinals⋅Closure.Ordᵀ) → (x : (underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → (underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) → ◌̇ {0}
-is-order-preserving = Ordinals⋅Closure.is-order-preserving
+is-order-preserving τ υ x = Ordinals⋅Closure.is-order-preserving τ υ x
 
 -- @generated f-is-order-preserving
 abbrev pub f-is-order-preserving : (fe : FunExt {0, 0}) → (b : ℕ → B) → (u : ℕ∞) → (rec : (n : (ω).pr₁) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ fe (b n))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ₁ fe (B-to-E fe (b n))))) → is-order-preserving (◌↗◌ {0, 0, 0} fe {I = ℕ} {J = ℕ∞} (◌∘◌ {0, 0, 1} {X = ℕ} {Y = B} {Z = λ x. Ordᵀ} (Κ fe) b) (embedding-ℕ-to-ℕ∞ (fe₀ fe)) u) (𝓚 fe record { pr₁ = succₒ {0} ω ; pr₂ = ⌜ω+𝟙⌝' } (A fe b) u) (f fe b u rec)

@@ -180,19 +180,19 @@ Corollary-4-10-2-× X Y = ×-is-compact∙ {𝓤, 𝓥} X Y
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated Corollary-4-10-3
 abbrev pub Corollary-4-10-3 {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → (x' : is-compact∙ {𝓤} X) → is-compact∙ {𝓥} Y
-Corollary-4-10-3 pt₀ pt₁ {X = X} {Y = Y} = codomain-of-surjection-is-compact∙ {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y}
+Corollary-4-10-3 pt₀ pt₁ {X = X} {Y = Y} f x x' = codomain-of-surjection-is-compact∙ {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x x'
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated Corollary-4-10-3'
 abbrev pub Corollary-4-10-3' : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {X : ◌̇ {0}} → {Y : ◌̇ {0}} → (f : X → Y) → (x : is-compact∙ {0} X) → is-compact∙ {0} (image {0, 0} pt₀ {X = X} {Y = Y} f)
-Corollary-4-10-3' pt₀ pt₁ {X = X} {Y = Y} = image-is-compact∙ pt₀ pt₁ {X = X} {Y = Y}
+Corollary-4-10-3' pt₀ pt₁ {X = X} {Y = Y} f x = image-is-compact∙ pt₀ pt₁ {X = X} {Y = Y} f x
 
 -- @generated Corollary-4-30
 abbrev pub Corollary-4-30 {𝓤 𝓥} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (ua₂ : Univalence {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (n : ℕ) → (x : ◌↪◌ {𝓤, 0} X (Fin n)) → (x' : (x' : X) → is-compact∙ {𝓥} (Y x')) → is-compact∙ {𝓤 ⊔ 𝓥} (Π {𝓤, 𝓥} {X = X} Y)
@@ -200,11 +200,11 @@ Corollary-4-30 ua₀ ua₁ ua₂ {X = X} Y = subfinite-tychonoff {𝓤, 𝓥} (U
 
 -- @generated sup
 abbrev pub sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → Ordinal {𝓤}
-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α = suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α
 
 -- @generated Corollary-5-28
 abbrev pub Corollary-5-28 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : is-compact∙ {𝓤} I) → (x' : (i' : I) → is-compact∙ {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i'))) → is-compact∙ {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = I} α))
-Corollary-5-28 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr {I = I'} α = sup-is-compact∙ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr {I = I'} α
+Corollary-5-28 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr {I = I'} α x x' = sup-is-compact∙ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr {I = I'} α x x'
 
 -- @generated Ordinalᵀ
 abbrev pub Ordinalᵀ {𝓤} : ◌̇ {𝓤 + 1}
@@ -212,7 +212,7 @@ Ordinalᵀ = Ordinals⋅ToppedType.Ordinalᵀ {𝓤}
 
 -- @generated ⟦◌⟧-Σ'
 abbrev pub ⟦◌⟧-Σ' : (ua : Univalence {0}) → (x : B) → Ordinalᵀ {0}
-⟦◌⟧-Σ' ua = Κ (Univalence-gives-FunExt {0, 0} ua ua)
+⟦◌⟧-Σ' ua x = Κ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated underlying-type-of-topped-ordinal
 abbrev pub underlying-type-of-topped-ordinal {𝓤} : Underlying {𝓤} (Ordinals⋅ToppedType.Ordinalᵀ {𝓤})
@@ -220,11 +220,11 @@ underlying-type-of-topped-ordinal = Ordinals⋅ToppedType.underlying-type-of-top
 
 -- @generated Corollary-6-33
 abbrev pub Corollary-6-33 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (b : B) → (p : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua₀ b) → 𝟚) → (x' : ¬¬◌ {0} (Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua₀ b)) (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀))) → Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua₀ b)) (is-least-root {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua₀ b)} (underlying-weak-order₁ {0} {O = MLTT⋅Sigma-Type.Σ {1, 0} {X = Ordinal {0}} (λ α. has-top {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} ((underlying-type-of-ordinal {0}).underlying-order α))} (underlying-type-of-topped-ordinal {0}) (⟦◌⟧-Σ' ua₀ b)) p)
-Corollary-6-33 ua₀ ua₁ = Κ-has-least-roots-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Corollary-6-33 ua₀ ua₁ x b p x' = Κ-has-least-roots-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x b p x'
 
 -- @generated Corollary-7-6
 abbrev pub Corollary-7-6 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (ν : IRC.E ua₀) → (p : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua₀ ν) → 𝟚) → (x' : ¬¬◌ {0} (Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua₀ ν)) (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀))) → Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua₀ ν)) (is-least-root {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua₀ ν)} (underlying-weak-order₁ {0} {O = MLTT⋅Sigma-Type.Σ {1, 0} {X = Ordinal {0}} (λ α. has-top {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} ((underlying-type-of-ordinal {0}).underlying-order α))} (underlying-type-of-topped-ordinal {0}) (IRC.Κ ua₀ ν)) p)
-Corollary-7-6 ua₀ ua₁ = K-has-least-roots-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Corollary-7-6 ua₀ ua₁ x ν p x' = K-has-least-roots-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x ν p x'
 
 -- @generated Definition-2-1
 abbrev pub Definition-2-1 {𝓤} : (X : ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -244,7 +244,7 @@ Definition-2-12 = 𝓟 {𝓥, 𝓤}
 
 -- @generated Definition-2-13
 abbrev pub Definition-2-13 {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-Definition-2-13 pt {X = X} {Y = Y} = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y}
+Definition-2-13 pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated Definition-2-14
 abbrev pub Definition-2-14 {𝓤} : (x : ◌̇ {𝓤 + 1}) → ◌̇ {𝓤 + 1}
@@ -272,7 +272,7 @@ Definition-2-17 = is-¬¬-separated {𝓤}
 
 -- @generated Definition-2-19
 abbrev pub Definition-2-19 {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Definition-2-19 pt {X = X} = Apartness.is-apartness {𝓤, 𝓥} pt {X = X}
+Definition-2-19 pt {X = X} x = Apartness.is-apartness {𝓤, 𝓥} pt {X = X} x
 
 -- @generated Definition-2-19'
 abbrev pub Definition-2-19' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -292,15 +292,15 @@ Definition-2-20' pt {X = X} {Y = Y} f = is-empty {𝓤 ⊔ 𝓥} (UF⋅ImageAndS
 
 -- @generated complement-of-image
 abbrev pub complement-of-image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-complement-of-image pt = UF⋅ImageAndSurjection.complement-of-image {𝓤, 𝓥} pt
+complement-of-image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.complement-of-image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated Definition-2-20-equivalence
 abbrev pub Definition-2-20-equivalence {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → ◌↔◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (is-dense {𝓤, 𝓥} {X = X} {Y = Y} f) (is-empty {𝓤 ⊔ 𝓥} (complement-of-image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f))
-Definition-2-20-equivalence pt₀ pt₁ {X = X} {Y = Y} = density-characterization {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y}
+Definition-2-20-equivalence pt₀ pt₁ {X = X} {Y = Y} f = density-characterization {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f
 
 -- @generated Definition-2-20-is-prop
 abbrev pub Definition-2-20-is-prop {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → is-prop {𝓤 ⊔ 𝓥} (is-dense {𝓤, 𝓥} {X = X} {Y = Y} f)
-Definition-2-20-is-prop ua {X = X} {Y = Y} = being-dense-is-prop {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 0} ua ua) {X = X} {Y = Y}
+Definition-2-20-is-prop ua {X = X} {Y = Y} f = being-dense-is-prop {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 0} ua ua) {X = X} {Y = Y} f
 
 -- @generated Definition-2-23
 abbrev pub Definition-2-23 {𝓤} : ◌̇ {𝓤 + 1}
@@ -356,7 +356,7 @@ Definition-2-8 {X = X} {Y = Y} = is-vv-equiv {𝓤, 𝓥} {X = X} {Y = Y}
 
 -- @generated Definition-2-9
 abbrev pub Definition-2-9 {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-Definition-2-9 pt {X = X} {Y = Y} = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y}
+Definition-2-9 pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated Definition-3-2
 abbrev pub Definition-3-2 {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → ◌̇ {𝓤}
@@ -376,11 +376,11 @@ Definition-4-1 = is-compact {𝓤}
 
 -- @generated Definition-4-1-Π
 abbrev pub Definition-4-1-Π {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Definition-4-1-Π = TypeTopology⋅WeaklyCompactTypes.is-Π-compact {𝓤}
+Definition-4-1-Π x = TypeTopology⋅WeaklyCompactTypes.is-Π-compact {𝓤} x
 
 -- @generated Definition-4-1-∃
 abbrev pub Definition-4-1-∃ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Definition-4-1-∃ pt = TypeTopology⋅WeaklyCompactTypes.is-∃-compact {𝓤} pt
+Definition-4-1-∃ pt x = TypeTopology⋅WeaklyCompactTypes.is-∃-compact {𝓤} pt x
 
 -- @generated Definition-4-23
 abbrev pub Definition-4-23 {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -388,7 +388,7 @@ Definition-4-23 = is-disconnected {𝓤}
 
 -- @generated Definition-4-31
 abbrev pub Definition-4-31 {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → ◌̇ {𝓦}) → (x' : X → Y) → (x'' : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-Definition-4-31 {X = X} {Y = Y} = InjectiveTypes⋅Blackboard.Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y}
+Definition-4-31 {X = X} {Y = Y} x x' x'' = InjectiveTypes⋅Blackboard.Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} x x' x''
 
 -- @generated Definition-5-11
 abbrev pub Definition-5-11 {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (x : X → X → ◌̇ {𝓦}) → (x' : (x' : X) → Y x' → Y x' → ◌̇ {𝓣}) → (x'' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) → (x''' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y) → ◌̇ {(𝓤 ⊔ 𝓦) ⊔ 𝓣}
@@ -396,7 +396,7 @@ Definition-5-11 {X = X} {Y = Y} = slex-order {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y
 
 -- @generated Definition-5-13
 abbrev pub Definition-5-13 {𝓤 𝓥} : (ua : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-Definition-5-13 ua = ◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua)
+Definition-5-13 ua x x' = ◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) x x'
 
 -- @generated Definition-5-17
 abbrev pub Definition-5-17 {𝓤} : ◌̇ {𝓤 + 1}
@@ -408,7 +408,7 @@ Ordᵀ = Ordinals⋅ToppedArithmetic.Ordᵀ
 
 -- @generated Definition-5-23-1
 abbrev pub Definition-5-23-1 : (ua : Univalence {0}) → (x : ℕ → Ordᵀ) → Ordᵀ
-Definition-5-23-1 ua = Ordinals⋅ToppedArithmetic.∑¹ (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-5-23-1 ua x = Ordinals⋅ToppedArithmetic.∑¹ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Σ¹
 abbrev pub Σ¹ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -416,15 +416,15 @@ abbrev pub Σ¹ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
 
 -- @generated Definition-5-23-1-compact∙
 abbrev pub Definition-5-23-1-compact∙ {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (x : (n : ℕ) → is-compact∙ {𝓤} (X n)) → is-compact∙ {𝓤} (Σ¹ {𝓤} X)
-Definition-5-23-1-compact∙ ua₀ ua₁ = Σ¹-compact∙ {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁)
+Definition-5-23-1-compact∙ ua₀ ua₁ X x = Σ¹-compact∙ {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X x
 
 -- @generated Definition-5-23-1-explicitly
 abbrev pub Definition-5-23-1-explicitly {𝓤} : (X : ℕ → ◌̇ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Σ¹ {𝓤} X) (Sigma {0, 𝓤} ℕ∞ (λ u. (φ : is-finite u) → X (size u φ)))
-Definition-5-23-1-explicitly = Σ¹-explicitly {𝓤}
+Definition-5-23-1-explicitly X = Σ¹-explicitly {𝓤} X
 
 -- @generated Definition-5-23-2
 abbrev pub Definition-5-23-2 : (ua : Univalence {0}) → (x : ℕ → Ordᵀ) → Ordᵀ
-Definition-5-23-2 ua = Ordinals⋅ToppedArithmetic.∑₁ (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-5-23-2 ua x = Ordinals⋅ToppedArithmetic.∑₁ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Σ₁
 abbrev pub Σ₁ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -432,23 +432,23 @@ abbrev pub Σ₁ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
 
 -- @generated Definition-5-25
 abbrev pub Definition-5-25 {𝓤} : (ua : Univalence {0}) → (X : ℕ → ◌̇ {𝓤}) → (x : Σ₁ {𝓤} X) → Σ¹ {𝓤} X
-Definition-5-25 ua = TypeTopology⋅SquashedSum.Σ-up {𝓤} (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-5-25 ua X x = TypeTopology⋅SquashedSum.Σ-up {𝓤} (Univalence-gives-FunExt {0, 0} ua ua) X x
 
 -- @generated Definition-5-25-lc
 abbrev pub Definition-5-25-lc : (ua : Univalence {0}) → left-cancellable {0, 0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Y = ℕ∞} ι𝟙
 Definition-5-25-lc ua x x' = ι𝟙-lc (Univalence-gives-FunExt {0, 0} ua ua) x x'
 
--- @generated ∑¹
-abbrev pub ∑¹ : (ua : Univalence {0}) → (x : ℕ → Ordinals⋅ToppedArithmetic.Ordᵀ) → Ordinals⋅ToppedArithmetic.Ordᵀ
-∑¹ ua = Ordinals⋅ToppedArithmetic.∑¹ (Univalence-gives-FunExt {0, 0} ua ua)
-
 -- @generated ∑₁
 abbrev pub ∑₁ : (ua : Univalence {0}) → (x : ℕ → Ordinals⋅ToppedArithmetic.Ordᵀ) → Ordinals⋅ToppedArithmetic.Ordᵀ
-∑₁ ua = Ordinals⋅ToppedArithmetic.∑₁ (Univalence-gives-FunExt {0, 0} ua ua)
+∑₁ ua x = Ordinals⋅ToppedArithmetic.∑₁ (Univalence-gives-FunExt {0, 0} ua ua) x
+
+-- @generated ∑¹
+abbrev pub ∑¹ : (ua : Univalence {0}) → (x : ℕ → Ordinals⋅ToppedArithmetic.Ordᵀ) → Ordinals⋅ToppedArithmetic.Ordᵀ
+∑¹ ua x = Ordinals⋅ToppedArithmetic.∑¹ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Definition-5-25-ordinals
 abbrev pub Definition-5-25-ordinals : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑₁ ua τ)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑¹ ua τ)
-Definition-5-25-ordinals ua = Ordinals⋅Closure.∑-up (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-5-25-ordinals ua τ x = Ordinals⋅Closure.∑-up (Univalence-gives-FunExt {0, 0} ua ua) τ x
 
 -- @generated Definition-5-30
 abbrev pub Definition-5-30 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : ℕ → Ordinal {0}) → Ordinal {0}
@@ -464,7 +464,7 @@ Definition-5-6-Ordinal₃ = Ordinals⋅TrichotomousType.Ordinal₃ {𝓤}
 
 -- @generated Definition-5-9
 abbrev pub Definition-5-9 {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-Definition-5-9 = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤}
+Definition-5-9 x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated Definition-6-1
 abbrev pub Definition-6-1 : ◌̇ {0}
@@ -476,7 +476,7 @@ Definition-6-1-recursion {X = X} = B-rec {𝓤} {X = X}
 
 -- @generated Definition-6-12
 abbrev pub Definition-6-12 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Definition-6-12 pt = is-semidecidable {𝓤} pt
+Definition-6-12 pt x = is-semidecidable {𝓤} pt x
 
 -- @generated Definition-6-12-order
 abbrev pub Definition-6-12-order : (pt : propositional-truncations-exist₁ {0}) → (x : FTS.𝕊 pt) → (x' : FTS.𝕊 pt) → ◌̇ {1}
@@ -500,27 +500,27 @@ Definition-6-12-𝕊 pt = 𝕊 pt
 
 -- @generated Definition-6-19
 abbrev pub Definition-6-19 : (ua : Univalence {0}) → (x : B) → Ordᵀ
-Definition-6-19 ua = Δ (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-6-19 ua x = Δ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated ⟦◌⟧-sup
 abbrev pub ⟦◌⟧-sup : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : B) → Ordinal {0}
-⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = ⟦◌⟧₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr x = ⟦◌⟧₀ ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated Definition-6-2
 abbrev pub Definition-6-2 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : B) → Ordinal {0}
-Definition-6-2 ua₀ ua₁ pt₀ pt₁ pt₂ sr = ⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr
+Definition-6-2 ua₀ ua₁ pt₀ pt₁ pt₂ sr x = ⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated ⟦◌⟧-Σ₁
 abbrev pub ⟦◌⟧-Σ₁ : (ua : Univalence {0}) → (x : B) → Ordinalᵀ {0}
-⟦◌⟧-Σ₁ ua = Δ (Univalence-gives-FunExt {0, 0} ua ua)
+⟦◌⟧-Σ₁ ua x = Δ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Definition-6-22
 abbrev pub Definition-6-22 : (ua : Univalence {0}) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua b)
-Definition-6-22 ua b = ι (Univalence-gives-FunExt {0, 0} ua ua) b
+Definition-6-22 ua b x = ι (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated Definition-6-22-limit-case
 abbrev pub Definition-6-22-limit-case {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (Y : ℕ → ◌̇ {𝓤}) → (x : (n : ℕ) → X n → Y n) → (x' : Σ₁ {𝓤} X) → Σ¹ {𝓤} Y
-Definition-6-22-limit-case ua₀ ua₁ = Σ↑ {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁)
+Definition-6-22-limit-case ua₀ ua₁ X Y x x' = Σ↑ {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X Y x x'
 
 -- @generated Definition-6-28
 abbrev pub Definition-6-28 {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -536,15 +536,15 @@ Definition-6-28-2 {X = X} = is-roots-infimum {𝓤, 𝓥} {X = X}
 
 -- @generated Definition-6-28-topped
 abbrev pub Definition-6-28-topped {𝓤} : (x : Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-Definition-6-28-topped = Ordinals⋅ToppedType.has-infs-of-complemented-subsets {𝓤}
+Definition-6-28-topped x = Ordinals⋅ToppedType.has-infs-of-complemented-subsets {𝓤} x
 
 -- @generated ⟦◌⟧-sup¹
 abbrev pub ⟦◌⟧-sup¹ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : B) → Ordinal {0}
-⟦◌⟧-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr = ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+⟦◌⟧-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr x = ⟦◌⟧₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated Definition-6-6-sup¹
 abbrev pub Definition-6-6-sup¹ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : B) → Ordinal {0}
-Definition-6-6-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr = ⟦◌⟧-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+Definition-6-6-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr x = ⟦◌⟧-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated Ordinal₃
 abbrev pub Ordinal₃ {𝓤} : ◌̇ {𝓤 + 1}
@@ -552,19 +552,19 @@ Ordinal₃ = Ordinals⋅TrichotomousType.Ordinal₃ {𝓤}
 
 -- @generated ⟦◌⟧-Σ
 abbrev pub ⟦◌⟧-Σ : (ua : Univalence {0}) → (x : B) → Ordinal₃ {0}
-⟦◌⟧-Σ ua = ⟦◌⟧₃ ua
+⟦◌⟧-Σ ua x = ⟦◌⟧₃ ua x
 
 -- @generated Definition-6-6-Σ
 abbrev pub Definition-6-6-Σ : (ua : Univalence {0}) → (x : B) → Ordinal₃ {0}
-Definition-6-6-Σ ua = ⟦◌⟧-Σ ua
+Definition-6-6-Σ ua x = ⟦◌⟧-Σ ua x
 
 -- @generated ⟦◌⟧-Σ¹
 abbrev pub ⟦◌⟧-Σ¹ : (ua : Univalence {0}) → (x : B) → Ordinalᵀ {0}
-⟦◌⟧-Σ¹ ua = ⟦◌⟧₁ ua
+⟦◌⟧-Σ¹ ua x = ⟦◌⟧₁ ua x
 
 -- @generated Definition-6-6-Σ¹
 abbrev pub Definition-6-6-Σ¹ : (ua : Univalence {0}) → (x : B) → Ordinalᵀ {0}
-Definition-6-6-Σ¹ ua = ⟦◌⟧-Σ¹ ua
+Definition-6-6-Σ¹ ua x = ⟦◌⟧-Σ¹ ua x
 
 -- @generated Definition-7-1
 abbrev pub Definition-7-1 : (ua : Univalence {0}) → ◌̇ {1}
@@ -576,7 +576,7 @@ Definition-7-1-Δ ua = λ r. (r).pr₁
 
 -- @generated Definition-7-10
 abbrev pub Definition-7-10 : (ua : Univalence {0}) → (x : B) → IRC.E ua
-Definition-7-10 ua = B-to-E (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-7-10 ua x = B-to-E (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Definition-7-14
 abbrev pub Definition-7-14 {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → ◌̇ {𝓤}
@@ -584,23 +584,23 @@ Definition-7-14 {X = X} = is-limit-point {𝓤} {X = X}
 
 -- @generated Definition-7-15
 abbrev pub Definition-7-15 : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → 𝟚
-Definition-7-15 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ℓ (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-7-15 ua ν x = Ordinals⋅InductiveRecursiveCodesInterpretations.ℓ (Univalence-gives-FunExt {0, 0} ua ua) ν x
 
 -- @generated Definition-7-4
 abbrev pub Definition-7-4 : (ua : Univalence {0}) → (x : IRC.E ua) → Ordᵀ
-Definition-7-4 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-7-4 ua x = Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Definition-7-4-extension
 abbrev pub Definition-7-4-extension : (ua : Univalence {0}) → (ν : IRC.E ua) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν) → IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua ν)) → Ordᵀ
-Definition-7-4-extension ua = 𝓚 (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-7-4-extension ua ν A x = 𝓚 (Univalence-gives-FunExt {0, 0} ua ua) ν A x
 
 -- @generated Definition-7-4-ι
 abbrev pub Definition-7-4-ι : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua ν)
-Definition-7-4-ι ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-7-4-ι ua ν x = Ordinals⋅InductiveRecursiveCodesInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) ν x
 
 -- @generated Definition-7-4-ι-is-embedding
 abbrev pub Definition-7-4-ι-is-embedding : (ua : Univalence {0}) → (ν : IRC.E ua) → is-embedding {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) ν)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν)} (IRC.ι ua ν)
-Definition-7-4-ι-is-embedding ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-embedding (Univalence-gives-FunExt {0, 0} ua ua)
+Definition-7-4-ι-is-embedding ua ν = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-embedding (Univalence-gives-FunExt {0, 0} ua ua) ν
 
 -- @generated Example-3-1
 abbrev pub Example-3-1 : ◌̇ {0}
@@ -612,11 +612,11 @@ Example-3-1' ua = ℕ∞-retract-of-Cantor (Univalence-gives-FunExt {0, 0} ua ua
 
 -- @generated is-homomorphism
 abbrev pub is-homomorphism {𝓤} : {X : ◌̇ {𝓤}} → (x : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → (x' : X → ℕ∞) → ◌̇ {𝓤}
-is-homomorphism = CoNaturals⋅UniversalProperty.is-homomorphism
+is-homomorphism {X = X} x x' = CoNaturals⋅UniversalProperty.is-homomorphism {𝓤} {X = X} x x'
 
 -- @generated Example-3-1''
 abbrev pub Example-3-1'' {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → {X : ◌̇ {𝓤}} → (κ : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → existsUnique {𝓤, 𝓤} (X → ℕ∞) (is-homomorphism {𝓤} {X = X} κ)
-Example-3-1'' ua₀ ua₁ {X = X} = PRED-is-the-homotopy-final-coalgebra {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) {X = X}
+Example-3-1'' ua₀ ua₁ {X = X} κ = PRED-is-the-homotopy-final-coalgebra {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) {X = X} κ
 
 -- @generated Example-3-1-LPO
 abbrev pub Example-3-1-LPO : (ua : Univalence {0}) → ◌↔◌ {0, 0} (is-compact {0} ℕ) LPO'
@@ -632,15 +632,15 @@ Example-4-28 ua = -LPO→ℕ--is-compact∙ (Univalence-gives-FunExt {0, 0} ua u
 
 -- @generated 𝔹
 abbrev pub 𝔹 : (x : ℕ) → ◌̇ {0}
-𝔹 = TypeTopology⋅BoundedDecreasingSequences.𝔹
+𝔹 x = TypeTopology⋅BoundedDecreasingSequences.𝔹 x
 
 -- @generated Example-4-39
 abbrev pub Example-4-39 : (ua : Univalence {0}) → (k' : ℕ) → is-compact∙ {0} (𝔹 k')
-Example-4-39 ua = 𝔹-is-compact∙ (Univalence-gives-FunExt {0, 0} ua ua)
+Example-4-39 ua k' = 𝔹-is-compact∙ (Univalence-gives-FunExt {0, 0} ua ua) k'
 
 -- @generated Example-4-39'
 abbrev pub Example-4-39' : (ua : Univalence {0}) → (k' : ℕ) → is-totally-separated {0} (𝔹 k')
-Example-4-39' ua = 𝔹-is-totally-separated (Univalence-gives-FunExt {0, 0} ua ua)
+Example-4-39' ua k' = 𝔹-is-totally-separated (Univalence-gives-FunExt {0, 0} ua ua) k'
 
 -- @generated Example-5-18
 abbrev pub Example-5-18 : (x : ℕ∞) → (x' : ℕ∞) → ◌̇ {0}
@@ -672,7 +672,7 @@ abbrev pub ω : Ord
 
 -- @generated succₒ
 abbrev pub succₒ {𝓤} : (x : Ordinal {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-succₒ = Ordinals⋅ToppedArithmetic.succₒ
+succₒ x = Ordinals⋅ToppedArithmetic.succₒ {𝓤} x
 
 -- @generated 𝟙ᵒ
 abbrev pub 𝟙ᵒ {𝓤} : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
@@ -692,11 +692,11 @@ Example-6-24' ua = ∑¹-of-𝟙ᵒ (Univalence-gives-FunExt {0, 0} ua ua)
 
 -- @generated top
 abbrev pub top {𝓤} : (τ : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ
-top = Ordinals⋅ToppedType.top
+top τ = Ordinals⋅ToppedType.top {𝓤} τ
 
 -- @generated Example-6-24''
 abbrev pub Example-6-24'' : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → is-isolated {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = (Ordinals⋅ToppedArithmetic.succₒ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } }).pr₁.pr₁} (λ x. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (topped-ordinals-injectivity.◌↗◌ {0, 0, 0} (Univalence-gives-FunExt {0 ⊔ 0, 0} ua ua) {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.succₒ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } })} τ record { pr₁ = inl ; pr₂ = inl-is-embedding {0, 0} ℕ (𝟙 {0}) } x))} (top {0} (∑₁ ua τ))
-Example-6-24'' ua = ∑₁-top-is-isolated (Univalence-gives-FunExt {0, 0} ua ua)
+Example-6-24'' ua τ = ∑₁-top-is-isolated (Univalence-gives-FunExt {0, 0} ua ua) τ
 
 -- @generated Tℤ
 abbrev pub Tℤ : (ua : Univalence {0}) → (pt : propositional-truncations-exist₁ {1}) → ◌̇ {1}
@@ -740,19 +740,19 @@ Examples-3-13-2 = simple-type
 
 -- @generated Examples-3-13-2'
 abbrev pub Examples-3-13-2' : (ua : Univalence {0}) → {X : ◌̇ {0}} → (x : simple-type X) → is-totally-separated {0} X
-Examples-3-13-2' ua {X = X} = simple-types-are-totally-separated (Univalence-gives-FunExt {0, 0} ua ua) {X = X}
+Examples-3-13-2' ua {X = X} x = simple-types-are-totally-separated (Univalence-gives-FunExt {0, 0} ua ua) {X = X} x
 
 -- @generated Examples-3-13-2''
 abbrev pub Examples-3-13-2'' : (ua : Univalence {0}) → {X : ◌̇ {0}} → (x : simple-type X) → retract◌of◌ {0, 0} ℕ X
-Examples-3-13-2'' ua {X = X} = ℕ-is-retract-of-any-simple-type (Univalence-gives-FunExt {0, 0} ua ua) {X = X}
+Examples-3-13-2'' ua {X = X} x = ℕ-is-retract-of-any-simple-type (Univalence-gives-FunExt {0, 0} ua ua) {X = X} x
 
 -- @generated Examples-3-13-2-pointed
 abbrev pub Examples-3-13-2-pointed : {X : ◌̇ {0}} → (x : simple-type X) → X
-Examples-3-13-2-pointed {X = X} = simple-types-pointed {X = X}
+Examples-3-13-2-pointed {X = X} x = simple-types-pointed {X = X} x
 
 -- @generated Examples-3-13-2-r
 abbrev pub Examples-3-13-2-r : (ua : Univalence {0}) → {X : ◌̇ {0}} → (A : ◌̇ {0}) → (x : retract◌of◌ {0, 0} A ℕ) → (x' : simple-type X) → retract◌of◌ {0, 0} A X
-Examples-3-13-2-r ua {X = X} A = simple-types-r (Univalence-gives-FunExt {0, 0} ua ua) {X = X} A
+Examples-3-13-2-r ua {X = X} A x x' = simple-types-r (Univalence-gives-FunExt {0, 0} ua ua) {X = X} A x x'
 
 -- @generated Examples-3-13-2-r-step
 abbrev pub Examples-3-13-2-r-step {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (A : ◌̇ {𝓦}) → (x : X) → (x' : retract◌of◌ {𝓦, 𝓥} A Y) → retract◌of◌ {𝓦, 𝓤 ⊔ 𝓥} A (X → Y)
@@ -808,15 +808,15 @@ Examples-4-22-2 ua wlpo = discrete-to-power-Π-compact-is-discrete {0, 0} (Univa
 
 -- @generated is-Π-compact
 abbrev pub is-Π-compact {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-Π-compact = TypeTopology⋅WeaklyCompactTypes.is-Π-compact
+is-Π-compact x = TypeTopology⋅WeaklyCompactTypes.is-Π-compact {𝓤} x
 
 -- @generated Examples-4-26-1
 abbrev pub Examples-4-26-1 : (ua : Univalence {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {X : ◌̇ {0}} → (x : simple-type X) → (x' : is-Π-compact {0} X) → is-Π-compact {0} ℕ
-Examples-4-26-1 ua pt₀ pt₁ {X = X} = stcwlpo' (Univalence-gives-FunExt {0, 0} ua ua) pt₀ pt₁ {X = X}
+Examples-4-26-1 ua pt₀ pt₁ {X = X} x x' = stcwlpo' (Univalence-gives-FunExt {0, 0} ua ua) pt₀ pt₁ {X = X} x x'
 
 -- @generated Examples-4-26-2
 abbrev pub Examples-4-26-2 : (ua : Univalence {0}) → (x : is-Π-compact {0} (ℕ∞ → 𝟚)) → WLPO
-Examples-4-26-2 ua = -ℕ∞→𝟚--compact-implies-WLPO (Univalence-gives-FunExt {0, 0} ua ua)
+Examples-4-26-2 ua x = -ℕ∞→𝟚--compact-implies-WLPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Examples-4-5-1
 abbrev pub Examples-4-5-1 {𝓤} : (n : ℕ) → is-Compact {0, 𝓤} (Fin n)
@@ -832,7 +832,7 @@ Examples-4-5-2 ua = record { pr₁ = compact-ℕ-gives-LPO (Univalence-gives-Fun
 
 -- @generated is-∃-compact
 abbrev pub is-∃-compact {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-∃-compact pt = TypeTopology⋅WeaklyCompactTypes.is-∃-compact {𝓤} pt
+is-∃-compact pt x = TypeTopology⋅WeaklyCompactTypes.is-∃-compact {𝓤} pt x
 
 -- @generated Examples-4-5-3
 abbrev pub Examples-4-5-3 : (ua : Univalence {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → ◌↔◌ {0, 0} (is-∃-compact {0} pt₀ ℕ) LPO
@@ -860,7 +860,7 @@ Examples-4-7-3' ua = ℕ∞-has-inf (Univalence-gives-FunExt {0, 0} ua ua)
 
 -- @generated has-infs-of-complemented-subsets
 abbrev pub has-infs-of-complemented-subsets {𝓤} : (x : Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) → ◌̇ {𝓤}
-has-infs-of-complemented-subsets = Ordinals⋅ToppedType.has-infs-of-complemented-subsets
+has-infs-of-complemented-subsets x = Ordinals⋅ToppedType.has-infs-of-complemented-subsets {𝓤} x
 
 -- @generated Examples-4-7-3''
 abbrev pub Examples-4-7-3'' : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → has-infs-of-complemented-subsets {0} (ℕ∞ᵒ ua₀)
@@ -868,7 +868,7 @@ Examples-4-7-3'' ua₀ ua₁ = ℕ∞ᵒ-has-infs-of-complemented-subsets (Univa
 
 -- @generated Examples-5-3-prop-ordinal
 abbrev pub Examples-5-3-prop-ordinal {𝓤} : (P : ◌̇ {𝓤}) → (x : is-prop {𝓤} P) → Ordinal {𝓤}
-Examples-5-3-prop-ordinal = prop-ordinal {𝓤}
+Examples-5-3-prop-ordinal P x = prop-ordinal {𝓤} P x
 
 -- @generated Examples-5-3-Ωₒ
 abbrev pub Examples-5-3-Ωₒ : (ua : Univalence {0}) → Ordinal {1}
@@ -952,7 +952,7 @@ Lemma-3-4-2 {X = X} = isolated-points-are-h-isolated {𝓤} {X = X}
 
 -- @generated Lemma-3-4-3
 abbrev pub Lemma-3-4-3 {𝓤} : (ua : Univalence {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → is-prop {𝓤} (is-isolated {𝓤} {X = X} x)
-Lemma-3-4-3 ua {X = X} = being-isolated-is-prop {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) {X = X}
+Lemma-3-4-3 ua {X = X} x = being-isolated-is-prop {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) {X = X} x
 
 -- @generated Lemma-3-4-3'
 abbrev pub Lemma-3-4-3' {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → is-prop {𝓤} (is-discrete {𝓤} X)
@@ -1008,11 +1008,11 @@ abbrev pub Π-extension {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {�
 
 -- @generated Lemma-4-32-1
 abbrev pub Lemma-4-32-1 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j' : X → Y) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} j') → (x' : X) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} (Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j' (j' x')) (f x')
-Lemma-4-32-1 ua₀ ua₁ {X = X} {Y = Y} = Π-extension-property {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = Y}
+Lemma-4-32-1 ua₀ ua₁ {X = X} {Y = Y} f j' x x' = Π-extension-property {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = Y} f j' x x'
 
 -- @generated Lemma-4-32-2
 abbrev pub Lemma-4-32-2 {𝓤 𝓥 𝓦 𝓣} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → ◌̇ {𝓦}) → (j' : X → Y) → (y : Y) → (x : (x : X) → ◌≠◌ {𝓥} {X = Y} (j' x) y) → ◌≃◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} (Π-extension {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} f j' y) (𝟙 {𝓣})
-Lemma-4-32-2 ua₀ ua₁ {X = X} {Y = Y} f j' = Π-extension-out-of-range {𝓤, 𝓥, 𝓦, 𝓣} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = Y} f j'
+Lemma-4-32-2 ua₀ ua₁ {X = X} {Y = Y} f j' y x = Π-extension-out-of-range {𝓤, 𝓥, 𝓦, 𝓣} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = Y} f j' y x
 
 -- @generated ◌/◌
 abbrev pub ◌/◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → ◌̇ {𝓦}) → (x' : X → Y) → (x'' : Y) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
@@ -1020,11 +1020,11 @@ abbrev pub ◌/◌ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} 
 
 -- @generated Lemma-4-35
 abbrev pub Lemma-4-35 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (j' : X → A) → (Y : X → ◌̇ {𝓦}) → (x : (x : X) → is-totally-separated {𝓦} (Y x)) → (a : A) → is-totally-separated {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (◌/◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = A} Y j' a)
-Lemma-4-35 ua₀ ua₁ {X = X} {A = A} = /-is-totally-separated {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {A = A}
+Lemma-4-35 ua₀ ua₁ {X = X} {A = A} j' Y x a = /-is-totally-separated {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {A = A} j' Y x a
 
 -- @generated Lemma-4-36-1
 abbrev pub Lemma-4-36-1 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {K : ◌̇ {𝓥}} → (Y : X → ◌̇ {𝓦}) → (Z' : X → ◌̇ {𝓦}) → (j' : X → K) → (x : (x : X) → retract◌of◌ {𝓦, 𝓦} (Y x) (Z' x)) → (k' : K) → retract◌of◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (◌/◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = K} Y j' k') (◌/◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = K} Z' j' k')
-Lemma-4-36-1 ua₀ ua₁ {X = X} {K = K} = retract-extension {𝓤, 𝓥, 𝓦, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = K}
+Lemma-4-36-1 ua₀ ua₁ {X = X} {K = K} Y Z' j' x k' = retract-extension {𝓤, 𝓥, 𝓦, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {Y = K} Y Z' j' x k'
 
 -- @generated Lemma-4-36-2
 abbrev pub Lemma-4-36-2 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {K : ◌̇ {𝓥}} → (Y : X → ◌̇ {𝓦}) → (Z' : X → ◌̇ {𝓦}) → (j' : X → K) → (x : (x : X) → retract◌of◌ {𝓦, 𝓦} (Y x) (Z' x)) → retract◌of◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (MLTT⋅Sigma-Type.Σ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = K} (◌/◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = K} Y j')) (MLTT⋅Sigma-Type.Σ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = K} (◌/◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = K} Z' j'))
@@ -1040,7 +1040,7 @@ Lemma-4-37-1 = refl {x = Σ¹ {0} (λ x. Cantor)}
 
 -- @generated 𝔻
 abbrev pub 𝔻 {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-𝔻 = TypeTopology⋅DelayMonad.𝔻
+𝔻 x = TypeTopology⋅DelayMonad.𝔻 {𝓤} x
 
 -- @generated Lemma-4-37-2
 abbrev pub Lemma-4-37-2 : (ua : Univalence {0}) → ◌≃◌ {0, 0} (𝔻 {0} Cantor) Cantor
@@ -1076,11 +1076,11 @@ Lemma-5-10 {X = X} {Y = Y} = plus.well-order {𝓤, 𝓥, 𝓦} {X = X} {Y = Y}
 
 -- @generated Lemma-5-12-extensional
 abbrev pub Lemma-5-12-extensional {𝓤 𝓥 𝓦 𝓣} : (ua₀ : Univalence {𝓥}) → (ua₁ : Univalence {𝓥 ⊔ 𝓣}) → (ua₂ : Univalence {𝓣}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : Y → Y → ◌̇ {𝓣}) → (x : is-well-order {𝓤, 𝓦} {X = X} -<-) → (x' : is-well-order {𝓥, 𝓣} {X = Y} -≺-) → is-well-order {𝓤 ⊔ 𝓥, (𝓥 ⊔ 𝓦) ⊔ 𝓣} {X = ◌×'◌ {𝓤, 𝓥} X Y} (times.order {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-)
-Lemma-5-12-extensional ua₀ ua₁ ua₂ {X = X} {Y = Y} -<- -≺- = times.well-order {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- (Univalence-gives-FunExt {𝓥, 𝓣} ua₀ ua₁) (Univalence-gives-FunExt {𝓣, 𝓣} ua₂ ua₂)
+Lemma-5-12-extensional ua₀ ua₁ ua₂ {X = X} {Y = Y} -<- -≺- x x' = times.well-order {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- (Univalence-gives-FunExt {𝓥, 𝓣} ua₀ ua₁) (Univalence-gives-FunExt {𝓣, 𝓣} ua₂ ua₂) x x'
 
 -- @generated Lemma-5-12-prop-valued
 abbrev pub Lemma-5-12-prop-valued {𝓤 𝓥 𝓦 𝓣} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓦}) → (ua₂ : Univalence {𝓦}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : (x : X) → Y x → Y x → ◌̇ {𝓣}) → (x : is-prop-valued {𝓤, 𝓦} {X = X} -<-) → (x' : is-well-founded {𝓤, 𝓦} {X = X} -<-) → (x'' : is-extensional {𝓤, 𝓦} {X = X} -<-) → (x''' : (x''' : X) → is-prop-valued {𝓥, 𝓣} {X = Y x'''} (-≺- x''')) → is-prop-valued {𝓤 ⊔ 𝓥, (𝓤 ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} (sum.order {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-)
-Lemma-5-12-prop-valued ua₀ ua₁ ua₂ {X = X} {Y = Y} -<- -≺- = sum.prop-valued {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- (Univalence-gives-FunExt {𝓤, 𝓦} ua₀ ua₁) (Univalence-gives-FunExt {𝓦, 𝓦} ua₂ ua₂)
+Lemma-5-12-prop-valued ua₀ ua₁ ua₂ {X = X} {Y = Y} -<- -≺- x x' x'' x''' = sum.prop-valued {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺- (Univalence-gives-FunExt {𝓤, 𝓦} ua₀ ua₁) (Univalence-gives-FunExt {𝓦, 𝓦} ua₂ ua₂) x x' x'' x'''
 
 -- @generated Lemma-5-12-transitive
 abbrev pub Lemma-5-12-transitive {𝓤 𝓥 𝓦 𝓣} : {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (-<- : X → X → ◌̇ {𝓦}) → (-≺- : (x : X) → Y x → Y x → ◌̇ {𝓣}) → (x : is-transitive {𝓤, 𝓦} {X = X} -<-) → (x' : (x' : X) → is-transitive {𝓥, 𝓣} {X = Y x'} (-≺- x')) → is-transitive {𝓤 ⊔ 𝓥, (𝓤 ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y} (sum.order {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} -<- -≺-)
@@ -1105,19 +1105,19 @@ h τ τ' υ υ' f g φ γ' z w (inr w1) = h-inr {𝓤} τ τ' υ υ' f g φ γ' 
 
 -- @generated Lemma-5-14-1
 abbrev pub Lemma-5-14-1 {𝓤} : (τ : Ordinal {𝓤}) → (τ' : Ordinal {𝓤}) → (υ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ → Ordinal {𝓤}) → (υ' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ' → Ordinal {𝓤}) → (f : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ') → (g : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' (f x))) → (x : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (underlying-type-of-ordinal {𝓤}).underlying-order τ x y → (underlying-type-of-ordinal {𝓤}).underlying-order τ' (f x) (f y)) → (x' : (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')) → (underlying-type-of-ordinal {𝓤}).underlying-order (υ x') a b → (underlying-type-of-ordinal {𝓤}).underlying-order (υ' (f x')) (g x' a) (g x' b)) → (z : Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) (λ x''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x''))) → (w : Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) (λ x''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x''))) → (x'' : slex-order {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {Y = λ x''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x'')} ((underlying-type-of-ordinal {𝓤}).underlying-order τ) (λ x''. (underlying-type-of-ordinal {𝓤}).underlying-order (υ x'')) z w) → slex-order {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {Y = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x''')} ((underlying-type-of-ordinal {𝓤}).underlying-order τ') (λ x'''. (underlying-type-of-ordinal {𝓤}).underlying-order (υ' x''')) (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x''')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x''')} f g z) (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x''')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x''')} f g w)
-Lemma-5-14-1 τ τ' υ υ' f g φ γ' = h {𝓤} τ τ' υ υ' f g φ γ'
-
--- @generated ∑
-abbrev pub ∑ {𝓤} : (ua : Univalence {𝓤}) → (τ : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → (x : (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-∑ ua = Ordinals⋅ToppedArithmetic.∑ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Lemma-5-14-1 τ τ' υ υ' f g φ γ' z w x = h {𝓤} τ τ' υ υ' f g φ γ' z w x
 
 -- @generated is-order-preserving
 abbrev pub is-order-preserving : (τ : Ordinals⋅Closure.Ordᵀ) → (υ : Ordinals⋅Closure.Ordᵀ) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) → ◌̇ {0}
-is-order-preserving = Ordinals⋅Closure.is-order-preserving
+is-order-preserving τ υ x = Ordinals⋅Closure.is-order-preserving τ υ x
+
+-- @generated ∑
+abbrev pub ∑ {𝓤} : (ua : Univalence {𝓤}) → (τ : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → (x : (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
+∑ ua τ x = Ordinals⋅ToppedArithmetic.∑ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) τ x
 
 -- @generated Lemma-5-14-1-topped
 abbrev pub Lemma-5-14-1-topped : (ua : Univalence {0}) → (τ : Ordᵀ) → (υ : Ordᵀ) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → Ordᵀ) → (B : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ → Ordᵀ) → (f : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) → (g : (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (A x) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (B (f x))) → (x : is-order-preserving τ υ f) → (x' : (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) → is-order-preserving (A x') (B (f x')) (g x')) → is-order-preserving (∑ {0} ua τ A) (∑ {0} ua υ B) (pair-fun {0, 0, 0, 0} {X = (τ).pr₁.pr₁} {A = λ x''. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (A x'')} {Y = (υ).pr₁.pr₁} {B = λ x''. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (B x'')} f g)
-Lemma-5-14-1-topped ua = pair-fun-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua)
+Lemma-5-14-1-topped ua τ υ A B f g x x' = pair-fun-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua) τ υ A B f g x x'
 
 -- @generated e'
 abbrev pub e' {𝓤} : (τ : Ordinal {𝓤}) → (τ' : Ordinal {𝓤}) → (υ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ → Ordinal {𝓤}) → (υ' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ' → Ordinal {𝓤}) → (f : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ') → (g : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' (f x))) → (φ : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (underlying-type-of-ordinal {𝓤}).underlying-order τ' (f x) (f y) → (underlying-type-of-ordinal {𝓤}).underlying-order τ x y) → (e'' : is-embedding {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} f) → (γ' : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x)) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x)) → (underlying-type-of-ordinal {𝓤}).underlying-order (υ' (f x)) (g x a) (g x b) → (underlying-type-of-ordinal {𝓤}).underlying-order (υ x) a b) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x)) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ y)) → (r : ◌＝◌ {𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')} f g record { pr₁ = x ; pr₂ = a }).pr₁ (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')} f g record { pr₁ = y ; pr₂ = b }).pr₁) → (l : (underlying-type-of-ordinal {𝓤}).underlying-order (υ' (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')} f g record { pr₁ = y ; pr₂ = b }).pr₁) (transport {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} (λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')) {x = (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')} f g record { pr₁ = x ; pr₂ = a }).pr₁} {y = (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')} f g record { pr₁ = y ; pr₂ = b }).pr₁} r (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')} f g record { pr₁ = x ; pr₂ = a }).pr₂) (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x')} f g record { pr₁ = y ; pr₂ = b }).pr₂) → is-equiv {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} x y} {Y = ◌＝◌ {𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} (f x) (f y)} (ap {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} f {x = x} {x' = y})
@@ -1154,15 +1154,15 @@ m τ τ' υ υ' f g φ e'' γ' r' r'' (inr r''') = let r = c {𝓤} τ τ' υ υ
 
 -- @generated Lemma-5-14-2
 abbrev pub Lemma-5-14-2 {𝓤} : (τ : Ordinal {𝓤}) → (τ' : Ordinal {𝓤}) → (υ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ → Ordinal {𝓤}) → (υ' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ' → Ordinal {𝓤}) → (f : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ') → (g : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' (f x))) → (x : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (underlying-type-of-ordinal {𝓤}).underlying-order τ' (f x) (f y) → (underlying-type-of-ordinal {𝓤}).underlying-order τ x y) → (x' : is-embedding {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} f) → (x'' : (x'' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x'')) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x'')) → (underlying-type-of-ordinal {𝓤}).underlying-order (υ' (f x'')) (g x'' a) (g x'' b) → (underlying-type-of-ordinal {𝓤}).underlying-order (υ x'') a b) → (z : Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) (λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x'''))) → (w : Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ) (λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x'''))) → (x''' : slex-order {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {Y = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x''')} ((underlying-type-of-ordinal {𝓤}).underlying-order τ') (λ x'''. (underlying-type-of-ordinal {𝓤}).underlying-order (υ' x''')) (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x''')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x''')} f g z) (pair-fun {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {A = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x''')} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ'} {B = λ x'''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ' x''')} f g w)) → slex-order {𝓤, 𝓤, 𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ τ} {Y = λ x''''. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x'''')} ((underlying-type-of-ordinal {𝓤}).underlying-order τ) (λ x''''. (underlying-type-of-ordinal {𝓤}).underlying-order (υ x'''')) z w
-Lemma-5-14-2 τ τ' υ υ' f g φ e'' γ' = m {𝓤} τ τ' υ υ' f g φ e'' γ'
+Lemma-5-14-2 τ τ' υ υ' f g φ e'' γ' z w x = m {𝓤} τ τ' υ υ' f g φ e'' γ' z w x
 
 -- @generated is-order-reflecting
 abbrev pub is-order-reflecting : (τ : Ordinals⋅Closure.Ordᵀ) → (υ : Ordinals⋅Closure.Ordᵀ) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) → ◌̇ {0}
-is-order-reflecting = Ordinals⋅Closure.is-order-reflecting
+is-order-reflecting τ υ x = Ordinals⋅Closure.is-order-reflecting τ υ x
 
 -- @generated Lemma-5-14-2-topped
 abbrev pub Lemma-5-14-2-topped : (ua : Univalence {0}) → (τ : Ordᵀ) → (υ : Ordᵀ) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → Ordᵀ) → (B : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ → Ordᵀ) → (f : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ) → (g : (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (A x) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (B (f x))) → (x : is-order-reflecting τ υ f) → (x' : is-embedding {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ υ} f) → (x'' : (x'' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ τ) → is-order-reflecting (A x'') (B (f x'')) (g x'')) → is-order-reflecting (∑ {0} ua τ A) (∑ {0} ua υ B) (pair-fun {0, 0, 0, 0} {X = (τ).pr₁.pr₁} {A = λ x'''. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (A x''')} {Y = (υ).pr₁.pr₁} {B = λ x'''. (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (B x''')} f g)
-Lemma-5-14-2-topped ua = pair-fun-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua)
+Lemma-5-14-2-topped ua τ υ A B f g x x' x'' = pair-fun-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua) τ υ A B f g x x' x''
 
 -- @generated Lemma-5-16
 abbrev pub Lemma-5-16 {𝓤} : (ua : Univalence {𝓤}) → (τ : Ordinal₃ {𝓤}) → (υ : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ → Ordinal {𝓤}) → is-well-order {𝓤, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = (τ).pr₁.pr₁} (λ x. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x))} (sum.order {𝓤, 𝓤, 𝓤, 𝓤} {X = (τ).pr₁.pr₁} {Y = λ x. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (υ x)} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {𝓤}).underlying-order τ) (λ x. (underlying-type-of-ordinal {𝓤}).underlying-order (υ x)))
@@ -1174,35 +1174,35 @@ underlying-type-of-3-ordinal = Ordinals⋅TrichotomousType.underlying-type-of-3-
 
 -- @generated Lemma-5-16-trichotomous
 abbrev pub Lemma-5-16-trichotomous {𝓤} : (ua : Univalence {𝓤}) → (τ : Ordinal₃ {𝓤}) → (x : (underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ → Ordinal₃ {𝓤}) → Ordinal₃ {𝓤}
-Lemma-5-16-trichotomous ua = ∑³ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Lemma-5-16-trichotomous ua τ x = ∑³ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) τ x
 
 -- @generated Lemma-5-19
 abbrev pub Lemma-5-19 {𝓤} : (ua : Univalence {𝓤}) → (τ : Ordinalᵀ {𝓤}) → (x : (underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ → Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-Lemma-5-19 ua = Ordinals⋅ToppedArithmetic.∑ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Lemma-5-19 ua τ x = Ordinals⋅ToppedArithmetic.∑ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) τ x
 
 -- @generated Lemma-5-19'
 abbrev pub Lemma-5-19' {𝓤} : (ua : Univalence {𝓤}) → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → Ordinalᵀ {𝓤}) → Ordinal {𝓤}
-Lemma-5-19' ua = Ordinals⋅ToppedArithmetic.∑ₒ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Lemma-5-19' ua α x = Ordinals⋅ToppedArithmetic.∑ₒ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) α x
 
 -- @generated Lemma-5-2
 abbrev pub Lemma-5-2 {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-prop-valued {𝓤, 𝓥} {X = X} -<-) → (x' : is-extensional {𝓤, 𝓥} {X = X} -<-) → is-set {𝓤} X
-Lemma-5-2 ua₀ ua₁ ua₂ {X = X} -<- = extensionally-ordered-types-are-sets {𝓤, 𝓥} {X = X} -<- (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓥, 𝓥} ua₂ ua₂)
+Lemma-5-2 ua₀ ua₁ ua₂ {X = X} -<- x x' = extensionally-ordered-types-are-sets {𝓤, 𝓥} {X = X} -<- (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓥, 𝓥} ua₂ ua₂) x x'
 
 -- @generated Lemma-5-20
 abbrev pub Lemma-5-20 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (x : X → Ordinal {𝓦}) → (x' : ◌↪◌ {𝓤, 𝓥} X A) → (x'' : A) → Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-Lemma-5-20 ua₀ ua₁ {X = X} {A = A} = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = X} {J = A}
+Lemma-5-20 ua₀ ua₁ {X = X} {A = A} x x' x'' = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = X} {J = A} x x' x''
 
 -- @generated Lemma-5-21
 abbrev pub Lemma-5-21 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (x : X → Ordinalᵀ {𝓦}) → (x' : ◌↪◌ {𝓤, 𝓥} X A) → (x'' : A) → Ordinalᵀ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-Lemma-5-21 ua₀ ua₁ {X = X} {A = A} = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = X} {J = A}
+Lemma-5-21 ua₀ ua₁ {X = X} {A = A} x x' x'' = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = X} {J = A} x x' x''
 
 -- @generated ◌↗◌
 abbrev pub ◌↗◌ {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (x : I → Ordinal {𝓦}) → (x' : ◌↪◌ {𝓤, 𝓥} I J) → (x'' : J) → Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌↗◌ ua₀ ua₁ = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁)
+◌↗◌ ua₀ ua₁ {I = I'} {J = J''} x x' x'' = ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = I'} {J = J''} x x' x''
 
 -- @generated Lemma-5-22
 abbrev pub Lemma-5-22 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → (A : ◌̇ {𝓥}) → (α : X → Ordinal {𝓦}) → (𝓮 : ◌↪◌ {𝓤, 𝓥} X A) → (x : X) → ◌≃ₒ◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} (◌↗◌ {𝓤, 𝓥, 𝓦} ua₀ ua₁ {I = X} {J = A} α 𝓮 ((𝓮).pr₁ x)) (α x)
-Lemma-5-22 ua₀ ua₁ {X = X} A = ordinals-injectivity.↗-propertyₒ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = X} A
+Lemma-5-22 ua₀ ua₁ {X = X} A α 𝓮 x = ordinals-injectivity.↗-propertyₒ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = X} A α 𝓮 x
 
 -- @generated ainjective-type
 abbrev pub ainjective-type {𝓦 𝓤 𝓥} : (x : ◌̇ {𝓦}) → ◌̇ {((𝓤 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓦}
@@ -1210,11 +1210,11 @@ ainjective-type x = InjectiveTypes⋅Blackboard.ainjective-type {𝓦, 𝓤, �
 
 -- @generated Lemma-5-22-ainjective
 abbrev pub Lemma-5-22-ainjective {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (Ordinal {𝓤 ⊔ 𝓥})
-Lemma-5-22-ainjective ua₀ ua₁ = ordinals-injectivity.Ordinal-is-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₁)
+Lemma-5-22-ainjective ua₀ ua₁ x = ordinals-injectivity.Ordinal-is-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₁) x
 
 -- @generated Lemma-5-22-ainjective-TS
 abbrev pub Lemma-5-22-ainjective-TS {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (x : is-univalent {𝓤 ⊔ 𝓥}) → ainjective-type {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤, 𝓥} (TSOrdinal {𝓤 ⊔ 𝓥})
-Lemma-5-22-ainjective-TS ua₀ ua₁ = TSOrdinal-is-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₁)
+Lemma-5-22-ainjective-TS ua₀ ua₁ x = TSOrdinal-is-ainjective {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} ua₀ ua₀) (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} ua₀ ua₁) x
 
 -- @generated 𝟙ₒ
 abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
@@ -1222,27 +1222,27 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ∑ₒ
 abbrev pub ∑ₒ {𝓤} : (ua : Univalence {𝓤}) → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinal {𝓤}
-∑ₒ ua = Ordinals⋅ToppedArithmetic.∑ₒ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+∑ₒ ua α x = Ordinals⋅ToppedArithmetic.∑ₒ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) α x
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated Lemma-5-24-1
 abbrev pub Lemma-5-24-1 : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → ◌≃ₒ◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (∑₁ ua τ)) (◌+ₒ◌ {0} (∑ₒ {0} ua ω τ) (𝟙ₒ {0}))
-Lemma-5-24-1 ua = ∑₁-is-successorₒ ua
+Lemma-5-24-1 ua τ = ∑₁-is-successorₒ ua τ
 
 -- @generated Lemma-5-24-2
 abbrev pub Lemma-5-24-2 {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (x : (n : ℕ) → retract◌of◌ {𝓤, 0} (X n) ℕ) → retract◌of◌ {𝓤, 0} (Σ₁ {𝓤} X) ℕ
-Lemma-5-24-2 ua₀ ua₁ X = Σ₁-ℕ-retract {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X
+Lemma-5-24-2 ua₀ ua₁ X x = Σ₁-ℕ-retract {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X x
 
 -- @generated Lemma-5-24-2-discrete
 abbrev pub Lemma-5-24-2-discrete {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (x : (n : ℕ) → is-discrete {𝓤} (X n)) → is-discrete {𝓤} (Σ₁ {𝓤} X)
-Lemma-5-24-2-discrete ua₀ ua₁ = Σ₁-is-discrete {𝓤} (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁)
+Lemma-5-24-2-discrete ua₀ ua₁ X x = Σ₁-is-discrete {𝓤} (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X x
 
 -- @generated Lemma-5-24-shape
 abbrev pub Lemma-5-24-shape {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} (Σ₁ {𝓤} X) (◌+◌ {𝓤, 𝓤} (Sigma {0, 𝓤} ℕ X) (𝟙 {𝓤}))
-Lemma-5-24-shape ua₀ ua₁ = Σ₁-explicitly {𝓤} (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁)
+Lemma-5-24-shape ua₀ ua₁ X = Σ₁-explicitly {𝓤} (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X
 
 -- @generated Σ₁-base
 abbrev pub Σ₁-base {𝓤} : (X : ℕ → ◌̇ {𝓤}) → (x : TypeTopology⋅SquashedSum.Σ₁ {𝓤} X) → ◌+◌ {0, 0} ℕ (𝟙 {0})
@@ -1250,7 +1250,7 @@ abbrev pub Σ₁-base {𝓤} : (X : ℕ → ◌̇ {𝓤}) → (x : TypeTopology�
 
 -- @generated Lemma-5-24-shape-top
 abbrev pub Lemma-5-24-shape-top : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (Σ₁-base {0} (topped-ordinals-injectivity.t {0, 0, 0} {I = ℕ} {J = (Ordinals⋅ToppedArithmetic.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅ToppedArithmetic.succₒ {0} record { pr₁ = ℕ ; pr₂ = record { pr₁ = ◌<ℕ◌ ; pr₂ = ℕ-ordinal } })} τ inl (inl-is-embedding {0, 0} ℕ (𝟙 {0}))) (top {0} (∑₁ ua τ))) (inr record {  })
-Lemma-5-24-shape-top ua = ∑₁-top-is-over-inr (Univalence-gives-FunExt {0, 0} ua ua)
+Lemma-5-24-shape-top ua τ = ∑₁-top-is-over-inr (Univalence-gives-FunExt {0, 0} ua ua) τ
 
 -- @generated Σ-up
 abbrev pub Σ-up {𝓤} : (ua : Univalence {0}) → (X : ℕ → ◌̇ {𝓤}) → (x : TypeTopology⋅SquashedSum.Σ₁ {𝓤} X) → TypeTopology⋅SquashedSum.Σ¹ {𝓤} X
@@ -1258,27 +1258,27 @@ abbrev pub Σ-up {𝓤} : (ua : Univalence {0}) → (X : ℕ → ◌̇ {𝓤}) �
 
 -- @generated Lemma-5-26-dense
 abbrev pub Lemma-5-26-dense {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → is-dense {𝓤, 𝓤} {X = TypeTopology⋅SquashedSum.Σ₁ {𝓤} X} {Y = TypeTopology⋅SquashedSum.Σ¹ {𝓤} X} (Σ-up {𝓤} ua₀ X)
-Lemma-5-26-dense ua₀ ua₁ = Σ-up-dense {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁)
+Lemma-5-26-dense ua₀ ua₁ X = Σ-up-dense {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X
 
 -- @generated Lemma-5-26-embedding
 abbrev pub Lemma-5-26-embedding {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → is-embedding {𝓤, 𝓤} {X = TypeTopology⋅SquashedSum.Σ₁ {𝓤} X} {Y = TypeTopology⋅SquashedSum.Σ¹ {𝓤} X} (Σ-up {𝓤} ua₀ X)
-Lemma-5-26-embedding ua₀ ua₁ = Σ-up-embedding {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁)
+Lemma-5-26-embedding ua₀ ua₁ X = Σ-up-embedding {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X
 
 -- @generated ∑-up
 abbrev pub ∑-up : (ua : Univalence {0}) → (τ : ℕ → Ordinals⋅Closure.Ordᵀ) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅Closure.∑₁ (Univalence-gives-FunExt {0, 0} ua ua) τ)) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅Closure.∑¹ (Univalence-gives-FunExt {0, 0} ua ua) τ)
-∑-up ua = Ordinals⋅Closure.∑-up (Univalence-gives-FunExt {0, 0} ua ua)
+∑-up ua τ x = Ordinals⋅Closure.∑-up (Univalence-gives-FunExt {0, 0} ua ua) τ x
 
 -- @generated Lemma-5-26-order-preserving
 abbrev pub Lemma-5-26-order-preserving : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → is-order-preserving (∑₁ ua τ) (∑¹ ua τ) (∑-up ua τ)
-Lemma-5-26-order-preserving ua = ∑-up-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua)
+Lemma-5-26-order-preserving ua τ = ∑-up-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua) τ
 
 -- @generated Lemma-5-26-order-reflecting
 abbrev pub Lemma-5-26-order-reflecting : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → is-order-reflecting (∑₁ ua τ) (∑¹ ua τ) (∑-up ua τ)
-Lemma-5-26-order-reflecting ua = ∑-up-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua)
+Lemma-5-26-order-reflecting ua τ = ∑-up-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua) τ
 
 -- @generated Lemma-5-5
 abbrev pub Lemma-5-5 {𝓤 𝓥} : (ua : Univalence {𝓥}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (f : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (x : is-simulation {𝓤, 𝓥} α β f) → (x' : is-surjection {𝓤, 𝓥} pt₀ {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} {Y = (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β} f) → is-order-equiv {𝓤, 𝓥} α β f
-Lemma-5-5 ua pt₀ pt₁ = surjective-simulations-are-order-equivs {𝓤, 𝓥} pt₀ pt₁ (Univalence-gives-FunExt {𝓥, 𝓥} ua ua)
+Lemma-5-5 ua pt₀ pt₁ α β f x x' = surjective-simulations-are-order-equivs {𝓤, 𝓥} pt₀ pt₁ (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) α β f x x'
 
 -- @generated Lemma-5-8
 abbrev pub Lemma-5-8 {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : is-well-founded {𝓤, 𝓥} {X = X} -<-) → (x' : is-trichotomous-order {𝓤, 𝓥} {X = X} -<-) → is-discrete {𝓤} X
@@ -1290,7 +1290,7 @@ Lemma-6-13-extensional ua pt = ≺ₛ-extensional ua pt
 
 -- @generated Lemma-6-13-identity
 abbrev pub Lemma-6-13-identity : (ua : Univalence {0}) → (pt : propositional-truncations-exist₁ {0}) → {t : FTS.𝕊 pt} → {t' : FTS.𝕊 pt} → (x : ◌↔◌ {0, 0} (◌holds {0} (t).pr₁) (◌holds {0} (t').pr₁)) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = Ω {0}} (λ p. is-semidecidable {0} pt (◌holds {0} p))} t t'
-Lemma-6-13-identity ua pt {t = t} {t' = t'} = to-𝕊-＝ ua pt {t = t} {t' = t'}
+Lemma-6-13-identity ua pt {t = t} {t' = t'} x = to-𝕊-＝ ua pt {t = t} {t' = t'} x
 
 -- @generated Lemma-6-13-prop-valued
 abbrev pub Lemma-6-13-prop-valued : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt : propositional-truncations-exist₁ {0}) → is-prop-valued {1, 1} {X = 𝕊 pt} (FTS.◌≺ₛ◌ pt)
@@ -1314,11 +1314,11 @@ Lemma-6-14-small ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr = 𝕊-is-sm
 
 -- @generated Lemma-6-15
 abbrev pub Lemma-6-15 : (ua : Univalence {0}) → (pt : propositional-truncations-exist₁ {0}) → (p : FTS.𝕊 pt → 𝟚) → (x : ◌≠◌ {0} {X = 𝟚} (p (FTS.⊥ₛ pt)) (p (FTS.⊤ₛ ua pt))) → WLPO
-Lemma-6-15 ua pt = 𝕊-separation-gives-WLPO ua pt
+Lemma-6-15 ua pt p x = 𝕊-separation-gives-WLPO ua pt p x
 
 -- @generated Lemma-6-15'
 abbrev pub Lemma-6-15' : (ua : Univalence {0}) → (pt : propositional-truncations-exist₁ {0}) → (x : is-totally-separated {1} (FTS.𝕊 pt)) → ¬¬◌ {0} WLPO
-Lemma-6-15' ua pt = 𝕊-totally-separated-gives-¬¬WLPO ua pt
+Lemma-6-15' ua pt x = 𝕊-totally-separated-gives-¬¬WLPO ua pt x
 
 -- @generated Lemma-6-26-1
 abbrev pub Lemma-6-26-1 : (ua : Univalence {0}) → is-simulation {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (succₒ {0} ω)) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (ℕ∞ᵒ ua)) ι𝟙
@@ -1326,15 +1326,15 @@ Lemma-6-26-1 ua = (ω+𝟙-is-⊴-ℕ∞ ua).pr₂
 
 -- @generated ◌+ᵒ◌
 abbrev pub ◌+ᵒ◌ {𝓤} : (ua : Univalence {𝓤}) → (x : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → (x' : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-◌+ᵒ◌ ua = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+◌+ᵒ◌ ua x x' = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) x x'
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated Lemma-6-26-2
 abbrev pub Lemma-6-26-2 : (ua : Univalence {0}) → (x : ◌⊴◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} ua (succₒ {0} ω) (𝟙ᵒ {0}))) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (◌+ᵒ◌ {0} ua (ℕ∞ᵒ ua) (𝟙ᵒ {0})))) → LPO
-Lemma-6-26-2 ua = ω+𝟚-⊴-ℕ∞+𝟙-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua
+Lemma-6-26-2 ua x = ω+𝟚-⊴-ℕ∞+𝟙-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua x
 
 -- @generated Lemma-6-30
 abbrev pub Lemma-6-30 {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-≤- : X → X → ◌̇ {𝓥}) → (x : has-inf {𝓤, 𝓥} {X = X} -≤-) → (p : X → 𝟚) → (x' : ¬¬◌ {𝓤} (Sigma {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀))) → Sigma {𝓤, 𝓤 ⊔ 𝓥} X (is-least-root {𝓤, 𝓥} {X = X} -≤- p)
@@ -1342,11 +1342,11 @@ Lemma-6-30 {X = X} = has-inf-gives-least-root {𝓤, 𝓥} {X = X}
 
 -- @generated Lemma-6-34-1
 abbrev pub Lemma-6-34-1 {𝓤 𝓥} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (x : ◌≃ₒ◌ {𝓤, 𝓥} α β) → (x' : (p : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → 𝟚) → ¬¬◌ {𝓤} (Sigma {𝓤, 0} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀)) → Sigma {𝓤, 𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (is-least-root {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} (underlying-weak-order₁ {𝓤} {O = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (underlying-type-of-ordinal {𝓤}) α) p)) → (q : (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β → 𝟚) → (x'' : ¬¬◌ {𝓥} (Sigma {𝓥, 0} ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) (λ y. ◌＝◌ {0} {X = 𝟚} (q y) ₀))) → Sigma {𝓥, 𝓥} ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) (is-least-root {𝓥, 𝓥} {X = (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β} (underlying-weak-order₁ {𝓥} {O = MLTT⋅Sigma-Type.Σ {𝓥 + 1, 𝓥 + 1} {X = ◌̇ {𝓥}} (OrdinalStructure {𝓥})} (underlying-type-of-ordinal {𝓥}) β) q)
-Lemma-6-34-1 = ≃ₒ-gives-has-least-roots {𝓤, 𝓥}
+Lemma-6-34-1 α β x x' q x'' = ≃ₒ-gives-has-least-roots {𝓤, 𝓥} α β x x' q x''
 
 -- @generated Lemma-6-34-2
 abbrev pub Lemma-6-34-2 : (ua : Univalence {0}) → (x : (p : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (succₒ {0} ω) → 𝟚) → ¬¬◌ {0} (Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (succₒ {0} ω)) (λ x. ◌＝◌ {0} {X = 𝟚} (p x) ₀)) → Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (succₒ {0} ω)) (is-least-root {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (succₒ {0} ω)} (underlying-weak-order₁ {0} {O = MLTT⋅Sigma-Type.Σ {1, 0} {X = Ordinal {0}} (λ α. has-top {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} ((underlying-type-of-ordinal {0}).underlying-order α))} (underlying-type-of-topped-ordinal {0}) (succₒ {0} ω)) p)) → LPO
-Lemma-6-34-2 ua = succₒ-ω-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua)
+Lemma-6-34-2 ua x = succₒ-ω-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Notation-5-4
 abbrev pub Notation-5-4 {𝓤} : (x : Ordinal {𝓤}) → ◌̇ {𝓤}
@@ -1362,7 +1362,7 @@ Proposition-3-11-13 ua X = record { pr₁ = totally-separated-gives-totally-sepa
 
 -- @generated is-totally-separated₃
 abbrev pub is-totally-separated₃ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-totally-separated₃ pt = total-separatedness-via-apartness.is-totally-separated₃ {𝓤} pt
+is-totally-separated₃ pt x = total-separatedness-via-apartness.is-totally-separated₃ {𝓤} pt x
 
 -- @generated Proposition-3-11-14
 abbrev pub Proposition-3-11-14 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → ◌↔◌ {𝓤, 𝓤} (is-totally-separated {𝓤} X) (is-totally-separated₃ {𝓤} pt₀ X)
@@ -1490,35 +1490,35 @@ Proposition-4-14-1' ua X = Π-compactness-is-prop {𝓤} (Univalence-gives-FunEx
 
 -- @generated Proposition-4-14-2
 abbrev pub Proposition-4-14-2 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → (x : is-compact {𝓤} X) → is-∃-compact {𝓤} pt₀ X
-Proposition-4-14-2 pt₀ pt₁ X = compact-types-are-∃-compact {𝓤} pt₀ pt₁ X
+Proposition-4-14-2 pt₀ pt₁ X x = compact-types-are-∃-compact {𝓤} pt₀ pt₁ X x
 
 -- @generated Proposition-4-14-3
 abbrev pub Proposition-4-14-3 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → (x : is-∃-compact {𝓤} pt₀ X) → is-Π-compact {𝓤} X
-Proposition-4-14-3 pt₀ pt₁ X = ∃-compact-types-are-Π-compact {𝓤} pt₀ pt₁ X
+Proposition-4-14-3 pt₀ pt₁ X x = ∃-compact-types-are-Π-compact {𝓤} pt₀ pt₁ X x
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated Proposition-4-14-4
 abbrev pub Proposition-4-14-4 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : is-∃-compact {𝓤} pt X) → (p : X → 𝟚) → (x' : ¬¬◌ {𝓤} (Exists {𝓤, 0} pt X (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀))) → Exists {𝓤, 0} pt X (λ x''. ◌＝◌ {0} {X = 𝟚} (p x'') ₀)
-Proposition-4-14-4 pt {X = X} = ∃-compactness-gives-Markov {𝓤} pt {X = X}
+Proposition-4-14-4 pt {X = X} x p x' = ∃-compactness-gives-Markov {𝓤} pt {X = X} x p x'
 
 -- @generated is-Π-compact'
 abbrev pub is-Π-compact' {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-Π-compact' = TypeTopology⋅WeaklyCompactTypes.is-Π-compact'
+is-Π-compact' x = TypeTopology⋅WeaklyCompactTypes.is-Π-compact' {𝓤} x
 
 -- @generated Proposition-4-14-5
 abbrev pub Proposition-4-14-5 {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (x : is-Π-compact' {𝓤} X) → is-Π-compact {𝓤} X
-Proposition-4-14-5 ua X = Π-compact'-types-are-Π-compact {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) X
+Proposition-4-14-5 ua X x = Π-compact'-types-are-Π-compact {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) X x
 
 -- @generated Proposition-4-14-5'
 abbrev pub Proposition-4-14-5' {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (x : is-Π-compact {𝓤} X) → is-Π-compact' {𝓤} X
-Proposition-4-14-5' ua X = Π-compact-types-are-Π-compact' {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) X
+Proposition-4-14-5' ua X x = Π-compact-types-are-Π-compact' {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) X x
 
 -- @generated 𝕋
 abbrev pub 𝕋 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-𝕋 pt = totally-separated-reflection.𝕋 {𝓤} pt
+𝕋 pt x = totally-separated-reflection.𝕋 {𝓤} pt x
 
 -- @generated Proposition-4-14-6
 abbrev pub Proposition-4-14-6 {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → ◌↔◌ {𝓤, 𝓤} (is-∃-compact {𝓤} pt₀ X) (is-∃-compact {𝓤} pt₀ (𝕋 {𝓤} pt₀ X))
@@ -1530,99 +1530,99 @@ Proposition-4-14-6' ua₀ ua₁ pt₀ pt₁ pt₂ X = record { pr₁ = Π-compac
 
 -- @generated Proposition-4-15-1
 abbrev pub Proposition-4-15-1 {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₁ {𝓥}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓥, 𝓤} pt₂) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-surjection {𝓤, 𝓥} pt₁ {X = X} {Y = Y} f) → (x' : is-∃-compact {𝓤} pt₀ X) → is-∃-compact {𝓥} pt₂ Y
-Proposition-4-15-1 pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ {X = X} {Y = Y} = codomain-of-surjection-is-∃-compact {𝓤, 𝓥} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ {X = X} {Y = Y}
+Proposition-4-15-1 pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ {X = X} {Y = Y} f x x' = codomain-of-surjection-is-∃-compact {𝓤, 𝓥} pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ {X = X} {Y = Y} f x x'
 
 -- @generated Proposition-4-15-1'
 abbrev pub Proposition-4-15-1' {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → (x' : is-Π-compact {𝓤} X) → is-Π-compact {𝓥} Y
-Proposition-4-15-1' pt₀ pt₁ {X = X} {Y = Y} = codomain-of-surjection-is-Π-compact {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y}
+Proposition-4-15-1' pt₀ pt₁ {X = X} {Y = Y} f x x' = codomain-of-surjection-is-Π-compact {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x x'
 
 -- @generated Proposition-4-15-2
 abbrev pub Proposition-4-15-2 {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (Y : X → ◌̇ {𝓥}) → (x : is-Π-compact {𝓤} X) → (x' : (x' : X) → is-Π-compact {𝓥} (Y x')) → is-Π-compact {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} Y)
-Proposition-4-15-2 {X = X} Y = Π-compact-closed-under-Σ {𝓤, 𝓥} {X = X} Y
+Proposition-4-15-2 {X = X} Y x x' = Π-compact-closed-under-Σ {𝓤, 𝓥} {X = X} Y x x'
 
 -- @generated Proposition-4-15-3
 abbrev pub Proposition-4-15-3 {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (A : X → 𝟚) → (x : is-∃-compact {𝓤} pt₀ X) → is-∃-compact {𝓤} pt₀ (Sigma {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (A x') ₀))
-Proposition-4-15-3 ua₀ ua₁ pt₀ pt₁ pt₂ {X = X} = detachable-subset-∃-compact {𝓤} (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) (Univalence-gives-FunExt {𝓤, 𝓤} ua₁ ua₁) pt₀ pt₁ pt₂ {X = X}
+Proposition-4-15-3 ua₀ ua₁ pt₀ pt₁ pt₂ {X = X} A x = detachable-subset-∃-compact {𝓤} (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) (Univalence-gives-FunExt {𝓤, 𝓤} ua₁ ua₁) pt₀ pt₁ pt₂ {X = X} A x
 
 -- @generated Proposition-4-15-3'
 abbrev pub Proposition-4-15-3' {𝓤} : (ua : Univalence {0}) → {X : ◌̇ {𝓤}} → (A : X → 𝟚) → (x : is-Π-compact {𝓤} X) → is-Π-compact {𝓤} (Sigma {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (A x') ₁))
-Proposition-4-15-3' ua {X = X} = complemented-subtype-is-Π-compact {𝓤} (Univalence-gives-FunExt {0, 0} ua ua) {X = X}
+Proposition-4-15-3' ua {X = X} A x = complemented-subtype-is-Π-compact {𝓤} (Univalence-gives-FunExt {0, 0} ua ua) {X = X} A x
 
 -- @generated Proposition-4-16-1
 abbrev pub Proposition-4-16-1 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-prop {𝓤} X) → (x' : is-∃-compact {𝓤} pt₀ X) → is-decidable {𝓤} X
-Proposition-4-16-1 pt₀ pt₁ = ∃-compact-propositions-are-decidable {𝓤} pt₀ pt₁
+Proposition-4-16-1 pt₀ pt₁ X x x' = ∃-compact-propositions-are-decidable {𝓤} pt₀ pt₁ X x x'
 
 -- @generated Proposition-4-16-1'
 abbrev pub Proposition-4-16-1' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (X : ◌̇ {𝓤}) → (x : is-prop {𝓤} X) → (x' : is-decidable {𝓤} X) → is-∃-compact {𝓤} pt₀ X
-Proposition-4-16-1' pt₀ pt₁ = decidable-propositions-are-∃-compact {𝓤} pt₀ pt₁
+Proposition-4-16-1' pt₀ pt₁ X x x' = decidable-propositions-are-∃-compact {𝓤} pt₀ pt₁ X x x'
 
 -- @generated ∥◌∥
 abbrev pub ∥◌∥ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-∥◌∥ pt = (pt).∥◌∥
+∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated Proposition-4-16-2
 abbrev pub Proposition-4-16-2 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-∃-compact {𝓤} pt₀ X) → is-decidable {𝓤} (∥◌∥ {𝓤} pt₀ X)
-Proposition-4-16-2 pt₀ pt₁ X = ∃-compact-types-have-decidable-support {𝓤} pt₀ pt₁ X
+Proposition-4-16-2 pt₀ pt₁ X x = ∃-compact-types-have-decidable-support {𝓤} pt₀ pt₁ X x
 
 -- @generated Proposition-4-16-3
 abbrev pub Proposition-4-16-3 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-∃-compact {𝓤} pt₀ X) → (x' : ¬¬◌ {𝓤} X) → ∥◌∥ {𝓤} pt₀ X
-Proposition-4-16-3 pt₀ pt₁ X = ∃-compact-non-empty-types-are-inhabited {𝓤} pt₀ pt₁ X
+Proposition-4-16-3 pt₀ pt₁ X x x' = ∃-compact-non-empty-types-are-inhabited {𝓤} pt₀ pt₁ X x x'
 
 -- @generated Proposition-4-16-4
 abbrev pub Proposition-4-16-4 {𝓤} : (X : ◌̇ {𝓤}) → (x : is-Π-compact {𝓤} X) → is-decidable {𝓤} (¬◌ {𝓤} X)
-Proposition-4-16-4 = negations-of-Π-compact-types-are-decidable {𝓤}
+Proposition-4-16-4 X x = negations-of-Π-compact-types-are-decidable {𝓤} X x
 
 -- @generated Proposition-4-17
 abbrev pub Proposition-4-17 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Proposition-4-17 pt = TypeTopology⋅WeaklyCompactTypes.is-∃-compact∙ {𝓤} pt
+Proposition-4-17 pt x = TypeTopology⋅WeaklyCompactTypes.is-∃-compact∙ {𝓤} pt x
 
 -- @generated is-∃-compact∙
 abbrev pub is-∃-compact∙ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-∃-compact∙ pt = TypeTopology⋅WeaklyCompactTypes.is-∃-compact∙ {𝓤} pt
+is-∃-compact∙ pt x = TypeTopology⋅WeaklyCompactTypes.is-∃-compact∙ {𝓤} pt x
 
 -- @generated Proposition-4-17-12
 abbrev pub Proposition-4-17-12 {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-∃-compact∙ {𝓤} pt₀ X) → ◌×'◌ {𝓤, 𝓤} (∥◌∥ {𝓤} pt₀ X) (is-∃-compact {𝓤} pt₀ X)
-Proposition-4-17-12 ua pt₀ pt₁ pt₂ X = ∃-compact∙-types-are-inhabited-and-compact {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt₀ pt₁ pt₂ X
+Proposition-4-17-12 ua pt₀ pt₁ pt₂ X x = ∃-compact∙-types-are-inhabited-and-compact {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt₀ pt₁ pt₂ X x
 
 -- @generated Proposition-4-17-21
 abbrev pub Proposition-4-17-21 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : ◌×'◌ {𝓤, 𝓤} (∥◌∥ {𝓤} pt₀ X) (is-∃-compact {𝓤} pt₀ X)) → is-∃-compact∙ {𝓤} pt₀ X
-Proposition-4-17-21 pt₀ pt₁ X = inhabited-and-compact-types-are-∃-compact∙ {𝓤} pt₀ pt₁ X
+Proposition-4-17-21 pt₀ pt₁ X x = inhabited-and-compact-types-are-∃-compact∙ {𝓤} pt₀ pt₁ X x
 
 -- @generated Proposition-4-17-empty
 abbrev pub Proposition-4-17-empty {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-∃-compact {𝓤} pt₀ X) → ◌+◌ {𝓤, 𝓤} (is-∃-compact∙ {𝓤} pt₀ X) (is-empty {𝓤} X)
-Proposition-4-17-empty pt₀ pt₁ X = ∃-compact-types-are-∃-compact∙-or-empty {𝓤} pt₀ pt₁ X
+Proposition-4-17-empty pt₀ pt₁ X x = ∃-compact-types-are-∃-compact∙-or-empty {𝓤} pt₀ pt₁ X x
 
 -- @generated Proposition-4-17-empty'
 abbrev pub Proposition-4-17-empty' {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : ◌+◌ {𝓤, 𝓤} (is-∃-compact∙ {𝓤} pt₀ X) (is-empty {𝓤} X)) → is-∃-compact {𝓤} pt₀ X
-Proposition-4-17-empty' ua pt₀ pt₁ pt₂ X = ∃-compact∙-or-empty-types-are-∃-compact {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt₀ pt₁ pt₂ X
+Proposition-4-17-empty' ua pt₀ pt₁ pt₂ X x = ∃-compact∙-or-empty-types-are-∃-compact {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt₀ pt₁ pt₂ X x
 
 -- @generated has-infs
 abbrev pub has-infs {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-has-infs = TypeTopology⋅WeaklyCompactTypes.has-infs
+has-infs x = TypeTopology⋅WeaklyCompactTypes.has-infs {𝓤} x
 
 -- @generated Proposition-4-18
 abbrev pub Proposition-4-18 {𝓤} : (X : ◌̇ {𝓤}) → (x : is-Π-compact {𝓤} X) → has-infs {𝓤} X
-Proposition-4-18 X = Π-compact-has-infs {𝓤} X
+Proposition-4-18 X x = Π-compact-has-infs {𝓤} X x
 
 -- @generated Proposition-4-18'
 abbrev pub Proposition-4-18' {𝓤} : (X : ◌̇ {𝓤}) → (x : has-infs {𝓤} X) → is-Π-compact {𝓤} X
-Proposition-4-18' X = has-infs-Π-compact {𝓤} X
+Proposition-4-18' X x = has-infs-Π-compact {𝓤} X x
 
 -- @generated Proposition-4-19
 abbrev pub Proposition-4-19 {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-Proposition-4-19 pt {X = X} {Y = Y} = TypeTopology⋅WeaklyCompactTypes.is-clopen-map {𝓤, 𝓥} pt {X = X} {Y = Y}
+Proposition-4-19 pt {X = X} {Y = Y} x = TypeTopology⋅WeaklyCompactTypes.is-clopen-map {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated fst
 abbrev pub fst {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (X : ◌̇ {𝓥}) → (x : ◌×'◌ {𝓤, 𝓥} A X) → A
-fst = TypeTopology⋅WeaklyCompactTypes.fst
+fst A X x = TypeTopology⋅WeaklyCompactTypes.fst {𝓤, 𝓥} A X x
 
 -- @generated is-clopen-map
 abbrev pub is-clopen-map {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-clopen-map pt = TypeTopology⋅WeaklyCompactTypes.is-clopen-map {𝓤, 𝓥} pt
+is-clopen-map pt {X = X} {Y = Y} x = TypeTopology⋅WeaklyCompactTypes.is-clopen-map {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated Proposition-4-19-clopen
 abbrev pub Proposition-4-19-clopen {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (x : is-∃-compact {𝓤} pt₀ X) → (pt₁ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤} pt₁) → (A : ◌̇ {𝓥}) → is-clopen-map {𝓤 ⊔ 𝓥, 𝓥} pt₁ {X = ◌×'◌ {𝓥, 𝓤} A X} {Y = A} (fst {𝓥, 𝓤} A X)
-Proposition-4-19-clopen pt₀ X x pt₁ pt₂ pt₃ = ∃-compact-clopen-projections {𝓤, 𝓥} pt₀ X x pt₁ pt₂ pt₃
+Proposition-4-19-clopen pt₀ X x pt₁ pt₂ pt₃ A = ∃-compact-clopen-projections {𝓤, 𝓥} pt₀ X x pt₁ pt₂ pt₃ A
 
 -- @generated Proposition-4-19-clopen'
 abbrev pub Proposition-4-19-clopen' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : (A : ◌̇ {0}) → is-clopen-map {𝓤 ⊔ 0, 0} pt₀ {X = ◌×'◌ {0, 𝓤} A X} {Y = A} (fst {0, 𝓤} A X)) → is-∃-compact {𝓤} pt₀ X
@@ -1638,23 +1638,23 @@ Proposition-4-21-2 ua₀ ua₁ {X = X} {Y = Y} = apart-or-equal {𝓤, 𝓥} (Un
 
 -- @generated Proposition-4-24
 abbrev pub Proposition-4-24 {𝓤 𝓥} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-disconnected {𝓥} Y) → (x' : is-discrete {𝓤 ⊔ 𝓥} (X → Y)) → is-Π-compact {𝓤} X
-Proposition-4-24 ua X Y = discrete-power-of-disconnected-gives-compact-exponent {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 0} ua ua) X Y
+Proposition-4-24 ua X Y x x' = discrete-power-of-disconnected-gives-compact-exponent {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 0} ua ua) X Y x x'
 
 -- @generated Proposition-4-24'
 abbrev pub Proposition-4-24' {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (x : is-discrete {𝓤} (X → 𝟚)) → is-Π-compact {𝓤} X
-Proposition-4-24' ua X = power-of-two-discrete-gives-compact-exponent {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) X
+Proposition-4-24' ua X x = power-of-two-discrete-gives-compact-exponent {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) X x
 
 -- @generated Proposition-4-25-1
 abbrev pub Proposition-4-25-1 {𝓤 𝓥} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-totally-separated {𝓤} X) → (x' : is-disconnected {𝓥} Y) → (x'' : is-Π-compact {𝓤 ⊔ 𝓥} (X → Y)) → is-discrete {𝓤} X
-Proposition-4-25-1 ua pt₀ pt₁ X Y = tscd₀ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt₀ pt₁ X Y
+Proposition-4-25-1 ua pt₀ pt₁ X Y x x' x'' = tscd₀ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt₀ pt₁ X Y x x' x''
 
 -- @generated Proposition-4-25-1'
 abbrev pub Proposition-4-25-1' {𝓤} : (X : ◌̇ {𝓤}) → (x : is-totally-separated {𝓤} X) → (x' : is-Π-compact {𝓤} (X → 𝟚)) → is-discrete {𝓤} X
-Proposition-4-25-1' X = tscd {𝓤} X
+Proposition-4-25-1' X x x' = tscd {𝓤} X x x'
 
 -- @generated Proposition-4-25-2
 abbrev pub Proposition-4-25-2 {𝓤 𝓥} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₄ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₃) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : is-disconnected {𝓥} Y) → (x' : is-Π-compact {𝓤 ⊔ 𝓥} (X → Y)) → is-discrete {𝓤} (𝕋 {𝓤} pt₀ X)
-Proposition-4-25-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ X Y = tscd₁ {𝓤, 𝓥} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ X Y
+Proposition-4-25-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ X Y x x' = tscd₁ {𝓤, 𝓥} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) pt₀ pt₁ pt₂ pt₃ pt₄ X Y x x'
 
 -- @generated Proposition-4-4
 abbrev pub Proposition-4-4 {𝓤} : (x : (X : ◌̇ {𝓤}) → is-Compact {𝓤, 𝓤} X) → Global-Choice {𝓤}
@@ -1666,19 +1666,19 @@ Proposition-4-4' = global-choice-gives-all-types-compact {𝓤}
 
 -- @generated Proposition-4-9
 abbrev pub Proposition-4-9 {𝓤} : (ua : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (x : is-Compact {𝓤, 𝓤} X) → is-Compact {𝓤, 𝓤} (𝕋 {𝓤} pt₀ X)
-Proposition-4-9 ua pt₀ pt₁ X = CompactTypesPT.surjection-Compact {𝓤, 𝓤} pt₀ pt₁ {X = X} {Y = 𝕋 {𝓤} pt₀ X} (totally-separated-reflection.ηᵀ {𝓤} pt₀ {X = X}) (Univalence-gives-FunExt {𝓤, 0} ua ua) (totally-separated-reflection.ηᵀ-is-surjection {𝓤} pt₀ pt₁ X)
+Proposition-4-9 ua pt₀ pt₁ X x = CompactTypesPT.surjection-Compact {𝓤, 𝓤} pt₀ pt₁ {X = X} {Y = 𝕋 {𝓤} pt₀ X} (totally-separated-reflection.ηᵀ {𝓤} pt₀ {X = X}) (Univalence-gives-FunExt {𝓤, 0} ua ua) (totally-separated-reflection.ηᵀ-is-surjection {𝓤} pt₀ pt₁ X) x
 
 -- @generated Proposition-6-10
 abbrev pub Proposition-6-10 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {0, 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₅ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → is-totally-separated {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup¹ ua₀ ua₁ pt₁ pt₄ pt₅ sr b))) → ¬¬◌ {0} WLPO
-Proposition-6-10 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr = total-separatedness-of-the-sup-of-extension-interpretation-gives-¬¬WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr
+Proposition-6-10 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr x = total-separatedness-of-the-sup-of-extension-interpretation-gives-¬¬WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr x
 
 -- @generated Proposition-6-17-1
 abbrev pub Proposition-6-17-1 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → ◌⊴◌ {0, 0} (⟦◌⟧-sup ua₀ ua₁ pt₁ pt₃ pt₄ sr b) (-'◌-' (Ordinals⋅TrichotomousType.canonical-map-Ordinal₃-Ordinal {0}) (⟦◌⟧-Σ ua₀ b))) → LPO
-Proposition-6-17-1 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = comparison₀₃-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+Proposition-6-17-1 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x = comparison₀₃-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x
 
 -- @generated Proposition-6-17-2
 abbrev pub Proposition-6-17-2 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {0, 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₅ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → ◌⊴◌ {0, 0} (⟦◌⟧-sup¹ ua₀ ua₁ pt₁ pt₄ pt₅ sr b) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ¹ ua₀ b))) → ¬¬◌ {0} WLPO
-Proposition-6-17-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr = comparison₂₁-gives-¬¬WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr
+Proposition-6-17-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr x = comparison₂₁-gives-¬¬WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ pt₅ sr x
 
 -- @generated Proposition-6-21-1
 abbrev pub Proposition-6-21-1 : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b : B) → is-compact {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b))) LPO
@@ -1686,7 +1686,7 @@ Proposition-6-21-1 ua = Δ-compact-iff-LPO (Univalence-gives-FunExt {0, 0} ua ua
 
 -- @generated Proposition-6-21-2
 abbrev pub Proposition-6-21-2 : (ua : Univalence {0}) → (x : (b : B) → is-discrete {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua b))) → WLPO
-Proposition-6-21-2 ua = Κ-discrete-gives-WLPO (Univalence-gives-FunExt {0, 0} ua ua)
+Proposition-6-21-2 ua x = Κ-discrete-gives-WLPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Proposition-6-25
 abbrev pub Proposition-6-25 : (ua : Univalence {0}) → ◌↔◌ {0, 0} ((b : B) → is-equiv {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (BDC.ι ua b)) LPO
@@ -1702,19 +1702,19 @@ Proposition-6-27-2 ua = Δ-⊴-Κ-iff-LPO (Univalence-gives-FunExt {0, 0} ua ua)
 
 -- @generated Proposition-6-27-2-instance
 abbrev pub Proposition-6-27-2-instance : (ua : Univalence {0}) → (x : ◌⊴◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ₁ ua (S (L (λ x. Z))))) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ' ua (S (L (λ x. Z)))))) → LPO
-Proposition-6-27-2-instance ua = Δ-⊴-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua
+Proposition-6-27-2-instance ua x = Δ-⊴-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua x
 
 -- @generated Proposition-6-3
 abbrev pub Proposition-6-3 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : (b : B) → is-compact {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b))) → LPO
-Proposition-6-3 ua₀ ua₁ pt₀ pt₁ pt₂ sr = ⟦◌⟧₀-compact-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ sr
+Proposition-6-3 ua₀ ua₁ pt₀ pt₁ pt₂ sr x = ⟦◌⟧₀-compact-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated Proposition-6-35
 abbrev pub Proposition-6-35 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → ◌↔◌ {0, 0} ((b : B) → (p : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua₀ b) → 𝟚) → ¬¬◌ {0} (Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua₀ b)) (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀)) → Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua₀ b)) (is-least-root {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua₀ b)} (underlying-weak-order₁ {0} {O = MLTT⋅Sigma-Type.Σ {1, 0} {X = Ordinal {0}} (λ α. has-top {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} ((underlying-type-of-ordinal {0}).underlying-order α))} (underlying-type-of-topped-ordinal {0}) (⟦◌⟧-Σ₁ ua₀ b)) p)) LPO
-Proposition-6-35 ua₀ ua₁ = Δ-least-roots-iff-LPO (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Proposition-6-35 ua₀ ua₁ x = Δ-least-roots-iff-LPO (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x
 
 -- @generated Proposition-6-37-1
 abbrev pub Proposition-6-37-1 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : (b : B) → (p : (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b) → 𝟚) → ¬¬◌ {0} (Sigma {0, 0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b)) (λ x. ◌＝◌ {0} {X = 𝟚} (p x) ₀)) → Sigma {0, 0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b)) (is-least-root {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b)} (underlying-weak-order₁ {0} {O = MLTT⋅Sigma-Type.Σ {1, 1} {X = ◌̇ {0}} (OrdinalStructure {0})} (underlying-type-of-ordinal {0}) (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b)) p)) → LPO
-Proposition-6-37-1 ua₀ ua₁ pt₀ pt₁ pt₂ sr = ⟦◌⟧₀-least-roots-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ sr
+Proposition-6-37-1 ua₀ ua₁ pt₀ pt₁ pt₂ sr x = ⟦◌⟧₀-least-roots-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated canonical-map-Ordinal₃-Ordinal
 abbrev pub canonical-map-Ordinal₃-Ordinal {𝓤} : Canonical-Map {𝓤 + 1, 𝓤 + 1} (Ordinals⋅TrichotomousType.Ordinal₃ {𝓤}) (Ordinal {𝓤})
@@ -1722,23 +1722,23 @@ canonical-map-Ordinal₃-Ordinal = Ordinals⋅TrichotomousType.canonical-map-Ord
 
 -- @generated Proposition-6-37-2
 abbrev pub Proposition-6-37-2 : (ua : Univalence {0}) → (x : (b : B) → (p : (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ ua b) → 𝟚) → ¬¬◌ {0} (Sigma {0, 0} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ ua b)) (λ x. ◌＝◌ {0} {X = 𝟚} (p x) ₀)) → Sigma {0, 0} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ ua b)) (is-least-root {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ ((canonical-map-Ordinal₃-Ordinal {0}).ι (⟦◌⟧-Σ ua b))} (underlying-weak-order₁ {0} {O = Ordinal {0}} (underlying-type-of-ordinal {0}) (-'◌-' (canonical-map-Ordinal₃-Ordinal {0}) (⟦◌⟧-Σ ua b))) p)) → LPO
-Proposition-6-37-2 ua = ⟦◌⟧₃-least-roots-gives-LPO ua
+Proposition-6-37-2 ua x = ⟦◌⟧₃-least-roots-gives-LPO ua x
 
 -- @generated Proposition-6-4-1
 abbrev pub Proposition-6-4-1 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → is-trichotomous {0} (⟦◌⟧-sup ua₀ ua₁ pt₁ pt₃ pt₄ sr b)) → LPO
-Proposition-6-4-1 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = trichotomy-of-the-standard-interpretation-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+Proposition-6-4-1 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x = trichotomy-of-the-standard-interpretation-gives-LPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x
 
 -- @generated Proposition-6-4-2
 abbrev pub Proposition-6-4-2 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (x : (b : B) → is-discrete {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup ua₀ ua₁ pt₁ pt₃ pt₄ sr b))) → WLPO
-Proposition-6-4-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = discreteness-of-the-standard-interpretation-gives-WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+Proposition-6-4-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x = discreteness-of-the-standard-interpretation-gives-WLPO ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr x
 
 -- @generated Proposition-6-9
 abbrev pub Proposition-6-9 : (ua : Univalence {0}) → (x : (b : B) → is-compact {0} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ ua b))) → LPO
-Proposition-6-9 ua = ⟦◌⟧₃-compact-gives-LPO ua
+Proposition-6-9 ua x = ⟦◌⟧₃-compact-gives-LPO ua x
 
 -- @generated Proposition-7-12
 abbrev pub Proposition-7-12 : (ua : Univalence {0}) → (x : (ν : IRC.E ua) → is-totally-separated {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua ν))) → ¬¬◌ {0} WLPO
-Proposition-7-12 ua = Κ-totally-separated-gives-¬¬WLPO (Univalence-gives-FunExt {0, 0} ua ua)
+Proposition-7-12 ua x = Κ-totally-separated-gives-¬¬WLPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Proposition-7-12-code
 abbrev pub Proposition-7-12-code : (ua : Univalence {0}) → IRC.E ua
@@ -1746,7 +1746,7 @@ Proposition-7-12-code ua = ⌜ℕ∞₂⌝ (Univalence-gives-FunExt {0, 0} ua ua
 
 -- @generated Proposition-7-12-instance
 abbrev pub Proposition-7-12-instance : (ua : Univalence {0}) → (x : is-totally-separated {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua (IRC.⌜ℕ∞₂⌝ ua)))) → ¬¬◌ {0} WLPO
-Proposition-7-12-instance ua = Κ⌜ℕ∞₂⌝-totally-separated-gives-¬¬WLPO (Univalence-gives-FunExt {0, 0} ua ua)
+Proposition-7-12-instance ua x = Κ⌜ℕ∞₂⌝-totally-separated-gives-¬¬WLPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Proposition-7-3
 abbrev pub Proposition-7-3 : (ua : Univalence {0}) → ◌↔◌ {1, 0} ((ν : IRC.E ua) → is-compact {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν))) LPO
@@ -1758,19 +1758,19 @@ Proposition-7-7-1 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-e
 
 -- @generated Proposition-7-7-2
 abbrev pub Proposition-7-7-2 : (ua : Univalence {0}) → (x : LPO) → (ν : IRC.E ua) → is-discrete {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua ν))
-Proposition-7-7-2 ua = LPO-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+Proposition-7-7-2 ua x ν = LPO-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua) x ν
 
 -- @generated Proposition-7-7-2'
 abbrev pub Proposition-7-7-2' : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : is-equiv {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) ν)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν)} (IRC.ι ua ν)) → is-discrete {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua ν))
-Proposition-7-7-2' ua = ι-is-equiv-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+Proposition-7-7-2' ua ν x = ι-is-equiv-gives-Κ-discrete (Univalence-gives-FunExt {0, 0} ua ua) ν x
 
 -- @generated Proposition-7-7-3
 abbrev pub Proposition-7-7-3 : (ua : Univalence {0}) → (x : (ν : IRC.E ua) → is-discrete {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua ν))) → WLPO
-Proposition-7-7-3 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.Κ-discrete-gives-WLPO (Univalence-gives-FunExt {0, 0} ua ua)
+Proposition-7-7-3 ua x = Ordinals⋅InductiveRecursiveCodesInterpretations.Κ-discrete-gives-WLPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Proposition-7-8
 abbrev pub Proposition-7-8 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → ◌↔◌ {1, 0} ((ν : IRC.E ua₀) → (p : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua₀ ν) → 𝟚) → ¬¬◌ {0} (Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua₀ ν)) (λ x'. ◌＝◌ {0} {X = 𝟚} (p x') ₀)) → Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua₀ ν)) (is-least-root {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua₀ ν)} (underlying-weak-order₁ {0} {O = MLTT⋅Sigma-Type.Σ {1, 0} {X = Ordinal {0}} (λ α. has-top {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} ((underlying-type-of-ordinal {0}).underlying-order α))} (underlying-type-of-topped-ordinal {0}) (IRC.Δ ua₀ ν)) p)) LPO
-Proposition-7-8 ua₀ ua₁ = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-least-roots-iff-LPO (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Proposition-7-8 ua₀ ua₁ x = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-least-roots-iff-LPO (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x
 
 -- @generated Proposition-7-9-1
 abbrev pub Proposition-7-9-1 : (ua : Univalence {0}) → ◌⊴◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Δ ua record { pr₁ = Ordinals⋅InductiveRecursiveCodesInterpretations.succₒ {0} Ordinals⋅InductiveRecursiveCodesInterpretations.ω ; pr₂ = ⌜ω+𝟙⌝' })) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Κ ua record { pr₁ = Ordinals⋅InductiveRecursiveCodesInterpretations.succₒ {0} Ordinals⋅InductiveRecursiveCodesInterpretations.ω ; pr₂ = ⌜ω+𝟙⌝' }))
@@ -1786,7 +1786,7 @@ Proposition-7-9-2-code ua = ⌜ω+𝟚⌝ (Univalence-gives-FunExt {0, 0} ua ua)
 
 -- @generated Proposition-7-9-2-instance
 abbrev pub Proposition-7-9-2-instance : (ua : Univalence {0}) → (x : ◌⊴◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Δ ua (IRC.⌜ω+𝟚⌝ ua))) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Κ ua (IRC.⌜ω+𝟚⌝ ua)))) → LPO
-Proposition-7-9-2-instance ua = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-⊴-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua
+Proposition-7-9-2-instance ua x = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-⊴-Κ-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) ua x
 
 -- @generated Prose-EM-LPO-WLPO
 abbrev pub Prose-EM-LPO-WLPO : (ua : Univalence {0}) → (x : EM {0}) → LPO
@@ -1802,15 +1802,15 @@ Prose-EM-LPO-WLPO'' ua = MP-and-WLPO-give-LPO (Univalence-gives-FunExt {0, 0} ua
 
 -- @generated Prose-boolean-apartness
 abbrev pub Prose-boolean-apartness {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : X) → ◌̇ {𝓤}
-Prose-boolean-apartness pt {X = X} = total-separatedness-via-apartness.◌♯₂◌ {𝓤} pt {X = X}
+Prose-boolean-apartness pt {X = X} x x' = total-separatedness-via-apartness.◌♯₂◌ {𝓤} pt {X = X} x x'
 
 -- @generated ◌♯₂◌
 abbrev pub ◌♯₂◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (x' : X) → ◌̇ {𝓤}
-◌♯₂◌ pt = total-separatedness-via-apartness.◌♯₂◌ {𝓤} pt
+◌♯₂◌ pt {X = X} x x' = total-separatedness-via-apartness.◌♯₂◌ {𝓤} pt {X = X} x x'
 
 -- @generated is-apartness
 abbrev pub is-apartness {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-is-apartness pt = Apartness.is-apartness {𝓤, 𝓥} pt
+is-apartness pt {X = X} x = Apartness.is-apartness {𝓤, 𝓥} pt {X = X} x
 
 -- @generated Prose-boolean-apartness'
 abbrev pub Prose-boolean-apartness' {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → is-apartness {𝓤, 𝓤} pt₀ {X = X} (◌♯₂◌ {𝓤} pt₀ {X = X})
@@ -1826,7 +1826,7 @@ Prose-compactness-of-N-is-LPO' ua = record { pr₁ = WLPO-traditional-gives-WLPO
 
 -- @generated Prose-em-dense-surjection
 abbrev pub Prose-em-dense-surjection {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → is-dense {𝓤, 𝓥} {X = X} {Y = Y} f
-Prose-em-dense-surjection pt₀ pt₁ {X = X} {Y = Y} = surjections-are-dense {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y}
+Prose-em-dense-surjection pt₀ pt₁ {X = X} {Y = Y} f x = surjections-are-dense {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x
 
 -- @generated Prose-em-dense-surjection'
 abbrev pub Prose-em-dense-surjection' {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : EM {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x' : is-dense {𝓤, 𝓥} {X = X} {Y = Y} f) → is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} f
@@ -1858,23 +1858,23 @@ Prose-global-choice-univalence = Global-Choice-is-inconsistent-with-univalence {
 
 -- @generated Prose-limit-points-for-brouwer-codes
 abbrev pub Prose-limit-points-for-brouwer-codes : (ua : Univalence {0}) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → 𝟚
-Prose-limit-points-for-brouwer-codes ua = ℓ (Univalence-gives-FunExt {0, 0} ua ua)
+Prose-limit-points-for-brouwer-codes ua b x = ℓ (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated Prose-limit-points-for-brouwer-codes-decidable
 abbrev pub Prose-limit-points-for-brouwer-codes-decidable : (ua : Univalence {0}) → (x : ¬◌ {0} WLPO) → (b : B) → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → is-decidable {0} (is-isolated {0} {X = (Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (BDC.ι ua b x'))
-Prose-limit-points-for-brouwer-codes-decidable ua = isolatedness-decision' (Univalence-gives-FunExt {0, 0} ua ua)
+Prose-limit-points-for-brouwer-codes-decidable ua x b x' = isolatedness-decision' (Univalence-gives-FunExt {0, 0} ua ua) x b x'
 
 -- @generated Prose-limit-points-for-brouwer-codes-dichotomy
 abbrev pub Prose-limit-points-for-brouwer-codes-dichotomy : (ua : Univalence {0}) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → ◌+◌ {0, 0} (is-isolated {0} {X = (Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (BDC.ι ua b x)) (is-limit-point {0} {X = (Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (BDC.ι ua b x))
-Prose-limit-points-for-brouwer-codes-dichotomy ua = isolatedness-decision (Univalence-gives-FunExt {0, 0} ua ua)
+Prose-limit-points-for-brouwer-codes-dichotomy ua b x = isolatedness-decision (Univalence-gives-FunExt {0, 0} ua ua) b x
 
 -- @generated Prose-limit-points-for-brouwer-codes-isolated
 abbrev pub Prose-limit-points-for-brouwer-codes-isolated : (ua : Univalence {0}) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → (x' : ◌＝◌ {0} {X = 𝟚} (BDC.ℓ ua b x) ₀) → is-isolated {0} {X = (Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (BDC.ι ua b x)
-Prose-limit-points-for-brouwer-codes-isolated ua = ℓ-isolated (Univalence-gives-FunExt {0, 0} ua ua)
+Prose-limit-points-for-brouwer-codes-isolated ua b x x' = ℓ-isolated (Univalence-gives-FunExt {0, 0} ua ua) b x x'
 
 -- @generated Prose-limit-points-for-brouwer-codes-limit
 abbrev pub Prose-limit-points-for-brouwer-codes-limit : (ua : Univalence {0}) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → (x' : ◌＝◌ {0} {X = 𝟚} (BDC.ℓ ua b x) ₁) → is-limit-point {0} {X = (Κ (Univalence-gives-FunExt {0, 0} ua ua) b).pr₁.pr₁} (BDC.ι ua b x)
-Prose-limit-points-for-brouwer-codes-limit ua = ℓ-limit (Univalence-gives-FunExt {0, 0} ua ua)
+Prose-limit-points-for-brouwer-codes-limit ua b x x' = ℓ-limit (Univalence-gives-FunExt {0, 0} ua ua) b x x'
 
 -- @generated Prose-micro-tychonoff-constant-family
 abbrev pub Prose-micro-tychonoff-constant-family {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : is-prop {𝓤} X) → (x' : X → is-compact∙ {𝓥} Y) → is-compact∙ {𝓤 ⊔ 𝓥} (X → Y)
@@ -1902,7 +1902,7 @@ Prose-noncontinuity-and-WLPO''' ua = MP-and-¬WLPO-give-that-all-functions-are-c
 
 -- @generated Prose-ordinal-comparisons
 abbrev pub Prose-ordinal-comparisons {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Prose-ordinal-comparisons = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥}
+Prose-ordinal-comparisons x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated Prose-ordinal-comparisons-at-most-one-simulation
 abbrev pub Prose-ordinal-comparisons-at-most-one-simulation {𝓤 𝓥} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (f : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (f' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) → (x : is-simulation {𝓤, 𝓥} α β f) → (x' : is-simulation {𝓤, 𝓥} α β f') → ◌∼◌ {𝓤, 𝓥} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) (λ x''. (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β) f f'
@@ -1926,23 +1926,23 @@ Prose-ordinal-comparisons-≃ₒ = ◌≃ₒ◌ {𝓤, 𝓥}
 
 -- @generated Prose-ordinal-comparisons-≃ₒ-is-prop
 abbrev pub Prose-ordinal-comparisons-≃ₒ-is-prop {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → is-prop {𝓤 ⊔ 𝓥} (◌≃ₒ◌ {𝓤, 𝓥} α β)
-Prose-ordinal-comparisons-≃ₒ-is-prop ua₀ ua₁ ua₂ = ≃ₒ-is-prop-valued {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓥, 𝓤} ua₂ ua₁) (Univalence-gives-FunExt {𝓥, 𝓤 ⊔ 𝓥} ua₂ ua₁) (Univalence-gives-FunExt {𝓥, 𝓥} ua₂ ua₂)
+Prose-ordinal-comparisons-≃ₒ-is-prop ua₀ ua₁ ua₂ α β = ≃ₒ-is-prop-valued {𝓤, 𝓥} (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 ⊔ 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓥, 𝓤} ua₂ ua₁) (Univalence-gives-FunExt {𝓥, 𝓤 ⊔ 𝓥} ua₂ ua₁) (Univalence-gives-FunExt {𝓥, 𝓥} ua₂ ua₂) α β
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated Prose-ordinal-comparisons-⊲-gives-⊴
 abbrev pub Prose-ordinal-comparisons-⊲-gives-⊴ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : ◌⊲◌ {𝓤} α β) → ◌⊴◌ {𝓤, 𝓤} α β
-Prose-ordinal-comparisons-⊲-gives-⊴ ua₀ ua₁ = ⊲-gives-⊴ {𝓤} ua₀ ua₁
+Prose-ordinal-comparisons-⊲-gives-⊴ ua₀ ua₁ α β x = ⊲-gives-⊴ {𝓤} ua₀ ua₁ α β x
 
 -- @generated Prose-ordinal-comparisons-⊲-⊴
 abbrev pub Prose-ordinal-comparisons-⊲-⊴ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (γ' : Ordinal {𝓤}) → (x : ◌⊲◌ {𝓤} α β) → (x' : ◌⊴◌ {𝓤, 𝓤} β γ') → ◌⊲◌ {𝓤} α γ'
-Prose-ordinal-comparisons-⊲-⊴ ua₀ ua₁ = ⊲-⊴-gives-⊲ {𝓤} ua₀ ua₁
+Prose-ordinal-comparisons-⊲-⊴ ua₀ ua₁ α β γ' x x' = ⊲-⊴-gives-⊲ {𝓤} ua₀ ua₁ α β γ' x x'
 
 -- @generated Prose-ordinal-comparisons-⊴-is-prop
 abbrev pub Prose-ordinal-comparisons-⊴-is-prop {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → is-prop {𝓤 ⊔ 𝓥} (◌⊴◌ {𝓤, 𝓥} α β)
-Prose-ordinal-comparisons-⊴-is-prop ua₀ ua₁ ua₂ = ⊴-is-prop-valued {𝓤, 𝓥} ua₀ ua₁ ua₂
+Prose-ordinal-comparisons-⊴-is-prop ua₀ ua₁ ua₂ α β = ⊴-is-prop-valued {𝓤, 𝓥} ua₀ ua₁ ua₂ α β
 
 -- @generated Prose-ordinal-of-ordinals
 abbrev pub Prose-ordinal-of-ordinals {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → Ordinal {𝓤 + 1}
@@ -1954,23 +1954,23 @@ Prose-ordinal-of-ordinals-is-set ua₀ ua₁ x y = underlying-type-is-set {𝓤 
 
 -- @generated Prose-ordinal-of-ordinals-↓
 abbrev pub Prose-ordinal-of-ordinals-↓ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-Prose-ordinal-of-ordinals-↓ = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤}
+Prose-ordinal-of-ordinals-↓ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated Prose-ordinal-of-ordinals-↓-lc
 abbrev pub Prose-ordinal-of-ordinals-↓-lc {𝓤} : (α : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} α a) (◌↓◌ {𝓤} α b)) → ◌＝◌ {𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} a b
-Prose-ordinal-of-ordinals-↓-lc = ↓-lc {𝓤}
+Prose-ordinal-of-ordinals-↓-lc α a b x = ↓-lc {𝓤} α a b x
 
 -- @generated Prose-ordinal-of-ordinals-↓-preserves-order
 abbrev pub Prose-ordinal-of-ordinals-↓-preserves-order {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (b : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x : (underlying-type-of-ordinal {𝓤}).underlying-order α a b) → ◌⊲◌ {𝓤} (◌↓◌ {𝓤} α a) (◌↓◌ {𝓤} α b)
-Prose-ordinal-of-ordinals-↓-preserves-order ua₀ ua₁ = ↓-preserves-order {𝓤} ua₀ ua₁
+Prose-ordinal-of-ordinals-↓-preserves-order ua₀ ua₁ α a b x = ↓-preserves-order {𝓤} ua₀ ua₁ α a b x
 
 -- @generated Prose-ordinal-of-ordinals-⊲
 abbrev pub Prose-ordinal-of-ordinals-⊲ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-Prose-ordinal-of-ordinals-⊲ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤}
+Prose-ordinal-of-ordinals-⊲ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated Prose-ordinal-well-order
 abbrev pub Prose-ordinal-well-order {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -1990,7 +1990,7 @@ Prose-ordinals-are-ainjective' ua₀ ua₁ X Y = TSOrdinal-is-ainjective {𝓤, 
 
 -- @generated Prose-ordinals-are-ainjective''
 abbrev pub Prose-ordinals-are-ainjective'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : ◌≃ₒ◌ {𝓤, 𝓤} α β) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} α β
-Prose-ordinals-are-ainjective'' ua₀ ua₁ = eqtoidₒ {𝓤} ua₀ (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁)
+Prose-ordinals-are-ainjective'' ua₀ ua₁ α β x = eqtoidₒ {𝓤} ua₀ (Univalence-gives-FunExt {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 𝓤 + 1} ua₀ ua₁) α β x
 
 -- @generated ℝ
 abbrev pub ℝ : (pt : propositional-truncations-exist₁ {0}) → ◌̇ {1}
@@ -2006,11 +2006,11 @@ Prose-rationals-embed-into-reals' ua₀ ua₁ pt x y = ℝ-is-set (Univalence-gi
 
 -- @generated Κ⊣
 abbrev pub Κ⊣ {𝓤} : {X : ◌̇ {𝓤}} → (x : (X → 𝟚) → 𝟚) → ◌̇ {𝓤}
-Κ⊣ = TypeTopology⋅WeaklyCompactTypes.Κ⊣
+Κ⊣ {X = X} x = TypeTopology⋅WeaklyCompactTypes.Κ⊣ {𝓤} {X = X} x
 
 -- @generated Prose-right-adjoint-characterization
 abbrev pub Prose-right-adjoint-characterization {𝓤} : (ua : Univalence {𝓤}) → {X : ◌̇ {𝓤}} → (A : (X → 𝟚) → 𝟚) → ◌↔◌ {𝓤, 𝓤} (Κ⊣ {𝓤} {X = X} A) ((p : X → 𝟚) → ◌↔◌ {0, 𝓤} (◌＝◌ {0} {X = 𝟚} (A p) ₁) (◌＝◌ {𝓤} {X = X → 𝟚} p (λ x. ₁)))
-Prose-right-adjoint-characterization ua {X = X} = Κ⊣-charac {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) {X = X}
+Prose-right-adjoint-characterization ua {X = X} A = Κ⊣-charac {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) {X = X} A
 
 -- @generated Prose-right-adjoint-characterization'
 abbrev pub Prose-right-adjoint-characterization' {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → ◌↔◌ {𝓤, 𝓤} (is-Π-compact {𝓤} X) (Sigma {𝓤, 𝓤} ((X → 𝟚) → 𝟚) (Κ⊣ {𝓤} {X = X}))
@@ -2046,7 +2046,7 @@ Prose-smallness-and-univalence' ua h' = univalence-via-singletons← {𝓤} (γ 
 
 -- @generated Prose-tight-apartness-gives-set
 abbrev pub Prose-tight-apartness-gives-set {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓥}) → {X : ◌̇ {𝓤}} → (-♯- : X → X → ◌̇ {𝓥}) → (x : is-apartness {𝓤, 𝓥} pt {X = X} -♯-) → (x' : X) → (y : X) → (x'' : -♯- x' y) → ◌≠◌ {𝓤} {X = X} x' y
-Prose-tight-apartness-gives-set pt {X = X} = Apartness.apartness-is-irreflexive' {𝓤, 𝓥} pt {X = X}
+Prose-tight-apartness-gives-set pt {X = X} -♯- x x' y x'' = Apartness.apartness-is-irreflexive' {𝓤, 𝓥} pt {X = X} -♯- x x' y x''
 
 -- @generated Prose-tight-apartness-gives-set'
 abbrev pub Prose-tight-apartness-gives-set' {𝓤 𝓥} : (ua : Univalence {𝓤}) → {X : ◌̇ {𝓤}} → (-♯- : X → X → ◌̇ {𝓥}) → (x : is-irreflexive {𝓤, 𝓥} {X = X} -♯-) → (x' : is-tight {𝓤, 𝓥} {X = X} -♯-) → is-set {𝓤} X
@@ -2058,11 +2058,11 @@ Prose-tight-apartness-gives-¬¬-separated {X = X} = tight-types-are-¬¬-separa
 
 -- @generated Prose-topped-arithmetic
 abbrev pub Prose-topped-arithmetic {𝓤} : (ua : Univalence {𝓤}) → (x : Ordinalᵀ {𝓤}) → (x' : Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-Prose-topped-arithmetic ua = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Prose-topped-arithmetic ua x x' = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) x x'
 
 -- @generated Prose-topped-arithmetic'
 abbrev pub Prose-topped-arithmetic' {𝓤} : (ua : Univalence {𝓤}) → (x : Ordinalᵀ {𝓤}) → (x' : Ordinalᵀ {𝓤}) → Ordinalᵀ {𝓤}
-Prose-topped-arithmetic' ua = ◌×ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Prose-topped-arithmetic' ua x x' = ◌×ᵒ◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) x x'
 
 -- @generated canonical-map-Ordinalᵀ-Ordinal
 abbrev pub canonical-map-Ordinalᵀ-Ordinal {𝓤} : Canonical-Map {𝓤 + 1, 𝓤 + 1} (Ordinals⋅ToppedType.Ordinalᵀ {𝓤}) (Ordinal {𝓤})
@@ -2070,23 +2070,23 @@ canonical-map-Ordinalᵀ-Ordinal = Ordinals⋅ToppedType.canonical-map-Ordinal�
 
 -- @generated Prose-topped-arithmetic''
 abbrev pub Prose-topped-arithmetic'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (τ₀ : Ordinalᵀ {𝓤}) → (τ₁ : Ordinalᵀ {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) (◌+ᵒ◌ {𝓤} ua₀ τ₀ τ₁)) (◌+ₒ◌ {𝓤} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) τ₀) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) τ₁))
-Prose-topped-arithmetic'' ua₀ ua₁ = alternative-plus {𝓤} ua₀ ua₁
+Prose-topped-arithmetic'' ua₀ ua₁ τ₀ τ₁ = alternative-plus {𝓤} ua₀ ua₁ τ₀ τ₁
 
 -- @generated Prose-trichotomous-arithmetic
 abbrev pub Prose-trichotomous-arithmetic {𝓤} : (x : Ordinal₃ {𝓤}) → (x' : Ordinal₃ {𝓤}) → Ordinal₃ {𝓤}
-Prose-trichotomous-arithmetic = ◌+₃◌ {𝓤}
+Prose-trichotomous-arithmetic x x' = ◌+₃◌ {𝓤} x x'
 
 -- @generated Prose-trichotomous-arithmetic'
 abbrev pub Prose-trichotomous-arithmetic' {𝓤} : (ua : Univalence {𝓤}) → (x : Ordinal₃ {𝓤}) → (x' : Ordinal₃ {𝓤}) → Ordinal₃ {𝓤}
-Prose-trichotomous-arithmetic' ua = ◌×₃◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Prose-trichotomous-arithmetic' ua x x' = ◌×₃◌ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) x x'
 
 -- @generated Prose-trichotomous-arithmetic''
 abbrev pub Prose-trichotomous-arithmetic'' {𝓤} : (ua : Univalence {𝓤}) → (τ : Ordinal₃ {𝓤}) → (x : (underlying-type-of-3-ordinal {𝓤}).⟨◌⟩ τ → Ordinal₃ {𝓤}) → Ordinal₃ {𝓤}
-Prose-trichotomous-arithmetic'' ua = ∑³ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua)
+Prose-trichotomous-arithmetic'' ua τ x = ∑³ {𝓤} (Univalence-gives-FunExt {𝓤, 𝓤} ua ua) τ x
 
 -- @generated Prose-trichotomous-interpretation-is-discrete
 abbrev pub Prose-trichotomous-interpretation-is-discrete : (ua : Univalence {0}) → (b : B) → is-discrete {0} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ ua b))
-Prose-trichotomous-interpretation-is-discrete ua = ⟦◌⟧₃-is-discrete ua
+Prose-trichotomous-interpretation-is-discrete ua b = ⟦◌⟧₃-is-discrete ua b
 
 -- @generated Prose-uniform-continuity-gives-cantor-compact
 abbrev pub Prose-uniform-continuity-gives-cantor-compact : (x : (N : ◌̇ {0}) → (d : is-discrete {0} N) → (p : 𝟚ᴺ → N) → notions-of-continuity.uniformly-continuous {0} N d p) → (p : 𝟚ᴺ → 𝟚) → is-decidable {0} (Sigma {0, 0} 𝟚ᴺ (λ α. ◌＝◌ {0} {X = 𝟚} (p α) ₀))
@@ -2114,27 +2114,27 @@ Remark-4-29-2 = compact-micro-tychonoff-gives-WEM {𝓤, 𝓥}
 
 -- @generated is-Cantor-𝔻-coalgebra-map
 abbrev pub is-Cantor-𝔻-coalgebra-map {𝓤} : (ua : Univalence {0}) → {X : ◌̇ {𝓤}} → (x : X → TypeTopology⋅SquashedCantor.𝔻 {𝓤} X) → (x' : X → TypeTopology⋅SquashedCantor.Cantor) → ◌̇ {𝓤}
-is-Cantor-𝔻-coalgebra-map ua = TypeTopology⋅SquashedCantor.is-Cantor-𝔻-coalgebra-map (Univalence-gives-FunExt {0, 0} ua ua)
+is-Cantor-𝔻-coalgebra-map ua {X = X} x x' = TypeTopology⋅SquashedCantor.is-Cantor-𝔻-coalgebra-map {𝓤} (Univalence-gives-FunExt {0, 0} ua ua) {X = X} x x'
 
 -- @generated Remark-4-38
 abbrev pub Remark-4-38 {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → {X : ◌̇ {𝓤}} → (c' : X → 𝔻 {𝓤} X) → ∃! {𝓤, 𝓤} {X = X → TypeTopology⋅SquashedCantor.Cantor} (is-Cantor-𝔻-coalgebra-map {𝓤} ua₀ {X = X} c')
-Remark-4-38 ua₀ ua₁ {X = X} = Cantor-is-final-𝔻-coalgebra {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) {X = X}
+Remark-4-38 ua₀ ua₁ {X = X} c' = Cantor-is-final-𝔻-coalgebra {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {𝓤, 0} ua₁ ua₁) {X = X} c'
 
 -- @generated is-𝔻-coalgebra-map
 abbrev pub is-𝔻-coalgebra-map {𝓤 𝓥} : (ua : Univalence {0}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : Y → ◌+◌ {𝓤, 𝓥} X Y) → (x' : Y → TypeTopology⋅DelayMonad.𝔻 {𝓤} X) → ◌̇ {𝓤 ⊔ 𝓥}
-is-𝔻-coalgebra-map ua = TypeTopology⋅DelayMonad.is-𝔻-coalgebra-map (Univalence-gives-FunExt {0, 0} ua ua)
+is-𝔻-coalgebra-map ua {X = X} {Y = Y} x x' = TypeTopology⋅DelayMonad.is-𝔻-coalgebra-map {𝓤, 𝓥} (Univalence-gives-FunExt {0, 0} ua ua) {X = X} {Y = Y} x x'
 
 -- @generated Remark-4-38'
 abbrev pub Remark-4-38' {𝓤 𝓥} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (ua₂ : Univalence {𝓤 ⊔ 𝓥}) → (ua₃ : Univalence {𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (k' : Y → ◌+◌ {𝓤, 𝓥} X Y) → ∃! {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Y → TypeTopology⋅DelayMonad.𝔻 {𝓤} X} (is-𝔻-coalgebra-map {𝓤, 𝓥} ua₀ {X = X} {Y = Y} k')
-Remark-4-38' ua₀ ua₁ ua₂ ua₃ {X = X} {Y = Y} = 𝔻-is-final-coalgebra {𝓤, 𝓥} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {0, 𝓤 ⊔ 𝓥} ua₀ ua₂) (Univalence-gives-FunExt {𝓥, 0} ua₃ ua₃) (Univalence-gives-FunExt {𝓥, 𝓤} ua₃ ua₂) {X = X} {Y = Y}
+Remark-4-38' ua₀ ua₁ ua₂ ua₃ {X = X} {Y = Y} k' = 𝔻-is-final-coalgebra {𝓤, 𝓥} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) (Univalence-gives-FunExt {0, 𝓤 ⊔ 𝓥} ua₀ ua₂) (Univalence-gives-FunExt {𝓥, 0} ua₃ ua₃) (Univalence-gives-FunExt {𝓥, 𝓤} ua₃ ua₂) {X = X} {Y = Y} k'
 
 -- @generated ◌≺◌
 abbrev pub ◌≺◌ : (ua : Univalence {0}) → (x : X (Univalence-gives-FunExt {0, 0} ua ua) (Univalence-gives-PropExt {0} ua)) → (x' : X (Univalence-gives-FunExt {0, 0} ua ua) (Univalence-gives-PropExt {0} ua)) → ◌̇ {1}
-◌≺◌ ua = Ordinals⋅ShulmanTaboo.◌≺◌ (Univalence-gives-FunExt {0, 0} ua ua) (Univalence-gives-PropExt {0} ua)
+◌≺◌ ua x x' = Ordinals⋅ShulmanTaboo.◌≺◌ (Univalence-gives-FunExt {0, 0} ua ua) (Univalence-gives-PropExt {0} ua) x x'
 
 -- @generated Remark-5-15
 abbrev pub Remark-5-15 : (ua : Univalence {0}) → (x : is-extensional {1, 1} {X = X (Univalence-gives-FunExt {0, 0} ua ua) (Univalence-gives-PropExt {0} ua)} (◌≺◌ ua)) → EM {0}
-Remark-5-15 ua = shulmans-taboo (Univalence-gives-FunExt {0, 0} ua ua) (Univalence-gives-PropExt {0} ua)
+Remark-5-15 ua x = shulmans-taboo (Univalence-gives-FunExt {0, 0} ua ua) (Univalence-gives-PropExt {0} ua) x
 
 -- @generated Extensionality-of-Ordinal-Indexed-Sums
 abbrev pub Extensionality-of-Ordinal-Indexed-Sums {𝓤} : ◌̇ {𝓤 + 1}
@@ -2142,7 +2142,7 @@ Extensionality-of-Ordinal-Indexed-Sums = Ordinals⋅ToppedArithmetic.Extensional
 
 -- @generated Remark-5-15'
 abbrev pub Remark-5-15' : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : Extensionality-of-Ordinal-Indexed-Sums {1}) → EM {0}
-Remark-5-15' ua₀ ua₁ = extensionality-of-ordinal-indexed-sums-gives-EM (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {1, 0} ua₁ ua₁) (Univalence-gives-PropExt {0} ua₀)
+Remark-5-15' ua₀ ua₁ x = extensionality-of-ordinal-indexed-sums-gives-EM (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {1, 0} ua₁ ua₁) (Univalence-gives-PropExt {0} ua₀) x
 
 -- @generated Remark-5-7
 abbrev pub Remark-5-7 {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-<- : X → X → ◌̇ {𝓥}) → (x : excluded-middle {𝓥}) → (x' : is-well-order {𝓤, 𝓥} {X = X} -<-) → is-trichotomous-order {𝓤, 𝓥} {X = X} -<-
@@ -2158,15 +2158,15 @@ Remark-6-29 {X = X} = has-inf-gives-compact∙ {𝓤, 𝓥} {X = X}
 
 -- @generated Remark-6-36
 abbrev pub Remark-6-36 : (ua : Univalence {0}) → (x : (p : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua (L (λ x. Z))) → 𝟚) → ¬¬◌ {0} (Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua (L (λ x. Z)))) (λ x. ◌＝◌ {0} {X = 𝟚} (p x) ₀)) → Sigma {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua (L (λ x'. Z)))) (is-least-root {0, 0} {X = (underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua (L (λ x'. Z)))} (underlying-weak-order₁ {0} {O = MLTT⋅Sigma-Type.Σ {1, 0} {X = Ordinal {0}} (λ α. has-top {0, 0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} ((underlying-type-of-ordinal {0}).underlying-order α))} (underlying-type-of-topped-ordinal {0}) (⟦◌⟧-Σ₁ ua (L (λ x'. Z)))) p)) → LPO
-Remark-6-36 ua = Δ𝟙-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua)
+Remark-6-36 ua x = Δ𝟙-least-roots-gives-LPO (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated Remark-6-5
 abbrev pub Remark-6-5 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (u : ℕ∞) → (x : is-trichotomous {0} (⟦◌⟧-sup ua₀ ua₁ pt₁ pt₃ pt₄ sr (FTr.brouwer-code u))) → is-decidable {0} (is-finite u)
-Remark-6-5 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = main-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+Remark-6-5 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x = main-lemma ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr u x
 
 -- @generated Remark-6-8
 abbrev pub Remark-6-8 {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (x : (n : ℕ) → is-totally-separated {𝓤} (X n)) → is-totally-separated {𝓤} (Σ¹ {𝓤} X)
-Remark-6-8 ua₀ ua₁ = Σ¹-is-totally-separated {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁)
+Remark-6-8 ua₀ ua₁ X x = Σ¹-is-totally-separated {𝓤} (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 𝓤} ua₀ ua₁) X x
 
 -- @generated Remark-6-8'
 abbrev pub Remark-6-8' {𝓥} : (ua : Univalence {0}) → (A : ℕ∞ → ◌̇ {𝓥}) → (x : (u : ℕ∞) → is-totally-separated {𝓥} (A u)) → (x' : is-prop {𝓥} (A ∞)) → is-totally-separated {𝓥} (MLTT⋅Sigma-Type.Σ {0, 𝓥} {X = ℕ∞} A)
@@ -2174,7 +2174,7 @@ Remark-6-8' ua = Σ-indexed-by-ℕ∞-is-totally-separated-if-family-at-∞-is-p
 
 -- @generated Remark-6-8''
 abbrev pub Remark-6-8'' : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (b : B) → is-totally-separated {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua₀ b))
-Remark-6-8'' ua₀ ua₁ = Κ-is-totally-separated (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Remark-6-8'' ua₀ ua₁ b = Κ-is-totally-separated (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) b
 
 -- @generated Remark-7-17
 abbrev pub Remark-7-17 : (ua : Univalence {0}) → Sigma {1, 0} (Ordinal {0}) (λ α. Sigma {0, 0} ((underlying-type-of-ordinal {0}).⟨◌⟩ α) (λ x. ◌×'◌ {0, 0} (is-limit-point {0} {X = (underlying-type-of-ordinal {0}).⟨◌⟩ α} x) (¬◌ {0} (OLP.is-order-limit-point {0} α x))))
@@ -2190,11 +2190,11 @@ Theorem-2-5' X = Id-collapsibles-are-sets {𝓤} X
 
 -- @generated Theorem-3-15
 abbrev pub Theorem-3-15 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-Theorem-3-15 pt = totally-separated-reflection.𝕋 {𝓤} pt
+Theorem-3-15 pt x = totally-separated-reflection.𝕋 {𝓤} pt x
 
 -- @generated ηᵀ
 abbrev pub ηᵀ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → totally-separated-reflection.𝕋 {𝓤} pt X
-ηᵀ pt = totally-separated-reflection.ηᵀ {𝓤} pt
+ηᵀ pt {X = X} x = totally-separated-reflection.ηᵀ {𝓤} pt {X = X} x
 
 -- @generated Theorem-3-15-1
 abbrev pub Theorem-3-15-1 {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → is-surjection {𝓤, 𝓤} pt₀ {X = X} {Y = totally-separated-reflection.𝕋 {𝓤} pt₀ X} (ηᵀ {𝓤} pt₀ {X = X})
@@ -2202,11 +2202,11 @@ Theorem-3-15-1 pt₀ pt₁ X = totally-separated-reflection.ηᵀ-is-surjection 
 
 -- @generated Theorem-3-15-1'
 abbrev pub Theorem-3-15-1' {𝓤 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓦} pt₀) → {X : ◌̇ {𝓤}} → (P : 𝕋 {𝓤} pt₀ X → ◌̇ {𝓦}) → (x : (x' : 𝕋 {𝓤} pt₀ X) → is-prop {𝓦} (P x')) → (x' : (x' : X) → P (ηᵀ {𝓤} pt₀ {X = X} x')) → (x'' : 𝕋 {𝓤} pt₀ X) → P x''
-Theorem-3-15-1' pt₀ pt₁ pt₂ {X = X} = totally-separated-reflection.ηᵀ-induction {𝓤, 𝓦} pt₀ pt₁ pt₂ {X = X}
+Theorem-3-15-1' pt₀ pt₁ pt₂ {X = X} P x x' x'' = totally-separated-reflection.ηᵀ-induction {𝓤, 𝓦} pt₀ pt₁ pt₂ {X = X} P x x' x''
 
 -- @generated Theorem-3-15-2
 abbrev pub Theorem-3-15-2 {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓥}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {A : ◌̇ {𝓥}} → (x : is-totally-separated {𝓥} A) → (f : X → A) → existsUnique {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (𝕋 {𝓤} pt₀ X → A) (λ f̅. ◌＝◌ {𝓤 ⊔ 𝓥} {X = X → A} (◌∘◌ {𝓤, 𝓤, 𝓥} {X = X} {Y = 𝕋 {𝓤} pt₀ X} {Z = λ x'. A} f̅ (ηᵀ {𝓤} pt₀ {X = X})) f)
-Theorem-3-15-2 ua₀ pt₀ pt₁ ua₁ ua₂ pt₂ {X = X} {A = A} = totally-separated-reflection.totally-separated-reflection {𝓤, 𝓥} pt₀ pt₁ (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓥, 0} ua₂ ua₂) pt₂ {X = X} {A = A}
+Theorem-3-15-2 ua₀ pt₀ pt₁ ua₁ ua₂ pt₂ {X = X} {A = A} x f = totally-separated-reflection.totally-separated-reflection {𝓤, 𝓥} pt₀ pt₁ (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) (Univalence-gives-FunExt {𝓥, 0} ua₂ ua₂) pt₂ {X = X} {A = A} x f
 
 -- @generated Theorem-3-15-2'
 abbrev pub Theorem-3-15-2' {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} (𝕋 {𝓤} pt₀ X → 𝟚) (X → 𝟚)
@@ -2214,11 +2214,11 @@ Theorem-3-15-2' ua₀ ua₁ pt₀ pt₁ pt₂ X = totally-separated-reflection.t
 
 -- @generated Theorem-3-15-3
 abbrev pub Theorem-3-15-3 {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (y : X) → (x' : ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = (X → 𝟚) → 𝟚} (λ y'. ◌∈image◌ {𝓤, 𝓤} pt {X = X} {Y = (X → 𝟚) → 𝟚} y' (λ x' p. p x'))} (ηᵀ {𝓤} pt {X = X} x) (ηᵀ {𝓤} pt {X = X} y)) → ◌＝₂◌ {𝓤} {X = X} x y
-Theorem-3-15-3 pt {X = X} x y = totally-separated-reflection.ηᵀ-relates-identified-points {𝓤} pt {X = X} x y
+Theorem-3-15-3 pt {X = X} x y x' = totally-separated-reflection.ηᵀ-relates-identified-points {𝓤} pt {X = X} x y x'
 
 -- @generated Theorem-3-15-3'
 abbrev pub Theorem-3-15-3' {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → {X : ◌̇ {𝓤}} → (x : X) → (y : X) → (x' : ◌＝₂◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = (X → 𝟚) → 𝟚} (λ y'. ◌∈image◌ {𝓤, 𝓤} pt {X = X} {Y = (X → 𝟚) → 𝟚} y' (λ x'' p. p x''))} (ηᵀ {𝓤} pt {X = X} x) (ηᵀ {𝓤} pt {X = X} y)
-Theorem-3-15-3' ua pt {X = X} x y = totally-separated-reflection.ηᵀ-identifies-related-points {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt {X = X} x y
+Theorem-3-15-3' ua pt {X = X} x y x' = totally-separated-reflection.ηᵀ-identifies-related-points {𝓤} (Univalence-gives-FunExt {𝓤, 0} ua ua) pt {X = X} x y x'
 
 -- @generated Theorem-3-15-ts
 abbrev pub Theorem-3-15-ts {𝓤} : (ua : Univalence {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → is-totally-separated {𝓤} (𝕋 {𝓤} pt X)
@@ -2230,7 +2230,7 @@ Theorem-4-27 ua₀ ua₁ {X = X} Y = micro-tychonoff {𝓤, 𝓥} (Univalence-gi
 
 -- @generated Theorem-4-33
 abbrev pub Theorem-4-33 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {X : ◌̇ {𝓤}} → {K : ◌̇ {𝓥}} → (Y : X → ◌̇ {𝓦}) → (j' : X → K) → (x : is-embedding {𝓤, 𝓥} {X = X} {Y = K} j') → (x' : (x' : X) → is-compact∙ {𝓦} (Y x')) → (x'' : is-compact∙ {𝓥} K) → is-compact∙ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (MLTT⋅Sigma-Type.Σ {𝓥, (𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = K} (◌/◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = K} Y j'))
-Theorem-4-33 ua₀ ua₁ {X = X} {K = K} Y = extended-sum-compact∙ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {K = K} Y
+Theorem-4-33 ua₀ ua₁ {X = X} {K = K} Y j' x x' x'' = extended-sum-compact∙ {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {X = X} {K = K} Y j' x x' x''
 
 -- @generated Theorem-4-8-1-singleton
 abbrev pub Theorem-4-8-1-singleton {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X) → is-Compact {𝓤, 𝓥} X
@@ -2258,47 +2258,47 @@ Theorem-4-8-4 X Y = Compact-closed-under-retracts {𝓤, 𝓥, 𝓦} X Y
 
 -- @generated Theorem-4-8-5
 abbrev pub Theorem-4-8-5 {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : funext {𝓥, 0}) → (x' : is-surjection {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f) → (x'' : is-Compact {𝓤, 𝓥} X) → is-Compact {𝓥, 𝓥} Y
-Theorem-4-8-5 pt₀ pt₁ {X = X} {Y = Y} = CompactTypesPT.surjection-Compact {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y}
+Theorem-4-8-5 pt₀ pt₁ {X = X} {Y = Y} f x x' x'' = CompactTypesPT.surjection-Compact {𝓤, 𝓥} pt₀ pt₁ {X = X} {Y = Y} f x x' x''
 
 -- @generated Theorem-4-8-5'
 abbrev pub Theorem-4-8-5' {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : is-Compact {𝓤, 𝓤 ⊔ 𝓥} X) → is-Compact {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f)
-Theorem-4-8-5' ua pt₀ pt₁ {X = X} {Y = Y} = CompactTypesPT.image-Compact {𝓤, 𝓥} pt₀ pt₁ (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 0} ua ua) {X = X} {Y = Y}
+Theorem-4-8-5' ua pt₀ pt₁ {X = X} {Y = Y} f x = CompactTypesPT.image-Compact {𝓤, 𝓥} pt₀ pt₁ (Univalence-gives-FunExt {𝓤 ⊔ 𝓥, 0} ua ua) {X = X} {Y = Y} f x
 
 -- @generated Theorem-5-27
 abbrev pub Theorem-5-27 {𝓤} : {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i'))) → Ordinal {𝓤}
-Theorem-5-27 {I = I'} = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sum-to-ordinals {𝓤} {I = I'}
+Theorem-5-27 {I = I'} α x = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sum-to-ordinals {𝓤} {I = I'} α x
 
 -- @generated Theorem-5-27-1
 abbrev pub Theorem-5-27-1 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (x : I → Ordinal {𝓤}) → Ordinal {𝓤}
-Theorem-5-27-1 ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'}
+Theorem-5-27-1 ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} x = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} x
 
 -- @generated sum-to-sup
 abbrev pub sum-to-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (x : Sigma {𝓤, 𝓤} I (λ i'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i'))) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α)
-sum-to-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sum-to-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sum-to-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α x = suprema.sum-to-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α x
 
 -- @generated Theorem-5-27-2
 abbrev pub Theorem-5-27-2 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → is-surjection {𝓤, 𝓤} pt₀ {X = Sigma {𝓤, 𝓤} I (λ i'. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i'))} {Y = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α)} (sum-to-sup {𝓤} ua₀ ua₁ pt₁ pt₂ pt₃ sr {I = I} α)
-Theorem-5-27-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I'} = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sum-to-sup-is-surjection {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I'}
+Theorem-5-27-2 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I'} α = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sum-to-sup-is-surjection {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr {I = I'} α
 
 -- @generated Theorem-5-27-3
 abbrev pub Theorem-5-27-3 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (i' : I) → ◌⊴◌ {𝓤, 𝓤} (α i') (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α)
-Theorem-5-27-3 ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'}
+Theorem-5-27-3 ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α i' = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α i'
 
 -- @generated Theorem-5-27-3'
 abbrev pub Theorem-5-27-3' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : (i' : I) → ◌⊴◌ {𝓤, 𝓤} (α i') β) → ◌⊴◌ {𝓤, 𝓤} (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α) β
-Theorem-5-27-3' ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'}
+Theorem-5-27-3' ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α β x = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup-is-lower-bound-of-upper-bounds {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α β x
 
 -- @generated sup-is-upper-bound
 abbrev pub sup-is-upper-bound {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (i' : I) → Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊴◌ {𝓤, 𝓤} (α i') (package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α)
-sup-is-upper-bound ua₀ ua₁ pt₀ pt₁ pt₂ sr = suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+sup-is-upper-bound ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α i' = suprema.sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α i'
 
 -- @generated -'◌-◌-⟨◌⟩
 abbrev pub -'◌-◌-⟨◌⟩ {𝓤 𝓥} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (x : Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} α β) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (underlying-type-of-ordinal {𝓥}).⟨◌⟩ β
--'◌-◌-⟨◌⟩ = Ordinals⋅OrdinalOfOrdinals.-'◌-◌-⟨◌⟩
+-'◌-◌-⟨◌⟩ α β x x' = Ordinals⋅OrdinalOfOrdinals.-'◌-◌-⟨◌⟩ {𝓤, 𝓥} α β x x'
 
 -- @generated Theorem-5-27-3''
 abbrev pub Theorem-5-27-3'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (i' : I) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α i')) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α) (-'◌-◌-⟨◌⟩ {𝓤, 𝓤} (α i') (sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α) (sup-is-upper-bound {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I} α i') x)) (◌↓◌ {𝓤} (α i') x)
-Theorem-5-27-3'' ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.initial-segment-of-sup-at-component {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'}
+Theorem-5-27-3'' ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α i' x = package.VibeTopology.Ordinals.OrdinalOfOrdinalsSuprema.suprema.initial-segment-of-sup-at-component {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr {I = I'} α i' x
 
 -- @generated Theorem-5-29
 abbrev pub Theorem-5-29 {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → {X : ◌̇ {𝓤}} → (K : ◌̇ {𝓤}) → (𝓮 : ◌↪◌ {𝓤, 𝓤} X K) → (α : X → Ordinal {𝓤}) → (x : is-compact∙ {𝓤} K) → (x' : (x' : X) → is-compact∙ {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (α x'))) → is-compact∙ {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (sup {𝓤} ua₀ ua₁ pt₁ pt₃ pt₄ sr {I = K} (◌↗◌ {𝓤, 𝓤, 𝓤} ua₀ ua₀ {I = X} {J = K} α 𝓮)))
@@ -2306,55 +2306,55 @@ Theorem-5-29 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr {X = X} K r α K_compa
 
 -- @generated Theorem-6-16-₀₂
 abbrev pub Theorem-6-16-₀₂ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (x : EM {1}) → (b : B) → ◌⊴◌ {0, 0} (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b) (⟦◌⟧-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr b)
-Theorem-6-16-₀₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr = comparison₀₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr
+Theorem-6-16-₀₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr x b = comparison₀₂ ua₀ ua₁ pt₀ pt₁ pt₂ sr x b
 
 -- @generated Theorem-6-16-₀₃
 abbrev pub Theorem-6-16-₀₃ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (-₀ : Excluded-Middle {0}) → (-₁ : Excluded-Middle {1}) → (b : B) → ◌⊴◌ {0, 0} (⟦◌⟧-sup ua₀ ua₁ pt₀ pt₁ pt₂ sr b) (-'◌-' (Ordinals⋅TrichotomousType.canonical-map-Ordinal₃-Ordinal {0}) (⟦◌⟧-Σ ua₀ b))
-Theorem-6-16-₀₃ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁ = comparison₀₃ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁
+Theorem-6-16-₀₃ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁ b = comparison₀₃ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁ b
 
 -- @generated Theorem-6-16-₂₁
 abbrev pub Theorem-6-16-₂₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {1}) → (pt₁ : propositional-truncations-exist₂ {1, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {1, 1} pt₀) → (sr : Set-Replacement {1, 0, 0, 0} pt₀) → (-₀ : Excluded-Middle {0}) → (-₁ : Excluded-Middle {1}) → (b : B) → ◌⊴◌ {0, 0} (⟦◌⟧-sup¹ ua₀ ua₁ pt₀ pt₁ pt₂ sr b) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ¹ ua₀ b))
-Theorem-6-16-₂₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁ = comparison₂₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁
+Theorem-6-16-₂₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁ b = comparison₂₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr -₀ -₁ b
 
 -- @generated Theorem-6-16-₃₁
 abbrev pub Theorem-6-16-₃₁ : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : EM {0}) → (b : B) → ◌⊴◌ {0, 0} (-'◌-' (Ordinals⋅TrichotomousType.canonical-map-Ordinal₃-Ordinal {0}) (⟦◌⟧-Σ ua₀ b)) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ¹ ua₀ b))
-Theorem-6-16-₃₁ ua₀ ua₁ = comparison₃₁ ua₀ ua₁
+Theorem-6-16-₃₁ ua₀ ua₁ x b = comparison₃₁ ua₀ ua₁ x b
 
 -- @generated Theorem-6-20-1
 abbrev pub Theorem-6-20-1 : (ua : Univalence {0}) → (b : B) → is-trichotomous {0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ₁ ua b))
-Theorem-6-20-1 ua = Δ-is-trichotomous (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-6-20-1 ua b = Δ-is-trichotomous (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Theorem-6-20-2
 abbrev pub Theorem-6-20-2 : (ua : Univalence {0}) → (b : B) → retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) ℕ
-Theorem-6-20-2 ua = Δ-retract-of-ℕ (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-6-20-2 ua b = Δ-retract-of-ℕ (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Theorem-6-20-2'
 abbrev pub Theorem-6-20-2' : (ua : Univalence {0}) → (b : B) → is-discrete {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b))
-Theorem-6-20-2' ua = Δ-is-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-6-20-2' ua b = Δ-is-discrete (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Theorem-6-23-1
 abbrev pub Theorem-6-23-1 : (ua : Univalence {0}) → (b : B) → is-embedding {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (BDC.ι ua b)
-Theorem-6-23-1 ua = ι-is-embedding (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-6-23-1 ua b = ι-is-embedding (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Theorem-6-23-2
 abbrev pub Theorem-6-23-2 : (ua : Univalence {0}) → (b : B) → is-dense {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Δ (Univalence-gives-FunExt {0, 0} ua ua) b)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Κ (Univalence-gives-FunExt {0, 0} ua ua) b)} (BDC.ι ua b)
-Theorem-6-23-2 ua = ι-is-dense (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-6-23-2 ua b = ι-is-dense (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Theorem-6-23-3
 abbrev pub Theorem-6-23-3 : (ua : Univalence {0}) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → (x' : (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ₁ ua b)) x y) → (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ' ua b)) (ι (Univalence-gives-FunExt {0, 0} ua ua) b x) (ι (Univalence-gives-FunExt {0, 0} ua ua) b y)
-Theorem-6-23-3 ua = ι-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-6-23-3 ua b x y x' = ι-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua) b x y x'
 
 -- @generated Theorem-6-23-4
 abbrev pub Theorem-6-23-4 : (ua : Univalence {0}) → (b : B) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ₁ ua b)) → (x' : (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ' ua b)) (BDC.ι ua b x) (BDC.ι ua b y)) → (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ₁ ua b)) x y
-Theorem-6-23-4 ua = ι-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-6-23-4 ua b x y x' = ι-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua) b x y x'
 
 -- @generated Theorem-6-31
 abbrev pub Theorem-6-31 {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : X → ◌̇ {𝓥}} → (x : is-prop {𝓤} X) → (-≺- : (x' : X) → Y x' → Y x' → ◌̇ {𝓦}) → (x' : (x' : X) → has-inf {𝓥, 𝓦} {X = Y x'} (λ y y'. ¬◌ {𝓦} (-≺- x' y' y))) → has-inf {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = Π {𝓤, 𝓥} {X = X} Y} (λ φ γ'. ¬◌ {𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓦} X (λ x''. -≺- x'' (γ' x'') (φ x''))))
-Theorem-6-31 ua₀ ua₁ {X = X} {Y = Y} = micro-inf-tychonoff {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) {X = X} {Y = Y}
+Theorem-6-31 ua₀ ua₁ {X = X} {Y = Y} x -≺- x' = micro-inf-tychonoff {𝓤, 𝓥, 𝓦} (Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁) {X = X} {Y = Y} x -≺- x'
 
 -- @generated Theorem-6-32
 abbrev pub Theorem-6-32 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (b : B) → has-infs-of-complemented-subsets {0} (⟦◌⟧-Σ' ua₀ b)
-Theorem-6-32 ua₀ ua₁ = Κ-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Theorem-6-32 ua₀ ua₁ x b = Κ-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x b
 
 -- @generated Theorem-6-7-1
 abbrev pub Theorem-6-7-1 : (ua : Univalence {0}) → (b : B) → is-trichotomous-order {0, 0} {X = (Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ ua b)} ((Ordinals⋅TrichotomousType.underlying-type-of-3-ordinal {0}).underlying-order (⟦◌⟧-Σ ua b))
@@ -2362,19 +2362,19 @@ Theorem-6-7-1 ua b = 3is-trichotomous {0} (⟦◌⟧-Σ ua b)
 
 -- @generated Theorem-6-7-2
 abbrev pub Theorem-6-7-2 : (ua : Univalence {0}) → (b : B) → is-compact∙ {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ¹ ua b))
-Theorem-6-7-2 ua = ⟦◌⟧₁-is-compact∙ ua
+Theorem-6-7-2 ua b = ⟦◌⟧₁-is-compact∙ ua b
 
 -- @generated Theorem-6-7-2'
 abbrev pub Theorem-6-7-2' : (ua : Univalence {0}) → (b : B) → is-totally-separated {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ¹ ua b))
-Theorem-6-7-2' ua = ⟦◌⟧₁-is-totally-separated ua
+Theorem-6-7-2' ua b = ⟦◌⟧₁-is-totally-separated ua b
 
 -- @generated Theorem-6-7-3
 abbrev pub Theorem-6-7-3 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (b : B) → retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (⟦◌⟧-Σ' ua₀ b)) (ℕ → 𝟚)
-Theorem-6-7-3 ua₀ ua₁ = Κ-Cantor-retract (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Theorem-6-7-3 ua₀ ua₁ b = Κ-Cantor-retract (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) b
 
 -- @generated Theorem-6-7-4
 abbrev pub Theorem-6-7-4 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₄ : propositional-truncations-exist₂ {1, 1} pt₁) → (sr : Set-Replacement {1, 0, 0, 0} pt₁) → (b : B) → is-compact∙ {0} ((underlying-type-of-ordinal {0}).⟨◌⟩ (⟦◌⟧-sup¹ ua₀ ua₁ pt₁ pt₃ pt₄ sr b))
-Theorem-6-7-4 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr = ⟦◌⟧₂-is-compact∙ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+Theorem-6-7-4 ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr b = ⟦◌⟧₂-is-compact∙ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ sr b
 
 -- @generated Theorem-7-11-1
 abbrev pub Theorem-7-11-1 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → is-set {1} (IRC.E ua₀)
@@ -2386,61 +2386,61 @@ Theorem-7-11-2 ua₀ ua₁ = B-to-E-is-embedding (Univalence-gives-FunExt {0, 0}
 
 -- @generated Theorem-7-11-3
 abbrev pub Theorem-7-11-3 : (ua : Univalence {0}) → (b : B) → ◌≃ₒ◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ₁ ua b)) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Δ ua (BtoE.B-to-E ua b)))
-Theorem-7-11-3 ua = Δ-agreement (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-11-3 ua b = Δ-agreement (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Theorem-7-11-4
 abbrev pub Theorem-7-11-4 : (ua : Univalence {0}) → (b : B) → ◌≃ₒ◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (⟦◌⟧-Σ' ua b)) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Κ ua (BtoE.B-to-E ua b)))
-Theorem-7-11-4 ua = Κ-agreement (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-11-4 ua b = Κ-agreement (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Theorem-7-16-1
 abbrev pub Theorem-7-16-1 : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → (x' : ◌＝◌ {0} {X = 𝟚} (IRC.ℓ ua ν x) ₀) → is-isolated {0} {X = (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν).pr₁.pr₁} (IRC.ι ua ν x)
-Theorem-7-16-1 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ℓ-isolated (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-16-1 ua ν x x' = Ordinals⋅InductiveRecursiveCodesInterpretations.ℓ-isolated (Univalence-gives-FunExt {0, 0} ua ua) ν x x'
 
 -- @generated Theorem-7-16-2
 abbrev pub Theorem-7-16-2 : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → (x' : ◌＝◌ {0} {X = 𝟚} (IRC.ℓ ua ν x) ₁) → is-limit-point {0} {X = (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν).pr₁.pr₁} (IRC.ι ua ν x)
-Theorem-7-16-2 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ℓ-limit (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-16-2 ua ν x x' = Ordinals⋅InductiveRecursiveCodesInterpretations.ℓ-limit (Univalence-gives-FunExt {0, 0} ua ua) ν x x'
 
 -- @generated Theorem-7-16-3
 abbrev pub Theorem-7-16-3 : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → ◌+◌ {0, 0} (is-isolated {0} {X = (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν).pr₁.pr₁} (IRC.ι ua ν x)) (is-limit-point {0} {X = (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν).pr₁.pr₁} (IRC.ι ua ν x))
-Theorem-7-16-3 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.isolatedness-decision (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-16-3 ua ν x = Ordinals⋅InductiveRecursiveCodesInterpretations.isolatedness-decision (Univalence-gives-FunExt {0, 0} ua ua) ν x
 
 -- @generated Theorem-7-16-4
 abbrev pub Theorem-7-16-4 : (ua : Univalence {0}) → (x : ¬◌ {0} WLPO) → (ν : IRC.E ua) → (x' : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → is-decidable {0} (is-isolated {0} {X = (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν).pr₁.pr₁} (IRC.ι ua ν x'))
-Theorem-7-16-4 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.isolatedness-decision' (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-16-4 ua x ν x' = Ordinals⋅InductiveRecursiveCodesInterpretations.isolatedness-decision' (Univalence-gives-FunExt {0, 0} ua ua) x ν x'
 
 -- @generated Theorem-7-2
 abbrev pub Theorem-7-2 : (ua : Univalence {0}) → (ν : IRC.E ua) → retract◌of◌ {0, 0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) ℕ
-Theorem-7-2 ua = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-retract-of-ℕ (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-2 ua ν = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-retract-of-ℕ (Univalence-gives-FunExt {0, 0} ua ua) ν
 
 -- @generated Theorem-7-2-discrete
 abbrev pub Theorem-7-2-discrete : (ua : Univalence {0}) → (ν : IRC.E ua) → is-discrete {0} ((Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν))
-Theorem-7-2-discrete ua = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-is-discrete (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-2-discrete ua ν = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-is-discrete (Univalence-gives-FunExt {0, 0} ua ua) ν
 
 -- @generated Theorem-7-2-trichotomous
 abbrev pub Theorem-7-2-trichotomous : (ua : Univalence {0}) → (ν : IRC.E ua) → is-trichotomous {0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Δ ua ν))
-Theorem-7-2-trichotomous ua = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-is-trichotomous (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-2-trichotomous ua ν = Ordinals⋅InductiveRecursiveCodesInterpretations.Δ-is-trichotomous (Univalence-gives-FunExt {0, 0} ua ua) ν
 
 -- @generated Theorem-7-5-1
 abbrev pub Theorem-7-5-1 : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (ν : IRC.E ua₀) → has-infs-of-complemented-subsets {0} (IRC.Κ ua₀ ν)
-Theorem-7-5-1 ua₀ ua₁ = K-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Theorem-7-5-1 ua₀ ua₁ x ν = K-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x ν
 
 -- @generated Theorem-7-5-1-compact
 abbrev pub Theorem-7-5-1-compact {𝓥} : (ua : Univalence {0}) → (ν : IRC.E ua) → is-Compact {0, 𝓥} ((underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua ν))
-Theorem-7-5-1-compact ua = Κ-Compact {𝓥} (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-5-1-compact ua ν = Κ-Compact {𝓥} (Univalence-gives-FunExt {0, 0} ua ua) ν
 
 -- @generated Theorem-7-5-1-extension
 abbrev pub Theorem-7-5-1-extension : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → (x : propext {0}) → (ν : IRC.E ua₀) → (A : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua₀ ν) → IRC.E ua₀) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Κ ua₀ ν)) → has-infs-of-complemented-subsets {0} (IRC.𝓚 ua₀ ν A y)
-Theorem-7-5-1-extension ua₀ ua₁ = 𝓚-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁)
+Theorem-7-5-1-extension ua₀ ua₁ x ν A y = 𝓚-has-infs-of-complemented-subsets (Univalence-gives-FunExt {0, 0} ua₀ ua₀) (Univalence-gives-FunExt {0, 1} ua₀ ua₁) x ν A y
 
 -- @generated Theorem-7-5-2-dense
 abbrev pub Theorem-7-5-2-dense : (ua : Univalence {0}) → (ν : IRC.E ua) → is-dense {0, 0} {X = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Δ (Univalence-gives-FunExt {0, 0} ua ua) ν)} {Y = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (Ordinals⋅InductiveRecursiveCodesInterpretations.Κ (Univalence-gives-FunExt {0, 0} ua ua) ν)} (IRC.ι ua ν)
-Theorem-7-5-2-dense ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-dense (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-5-2-dense ua ν = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-dense (Univalence-gives-FunExt {0, 0} ua ua) ν
 
 -- @generated Theorem-7-5-2-order-preserving
 abbrev pub Theorem-7-5-2-order-preserving : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → (x' : (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Δ ua ν)) x y) → (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Κ ua ν)) (Ordinals⋅InductiveRecursiveCodesInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) ν x) (Ordinals⋅InductiveRecursiveCodesInterpretations.ι (Univalence-gives-FunExt {0, 0} ua ua) ν y)
-Theorem-7-5-2-order-preserving ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-5-2-order-preserving ua ν x y x' = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-order-preserving (Univalence-gives-FunExt {0, 0} ua ua) ν x y x'
 
 -- @generated Theorem-7-5-2-order-reflecting
 abbrev pub Theorem-7-5-2-order-reflecting : (ua : Univalence {0}) → (ν : IRC.E ua) → (x : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → (y : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (IRC.Δ ua ν)) → (x' : (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Κ ua ν)) (IRC.ι ua ν x) (IRC.ι ua ν y)) → (underlying-type-of-ordinal {0}).underlying-order (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (IRC.Δ ua ν)) x y
-Theorem-7-5-2-order-reflecting ua = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua)
+Theorem-7-5-2-order-reflecting ua ν x y x' = Ordinals⋅InductiveRecursiveCodesInterpretations.ι-is-order-reflecting (Univalence-gives-FunExt {0, 0} ua ua) ν x y x'
 

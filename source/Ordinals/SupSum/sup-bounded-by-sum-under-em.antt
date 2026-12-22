@@ -20,7 +20,7 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated ∑
 abbrev pub ∑ {𝓤} : (ua : Univalence {𝓤}) → (em : Excluded-Middle {𝓤}) → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → Ordinal {𝓤}) → Ordinal {𝓤}
-∑ ua em = Ordinals⋅SupSum.sums-assuming-EM-∑ {𝓤} ua em
+∑ ua em α x = Ordinals⋅SupSum.sums-assuming-EM-∑ {𝓤} ua em α x
 
 -- @generated f
 abbrev pub f {𝓤} : (ua : Univalence {𝓤}) → (em : Excluded-Middle {𝓤}) → (α : Ordinal {𝓤}) → (β : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (β x)) → (underlying-type-of-ordinal {𝓤}).⟨◌⟩ (∑ {𝓤} ua em α β)
@@ -36,7 +36,7 @@ bound ua₀ ua₁ em α β x = ≼-gives-⊴ {𝓤} ua₀ ua₁ (β x) (sums-ass
 
 -- @generated sup
 abbrev pub sup {𝓤 𝓤₁} : (ua₀ : Univalence {𝓤₁}) → (ua₁ : Univalence {𝓤₁ + 1}) → (em₀ : Excluded-Middle {𝓤₁}) → (em₁ : Excluded-Middle {𝓤₁ + 1}) → (sr : Set-Replacement {𝓤₁ + 1, 𝓤₁, 𝓤₁, 𝓤₁} (fe-and-em-give-propositional-truncations₁ {(𝓤₁ + 1) ⊔ 𝓤₁} (fe {(𝓤₁ + 1) ⊔ 𝓤₁, 0} ua₁ ua₁))) → {I : ◌̇ {𝓤₁}} → (α : I → Ordinal {𝓤₁}) → Ordinal {𝓤₁}
-sup ua₀ ua₁ em₀ em₁ sr = suprema-sup {𝓤₁} ua₀ ua₁ (fe-and-em-give-propositional-truncations₁ {𝓤₁ + 1} (fe {𝓤₁ + 1, 0} ua₁ ua₁)) (fe-and-em-give-propositional-truncations₂ {𝓤₁ + 1, 𝓤₁} (fe {𝓤₁ + 1, 0} ua₁ ua₁) em₀) (fe-and-em-give-propositional-truncations₂ {𝓤₁ + 1, 𝓤₁ + 1} (fe {𝓤₁ + 1, 0} ua₁ ua₁) em₁) sr
+sup ua₀ ua₁ em₀ em₁ sr {I = I} α = suprema-sup {𝓤₁} ua₀ ua₁ (fe-and-em-give-propositional-truncations₁ {𝓤₁ + 1} (fe {𝓤₁ + 1, 0} ua₁ ua₁)) (fe-and-em-give-propositional-truncations₂ {𝓤₁ + 1, 𝓤₁} (fe {𝓤₁ + 1, 0} ua₁ ua₁) em₀) (fe-and-em-give-propositional-truncations₂ {𝓤₁ + 1, 𝓤₁ + 1} (fe {𝓤₁ + 1, 0} ua₁ ua₁) em₁) sr {I = I} α
 
 -- @generated sup-bounded-by-sum
 abbrev pub sup-bounded-by-sum {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (em₀ : Excluded-Middle {𝓤}) → (em₁ : Excluded-Middle {𝓤 + 1}) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} (fe-and-em-give-propositional-truncations₁ {(𝓤 + 1) ⊔ 𝓤} (fe {(𝓤 + 1) ⊔ 𝓤, 0} ua₁ ua₁))) → (α : Ordinal {𝓤}) → (β : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} (sup {𝓤, 𝓤} ua₀ ua₁ em₀ em₁ sr {I = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} β) (∑ {𝓤} ua₀ em₀ α β)
@@ -52,7 +52,7 @@ Ordinalᵀ = Ordinals⋅ToppedType.Ordinalᵀ {𝓤₁}
 
 -- @generated ∑₁
 abbrev pub ∑₁ {𝓤 𝓤₁} : (ua : Univalence {𝓤₁}) → (τ : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}) → (x : (underlying-type-of-topped-ordinal {𝓤₁}).⟨◌⟩ τ → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤₁}
-∑₁ ua = Ordinals⋅ToppedArithmetic.∑ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua)
+∑₁ ua τ x = Ordinals⋅ToppedArithmetic.∑ {𝓤₁} (fe {𝓤₁, 𝓤₁} ua ua) τ x
 
 -- @generated sup-bounded-by-sumᵀ
 abbrev pub sup-bounded-by-sumᵀ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (em₀ : Excluded-Middle {𝓤}) → (em₁ : Excluded-Middle {𝓤 + 1}) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} (fe-and-em-give-propositional-truncations₁ {(𝓤 + 1) ⊔ 𝓤} (fe {(𝓤 + 1) ⊔ 𝓤, 0} ua₁ ua₁))) → (τ : Ordinalᵀ {𝓤, 𝓤}) → (υ : (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ → Ordinalᵀ {𝓤, 𝓤}) → ◌⊴◌ {𝓤, 𝓤} (sup {𝓤, 𝓤} ua₀ ua₁ em₀ em₁ sr {I = (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ} (λ x. -'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {𝓤}) (υ x))) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {𝓤}) (∑₁ {𝓤, 𝓤} ua₀ τ υ))

@@ -14,7 +14,7 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated B-to-E
 abbrev pub B-to-E : (ua : Univalence {0}) → (x : B) → E (Univalence-gives-FunExt {0, 0} ua ua)
-B-to-E ua = Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.B-to-E (Univalence-gives-FunExt {0, 0} ua ua)
+B-to-E ua x = Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.B-to-E (Univalence-gives-FunExt {0, 0} ua ua) x
 
 -- @generated B-to-E-is-embedding
 abbrev pub B-to-E-is-embedding : (ua₀ : Univalence {0}) → (ua₁ : Univalence {1}) → is-embedding {0, 1} {X = B} {Y = E (Univalence-gives-FunExt {0, 0} ua₀ ua₀)} (Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.B-to-E (Univalence-gives-FunExt {0, 0} ua₀ ua₀))
@@ -26,9 +26,9 @@ B-to-E-lc ua = Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.B-to-E-lc (Uni
 
 -- @generated Δ-agreement
 abbrev pub Δ-agreement : (ua : Univalence {0}) → (b : B) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ (Univalence-gives-FunExt {0, 0} ua ua) b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Δ₁ (Univalence-gives-FunExt {0, 0} ua ua) (Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.B-to-E (Univalence-gives-FunExt {0, 0} ua ua) b)))
-Δ-agreement ua = Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.Δ-agreement (Univalence-gives-FunExt {0, 0} ua ua)
+Δ-agreement ua b = Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.Δ-agreement (Univalence-gives-FunExt {0, 0} ua ua) b
 
 -- @generated Κ-agreement
 abbrev pub Κ-agreement : (ua : Univalence {0}) → (b : B) → ◌≃ₒ◌ {0, 0} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ (Univalence-gives-FunExt {0, 0} ua ua) b)) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {0}) (Κ₁ (Univalence-gives-FunExt {0, 0} ua ua) (Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.B-to-E (Univalence-gives-FunExt {0, 0} ua ua) b)))
-Κ-agreement ua = Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.Κ-agreement (Univalence-gives-FunExt {0, 0} ua ua)
+Κ-agreement ua b = Ordinals⋅BrouwerCodesIntoInductiveRecursiveCodes.Κ-agreement (Univalence-gives-FunExt {0, 0} ua ua) b
 

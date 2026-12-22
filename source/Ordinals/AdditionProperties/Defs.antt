@@ -30,7 +30,7 @@ fe ua₀ ua₁ = Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated fe'
 abbrev pub fe' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → Fun-Ext {𝓤, 𝓥}
@@ -38,7 +38,7 @@ fe' ua₀ ua₁ X A = fe {𝓤, 𝓥} ua₀ ua₁ X A
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated 𝟙ₒ
 abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
@@ -46,7 +46,7 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌↓◌
 abbrev pub ◌↓◌ {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
-◌↓◌ = Ordinals⋅OrdinalOfOrdinals.◌↓◌
+◌↓◌ α x = Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} α x
 
 -- @generated δ₁
 abbrev pub δ₁ {𝓤} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (b' : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) → Ordinal {𝓤}
@@ -116,11 +116,11 @@ abbrev pub +ₒ-↓-right {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univ
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated ◌≼◌
 abbrev pub ◌≼◌ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌≼◌ ua₀ ua₁ = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁
+◌≼◌ ua₀ ua₁ x x' = Ordinals⋅OrdinalOfOrdinals.◌≼◌ {𝓤} ua₀ ua₁ x x'
 
 -- @generated γ
 abbrev pub γ {𝓤} : (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Ordinal {𝓤}
@@ -324,11 +324,11 @@ abbrev pub ϕ₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {�
 
 -- @generated g₃
 abbrev pub g₃ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → P {𝓤} α β
-g₃ ua₀ ua₁ α = transfinite-induction-on-OO {𝓤, 𝓤 + 1} ua₀ ua₁ (P {𝓤} α) (ϕ₂ {𝓤} ua₀ ua₁ α)
+g₃ ua₀ ua₁ α β = transfinite-induction-on-OO {𝓤, 𝓤 + 1} ua₀ ua₁ (P {𝓤} α) (ϕ₂ {𝓤} ua₀ ua₁ α) β
 
 -- @generated +ₒ-left-cancellable
 abbrev pub +ₒ-left-cancellable {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (γ' : Ordinal {𝓤}) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α β) (◌+ₒ◌ {𝓤} α γ')) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} β γ'
-+ₒ-left-cancellable ua₀ ua₁ α = g₃ {𝓤} ua₀ ua₁ α
++ₒ-left-cancellable ua₀ ua₁ α β γ' x = g₃ {𝓤} ua₀ ua₁ α β γ' x
 
 -- @generated r₃
 abbrev pub r₃ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (γ' : Ordinal {𝓤}) → (c' : (γ').pr₁) → (p : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α β) (Ordinals⋅OrdinalOfOrdinals.◌↓◌ {𝓤} (◌+ₒ◌ {𝓤} α γ') (inr c'))) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} β (◌↓◌ {𝓤} γ' c')

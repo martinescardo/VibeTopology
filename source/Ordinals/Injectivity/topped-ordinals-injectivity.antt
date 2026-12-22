@@ -43,7 +43,7 @@ canonical-map-Ordinalᵀ-Ordinal = Ordinals⋅ToppedType.canonical-map-Ordinal�
 
 -- @generated ↗-propertyₒ
 abbrev pub ↗-propertyₒ {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → (J'' : ◌̇ {𝓥}) → (α : I → Ordinalᵀ {𝓦}) → (𝓮 : ◌↪◌ {𝓤, 𝓥} I J'') → (i : I) → ◌≃ₒ◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓦} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) (◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J''} α 𝓮 ((𝓮).pr₁ i))) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓦}) (α i))
-↗-propertyₒ fe {I = I} J'' α = ordinals-injectivity.↗-propertyₒ {𝓤, 𝓥, 𝓦} fe {I = I} J'' (λ i. (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {𝓦}).ι (α i))
+↗-propertyₒ fe {I = I} J'' α 𝓮 i = ordinals-injectivity.↗-propertyₒ {𝓤, 𝓥, 𝓦} fe {I = I} J'' (λ i'. (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {𝓦}).ι (α i')) 𝓮 i
 
 -- @generated g
 abbrev pub g {𝓤 𝓥 𝓦 𝓣} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (τ : I → Ordinalᵀ {𝓦}) → (e : I → J) → (pr₂ : is-embedding {𝓤, 𝓥} {X = I} {Y = J} e) → (j : J) → (ν : (i : I) → ◌≠◌ {𝓥} {X = J} (e i) j) → (x : 𝟙 {𝓣}) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}).⟨◌⟩ (◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J} τ record { pr₁ = e ; pr₂ = pr₂ } j)
@@ -63,9 +63,9 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ↗-out-of-range
 abbrev pub ↗-out-of-range {𝓤 𝓥 𝓦 𝓣} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (τ : I → Ordinalᵀ {𝓦}) → (𝓮 : ◌↪◌ {𝓤, 𝓥} I J) → (j : J) → (x : (i : I) → ◌≠◌ {𝓥} {X = J} ((𝓮).pr₁ i) j) → ◌≃ₒ◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) (◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J} τ 𝓮 j)) (𝟙ₒ {𝓣})
-↗-out-of-range fe {I = I} {J = J''} τ r j ν = let r' = f-is-equiv {𝓤, 𝓥, 𝓦, 𝓣} fe {I = I} {J = J''} τ (r).pr₁ (r).pr₂ j ν in record { pr₁ = λ x. record {  } ; pr₂ = record { pr₁ = λ u v patternInTele0. 𝟘-elim {𝓣, 0} {A = (underlying-type-of-ordinal {𝓣}).underlying-order (𝟙ₒ {𝓣}) record {  } record {  }} (ν (patternInTele0).pr₁.pr₁ (patternInTele0).pr₁.pr₂) ; pr₂ = record { pr₁ = r' ; pr₂ = λ x y. 𝟘-elim {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} {A = (underlying-type-of-ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}).underlying-order ((canonical-map-Ordinalᵀ-Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}).ι (◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J''} τ record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } j)) ((r').pr₁.pr₁ x) ((r').pr₁.pr₁ y)} } } }
+↗-out-of-range fe {I = I} {J = J''} τ r j ν = let r' = f-is-equiv {𝓤, 𝓥, 𝓦, 𝓣} fe {I = I} {J = J''} τ (r).pr₁ (r).pr₂ j ν in record { pr₁ = λ x. record {  } ; pr₂ = record { pr₁ = λ u v patternInTele0. 𝟘-elim {𝓣, 0} {A = (underlying-type-of-ordinal {𝓣}).underlying-order (𝟙ₒ {𝓣}) record {  } record {  }} (ν (patternInTele0).pr₁.pr₁ (patternInTele0).pr₁.pr₂) ; pr₂ = record { pr₁ = r' ; pr₂ = λ x y. 𝟘-elim {(𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} {A = (underlying-type-of-ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}).underlying-order ((canonical-map-Ordinalᵀ-Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}).ι (◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J''} τ r j)) ((r').pr₁.pr₁ x) ((r').pr₁.pr₁ y)} } } }
 
 -- @generated ↗-is-trichotomous
 abbrev pub ↗-is-trichotomous {𝓤 𝓥 𝓦} : (fe : FunExt {𝓤 ⊔ 𝓥, 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (τ : I → Ordinalᵀ {𝓦}) → (𝓮 : ◌↪◌ {𝓤, 𝓥} I J) → (x : (j : J) → is-decidable {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = I} {Y = J} (𝓮).pr₁ j)) → (x' : (i : I) → is-trichotomous {𝓦} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓦}) (τ i))) → (j : J) → is-trichotomous {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) (◌↗◌ {𝓤, 𝓥, 𝓦} fe {I = I} {J = J} τ 𝓮 j))
-↗-is-trichotomous fe {I = I} {J = J''} τ = ordinals-injectivity.↗-is-trichotomous {𝓤, 𝓥, 𝓦} fe {I = I} {J = J''} (λ i. (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {𝓦}).ι (τ i))
+↗-is-trichotomous fe {I = I} {J = J''} τ 𝓮 x x' j = ordinals-injectivity.↗-is-trichotomous {𝓤, 𝓥, 𝓦} fe {I = I} {J = J''} (λ i. (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {𝓦}).ι (τ i)) 𝓮 x x' j
 

@@ -45,7 +45,7 @@ abbrev pub υ₁ : (τ : ℕ → Ordᵀ) → (x : ◌+◌ {0, 0} ℕ (𝟙 {0}))
 
 -- @generated succₒ
 abbrev pub succₒ {𝓤} : (x : Ordinal {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-succₒ = Ordinals⋅ToppedArithmetic.succₒ
+succₒ x = Ordinals⋅ToppedArithmetic.succₒ {𝓤} x
 
 -- @generated fe
 abbrev pub fe {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → FunExt {𝓤, 𝓥}
@@ -53,7 +53,7 @@ fe ua₀ ua₁ = Univalence-gives-FunExt {𝓤, 𝓥} ua₀ ua₁
 
 -- @generated ∑
 abbrev pub ∑ {𝓤} : (ua : Univalence {𝓤}) → (τ : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → (x : (underlying-type-of-topped-ordinal {𝓤}).⟨◌⟩ τ → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-∑ ua = Ordinals⋅ToppedArithmetic.∑ {𝓤} (fe {𝓤, 𝓤} ua ua)
+∑ ua τ x = Ordinals⋅ToppedArithmetic.∑ {𝓤} (fe {𝓤, 𝓤} ua ua) τ x
 
 -- @generated 𝟙ₒ
 abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
@@ -61,11 +61,11 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ∑ₒ
 abbrev pub ∑ₒ {𝓤} : (ua : Univalence {𝓤}) → (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinal {𝓤}
-∑ₒ ua = Ordinals⋅ToppedArithmetic.∑ₒ {𝓤} (fe {𝓤, 𝓤} ua ua)
+∑ₒ ua α x = Ordinals⋅ToppedArithmetic.∑ₒ {𝓤} (fe {𝓤, 𝓤} ua ua) α x
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated g₁
 abbrev pub g₁ : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → (x : (underlying-type-of-ordinal {0}).⟨◌⟩ (◌+ₒ◌ {0} (∑ₒ {0} ua ω τ) (𝟙ₒ {0}))) → (Ordinals⋅ToppedType.underlying-type-of-topped-ordinal {0}).⟨◌⟩ (∑ {0} ua (succₒ {0} ω) (υ₁ τ))
@@ -200,7 +200,7 @@ abbrev pub 𝓮 : (τ : ℕ → Ordᵀ) → ◌↪◌ {0, 0} ℕ (◌+◌ {0, 0}
 
 -- @generated ◌↗◌
 abbrev pub ◌↗◌ {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {(𝓤 ⊔ 𝓥) ⊔ 𝓦}) → {I : ◌̇ {𝓤}} → {J : ◌̇ {𝓥}} → (x : I → topped-ordinals-injectivity.Ordinalᵀ {𝓦}) → (x' : ◌↪◌ {𝓤, 𝓥} I J) → (x'' : J) → topped-ordinals-injectivity.Ordinalᵀ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-◌↗◌ ua₀ ua₁ = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (fe {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁)
+◌↗◌ ua₀ ua₁ {I = I'} {J = J''} x x' x'' = topped-ordinals-injectivity.◌↗◌ {𝓤, 𝓥, 𝓦} (fe {𝓤 ⊔ 𝓥, 𝓦} ua₀ ua₁) {I = I'} {J = J''} x x' x''
 
 -- @generated I
 abbrev pub I : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → (z : ◌+◌ {0, 0} ℕ (𝟙 {0})) → ◌≃ₒ◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (◌↗◌ {0, 0, 0} ua ua {I = ℕ} {J = ◌+◌ {0, 0} ℕ (𝟙 {0})} τ (𝓮 τ) z)) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (cases {0, 0, 1} {X = ℕ} {Y = 𝟙 {0}} {A = Ordᵀ} τ (λ x. 𝟙ᵒ {0}) z))
@@ -209,7 +209,7 @@ I ua τ (inr _) = topped-ordinals-injectivity.↗-out-of-range {0, 0, 0, 0} (fe 
 
 -- @generated ∑₁
 abbrev pub ∑₁ : (ua : Univalence {0}) → (x : ℕ → Ordinals⋅ToppedArithmetic.Ordᵀ) → Ordinals⋅ToppedArithmetic.Ordᵀ
-∑₁ ua = Ordinals⋅ToppedArithmetic.∑₁ (fe {0, 0} ua ua)
+∑₁ ua x = Ordinals⋅ToppedArithmetic.∑₁ (fe {0, 0} ua ua) x
 
 -- @generated II
 abbrev pub II : (ua : Univalence {0}) → (τ : ℕ → Ordᵀ) → ◌≃ₒ◌ {0, 0} (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (∑₁ ua τ)) (-'◌-' (Ordinals⋅ToppedType.canonical-map-Ordinalᵀ-Ordinal {0}) (∑ {0} ua (succₒ {0} ω) (cases {0, 0, 1} {X = (ω).pr₁} {Y = (Ordinals⋅Arithmetic.𝟙ₒ {0}).pr₁} {A = Ordinals⋅ToppedArithmetic.Ordinalᵀ {0}} τ (λ x. 𝟙ᵒ {0}))))
@@ -335,7 +335,7 @@ canonical-map-Ordinalᵀ-Ordinal = Ordinals⋅ToppedType.canonical-map-Ordinal�
 
 -- @generated ◌+ᵒ◌
 abbrev pub ◌+ᵒ◌ {𝓤} : (ua : Univalence {𝓤}) → (x : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → (x' : Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}) → Ordinals⋅ToppedArithmetic.Ordinalᵀ {𝓤}
-◌+ᵒ◌ ua = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (fe {𝓤, 𝓤} ua ua)
+◌+ᵒ◌ ua x x' = Ordinals⋅ToppedArithmetic.◌+ᵒ◌ {𝓤} (fe {𝓤, 𝓤} ua ua) x x'
 
 -- @generated alternative-plusₒ
 abbrev pub alternative-plusₒ {𝓤} : (ua : Univalence {𝓤}) → (τ₀ : Ordinalᵀ {𝓤}) → (τ₁ : Ordinalᵀ {𝓤}) → ◌≃ₒ◌ {𝓤, 𝓤} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) (◌+ᵒ◌ {𝓤} ua τ₀ τ₁)) (◌+ₒ◌ {𝓤} (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) τ₀) (-'◌-' (canonical-map-Ordinalᵀ-Ordinal {𝓤}) τ₁))

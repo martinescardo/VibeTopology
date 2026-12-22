@@ -48,5 +48,5 @@ f fe₀ fe₁ nwlpo P e X Y = b {𝓤} fe₀ fe₁ nwlpo P e X Y (P X) (P Y) (re
 
 -- @generated Rice's-contrapositive
 abbrev pub Rice's-contrapositive {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {0, 𝓤}) → (x : ¬◌ {0} WLPO) → (P : ◌̇ {𝓤} → 𝟚) → (x' : extensional {𝓤} P) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → ◌＝◌ {0} {X = 𝟚} (P X) (P Y)
-Rice's-contrapositive fe₀ fe₁ nwlpo P e = f {𝓤} fe₀ fe₁ nwlpo P e
+Rice's-contrapositive fe₀ fe₁ nwlpo P e X Y = f {𝓤} fe₀ fe₁ nwlpo P e X Y
 

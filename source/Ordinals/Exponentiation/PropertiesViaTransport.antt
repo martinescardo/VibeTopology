@@ -35,7 +35,7 @@ from VibeTopology.UF.Univalence use Univalence
 
 -- @generated ◌⁺[◌]'
 abbrev pub ◌⁺[◌]' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (x : Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element {𝓤} α) → Ordinal {𝓤}
-◌⁺[◌]' ua₀ ua₁ = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.◌⁺[◌]' {𝓤} ua₀ ua₁
+◌⁺[◌]' ua₀ ua₁ α x = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.◌⁺[◌]' {𝓤} ua₀ ua₁ α x
 
 -- @generated α⁺-is-discrete
 abbrev pub α⁺-is-discrete {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (⊥ : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (pr₂ : is-trichotomous-least {𝓤} α ⊥) → (α_is_discrete : is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)) → (β_is_discrete : is-discrete {𝓥} ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ β)) → is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌⁺[◌]' {𝓤} ua₀ ua₁ α record { pr₁ = ⊥ ; pr₂ = pr₂ }))
@@ -56,7 +56,7 @@ III ua α β α_is_disc β_is_disc xs pr₂ ys pr₂' (inr neq) = inr (λ p. neq
 
 -- @generated expᴸ[𝟙+◌]'
 abbrev pub expᴸ[𝟙+◌]' {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-expᴸ[𝟙+◌]' ua₀ ua₁ = Ordinals⋅Exponentiation⋅DecreasingList.expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁
+expᴸ[𝟙+◌]' ua₀ ua₁ x x' = Ordinals⋅Exponentiation⋅DecreasingList.expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁ x x'
 
 -- @generated expᴸ-preserves-discreteness
 abbrev pub expᴸ-preserves-discreteness {𝓤 𝓥} : (ua₀ : Univalence {𝓤 ⊔ 𝓥}) → (ua₁ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (x : is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)) → (x' : is-discrete {𝓥} ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ β)) → is-discrete {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (expᴸ[𝟙+◌]' {𝓤, 𝓥} ua₀ ua₁ α β))
@@ -64,11 +64,11 @@ expᴸ-preserves-discreteness ua₀ ua₁ α β α_is_disc β_is_disc r r' = III
 
 -- @generated exponentiationᴸ
 abbrev pub exponentiationᴸ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 ⊔ 𝓥}) → (ua₃ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (x : Ordinals⋅Exponentiation⋅DecreasingList.has-trichotomous-least-element {𝓤} α) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-exponentiationᴸ ua₀ ua₁ ua₂ ua₃ = Ordinals⋅Exponentiation⋅DecreasingList.exponentiationᴸ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃
+exponentiationᴸ ua₀ ua₁ ua₂ ua₃ α x x' = Ordinals⋅Exponentiation⋅DecreasingList.exponentiationᴸ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ α x x'
 
 -- @generated has-trichotomous-least-element
 abbrev pub has-trichotomous-least-element {𝓤} : (x : Ordinal {𝓤}) → ◌̇ {𝓤}
-has-trichotomous-least-element = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element
+has-trichotomous-least-element x = Ordinals⋅Exponentiation⋅TrichotomousLeastElement.has-trichotomous-least-element {𝓤} x
 
 -- @generated exponentiationᴸ-preserves-discreteness
 abbrev pub exponentiationᴸ-preserves-discreteness {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ua₂ : Univalence {𝓤 ⊔ 𝓥}) → (ua₃ : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (h'' : has-trichotomous-least-element {𝓤} α) → (x : is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)) → (x' : is-discrete {𝓥} ((underlying-type-of-ordinal {𝓥}).⟨◌⟩ β)) → is-discrete {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (exponentiationᴸ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ α h'' β))
@@ -76,7 +76,7 @@ exponentiationᴸ-preserves-discreteness ua₀ ua₁ ua₂ ua₃ α β r α_is_d
 
 -- @generated ◌^ₒ◌
 abbrev pub ◌^ₒ◌ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (ua₄ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₁ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₀) → (pt₂ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} pt₀) → (sr : Set-Replacement {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌^ₒ◌ ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr
+◌^ₒ◌ ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr α β = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr α β
 
 -- @generated ^ₒ-preserves-discreteness-for-base-with-trichotomous-least-element
 abbrev pub ^ₒ-preserves-discreteness-for-base-with-trichotomous-least-element {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x : has-trichotomous-least-element {𝓤} α) → (x' : is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)) → (x'' : is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ β)) → is-discrete {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ (◌^ₒ◌ {𝓤, 𝓤} ua₀ ua₀ ua₁ ua₀ ua₁ pt₁ pt₄ pt₅ sr α β))
@@ -102,11 +102,11 @@ tri-α⁺ ua₀ ua₁ α β h'' tri_α tri_β r r' = κ₁ {𝓤, 𝓥} ua₀ ua
 
 -- @generated ◌×ₒ◌
 abbrev pub ◌×ₒ◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌×ₒ◌ ua = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua)
+◌×ₒ◌ ua x x' = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) x x'
 
 -- @generated lex-for-ordinal
 abbrev pub lex-for-ordinal {𝓤} : (α : Ordinal {𝓤}) → (x : List {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)) → (x' : List {𝓤} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α)) → ◌̇ {𝓤}
-lex-for-ordinal = Ordinals⋅Exponentiation⋅DecreasingList.lex-for-ordinal
+lex-for-ordinal α x x' = Ordinals⋅Exponentiation⋅DecreasingList.lex-for-ordinal {𝓤} α x x'
 
 -- @generated ϕ
 abbrev pub ϕ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → (tri_α : is-trichotomous {𝓤} α) → (tri_β : is-trichotomous {𝓥} β) → (xs : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) α β))) → (pr₂ : is-decreasing-pr₂ {𝓤, 𝓥} ua α β xs) → (ys : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) α β))) → (pr₂' : is-decreasing-pr₂ {𝓤, 𝓥} ua α β ys) → (a : (α).pr₁) → (b : (β).pr₁) → (xs' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β))) → (a' : (α).pr₁) → (b' : (β).pr₁) → (ys' : List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β))) → (x : in-trichotomy {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β)} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).underlying-order (◌×ₒ◌ {𝓤, 𝓥} ua α β)) record { pr₁ = a ; pr₂ = b } record { pr₁ = a' ; pr₂ = b' }) → (x' : in-trichotomy {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β))} (lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua α β)) xs' ys') → in-trichotomy {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = List {𝓤 ⊔ 𝓥} ((underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (◌×ₒ◌ {𝓤, 𝓥} ua α β))} (lex-for-ordinal {𝓤 ⊔ 𝓥} (◌×ₒ◌ {𝓤, 𝓥} ua α β)) (◌∷◌ record { pr₁ = a ; pr₂ = b } xs') (◌∷◌ record { pr₁ = a' ; pr₂ = b' } ys')
@@ -147,7 +147,7 @@ abbrev pub ^ₒ-preserves-trichotomy {𝓤} : (ua₀ : Univalence {𝓤}) → (u
 
 -- @generated exp-specification-sup
 abbrev pub exp-specification-sup {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α : Ordinal {𝓤}) → (F : Ordinal {𝓤} → Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-exp-specification-sup ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr = Ordinals⋅Exponentiation⋅Specification.exp-specification-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr
+exp-specification-sup ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr α F = Ordinals⋅Exponentiation⋅Specification.exp-specification-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ sr α F
 
 -- @generated exponentiationᴸ-satisfies-sup-specification
 abbrev pub exponentiationᴸ-satisfies-sup-specification {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α : Ordinal {𝓤}) → (h'' : has-trichotomous-least-element {𝓤} α) → exp-specification-sup {𝓤} ua₀ ua₁ pt₀ pt₁ pt₄ pt₅ sr α (exponentiationᴸ {𝓤, 𝓤} ua₀ ua₁ ua₀ ua₀ α h'')
@@ -183,7 +183,7 @@ abbrev pub ^ₒ-has-trichotomous-least-element {𝓤} : (ua₀ : Univalence {�
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated exponentiationᴸ-by-+ₒ
 abbrev pub exponentiationᴸ-by-+ₒ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α : Ordinal {𝓤}) → (h'' : has-trichotomous-least-element {𝓤} α) → (β : Ordinal {𝓤}) → (γ : Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, (𝓤 ⊔ 𝓤) + 1} {X = ◌̇ {𝓤 ⊔ 𝓤}} (OrdinalStructure {𝓤 ⊔ 𝓤})} (exponentiationᴸ {𝓤, 𝓤} ua₀ ua₁ ua₀ ua₀ α h'' (◌+ₒ◌ {𝓤} β γ)) (◌×ₒ◌ {𝓤, 𝓤} ua₀ (exponentiationᴸ {𝓤, 𝓤} ua₀ ua₁ ua₀ ua₀ α h'' β) (exponentiationᴸ {𝓤, 𝓤} ua₀ ua₁ ua₀ ua₀ α h'' γ))
@@ -199,7 +199,7 @@ exponentiationᴸ-by-𝟚ₒ-is-×ₒ ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄ 
 
 -- @generated ◌⊴◌
 abbrev pub ◌⊴◌ {𝓤 𝓥} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌⊴◌ = Ordinals⋅OrdinalOfOrdinals.◌⊴◌
+◌⊴◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓥} x x'
 
 -- @generated exponentiationᴸ-monotone-in-exponent
 abbrev pub exponentiationᴸ-monotone-in-exponent {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₅ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (α : Ordinal {𝓤}) → (h'' : has-trichotomous-least-element {𝓤} α) → (β : Ordinal {𝓤}) → (γ : Ordinal {𝓤}) → (x : ◌⊴◌ {𝓤, 𝓤} β γ) → ◌⊴◌ {𝓤, 𝓤} (exponentiationᴸ {𝓤, 𝓤} ua₀ ua₁ ua₀ ua₀ α h'' β) (exponentiationᴸ {𝓤, 𝓤} ua₀ ua₁ ua₀ ua₀ α h'' γ)
@@ -207,7 +207,7 @@ exponentiationᴸ-monotone-in-exponent ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ pt₄
 
 -- @generated ◌⊲◌
 abbrev pub ◌⊲◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊲◌ = Ordinals⋅OrdinalOfOrdinals.◌⊲◌
+◌⊲◌ x x' = Ordinals⋅OrdinalOfOrdinals.◌⊲◌ {𝓤} x x'
 
 -- @generated 𝟙ₒ
 abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}

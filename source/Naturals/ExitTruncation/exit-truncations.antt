@@ -64,7 +64,7 @@ IV pt₀ pt₁ A A_is_prop_valued δ' s = transport {0, 𝓤} {X = ℕ} (λ -'. 
 
 -- @generated exit-truncation⁺-minimality
 abbrev pub exit-truncation⁺-minimality {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (A : ℕ → ◌̇ {𝓤}) → (A_is_prop_valued : is-prop-valued-family {0, 𝓤} {X = ℕ} A) → (δ' : (n : ℕ) → A n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A k)) → (s : (pt₀).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} A)) → (i : ℕ) → (x : A i) → (Order-ℕ-ℕ).◌≤◌ (exit-truncation⁺ {𝓤} pt₀ pt₁ A A_is_prop_valued δ' s).pr₁ i
-exit-truncation⁺-minimality pt₀ pt₁ A A_is_prop_valued δ' s = IV {𝓤} pt₀ pt₁ A A_is_prop_valued δ' s
+exit-truncation⁺-minimality pt₀ pt₁ A A_is_prop_valued δ' s i x = IV {𝓤} pt₀ pt₁ A A_is_prop_valued δ' s i x
 
 -- @generated exit-truncation-minimality
 abbrev pub exit-truncation-minimality {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₂ : propositional-truncations-exist₁ {𝓤}) → (pt₃ : propositional-truncations-exist₂ {𝓤, 0} pt₂) → (A : ℕ → ◌̇ {𝓤}) → (d : (n : ℕ) → is-decidable {𝓤} (A n)) → (t : (pt₂).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} A)) → (i : ℕ) → (x : A i) → (Order-ℕ-ℕ).◌≤◌ (exit-truncation {𝓤} pt₀ pt₁ pt₂ pt₃ A d t).pr₁ i

@@ -119,7 +119,7 @@ having-least-is-prop fe α r r' = to-subtype-＝ {𝓤, 𝓤} {X = (underlying-t
 
 -- @generated Transfinite-induction-behaviour
 abbrev pub Transfinite-induction-behaviour {𝓤 𝓦} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓦}) → (fe₂ : FunExt {𝓤, 𝓦}) → (α : Ordinal {𝓤}) → (P : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → ◌̇ {𝓦}) → (f : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ((y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (underlying-type-of-ordinal {𝓤}).underlying-order α y x → P y) → P x) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌＝◌ {𝓦} {X = P x} (Transfinite-induction {𝓤, 𝓦} α P f x) (f x (λ y l. Transfinite-induction {𝓤, 𝓦} α P f y))
-Transfinite-induction-behaviour fe₀ fe₁ fe₂ α = transfinite-induction-behaviour {𝓤, 𝓤, 𝓦} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α) fe₀ fe₀ (Well-foundedness {𝓤} α) fe₁ fe₂
+Transfinite-induction-behaviour fe₀ fe₁ fe₂ α P f x = transfinite-induction-behaviour {𝓤, 𝓤, 𝓦} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α) fe₀ fe₀ (Well-foundedness {𝓤} α) fe₁ fe₂ P f x
 
 -- @generated subtype-order
 abbrev pub subtype-order {𝓤 𝓥} : (α : Ordinal {𝓤}) → (P : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → ◌̇ {𝓥}) → (x : Sigma {𝓤, 𝓥} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) P) → (x' : Sigma {𝓤, 𝓥} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) P) → ◌̇ {𝓤}
@@ -131,7 +131,7 @@ subtype-order-is-transitive α P r r' r'' = Transitivity {𝓤} α (r).pr₁ (r'
 
 -- @generated subtype-order-accessible-gen
 abbrev pub subtype-order-accessible-gen {𝓤 𝓥} : (α : Ordinal {𝓤}) → (P : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → ◌̇ {𝓥}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (p : P a) → (patternInTele0 : Sigma {𝓤, 𝓥} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) P) → (v : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x : is-accessible {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α) v) → (e : ◌＝◌ v (patternInTele0).pr₁) → is-accessible {𝓤 ⊔ 𝓥, 𝓤} {X = Sigma {𝓤, 𝓥} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) P} (subtype-order {𝓤, 𝓥} α P) patternInTele0
-subtype-order-accessible-gen α P a p r v (acc step) refl = acc {x = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }} (λ patternInTele0 l. subtype-order-accessible-gen {𝓤, 𝓥} α P a p patternInTele0 (patternInTele0).pr₁ (step (patternInTele0).pr₁ l) refl)
+subtype-order-accessible-gen α P a p r v (acc step) refl = acc {x = r} (λ patternInTele0 l. subtype-order-accessible-gen {𝓤, 𝓥} α P a p patternInTele0 (patternInTele0).pr₁ (step (patternInTele0).pr₁ l) refl)
 
 -- @generated subtype-order-accessible
 abbrev pub subtype-order-accessible {𝓤 𝓥} : (α : Ordinal {𝓤}) → (P : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α → ◌̇ {𝓥}) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (p : P a) → (patternInTele0 : Sigma {𝓤, 𝓥} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) P) → (x : is-accessible {𝓤, 𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α) (patternInTele0).pr₁) → is-accessible {𝓤 ⊔ 𝓥, 𝓤} {X = Sigma {𝓤, 𝓥} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) P} (subtype-order {𝓤, 𝓥} α P) patternInTele0
@@ -173,7 +173,7 @@ Transfinite-recursion α {Y = Y} = transfinite-recursion {𝓤, 𝓤, 𝓥} {X =
 
 -- @generated Transfinite-recursion-behaviour
 abbrev pub Transfinite-recursion-behaviour {𝓤 𝓥} : (fe₀ : FunExt {𝓤, 𝓤}) → (fe₁ : FunExt {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : FunExt {𝓤, 𝓥}) → (α : Ordinal {𝓤}) → {Y : ◌̇ {𝓥}} → (f : (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ((y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (underlying-type-of-ordinal {𝓤}).underlying-order α y x → Y) → Y) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌＝◌ {𝓥} {X = Y} (Transfinite-recursion {𝓤, 𝓥} α {Y = Y} f x) (f x (λ y l. Transfinite-recursion {𝓤, 𝓥} α {Y = Y} f y))
-Transfinite-recursion-behaviour fe₀ fe₁ fe₂ α {Y = Y} = transfinite-recursion-behaviour {𝓤, 𝓤, 𝓥} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α) fe₀ fe₀ (Well-foundedness {𝓤} α) fe₁ fe₂ {Y = Y}
+Transfinite-recursion-behaviour fe₀ fe₁ fe₂ α {Y = Y} f x = transfinite-recursion-behaviour {𝓤, 𝓤, 𝓥} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} ((underlying-type-of-ordinal {𝓤}).underlying-order α) fe₀ fe₀ (Well-foundedness {𝓤} α) fe₁ fe₂ {Y = Y} f x
 
 -- @generated at-most-one-largest
 abbrev pub at-most-one-largest {𝓤} : (α : Ordinal {𝓤}) → (x : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (y : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → (x' : is-largest {𝓤} α x) → (x'' : is-largest {𝓤} α y) → ◌＝◌ {𝓤} {X = (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α} x y

@@ -146,7 +146,7 @@ abbrev pub η-Root {𝓤} : (Z : ◌̇ {𝓤}) → (z : Z) → (z_is_isolated : 
 
 -- @generated exit-Roots-truncation-Exists
 abbrev pub exit-Roots-truncation-Exists {𝓤 𝓤₁ 𝓥} : (Z : ◌̇ {𝓤}) → (z : Z) → (z_is_isolated : is-isolated' {𝓤} {X = Z} z) → (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
-exit-Roots-truncation-Exists Z z z_is_isolated pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+exit-Roots-truncation-Exists Z z z_is_isolated pt X Y = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt X Y
 
 -- @generated exit-Roots-truncation-exit-Root-truncation
 abbrev pub exit-Roots-truncation-exit-Root-truncation {𝓤} : (Z : ◌̇ {𝓤}) → (z : Z) → (z_is_isolated : is-isolated' {𝓤} {X = Z} z) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (α : ℕ → Z) → (x : exit-Roots-truncation-Exists {𝓤, 0, 𝓤} Z z z_is_isolated pt₀ ℕ (λ n. ◌＝◌ {𝓤} {X = Z} (α n) z)) → Sigma {0, 𝓤} ℕ (λ n. ◌＝◌ {𝓤} {X = Z} (α n) z)

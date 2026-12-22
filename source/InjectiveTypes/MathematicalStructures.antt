@@ -59,7 +59,7 @@ abbrev pub ρ⁻¹ {𝓤 𝓥₁ 𝓥₂} : (ua : Univalence {𝓤}) → (S₁' 
 
 -- @generated ρ
 abbrev pub ρ {𝓤 𝓥₁ 𝓥₂} : (ua : Univalence {𝓤}) → (S₁' : ◌̇ {𝓤} → ◌̇ {𝓥₁}) → (S₂ : ◌̇ {𝓤} → ◌̇ {𝓥₂}) → (ρ₁_is_equiv : closed-under-prop-Π {𝓤, 𝓥₁} ua S₁') → (ρ₂_is_equiv : closed-under-prop-Π {𝓤, 𝓥₂} ua S₂) → (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (x : S₁ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A')) → (h : ◌holds {𝓤} p') → S₁ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv (A' h)
-ρ ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv p' A' = canonical-map.ρ {𝓤, 𝓥₁ ⊔ 𝓥₂} ua (S₁ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv) p' A'
+ρ ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv p' A' x h = canonical-map.ρ {𝓤, 𝓥₁ ⊔ 𝓥₂} ua (S₁ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv) p' A' x h
 
 -- @generated I₇
 abbrev pub I₇ {𝓤 𝓥₁ 𝓥₂} : (ua : Univalence {𝓤}) → (S₁' : ◌̇ {𝓤} → ◌̇ {𝓥₁}) → (S₂ : ◌̇ {𝓤} → ◌̇ {𝓥₂}) → (ρ₁_is_equiv : closed-under-prop-Π {𝓤, 𝓥₁} ua S₁') → (ρ₂_is_equiv : closed-under-prop-Π {𝓤, 𝓥₂} ua S₂) → (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (α : (h : ◌holds {𝓤} p') → S₁ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv (A' h)) → ◌∼◌ {𝓤, 𝓥₁ ⊔ 𝓥₂} (◌holds {𝓤} p') (λ x. S₁ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv (A' x)) (ρ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv p' A' (ρ⁻¹ {𝓤, 𝓥₁, 𝓥₂} ua S₁' S₂ ρ₁_is_equiv ρ₂_is_equiv p' A' α)) α
@@ -115,7 +115,7 @@ abbrev pub ρₐ⁻¹ {𝓤 𝓥 𝓦} : (ua : Univalence {𝓤}) → (S' : ◌�
 
 -- @generated ρ₁
 abbrev pub ρ₁ {𝓤 𝓥 𝓦} : (ua : Univalence {𝓤}) → (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (ρ_is_equiv : closed-under-prop-Π {𝓤, 𝓥} ua S') → (𝔞 : (X : ◌̇ {𝓤}) → S' X → ◌̇ {𝓦}) → (𝔞_is_prop_valued : (X : ◌̇ {𝓤}) → (s' : S' X) → is-prop {𝓦} (𝔞 X s')) → (𝔞Π : (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (α : (h : ◌holds {𝓤} p') → S' (A' h)) → ((h : ◌holds {𝓤} p') → 𝔞 (A' h) (α h)) → 𝔞 (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A') (inverse {𝓥, 𝓤 ⊔ 𝓥} {X = S' (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A')} {Y = (h : ◌holds {𝓤} p') → S' (A' h)} (canonical-map.ρ {𝓤, 𝓥} ua S' p' A') (ρ_is_equiv p' A') α)) → (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (x : Sₐ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A')) → (h : ◌holds {𝓤} p') → Sₐ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π (A' h)
-ρ₁ ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π p' A' = canonical-map.ρ {𝓤, 𝓥 ⊔ 𝓦} ua (Sₐ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π) p' A'
+ρ₁ ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π p' A' x h = canonical-map.ρ {𝓤, 𝓥 ⊔ 𝓦} ua (Sₐ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π) p' A' x h
 
 -- @generated I₉
 abbrev pub I₉ {𝓤 𝓥 𝓦} : (ua : Univalence {𝓤}) → (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (ρ_is_equiv : closed-under-prop-Π {𝓤, 𝓥} ua S') → (𝔞 : (X : ◌̇ {𝓤}) → S' X → ◌̇ {𝓦}) → (𝔞_is_prop_valued : (X : ◌̇ {𝓤}) → (s' : S' X) → is-prop {𝓦} (𝔞 X s')) → (𝔞Π : (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (α : (h : ◌holds {𝓤} p') → S' (A' h)) → ((h : ◌holds {𝓤} p') → 𝔞 (A' h) (α h)) → 𝔞 (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A') (inverse {𝓥, 𝓤 ⊔ 𝓥} {X = S' (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A')} {Y = (h : ◌holds {𝓤} p') → S' (A' h)} (canonical-map.ρ {𝓤, 𝓥} ua S' p' A') (ρ_is_equiv p' A') α)) → (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (α : (h : ◌holds {𝓤} p') → Sₐ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π (A' h)) → ◌∼◌ {𝓤, 𝓥 ⊔ 𝓦} (◌holds {𝓤} p') (λ x. Sₐ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π (A' x)) (ρ₁ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π p' A' (ρₐ⁻¹ {𝓤, 𝓥, 𝓦} ua S' ρ_is_equiv 𝔞 𝔞_is_prop_valued 𝔞Π p' A' α)) α
@@ -235,7 +235,7 @@ abbrev pub ∞-Magma-structure {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
 
 -- @generated S
 abbrev pub S {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
-S = ∞-Magma-structure
+S x = ∞-Magma-structure {𝓤₁} x
 
 -- @generated I₅
 abbrev pub I₅ {𝓤} : (ua : Univalence {𝓤}) → (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (g : (h : ◌holds {𝓤} p') → S {𝓤, 𝓤} (A' h)) → ◌＝◌ {𝓤} {X = (x : ◌holds {𝓤} p') → A' x → A' x → A' x} (λ x x' x''. g x (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A' x} {Y = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A'} {Z = λ v. A' x} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A'} {Y = A' x} (canonical-map.π {𝓤, 𝓤} ua (S {𝓤, 𝓤}) p' A' x)) (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A'} {Y = A' x} (canonical-map.π {𝓤, 𝓤} ua (S {𝓤, 𝓤}) p' A' x)) x') (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A' x} {Y = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A'} {Z = λ v. A' x} (⌜◌⌝ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A'} {Y = A' x} (canonical-map.π {𝓤, 𝓤} ua (S {𝓤, 𝓤}) p' A' x)) (⌜◌⌝⁻¹ {𝓤, 𝓤} {X = Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A'} {Y = A' x} (canonical-map.π {𝓤, 𝓤} ua (S {𝓤, 𝓤}) p' A' x)) x'')) (λ x x' x''. g x (id {𝓤} {X = A' x} x') (id {𝓤} {X = A' x} x''))
@@ -255,7 +255,7 @@ T-refl₁ X -·- = refl {x = T₁ {𝓤} X X (≃-refl {𝓤} X) -·-}
 
 -- @generated τ
 abbrev pub τ {𝓤} : (ua : Univalence {𝓤}) → (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → (x : S {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A')) → (h : ◌holds {𝓤} p') → S {𝓤, 𝓤} (A' h)
-τ ua p' A' = canonical-map'.τ {𝓤, 𝓤} ua (S {𝓤, 𝓤}) (T₁ {𝓤}) (T-refl₁ {𝓤}) p' A'
+τ ua p' A' x h = canonical-map'.τ {𝓤, 𝓤} ua (S {𝓤, 𝓤}) (T₁ {𝓤}) (T-refl₁ {𝓤}) p' A' x h
 
 -- @generated ε
 abbrev pub ε {𝓤} : (ua : Univalence {𝓤}) → (p' : Ω {𝓤}) → (A' : ◌holds {𝓤} p' → ◌̇ {𝓤}) → ◌∼◌ {𝓤, 𝓤} ((h : ◌holds {𝓤} p') → S {𝓤, 𝓤} (A' h)) (λ x. (h : ◌holds {𝓤} p') → S {𝓤, 𝓤} (A' h)) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = (h : ◌holds {𝓤} p') → S {𝓤, 𝓤} (A' h)} {Y = S {𝓤, 𝓤} (Π {𝓤, 𝓤} {X = ◌holds {𝓤} p'} A')} {Z = λ x. (h : ◌holds {𝓤} p') → S {𝓤, 𝓤} (A' h)} (τ {𝓤} ua p' A') (τ⁻¹ {𝓤} ua p' A')) (id {𝓤} {X = (h : ◌holds {𝓤} p') → S {𝓤, 𝓤} (A' h)})
@@ -403,11 +403,11 @@ ainjectivity-of-Group ua X Y = ainjectivity-of-type-of-structures {𝓤, 𝓤} u
 
 -- @generated decomposition
 abbrev pub decomposition {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-decomposition = Taboos⋅Decomposability.decomposition
+decomposition x = Taboos⋅Decomposability.decomposition {𝓤} x
 
 -- @generated decomposition-of-∞-Magma-gives-WEM
 abbrev pub decomposition-of-∞-Magma-gives-WEM {𝓤} : (ua : Univalence {𝓤}) → (x : decomposition {𝓤 + 1} (∞-Magma {𝓤})) → typal-WEM {𝓤}
-decomposition-of-∞-Magma-gives-WEM ua = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} (fe {𝓤, 0} ua ua) (fe {𝓤, 𝓤} ua ua) (univalence-gives-propext {𝓤} ua) (∞-Magma {𝓤}) (ainjectivity-of-∞-Magma {𝓤} ua)
+decomposition-of-∞-Magma-gives-WEM ua x = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} (fe {𝓤, 0} ua ua) (fe {𝓤, 𝓤} ua ua) (univalence-gives-propext {𝓤} ua) (∞-Magma {𝓤}) (ainjectivity-of-∞-Magma {𝓤} ua) x
 
 -- @generated treq-is-equiv
 abbrev pub treq-is-equiv {𝓤 𝓥} : (ua : Univalence {𝓤}) → (S' : ◌̇ {𝓤} → ◌̇ {𝓥}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (𝕗 : ◌≃◌ {𝓤, 𝓤} X Y) → is-equiv {𝓥, 𝓥} {X = S' X} {Y = S' Y} (treq {𝓤, 𝓥} ua S' {X = X} {Y = Y} 𝕗)

@@ -20,3 +20,7 @@ is-prop-valued {D = D} -⊑- = PosetAxioms.is-prop-valued {𝓤, 𝓣} {D = D} -
 abbrev pub is-transitive {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → ◌̇ {𝓤 ⊔ 𝓣}
 is-transitive {D = D} -⊑- = PosetAxioms.is-transitive {𝓤, 𝓣} {D = D} -⊑-
 
+-- @generated poset-axioms
+abbrev pub poset-axioms {𝓥 𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → ◌̇ {𝓤 ⊔ 𝓣}
+poset-axioms {D = D} -⊑- = PosetAxioms.poset-axioms {𝓤, 𝓣} {D = D} -⊑-
+

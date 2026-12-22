@@ -60,7 +60,7 @@ abbrev pub ＝-gives-⇔ {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext 
 
 -- @generated ⇔-gives-⇐
 abbrev pub ⇔-gives-⇐ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (x : ◌holds {𝓤 ⊔ 𝓥} (◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ P Q)) → ◌holds {𝓤 ⊔ 𝓥} (◌⇒◌ {𝓥, 𝓤} fe₁ Q P)
-⇔-gives-⇐ fe₀ fe₁ = biimplication-backward {𝓤, 𝓥} fe₀ fe₁
+⇔-gives-⇐ fe₀ fe₁ P Q x = biimplication-backward {𝓤, 𝓥} fe₀ fe₁ P Q x
 
 -- @generated g
 abbrev pub g {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (e : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (◌⇔◌ {𝓤, 𝓤} fe fe p q) (⊤ {𝓤})) → (x : ◌holds {𝓤} q) → ◌holds {𝓤} p
@@ -68,7 +68,7 @@ g fe pe p q e = ⇔-gives-⇐ {𝓤, 𝓤} fe fe p q (equal-⊤-gives-holds {�
 
 -- @generated ⇔-gives-⇒
 abbrev pub ⇔-gives-⇒ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓤}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (x : ◌holds {𝓤 ⊔ 𝓥} (◌⇔◌ {𝓤, 𝓥} fe₀ fe₁ P Q)) → ◌holds {𝓤 ⊔ 𝓥} (◌⇒◌ {𝓤, 𝓥} fe₀ P Q)
-⇔-gives-⇒ fe₀ fe₁ = biimplication-forward {𝓤, 𝓥} fe₀ fe₁
+⇔-gives-⇒ fe₀ fe₁ P Q x = biimplication-forward {𝓤, 𝓥} fe₀ fe₁ P Q x
 
 -- @generated f
 abbrev pub f {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (p : Ω {𝓤}) → (q : Ω {𝓤}) → (e : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {(𝓤 ⊔ 𝓤) + 1, 𝓤 ⊔ 𝓤} {X = ◌̇ {𝓤 ⊔ 𝓤}} (is-prop {𝓤 ⊔ 𝓤})} (◌⇔◌ {𝓤, 𝓤} fe fe p q) (⊤ {𝓤})) → (x : ◌holds {𝓤} p) → ◌holds {𝓤} q

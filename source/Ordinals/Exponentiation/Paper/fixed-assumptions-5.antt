@@ -16,9 +16,9 @@ Definition-27 ua₀ α ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr β l = denot
 
 -- @generated denotation
 abbrev pub denotation {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (α : Ordinal {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (ua₄ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₁ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₀) → (pt₂ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} pt₀) → (sr : Set-Replacement {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (β : Ordinal {𝓥}) → (x : Ordinals⋅Exponentiation⋅RelatingConstructions.DecrList₂ {𝓤, 𝓥} ua₃ α β) → (underlying-type-of-ordinal {𝓤 ⊔ 𝓥}).⟨◌⟩ (Ordinals⋅Exponentiation⋅RelatingConstructions.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr α β)
-denotation ua₀ α ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr = denotations-denotation {𝓤, 𝓥} ua₀ α ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr
+denotation ua₀ α ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr β x = denotations-denotation {𝓤, 𝓥} ua₀ α ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr β x
 
 -- @generated Proposition-29
 abbrev pub Proposition-29 {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (α : Ordinal {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {𝓤 ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₄ : Univalence {𝓥}) → (ua₅ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₂ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (pt₃ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₁) → (pt₄ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} pt₁) → (sr : Set-Replacement {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₁) → (β : Ordinal {𝓥}) → is-surjection {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ {X = Ordinals⋅Exponentiation⋅RelatingConstructions.DecrList₂ {𝓤, 𝓥} ua₄ α β} {Y = (Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₃ ua₄ ua₅ pt₁ pt₃ pt₄ sr α β).pr₁} (denotation {𝓤, 𝓥} ua₀ α ua₁ ua₃ ua₄ ua₅ pt₁ pt₃ pt₄ sr β)
-Proposition-29 ua₀ α ua₁ ua₂ ua₃ ua₄ ua₅ pt₀ pt₁ pt₂ pt₃ pt₄ sr = denotations.⟦⟧-is-surjection {𝓤, 𝓥} ua₀ α ua₁ ua₂ ua₃ ua₄ ua₅ pt₀ pt₁ pt₂ pt₃ pt₄ sr
+Proposition-29 ua₀ α ua₁ ua₂ ua₃ ua₄ ua₅ pt₀ pt₁ pt₂ pt₃ pt₄ sr β = denotations.⟦⟧-is-surjection {𝓤, 𝓥} ua₀ α ua₁ ua₂ ua₃ ua₄ ua₅ pt₀ pt₁ pt₂ pt₃ pt₄ sr β
 

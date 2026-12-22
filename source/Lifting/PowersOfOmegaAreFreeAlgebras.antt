@@ -84,7 +84,7 @@ is-defined X = Lifting⋅Construction.is-defined {𝓣, _}
 
 -- @generated Exists
 abbrev pub Exists {𝓣 𝓤 𝓥} : (X : ◌̇ {𝓣}) → (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X' : ◌̇ {𝓤}) → (Y : X' → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists X pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists X pt X' Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X' Y
 
 -- @generated NB₀
 abbrev pub NB₀ {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (X : ◌̇ {𝓣}) → (l : 𝓛 {𝓣, 𝓣 + 1} X (G {𝓣} pt X)) → (φ : (l).pr₁ → Ωˣ {𝓣} X) → ◌＝◌ {𝓣 + 1} {X = Type 𝓣} (is-defined {𝓣, 𝓣 + 1} X (G {𝓣} pt X) (h⁻¹ {𝓣} pt X (∐ {𝓣} fe₀ fe₁ pe X (l).pr₁ (l).pr₂.pr₂ φ))) (Exists {𝓣, 𝓣, 𝓣} X pt X (λ x. Sigma {𝓣, 𝓣} (l).pr₁ (λ p'. ◌holds {𝓣} (φ p' x))))
@@ -92,7 +92,7 @@ NB₀ fe₀ fe₁ pe pt X l φ = refl {x = is-defined {𝓣, 𝓣 + 1} X (G {�
 
 -- @generated free-algebras-in-the-category-of-sets-⨆
 abbrev pub free-algebras-in-the-category-of-sets-⨆ {𝓣 𝓤} : (X : ◌̇ {𝓣}) → (X' : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X') → Lifting⋅Algebras.extension-op {𝓣, (𝓣 + 1) ⊔ 𝓤} (Lifting⋅Algebras.𝓛 {𝓣, 𝓤} X')
-free-algebras-in-the-category-of-sets-⨆ X = free-algebras-in-the-category-of-sets.⨆ {𝓣, _}
+free-algebras-in-the-category-of-sets-⨆ X X' X_is_set = free-algebras-in-the-category-of-sets.⨆ {𝓣, 𝓤} X' X_is_set
 
 -- @generated ⨆
 abbrev pub ⨆ {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (X : ◌̇ {𝓣}) → Lifting⋅Algebras.extension-op {𝓣, 𝓣 + 1} (Lifting⋅Algebras.𝓛 {𝓣, 𝓣 + 1} (G {𝓣} pt X))
@@ -104,7 +104,7 @@ NB₁ fe₀ fe₁ pe pt X l φ = refl {x = is-defined {𝓣, 𝓣 + 1} X (G {�
 
 -- @generated h
 abbrev pub h {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (X : ◌̇ {𝓣}) → (x : 𝓛 {𝓣, 𝓣 + 1} X (G {𝓣} pt X)) → Ωˣ {𝓣} X
-h fe₀ fe₁ pe pt X = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, 𝓣 + 1, 𝓣 + 1} (G {𝓣} pt X) (G-is-set {𝓣} fe₀ fe₁ pe pt X) {A = Ωˣ {𝓣} X} (Ωˣ-is-set {𝓣} fe₀ fe₁ pe X) (Ωˣ-𝓛-alg {𝓣} fe₀ fe₁ pe X) (λ r. (r).pr₁)
+h fe₀ fe₁ pe pt X x = free-algebras-in-the-category-of-sets.𝓛-extension {𝓣, 𝓣 + 1, 𝓣 + 1} (G {𝓣} pt X) (G-is-set {𝓣} fe₀ fe₁ pe pt X) {A = Ωˣ {𝓣} X} (Ωˣ-is-set {𝓣} fe₀ fe₁ pe X) (Ωˣ-𝓛-alg {𝓣} fe₀ fe₁ pe X) (λ r. (r).pr₁) x
 
 -- @generated ι
 abbrev pub ι {𝓣} : (pt : propositional-truncations-exist₁ {𝓣}) → (X : ◌̇ {𝓣}) → (x : G {𝓣} pt X) → Ωˣ {𝓣} X
@@ -112,7 +112,7 @@ abbrev pub ι {𝓣} : (pt : propositional-truncations-exist₁ {𝓣}) → (X :
 
 -- @generated ∑
 abbrev pub ∑ {𝓣} : (pe : Prop-Ext {𝓣}) → (X : ◌̇ {𝓣}) → (p' : Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe) → (x : ◌holds {𝓣} p' → Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe) → Lifting⋅TwoAlgebrasOnOmega.Ω {𝓣} pe
-∑ pe X = Lifting⋅TwoAlgebrasOnOmega.∑ {𝓣} pe
+∑ pe X p' x = Lifting⋅TwoAlgebrasOnOmega.∑ {𝓣} pe p' x
 
 -- @generated h-explicitly
 abbrev pub h-explicitly {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (pt : propositional-truncations-exist₁ {𝓣}) → (X : ◌̇ {𝓣}) → (l : 𝓛 {𝓣, 𝓣 + 1} X (G {𝓣} pt X)) → ◌＝◌ {𝓣 + 1} {X = X → UF⋅SubtypeClassifier.Ω {𝓣}} (h {𝓣} fe₀ fe₁ pe pt X l) (λ x. ∑ {𝓣} pe X record { pr₁ = (l).pr₁ ; pr₂ = (l).pr₂.pr₂ } (λ p'. ι {𝓣} pt X ((l).pr₂.pr₁ p') x))
@@ -140,7 +140,7 @@ h-is-hom fe₀ fe₁ pe pt X = free-algebras-in-the-category-of-sets.𝓛-extens
 
 -- @generated I₂
 abbrev pub I₂ {𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (X : ◌̇ {𝓣}) → (P : ◌̇ {𝓣}) → (i : is-prop {𝓣} P) → (φ : P → Ωˣ {𝓣} X) → (x : Exists {𝓣, 𝓣, 𝓣} X pt₀ X (λ x. Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (φ p' x)))) → Sigma {𝓣, 𝓣} P (λ p'. Exists {𝓣, 𝓣, 𝓣} X pt₀ X (λ x'. ◌holds {𝓣} (φ p' x')))
-I₂ pt₀ pt₁ X P i φ = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x. Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (φ p' x)))) (Sigma {𝓣, 𝓣} P (λ p'. Exists {𝓣, 𝓣, 𝓣} X pt₀ X (λ x. ◌holds {𝓣} (φ p' x)))) (Σ-is-prop {𝓣, 𝓣} {X = P} (λ x. PropositionalTruncation.∃ {𝓣, 𝓣} pt₀ {X = X} (λ x'. ◌holds {𝓣} (φ x x'))) i (λ x. PropositionalTruncation.∃-is-prop {𝓣, 𝓣} pt₀ X (λ x'. ◌holds {𝓣} (φ x x')))) (λ patternInTele0. record { pr₁ = (patternInTele0).pr₂.pr₁ ; pr₂ = (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ v. ◌holds {𝓣} (φ (patternInTele0).pr₂.pr₁ v))) record { pr₁ = (patternInTele0).pr₁ ; pr₂ = (patternInTele0).pr₂.pr₂ } })
+I₂ pt₀ pt₁ X P i φ x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x'. Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (φ p' x')))) (Sigma {𝓣, 𝓣} P (λ p'. Exists {𝓣, 𝓣, 𝓣} X pt₀ X (λ x'. ◌holds {𝓣} (φ p' x')))) (Σ-is-prop {𝓣, 𝓣} {X = P} (λ x'. PropositionalTruncation.∃ {𝓣, 𝓣} pt₀ {X = X} (λ x''. ◌holds {𝓣} (φ x' x''))) i (λ x'. PropositionalTruncation.∃-is-prop {𝓣, 𝓣} pt₀ X (λ x''. ◌holds {𝓣} (φ x' x'')))) (λ patternInTele0. record { pr₁ = (patternInTele0).pr₂.pr₁ ; pr₂ = (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ v. ◌holds {𝓣} (φ (patternInTele0).pr₂.pr₁ v))) record { pr₁ = (patternInTele0).pr₁ ; pr₂ = (patternInTele0).pr₂.pr₂ } }) x
 
 -- @generated p
 abbrev pub p {𝓣} : (fe₀ : Fun-Ext {𝓣, 𝓣}) → (fe₁ : Fun-Ext {𝓣, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (X : ◌̇ {𝓣}) → (P : ◌̇ {𝓣}) → (i : is-prop {𝓣} P) → (φ : P → Ωˣ {𝓣} X) → (e : Lifting⋅Construction.is-defined {𝓣, 𝓣 + 1} (G {𝓣} pt₀ X) (h⁻¹ {𝓣} pt₀ X (∐ {𝓣} fe₀ fe₁ pe X P i φ))) → P
@@ -176,7 +176,7 @@ h⁻¹-is-hom fe₀ fe₁ pe pt₀ pt₁ X P i φ = IV₁ {𝓣} fe₀ fe₁ pe 
 
 -- @generated I₁
 abbrev pub I₁ {𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (X : ◌̇ {𝓣}) → (P : ◌̇ {𝓣}) → (φ : P → G {𝓣} pt₀ X) → (i : is-prop {𝓣} P) → (x : Exists {𝓣, 𝓣, 𝓣} X pt₀ X (λ x. Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (ι {𝓣} pt₀ X (φ p') x)))) → P
-I₁ pt₀ pt₁ X P φ i = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x. Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (ι {𝓣} pt₀ X (φ p') x)))) P i (λ patternInTele0. (patternInTele0).pr₂.pr₁)
+I₁ pt₀ pt₁ X P φ i x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓣, 𝓣} {X = X} (λ x'. Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (ι {𝓣} pt₀ X (φ p') x')))) P i (λ patternInTele0. (patternInTele0).pr₂.pr₁) x
 
 -- @generated I₀
 abbrev pub I₀ {𝓣} : (pe : Prop-Ext {𝓣}) → (pt₀ : propositional-truncations-exist₁ {𝓣}) → (pt₁ : propositional-truncations-exist₂ {𝓣, 𝓣} pt₀) → (X : ◌̇ {𝓣}) → (P : ◌̇ {𝓣}) → (φ : P → G {𝓣} pt₀ X) → (i : is-prop {𝓣} P) → (e : Exists {𝓣, 𝓣, 𝓣} X pt₀ X (λ x. Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (ι {𝓣} pt₀ X (φ p') x)))) → (x : X) → ◌＝◌ {𝓣 + 1} {X = Type (𝓣 ⊔ 𝓣)} (Sigma {𝓣, 𝓣} P (λ p'. ◌holds {𝓣} (ι {𝓣} pt₀ X (φ p') x))) (◌holds {𝓣} (ι {𝓣} pt₀ X (φ (I₁ {𝓣} pt₀ pt₁ X P φ i e)) x))

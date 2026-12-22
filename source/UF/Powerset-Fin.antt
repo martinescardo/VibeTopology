@@ -39,11 +39,11 @@ pub mod canonical-map-from-lists-to-subsets
 
 -- @generated ◌∪◌
 abbrev pub ◌∪◌ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (pt : propositional-truncations-exist₁ {𝓥}) → (x : UF⋅Powerset-MultiUniverse.𝓟 {𝓥, 𝓤} X) → (x' : UF⋅Powerset-MultiUniverse.𝓟 {𝓥, 𝓤} X) → UF⋅Powerset-MultiUniverse.𝓟 {𝓥, 𝓤} X
-◌∪◌ X pt = binary-unions-of-subsets.◌∪◌ {𝓤, 𝓥} X pt
+◌∪◌ X pt x x' = binary-unions-of-subsets.◌∪◌ {𝓤, 𝓥} X pt x x'
 
 -- @generated is-surjection
 abbrev pub is-surjection {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-is-surjection pt = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt
+is-surjection pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.is-surjection {𝓤, 𝓥} pt {X = X} {Y = Y} x
 
 -- @generated ∪-enum'
 abbrev pub ∪-enum' {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (A : 𝓟 {𝓤} X) → (B : 𝓟 {𝓤} X) → (n : ℕ) → (m : ℕ) → (x : Fin n → 𝕋 {𝓤, 𝓤} X A) → (x' : Fin m → 𝕋 {𝓤, 𝓤} X B) → (x'' : ◌+◌ {0, 0} (Fin n) (Fin m)) → 𝕋 {𝓤, 𝓤} X (◌∪◌ {𝓤, 𝓤} X pt A B)
@@ -60,7 +60,7 @@ abbrev pub γ₁ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → {
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-Exists pt = PropositionalTruncation.Exists {𝓤, 𝓥} pt
+Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated γ
 abbrev pub γ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → {X : ◌̇ {𝓤}} → (A : 𝓟 {𝓤} X) → (B : 𝓟 {𝓤} X) → (n : ℕ) → (m : ℕ) → (e' : Fin n → 𝕋 {𝓤, 𝓤} X A) → (f : Fin m → 𝕋 {𝓤, 𝓤} X B) → (σ' : is-surjection {0, 𝓤} pt₀ {X = Fin n} {Y = 𝕋 {𝓤, 𝓤} X A} e') → (τ : is-surjection {0, 𝓤} pt₀ {X = Fin m} {Y = 𝕋 {𝓤, 𝓤} X B} f) → (x : X) → (p : ◌holds {𝓤} (◌∪◌ {𝓤, 𝓤} X pt₀ A B x)) → (x' : ◌+◌ {𝓤, 𝓤} (◌∈◌ {𝓤, 𝓤} {X = X} x A) (◌∈◌ {𝓤, 𝓤} {X = X} x B)) → Exists {0, 𝓤} pt₀ (◌+◌ {0, 0} (Fin n) (Fin m)) (λ c. ◌＝◌ {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x''. ◌holds {𝓤} (◌∪◌ {𝓤, 𝓤} X pt₀ A B x''))} (∪-enum' {𝓤} pt₀ X A B n m e' f c) record { pr₁ = x ; pr₂ = p })
@@ -85,7 +85,7 @@ is-Kuratowski-finite-subset pt X A = is-Kuratowski-finite {𝓤} pt (𝕋 {𝓤,
 
 -- @generated ◌↠◌
 abbrev pub ◌↠◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
-◌↠◌ pt = UF⋅ImageAndSurjection.◌↠◌ {𝓤, 𝓥} pt
+◌↠◌ pt x x' = UF⋅ImageAndSurjection.◌↠◌ {𝓤, 𝓥} pt x x'
 
 -- @generated γ₃
 abbrev pub γ₃ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (X : ◌̇ {𝓤}) → (A : 𝓟 {𝓤} X) → (B : 𝓟 {𝓤} X) → (kᴬ : is-Kuratowski-finite-subset {𝓤} pt₁ X A) → (kᴮ : is-Kuratowski-finite-subset {𝓤} pt₁ X B) → (x : Sigma {0, 𝓤} ℕ (λ nᴬ. ◌↠◌ {0, 𝓤} pt₁ (Fin nᴬ) (𝕋 {𝓤, 𝓤} X A))) → (x' : Sigma {0, 𝓤} ℕ (λ nᴮ. ◌↠◌ {0, 𝓤} pt₁ (Fin nᴮ) (𝕋 {𝓤, 𝓤} X B))) → Sigma {0, 𝓤} ℕ (λ n. ◌↠◌ {0, 𝓤} pt₁ (Fin n) (𝕋 {𝓤, 𝓤} X (◌∪◌ {𝓤, 𝓤} X pt₁ A B)))
@@ -157,7 +157,7 @@ abbrev pub ν {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (pe 
 
 -- @generated ∪[𝓚]-is-lowerbound-of-upperbounds
 abbrev pub ∪[𝓚]-is-lowerbound-of-upperbounds {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (X : ◌̇ {𝓤}) → (A : 𝓚 {𝓤} pt₁ X) → (B : 𝓚 {𝓤} pt₁ X) → (C : 𝓚 {𝓤} pt₁ X) → (x : ◌⊆[𝓚]◌ {𝓤} pt₁ X A C) → (x' : ◌⊆[𝓚]◌ {𝓤} pt₁ X B C) → ◌⊆[𝓚]◌ {𝓤} pt₁ X (◌∪[𝓚]◌ {𝓤} pt₀ pt₁ pt₂ pt₃ X A B) C
-∪[𝓚]-is-lowerbound-of-upperbounds pt₀ pt₁ pt₂ pt₃ X A B C = binary-unions-of-subsets.∪-is-lowerbound-of-upperbounds {𝓤, 𝓤} X pt₁ pt₃ ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ A) ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ B) ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ C)
+∪[𝓚]-is-lowerbound-of-upperbounds pt₀ pt₁ pt₂ pt₃ X A B C x x' = binary-unions-of-subsets.∪-is-lowerbound-of-upperbounds {𝓤, 𝓤} X pt₁ pt₃ ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ A) ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ B) ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ C) x x'
 
 -- @generated ∪[𝓚]-is-upperbound₂
 abbrev pub ∪[𝓚]-is-upperbound₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (X : ◌̇ {𝓤}) → (A : 𝓚 {𝓤} pt₁ X) → (B : 𝓚 {𝓤} pt₁ X) → ◌⊆[𝓚]◌ {𝓤} pt₁ X B (◌∪[𝓚]◌ {𝓤} pt₀ pt₁ pt₂ pt₃ X A B)
@@ -241,7 +241,7 @@ abbrev pub γ₄ {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (
 
 -- @generated ❴◌❵-𝓚-
 abbrev pub ❴◌❵-𝓚- {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (x : X) → 𝓚 {𝓤} pt X
-❴◌❵-𝓚- pt pe fe X X_is_set = singleton-Kuratowski-finite-subsets-❴◌❵-𝓚- {𝓤} pt {X = X} X_is_set
+❴◌❵-𝓚- pt pe fe X X_is_set x = singleton-Kuratowski-finite-subsets-❴◌❵-𝓚- {𝓤} pt {X = X} X_is_set x
 
 -- @generated Kuratowski-finite-subset-expressed-as-finite-join
 abbrev pub Kuratowski-finite-subset-expressed-as-finite-join {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → (pe : propext {𝓤}) → (fe : funext {𝓤, 𝓤 + 1}) → (X : ◌̇ {𝓤}) → (X_is_set : is-set {𝓤} X) → (A : 𝓚 {𝓤} pt₁ X) → (n : ℕ) → (e' : Fin n → 𝕋 {𝓤, 𝓤} X ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ A)) → (σ' : is-surjection {0, 𝓤} pt₁ {X = Fin n} {Y = 𝕋 {𝓤, 𝓤} X ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ A)} e') → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = 𝓟 {𝓤} X} (is-Kuratowski-finite-subset {𝓤} pt₁ X)} A (∨ⁿ {𝓤} pt₀ pt₁ pt₂ pt₃ pe fe X X_is_set n (◌∘◌ {0, 𝓤, 𝓤 + 1} {X = Fin n} {Y = 𝕋 {𝓤, 𝓤} X ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ A)} {Z = λ x. 𝓚 {𝓤} pt₁ X} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕋 {𝓤, 𝓤} X ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ A)} {Y = X} {Z = λ x. 𝓚 {𝓤} pt₁ X} (❴◌❵-𝓚- {𝓤} pt₁ pe fe X X_is_set) (𝕋-to-carrier {𝓤, 𝓤} {X = X} ((underlying-type-of-𝓚 {𝓤} pt₁ X).⟨◌⟩ A))) e'))
@@ -270,9 +270,9 @@ abbrev pub ⟨◌⟩₂ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}
 
 -- @generated ◌∈image◌
 abbrev pub ◌∈image◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : Y) → (x' : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-◌∈image◌ pt = UF⋅ImageAndSurjection.◌∈image◌ {𝓤, 𝓥} pt
+◌∈image◌ pt {X = X} {Y = Y} x x' = UF⋅ImageAndSurjection.◌∈image◌ {𝓤, 𝓥} pt {X = X} {Y = Y} x x'
 
 -- @generated image
 abbrev pub image {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤 ⊔ 𝓥}
-image pt = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt
+image pt {X = X} {Y = Y} x = UF⋅ImageAndSurjection.image {𝓤, 𝓥} pt {X = X} {Y = Y} x
 

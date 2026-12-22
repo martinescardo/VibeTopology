@@ -95,7 +95,7 @@ abbrev pub 𝓑 : (x : ℕ) → ◌̇ {0}
 
 -- @generated 𝔻
 abbrev pub 𝔻 {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-𝔻 = TypeTopology⋅DelayMonad.𝔻
+𝔻 x = TypeTopology⋅DelayMonad.𝔻 {𝓤} x
 
 -- @generated 𝔻-preserves-compactness∙
 abbrev pub 𝔻-preserves-compactness∙ {𝓤} : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 𝓤}) → (X' : ◌̇ {𝓤}) → (x : is-compact∙ {𝓤} X') → is-compact∙ {𝓤} (𝔻 {𝓤} X')
@@ -169,7 +169,7 @@ abbrev pub β-of-at-finite : (fe : Fun-Ext {0, 0}) → (k : ℕ) → (u'' : ℕ�
 
 -- @generated β
 abbrev pub β : (fe : Fun-Ext {0, 0}) → (k : ℕ) → (u'' : ℕ∞) → (π'' : is-finite u'' → 𝔹 k) → (x : ℕ) → ℕ
-β fe k u'' π'' = β-of fe k u'' π''
+β fe k u'' π'' x = β-of fe k u'' π'' x
 
 -- @generated β-of-at-₁
 abbrev pub β-of-at-₁ : (fe : Fun-Ext {0, 0}) → (k : ℕ) → (u'' : ℕ∞) → (π'' : is-finite u'' → 𝔹 k) → (n : ℕ) → (x : ◌＝◌ {0} {X = 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι u'' n) MLTT⋅Two.₁) → ◌＝◌ {0} {X = ℕ} (β-of fe k u'' π'' n) (succ k)
@@ -437,7 +437,7 @@ abbrev pub φ'₃ : (fe : Fun-Ext {0, 0}) → (k : ℕ) → (u'' : ℕ∞) → (
 
 -- @generated π'
 abbrev pub π' : (fe : Fun-Ext {0, 0}) → (k : ℕ) → (u'' : ℕ∞) → (π'' : is-finite u'' → 𝔹 k) → (x : is-finite (u' fe k u'' π'')) → 𝔹 k
-π' fe k u'' π'' = 𝔻-value {0} {X = 𝔹 k} (𝕕' fe k u'' π'')
+π' fe k u'' π'' x = 𝔻-value {0} {X = 𝔹 k} (𝕕' fe k u'' π'') x
 
 -- @generated V₀
 abbrev pub V₀ : (fe : Fun-Ext {0, 0}) → (k : ℕ) → (u'' : ℕ∞) → (π'' : is-finite u'' → 𝔹 k) → (φ''' : is-finite u'') → (n : ℕ) → ◌＝◌ {0} {X = ℕ} ((canonical-map-𝔹-ℕ→ℕ k).ι (π' fe k u'' π'' (φ'₃ fe k u'' π'' φ''')) n) ((canonical-map-𝔹-ℕ→ℕ k).ι (π'' φ''') n)
@@ -477,7 +477,7 @@ u k β' pr₁ pr₂ = u-of k record { pr₁ = β' ; pr₂ = record { pr₁ = pr�
 
 -- @generated π
 abbrev pub π : (k : ℕ) → (β' : ℕ → ℕ) → (pr₁ : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ (β' n) (succ k)) → (pr₂ : is-decreasing' β') → (x : is-finite (u k β' pr₁ pr₂)) → 𝔹 k
-π k β' pr₁ pr₂ = π-of k record { pr₁ = β' ; pr₂ = record { pr₁ = pr₁ ; pr₂ = pr₂ } }
+π k β' pr₁ pr₂ x = π-of k record { pr₁ = β' ; pr₂ = record { pr₁ = pr₁ ; pr₂ = pr₂ } } x
 
 -- @generated I₁₂
 abbrev pub I₁₂ : (fe : Fun-Ext {0, 0}) → (k : ℕ) → (β' : ℕ → ℕ) → (pr₁ : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ (β' n) (succ k)) → (pr₂ : is-decreasing' β') → (n : ℕ) → (x : ◌＝◌ {0} {X = 𝟚} ((canonical-map-ℕ∞-ℕ→𝟚).ι (u k β' pr₁ pr₂) n) MLTT⋅Two.₁) → ◌＝◌ {0} {X = ℕ} (β-of fe k (u k β' pr₁ pr₂) (π k β' pr₁ pr₂) n) (β' n)

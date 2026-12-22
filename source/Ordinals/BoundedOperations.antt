@@ -40,7 +40,7 @@ abbrev pub 𝟘ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌×ₒ◌
 abbrev pub ◌×ₒ◌ {𝓤 𝓥} : (ua : Univalence {𝓥}) → (x : Ordinal {𝓤}) → (x' : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌×ₒ◌ ua = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua)
+◌×ₒ◌ ua x x' = Ordinals⋅Arithmetic.◌×ₒ◌ {𝓤, 𝓥} (Univalence-gives-FunExt {𝓥, 𝓥} ua ua) x x'
 
 -- @generated EM-implies-approximate-division-variation
 abbrev pub EM-implies-approximate-division-variation {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (x : EM {𝓤}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x' : ◌⊲◌ {𝓤} (𝟘ₒ {𝓤}) α) → Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ γ'. ◌×'◌ {𝓤, 𝓤 + 1} (◌⊴◌ {𝓤, 𝓤} γ' β) (◌greatest-satisfying◌ {𝓤, 𝓤} γ' (λ -''. ◌⊴◌ {𝓤, 𝓤} (◌×ₒ◌ {𝓤, 𝓤} ua₀ α -'') β)))
@@ -52,7 +52,7 @@ abbrev pub 𝟙ₒ {𝓤} : Ordinal {𝓤}
 
 -- @generated ◌^ₒ◌
 abbrev pub ◌^ₒ◌ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 ⊔ 𝓥}) → (ua₂ : Univalence {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (ua₃ : Univalence {𝓥}) → (ua₄ : Univalence {𝓥 + 1}) → (pt₀ : propositional-truncations-exist₁ {(𝓤 + 1) ⊔ (𝓥 + 1)}) → (pt₁ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} pt₀) → (pt₂ : propositional-truncations-exist₂ {(𝓤 + 1) ⊔ (𝓥 + 1), (𝓤 + 1) ⊔ (𝓥 + 1)} pt₀) → (sr : Set-Replacement {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓥}) → Ordinal {𝓤 ⊔ 𝓥}
-◌^ₒ◌ ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr
+◌^ₒ◌ ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr α β = Ordinals⋅Exponentiation⋅Supremum.◌^ₒ◌ {𝓤, 𝓥} ua₀ ua₁ ua₂ ua₃ ua₄ pt₀ pt₁ pt₂ sr α β
 
 -- @generated EM-implies-approximate-logarithm-variation
 abbrev pub EM-implies-approximate-logarithm-variation {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (x : EM {𝓤}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x' : ◌⊴◌ {𝓤, 𝓤} (𝟙ₒ {𝓤}) β) → (x'' : ◌⊲◌ {𝓤} (𝟙ₒ {𝓤}) α) → Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ γ'. ◌×'◌ {𝓤, 𝓤 + 1} (◌⊴◌ {𝓤, 𝓤} γ' β) (◌greatest-satisfying◌ {𝓤, 𝓤} γ' (λ -''. ◌⊴◌ {𝓤, 𝓤} (◌^ₒ◌ {𝓤, 𝓤} ua₀ ua₀ ua₁ ua₀ ua₁ pt₁ pt₃ pt₄ sr α -'') β)))
@@ -60,7 +60,7 @@ EM-implies-approximate-logarithm-variation ua₀ ua₁ pt₀ pt₁ pt₂ pt₃ p
 
 -- @generated ◌+ₒ◌
 abbrev pub ◌+ₒ◌ {𝓤} : (x : Ordinal {𝓤}) → (x' : Ordinal {𝓤}) → Ordinal {𝓤}
-◌+ₒ◌ = Ordinals⋅Arithmetic.◌+ₒ◌
+◌+ₒ◌ x x' = Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} x x'
 
 -- @generated EM-implies-approximate-subtraction-variation
 abbrev pub EM-implies-approximate-subtraction-variation {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₁) → (x : EM {𝓤}) → (α : Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (x' : ◌⊴◌ {𝓤, 𝓤} α β) → Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ γ'. ◌×'◌ {𝓤, 𝓤 + 1} (◌⊴◌ {𝓤, 𝓤} γ' β) (◌greatest-satisfying◌ {𝓤, 𝓤} γ' (λ -''. ◌⊴◌ {𝓤, 𝓤} (◌+ₒ◌ {𝓤} α -'') β)))
@@ -164,7 +164,7 @@ p''₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr P δ δ_bound P_antitone P_closed_under_
 
 -- @generated I₁
 abbrev pub I₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (P : Ordinal {𝓤} → ◌̇ {𝓤}) → (δ : Ordinal {𝓤}) → (δ_bound : (α : Ordinal {𝓤}) → P α → Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓤} α δ) → (P_antitone : antitone {𝓤, 𝓤} P) → (P_closed_under_sup : closed-under-suprema {𝓤, 𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P) → (α : Ordinal {𝓤}) → (p : P α) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → Sigma {𝓤, 𝓤 + 1} ((underlying-type-of-ordinal {𝓤}).⟨◌⟩ δ) (λ bₐ'. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} α a) (◌↓◌ {𝓤} δ bₐ'))
-I₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr P δ δ_bound P_antitone P_closed_under_sup α p = from-≼ {𝓤} ua₀ ua₁ α δ (⊴-gives-≼ {𝓤} ua₀ ua₁ α δ (δ_bound α p))
+I₁ ua₀ ua₁ pt₀ pt₁ pt₂ sr P δ δ_bound P_antitone P_closed_under_sup α p a = from-≼ {𝓤} ua₀ ua₁ α δ (⊴-gives-≼ {𝓤} ua₀ ua₁ α δ (δ_bound α p)) a
 
 -- @generated II₁₁
 abbrev pub II₁₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (P : Ordinal {𝓤} → ◌̇ {𝓤}) → (δ : Ordinal {𝓤}) → (δ_bound : (α : Ordinal {𝓤}) → P α → Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓤} α δ) → (P_antitone : antitone {𝓤, 𝓤} P) → (P_closed_under_sup : closed-under-suprema {𝓤, 𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P) → (α : Ordinal {𝓤}) → (p : P α) → (a : (underlying-type-of-ordinal {𝓤}).⟨◌⟩ α) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌↓◌ {𝓤} α a) (◌↓◌ {𝓤} δ (I₁ {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr P δ δ_bound P_antitone P_closed_under_sup α p a).pr₁)
@@ -220,7 +220,7 @@ greatest-satisfies γ' P = λ r. (r).pr₁
 
 -- @generated is-continuous
 abbrev pub is-continuous {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (x : Ordinal {𝓤} → Ordinal {𝓤}) → ◌̇ {𝓤 + 1}
-is-continuous ua₀ ua₁ pt₀ pt₁ pt₂ sr = Ordinals⋅SupremaPreservation.is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr
+is-continuous ua₀ ua₁ pt₀ pt₁ pt₂ sr x = Ordinals⋅SupremaPreservation.is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr x
 
 -- @generated Enderton-like-inflationary'-enderton-like-inflationary
 abbrev pub Enderton-like-inflationary'-enderton-like-inflationary {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (t : Ordinal {𝓤} → Ordinal {𝓤}) → (δ : Ordinal {𝓤}) → (t_is_continuous : is-continuous {𝓤} ua₀ ua₁ pt₀ pt₁ pt₂ sr t) → (t_inflationary : (α : Ordinal {𝓤}) → ◌⊴◌ {𝓤, 𝓤} α (t α)) → Sigma {𝓤 + 1, 𝓤 + 1} (Ordinal {𝓤}) (λ γ'. ◌×'◌ {𝓤, 𝓤 + 1} (◌⊴◌ {𝓤, 𝓤} γ' δ) (◌greatest-satisfying◌ {𝓤, 𝓤} γ' (λ -''. ◌⊴◌ {𝓤, 𝓤} (t -'') δ)))

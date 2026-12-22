@@ -34,7 +34,7 @@ abbrev pub 𝟘ᴹ {𝓤} : 𝕄 {𝓤}
 
 -- @generated is-iterative-set
 abbrev pub is-iterative-set {𝓤} : (x : Iterative⋅Sets.𝕄 {𝓤}) → ◌̇ {𝓤 + 1}
-is-iterative-set = Iterative⋅Sets.is-iterative-set {𝓤}
+is-iterative-set x = Iterative⋅Sets.is-iterative-set {𝓤} x
 
 -- @generated 𝟘ᴹ-is-iset
 abbrev pub 𝟘ᴹ-is-iset {𝓤} : is-iterative-set {𝓤} (𝟘ᴹ {𝓤})
