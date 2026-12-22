@@ -72,92 +72,103 @@ The repairs for `source/Ordinals` are in
 `Ordinals.Exponentiation.Taboos`. Most of them concern clauses that match
 `refl` inside a pair under the constructors of the lexicographic order on
 lists, which the repairs replace by transport along each identification.
-The lemmas `forward-left-on-lists-preserves-decreasing-pr₂` and
-`forward-right-on-lists-preserves-decreasing-pr₂` each take four files,
-one for each of the functions into which the translator splits the
-lemma: the first defines the lemma by recursion on the list as a helper,
-and each of the four calls it with its exact generated statement.
-`forward-is-order-preserving` recurses on the lexicographic order in a
-helper on the lists, and helpers without recursion split the cases of
-the heads, the one for a shared head taking the recursive result as an
-argument. Agda accepts `backward-is-order-preserving'` by size-change
-termination, its recursive calls shrinking one pair of lists in some
-cases and the other pair in the rest, and the repair proves it from
-three lemmas on lists, each by structural recursion, since the order
-compares the lists alone.
 
-In `Ordinals.Exponentiation.Taboos`, `f'-initial-seg` and
-`g-initial-segment` show that two maps between small concrete ordinals
-are initial segments, and Agda matches `refl` inside a pair in the case
-of a point below the image. The repairs go by cases on the points, with
-a lemma that nothing lies below the least element, and identify the
-points by `to-×-＝`.
+- `forward-left-on-lists-preserves-decreasing-pr₂` and
+  `forward-right-on-lists-preserves-decreasing-pr₂` take four files each,
+  one for each of the functions into which the translator splits the
+  lemma. The first defines the lemma by recursion on the list as a
+  helper, and each of the four calls it with its exact generated
+  statement.
+- `forward-is-order-preserving` recurses on the lexicographic order in a
+  helper on the lists, and helpers without recursion split the cases of
+  the heads, the one for a shared head taking the recursive result as an
+  argument.
+- `backward-is-order-preserving'` is accepted by Agda by size-change
+  termination, its recursive calls shrinking one pair of lists in some
+  cases and the other pair in the rest. The repair proves it from three
+  lemmas on lists, each by structural recursion, since the order compares
+  the lists alone.
+- `f'-initial-seg` and `g-initial-segment` of
+  `Ordinals.Exponentiation.Taboos` show that two maps between small
+  concrete ordinals are initial segments, and Agda matches `refl` inside
+  a pair in the case of a point below the image. The repairs go by cases
+  on the points, with a lemma that nothing lies below the least element,
+  and identify the points by `to-×-＝`.
 
 ## source/Groups
 
-`＝-is-equivariant` in `Groups.GroupActions` and `φ` in `Groups.Aut` are
-given by copattern clauses with different patterns, a mix that the
-repairs write as one record value, the first of them with helpers that
-match `refl` on the carriers and on the structures. `twist-involute` in
-`Groups.ModularGroup.Twist` calls itself at `η se` from the clauses at
-`sr∙ se`, `sr²∙ se`, `r∙ se` and `r²∙ se`, which Agda accepts by
-size-change termination, and the repair takes the clauses at `inl` into
-a helper on `S-edge`, whose call at `se` is structural.
-`h-respects-≈[FA]` in `EGroups.Free` matches `refl` inside the pairs
-that relate two nonempty words, and the repair splits on the two signs
-in a helper on the components. `M-centrality` in `Iterative.Multisets`
-recurses through its where-helper `V`, which matches `refl` on `X ＝ Y`,
-and the repair passes the recursive call to that helper at `φ x`, with
-`X` and `φ` fixed.
+- `＝-is-equivariant` in `Groups.GroupActions` and `φ` in `Groups.Aut` are
+  given by copattern clauses with different patterns, a mix that the
+  repairs write as one record value, the first of them with helpers that
+  match `refl` on the carriers and on the structures.
+- `twist-involute` in `Groups.ModularGroup.Twist` calls itself at `η se`
+  from the clauses at `sr∙ se`, `sr²∙ se`, `r∙ se` and `r²∙ se`, which
+  Agda accepts by size-change termination. The repair takes the clauses
+  at `inl` into a helper on `S-edge`, whose call at `se` is structural.
+- `h-respects-≈[FA]` in `EGroups.Free` matches `refl` inside the pairs
+  that relate two nonempty words, and the repair splits on the two signs
+  in a helper on the components.
+- `M-centrality` in `Iterative.Multisets` recurses through its
+  where-helper `V`, which matches `refl` on `X ＝ Y`, and the repair
+  passes the recursive call to that helper at `φ x`, with `X` and `φ`
+  fixed.
 
 ## source/UF and the directories under source/InjectiveTypes
 
 Each of the six repairs for `source/UF` makes a match on `refl` in a
-helper. `to-＝-is-equiv` in the record module `Has-Id-Sys` of
-`UF.IdentitySystems` and `to-＝ₛ-is-equiv` in `UF.SemistrictIdentity`
-match `refl` in a copattern clause. `𝕋-fiber` in
-`UF.Powerset-MultiUniverse` and the where-function `γ` of
-`pair-fun-is-surjection` in `UF.PairFun` match `refl` inside pairs in
-pattern-matching λs. In the where-function `γ` of
-`Kuratowski-finite-subset-if-in-image-of-κ` in `UF.Powerset-Fin`, and in
-the step `v` of the characterization of equality of type-valued
-preorders in `UF.SIP-Examples`, the match solves an argument by terms
-that come after it, and the helper takes these first.
+helper.
 
-For the directories under `source/InjectiveTypes` there are two. `v` in
-the module `type-valued-preorder` of `MGS.SIP` is the counterpart of the
-repair of the same name for `UF.SIP-Examples`. `even-not-odd'` in
-`Naturals.Parity` calls itself at `succ n` with its two arguments
-exchanged, which Agda accepts by size-change termination, and the repair
-writes that call out by Agda's own clauses, after which the recursion is
-structural.
+- `to-＝-is-equiv` in the record module `Has-Id-Sys` of
+  `UF.IdentitySystems` and `to-＝ₛ-is-equiv` in `UF.SemistrictIdentity`
+  match `refl` in a copattern clause.
+- `𝕋-fiber` in `UF.Powerset-MultiUniverse` and the where-function `γ` of
+  `pair-fun-is-surjection` in `UF.PairFun` match `refl` inside pairs in
+  pattern-matching λs.
+- In the where-function `γ` of `Kuratowski-finite-subset-if-in-image-of-κ`
+  in `UF.Powerset-Fin`, and in the step `v` of the characterization of
+  equality of type-valued preorders in `UF.SIP-Examples`, the match
+  solves an argument by terms that come after it, and the helper takes
+  these first.
+
+For the directories under `source/InjectiveTypes` there are two.
+
+- `v` in the module `type-valued-preorder` of `MGS.SIP` is the
+  counterpart of the repair of the same name for `UF.SIP-Examples`.
+- `even-not-odd'` in `Naturals.Parity` calls itself at `succ n` with its
+  two arguments exchanged, which Agda accepts by size-change termination,
+  and the repair writes that call out by Agda's own clauses, after which
+  the recursion is structural.
 
 ## source/DomainTheory and source/Locales
 
-`ω-chains-increase` in `DomainTheory.Basics.Dcpo` recurses through its
-where-function `I`, which matches `refl` on `n ＝ succ m`, and the
-repair gives the case analysis to a helper that takes the recursive call
-at `m` as an argument, so that the recursion is structural; `I` has a
-file of its own, which calls the same helper. `β'-is-surjection` in
-`DomainTheory.BasesAndContinuity.CompactBasis` matches `refl` inside a
-pair, and the repair takes the pair apart by its projections and passes
-the identification to `to-subtype-＝`. `r-cancels-s` in
-`Locales.Sublocale.NucleusImage` gives a fixed point where a point of
-another Σ-type with the same components is expected, and the repair
-writes the pair of its projections. `↓⊑-criterion-converse` in
-`DomainTheory.IdealCompletion.Retracts` uses two truncation hypotheses
-that Agda leaves implicit, and the repair names them. `‡₂₁` in
-`Locales.ScottLocale.ScottLocalesOfScottDomains` matches the membership
-of an element in a list of one element in a pattern-matching λ, which
-the repair writes as a function defined by clauses. In `‡` of
-`Locales.PatchLocale.SmallPatchConstruction`, Agda states a step of a
-chain of inequalities at the family `∅ 𝓦`, where the join that it
-bounds is over a family built from `∅ 𝓦`, and the repair states the
-step at that family. `characterization-of-distributive-lattice-＝` in
-`Locales.SIP.DistributiveLatticeSIP` matches against `refl` a path whose
-two ends Agda had already identified, which AnTT would accept only with
-axiom K, and the repair gives those two helpers as constant functions,
-which compute to `refl` at `refl` as the rest of the proof needs.
+- `ω-chains-increase` in `DomainTheory.Basics.Dcpo` recurses through its
+  where-function `I`, which matches `refl` on `n ＝ succ m`. The repair
+  gives the case analysis to a helper that takes the recursive call at
+  `m` as an argument, so that the recursion is structural; `I` has a file
+  of its own, which calls the same helper.
+- `β'-is-surjection` in `DomainTheory.BasesAndContinuity.CompactBasis`
+  matches `refl` inside a pair, and the repair takes the pair apart by its
+  projections and passes the identification to `to-subtype-＝`.
+- `r-cancels-s` in `Locales.Sublocale.NucleusImage` gives a fixed point
+  where a point of another Σ-type with the same components is expected,
+  and the repair writes the pair of its projections.
+- `↓⊑-criterion-converse` in `DomainTheory.IdealCompletion.Retracts` uses
+  two truncation hypotheses that Agda leaves implicit, and the repair
+  names them.
+- `‡₂₁` in `Locales.ScottLocale.ScottLocalesOfScottDomains` matches the
+  membership of an element in a list of one element in a
+  pattern-matching λ, which the repair writes as a function defined by
+  clauses.
+- `‡` of `Locales.PatchLocale.SmallPatchConstruction` states a step of a
+  chain of inequalities at the family `∅ 𝓦`, where the join that it
+  bounds is over a family built from `∅ 𝓦`, and the repair states the
+  step at that family.
+- `characterization-of-distributive-lattice-＝` in
+  `Locales.SIP.DistributiveLatticeSIP` matches against `refl` a path
+  whose two ends Agda had already identified, which AnTT would accept
+  only with axiom K. The repair gives those two helpers as constant
+  functions, which compute to `refl` at `refl` as the rest of the proof
+  needs.
 
 ## The remaining modules of TypeTopology
 
