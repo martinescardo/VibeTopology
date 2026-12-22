@@ -135,3 +135,15 @@ abbrev pub γ₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (r'
 abbrev pub retract-of-singleton {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌◁◌ {𝓥, 𝓤} Y X) → (x' : is-singleton {𝓤} X) → is-singleton {𝓥} Y
 retract-of-singleton X Y r' r'' = record { pr₁ = (r').pr₁ (r'').pr₁ ; pr₂ = γ₁ {𝓤, 𝓥} {X = X} {Y = Y} (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂ (r'').pr₁ (r'').pr₂ }
 
+-- @generated ◌◀
+abbrev pub ◌◀ {𝓤} : (X : ◌̇ {𝓤}) → ◌◁◌ {𝓤, 𝓤} X X
+◌◀ X = record { pr₁ = λ x. x ; pr₂ = record { pr₁ = λ x. x ; pr₂ = λ x. refl {x = x} } }
+
+-- @generated retraction-has-section
+abbrev pub retraction-has-section {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (ρ : ◌◁◌ {𝓤, 𝓥} X Y) → has-section {𝓥, 𝓤} {X = Y} {Y = X} (retraction {𝓤, 𝓥} {X = X} {Y = Y} ρ)
+retraction-has-section X Y r' = (r').pr₂
+
+-- @generated id-◁
+abbrev pub id-◁ {𝓤} : (X : ◌̇ {𝓤}) → ◌◁◌ {𝓤, 𝓤} X X
+id-◁ X = record { pr₁ = λ x. x ; pr₂ = record { pr₁ = λ x. x ; pr₂ = λ x. refl {x = x} } }
+

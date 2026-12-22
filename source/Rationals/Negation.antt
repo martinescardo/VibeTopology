@@ -5,14 +5,17 @@ from VibeTopology.Agda.Builtin.Int use pos, ℤ
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.Integers.Multiplication use negation-dist-over-mult', ◌*◌
 use VibeTopology.Integers.Negation as Integers⋅Negation
-from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.Integers.Negation use minus-minus-is-plus
+from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
-from VibeTopology.Rationals.Addition use toℚ-+, ◌+◌
+from VibeTopology.Rationals.Addition use toℚ-+, ℚ+-comm, ℚ-zero-right-neutral, ◌+◌
 from VibeTopology.Rationals.Fractions use is-in-lowest-terms, ◌≈◌, 𝔽'
 use VibeTopology.Rationals.FractionsOperations as Rationals⋅FractionsOperations
-from VibeTopology.Rationals.FractionsOperations use 𝔽+-inverse'
-from VibeTopology.Rationals.Type' use 0ℚ, dnomℚ, equiv→equality, numℚ, toℚ, toℚ-to𝔽, to𝔽, ℚ, ≈-toℚ
+from VibeTopology.Rationals.FractionsOperations use 𝔽+-inverse', 𝔽-minus-dist, 𝔽-subtraction-dist-over-mult
+use VibeTopology.Rationals.Multiplication as Rationals⋅Multiplication
+from VibeTopology.Rationals.Multiplication use toℚ-*, ℚ*-comm
+from VibeTopology.Rationals.Type' use 0ℚ, 1/3, 1ℚ, 2/3, dnomℚ, equiv→equality, numℚ, toℚ, toℚ-to𝔽, to𝔽, ℚ, ≈-toℚ
 
 -- @generated -◌
 abbrev pub -◌ : (x : ℚ) → ℚ
@@ -30,9 +33,9 @@ I x a p = equiv→equality (Rationals⋅FractionsOperations.◌+◌ record { pr�
 abbrev pub iv : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }))) (toℚ record { pr₁ = pos zero ; pr₂ = zero })
 iv x a p = I x a p (𝔽+-inverse' record { pr₁ = x ; pr₂ = a })
 
--- @generated iii
-abbrev pub iii : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }))) (toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })))
-iii x a p = let r = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } r)} {y = ◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ r)} (toℚ-+ record { pr₁ = x ; pr₂ = a } r)
+-- @generated iii₁
+abbrev pub iii₁ : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }))) (toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })))
+iii₁ x a p = let r = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } r)} {y = ◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ r)} (toℚ-+ record { pr₁ = x ; pr₂ = a } r)
 
 -- @generated a'
 abbrev pub a' : (x : ℤ) → (a : ℕ) → ℕ
@@ -58,19 +61,119 @@ abbrev pub γ : (x : ℤ) → (a : ℕ) → ◌≈◌ record { pr₁ = Integers�
 abbrev pub toℚ-neg : (patternInTele0 : 𝔽') → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (-◌ (toℚ patternInTele0)) (toℚ (Rationals⋅FractionsOperations.-◌ patternInTele0))
 toℚ-neg r = equiv→equality record { pr₁ = Integers⋅Negation.-◌ (x' (r).pr₁ (r).pr₂) ; pr₂ = a' (r).pr₁ (r).pr₂ } (Rationals⋅FractionsOperations.-◌ record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }) (γ (r).pr₁ (r).pr₂)
 
--- @generated ii
-abbrev pub ii : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (-◌ (toℚ record { pr₁ = x ; pr₂ = a }))) (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })))
-ii x a p = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a })) {x = -◌ (toℚ record { pr₁ = x ; pr₂ = a })} {x' = toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })} (toℚ-neg record { pr₁ = x ; pr₂ = a })
+-- @generated ii₁
+abbrev pub ii₁ : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (-◌ (toℚ record { pr₁ = x ; pr₂ = a }))) (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })))
+ii₁ x a p = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a })) {x = -◌ (toℚ record { pr₁ = x ; pr₂ = a })} {x' = toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })} (toℚ-neg record { pr₁ = x ; pr₂ = a })
 
--- @generated i
-abbrev pub i : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }) (◌-◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ record { pr₁ = x ; pr₂ = a }))
-i x a p = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. ◌-◌ z z) {x = record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }} {x' = toℚ record { pr₁ = x ; pr₂ = a }} (toℚ-to𝔽 record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p })
+-- @generated i₁
+abbrev pub i₁ : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }) (◌-◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ record { pr₁ = x ; pr₂ = a }))
+i₁ x a p = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. ◌-◌ z z) {x = record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }} {x' = toℚ record { pr₁ = x ; pr₂ = a }} (toℚ-to𝔽 record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p })
 
--- @generated γ₁
-abbrev pub γ₁ : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }) 0ℚ
-γ₁ x a p = let r = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in let r' = toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } r) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }) {y = ◌-◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ record { pr₁ = x ; pr₂ = a })} {z = 0ℚ} (i x a p) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ record { pr₁ = x ; pr₂ = a })) {y = ◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ r)} {z = 0ℚ} (ii x a p) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ r)) {y = r'} {z = 0ℚ} (iii x a p) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (iv x a p) (refl {x = 0ℚ}))))
+-- @generated γ₂
+abbrev pub γ₂ : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }) 0ℚ
+γ₂ x a p = let r = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in let r' = toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } r) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }) {y = ◌-◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ record { pr₁ = x ; pr₂ = a })} {z = 0ℚ} (i₁ x a p) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ record { pr₁ = x ; pr₂ = a })) {y = ◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ r)} {z = 0ℚ} (ii₁ x a p) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ r)) {y = r'} {z = 0ℚ} (iii₁ x a p) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (iv x a p) (refl {x = 0ℚ}))))
 
 -- @generated ℚ-inverse-sum-to-zero
 abbrev pub ℚ-inverse-sum-to-zero : (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ q q) 0ℚ
-ℚ-inverse-sum-to-zero r = γ₁ (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂
+ℚ-inverse-sum-to-zero r = γ₂ (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂
+
+-- @generated ℚ-inverse-sum-to-zero'
+abbrev pub ℚ-inverse-sum-to-zero' : (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (-◌ q) q) 0ℚ
+ℚ-inverse-sum-to-zero' q = ◌∙◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = ◌+◌ (-◌ q) q} {y = ◌+◌ q (-◌ q)} {z = 0ℚ} (ℚ+-comm (-◌ q) q) (ℚ-inverse-sum-to-zero q)
+
+-- @generated iv₂
+abbrev pub iv₂ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (β : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }))) (-◌ (toℚ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })))
+iv₂ x a α y b β = let r = Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b } in ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = -◌ (toℚ r)} {y = toℚ (Rationals⋅FractionsOperations.-◌ r)} (toℚ-neg r)
+
+-- @generated I₁
+abbrev pub I₁ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (β : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → (x'' : ◌≈◌ (Rationals⋅FractionsOperations.◌*◌ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }) record { pr₁ = y ; pr₂ = b }) (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }))) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.◌*◌ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }) record { pr₁ = y ; pr₂ = b })) (toℚ (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })))
+I₁ x a α y b β = equiv→equality (Rationals⋅FractionsOperations.◌*◌ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }) record { pr₁ = y ; pr₂ = b }) (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }))
+
+-- @generated iii₃
+abbrev pub iii₃ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (β : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.◌*◌ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }) record { pr₁ = y ; pr₂ = b })) (toℚ (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })))
+iii₃ x a α y b β = I₁ x a α y b β (𝔽-subtraction-dist-over-mult record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })
+
+-- @generated ii₃
+abbrev pub ii₃ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (β : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })) (toℚ record { pr₁ = y ; pr₂ = b })) (toℚ (Rationals⋅FractionsOperations.◌*◌ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }) record { pr₁ = y ; pr₂ = b }))
+ii₃ x a α y b β = let r = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = toℚ (Rationals⋅FractionsOperations.◌*◌ r record { pr₁ = y ; pr₂ = b })} {y = Rationals⋅Multiplication.◌*◌ (toℚ r) (toℚ record { pr₁ = y ; pr₂ = b })} (toℚ-* r record { pr₁ = y ; pr₂ = b })
+
+-- @generated i₃
+abbrev pub i₃ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (β : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })) record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = β }) (Rationals⋅Multiplication.◌*◌ (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })) (toℚ record { pr₁ = y ; pr₂ = b }))
+i₃ x a α y b β = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }))) {x = record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = β }} {x' = toℚ record { pr₁ = y ; pr₂ = b }} (toℚ-to𝔽 record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = β })
+
+-- @generated γ₄
+abbrev pub γ₄ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (β : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }) record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = β }) (-◌ (Rationals⋅Multiplication.◌*◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α } record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = β }))
+γ₄ x a α y b β = let r = -◌ (Rationals⋅Multiplication.◌*◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α } record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = β }) in let r' = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in let r'' = Rationals⋅FractionsOperations.◌*◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b } in let r''' = Rationals⋅Multiplication.◌*◌ (toℚ r') (toℚ record { pr₁ = y ; pr₂ = b }) in let r'''' = toℚ (Rationals⋅FractionsOperations.◌*◌ r' record { pr₁ = y ; pr₂ = b }) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (toℚ r') record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = β }) {y = r'''} {z = r} (i₃ x a α y b β) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''' {y = r''''} {z = r} (ii₃ x a α y b β) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'''' {y = toℚ (Rationals⋅FractionsOperations.-◌ r'')} {z = r} (iii₃ x a α y b β) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.-◌ r'')) {y = -◌ (toℚ r'')} {z = r} (iv₂ x a α y b β) (refl {x = r}))))
+
+-- @generated ℚ-negation-dist-over-mult
+abbrev pub ℚ-negation-dist-over-mult : (p : ℚ) → (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (-◌ p) q) (-◌ (Rationals⋅Multiplication.◌*◌ p q))
+ℚ-negation-dist-over-mult r r' = γ₄ (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂ (r').pr₁.pr₁ (r').pr₁.pr₂ (r').pr₂
+
+-- @generated v
+abbrev pub v : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = ℚ} (-◌ (-◌ (toℚ record { pr₁ = x ; pr₂ = a }))) (-◌ (-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }))
+v x a α = ap {0, 0} {X = ℚ} {Y = ℚ} (λ x''. -◌ (-◌ x'')) {x = toℚ record { pr₁ = x ; pr₂ = a }} {x' = record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }} (◌⁻¹ {0} {X = ℚ} {x = record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }} {y = toℚ record { pr₁ = x ; pr₂ = a }} (toℚ-to𝔽 record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }))
+
+-- @generated iv₁
+abbrev pub iv₁ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = ℚ} (-◌ (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }))) (-◌ (-◌ (toℚ record { pr₁ = x ; pr₂ = a })))
+iv₁ x a α = let r = toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }) in ap {0, 0} {X = ℚ} {Y = ℚ} -◌ {x = r} {x' = -◌ (toℚ record { pr₁ = x ; pr₂ = a })} (◌⁻¹ {0} {X = ℚ} {x = -◌ (toℚ record { pr₁ = x ; pr₂ = a })} {y = r} (toℚ-neg record { pr₁ = x ; pr₂ = a }))
+
+-- @generated iii₂
+abbrev pub iii₂ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a }))) (-◌ (toℚ (Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a })))
+iii₂ x a α = let r = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = -◌ (toℚ r)} {y = toℚ (Rationals⋅FractionsOperations.-◌ r)} (toℚ-neg r)
+
+-- @generated ii₂
+abbrev pub ii₂ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = x ; pr₂ = a }) (toℚ record { pr₁ = Integers⋅Negation.-◌ (Integers⋅Negation.-◌ x) ; pr₂ = a })
+ii₂ x a α = ap {0, 0} {X = ℤ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. toℚ record { pr₁ = z ; pr₂ = a }) {x = x} {x' = Integers⋅Negation.-◌ (Integers⋅Negation.-◌ x)} (◌⁻¹ {0} {X = ℤ} {x = Integers⋅Negation.-◌ (Integers⋅Negation.-◌ x)} {y = x} (minus-minus-is-plus x))
+
+-- @generated i₂
+abbrev pub i₂ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x''. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α } (toℚ record { pr₁ = x ; pr₂ = a })
+i₂ x a α = toℚ-to𝔽 record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }
+
+-- @generated γ₃
+abbrev pub γ₃ : (x : ℤ) → (a : ℕ) → (α : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v'. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α } (-◌ (-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }))
+γ₃ x a α = let r = -◌ (-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α }) in let r' = Rationals⋅FractionsOperations.-◌ record { pr₁ = x ; pr₂ = a } in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v'. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = α } {y = toℚ record { pr₁ = x ; pr₂ = a }} {z = r} (i₂ x a α) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = x ; pr₂ = a }) {y = toℚ record { pr₁ = Integers⋅Negation.-◌ (Integers⋅Negation.-◌ x) ; pr₂ = a }} {z = r} (ii₂ x a α) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.-◌ r')) {y = -◌ (toℚ r')} {z = r} (iii₂ x a α) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (-◌ (toℚ r')) {y = -◌ (-◌ (toℚ record { pr₁ = x ; pr₂ = a }))} {z = r} (iv₁ x a α) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (-◌ (-◌ (toℚ record { pr₁ = x ; pr₂ = a }))) {y = r} {z = r} (v x a α) (refl {x = r})))))
+
+-- @generated ℚ-minus-minus
+abbrev pub ℚ-minus-minus : (p : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p (-◌ (-◌ p))
+ℚ-minus-minus r = γ₃ (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂
+
+-- @generated ℚ-inverse-intro
+abbrev pub ℚ-inverse-intro : (p : ℚ) → (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p (◌+◌ p (◌-◌ q q))
+ℚ-inverse-intro p q = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p {y = ◌+◌ p 0ℚ} {z = ◌+◌ p (◌-◌ q q)} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = ◌+◌ p 0ℚ} {y = p} (ℚ-zero-right-neutral p)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ p 0ℚ) {y = ◌+◌ p (◌-◌ q q)} {z = ◌+◌ p (◌-◌ q q)} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ p) {x = 0ℚ} {x' = ◌-◌ q q} (◌⁻¹ {0} {X = ℚ} {x = ◌-◌ q q} {y = 0ℚ} (ℚ-inverse-sum-to-zero q))) (refl {x = ◌+◌ p (◌-◌ q q)}))
+
+-- @generated ℚ-inverse-intro'
+abbrev pub ℚ-inverse-intro' : (p : ℚ) → (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p (◌+◌ (◌-◌ q q) p)
+ℚ-inverse-intro' p q = ◌∙◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = ◌+◌ p (◌-◌ q q)} {z = ◌+◌ (◌-◌ q q) p} (ℚ-inverse-intro p q) (ℚ+-comm p (◌-◌ q q))
+
+-- @generated 1-1/3
+abbrev pub 1-1/3 : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ 1ℚ 1/3) 2/3
+1-1/3 = refl {x = ◌-◌ 1ℚ 1/3}
+
+-- @generated γ₅
+abbrev pub γ₅ : (p : ℚ) → (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ p (-◌ q)) (-◌ (Rationals⋅Multiplication.◌*◌ p q))
+γ₅ p q = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ p (-◌ q)) {y = Rationals⋅Multiplication.◌*◌ (-◌ q) p} {z = -◌ (Rationals⋅Multiplication.◌*◌ p q)} (ℚ*-comm p (-◌ q)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (-◌ q) p) {y = -◌ (Rationals⋅Multiplication.◌*◌ q p)} {z = -◌ (Rationals⋅Multiplication.◌*◌ p q)} (ℚ-negation-dist-over-mult q p) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (-◌ (Rationals⋅Multiplication.◌*◌ q p)) {y = -◌ (Rationals⋅Multiplication.◌*◌ p q)} {z = -◌ (Rationals⋅Multiplication.◌*◌ p q)} (ap {0, 0} {X = ℚ} {Y = ℚ} -◌ {x = Rationals⋅Multiplication.◌*◌ q p} {x' = Rationals⋅Multiplication.◌*◌ p q} (ℚ*-comm q p)) (refl {x = -◌ (Rationals⋅Multiplication.◌*◌ p q)})))
+
+-- @generated ℚ-negation-dist-over-mult'
+abbrev pub ℚ-negation-dist-over-mult' : (p : ℚ) → (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ p (-◌ q)) (-◌ (Rationals⋅Multiplication.◌*◌ p q))
+ℚ-negation-dist-over-mult' p q = γ₅ p q
+
+-- @generated iii
+abbrev pub iii : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (q : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }))) (-◌ (toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })))
+iii x a p y b q = let r = Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b } in ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = -◌ (toℚ r)} {y = toℚ (Rationals⋅FractionsOperations.-◌ r)} (toℚ-neg r)
+
+-- @generated ii
+abbrev pub ii : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (q : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a } record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b })) (toℚ (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })))
+ii x a p y b q = equiv→equality (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a } record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b }) (Rationals⋅FractionsOperations.-◌ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })) (𝔽-minus-dist record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b })
+
+-- @generated i
+abbrev pub i : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (q : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a }) (toℚ record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b })) (toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a } record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b }))
+i x a p y b q = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a } record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b })} {y = ◌+◌ (toℚ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a }) (toℚ record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b })} (toℚ-+ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a } record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b })
+
+-- @generated γ₁
+abbrev pub γ₁ : (x : ℤ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (y : ℤ) → (b : ℕ) → (q : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌-◌ (-◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p }) record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = q }) (-◌ (◌+◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = q }))
+γ₁ x a p y b q = let r = -◌ (◌+◌ record { pr₁ = record { pr₁ = x ; pr₂ = a } ; pr₂ = p } record { pr₁ = record { pr₁ = y ; pr₂ = b } ; pr₂ = q }) in let r' = Rationals⋅FractionsOperations.◌+◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b } in let r'' = toℚ (Rationals⋅FractionsOperations.◌+◌ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a } record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b }) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (toℚ record { pr₁ = Integers⋅Negation.-◌ x ; pr₂ = a }) (toℚ record { pr₁ = Integers⋅Negation.-◌ y ; pr₂ = b })) {y = r''} {z = r} (i x a p y b q) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = toℚ (Rationals⋅FractionsOperations.-◌ r')} {z = r} (ii x a p y b q) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.-◌ r')) {y = -◌ (toℚ r')} {z = r} (iii x a p y b q) (refl {x = r})))
+
+-- @generated ℚ-minus-dist
+abbrev pub ℚ-minus-dist : (p : ℚ) → (q : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (◌+◌ (-◌ p) (-◌ q)) (-◌ (◌+◌ p q))
+ℚ-minus-dist r r' = γ₁ (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂ (r').pr₁.pr₁ (r').pr₁.pr₂ (r').pr₂
 

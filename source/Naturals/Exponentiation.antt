@@ -3,22 +3,29 @@
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.MLTT.Empty use 𝟘-elim
-from VibeTopology.MLTT.Id use transport, transport⁻¹
+from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 use VibeTopology.MLTT.NaturalNumbers as MLTT⋅NaturalNumbers
-from VibeTopology.Naturals.Multiplication use less-than-pos-mult, mult-commutativity, mult-left-id, multiplication-preserves-strict-order', ◌*◌
-from VibeTopology.Naturals.Order use Order-ℕ-ℕ, Strict-Order-ℕ-ℕ, ≤-<-trans
+from VibeTopology.MLTT.Negation use ¬◌, ◌≠◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+use VibeTopology.Naturals.Addition as Naturals⋅Addition
+from VibeTopology.Naturals.Multiplication use absorb-≤-variable, less-than-pos-mult, mult-associativity, mult-commutativity, mult-left-cancellable, mult-left-id, multiplication-preserves-order, multiplication-preserves-order-left, multiplication-preserves-strict-order', zero-left-base, ≤-multiplying, ◌*◌
+from VibeTopology.Naturals.Order use Order-ℕ-ℕ, Strict-Order-ℕ-ℕ, ≤-<-trans, ≤-trans
+from VibeTopology.Naturals.Properties use positive-not-zero
+from VibeTopology.Notation.Order use ◌>◌
+from VibeTopology.UF.Base use transport₂
 
 -- @generated ◌^◌
 abbrev pub ◌^◌ : (x : ℕ) → (x' : ℕ) → ℕ
 ◌^◌ a b = MLTT⋅NaturalNumbers.◌^◌ {0} {X = ℕ} (◌*◌ a) b (succ zero)
 
--- @generated I
-abbrev pub I : (n' : ℕ) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (succ n')) → (rec : (Strict-Order-ℕ-ℕ).◌<◌ zero (◌^◌ (succ n') m)) → (Strict-Order-ℕ-ℕ).◌<◌ zero (◌*◌ (◌^◌ (succ n') m) (succ n'))
-I n' m l rec = less-than-pos-mult zero (◌^◌ (succ n') m) n' rec
+-- @generated I₃
+abbrev pub I₃ : (n' : ℕ) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (succ n')) → (rec : (Strict-Order-ℕ-ℕ).◌<◌ zero (◌^◌ (succ n') m)) → (Strict-Order-ℕ-ℕ).◌<◌ zero (◌*◌ (◌^◌ (succ n') m) (succ n'))
+I₃ n' m l rec = less-than-pos-mult zero (◌^◌ (succ n') m) n' rec
 
 -- @generated II
 abbrev pub II : (n' : ℕ) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (succ n')) → (rec : (Strict-Order-ℕ-ℕ).◌<◌ zero (◌^◌ (succ n') m)) → (Strict-Order-ℕ-ℕ).◌<◌ zero (◌*◌ (succ n') (◌^◌ (succ n') m))
-II n' m l rec = transport {0, 0} {X = ℕ} ((Strict-Order-ℕ-ℕ).◌<◌ zero) {x = ◌*◌ (◌^◌ (succ n') m) (succ n')} {y = ◌*◌ (succ n') (◌^◌ (succ n') m)} (mult-commutativity (◌^◌ (succ n') m) (succ n')) (I n' m l rec)
+II n' m l rec = transport {0, 0} {X = ℕ} ((Strict-Order-ℕ-ℕ).◌<◌ zero) {x = ◌*◌ (◌^◌ (succ n') m) (succ n')} {y = ◌*◌ (succ n') (◌^◌ (succ n') m)} (mult-commutativity (◌^◌ (succ n') m) (succ n')) (I₃ n' m l rec)
 
 -- @generated exponential-positive-if-base-positive
 abbrev pub exponential-positive-if-base-positive : (n : ℕ) → (m : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ zero n) → (Strict-Order-ℕ-ℕ).◌<◌ zero (◌^◌ n m)
@@ -34,14 +41,181 @@ II₁ n k' l = exponential-positive-if-base-positive (succ (succ k')) n record {
 abbrev pub III : (n : ℕ) → (k' : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ (succ (succ zero)) (succ (succ k'))) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ (succ zero) (◌^◌ (succ (succ k')) n)) (◌*◌ (succ (succ k')) (◌^◌ (succ (succ k')) n))
 III n k' l = multiplication-preserves-strict-order' (succ zero) (succ (succ k')) (◌^◌ (succ (succ k')) n) record {  } (II₁ n k' l)
 
--- @generated I₁
-abbrev pub I₁ : (n : ℕ) → (k' : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ (succ (succ zero)) (succ (succ k'))) → (rec : (Order-ℕ-ℕ).◌≤◌ n (◌^◌ (succ (succ k')) n)) → (Order-ℕ-ℕ).◌≤◌ n (◌*◌ (succ zero) (◌^◌ (succ (succ k')) n))
-I₁ n k' l rec = transport⁻¹ {0, 0} {X = ℕ} ((Order-ℕ-ℕ).◌≤◌ n) {x = ◌*◌ (succ zero) (◌^◌ (succ (succ k')) n)} {y = ◌^◌ (succ (succ k')) n} (mult-left-id (◌^◌ (succ (succ k')) n)) rec
+-- @generated I₄
+abbrev pub I₄ : (n : ℕ) → (k' : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ (succ (succ zero)) (succ (succ k'))) → (rec : (Order-ℕ-ℕ).◌≤◌ n (◌^◌ (succ (succ k')) n)) → (Order-ℕ-ℕ).◌≤◌ n (◌*◌ (succ zero) (◌^◌ (succ (succ k')) n))
+I₄ n k' l rec = transport⁻¹ {0, 0} {X = ℕ} ((Order-ℕ-ℕ).◌≤◌ n) {x = ◌*◌ (succ zero) (◌^◌ (succ (succ k')) n)} {y = ◌^◌ (succ (succ k')) n} (mult-left-id (◌^◌ (succ (succ k')) n)) rec
 
 -- @generated exponent-smaller-than-exponential-for-base-at-least-two
 abbrev pub exponent-smaller-than-exponential-for-base-at-least-two : (n : ℕ) → (k : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ (succ (succ zero)) k) → (Order-ℕ-ℕ).◌≤◌ n (◌^◌ k n)
 exponent-smaller-than-exponential-for-base-at-least-two zero k x = record {  }
 exponent-smaller-than-exponential-for-base-at-least-two (succ n) zero l = 𝟘-elim {0, 0} {A = (Order-ℕ-ℕ).◌≤◌ (succ n) (◌^◌ zero (succ n))} l
 exponent-smaller-than-exponential-for-base-at-least-two (succ n) (succ zero) l = 𝟘-elim {0, 0} {A = (Order-ℕ-ℕ).◌≤◌ (succ n) (◌^◌ (succ zero) (succ n))} l
-exponent-smaller-than-exponential-for-base-at-least-two (succ n) (succ (succ k')) l = ≤-<-trans n (◌*◌ (succ zero) (◌^◌ (succ (succ k')) n)) (◌*◌ (succ (succ k')) (◌^◌ (succ (succ k')) n)) (I₁ n k' l (exponent-smaller-than-exponential-for-base-at-least-two n (succ (succ k')) l)) (III n k' l)
+exponent-smaller-than-exponential-for-base-at-least-two (succ n) (succ (succ k')) l = ≤-<-trans n (◌*◌ (succ zero) (◌^◌ (succ (succ k')) n)) (◌*◌ (succ (succ k')) (◌^◌ (succ (succ k')) n)) (I₄ n k' l (exponent-smaller-than-exponential-for-base-at-least-two n (succ (succ k')) l)) (III n k' l)
+
+-- @generated 2^
+abbrev pub 2^ : (x : ℕ) → ℕ
+2^ = ◌^◌ (succ (succ zero))
+
+-- @generated VII
+abbrev pub VII : (n : ℕ) → (m : ℕ) → (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ (◌*◌ n (◌^◌ n k)) m) (◌^◌ m k)) (◌*◌ (◌*◌ n (◌^◌ n k)) (◌*◌ m (◌^◌ m k)))
+VII n m k = mult-associativity (◌*◌ n (◌^◌ n k)) m (◌^◌ m k)
+
+-- @generated VI
+abbrev pub VI : (n : ℕ) → (m : ℕ) → (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ n (◌*◌ (◌^◌ n k) m)) (◌^◌ m k)) (◌*◌ (◌*◌ (◌*◌ n (◌^◌ n k)) m) (◌^◌ m k))
+VI n m k = ap {0, 0} {X = ℕ} {Y = ℕ} (λ z. ◌*◌ z (◌^◌ m k)) {x = ◌*◌ n (◌*◌ (◌^◌ n k) m)} {x' = ◌*◌ (◌*◌ n (◌^◌ n k)) m} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ n (◌^◌ n k)) m} {y = ◌*◌ n (◌*◌ (◌^◌ n k) m)} (mult-associativity n (◌^◌ n k) m))
+
+-- @generated V'
+abbrev pub V' : (n : ℕ) → (m : ℕ) → (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ n (◌*◌ m (◌^◌ n k))) (◌^◌ m k)) (◌*◌ (◌*◌ n (◌*◌ (◌^◌ n k) m)) (◌^◌ m k))
+V' n m k = ap {0, 0} {X = ℕ} {Y = ℕ} (λ z. ◌*◌ (◌*◌ n z) (◌^◌ m k)) {x = ◌*◌ m (◌^◌ n k)} {x' = ◌*◌ (◌^◌ n k) m} (mult-commutativity m (◌^◌ n k))
+
+-- @generated IV
+abbrev pub IV : (n : ℕ) → (m : ℕ) → (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ n (◌*◌ (◌*◌ m (◌^◌ n k)) (◌^◌ m k))) (◌*◌ (◌*◌ n (◌*◌ m (◌^◌ n k))) (◌^◌ m k))
+IV n m k = ◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ n (◌*◌ m (◌^◌ n k))) (◌^◌ m k)} {y = ◌*◌ n (◌*◌ (◌*◌ m (◌^◌ n k)) (◌^◌ m k))} (mult-associativity n (◌*◌ m (◌^◌ n k)) (◌^◌ m k))
+
+-- @generated III₁
+abbrev pub III₁ : (n : ℕ) → (m : ℕ) → (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ n (◌*◌ m (◌*◌ (◌^◌ n k) (◌^◌ m k)))) (◌*◌ n (◌*◌ (◌*◌ m (◌^◌ n k)) (◌^◌ m k)))
+III₁ n m k = ap {0, 0} {X = ℕ} {Y = ℕ} (◌*◌ n) {x = ◌*◌ m (◌*◌ (◌^◌ n k) (◌^◌ m k))} {x' = ◌*◌ (◌*◌ m (◌^◌ n k)) (◌^◌ m k)} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ m (◌^◌ n k)) (◌^◌ m k)} {y = ◌*◌ m (◌*◌ (◌^◌ n k) (◌^◌ m k))} (mult-associativity m (◌^◌ n k) (◌^◌ m k)))
+
+-- @generated II₂
+abbrev pub II₂ : (n : ℕ) → (m : ℕ) → (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ n m) (◌*◌ (◌^◌ n k) (◌^◌ m k))) (◌*◌ n (◌*◌ m (◌*◌ (◌^◌ n k) (◌^◌ m k))))
+II₂ n m k = mult-associativity n m (◌*◌ (◌^◌ n k) (◌^◌ m k))
+
+-- @generated I₅
+abbrev pub I₅ : (n : ℕ) → (m : ℕ) → (k : ℕ) → (rec : ◌＝◌ {0} {X = ℕ} (◌^◌ (◌*◌ n m) k) (◌*◌ (◌^◌ n k) (◌^◌ m k))) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ n m) (◌^◌ (◌*◌ n m) k)) (◌*◌ (◌*◌ n m) (◌*◌ (◌^◌ n k) (◌^◌ m k)))
+I₅ n m k rec = ap {0, 0} {X = ℕ} {Y = ℕ} (◌*◌ (◌*◌ n m)) {x = ◌^◌ (◌*◌ n m) k} {x' = ◌*◌ (◌^◌ n k) (◌^◌ m k)} rec
+
+-- @generated ^-over-*
+abbrev pub ^-over-* : (n : ℕ) → (m : ℕ) → (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌^◌ (◌*◌ n m) k) (◌*◌ (◌^◌ n k) (◌^◌ m k))
+^-over-* n m zero = refl {x = ◌^◌ (◌*◌ n m) zero}
+^-over-* n m (succ k) = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ n m) (◌^◌ (◌*◌ n m) k)) {y = ◌*◌ (◌*◌ n m) (◌*◌ (◌^◌ n k) (◌^◌ m k))} {z = ◌*◌ (◌^◌ n (succ k)) (◌^◌ m (succ k))} (I₅ n m k (^-over-* n m k)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ n m) (◌*◌ (◌^◌ n k) (◌^◌ m k))) {y = ◌*◌ n (◌*◌ m (◌*◌ (◌^◌ n k) (◌^◌ m k)))} {z = ◌*◌ (◌^◌ n (succ k)) (◌^◌ m (succ k))} (II₂ n m k) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ n (◌*◌ m (◌*◌ (◌^◌ n k) (◌^◌ m k)))) {y = ◌*◌ n (◌*◌ (◌*◌ m (◌^◌ n k)) (◌^◌ m k))} {z = ◌*◌ (◌^◌ n (succ k)) (◌^◌ m (succ k))} (III₁ n m k) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ n (◌*◌ (◌*◌ m (◌^◌ n k)) (◌^◌ m k))) {y = ◌*◌ (◌*◌ n (◌*◌ m (◌^◌ n k))) (◌^◌ m k)} {z = ◌*◌ (◌^◌ n (succ k)) (◌^◌ m (succ k))} (IV n m k) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ n (◌*◌ m (◌^◌ n k))) (◌^◌ m k)) {y = ◌*◌ (◌*◌ n (◌*◌ (◌^◌ n k) m)) (◌^◌ m k)} {z = ◌*◌ (◌^◌ n (succ k)) (◌^◌ m (succ k))} (V' n m k) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ n (◌*◌ (◌^◌ n k) m)) (◌^◌ m k)) {y = ◌*◌ (◌*◌ (◌*◌ n (◌^◌ n k)) m) (◌^◌ m k)} {z = ◌*◌ (◌^◌ n (succ k)) (◌^◌ m (succ k))} (VI n m k) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ (◌*◌ n (◌^◌ n k)) m) (◌^◌ m k)) {y = ◌*◌ (◌*◌ n (◌^◌ n k)) (◌*◌ m (◌^◌ m k))} {z = ◌*◌ (◌^◌ n (succ k)) (◌^◌ m (succ k))} (VII n m k) (refl {x = ◌*◌ (◌*◌ n (◌^◌ n k)) (◌*◌ m (◌^◌ m k))})))))))
+
+-- @generated γ₂₂
+abbrev pub γ₂₂ : (n : ℕ) → (m : ℕ) → (n' : ℕ) → (x : ◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} (succ n) zero) (◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} (succ m) zero) (◌＝◌ {0} {X = ℕ} (succ n') zero))) → (l : (Order-ℕ-ℕ).◌≤◌ (succ m) (succ n')) → (rec : (Order-ℕ-ℕ).◌≤◌ (◌^◌ (succ n) m) (◌^◌ (succ n) n')) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ (succ n) (◌^◌ (succ n) m)) (◌*◌ (succ n) (◌^◌ (succ n) n'))
+γ₂₂ n m n' x l rec = multiplication-preserves-order-left (succ n) (◌^◌ (succ n) m) (◌^◌ (succ n) n') rec
+
+-- @generated γ₂
+abbrev pub γ₂ : (n : ℕ) → (n' : ℕ) → (k>0 : ◌>◌ {0, 0, 0} {X = ℕ} {Y = ℕ} Strict-Order-ℕ-ℕ (succ n) zero) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ (succ zero) (◌^◌ (succ n) n')) (◌*◌ (succ n) (◌^◌ (succ n) n'))
+γ₂ n n' k>0 = multiplication-preserves-order (succ zero) (succ n) (◌^◌ (succ n) n') record {  }
+
+-- @generated exponentiation-succ-≤
+abbrev pub exponentiation-succ-≤ : (k : ℕ) → (n : ℕ) → (x : ◌>◌ {0, 0, 0} {X = ℕ} {Y = ℕ} Strict-Order-ℕ-ℕ k zero) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ k n) (◌^◌ k (succ n))
+exponentiation-succ-≤ (succ n) n' k>0 = transport {0, 0} {X = ℕ} (λ section. (Order-ℕ-ℕ).◌≤◌ section (◌*◌ (succ n) (◌^◌ (succ n) n'))) {x = ◌*◌ (succ zero) (◌^◌ (succ n) n')} {y = ◌^◌ (succ n) n'} (mult-left-id (◌^◌ (succ n) n')) (γ₂ n n' k>0)
+exponentiation-succ-≤ zero n x = elim x [ ]
+
+-- @generated exponentiation-of-zero
+abbrev pub exponentiation-of-zero : (k : ℕ) → (x : ◌>◌ {0, 0, 0} {X = ℕ} {Y = ℕ} Strict-Order-ℕ-ℕ k zero) → ◌＝◌ {0} {X = ℕ} (◌^◌ zero k) zero
+exponentiation-of-zero (succ k) k>0 = zero-left-base (◌^◌ zero k)
+exponentiation-of-zero zero x = elim x [ ]
+
+-- @generated γ₂₁
+abbrev pub γ₂₁ : (m : ℕ) → (n : ℕ) → (m≠0 : ◌≠◌ {0} {X = ℕ} (succ m) zero) → (l : (Order-ℕ-ℕ).◌≤◌ (succ m) (succ n)) → ◌＝◌ {0} {X = ℕ} zero (◌^◌ zero (succ n))
+γ₂₁ m n m≠0 l = ◌⁻¹ {0} {X = ℕ} {x = ◌^◌ zero (succ n)} {y = zero} (exponentiation-of-zero (succ n) record {  })
+
+-- @generated γ₁
+abbrev pub γ₁ : (m : ℕ) → (n : ℕ) → (m≠0 : ◌≠◌ {0} {X = ℕ} (succ m) zero) → (l : (Order-ℕ-ℕ).◌≤◌ (succ m) (succ n)) → ◌＝◌ {0} {X = ℕ} zero (◌^◌ zero (succ m))
+γ₁ m n m≠0 l = ◌⁻¹ {0} {X = ℕ} {x = ◌^◌ zero (succ m)} {y = zero} (exponentiation-of-zero (succ m) record {  })
+
+-- @generated exponentiation-preserves-order-left
+abbrev pub exponentiation-preserves-order-left : (k : ℕ) → (m : ℕ) → (n : ℕ) → (x : ◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} k zero) (◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} m zero) (◌＝◌ {0} {X = ℕ} n zero))) → (x' : (Order-ℕ-ℕ).◌≤◌ m n) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ k m) (◌^◌ k n)
+exponentiation-preserves-order-left zero m n (inl k≠0) l = 𝟘-elim {0, 0} {A = (Order-ℕ-ℕ).◌≤◌ (◌^◌ zero m) (◌^◌ zero n)} (k≠0 (refl {x = zero}))
+exponentiation-preserves-order-left zero zero n (inr (inl m≠0)) l = 𝟘-elim {0, 0} {A = (Order-ℕ-ℕ).◌≤◌ (◌^◌ zero zero) (◌^◌ zero n)} (m≠0 (refl {x = zero}))
+exponentiation-preserves-order-left zero zero zero (inr (inr n＝0)) l = record {  }
+exponentiation-preserves-order-left (succ n) zero zero x l = record {  }
+exponentiation-preserves-order-left zero (succ m) (succ n) (inr (inl m≠0)) l = transport₂ {0, 0, 0} {X = ℕ} {Y = ℕ} (Order-ℕ-ℕ).◌≤◌ {x = zero} {x' = ◌^◌ zero (succ m)} {y = zero} {y' = ◌^◌ zero (succ n)} (γ₁ m n m≠0 l) (γ₂₁ m n m≠0 l) record {  }
+exponentiation-preserves-order-left (succ n) zero (succ n') x k≠0 = ≤-trans (succ zero) (◌^◌ (succ n) n') (◌^◌ (succ n) (succ n')) (exponentiation-preserves-order-left (succ n) zero n' (inl (λ x'. (elim x' [ ]))) k≠0) (exponentiation-succ-≤ (succ n) n' k≠0)
+exponentiation-preserves-order-left (succ n) (succ m) (succ n') x l = γ₂₂ n m n' x l (exponentiation-preserves-order-left (succ n) m n' (inl (λ x'. (elim x' [ ]))) l)
+exponentiation-preserves-order-left zero zero (succ n) (inr (inr x)) x' = elim x [ ]
+exponentiation-preserves-order-left zero (succ m) zero (inr y) x = elim x [ ]
+exponentiation-preserves-order-left zero (succ m) (succ n) (inr (inr x)) y = elim x [ ]
+exponentiation-preserves-order-left (succ k) (succ m) zero x x' = elim x' [ ]
+
+-- @generated γ
+abbrev pub γ : (a : ℕ) → (b : ℕ) → (x : ℕ) → (y : ℕ) → (n : ℕ) → (trich : ◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} n zero) (◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} x zero) (◌＝◌ {0} {X = ℕ} y zero))) → (x≤y : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ n x) (◌^◌ n y)
+γ a b x y n trich x≤y = exponentiation-preserves-order-left n x y trich x≤y
+
+-- @generated exponent-addition
+abbrev pub exponent-addition : (a : ℕ) → (b : ℕ) → (x : ℕ) → (y : ℕ) → (n : ℕ) → (x' : ◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} n zero) (◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} x zero) (◌＝◌ {0} {X = ℕ} y zero))) → (x'' : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ (◌*◌ a (◌^◌ n x)) (◌*◌ b (◌^◌ n y))) (◌*◌ (Naturals⋅Addition.◌+◌ a b) (◌^◌ n y))
+exponent-addition a b x y n trich x≤y = absorb-≤-variable a b (◌^◌ n x) (◌^◌ n y) (γ a b x y n trich x≤y)
+
+-- @generated exponentiation-of-one
+abbrev pub exponentiation-of-one : (k : ℕ) → ◌＝◌ {0} {X = ℕ} (◌^◌ (succ zero) k) (succ zero)
+exponentiation-of-one zero = refl {x = ◌^◌ (succ zero) zero}
+exponentiation-of-one (succ k) = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (succ zero) (◌^◌ (succ zero) k)) {y = ◌*◌ (succ zero) (succ zero)} {z = succ zero} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌*◌ (succ zero)) {x = ◌^◌ (succ zero) k} {x' = succ zero} (exponentiation-of-one k)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (succ zero) (succ zero)) {y = ◌*◌ (succ zero) (succ zero)} {z = succ zero} (refl {x = ◌*◌ (succ zero) (succ zero)}) (refl {x = succ zero}))
+
+-- @generated exponentiation-preserves-order-right
+abbrev pub exponentiation-preserves-order-right : (m : ℕ) → (n : ℕ) → (k : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ m n) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ m k) (◌^◌ n k)
+exponentiation-preserves-order-right m n zero l = record {  }
+exponentiation-preserves-order-right m n (succ k) l = ≤-multiplying m n (◌^◌ m k) (◌^◌ n k) l (exponentiation-preserves-order-right m n k l)
+
+-- @generated I₂
+abbrev pub I₂ : (n : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (2^ (succ n)) zero) → ◌＝◌ {0} {X = ℕ} (2^ n) zero
+I₂ n e = mult-left-cancellable (2^ n) zero (succ zero) e
+
+-- @generated exponents-not-zero
+abbrev pub exponents-not-zero : (n : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = ℕ} (2^ n) zero)
+exponents-not-zero zero = λ e. positive-not-zero zero e
+exponents-not-zero (succ n) = λ e. exponents-not-zero n (I₂ n e)
+
+-- @generated iv
+abbrev pub iv : (n : ℕ) → (a : ℕ) → (b : ℕ) → (rec : ◌＝◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌^◌ n b)) (◌^◌ n (Naturals⋅Addition.◌+◌ a b))) → ◌＝◌ {0} {X = ℕ} (◌*◌ n (◌*◌ (◌^◌ n a) (◌^◌ n b))) (◌*◌ n (◌^◌ n (Naturals⋅Addition.◌+◌ a b)))
+iv n a b rec = ap {0, 0} {X = ℕ} {Y = ℕ} (◌*◌ n) {x = ◌*◌ (◌^◌ n a) (◌^◌ n b)} {x' = ◌^◌ n (Naturals⋅Addition.◌+◌ a b)} rec
+
+-- @generated iii
+abbrev pub iii : (n : ℕ) → (a : ℕ) → (b : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ n (◌^◌ n a)) (◌^◌ n b)) (◌*◌ n (◌*◌ (◌^◌ n a) (◌^◌ n b)))
+iii n a b = mult-associativity n (◌^◌ n a) (◌^◌ n b)
+
+-- @generated ii
+abbrev pub ii : (n : ℕ) → (a : ℕ) → (b : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ (◌^◌ n a) n) (◌^◌ n b)) (◌*◌ (◌*◌ n (◌^◌ n a)) (◌^◌ n b))
+ii n a b = ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌*◌ section (◌^◌ n b)) {x = ◌*◌ (◌^◌ n a) n} {x' = ◌*◌ n (◌^◌ n a)} (mult-commutativity (◌^◌ n a) n)
+
+-- @generated i
+abbrev pub i : (n : ℕ) → (a : ℕ) → (b : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌*◌ n (◌^◌ n b))) (◌*◌ (◌*◌ (◌^◌ n a) n) (◌^◌ n b))
+i n a b = ◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ (◌^◌ n a) n) (◌^◌ n b)} {y = ◌*◌ (◌^◌ n a) (◌*◌ n (◌^◌ n b))} (mult-associativity (◌^◌ n a) n (◌^◌ n b))
+
+-- @generated I
+abbrev pub I : (n : ℕ) → (a : ℕ) → (b : ℕ) → (rec : ◌＝◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌^◌ n b)) (◌^◌ n (Naturals⋅Addition.◌+◌ a b))) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌^◌ n (succ b))) (◌^◌ n (Naturals⋅Addition.◌+◌ a (succ b)))
+I n a b rec = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌*◌ n (◌^◌ n b))) {y = ◌*◌ (◌*◌ (◌^◌ n a) n) (◌^◌ n b)} {z = ◌^◌ n (Naturals⋅Addition.◌+◌ a (succ b))} (i n a b) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ (◌^◌ n a) n) (◌^◌ n b)) {y = ◌*◌ (◌*◌ n (◌^◌ n a)) (◌^◌ n b)} {z = ◌^◌ n (Naturals⋅Addition.◌+◌ a (succ b))} (ii n a b) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ n (◌^◌ n a)) (◌^◌ n b)) {y = ◌*◌ n (◌*◌ (◌^◌ n a) (◌^◌ n b))} {z = ◌^◌ n (Naturals⋅Addition.◌+◌ a (succ b))} (iii n a b) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ n (◌*◌ (◌^◌ n a) (◌^◌ n b))) {y = ◌*◌ n (◌^◌ n (Naturals⋅Addition.◌+◌ a b))} {z = ◌^◌ n (Naturals⋅Addition.◌+◌ a (succ b))} (iv n a b rec) (refl {x = ◌^◌ n (Naturals⋅Addition.◌+◌ a (succ b))}))))
+
+-- @generated prod-of-powers
+abbrev pub prod-of-powers : (n : ℕ) → (a : ℕ) → (b : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌^◌ n b)) (◌^◌ n (Naturals⋅Addition.◌+◌ a b))
+prod-of-powers n a zero = refl {x = ◌*◌ (◌^◌ n a) (◌^◌ n zero)}
+prod-of-powers n a (succ b) = I n a b (prod-of-powers n a b)
+
+-- @generated I₁
+abbrev pub I₁ : (n : ℕ) → (a : ℕ) → (b : ℕ) → (rec : ◌＝◌ {0} {X = ℕ} (◌^◌ (◌^◌ n a) b) (◌^◌ n (◌*◌ a b))) → ◌＝◌ {0} {X = ℕ} (◌^◌ (◌^◌ n a) (succ b)) (◌^◌ n (◌*◌ a (succ b)))
+I₁ n a b rec = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌^◌ (◌^◌ n a) (succ b)) {y = ◌^◌ (◌^◌ n a) (succ b)} {z = ◌^◌ n (◌*◌ a (succ b))} (refl {x = ◌^◌ (◌^◌ n a) (succ b)}) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌^◌ (◌^◌ n a) b)) {y = ◌*◌ (◌^◌ n a) (◌^◌ n (◌*◌ a b))} {z = ◌^◌ n (◌*◌ a (succ b))} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌*◌ (◌^◌ n a)) {x = ◌^◌ (◌^◌ n a) b} {x' = ◌^◌ n (◌*◌ a b)} rec) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌^◌ n a) (◌^◌ n (◌*◌ a b))) {y = ◌^◌ n (Naturals⋅Addition.◌+◌ a (◌*◌ a b))} {z = ◌^◌ n (◌*◌ a (succ b))} (prod-of-powers n a (◌*◌ a b)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌^◌ n (Naturals⋅Addition.◌+◌ a (◌*◌ a b))) {y = ◌^◌ n (Naturals⋅Addition.◌+◌ a (◌*◌ a b))} {z = ◌^◌ n (◌*◌ a (succ b))} (refl {x = ◌^◌ n (Naturals⋅Addition.◌+◌ a (◌*◌ a b))}) (refl {x = ◌^◌ n (◌*◌ a (succ b))}))))
+
+-- @generated power-of-power
+abbrev pub power-of-power : (n : ℕ) → (a : ℕ) → (b : ℕ) → ◌＝◌ {0} {X = ℕ} (◌^◌ (◌^◌ n a) b) (◌^◌ n (◌*◌ a b))
+power-of-power n a zero = refl {x = ◌^◌ (◌^◌ n a) zero}
+power-of-power n a (succ b) = I₁ n a b (power-of-power n a b)
+
+-- @generated zero-base
+abbrev pub zero-base : (a : ℕ) → ◌＝◌ {0} {X = ℕ} (◌^◌ a zero) (succ zero)
+zero-base a = refl {x = ◌^◌ a zero}
+
+-- @generated γ₂₄
+abbrev pub γ₂₄ : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (x≠0 : ◌≠◌ {0} {X = ℕ} x zero) → (l₁ : (Order-ℕ-ℕ).◌≤◌ m n) → (l₂ : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ m y) (◌^◌ n y)
+γ₂₄ m n x y x≠0 l₁ l₂ = exponentiation-preserves-order-right m n y l₁
+
+-- @generated γ₁₂
+abbrev pub γ₁₂ : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (x≠0 : ◌≠◌ {0} {X = ℕ} x zero) → (l₁ : (Order-ℕ-ℕ).◌≤◌ m n) → (l₂ : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ m x) (◌^◌ m y)
+γ₁₂ m n x y x≠0 l₁ l₂ = exponentiation-preserves-order-left m x y (inr (inl x≠0)) l₂
+
+-- @generated γ₂₃
+abbrev pub γ₂₃ : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (m≠0 : ◌≠◌ {0} {X = ℕ} m zero) → (l₁ : (Order-ℕ-ℕ).◌≤◌ m n) → (l₂ : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ m y) (◌^◌ n y)
+γ₂₃ m n x y m≠0 l₁ l₂ = exponentiation-preserves-order-right m n y l₁
+
+-- @generated γ₁₁
+abbrev pub γ₁₁ : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (m≠0 : ◌≠◌ {0} {X = ℕ} m zero) → (l₁ : (Order-ℕ-ℕ).◌≤◌ m n) → (l₂ : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ m x) (◌^◌ m y)
+γ₁₁ m n x y m≠0 l₁ l₂ = exponentiation-preserves-order-left m x y (inl m≠0) l₂
+
+-- @generated ≤-exponentiating
+abbrev pub ≤-exponentiating : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (x' : ◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} m zero) (◌+◌ {0, 0} (◌≠◌ {0} {X = ℕ} x zero) (◌＝◌ {0} {X = ℕ} y zero))) → (x'' : (Order-ℕ-ℕ).◌≤◌ m n) → (x''' : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌^◌ m x) (◌^◌ n y)
+≤-exponentiating m n x y (inl m≠0) l₁ l₂ = ≤-trans (◌^◌ m x) (◌^◌ m y) (◌^◌ n y) (γ₁₁ m n x y m≠0 l₁ l₂) (γ₂₃ m n x y m≠0 l₁ l₂)
+≤-exponentiating m n x y (inr (inl x≠0)) l₁ l₂ = ≤-trans (◌^◌ m x) (◌^◌ m y) (◌^◌ n y) (γ₁₂ m n x y x≠0 l₁ l₂) (γ₂₄ m n x y x≠0 l₁ l₂)
+≤-exponentiating m n zero zero (inr (inr y＝0)) l₁ l₂ = record {  }
+≤-exponentiating m n (succ n') zero (inr (inr x)) x' x'' = elim x'' [ ]
+≤-exponentiating m n zero (succ n') (inr (inr x)) x' x'' = elim x [ ]
+≤-exponentiating m n (succ n') (succ n'') (inr (inr x)) x' x'' = elim x [ ]
 

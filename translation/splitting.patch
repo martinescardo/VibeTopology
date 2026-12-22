@@ -1,0 +1,22 @@
+diff -ru a/source/UF/Size.lagda b/source/UF/Size.lagda
+--- a/source/UF/Size.lagda
++++ b/source/UF/Size.lagda
+@@ -910,8 +910,7 @@
+ 
+ Shulman's-Splitting-Construction : 𝓤ω
+ Shulman's-Splitting-Construction =
+- Fun-Ext
+- → {𝓤 𝓥 : Universe} {X : 𝓤 ̇ } {Y : 𝓥 ̇ }
++ {𝓤 𝓥 : Universe} {X : 𝓤 ̇ } {Y : 𝓥 ̇ }
+  → (ρ : retract Y of X)
+  → let f = section ρ ∘ retraction ρ in
+    let A = Σ a ꞉ (ℕ → X) , Π n ꞉ ℕ , f (a (succ n)) ＝ a n in
+@@ -938,7 +937,7 @@
+   A : 𝓦 ̇
+   A = Σ a ꞉ (ℕ → X') , Π n ꞉ ℕ , f (a (succ n)) ＝ a n
+   shulman-splitting : Σ ρ' ꞉ retract A of X' , section ρ' ∘ retraction ρ' ∼ f
+-  shulman-splitting = ssc fe ρ
++  shulman-splitting = ssc ρ
+ 
+   ρ' = pr₁ shulman-splitting
+   r' : X' → A

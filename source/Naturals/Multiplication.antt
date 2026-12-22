@@ -7,13 +7,14 @@ from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.Naturals.Addition use addition-associativity, addition-commutativity, succ-left, ◌+◌
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.NaturalNumbers use ℕ-induction
-from VibeTopology.MLTT.Negation use ¬◌
+from VibeTopology.MLTT.Negation use ¬◌, ◌≠◌
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.Naturals.Addition use addition-associativity, addition-commutativity, addition-left-cancellable, succ-left, ◌+◌
-from VibeTopology.Naturals.Order use <-+, <-adding, Strict-Order-ℕ-ℕ
+from VibeTopology.Naturals.Order use <-+, <-adding, Order-ℕ-ℕ, Strict-Order-ℕ-ℕ, ≤-+, ≤-adding, ≤-n-monotone-right, ≤-trans
 from VibeTopology.Naturals.Properties use positive-not-zero, pred, succ-pred'
+from VibeTopology.UF.Base use transport₂
 
 -- @generated ◌*◌
 abbrev pub ◌*◌ : (x : ℕ) → (y : ℕ) → ℕ
@@ -141,38 +142,121 @@ pos-mult-is-succ x = ℕ-induction {0} {A = λ x'. Sigma {0, 0} ℕ (λ z. ◌�
 abbrev pub I₃ : (x : ℕ) → (y : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ (succ y))) zero) → ◌＝◌ {0} {X = ℕ} (succ (◌+◌ x (◌*◌ (succ x) (succ y)))) zero
 I₃ x y e = ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (◌+◌ x (◌*◌ (succ x) (succ y)))) {y = ◌+◌ (succ x) (◌*◌ (succ x) (succ y))} {z = zero} (◌⁻¹ {0} {X = ℕ} {x = ◌+◌ (succ x) (◌*◌ (succ x) (succ y))} {y = succ (◌+◌ x (◌*◌ (succ x) (succ y)))} (succ-left x (◌*◌ (succ x) (succ y)))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (succ x) (◌*◌ (succ x) (succ y))) {y = zero} {z = zero} e (refl {x = zero}))
 
--- @generated γ₄
-abbrev pub γ₄ : (x : ℕ) → (y : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ (succ y))) zero) → 𝟘 {0}
-γ₄ x y e = positive-not-zero (◌+◌ x (◌*◌ (succ x) (succ y))) (I₃ x y e)
+-- @generated γ₅
+abbrev pub γ₅ : (x : ℕ) → (y : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ (succ y))) zero) → 𝟘 {0}
+γ₅ x y e = positive-not-zero (◌+◌ x (◌*◌ (succ x) (succ y))) (I₃ x y e)
 
 -- @generated ℕ-positive-multiplication-not-zero
 abbrev pub ℕ-positive-multiplication-not-zero : (x : ℕ) → (y : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ y)) zero)
 ℕ-positive-multiplication-not-zero x zero = λ e. positive-not-zero x e
-ℕ-positive-multiplication-not-zero x (succ y) = λ e. γ₄ x y e
+ℕ-positive-multiplication-not-zero x (succ y) = λ e. γ₅ x y e
 
--- @generated γ₅
-abbrev pub γ₅ : (x : ℕ) → (y : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ y)) zero)
-γ₅ x y = ℕ-positive-multiplication-not-zero x y
+-- @generated γ₆
+abbrev pub γ₆ : (x : ℕ) → (y : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ y)) zero)
+γ₆ x y = ℕ-positive-multiplication-not-zero x y
 
 -- @generated succ-pred-multiplication
 abbrev pub succ-pred-multiplication : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (succ x) (succ y)) (succ (pred (◌*◌ (succ x) (succ y))))
-succ-pred-multiplication x y = ◌⁻¹ {0} {X = ℕ} {x = succ (pred (◌*◌ (succ x) (succ y)))} {y = ◌*◌ (succ x) (succ y)} (succ-pred' (◌*◌ (succ x) (succ y)) (γ₅ x y))
+succ-pred-multiplication x y = ◌⁻¹ {0} {X = ℕ} {x = succ (pred (◌*◌ (succ x) (succ y)))} {y = ◌*◌ (succ x) (succ y)} (succ-pred' (◌*◌ (succ x) (succ y)) (γ₆ x y))
 
 -- @generated less-than-pos-mult
 abbrev pub less-than-pos-mult : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (Strict-Order-ℕ-ℕ).◌<◌ x (◌*◌ y (succ z))
 less-than-pos-mult x y z l = <-+ x y (◌*◌ y z) l
 
--- @generated γ₆
-abbrev pub γ₆ : (m : ℕ) → (n : ℕ) → (k : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (rec : (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ k)) (◌*◌ n (succ k))) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ (succ k))) (◌*◌ n (succ (succ k)))
-γ₆ m n k l rec = <-adding m n (◌*◌ m (succ k)) (◌*◌ n (succ k)) l rec
+-- @generated γ₈
+abbrev pub γ₈ : (m : ℕ) → (n : ℕ) → (k : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (rec : (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ k)) (◌*◌ n (succ k))) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ (succ k))) (◌*◌ n (succ (succ k)))
+γ₈ m n k l rec = <-adding m n (◌*◌ m (succ k)) (◌*◌ n (succ k)) l rec
 
 -- @generated multiplication-preserves-strict-order
 abbrev pub multiplication-preserves-strict-order : (m : ℕ) → (n : ℕ) → (k : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m (succ k)) (◌*◌ n (succ k))
 multiplication-preserves-strict-order m n zero l = l
-multiplication-preserves-strict-order m n (succ k) l = γ₆ m n k l (multiplication-preserves-strict-order m n k l)
+multiplication-preserves-strict-order m n (succ k) l = γ₈ m n k l (multiplication-preserves-strict-order m n k l)
 
 -- @generated multiplication-preserves-strict-order'
 abbrev pub multiplication-preserves-strict-order' : (m : ℕ) → (n : ℕ) → (k : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ zero k) → (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m k) (◌*◌ n k)
 multiplication-preserves-strict-order' m n zero l p = 𝟘-elim {0, 0} {A = (Strict-Order-ℕ-ℕ).◌<◌ (◌*◌ m zero) (◌*◌ n zero)} p
 multiplication-preserves-strict-order' m n (succ k) l p = multiplication-preserves-strict-order m n k l
+
+-- @generated distributivity-mult-over-addition'
+abbrev pub distributivity-mult-over-addition' : (x : ℕ) → (y : ℕ) → (z : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ (◌+◌ x y) z) (◌+◌ (◌*◌ x z) (◌*◌ y z))
+distributivity-mult-over-addition' x y z = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌+◌ x y) z) {y = ◌*◌ z (◌+◌ x y)} {z = ◌+◌ (◌*◌ x z) (◌*◌ y z)} (mult-commutativity (◌+◌ x y) z) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ z (◌+◌ x y)) {y = ◌+◌ (◌*◌ z x) (◌*◌ z y)} {z = ◌+◌ (◌*◌ x z) (◌*◌ y z)} (distributivity-mult-over-addition z x y) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ z x) (◌*◌ z y)) {y = ◌+◌ (◌*◌ z x) (◌*◌ y z)} {z = ◌+◌ (◌*◌ x z) (◌*◌ y z)} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌+◌ (◌*◌ z x)) {x = ◌*◌ z y} {x' = ◌*◌ y z} (mult-commutativity z y)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ z x) (◌*◌ y z)) {y = ◌+◌ (◌*◌ x z) (◌*◌ y z)} {z = ◌+◌ (◌*◌ x z) (◌*◌ y z)} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section (◌*◌ y z)) {x = ◌*◌ z x} {x' = ◌*◌ x z} (mult-commutativity z x)) (refl {x = ◌+◌ (◌*◌ x z) (◌*◌ y z)}))))
+
+-- @generated I₄
+abbrev pub I₄ : (x : ℕ) → (y : ℕ) → (z : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ (◌*◌ x (succ (succ y))) z) → (Order-ℕ-ℕ).◌≤◌ x (◌+◌ x (◌*◌ x (succ y)))
+I₄ x y z l = ≤-+ x (◌*◌ x (succ y))
+
+-- @generated γ₉
+abbrev pub γ₉ : (x : ℕ) → (y : ℕ) → (z : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ (◌*◌ x (succ (succ y))) z) → (Order-ℕ-ℕ).◌≤◌ x z
+γ₉ x y z l = ≤-trans x (◌*◌ x (succ (succ y))) z (I₄ x y z l) l
+
+-- @generated product-order-cancellable
+abbrev pub product-order-cancellable : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ (◌*◌ x (succ y)) z) → (Order-ℕ-ℕ).◌≤◌ x z
+product-order-cancellable x zero z = λ x'. x'
+product-order-cancellable x (succ y) z = λ l. γ₉ x y z l
+
+-- @generated γ₇
+abbrev pub γ₇ : (m : ℕ) → (n : ℕ) → (k : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ m n) → (rec : (Order-ℕ-ℕ).◌≤◌ (◌*◌ m k) (◌*◌ n k)) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ m (succ k)) (◌*◌ n (succ k))
+γ₇ m n k l rec = ≤-adding m n (◌*◌ m k) (◌*◌ n k) l rec
+
+-- @generated multiplication-preserves-order
+abbrev pub multiplication-preserves-order : (m : ℕ) → (n : ℕ) → (k : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ m n) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ m k) (◌*◌ n k)
+multiplication-preserves-order m n zero l = record {  }
+multiplication-preserves-order m n (succ k) l = γ₇ m n k l (multiplication-preserves-order m n k l)
+
+-- @generated γ₃₁
+abbrev pub γ₃₁ : (k : ℕ) → (m : ℕ) → (n : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ m n) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ m k) (◌*◌ n k)
+γ₃₁ k m n l = multiplication-preserves-order m n k l
+
+-- @generated multiplication-preserves-order-left
+abbrev pub multiplication-preserves-order-left : (k : ℕ) → (m : ℕ) → (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ m n) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ k m) (◌*◌ k n)
+multiplication-preserves-order-left k m n l = transport₂ {0, 0, 0} {X = ℕ} {Y = ℕ} (Order-ℕ-ℕ).◌≤◌ {x = ◌*◌ m k} {x' = ◌*◌ k m} {y = ◌*◌ n k} {y' = ◌*◌ k n} (mult-commutativity m k) (mult-commutativity n k) (γ₃₁ k m n l)
+
+-- @generated γ₂₂
+abbrev pub γ₂₂ : (a : ℕ) → (b : ℕ) → (x : ℕ) → (y : ℕ) → (x≤y : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ a x) (◌*◌ a y)
+γ₂₂ a b x y x≤y = multiplication-preserves-order-left a x y x≤y
+
+-- @generated γ₃₂
+abbrev pub γ₃₂ : (a : ℕ) → (b : ℕ) → (x : ℕ) → (y : ℕ) → (x≤y : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌+◌ (◌*◌ a x) (◌*◌ b y)) (◌+◌ (◌*◌ a y) (◌*◌ b y))
+γ₃₂ a b x y x≤y = ≤-n-monotone-right (◌*◌ a x) (◌*◌ a y) (◌*◌ b y) (γ₂₂ a b x y x≤y)
+
+-- @generated γ₁₂
+abbrev pub γ₁₂ : (a : ℕ) → (b : ℕ) → (x : ℕ) → (y : ℕ) → (x≤y : (Order-ℕ-ℕ).◌≤◌ x y) → ◌＝◌ {0} {X = ℕ} (◌+◌ (◌*◌ a y) (◌*◌ b y)) (◌*◌ (◌+◌ a b) y)
+γ₁₂ a b x y x≤y = ◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌+◌ a b) y} {y = ◌+◌ (◌*◌ a y) (◌*◌ b y)} (distributivity-mult-over-addition' a b y)
+
+-- @generated absorb-≤-variable
+abbrev pub absorb-≤-variable : (a : ℕ) → (b : ℕ) → (x : ℕ) → (y : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌+◌ (◌*◌ a x) (◌*◌ b y)) (◌*◌ (◌+◌ a b) y)
+absorb-≤-variable a b x y x≤y = transport {0, 0} {X = ℕ} ((Order-ℕ-ℕ).◌≤◌ (◌+◌ (◌*◌ a x) (◌*◌ b y))) {x = ◌+◌ (◌*◌ a y) (◌*◌ b y)} {y = ◌*◌ (◌+◌ a b) y} (γ₁₂ a b x y x≤y) (γ₃₂ a b x y x≤y)
+
+-- @generated γ₂₁
+abbrev pub γ₂₁ : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ m n) → (l₂ : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ n x) (◌*◌ n y)
+γ₂₁ m n x y l₁ l₂ = multiplication-preserves-order-left n x y l₂
+
+-- @generated γ₁₁
+abbrev pub γ₁₁ : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ m n) → (l₂ : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ m x) (◌*◌ n x)
+γ₁₁ m n x y l₁ l₂ = multiplication-preserves-order m n x l₁
+
+-- @generated ≤-multiplying
+abbrev pub ≤-multiplying : (m : ℕ) → (n : ℕ) → (x : ℕ) → (y : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ m n) → (x'' : (Order-ℕ-ℕ).◌≤◌ x y) → (Order-ℕ-ℕ).◌≤◌ (◌*◌ m x) (◌*◌ n y)
+≤-multiplying m n x y l₁ l₂ = ≤-trans (◌*◌ m x) (◌*◌ n x) (◌*◌ n y) (γ₁₁ m n x y l₁ l₂) (γ₂₁ m n x y l₁ l₂)
+
+-- @generated ◌*ᴸ◌
+abbrev pub ◌*ᴸ◌ : (x : ℕ) → (y : ℕ) → ℕ
+◌*ᴸ◌ x y = ◌*◌ y x
+
+-- @generated absorb-constant
+abbrev pub absorb-constant : (a : ℕ) → (b : ℕ) → (n : ℕ) → (x : ◌≠◌ {0} {X = ℕ} n zero) → (Order-ℕ-ℕ).◌≤◌ (◌+◌ b (◌*◌ a n)) (◌*◌ (◌+◌ b a) n)
+absorb-constant a b zero n≠0 = 𝟘-elim {0, 0} {A = (Order-ℕ-ℕ).◌≤◌ (◌+◌ b (◌*◌ a zero)) (◌*◌ (◌+◌ b a) zero)} (n≠0 (refl {x = zero}))
+absorb-constant a b (succ n) l = absorb-≤-variable b a (succ zero) (succ n) record {  }
+
+-- @generated γ₄
+abbrev pub γ₄ : (x : ℕ) → (y : ℕ) → (z : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (◌*◌ x (succ z)) (◌*◌ y (succ z))) → ◌＝◌ {0} {X = ℕ} (◌*◌ (succ z) x) (◌*◌ (succ z) y)
+γ₄ x y z e = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (succ z) x) {y = ◌*◌ x (succ z)} {z = ◌*◌ (succ z) y} (mult-commutativity (succ z) x) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ x (succ z)) {y = ◌*◌ y (succ z)} {z = ◌*◌ (succ z) y} e (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ y (succ z)) {y = ◌*◌ (succ z) y} {z = ◌*◌ (succ z) y} (mult-commutativity y (succ z)) (refl {x = ◌*◌ (succ z) y})))
+
+-- @generated mult-right-cancellable
+abbrev pub mult-right-cancellable : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : ◌＝◌ {0} {X = ℕ} (◌*◌ x (succ z)) (◌*◌ y (succ z))) → ◌＝◌ {0} {X = ℕ} x y
+mult-right-cancellable x y z e = mult-left-cancellable x y z (γ₄ x y z e)
+
+-- @generated mult-right-id
+abbrev pub mult-right-id : (x : ℕ) → ◌＝◌ {0} {X = ℕ} (◌*◌ x (succ zero)) x
+mult-right-id x = refl {x = ◌*◌ x (succ zero)}
 

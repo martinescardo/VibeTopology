@@ -1,5 +1,5 @@
 diff -ruN -x target -x .git a/tools/agda2antt/README.md b/tools/agda2antt/README.md
---- a/tools/agda2antt/README.md	2026-12-21 19:32:02
+--- a/tools/agda2antt/README.md	2026-12-21 20:32:00
 +++ b/tools/agda2antt/README.md	2026-12-19 12:28:18
 @@ -822,7 +822,7 @@
    `fixtures/uncurry-with-k` (its README says how its dump is made) holds two clauses that Agda accepts only with K and that the uncurrying pass must leave as holes; a unit test of `src/uncurry.rs` reads its dump.
@@ -261,7 +261,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/pairs/dumps/Pairs.dump b/
 +(entry ["Pairs.lex._.f" 118 15833972001010224700] (type (pi vrw "_<_" (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0)))) (pi vrw "t" (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2)))))))) (pi vrw "a" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "b" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "u" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "v" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Pairs.lex._⊏_" 76 15833972001010224700] (arg vrw (var 7)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 5)) (arg vrw (var 4)))) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 3)) (arg vrw (var 2))))) (pi vrw "_" (def ["Pairs.lex._⊏_" 76 15833972001010224700] (arg vrw (var 8)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 4)) (arg vrw (var 3)))) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 2)) (arg vrw (var 1))))) (def ["Pairs.lex._⊏_" 76 15833972001010224700] (arg vrw (var 9)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 7)) (arg vrw (var 6)))) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 3)) (arg vrw (var 2)))))))))))))))) (function (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "v" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "l" vrw (var 7 (arg vrw (var 4)) (arg vrw (var 2)))) (b "m" vrw (var 8 (arg vrw (var 3)) (arg vrw (var 1))))) (pats (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pvar 2)) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 1)))) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 0))))) (con ["Pairs._+_.inl" 40 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 8 (arg vrw (var 6)) (arg vrw (var 4)) (arg vrw (var 2)) (arg vrw (var 1)) (arg vrw (var 0)))))) (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "v" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "l" vrw (var 7 (arg vrw (var 4)) (arg vrw (var 2)))) (b "q" vrw (def ["Base._≡_" 18 11325685553391049916] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 3)) (arg vrw (var 1)))) (b "m" vrw (var 9 (arg vrw (var 5)) (arg vrw (var 3))))) (pats (arg vrw (pvar 10)) (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 2)))) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pvar 1)) (arg vrw (pvar 0))))))) (con ["Pairs._+_.inl" 40 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (def ["Pairs.transport" 58 15833972001010224700] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 10 (arg vrw (var 7)))) (arg hrw (var 5)) (arg hrw (var 3)) (arg vrw (var 1)) (arg vrw (var 2)))))) (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "v" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "r" vrw (def ["Base._≡_" 18 11325685553391049916] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 4)) (arg vrw (var 2)))) (b "l" vrw (var 8 (arg vrw (var 6)) (arg vrw (var 4)))) (b "m" vrw (var 9 (arg vrw (var 4)) (arg vrw (var 2))))) (pats (arg vrw (pvar 10)) (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pvar 2)) (arg vrw (pvar 1)))))) (arg vrw (pcon ["Pairs._+_.inl" 40 15833972001010224700] (arg vrw (pvar 0))))) (con ["Pairs._+_.inl" 40 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (def ["Pairs.transport" 58 15833972001010224700] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (lam v "-" (var 11 (arg vrw (var 0)) (arg vrw (var 4))))) (arg hrw (var 5)) (arg hrw (var 7)) (arg vrw (def ["Pairs.sym" 70 15833972001010224700] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg hrw (var 7)) (arg hrw (var 5)) (arg vrw (var 2)))) (arg vrw (var 0)))))) (clause (tel (b "_<_" vrw (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (def ["Base.ℕ" 2 11325685553391049916]) (sort (slit 0))))) (b "t" vrw (pi vrw "x" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "y" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "z" (def ["Base.ℕ" 2 11325685553391049916]) (pi vrw "_" (var 3 (arg vrw (var 2)) (arg vrw (var 1))) (pi vrw "_" (var 4 (arg vrw (var 2)) (arg vrw (var 1))) (var 5 (arg vrw (var 4)) (arg vrw (var 2))))))))) (b "a" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "b" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "x" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "y" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "u" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "r" vrw (def ["Base._≡_" 18 11325685553391049916] (arg hrw (def ["Base.ℕ" 2 11325685553391049916])) (arg vrw (var 3)) (arg vrw (var 1)))) (b "l" vrw (var 7 (arg vrw (var 5)) (arg vrw (var 3)))) (b "m" vrw (var 8 (arg vrw (var 4)) (arg vrw (var 2))))) (pats (arg vrw (pvar 9)) (arg vrw (pvar 8)) (arg vrw (pvar 7)) (arg vrw (pvar 6)) (arg vrw (pvar 5)) (arg vrw (pvar 4)) (arg vrw (pvar 3)) (arg vrw (pdot (var 4))) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pvar 2)) (arg vrw (pvar 1)))))) (arg vrw (pcon ["Pairs._+_.inr" 42 15833972001010224700] (arg vrw (pcon ["Pairs._,_" 20 15833972001010224700] (arg vrw (pcon ["Base._≡_.refl" 24 11325685553391049916])) (arg vrw (pvar 0))))))) (con ["Pairs._+_.inr" 42 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (con ["Pairs._,_" 20 15833972001010224700] (arg hrw (unknown)) (arg hrw (unknown)) (arg vrw (var 2)) (arg vrw (var 8 (arg vrw (var 7)) (arg vrw (var 5)) (arg vrw (var 3)) (arg vrw (var 1)) (arg vrw (var 0))))))))) (fixity non unrelated) (principal -))
 +(end 23)
 diff -ruN -x target -x .git a/tools/agda2antt/fixtures/redump.sh b/tools/agda2antt/fixtures/redump.sh
---- a/tools/agda2antt/fixtures/redump.sh	2026-12-21 19:32:02
+--- a/tools/agda2antt/fixtures/redump.sh	2026-12-21 20:32:00
 +++ b/tools/agda2antt/fixtures/redump.sh	2026-12-20 13:48:37
 @@ -60,6 +60,42 @@
  if wanted uncurry-with-k; then
@@ -307,7 +307,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/redump.sh b/tools/agda2an
  # made by need: CycleOrder leads the walk to Base, whose dump holds only what CycleOrder uses. Given
  # as a second root, Base would be dumped whole.
 diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uncurry-left-alone/README.md b/tools/agda2antt/fixtures/uncurry-left-alone/README.md
---- a/tools/agda2antt/fixtures/uncurry-left-alone/README.md	2026-12-21 19:32:02
+--- a/tools/agda2antt/fixtures/uncurry-left-alone/README.md	2026-12-21 20:32:00
 +++ b/tools/agda2antt/fixtures/uncurry-left-alone/README.md	2026-12-20 16:25:35
 @@ -1,10 +1,10 @@
  # Functions whose argument lists the uncurrying pass must leave alone
@@ -324,7 +324,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uncurry-left-alone/README
    The report says so.
  - `shared` is a definition of an anonymous `module _ (k : ℕ)` section, which a dump does not tell from a where-helper by its name or its leading binder; but two functions use it, so whichever is taken for its parent, the other's use comes from outside that clause's where block and it is not private.
 diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda b/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda
---- a/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda	2026-12-21 19:32:02
+--- a/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda	2026-12-21 20:32:00
 +++ b/tools/agda2antt/fixtures/uncurry-left-alone/agda/LeftAlone.agda	2026-12-20 14:26:01
 @@ -101,8 +101,8 @@
    again : ℕ → ℕ
@@ -492,7 +492,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/fixtures/uneven/dumps/Uneven.dump 
 +(entry ["Uneven.same" 56 8807114513385865278] (type (pi vrw "m" (def ["Base.ℕ" 2 11325685553391049916]) (def ["Uneven.Order._≤_" 44 8807114513385865278] (arg hrw (unknown)) (arg vrw (def ["Uneven.ord" 48 8807114513385865278])) (arg vrw (var 0)) (arg vrw (var 0))))) (function (clause (tel (b "m" vrw (def ["Base.ℕ" 2 11325685553391049916]))) (pats (arg vrw (pvar 0)) (arg vrw (pcon ["Base.ℕ.zero" 4 11325685553391049916]))) (con ["Base._≡_.refl" 24 11325685553391049916] (arg hrw (unknown)) (arg hrw (unknown)))) (clause (tel (b "m" vrw (def ["Base.ℕ" 2 11325685553391049916])) (b "k" vrw (def ["Base.ℕ" 2 11325685553391049916]))) (pats (arg vrw (pvar 1)) (arg vrw (pcon ["Base.ℕ.suc" 6 11325685553391049916] (arg vrw (pvar 0))))) (def ["Uneven.same" 56 8807114513385865278] (arg vrw (var 1)) (arg vrw (var 0))))) (fixity non unrelated) (principal -))
 +(end 21)
 diff -ruN -x target -x .git a/tools/agda2antt/src/copies.rs b/tools/agda2antt/src/copies.rs
---- a/tools/agda2antt/src/copies.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/copies.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/copies.rs	2026-12-20 14:20:12
 @@ -1021,10 +1021,21 @@
              continue;
@@ -536,8 +536,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/copies.rs b/tools/agda2antt/sr
      }
 diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/dots.rs
 --- a/tools/agda2antt/src/dots.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/dots.rs	2026-12-21 07:14:20
-@@ -0,0 +1,256 @@
++++ b/tools/agda2antt/src/dots.rs	2026-12-21 19:50:21
+@@ -0,0 +1,280 @@
 +// Copyright 2026 Anthropic PBC
 +// SPDX-License-Identifier: Apache-2.0
 +
@@ -601,11 +601,34 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/
 +    }
 +}
 +
-+/// Is this type a record applied, read through one-clause names ('ℕ∞ = Σ α ꞉ (ℕ → 𝟚) , …') and
++/// A dot pattern, or a record's pattern with nothing but dots inside: Agda writes the solved
++/// argument of 'f (x , refl)', where refl : η x ＝ l and l : 𝓛 X, as '(.𝟙 , .(λ _ → x) , .…)'.
++fn all_dots(p: &Pattern) -> bool {
++    match p {
++        Pattern::Dot(_) => true,
++        Pattern::Con(_, ps) => !ps.is_empty() && ps.iter().all(|a| all_dots(&a.value)),
++        _ => false,
++    }
++}
++
++/// Does a pattern of dots mention the clause variable x?
++fn dotted_mentions(p: &Pattern, x: usize) -> bool {
++    match p {
++        Pattern::Dot(t) => t.mentions(x),
++        Pattern::Con(_, ps) => ps.iter().any(|a| dotted_mentions(&a.value, x)),
++        _ => false,
++    }
++}
++
++/// Is this type a record applied, or a function type into one (antt takes its variable apart at
++/// an argument), as '𝓟 X = X → Ω', read through one-clause names ('ℕ∞ = Σ α ꞉ (ℕ → 𝟚) , …') and
 +/// through fields of record values?
 +fn of_record_type(lib: &Library, ty: &Rc<Term>) -> bool {
 +    let mut t = ty.clone();
 +    for _ in 0..8 {
++        while let Term::Pi(_, _, cod) = &*t {
++            t = cod.clone();
++        }
 +        let Term::Def(f, args) = &*t else {
 +            return false;
 +        };
@@ -657,16 +680,17 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/
 +    let mut moved = false;
 +    for cl in clauses {
 +        for (j, pat) in cl.pats.iter().enumerate() {
-+            let Pattern::Dot(t) = &pat.value else {
++            let mentions = |x: usize| dotted_mentions(&pat.value, x);
++            if !all_dots(&pat.value) {
 +                continue;
-+            };
++            }
 +            // (antt solves a variable of a data type from later variables; one of a record type it
 +            // takes apart into its fields first, and solves those only from earlier ones)
 +            if !of_record_type(lib, &binders[j].0.value) {
 +                continue;
 +            }
 +            for x in 0..cl.tel.len() {
-+                if !t.mentions(x) {
++                if !mentions(x) {
 +                    continue;
 +                }
 +                // (a variable bound nowhere is the clause's own, left alone)
@@ -795,7 +819,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/dots.rs b/tools/agda2antt/src/
 +    Some((h, copy, forward))
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/cx.rs b/tools/agda2antt/src/emit/cx.rs
---- a/tools/agda2antt/src/emit/cx.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/emit/cx.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/emit/cx.rs	2026-12-20 18:52:48
 @@ -46,6 +46,10 @@
      /// imported name spelled alike is qualified, and an own name spelled alike is a hole (refer_in).
@@ -817,7 +841,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/cx.rs b/tools/agda2antt/s
      }
  
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt/src/emit/decl.rs
---- a/tools/agda2antt/src/emit/decl.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/emit/decl.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/emit/decl.rs	2026-12-20 19:27:03
 @@ -311,7 +311,7 @@
                      }
@@ -1230,7 +1254,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/decl.rs b/tools/agda2antt
          String::new()
      } else {
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/fold.rs b/tools/agda2antt/src/emit/fold.rs
---- a/tools/agda2antt/src/emit/fold.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/emit/fold.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/emit/fold.rs	2026-12-20 15:24:57
 @@ -42,6 +42,10 @@
      pending: HashSet<String>,
@@ -1346,7 +1370,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/fold.rs b/tools/agda2antt
                  name
              }
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/mod.rs b/tools/agda2antt/src/emit/mod.rs
---- a/tools/agda2antt/src/emit/mod.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/emit/mod.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/emit/mod.rs	2026-12-21 19:20:46
 @@ -122,6 +122,12 @@
  fn before_a_dot<'t>(text: &'t str, out: &mut BTreeSet<&'t str>) {
@@ -1803,8 +1827,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/mod.rs b/tools/agda2antt/
              skipped += 1;
              let _ = writeln!(text, "-- SKIPPED {}: {}\n", d.name.text, why);
 diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt/src/emit/term.rs
---- a/tools/agda2antt/src/emit/term.rs	2026-12-21 19:32:02
-+++ b/tools/agda2antt/src/emit/term.rs	2026-12-21 07:54:36
+--- a/tools/agda2antt/src/emit/term.rs	2026-12-21 20:32:00
++++ b/tools/agda2antt/src/emit/term.rs	2026-12-21 19:50:21
 @@ -200,6 +200,8 @@
  
      fn sort(&self, s: &Sort, cx: &Cx) -> Ex {
@@ -1863,7 +1887,52 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
              other => self.hole(format!("the literal {other:?}")),
          }
      }
-@@ -716,6 +742,101 @@
+@@ -479,6 +505,22 @@
+         )
+     }
+ 
++    /// A type read through names for function types, up to its first binder (four steps at most).
++    fn to_pi(&self, t: Rc<Term>) -> Rc<Term> {
++        let mut u = t.clone();
++        for _ in 0..4 {
++            let next = match &*u {
++                Term::Def(d, args) => self.unfold_once(d, args),
++                _ => None,
++            };
++            match next {
++                Some(n) => u = Rc::new(n),
++                None => break,
++            }
++        }
++        if matches!(&*u, Term::Pi(..)) { u } else { t }
++    }
++
+     /// Apply a head whose Agda type may be known (variables): hidden arguments become
+     /// explicit, interval expressions go through the fillers.
+     pub fn apply_plain(
+@@ -494,7 +536,21 @@
+         // arguments are not at the stated type (only when there are any: with none, the head
+         // IS the term at hand)
+         let _restore = (!args.is_empty()).then(|| ExpectGuard::clear(&self.expected));
++        // the same type where a name for a function type hides its binders ('implicit-DN-funext 𝓤 𝓥
++        // = {X : 𝓤 ̇ } … {f g : Πᵢ A} → …'), read only to give back the λs of an argument that
++        // Agda passes short of its hidden arguments (eta_hidden)
++        let mut behind = ty.clone();
+         for a in args {
++            behind = behind.map(|t| self.to_pi(t));
++            let mut a = a.clone();
++            if !matches!(ty.as_deref(), Some(Term::Pi(..)))
++                && let Some(Term::Pi(dom, _, _)) = behind.as_deref()
++                && let Some(expanded) = eta_hidden(self, &dom.value, &a.value)
++            {
++                a.value = Rc::new(expanded);
++            }
++            let a = &a;
++            behind = pi_body(&behind, &a.value);
+             // A proof of IsOne is never written. The head's type says where one stands: a Π over IsOne,
+             // or a partial element's type.
+             let wants_proof = match ty.as_deref() {
+@@ -716,6 +772,101 @@
          Some(Rc::new(crate::syntax::db::shift(&t, delta as isize, 0)))
      }
  
@@ -1965,7 +2034,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
      /// A constructor's or a record literal's field. With its type 'ty' (the stated type gave the
      /// parameters) it is rendered at that type, so that a literal inside it has its type in
      /// turn, and a lemma given η-contracted is expanded (eta_hidden), under the λs of a λ value
-@@ -790,6 +911,20 @@
+@@ -790,6 +941,20 @@
              _ => None,
          });
          if let Some(rec) = self.records.get(&owner) {
@@ -1986,7 +2055,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
              // a record constructor: tuple for Σ, literal otherwise; short of its fields,
              // η-expanded over the missing ones (below)
              let explicit: Vec<&Arg<Rc<Term>>> = fields.iter().collect();
-@@ -1524,6 +1659,8 @@
+@@ -1524,6 +1689,8 @@
          m: &str,
      ) -> (Ex, bool) {
          use crate::syntax::Pattern;
@@ -1995,7 +2064,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          let live: Vec<&crate::syntax::Clause> =
              clauses.iter().filter(|c| c.body.is_some()).collect();
          if live.is_empty() {
-@@ -1758,7 +1895,8 @@
+@@ -1758,7 +1925,8 @@
                      return Some("_".into());
                  }
                  if let Some(vars) = super::decl::record_pattern_vars(em, p) {
@@ -2005,7 +2074,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
                          return None;
                      }
                      return match vars.first() {
-@@ -1900,6 +2038,9 @@
+@@ -1900,6 +2068,9 @@
              cx.reserved.insert(o.clone());
          }
          let mut cases = Vec::new();
@@ -2015,7 +2084,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          for cl in &live {
              let depth = cx.locals.len();
              // push the clause telescope, then rename position-j variables to the outer names
-@@ -1929,6 +2070,14 @@
+@@ -1929,6 +2100,14 @@
              let body = self.term(cl.body.as_ref().unwrap(), cx, m);
              cx.pop(cx.locals.len() - depth);
              cases.push(format!("{pat} ↦ {}", crate::antt::show(&body)));
@@ -2030,7 +2099,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          }
          if applied {
              let elim = Ex::name(format!("(elim {} [ {} ])", outer[k], cases.join(" | ")));
-@@ -1939,7 +2088,21 @@
+@@ -1939,7 +2118,21 @@
          let mut binders = outer;
          let elim = if k + 1 == binders.len() {
              binders.pop();
@@ -2052,7 +2121,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          } else {
              Ex::name(format!("(elim {} [ {} ])", binders[k], cases.join(" | ")))
          };
-@@ -2236,8 +2399,11 @@
+@@ -2236,8 +2429,11 @@
      e
  }
  
@@ -2066,7 +2135,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
  fn assemble(
      head: &Ex,
      nlev: usize,
-@@ -2246,6 +2412,9 @@
+@@ -2246,6 +2442,9 @@
      rest: Vec<EArg>,
  ) -> Ex {
      let mut args = Vec::new();
@@ -2077,7 +2146,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/emit/term.rs b/tools/agda2antt
          args.push(EArg::Lvls(std::mem::take(levels)));
      } else {
 diff -ruN -x target -x .git a/tools/agda2antt/src/eta.rs b/tools/agda2antt/src/eta.rs
---- a/tools/agda2antt/src/eta.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/eta.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/eta.rs	2026-12-20 15:39:08
 @@ -11,8 +11,11 @@
  //! a hidden argument explicit when another argument of that signature has its name, so the copy
@@ -2658,8 +2727,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/implicit.rs b/tools/agda2antt/
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/inner.rs b/tools/agda2antt/src/inner.rs
 --- a/tools/agda2antt/src/inner.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/inner.rs	2026-12-21 19:15:18
-@@ -0,0 +1,773 @@
++++ b/tools/agda2antt/src/inner.rs	2026-12-21 20:26:07
+@@ -0,0 +1,983 @@
 +// SPDX-License-Identifier: Apache-2.0
 +
 +//! Records in Setω that hold other records in Setω, made flat.
@@ -2681,13 +2750,19 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/inner.rs b/tools/agda2antt/src
 +//! `id-sys-fam`, `id-sys-sys-ind`, with that field's clauses, and the record value built from
 +//! these.
 +//!
++//! Last, a record in Setω built in place as an argument, as in QuasiDecidable's
++//! `hypothetical-quasidecidability.QD (quasidecidable-propositions is-quasidecidable …)`, becomes
++//! a definition of its own, `QD-quasidecidable-propositions-exist`, over the variables in scope,
++//! since omega.rs divides a definition of such a record over levels, and has no levels at which
++//! to read one built in place.
++//!
 +//! What cannot be written so is left as it is.
 +
 +use std::collections::{HashMap, HashSet};
 +use std::rc::Rc;
 +
 +use crate::emit::Library;
-+use crate::omega::{hidden, is_level, result_inf, spine};
++use crate::omega::{hidden, is_level, result_inf, spine, visible};
 +use crate::syntax::{
 +    Arg, ArgInfo, Binder, Clause, Defn, Entry, Pattern, Principal, QName, Sort, Term, Visibility,
 +    db,
@@ -2701,6 +2776,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/inner.rs b/tools/agda2antt/src
 +    pub flattened: Vec<(QName, Vec<QName>)>,
 +    /// definitions by copatterns, with the definitions of their fields
 +    pub lifted: Vec<(QName, Vec<QName>)>,
++    /// definitions with records in Setω built in place, with the definitions of these
++    pub placed: Vec<(QName, Vec<QName>)>,
 +}
 +
 +impl Report {
@@ -2729,6 +2806,13 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/inner.rs b/tools/agda2antt/src
 +                "{}: a record in Setω given field by field, made the record value of {} (inner.rs)",
 +                q.text,
 +                names(fs)
++            ));
++        }
++        for (q, rs) in &self.placed {
++            out.push(format!(
++                "{}: a record in Setω built in place as an argument, made the definition {} (inner.rs)",
++                q.text,
++                names(rs)
 +            ));
 +        }
 +        out
@@ -3377,6 +3461,200 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/inner.rs b/tools/agda2antt/src
 +    Some(names)
 +}
 +
++/// The records in Setω built in place as arguments in one entry, made definitions.
++struct Place<'a> {
++    lib: &'a Library,
++    fresh: &'a mut Fresh,
++    /// the constructors of the records in Setω, with the record and the number of its parameters
++    cons: &'a HashMap<QName, (QName, usize)>,
++    q: &'a QName,
++    /// each definition made, with the context it is made in and the record value it stands for
++    made: Vec<(Tel, Rc<Term>, Entry)>,
++}
++
++impl Place<'_> {
++    /// `t` in the context `tel`, followed by `under` variables bound by λs, whose types Agda does
++    /// not record.
++    fn go(&mut self, t: &Rc<Term>, tel: &mut Tel, under: usize) -> Rc<Term> {
++        let new = match &**t {
++            Term::Var(x, a) => Term::Var(*x, self.args(a, tel, under)),
++            Term::Def(c, a) => {
++                let mut new = self.args(a, tel, under);
++                for i in 0..new.len() {
++                    if let Some(v) = self.place(c, &new, i, tel, under) {
++                        new[i].value = v;
++                    }
++                }
++                Term::Def(c.clone(), new)
++            }
++            Term::Meta(m, a) => Term::Meta(m.clone(), self.args(a, tel, under)),
++            Term::Con(c, a) => Term::Con(c.clone(), self.args(a, tel, under)),
++            Term::Lam(v, x, b) => Term::Lam(*v, x.clone(), self.go(b, tel, under + 1)),
++            Term::Pi(a, x, b) => {
++                let d = self.go(&a.value, tel, under);
++                let b = if under == 0 {
++                    tel.push((a.info, x.clone(), d.clone()));
++                    let b = self.go(b, tel, 0);
++                    tel.pop();
++                    b
++                } else {
++                    self.go(b, tel, under + 1)
++                };
++                Term::Pi(arg(a.info, d), x.clone(), b)
++            }
++            Term::PatLam(..) | Term::Sort(_) | Term::Lit(_) | Term::Unknown => return t.clone(),
++        };
++        Rc::new(new)
++    }
++
++    fn args(&mut self, a: &Args, tel: &mut Tel, under: usize) -> Args {
++        (a.iter())
++            .map(|x| arg(x.info, self.go(&x.value, tel, under)))
++            .collect()
++    }
++
++    /// Where argument `i` of `f args` is a record value: the definition that stands for it,
++    /// applied to the variables in scope. Agda leaves out a constructor's parameters, so they
++    /// are read off the type that `f` gives this argument.
++    fn place(
++        &mut self,
++        f: &QName,
++        args: &Args,
++        i: usize,
++        tel: &Tel,
++        under: usize,
++    ) -> Option<Rc<Term>> {
++        let Term::Con(c, a) = &*args[i].value else {
++            return None;
++        };
++        let (r, k) = self.cons.get(c)?;
++        let (bs, _) = spine(&self.lib.entries.get(f)?.ty);
++        let sigma: Vec<Rc<Term>> = args[..i].iter().rev().map(|x| x.value.clone()).collect();
++        let Term::Def(r2, pars) = db::subst(&bs.get(i)?.2, 0, &sigma) else {
++            return None;
++        };
++        if r2 != *r || pars.len() != *k || a.len() < *k {
++            return None;
++        }
++        let vals = (pars.iter().map(|p| arg(hidden(), p.value.clone())))
++            .chain(a[*k..].iter().cloned())
++            .collect();
++        let t = &Rc::new(Term::Con(c.clone(), vals));
++        if (0..under).any(|x| t.mentions(x)) {
++            return None;
++        }
++        let value = Rc::new(db::shift(t, -(under as isize), 0));
++        let bs: Tel = (tel.iter())
++            .map(|(_, x, d)| {
++                (
++                    if is_level(d) { hidden() } else { visible() },
++                    x.clone(),
++                    d.clone(),
++                )
++            })
++            .collect();
++        let call = |name: &QName| Rc::new(Term::Def(name.clone(), vars(&bs, under)));
++        if let Some((_, _, e)) = self.made.iter().find(|(c, v, _)| *v == value && *c == bs) {
++            return Some(call(&e.name));
++        }
++        let n = bs.len();
++        let e = Entry {
++            name: self.fresh.name(self.q, last(&r.text)),
++            ty: pis(&bs, Rc::new(Term::Def(r.clone(), pars_of(&value, *k)?))),
++            defn: Defn::Function(vec![Clause {
++                tel: (bs.iter())
++                    .map(|b| Binder {
++                        name: b.1.clone(),
++                        ty: b.2.clone(),
++                    })
++                    .collect(),
++                pats: (bs.iter().enumerate())
++                    .map(|(i, b)| Arg {
++                        info: b.0,
++                        value: Pattern::Var(n - 1 - i),
++                    })
++                    .collect(),
++                body: Some(value.clone()),
++            }]),
++            fixity: self.lib.entries.get(self.q)?.fixity.clone(),
++            principal: Principal::None,
++        };
++        let out = call(&e.name);
++        self.made.push((bs, value, e));
++        Some(out)
++    }
++}
++
++/// The parameters of a record value.
++fn pars_of(t: &Term, k: usize) -> Option<Args> {
++    match t {
++        Term::Con(_, a) => Some(
++            a[..k]
++                .iter()
++                .map(|x| arg(visible(), x.value.clone()))
++                .collect(),
++        ),
++        _ => None,
++    }
++}
++
++/// Every record in Setω built in place as an argument, made a definition before the one that
++/// builds it.
++fn place_records(lib: &mut Library, fresh: &mut Fresh) -> Vec<(QName, Vec<QName>)> {
++    let cons: HashMap<QName, (QName, usize)> = (lib.entries.keys())
++        .filter_map(|r| record(lib, r).map(|(k, c, _)| (c.clone(), (r.clone(), k))))
++        .collect();
++    let heads: HashSet<QName> = cons.keys().cloned().collect();
++    let mut report = Vec::new();
++    if heads.is_empty() {
++        return report;
++    }
++    for q in lib.order.clone() {
++        let Some(e) = lib.entries.get(&q) else {
++            continue;
++        };
++        let Defn::Function(cs) = &e.defn else {
++            continue;
++        };
++        if !entry_mentions(e, &heads) {
++            continue;
++        }
++        let mut p = Place {
++            lib,
++            fresh,
++            cons: &cons,
++            q: &q,
++            made: Vec::new(),
++        };
++        let ty = p.go(&e.ty, &mut Vec::new(), 0);
++        let mut new = Vec::new();
++        for c in cs {
++            let mut tel: Tel = (c.tel.iter())
++                .map(|b| (visible(), b.name.clone(), b.ty.clone()))
++                .collect();
++            new.push(Clause {
++                body: c.body.as_ref().map(|b| p.go(b, &mut tel, 0)),
++                ..c.clone()
++            });
++        }
++        let made: Vec<Entry> = p.made.into_iter().map(|(_, _, e)| e).collect();
++        if made.is_empty() {
++            continue;
++        }
++        let e = lib.entries.get_mut(&q).unwrap();
++        e.ty = ty;
++        e.defn = Defn::Function(new);
++        let names: Vec<QName> = made.iter().map(|m| m.name.clone()).collect();
++        let at = lib.order.iter().position(|p| *p == q).unwrap_or(0);
++        lib.order.splice(at..at, names.iter().cloned());
++        for m in made {
++            lib.entries.insert(m.name.clone(), m);
++        }
++        report.push((q, names));
++    }
++    report
++}
++
 +pub fn apply(lib: &mut Library) -> Report {
 +    let mut report = Report::default();
 +    let mut fresh = Fresh(0);
@@ -3431,6 +3709,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/inner.rs b/tools/agda2antt/src
 +            report.lifted.push((q, names));
 +        }
 +    }
++    report.placed = place_records(lib, &mut fresh);
 +    report
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/src/levelfun.rs
@@ -4866,7 +5145,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +    None
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/main.rs b/tools/agda2antt/src/main.rs
---- a/tools/agda2antt/src/main.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/main.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/main.rs	2026-12-21 19:15:17
 @@ -39,12 +39,19 @@
  mod antt;
@@ -6153,7 +6432,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/nested.rs b/tools/agda2antt/sr
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src/omega.rs
 --- a/tools/agda2antt/src/omega.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/omega.rs	2026-12-21 19:25:01
++++ b/tools/agda2antt/src/omega.rs	2026-12-21 20:24:23
 @@ -0,0 +1,4076 @@
 +// SPDX-License-Identifier: Apache-2.0
 +
@@ -6318,7 +6597,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +    }
 +}
 +
-+fn visible() -> ArgInfo {
++pub(crate) fn visible() -> ArgInfo {
 +    ArgInfo {
 +        visibility: Visibility::Visible,
 +        relevant: true,
@@ -10232,7 +10511,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/omega.rs b/tools/agda2antt/src
 +    }
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/src/passed.rs
---- a/tools/agda2antt/src/passed.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/passed.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/passed.rs	2026-12-21 16:50:29
 @@ -53,13 +53,34 @@
      pub written_out: Vec<QName>,
@@ -11150,7 +11429,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/passed.rs b/tools/agda2antt/sr
 +    found.get()
  }
 diff -ruN -x target -x .git a/tools/agda2antt/src/residue.rs b/tools/agda2antt/src/residue.rs
---- a/tools/agda2antt/src/residue.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/residue.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/residue.rs	2026-12-20 08:30:56
 @@ -246,7 +246,22 @@
  fn exported(name: &str, block: &str) -> Vec<String> {
@@ -11953,7 +12232,7 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/tuple.rs b/tools/agda2antt/src
 +    }
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/uncurry.rs b/tools/agda2antt/src/uncurry.rs
---- a/tools/agda2antt/src/uncurry.rs	2026-12-21 19:32:02
+--- a/tools/agda2antt/src/uncurry.rs	2026-12-21 20:32:00
 +++ b/tools/agda2antt/src/uncurry.rs	2026-12-21 08:37:37
 @@ -100,6 +100,45 @@
      }

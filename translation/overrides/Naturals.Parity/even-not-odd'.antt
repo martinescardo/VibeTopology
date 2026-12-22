@@ -1,0 +1,15 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ◌⁻¹
+from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Negation use ¬◌
+from VibeTopology.Naturals.Double use double, sdouble
+from VibeTopology.Naturals.Properties use succ-lc, zero-not-positive
+
+-- OVERRIDE (hand-written). Agda's clause at succ n calls even-not-odd' k n, with the arguments
+-- exchanged, which Agda accepts by size-change termination. Here that call is written out by Agda's
+-- own clauses, at k = zero and at k = succ k', where it calls even-not-odd' n k' in turn, which is
+-- structural.
+abbrev pub even-not-odd' : (n : ℕ) → (k : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = ℕ} (double n) (sdouble k))
+even-not-odd' zero k = λ e. zero-not-positive (double k) e
+even-not-odd' (succ n) zero = λ e. zero-not-positive (double n) (◌⁻¹ {0} {X = ℕ} {x = sdouble n} {y = double zero} (succ-lc {i = sdouble n} {j = double zero} e))
+even-not-odd' (succ n) (succ k) = λ e. even-not-odd' n k (◌⁻¹ {0} {X = ℕ} {x = sdouble k} {y = double n} (succ-lc {i = sdouble k} {j = double n} (◌⁻¹ {0} {X = ℕ} {x = sdouble n} {y = double (succ k)} (succ-lc {i = sdouble n} {j = double (succ k)} e))))

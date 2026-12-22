@@ -4,7 +4,9 @@ A translation of TypeTopology into AnTT, made mechanically from Agda's
 elaborated syntax by the translator `agda2antt`, and checked by AnTT. It
 holds the modules under `MLTT` and those of `source/TypeTopology`,
 `source/Ordinals`, `source/Groups`, `source/Factorial`, `source/Fin`,
-`source/Various` and `source/UF`, with everything they use.
+`source/Various`, `source/UF` and `source/InjectiveTypes`, those of the
+ten directories that the last rests on, listed below, and everything
+that all of these use.
 
 ## Contents
 
@@ -18,8 +20,8 @@ holds the modules under `MLTT` and those of `source/TypeTopology`,
 - `translation/` has what the translation is made from:
   - `ROOTS`, the TypeTopology modules translated;
   - `TYPETOPOLOGY-VERSION`, the version of TypeTopology used;
-  - `builtins.patch` and `ir-codes.patch`, changes made to that version
-    before translating (below);
+  - `builtins.patch`, `ir-codes.patch` and `splitting.patch`, changes
+    made to that version before translating (below);
   - `SPELLINGS.tsv`, names that the translation spells otherwise than
     the translator would;
   - `overrides/`, declarations written by hand in place of generated
@@ -54,7 +56,7 @@ holds the modules under `MLTT` and those of `source/TypeTopology`,
   which ends with the mistakes made.
 
 The translation of a module includes everything that it uses, so
-`source/` also has parts of `Naturals`, `Quotient`, `Notation` and other
+`source/` also has parts of `Integers`, `Rationals`, `Slice` and other
 directories: exactly the definitions that the translated modules use,
 and not those modules whole. The module `Agda.Builtin` holds the types that
 TypeTopology binds to Agda's built-in notions (below).
@@ -63,11 +65,11 @@ TypeTopology binds to Agda's built-in notions (below).
 
 Translated from TypeTopology version 949fc5d5, from the modules of
 `MLTT`, of `source/TypeTopology`, `source/Ordinals`, `source/Groups`,
-`source/Factorial`, `source/Fin`, `source/Various` and `source/UF`
-listed in `translation/ROOTS`. The first two were complete on
-2026-12-20, and the next four on 2026-12-21, when `source/Various` was
-added with all but 64 of its declarations and `source/UF` with all but
-15.
+`source/Factorial`, `source/Fin`, `source/Various`, `source/UF`,
+`source/InjectiveTypes` and the ten directories that it rests on, listed
+in `translation/ROOTS`. The first two were complete on 2026-12-20, and
+the others were added on 2026-12-21, complete but for 64 declarations
+of `source/Various` and 6 of `source/Lifting`.
 
 | | declared | admitted | refused | holes | blocked |
 |---|---|---|---|---|---|
@@ -78,14 +80,25 @@ added with all but 64 of its declarations and `source/UF` with all but
 | the modules of `source/Factorial` | 171 | 171 | 0 | 0 | 0 |
 | the modules of `source/Fin` | 502 | 502 | 0 | 0 | 0 |
 | the modules of `source/Various` | 1,369 | 1,305 | 7 | 1 | 56 |
-| the modules of `source/UF` | 4,820 | 4,805 | 0 | 1 | 14 |
-| what they use from elsewhere | 2,789 | 2,789 | 0 | 0 | 0 |
+| the modules of `source/UF` | 4,822 | 4,822 | 0 | 0 | 0 |
+| the modules of `source/InjectiveTypes` | 1,917 | 1,917 | 0 | 0 | 0 |
+| the modules of `source/Notation` | 105 | 105 | 0 | 0 | 0 |
+| the modules of `source/Naturals` | 760 | 760 | 0 | 0 | 0 |
+| the modules of `source/NotionsOfDecidability` | 793 | 793 | 0 | 0 | 0 |
+| the modules of `source/W` | 156 | 156 | 0 | 0 | 0 |
+| the modules of `source/Quotient` | 340 | 340 | 0 | 0 | 0 |
+| the modules of `source/Apartness` | 216 | 216 | 0 | 0 | 0 |
+| the modules of `source/CoNaturals` | 405 | 405 | 0 | 0 | 0 |
+| the modules of `source/Lifting` | 786 | 780 | 4 | 0 | 2 |
+| the modules of `source/Taboos` | 492 | 492 | 0 | 0 | 0 |
+| the modules of `source/MGS` | 2,238 | 2,238 | 0 | 0 | 0 |
+| what they use from elsewhere | 2,527 | 2,527 | 0 | 0 | 0 |
 | the built-in types | 5 | 5 | 0 | 0 | 0 |
-| all | 22,442 | 22,363 | 7 | 2 | 70 |
+| all | 30,390 | 30,320 | 11 | 1 | 58 |
 
-`source/` holds the 22,363 declarations that AnTT admits, in 680
-modules. The 79 others belong to two parts of `source/Various` and one
-of `source/UF`:
+`source/` holds the 30,320 declarations that AnTT admits, in 867
+modules. The 70 others belong to two parts of `source/Various` and one
+of `source/Lifting`:
 
 - the section on formulas of `Various.RootsOfBooleanFunctions`, 61
   declarations. Its data type `E` is nested: the constructor `𝕗` takes a
@@ -96,15 +109,13 @@ of `source/UF`:
   two where-functions. Its hypothesis takes an argument that is itself a
   function of universes, for which AnTT, whose levels are quantified at
   the head of a signature, has no type;
-- `Shulman's-Splitting-Construction` and
-  `retracts-of-small-types-are-small` of `UF.Size`, the second with its
-  13 where-functions. The first is a statement in `𝓤ω` that itself has
-  the hypothesis `Fun-Ext` in `𝓤ω`, and the second takes it as a
-  hypothesis. Rendering it by its instances at fixed levels, as below,
-  would drop its hypothesis `Fun-Ext` and so change the definition.
-  Martin decided on 2026-12-21 to restate it without that hypothesis,
-  since every theorem that uses it assumes `Fun-Ext` itself, and the 15
-  will come with the next stage.
+- the open questions of `Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`,
+  6 declarations. `Question₀` and its two variations are types with a
+  conclusion in `𝓤ω`, that a certain algebra is free, and `Question₁` is
+  a type with this as its hypothesis. The other two are `of-course` and
+  `positive-answer-to-Question₁`, whose types use these names. The
+  theorem behind the positive answer,
+  `stronger-consequence-of-Ω∀-being-freely-generated`, is translated.
 
 A declaration is refused when AnTT rejects it, it has a hole where the
 translator found nothing to write, and it is blocked when it uses a
@@ -247,6 +258,14 @@ the step `v` of the characterization of equality of type-valued
 preorders in `UF.SIP-Examples`, the match solves an argument by terms
 that come after it, and the helper takes these first.
 
+For the directories under `source/InjectiveTypes` it holds two. `v` in the
+module `type-valued-preorder` of `MGS.SIP` is the counterpart of the
+repair of the same name for `UF.SIP-Examples`. `even-not-odd'` in
+`Naturals.Parity` calls itself at `succ n` with its two arguments
+exchanged, which Agda accepts by size-change termination, and the repair
+writes that call out by Agda's own clauses, after which the recursion is
+structural.
+
 ## The changes to TypeTopology before translating
 
 Agda binds each built-in notion, such as `NATURAL` and `LIST`, once in a
@@ -279,6 +298,15 @@ so that the rest of the module reads as before. The codes then live in
 `⌜Σ⌝-＝`, and `Definition-7-1 : 𝓤₁ ̇` in
 `TypeTopology.CompactTotallySeparatedTypesArticle` and in its extended
 abstract. The patched modules check with Agda 2.8.0.
+
+`Shulman's-Splitting-Construction` of `UF.Size` is a statement in `𝓤ω`
+that itself has the hypothesis `Fun-Ext` in `𝓤ω`. Rendering it by its
+instances at fixed levels, as above, would drop that hypothesis and so
+change the definition. `splitting.patch` states it without the
+hypothesis, and writes `ssc ρ` for `ssc fe ρ` where
+`retracts-of-small-types-are-small` uses it. Every theorem that assumes
+the construction assumes `Fun-Ext` as well, so each keeps its strength.
+The patched modules check with Agda 2.8.0.
 
 ## Tools
 

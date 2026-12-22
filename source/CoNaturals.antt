@@ -1,1 +1,6 @@
+pub mod Arithmetic
+pub mod Equivalence
+pub mod Exercise
+pub mod Sharp
+pub mod Type2Properties
 pub mod UniversalProperty

@@ -4,7 +4,7 @@
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use ¬¬◌, ¬◌
 from VibeTopology.MLTT.Plus-Type use ◌+◌
-from VibeTopology.MLTT.Sigma use ◌×'◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.DiscreteAndSeparated use is-¬¬-separated
 from VibeTopology.UF.FunExt use funext
@@ -56,4 +56,8 @@ tight-types-are-¬¬-separated' {X = X} -♯- i t = f₁ {𝓤, 𝓥} {X = X} -�
 -- @generated tight-types-are-sets'
 abbrev pub tight-types-are-sets' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (-♯- : X → X → ◌̇ {𝓥}) → (x : funext {𝓤, 0}) → (x' : is-irreflexive {𝓤, 𝓥} {X = X} -♯-) → (x'' : is-tight {𝓤, 𝓥} {X = X} -♯-) → is-set {𝓤} X
 tight-types-are-sets' {X = X} -♯- fe i t x y = ¬¬-separated-types-are-sets {𝓤} fe X (tight-types-are-¬¬-separated' {𝓤, 𝓥} {X = X} -♯- i t) x y
+
+-- @generated Strong-Apartness
+abbrev pub Strong-Apartness {𝓤 𝓥} : (x : ◌̇ {𝓤}) → ◌̇ {(𝓥 + 1) ⊔ 𝓤}
+Strong-Apartness X = Sigma {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (X → X → ◌̇ {𝓥}) (is-strong-apartness {𝓤, 𝓥} {X = X})
 

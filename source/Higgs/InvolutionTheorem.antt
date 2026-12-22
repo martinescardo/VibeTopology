@@ -7,7 +7,7 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use involutive, left-cancellable
 from VibeTopology.UF.Embeddings use embeddings-are-lc, is-embedding
-from VibeTopology.UF.Equiv use involutions-are-equivs, is-equiv
+from VibeTopology.UF.Equiv use equivs-are-lc, involutions-are-equivs, is-equiv
 from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.Subsingletons use is-prop, propext
 use VibeTopology.UF.SubtypeClassifier as UF⋅SubtypeClassifier
@@ -60,4 +60,8 @@ autoembeddings-of-Ω-are-involutive fe pe f e = higgs-involution-theorem {𝓤} 
 -- @generated autoembeddings-of-Ω-are-equivs
 abbrev pub autoembeddings-of-Ω-are-equivs {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (f : Ω {𝓤} pe → Ω {𝓤} pe) → (x : is-embedding {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f) → is-equiv {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f
 autoembeddings-of-Ω-are-equivs fe pe f e = involutions-are-equivs {𝓤 + 1} {X = Ω {𝓤} pe} f (autoembeddings-of-Ω-are-involutive {𝓤} fe pe f e)
+
+-- @generated automorphisms-of-Ω-are-involutive
+abbrev pub automorphisms-of-Ω-are-involutive {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (f : Ω {𝓤} pe → Ω {𝓤} pe) → (x : is-equiv {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f) → involutive {𝓤 + 1} {X = Ω {𝓤} pe} f
+automorphisms-of-Ω-are-involutive fe pe f e = higgs-involution-theorem {𝓤} fe pe f (equivs-are-lc {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f e)
 

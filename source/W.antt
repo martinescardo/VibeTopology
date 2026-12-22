@@ -1,2 +1,4 @@
+pub mod Numbers
+pub mod Paths
 pub mod Properties
 pub mod Type'

@@ -1,2 +1,6 @@
 pub mod Complemented
 pub mod Decidable
+pub mod DecidableClassifier
+pub mod Digression
+pub mod QuasiDecidable
+pub mod SemiDecidable

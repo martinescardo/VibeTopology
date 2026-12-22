@@ -1,1 +1,5 @@
 pub mod Definition
+pub mod Morphisms
+pub mod Negation
+pub mod Properties
+pub mod TightReflection

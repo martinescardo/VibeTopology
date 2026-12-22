@@ -478,3 +478,26 @@ The changes made since, for `source/Ordinals`:
 - A module whose name AnTT reads as one word with its brackets, as `[a]`
   in `UF.IdentitySystems`, now has its `use` line where its names are
   written `[a].fam` (2026-12-21).
+- An argument that `refl` solves by variables bound after it is now
+  moved after them also where Agda writes the solved argument as a
+  record of dots, and where its type is a function type into a record,
+  as `𝓟 X = X → Ω` (2026-12-21). `f` in `Lifting.UnivalentWildCategory`
+  matches `(x , refl)`, which solves `l : 𝓛 X`, written by Agda as
+  `(.𝟙 , .(λ _ → x) , .𝟙-is-prop)`. This gives `f` and the 12
+  declarations that rest on it, eight of them in
+  `InjectiveTypes.CharacterizationViaLifting`.
+- A function passed short of its hidden arguments is given the λs over
+  them also where the type of the function that receives it is a name
+  for a function type, as `implicit-DN-funext 𝓤 𝓥` is for the type of
+  `implicit-dfunext fe` (2026-12-21). This gives `∣-round-trip` in
+  `InjectiveTypes.Algebra` and with it
+  `Theorem-ainjective-structure-≃-aflabby-structure-for-sets-`.
+- A record in `𝓤ω` built in place as an argument now becomes a
+  definition of its own over the variables in scope, which `omega.rs`
+  then divides over levels (2026-12-21, in `inner.rs`). Agda leaves out
+  a constructor's parameters, so they are read off the type of the
+  function that receives the record. `NotionsOfDecidability.QuasiDecidable`
+  passes the record `quasidecidable-propositions is-quasidecidable …` in
+  this way to its module `hypothetical-quasidecidability`. This gives
+  `quasidecidable-closed-under-Σ`, the binary meets that rest on it and
+  `free-σ-suplat-on-one-generator-exists`.

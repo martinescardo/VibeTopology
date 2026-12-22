@@ -89,3 +89,8 @@ abs-over-mult (pos (succ x)) (negsucc b) = I₁ x b
 abs-over-mult (negsucc x) (pos b) = I₂ x b
 abs-over-mult (negsucc x) (negsucc b) = I₃ x b
 
+-- @generated absℤ
+abbrev pub absℤ : (x : ℤ) → ℤ
+absℤ (pos x) = pos x
+absℤ (negsucc x) = pos (succ x)
+

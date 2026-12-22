@@ -2,21 +2,25 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Negation use is-decidable, ¬◌, ◌≠◌
+from VibeTopology.MLTT.Negation use is-decidable, ¬¬◌, ¬◌, Π-not-implies-not-Σ, ◌≠◌
+from VibeTopology.MLTT.Pi use Pi
 from VibeTopology.MLTT.Plus use Cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use zero-is-not-one, ≤₂-criterion-converse, ≤₂-refl, ◌≤₂◌, 𝟚-equality-cases
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.NotionsOfDecidability.Decidable use map-decidable
 from VibeTopology.TWA.Closeness use ℕ∞-closeness, ℕ∞-equal-are-infinitely-close, ℕ∞-infinitely-close-are-equal
-from VibeTopology.TypeTopology.GenericConvergentSequence use force-decreasing, force-decreasing-is-decreasing, force-decreasing-is-smaller, force-decreasing-unchanged, is-decreasing, ℕ→𝟚-to-ℕ∞, ℕ∞, ℕ∞-to-ℕ→𝟚, ℕ∞-to-ℕ→𝟚-lc, ∞
+from VibeTopology.TypeTopology.GenericConvergentSequence use force-decreasing, force-decreasing-is-decreasing, force-decreasing-is-smaller, force-decreasing-unchanged, is-decreasing, ℕ→𝟚-to-ℕ∞, ℕ∞, ℕ∞-is-¬¬-separated, ℕ∞-to-ℕ→𝟚, ℕ∞-to-ℕ→𝟚-lc, ∞
 from VibeTopology.UF.Base use transport₂
-from VibeTopology.UF.DiscreteAndSeparated use is-discrete
+from VibeTopology.UF.ClassicalLogic use typal-WEM
+from VibeTopology.UF.DiscreteAndSeparated use is-discrete, 𝟚-is-¬¬-separated
 from VibeTopology.UF.FunExt use FunExt, dfunext, funext, funext₀
 
 -- @generated WLPO-traditional
@@ -98,4 +102,46 @@ I wlpov α p = inr (λ ϕ. zero-is-not-one (◌＝⟨◌⟩◌ {0} {X = 𝟚} �
 -- @generated WLPO-variation₁-gives-WLPO-traditional
 abbrev pub WLPO-variation₁-gives-WLPO-traditional : (x : WLPO-variation₁) → WLPO-traditional
 WLPO-variation₁-gives-WLPO-traditional wlpov α = 𝟚-equality-cases {0} {A = ◌+◌ {0, 0} ((n : ℕ) → ◌＝◌ {0} {X = 𝟚} (α n) ₁) (¬◌ {0} ((n : ℕ) → ◌＝◌ {0} {X = 𝟚} (α n) ₁))} {b = α zero} (I wlpov α) (II₄ wlpov α)
+
+-- @generated WLPO-variation₂
+abbrev pub WLPO-variation₂ : ◌̇ {0}
+WLPO-variation₂ = (α : ℕ → 𝟚) → is-decidable {0} (¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₀)))
+
+-- @generated WEM-gives-WLPO
+abbrev pub WEM-gives-WLPO : (x : funext₀) → (x' : typal-WEM {0}) → WLPO
+WEM-gives-WLPO fe wem u = let r = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ∞ in Cases {0, 0, 0} {X = ¬◌ {0} r} {Y = ¬¬◌ {0} r} {A = ◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ∞} u ∞) (r → 𝟘 {0})} (wem r) inr (λ ν. inl (ℕ∞-is-¬¬-separated fe u ∞ ν))
+
+-- @generated I₂
+abbrev pub I₂ : (wlpo : WLPO-traditional) → (α : ℕ → 𝟚) → (q : ¬◌ {0} (Pi {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₁))) → (x : Sigma {0, 0} ℕ (λ n. ◌≠◌ {0} {X = 𝟚} (α n) ₁)) → Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₀)
+I₂ wlpo α q r = record { pr₁ = (r).pr₁ ; pr₂ = 𝟚-equality-cases {0} {A = ◌＝◌ {0} {X = 𝟚} (α (r).pr₁) ₀} {b = α (r).pr₁} (λ x. x) (λ e. 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = 𝟚} (α (r).pr₁) ₀} ((r).pr₂ e)) }
+
+-- @generated I₁
+abbrev pub I₁ : (wlpo : WLPO-traditional) → (α : ℕ → 𝟚) → (p : Pi {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₁)) → (n : ℕ) → ◌≠◌ {0} {X = 𝟚} (α n) ₀
+I₁ wlpo α p n e = zero-is-not-one (◌∙◌ {0} {X = 𝟚} {x = ₀} {y = α n} {z = ₁} (◌⁻¹ {0} {X = 𝟚} {x = α n} {y = ₀} e) (p n))
+
+-- @generated κ
+abbrev pub κ : (wlpo : WLPO-traditional) → (α : ℕ → 𝟚) → (x : is-decidable {0} (Pi {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₁))) → is-decidable {0} (¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₀)))
+κ wlpo α (inl p) = inl (Π-not-implies-not-Σ {0, 0} {X = ℕ} (λ x. ◌＝◌ {0} {X = 𝟚} (α x) ₀) (I₁ wlpo α p))
+κ wlpo α (inr q) = inr (λ x. q (λ x'. 𝟚-is-¬¬-separated (α x') ₁ (λ u. x (I₂ wlpo α q record { pr₁ = x' ; pr₂ = u }))))
+
+-- @generated WLPO-traditional-gives-WLPO-variation₂
+abbrev pub WLPO-traditional-gives-WLPO-variation₂ : (x : WLPO-traditional) → WLPO-variation₂
+WLPO-traditional-gives-WLPO-variation₂ wlpo α = κ wlpo α (wlpo α)
+
+-- @generated I₄
+abbrev pub I₄ : (wlpovar : WLPO-variation₂) → (α : ℕ → 𝟚) → (q : ¬◌ {0} (¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₀)))) → (x : Pi {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₁)) → ¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₀))
+I₄ wlpovar α q h r = zero-is-not-one (◌∙◌ {0} {X = 𝟚} {x = ₀} {y = α (r).pr₁} {z = ₁} (◌⁻¹ {0} {X = 𝟚} {x = α (r).pr₁} {y = ₀} (r).pr₂) (h (r).pr₁))
+
+-- @generated I₃
+abbrev pub I₃ : (wlpovar : WLPO-variation₂) → (α : ℕ → 𝟚) → (p : ¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₀))) → (n : ℕ) → (x : ¬◌ {0} (◌＝◌ {0} {X = 𝟚} (α n) ₀)) → ◌＝◌ {0} {X = 𝟚} (α n) ₁
+I₃ wlpovar α p n ν = 𝟚-equality-cases {0} {A = ◌＝◌ {0} {X = 𝟚} (α n) ₁} {b = α n} (λ e. 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = 𝟚} (α n) ₁} (ν e)) (λ x. x)
+
+-- @generated κ₁
+abbrev pub κ₁ : (wlpovar : WLPO-variation₂) → (α : ℕ → 𝟚) → (x : is-decidable {0} (¬◌ {0} (Sigma {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₀)))) → is-decidable {0} (Pi {0, 0} ℕ (λ n. ◌＝◌ {0} {X = 𝟚} (α n) ₁))
+κ₁ wlpovar α (inl p) = inl (λ n. I₃ wlpovar α p n (λ y. p record { pr₁ = n ; pr₂ = y }))
+κ₁ wlpovar α (inr q) = inr (λ x. q (I₄ wlpovar α q x))
+
+-- @generated WLPO-variation₂-gives-traditional-WLPO
+abbrev pub WLPO-variation₂-gives-traditional-WLPO : (x : WLPO-variation₂) → WLPO-traditional
+WLPO-variation₂-gives-traditional-WLPO wlpovar α = κ₁ wlpovar α (wlpovar α)
 

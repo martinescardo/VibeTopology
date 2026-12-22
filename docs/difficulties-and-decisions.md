@@ -21,7 +21,9 @@ hours, most of them Agda's type checking of TypeTopology.
 `source/Groups` took about 3 hours more, `source/Factorial` and
 `source/Fin` half an hour, and their installation a little under 2
 hours. `source/Various` took a little over 2 hours, its installation
-included, and `source/UF` a little over 1½ hours, likewise.
+included, `source/UF` a little over 1½ hours, likewise, and
+`source/InjectiveTypes` with the ten directories that it rests on about
+2 hours.
 
 ## Difficulties
 

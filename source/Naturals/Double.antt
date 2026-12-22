@@ -55,3 +55,8 @@ double-is-not-sdouble zero (succ n) = zero-not-positive (succ (succ (double n)))
 double-is-not-sdouble (succ m) zero = λ p. positive-not-zero (double m) (succ-lc {i = succ (double m)} {j = zero} p)
 double-is-not-sdouble (succ m) (succ n) = λ p. double-is-not-sdouble m n (succ-lc {i = double m} {j = sdouble n} (succ-lc {i = succ (double m)} {j = succ (sdouble n)} p))
 
+-- @generated power2
+abbrev pub power2 : (x : ℕ) → ℕ
+power2 zero = succ zero
+power2 (succ n) = double (power2 n)
+

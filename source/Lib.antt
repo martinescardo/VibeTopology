@@ -5,6 +5,7 @@ pub mod CoNaturals
 pub mod DedekindReals
 pub mod DiscreteGraphicMonoids
 pub mod DomainTheory
+pub mod Dominance
 pub mod EGroups
 pub mod Factorial
 pub mod Fin
@@ -13,8 +14,10 @@ pub mod Higgs
 pub mod InjectiveTypes
 pub mod Integers
 pub mod Iterative
+pub mod Lifting
 pub mod MGS
 pub mod MLTT
+pub mod MetricSpaces
 pub mod Modal
 pub mod Naturals
 pub mod Notation
@@ -32,3 +35,4 @@ pub mod TypeTopology
 pub mod UF
 pub mod Various
 pub mod W
+pub mod deprecated

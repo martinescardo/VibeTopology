@@ -5,7 +5,7 @@ from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use ◌≠◌
-from VibeTopology.MLTT.Pi use ◌∘◌
+from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Plus-Properties use equality-cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
@@ -14,8 +14,9 @@ from VibeTopology.MLTT.Two use ₀, ₁, 𝟚, 𝟚-cases, 𝟚-induction
 from VibeTopology.MLTT.Two-Properties use equal-₀-different-from-₁, ≤₂-criterion, 𝟚-Cases, 𝟚-equality-cases
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Notation.General use Sigma!
 from VibeTopology.TypeTopology.Cantor use cons
-from VibeTopology.TypeTopology.GenericConvergentSequence use Pred, Succ, Zero, canonical-map-ℕ∞-ℕ→𝟚, d', is-Zero-equal-Zero, is-decreasing, not-Zero-is-Succ, positivity, ℕ∞, ℕ∞-is-set, ℕ∞-to-ℕ→𝟚, ℕ∞-to-ℕ→𝟚-lc
+from VibeTopology.TypeTopology.GenericConvergentSequence use Pred, Pred-Succ, Succ, Zero, canonical-map-ℕ∞-ℕ→𝟚, d', is-Zero-equal-Zero, is-decreasing, not-Zero-is-Succ, positivity, ℕ∞, ℕ∞-is-set, ℕ∞-to-ℕ→𝟚, ℕ∞-to-ℕ→𝟚-lc
 from VibeTopology.UF.Base use to-Σ-＝
 from VibeTopology.UF.FunExt use FunExt, dfunext, funext
 from VibeTopology.UF.Sets use +-is-set
@@ -280,4 +281,29 @@ PRED-SUCC {y = (inr u)} = refl {x = PRED (SUCC (inr u))}
 -- @generated coalg-mophism←
 abbrev pub coalg-mophism← {𝓤} : (fe : FunExt {𝓤, 0}) → {X : ◌̇ {𝓤}} → (κ : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → (h' : X → ℕ∞) → (x : ◌＝◌ {𝓤} {X = X → ℕ∞} h' (◌∘◌ {𝓤, 𝓤, 0} {X = X} {Y = ◌+◌ {0, 𝓤} (𝟙 {0}) X} {Z = λ x. ℕ∞} (◌∘◌ {𝓤, 0, 0} {X = ◌+◌ {0, 𝓤} (𝟙 {0}) X} {Y = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} {Z = λ x. ℕ∞} SUCC (𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h')) κ)) → is-homomorphism {𝓤} {X = X} κ h'
 coalg-mophism← fe {X = X} κ h' b = let r' = ◌∘◌ {𝓤, 0, 0} {X = ◌+◌ {0, 𝓤} (𝟙 {0}) X} {Y = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} {Z = λ x'. ℕ∞} SUCC (𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h') in dfunext {𝓤, 0} fe X (λ x. ◌+◌ {0, 0} (𝟙 {0}) ℕ∞) (λ x. PRED (h' x)) (λ x. 𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h' (κ x)) (λ x. ◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (PRED (h' x)) {y = PRED (◌∘◌ {𝓤, 𝓤, 0} {X = X} {Y = ◌+◌ {0, 𝓤} (𝟙 {0}) X} {Z = λ x'. ℕ∞} r' κ x)} {z = 𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h' (κ x)} (ap {𝓤, 0} {X = X → ℕ∞} {Y = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (λ -'. PRED (-' x)) {x = h'} {x' = ◌∘◌ {𝓤, 𝓤, 0} {X = X} {Y = ◌+◌ {0, 𝓤} (𝟙 {0}) X} {Z = λ x'. ℕ∞} r' κ} b) (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (PRED (SUCC (𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h' (κ x)))) {y = 𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h' (κ x)} {z = 𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h' (κ x)} (PRED-SUCC {y = 𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h' (κ x)}) (refl {x = 𝟙+ {𝓤, 0} {X = X} {Y = ℕ∞} h' (κ x)})))
+
+-- @generated 𝟙+id-is-id
+abbrev pub 𝟙+id-is-id {𝓤} : (X : ◌̇ {𝓤}) → ◌∼◌ {𝓤, 𝓤} (◌+◌ {0, 𝓤} (𝟙 {0}) X) (λ x. ◌+◌ {0, 𝓤} (𝟙 {0}) X) (𝟙+ {𝓤, 𝓤} {X = X} {Y = X} (id {𝓤} {X = X})) (id {𝓤} {X = ◌+◌ {0, 𝓤} (𝟙 {0}) X})
+𝟙+id-is-id X (inl _) = refl {x = 𝟙+ {𝓤, 𝓤} {X = X} {Y = X} (id {𝓤} {X = X}) (inl record {  })}
+𝟙+id-is-id X (inr x) = refl {x = 𝟙+ {𝓤, 𝓤} {X = X} {Y = X} (id {𝓤} {X = X}) (inr x)}
+
+-- @generated id-homomorphism
+abbrev pub id-homomorphism : (fe : FunExt {0, 0}) → is-homomorphism {0} {X = ℕ∞} PRED (id {0} {X = ℕ∞})
+id-homomorphism fe = dfunext {0, 0} (fe₀ fe) ℕ∞ (λ x. ◌+◌ {0, 0} (𝟙 {0}) ℕ∞) (λ x. PRED (id {0} {X = ℕ∞} x)) (λ x. 𝟙+ {0, 0} {X = ℕ∞} {Y = ℕ∞} (id {0} {X = ℕ∞}) (PRED x)) (λ u. ◌⁻¹ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} {x = 𝟙+ {0, 0} {X = ℕ∞} {Y = ℕ∞} (id {0} {X = ℕ∞}) (PRED u)} {y = PRED (id {0} {X = ℕ∞} u)} (𝟙+id-is-id {0} ℕ∞ (PRED u)))
+
+-- @generated PRED-Succ
+abbrev pub PRED-Succ : (u : ℕ∞) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (PRED (Succ u)) (inr u)
+PRED-Succ u = ap {0, 0} {X = ℕ∞} {Y = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} inr {x = Pred record { pr₁ = cons ₁ (u).pr₁ ; pr₂ = d' (u).pr₁ (u).pr₂ }} {x' = u} (Pred-Succ {u = u})
+
+-- @generated PRED-is-the-final-coalgebra
+abbrev pub PRED-is-the-final-coalgebra {𝓤} : (fe₀' : FunExt {0, 0}) → (fe₁ : FunExt {𝓤, 0}) → {X : ◌̇ {𝓤}} → (κ : X → ◌+◌ {0, 𝓤} (𝟙 {0}) X) → Sigma! {𝓤, 𝓤} (X → ℕ∞) (is-homomorphism {𝓤} {X = X} κ)
+PRED-is-the-final-coalgebra fe₀' fe₁ {X = X} κ = record { pr₁ = homomorphism-existence {𝓤} fe₀' fe₁ {X = X} κ ; pr₂ = homomorphism-uniqueness {𝓤} fe₀' fe₁ {X = X} κ }
+
+-- @generated PRED-lc
+abbrev pub PRED-lc : (fe : FunExt {0, 0}) → {u : ℕ∞} → {v : ℕ∞} → (x : ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (PRED u) (PRED v)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u v
+PRED-lc fe {u = u} {v = v} r' = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u {y = SUCC (PRED u)} {z = v} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} {x = SUCC (PRED u)} {y = u} (SUCC-PRED fe {u = u})) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (SUCC (PRED u)) {y = SUCC (PRED v)} {z = v} (ap {0, 0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} {Y = ℕ∞} SUCC {x = 𝟚-induction {0} (λ x. ◌+◌ {0, 0} (𝟙 {0}) ℕ∞) (inl record {  }) (inr (Pred u)) ((u).pr₁ zero)} {x' = PRED v} r') (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (SUCC (PRED v)) {y = v} {z = v} (SUCC-PRED fe {u = v}) (refl {x = v})))
+
+-- @generated SUCC-lc
+abbrev pub SUCC-lc : {y : ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} → {z : ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (SUCC y) (SUCC z)) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} y z
+SUCC-lc {y = y} {z = z} r' = ◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} y {y = PRED (SUCC y)} {z = z} (◌⁻¹ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} {x = PRED (SUCC y)} {y = y} (PRED-SUCC {y = y})) (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (PRED (SUCC y)) {y = PRED (SUCC z)} {z = z} (ap {0, 0} {X = ℕ∞} {Y = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} PRED {x = SUCC y} {x' = SUCC z} r') (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) ℕ∞} (PRED (SUCC z)) {y = z} {z = z} (PRED-SUCC {y = z}) (refl {x = z})))
 

@@ -3,4 +3,5 @@ pub mod FromSetReplacement
 pub mod GivesPropTrunc
 pub mod GivesSetReplacement
 pub mod Large
+pub mod Large-Variation
 pub mod Type'

@@ -25,3 +25,20 @@ make-decimal-with-no-constraint {A = A} f = record { constraint = λ x. No-Const
 abbrev pub Decimal-ℕ-to-ℕ : Decimal {0, 0} ℕ
 Decimal-ℕ-to-ℕ = make-decimal-with-no-constraint {0} {A = ℕ} (λ n x. n)
 
+-- @generated Negative
+pub record Negative {𝓤 𝓥} (A : ◌̇ {𝓤}) : Type (𝓤 ⊔ (𝓥 + 1)) where
+  pub constraint : ℕ → ◌̇ {𝓥}
+  pub fromNeg : (n : ℕ) → (x : constraint n) → A
+
+-- @generated fromNeg₁
+abbrev pub fromNeg₁ {𝓤 𝓥} : {A : ◌̇ {𝓤}} → (r : Negative {𝓤, 𝓥} A) → (n : ℕ) → (x : (r).constraint n) → A
+fromNeg₁ {A = A} r = (r).fromNeg
+
+-- @generated fromℕ₁
+abbrev pub fromℕ₁ {𝓤 𝓥} : {A : ◌̇ {𝓤}} → (r : Decimal {𝓤, 𝓥} A) → (n : ℕ) → (x : (r).constraint n) → A
+fromℕ₁ {A = A} r = (r).fromℕ
+
+-- @generated make-negative-with-no-constraint
+abbrev pub make-negative-with-no-constraint {𝓤} : {A : ◌̇ {𝓤}} → (x : ℕ → (x : No-Constraint) → A) → Negative {𝓤, 0} A
+make-negative-with-no-constraint {A = A} f = record { constraint = λ x. No-Constraint ; fromNeg = f }
+

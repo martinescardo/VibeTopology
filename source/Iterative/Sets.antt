@@ -2,8 +2,8 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 use VibeTopology.Iterative.Multisets as Iterative⋅Multisets
-from VibeTopology.Iterative.Multisets use to-𝕄-＝, ⁅⁻≃⁅, ◌⁅⁻◌, ◌⁅◌, 𝕄-forest, 𝕄-forest-⁅, 𝕄-is-locally-small, 𝕄-root, 𝕄-＝'
-from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.Iterative.Multisets use to-𝕄-＝, ⁅⁻≃⁅, ◌⁅⁻◌, ◌⁅◌, 𝕄-forest-⁅, 𝕄-is-locally-small, 𝕄-＝'
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
 from VibeTopology.MLTT.Pi use id, Π, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
@@ -11,11 +11,15 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use fiber
 from VibeTopology.Ordinals.Notions use extensionally-ordered-types-are-sets
-from VibeTopology.UF.Base use Idtofun
-from VibeTopology.UF.Embeddings use Idtofun-is-embedding, being-embedding-is-prop, embeddings-are-lc, is-embedding, postcomp-is-embedding, pr₁-is-embedding, to-subtype-＝-≃, ∘-is-embedding
+from VibeTopology.UF.Base use Idtofun, apd, transport-ap
+from VibeTopology.UF.Embeddings use Idtofun-is-embedding, being-embedding-is-prop, embedding-criterion-converse, embeddings-are-lc, is-embedding, postcomp-is-embedding, pr₁-is-embedding, to-subtype-＝-≃, ∘-is-embedding
 from VibeTopology.UF.Equiv use equiv-to-prop, qinveq, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
-from VibeTopology.UF.EquivalenceExamples use ＝-flip
+from VibeTopology.UF.EquivalenceExamples use Σ-cong, ＝-flip
 from VibeTopology.UF.FunExt use dfunext
+use VibeTopology.UF.ImageAndSurjection as UF⋅ImageAndSurjection
+from VibeTopology.UF.PairFun use pair-fun-is-embedding-special
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁
+use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-h-isolated, is-set
 from VibeTopology.UF.Size use is-locally-small, subtype-is-locally-small
 from VibeTopology.UF.Subsingletons use is-prop, to-subtype-＝, ×-is-prop
@@ -23,6 +27,7 @@ from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
 from VibeTopology.UF.UA-FunExt use Univalence-gives-Fun-Ext
 from VibeTopology.UF.Univalence use Idtofun-eqtoid, Univalence
 from VibeTopology.W.Type' use W, ssup
+pub mod unions-of-iterative-sets
 
 -- @generated 𝕄
 abbrev pub 𝕄 {𝓤} : ◌̇ {𝓤 + 1}
@@ -30,7 +35,7 @@ abbrev pub 𝕄 {𝓤} : ◌̇ {𝓤 + 1}
 
 -- @generated is-iterative-set
 abbrev pub is-iterative-set {𝓤} : (x : 𝕄 {𝓤}) → ◌̇ {𝓤 + 1}
-is-iterative-set x = elim x as (λ t. ◌̇ {𝓤 + 1}) [ ssup X (φ' → φ'ᴰ) ↦ ◌×'◌ {𝓤 + 1, 𝓤 + 1} (is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') ((x : X) → φ'ᴰ x) ]
+is-iterative-set x = elim x as (λ t'. ◌̇ {𝓤 + 1}) [ ssup X (φ' → φ'ᴰ) ↦ ◌×'◌ {𝓤 + 1, 𝓤 + 1} (is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') ((x : X) → φ'ᴰ x) ]
 
 -- @generated 𝕍
 abbrev pub 𝕍 {𝓤} : ◌̇ {𝓤 + 1}
@@ -38,27 +43,27 @@ abbrev pub 𝕍 {𝓤} : ◌̇ {𝓤 + 1}
 
 -- @generated 𝕍-root
 abbrev pub 𝕍-root {𝓤} : (x : 𝕍 {𝓤}) → ◌̇ {𝓤}
-𝕍-root A = 𝕄-root {𝓤} (A).pr₁
+𝕍-root A' = Iterative⋅Multisets.𝕄-root {𝓤} (A').pr₁
 
 -- @generated being-iset-is-prop
 abbrev pub being-iset-is-prop {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (M : 𝕄 {𝓤}) → is-prop {𝓤 + 1} (is-iterative-set {𝓤} M)
-being-iset-is-prop ua₀ ua₁ x = elim x as (λ t. is-prop {𝓤 + 1} (is-iterative-set {𝓤} t)) [ ssup X (φ' → φ'ᴰ) ↦ ×-is-prop {𝓤 + 1, 𝓤 + 1} (is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') (Π {𝓤, 𝓤 + 1} {X = X} (λ x. is-iterative-set {𝓤} (φ' x))) (being-embedding-is-prop {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤 ⊔ (𝓤 + 1), 𝓤 ⊔ (𝓤 + 1)} ua₁ ua₁) {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') (Π-is-prop {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) {X = X} (λ x. is-iterative-set {𝓤} (φ' x)) (λ x. φ'ᴰ x)) ]
+being-iset-is-prop ua₀ ua₁ x = elim x as (λ t'. is-prop {𝓤 + 1} (is-iterative-set {𝓤} t')) [ ssup X (φ' → φ'ᴰ) ↦ ×-is-prop {𝓤 + 1, 𝓤 + 1} (is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') (Π {𝓤, 𝓤 + 1} {X = X} (λ x. is-iterative-set {𝓤} (φ' x))) (being-embedding-is-prop {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤 ⊔ (𝓤 + 1), 𝓤 ⊔ (𝓤 + 1)} ua₁ ua₁) {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') (Π-is-prop {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) {X = X} (λ x. is-iterative-set {𝓤} (φ' x)) (λ x. φ'ᴰ x)) ]
 
 -- @generated to-𝕍-＝
-abbrev pub to-𝕍-＝ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (γ : Y → 𝕄 {𝓤}) → (x : Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) (λ p'. ◌＝◌ {𝓤 + 1} {X = X → 𝕄 {𝓤}} φ' (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. 𝕄 {𝓤}} γ (Idtofun {𝓤} {X = X} {Y = Y} p')))) → (i : is-iterative-set {𝓤} (ssup X φ')) → (j : is-iterative-set {𝓤} (ssup Y γ)) → -Id {𝓤 + 1} (𝕍 {𝓤}) record { pr₁ = ssup X φ' ; pr₂ = i } record { pr₁ = ssup Y γ ; pr₂ = j }
-to-𝕍-＝ ua₀ ua₁ X Y φ' γ σ i j = to-subtype-＝ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} {A = is-iterative-set {𝓤}} {x = ssup X φ'} {y = ssup Y γ} {a = i} {b = j} (being-iset-is-prop {𝓤} ua₀ ua₁) (to-𝕄-＝ {𝓤} X Y φ' γ σ)
+abbrev pub to-𝕍-＝ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (γ : Y → 𝕄 {𝓤}) → (x : Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) (λ p'. ◌＝◌ {𝓤 + 1} {X = X → 𝕄 {𝓤}} φ' (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. 𝕄 {𝓤}} γ (Idtofun {𝓤} {X = X} {Y = Y} p')))) → (i' : is-iterative-set {𝓤} (ssup X φ')) → (j : is-iterative-set {𝓤} (ssup Y γ)) → -Id {𝓤 + 1} (𝕍 {𝓤}) record { pr₁ = ssup X φ' ; pr₂ = i' } record { pr₁ = ssup Y γ ; pr₂ = j }
+to-𝕍-＝ ua₀ ua₁ X Y φ' γ σ i' j = to-subtype-＝ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} {A = is-iterative-set {𝓤}} {x = ssup X φ'} {y = ssup Y γ} {a = i'} {b = j} (being-iset-is-prop {𝓤} ua₀ ua₁) (to-𝕄-＝ {𝓤} X Y φ' γ σ)
 
 -- @generated II₁
-abbrev pub II₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕄 {𝓤}} φ') → (M : Iterative⋅Multisets.𝕄 {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} M) X} {Y = 𝕄-root {𝓤} M → 𝕄 {𝓤}} (◌∘◌ {𝓤 + 1, 𝓤, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} M) X} {Y = 𝕄-root {𝓤} M → X} {Z = λ x. 𝕄-root {𝓤} M → 𝕄 {𝓤}} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕄-root {𝓤} M} {Y = X} {Z = λ x. 𝕄 {𝓤}} φ') (Idtofun {𝓤} {X = 𝕄-root {𝓤} M} {Y = X}))
-II₁ ua₀ ua₁ X φ' φ_emb M = ∘-is-embedding {𝓤 + 1, 𝓤, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} M) X) (𝕄-root {𝓤} M → X) (𝕄-root {𝓤} M → 𝕄 {𝓤}) (Idtofun {𝓤} {X = 𝕄-root {𝓤} M} {Y = X}) (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕄-root {𝓤} M} {Y = X} {Z = λ x. 𝕄 {𝓤}} φ') (Idtofun-is-embedding {𝓤} ua₀ (Univalence-gives-Fun-Ext {𝓤 + 1, 𝓤} ua₁ ua₁) (𝕄-root {𝓤} M) X) (postcomp-is-embedding {𝓤, 𝓤 + 1, 𝓤} (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) {X = X} {Y = 𝕄 {𝓤}} (𝕄-root {𝓤} M) φ' φ_emb)
+abbrev pub II₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕄 {𝓤}} φ') → (M : Iterative⋅Multisets.𝕄 {𝓤}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} M) X} {Y = Iterative⋅Multisets.𝕄-root {𝓤} M → 𝕄 {𝓤}} (◌∘◌ {𝓤 + 1, 𝓤, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} M) X} {Y = Iterative⋅Multisets.𝕄-root {𝓤} M → X} {Z = λ x. Iterative⋅Multisets.𝕄-root {𝓤} M → 𝕄 {𝓤}} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = X} {Z = λ x. 𝕄 {𝓤}} φ') (Idtofun {𝓤} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = X}))
+II₁ ua₀ ua₁ X φ' φ_emb M = ∘-is-embedding {𝓤 + 1, 𝓤, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} M) X) (Iterative⋅Multisets.𝕄-root {𝓤} M → X) (Iterative⋅Multisets.𝕄-root {𝓤} M → 𝕄 {𝓤}) (Idtofun {𝓤} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = X}) (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = X} {Z = λ x. 𝕄 {𝓤}} φ') (Idtofun-is-embedding {𝓤} ua₀ (Univalence-gives-Fun-Ext {𝓤 + 1, 𝓤} ua₁ ua₁) (Iterative⋅Multisets.𝕄-root {𝓤} M) X) (postcomp-is-embedding {𝓤, 𝓤 + 1, 𝓤} (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) {X = X} {Y = 𝕄 {𝓤}} (Iterative⋅Multisets.𝕄-root {𝓤} M) φ' φ_emb)
 
 -- @generated I₁
-abbrev pub I₁ {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕄 {𝓤}} φ') → (M : Iterative⋅Multisets.𝕄 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X φ') M) (fiber {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} M) X} {Y = 𝕄-root {𝓤} M → 𝕄 {𝓤}} (λ x x'. φ' (Idtofun {𝓤} {X = 𝕄-root {𝓤} M} {Y = X} x x')) (𝕄-forest {𝓤} M))
-I₁ X φ' φ_emb M = let r = fiber {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} M) X} {Y = 𝕄-root {𝓤} M → 𝕄 {𝓤}} (λ x x'. φ' (Idtofun {𝓤} {X = 𝕄-root {𝓤} M} {Y = X} x x')) (𝕄-forest {𝓤} M) in let r' = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} M) (𝕄-root {𝓤} (ssup X φ')) in ◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X φ') M) (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} M (ssup X φ')) r (＝-flip {𝓤 + 1} (Iterative⋅Multisets.𝕄 {𝓤}) (ssup X φ') M) (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} M (ssup X φ')) (fiber {𝓤 + 1, 𝓤 + 1} {X = r'} {Y = 𝕄-root {𝓤} M → Iterative⋅Multisets.𝕄 {𝓤}} (◌∘◌ {𝓤 + 1, 𝓤, 𝓤 + 1} {X = r'} {Y = 𝕄-root {𝓤} M → 𝕄-root {𝓤} (ssup X φ')} {Z = λ x. 𝕄-root {𝓤} M → Iterative⋅Multisets.𝕄 {𝓤}} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = 𝕄-root {𝓤} M} {Y = 𝕄-root {𝓤} (ssup X φ')} {Z = λ x. Iterative⋅Multisets.𝕄 {𝓤}} (𝕄-forest {𝓤} (ssup X φ'))) (Idtofun {𝓤} {X = 𝕄-root {𝓤} M} {Y = 𝕄-root {𝓤} (ssup X φ')})) (𝕄-forest {𝓤} M)) r (𝕄-＝' {𝓤} M (ssup X φ')) (◌■ {𝓤 + 1} r))
+abbrev pub I₁ {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕄 {𝓤}} φ') → (M : Iterative⋅Multisets.𝕄 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X φ') M) (fiber {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} M) X} {Y = Iterative⋅Multisets.𝕄-root {𝓤} M → 𝕄 {𝓤}} (λ x x'. φ' (Idtofun {𝓤} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = X} x x')) (Iterative⋅Multisets.𝕄-forest {𝓤} M))
+I₁ X φ' φ_emb M = let r = fiber {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} M) X} {Y = Iterative⋅Multisets.𝕄-root {𝓤} M → 𝕄 {𝓤}} (λ x x'. φ' (Idtofun {𝓤} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = X} x x')) (Iterative⋅Multisets.𝕄-forest {𝓤} M) in let r' = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} M) (Iterative⋅Multisets.𝕄-root {𝓤} (ssup X φ')) in ◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X φ') M) (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} M (ssup X φ')) r (＝-flip {𝓤 + 1} (Iterative⋅Multisets.𝕄 {𝓤}) (ssup X φ') M) (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} M (ssup X φ')) (fiber {𝓤 + 1, 𝓤 + 1} {X = r'} {Y = Iterative⋅Multisets.𝕄-root {𝓤} M → Iterative⋅Multisets.𝕄 {𝓤}} (◌∘◌ {𝓤 + 1, 𝓤, 𝓤 + 1} {X = r'} {Y = Iterative⋅Multisets.𝕄-root {𝓤} M → Iterative⋅Multisets.𝕄-root {𝓤} (ssup X φ')} {Z = λ x. Iterative⋅Multisets.𝕄-root {𝓤} M → Iterative⋅Multisets.𝕄 {𝓤}} (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (ssup X φ')} {Z = λ x. Iterative⋅Multisets.𝕄 {𝓤}} (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ'))) (Idtofun {𝓤} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (ssup X φ')})) (Iterative⋅Multisets.𝕄-forest {𝓤} M)) r (𝕄-＝' {𝓤} M (ssup X φ')) (◌■ {𝓤 + 1} r))
 
 -- @generated III₁
 abbrev pub III₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕄 {𝓤}} φ') → (M : Iterative⋅Multisets.𝕄 {𝓤}) → is-prop {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (ssup X φ') M)
-III₁ ua₀ ua₁ X φ' φ_emb M = equiv-to-prop {𝓤 + 1, 𝓤 + 1} (fiber {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} M) X} {Y = 𝕄-root {𝓤} M → 𝕄 {𝓤}} (λ x x'. φ' (Idtofun {𝓤} {X = 𝕄-root {𝓤} M} {Y = X} x x')) (𝕄-forest {𝓤} M)) (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X φ') M) (I₁ {𝓤} X φ' φ_emb M) (II₁ {𝓤} ua₀ ua₁ X φ' φ_emb M (𝕄-forest {𝓤} M))
+III₁ ua₀ ua₁ X φ' φ_emb M = equiv-to-prop {𝓤 + 1, 𝓤 + 1} (fiber {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} M) X} {Y = Iterative⋅Multisets.𝕄-root {𝓤} M → 𝕄 {𝓤}} (λ x x'. φ' (Idtofun {𝓤} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = X} x x')) (Iterative⋅Multisets.𝕄-forest {𝓤} M)) (◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X φ') M) (I₁ {𝓤} X φ' φ_emb M) (II₁ {𝓤} ua₀ ua₁ X φ' φ_emb M (Iterative⋅Multisets.𝕄-forest {𝓤} M))
 
 -- @generated 𝕄-ssup-is-h-isolated
 abbrev pub 𝕄-ssup-is-h-isolated {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ' : X → 𝕄 {𝓤}) → (x : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕄 {𝓤}} φ') → is-h-isolated {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X φ')
@@ -70,77 +75,77 @@ isets-are-h-isolated ua₀ ua₁ (ssup X φ') r = λ y. 𝕄-ssup-is-h-isolated 
 
 -- @generated ◌⊆◌
 abbrev pub ◌⊆◌ {𝓤} : (x : 𝕍 {𝓤}) → (x' : 𝕍 {𝓤}) → ◌̇ {𝓤 + 1}
-◌⊆◌ A B = (C : 𝕍 {𝓤}) → ◌⁅◌ {𝓤} (C).pr₁ (A).pr₁ → ◌⁅◌ {𝓤} (C).pr₁ (B).pr₁
+◌⊆◌ A' B = (C : 𝕍 {𝓤}) → ◌⁅◌ {𝓤} (C).pr₁ (A').pr₁ → ◌⁅◌ {𝓤} (C).pr₁ (B).pr₁
 
 -- @generated II
-abbrev pub II {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (y : Y) → Sigma {𝓤, 𝓤 + 1} X (λ x. ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' x) (γ y))
-II X φ' φ_emb g Y γ γ_emb h u v y = v record { pr₁ = γ y ; pr₂ = h y } (𝕄-forest-⁅ {𝓤} (ssup Y γ) y)
+abbrev pub II {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (y : Y) → Sigma {𝓤, 𝓤 + 1} X (λ x. ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' x) (γ y))
+II X φ' φ_emb g Y γ γ_emb h' u v y = v record { pr₁ = γ y ; pr₂ = h' y } (𝕄-forest-⁅ {𝓤} (ssup Y γ) y)
 
 -- @generated f⁻¹
-abbrev pub f⁻¹ {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : Y) → X
-f⁻¹ X φ' φ_emb g Y γ γ_emb h u v y = (II {𝓤} X φ' φ_emb g Y γ γ_emb h u v y).pr₁
+abbrev pub f⁻¹ {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : Y) → X
+f⁻¹ X φ' φ_emb g Y γ γ_emb h' u v y = (II {𝓤} X φ' φ_emb g Y γ γ_emb h' u v y).pr₁
 
 -- @generated I
-abbrev pub I {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : X) → Sigma {𝓤, 𝓤 + 1} Y (λ y. ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (γ y) (φ' x))
-I X φ' φ_emb g Y γ γ_emb h u v x = u record { pr₁ = φ' x ; pr₂ = g x } (𝕄-forest-⁅ {𝓤} (ssup X φ') x)
+abbrev pub I {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : X) → Sigma {𝓤, 𝓤 + 1} Y (λ y. ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (γ y) (φ' x))
+I X φ' φ_emb g Y γ γ_emb h' u v x = u record { pr₁ = φ' x ; pr₂ = g x } (𝕄-forest-⁅ {𝓤} (ssup X φ') x)
 
 -- @generated f
-abbrev pub f {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : X) → Y
-f X φ' φ_emb g Y γ γ_emb h u v x = (I {𝓤} X φ' φ_emb g Y γ γ_emb h u v x).pr₁
+abbrev pub f {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : X) → Y
+f X φ' φ_emb g Y γ γ_emb h' u v x = (I {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x).pr₁
 
 -- @generated ε
-abbrev pub ε {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌∼◌ {𝓤, 𝓤} Y (λ x. Y) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = Y} {Y = X} {Z = λ x. Y} (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v) (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v)) (id {𝓤} {X = Y})
-ε X φ' φ_emb g Y γ γ_emb h u v y = embeddings-are-lc {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ γ_emb (◌∘◌ {𝓤, 𝓤, 𝓤} {X = Y} {Y = X} {Z = λ x. Y} (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v) (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v) y) (id {𝓤} {X = Y} y) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v y))) {y = φ' (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v y)} {z = γ (id {𝓤} {X = Y} y)} (I {𝓤} X φ' φ_emb g Y γ γ_emb h u v (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v y)).pr₂ (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (φ' (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v y)) {y = γ y} {z = γ (id {𝓤} {X = Y} y)} (II {𝓤} X φ' φ_emb g Y γ γ_emb h u v y).pr₂ (refl {x = γ y})))
+abbrev pub ε {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌∼◌ {𝓤, 𝓤} Y (λ x. Y) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = Y} {Y = X} {Z = λ x. Y} (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v) (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v)) (id {𝓤} {X = Y})
+ε X φ' φ_emb g Y γ γ_emb h' u v y = embeddings-are-lc {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ γ_emb (◌∘◌ {𝓤, 𝓤, 𝓤} {X = Y} {Y = X} {Z = λ x. Y} (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v) (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v) y) (id {𝓤} {X = Y} y) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v y))) {y = φ' (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v y)} {z = γ (id {𝓤} {X = Y} y)} (I {𝓤} X φ' φ_emb g Y γ γ_emb h' u v (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v y)).pr₂ (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (φ' (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v y)) {y = γ y} {z = γ (id {𝓤} {X = Y} y)} (II {𝓤} X φ' φ_emb g Y γ γ_emb h' u v y).pr₂ (refl {x = γ y})))
 
 -- @generated η
-abbrev pub η {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} {Z = λ x. X} (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v) (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v)) (id {𝓤} {X = X})
-η X φ' φ_emb g Y γ γ_emb h u v x = embeddings-are-lc {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} φ' φ_emb (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} {Z = λ x'. X} (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v) (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v) x) (id {𝓤} {X = X} x) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v x))) {y = γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v x)} {z = φ' (id {𝓤} {X = X} x)} (II {𝓤} X φ' φ_emb g Y γ γ_emb h u v (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v x)).pr₂ (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v x)) {y = φ' x} {z = φ' (id {𝓤} {X = X} x)} (I {𝓤} X φ' φ_emb g Y γ γ_emb h u v x).pr₂ (refl {x = φ' x})))
+abbrev pub η {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} {Z = λ x. X} (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v) (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v)) (id {𝓤} {X = X})
+η X φ' φ_emb g Y γ γ_emb h' u v x = embeddings-are-lc {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} φ' φ_emb (◌∘◌ {𝓤, 𝓤, 𝓤} {X = X} {Y = Y} {Z = λ x'. X} (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v) (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v) x) (id {𝓤} {X = X} x) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' (f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x))) {y = γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x)} {z = φ' (id {𝓤} {X = X} x)} (II {𝓤} X φ' φ_emb g Y γ γ_emb h' u v (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x)).pr₂ (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x)) {y = φ' x} {z = φ' (id {𝓤} {X = X} x)} (I {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x).pr₂ (refl {x = φ' x})))
 
 -- @generated 𝕗
-abbrev pub 𝕗 {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌≃◌ {𝓤, 𝓤} X Y
-𝕗 X φ' φ_emb g Y γ γ_emb h u v = qinveq {𝓤, 𝓤} {X = X} {Y = Y} (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v) record { pr₁ = f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h u v ; pr₂ = record { pr₁ = η {𝓤} X φ' φ_emb g Y γ γ_emb h u v ; pr₂ = ε {𝓤} X φ' φ_emb g Y γ γ_emb h u v } }
+abbrev pub 𝕗 {𝓤} : (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌≃◌ {𝓤, 𝓤} X Y
+𝕗 X φ' φ_emb g Y γ γ_emb h' u v = qinveq {𝓤, 𝓤} {X = X} {Y = Y} (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v) record { pr₁ = f⁻¹ {𝓤} X φ' φ_emb g Y γ γ_emb h' u v ; pr₂ = record { pr₁ = η {𝓤} X φ' φ_emb g Y γ γ_emb h' u v ; pr₂ = ε {𝓤} X φ' φ_emb g Y γ γ_emb h' u v } }
 
 -- @generated p
-abbrev pub p {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y
-p ua X φ' φ_emb g Y γ γ_emb h u v = (ua X Y).pr₁.pr₁ (𝕗 {𝓤} X φ' φ_emb g Y γ γ_emb h u v)
+abbrev pub p {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y
+p ua X φ' φ_emb g Y γ γ_emb h' u v = (ua X Y).pr₁.pr₁ (𝕗 {𝓤} X φ' φ_emb g Y γ γ_emb h' u v)
 
 -- @generated III
-abbrev pub III {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌＝◌ {𝓤} {X = X → Y} (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v)) (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v)
-III ua X φ' φ_emb g Y γ γ_emb h u v = Idtofun-eqtoid {𝓤} ua {X = X} {Y = Y} (𝕗 {𝓤} X φ' φ_emb g Y γ γ_emb h u v)
+abbrev pub III {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌＝◌ {𝓤} {X = X → Y} (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v)) (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v)
+III ua X φ' φ_emb g Y γ γ_emb h' u v = Idtofun-eqtoid {𝓤} ua {X = X} {Y = Y} (𝕗 {𝓤} X φ' φ_emb g Y γ γ_emb h' u v)
 
 -- @generated IV
-abbrev pub IV {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : X) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' x) (γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v) x))
-IV ua X φ' φ_emb g Y γ γ_emb h u v = let r = Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v) in λ x. ◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' x) {y = γ (I {𝓤} X φ' φ_emb g Y γ γ_emb h u v x).pr₁} {z = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v) x)} (◌⁻¹ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} {x = γ (I {𝓤} X φ' φ_emb g Y γ γ_emb h u v x).pr₁} {y = φ' x} (I {𝓤} X φ' φ_emb g Y γ γ_emb h u v x).pr₂) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h u v x)) {y = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v) x)} {z = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v) x)} (ap {𝓤, 𝓤 + 1} {X = X → Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (λ -'. γ (-' x)) {x = f {𝓤} X φ' φ_emb g Y γ γ_emb h u v} {x' = r} (◌⁻¹ {𝓤} {X = X → Y} {x = r} {y = f {𝓤} X φ' φ_emb g Y γ γ_emb h u v} (III {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v))) (refl {x = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h u v) x)}))
+abbrev pub IV {𝓤} : (ua : Univalence {𝓤}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → (x : X) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' x) (γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v) x))
+IV ua X φ' φ_emb g Y γ γ_emb h' u v = let r = Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v) in λ x. ◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (φ' x) {y = γ (I {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x).pr₁} {z = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v) x)} (◌⁻¹ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} {x = γ (I {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x).pr₁} {y = φ' x} (I {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x).pr₂) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (γ (f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v x)) {y = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v) x)} {z = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v) x)} (ap {𝓤, 𝓤 + 1} {X = X → Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (λ -'. γ (-' x)) {x = f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v} {x' = r} (◌⁻¹ {𝓤} {X = X → Y} {x = r} {y = f {𝓤} X φ' φ_emb g Y γ γ_emb h' u v} (III {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v))) (refl {x = γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua X φ' φ_emb g Y γ γ_emb h' u v) x)}))
 
 -- @generated V'
-abbrev pub V' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h } }
-V' ua₀ ua₁ X φ' φ_emb g Y γ γ_emb h u v = to-𝕍-＝ {𝓤} ua₀ ua₁ X Y φ' γ record { pr₁ = p {𝓤} ua₀ X φ' φ_emb g Y γ γ_emb h u v ; pr₂ = dfunext {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) X (λ x. 𝕄 {𝓤}) φ' (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. 𝕄 {𝓤}} γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua₀ X φ' φ_emb g Y γ γ_emb h u v))) (IV {𝓤} ua₀ X φ' φ_emb g Y γ γ_emb h u v) } record { pr₁ = φ_emb ; pr₂ = g } record { pr₁ = γ_emb ; pr₂ = h }
+abbrev pub V' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (g : (x : X) → is-iterative-set {𝓤} (φ' x)) → (Y : ◌̇ {𝓤}) → (γ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (γ_emb : is-embedding {𝓤, 𝓤 + 1} {X = Y} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} γ) → (h' : (x : Y) → is-iterative-set {𝓤} (γ x)) → (u : ◌⊆◌ {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }) → (v : ◌⊆◌ {𝓤} record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } } record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } }) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = g } } record { pr₁ = ssup Y γ ; pr₂ = record { pr₁ = γ_emb ; pr₂ = h' } }
+V' ua₀ ua₁ X φ' φ_emb g Y γ γ_emb h' u v = to-𝕍-＝ {𝓤} ua₀ ua₁ X Y φ' γ record { pr₁ = p {𝓤} ua₀ X φ' φ_emb g Y γ γ_emb h' u v ; pr₂ = dfunext {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) X (λ x. 𝕄 {𝓤}) φ' (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. 𝕄 {𝓤}} γ (Idtofun {𝓤} {X = X} {Y = Y} (p {𝓤} ua₀ X φ' φ_emb g Y γ γ_emb h' u v))) (IV {𝓤} ua₀ X φ' φ_emb g Y γ γ_emb h' u v) } record { pr₁ = φ_emb ; pr₂ = g } record { pr₁ = γ_emb ; pr₂ = h' }
 
 -- @generated ∈-is-extensional
-abbrev ∈-is-extensional-split-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (A₂ : is-iterative-set {𝓤} A₁) → (B₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (B₂ : is-iterative-set {𝓤} B₁) → (x : ◌⊆◌ {𝓤} record { pr₁ = A₁ ; pr₂ = A₂ } record { pr₁ = B₁ ; pr₂ = B₂ }) → (x' : ◌⊆◌ {𝓤} record { pr₁ = B₁ ; pr₂ = B₂ } record { pr₁ = A₁ ; pr₂ = A₂ }) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = A₁ ; pr₂ = A₂ } record { pr₁ = B₁ ; pr₂ = B₂ }
+abbrev ∈-is-extensional-split-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A₁' : Iterative⋅Multisets.𝕄 {𝓤}) → (A₂ : is-iterative-set {𝓤} A₁') → (B₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (B₂ : is-iterative-set {𝓤} B₁) → (x : ◌⊆◌ {𝓤} record { pr₁ = A₁' ; pr₂ = A₂ } record { pr₁ = B₁ ; pr₂ = B₂ }) → (x' : ◌⊆◌ {𝓤} record { pr₁ = B₁ ; pr₂ = B₂ } record { pr₁ = A₁' ; pr₂ = A₂ }) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = A₁' ; pr₂ = A₂ } record { pr₁ = B₁ ; pr₂ = B₂ }
 ∈-is-extensional-split-split ua₀ ua₁ (ssup X φ') r (ssup Y γ) r' u v = V' {𝓤} ua₀ ua₁ X φ' (r).pr₁ (r).pr₂ Y γ (r').pr₁ (r').pr₂ u v
 
-abbrev ∈-is-extensional-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (A₂ : is-iterative-set {𝓤} A₁) → (B : 𝕍 {𝓤}) → (x : ◌⊆◌ {𝓤} record { pr₁ = A₁ ; pr₂ = A₂ } B) → (x' : ◌⊆◌ {𝓤} B record { pr₁ = A₁ ; pr₂ = A₂ }) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = A₁ ; pr₂ = A₂ } B
-∈-is-extensional-split ua₀ ua₁ A₁ A₂ B x x' = ∈-is-extensional-split-split {𝓤} ua₀ ua₁ A₁ A₂ (B).pr₁ (B).pr₂ x x'
+abbrev ∈-is-extensional-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A₁' : Iterative⋅Multisets.𝕄 {𝓤}) → (A₂ : is-iterative-set {𝓤} A₁') → (B : 𝕍 {𝓤}) → (x : ◌⊆◌ {𝓤} record { pr₁ = A₁' ; pr₂ = A₂ } B) → (x' : ◌⊆◌ {𝓤} B record { pr₁ = A₁' ; pr₂ = A₂ }) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} record { pr₁ = A₁' ; pr₂ = A₂ } B
+∈-is-extensional-split ua₀ ua₁ A₁' A₂ B x x' = ∈-is-extensional-split-split {𝓤} ua₀ ua₁ A₁' A₂ (B).pr₁ (B).pr₂ x x'
 
-abbrev pub ∈-is-extensional {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → (x : ◌⊆◌ {𝓤} A B) → (x' : ◌⊆◌ {𝓤} B A) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} A B
-∈-is-extensional ua₀ ua₁ A B x x' = ∈-is-extensional-split {𝓤} ua₀ ua₁ (A).pr₁ (A).pr₂ B x x'
+abbrev pub ∈-is-extensional {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → (x : ◌⊆◌ {𝓤} A' B) → (x' : ◌⊆◌ {𝓤} B A') → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} A' B
+∈-is-extensional ua₀ ua₁ A' B x x' = ∈-is-extensional-split {𝓤} ua₀ ua₁ (A').pr₁ (A').pr₂ B x x'
 
 -- @generated ◌∈◌
 abbrev pub ◌∈◌ {𝓤} : (x : 𝕍 {𝓤}) → (x' : 𝕍 {𝓤}) → ◌̇ {𝓤 + 1}
-◌∈◌ A B = ◌⁅◌ {𝓤} (A).pr₁ (B).pr₁
+◌∈◌ A' B = ◌⁅◌ {𝓤} (A').pr₁ (B).pr₁
 
 -- @generated ∈-is-prop-valued-split
 abbrev pub ∈-is-prop-valued-split {𝓤} : (pr₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (pr₂ : is-iterative-set {𝓤} pr₁) → (pr₁' : Iterative⋅Multisets.𝕄 {𝓤}) → (pr₂' : is-iterative-set {𝓤} pr₁') → is-prop {𝓤 + 1} (◌∈◌ {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ } record { pr₁ = pr₁' ; pr₂ = pr₂' })
 ∈-is-prop-valued-split M pr₂ (ssup X φ') r = (r).pr₁ M
 
 -- @generated ∈-is-prop-valued
-abbrev pub ∈-is-prop-valued {𝓤} : (A : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → is-prop {𝓤 + 1} (◌∈◌ {𝓤} A B)
-∈-is-prop-valued A B = ∈-is-prop-valued-split {𝓤} (A).pr₁ (A).pr₂ (B).pr₁ (B).pr₂
+abbrev pub ∈-is-prop-valued {𝓤} : (A' : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → is-prop {𝓤 + 1} (◌∈◌ {𝓤} A' B)
+∈-is-prop-valued A' B = ∈-is-prop-valued-split {𝓤} (A').pr₁ (A').pr₂ (B).pr₁ (B).pr₂
 
 -- @generated 𝕍-is-set
 abbrev pub 𝕍-is-set {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → is-set {𝓤 + 1} (𝕍 {𝓤})
-𝕍-is-set ua₀ ua₁ x y = extensionally-ordered-types-are-sets {𝓤 + 1, 𝓤 + 1} {X = 𝕍 {𝓤}} (λ A B. ◌⁅◌ {𝓤} (A).pr₁ (B).pr₁) (Univalence-gives-Fun-Ext {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (Univalence-gives-Fun-Ext {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (∈-is-prop-valued {𝓤}) (∈-is-extensional {𝓤} ua₀ ua₁) x y
+𝕍-is-set ua₀ ua₁ x y = extensionally-ordered-types-are-sets {𝓤 + 1, 𝓤 + 1} {X = 𝕍 {𝓤}} (λ A' B. ◌⁅◌ {𝓤} (A').pr₁ (B).pr₁) (Univalence-gives-Fun-Ext {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (Univalence-gives-Fun-Ext {𝓤 + 1, 𝓤 + 1} ua₁ ua₁) (∈-is-prop-valued {𝓤}) (∈-is-extensional {𝓤} ua₀ ua₁) x y
 
 -- @generated underlying-mset
 abbrev pub underlying-mset {𝓤} : (x : 𝕍 {𝓤}) → 𝕄 {𝓤}
@@ -172,9 +177,173 @@ abbrev pub 𝕍-is-locally-small {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁
 
 -- @generated ◌∈⁻◌
 abbrev pub ◌∈⁻◌ {𝓤} : (x : 𝕍 {𝓤}) → (x' : 𝕍 {𝓤}) → ◌̇ {𝓤}
-◌∈⁻◌ A B = ◌⁅⁻◌ {𝓤} (A).pr₁ (B).pr₁
+◌∈⁻◌ A' B = ◌⁅⁻◌ {𝓤} (A').pr₁ (B).pr₁
 
 -- @generated ∈⁻≃∈
-abbrev pub ∈⁻≃∈ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (◌∈◌ {𝓤} A B) (◌∈⁻◌ {𝓤} A B)
-∈⁻≃∈ ua₀ ua₁ A B = ⁅⁻≃⁅ {𝓤} ua₀ ua₁ (A).pr₁ (B).pr₁
+abbrev pub ∈⁻≃∈ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (◌∈◌ {𝓤} A' B) (◌∈⁻◌ {𝓤} A' B)
+∈⁻≃∈ ua₀ ua₁ A' B = ⁅⁻≃⁅ {𝓤} ua₀ ua₁ (A').pr₁ (B).pr₁
+
+-- @generated 𝕄-forest
+abbrev pub 𝕄-forest {𝓤} : (M : Iterative⋅Multisets.𝕄 {𝓤}) → (x : Iterative⋅Multisets.𝕄-root {𝓤} M) → Iterative⋅Multisets.𝕄 {𝓤}
+𝕄-forest = Iterative⋅Multisets.𝕄-forest {𝓤}
+
+-- @generated 𝕄-root
+abbrev pub 𝕄-root {𝓤} : (x : Iterative⋅Multisets.𝕄 {𝓤}) → ◌̇ {𝓤}
+𝕄-root = Iterative⋅Multisets.𝕄-root {𝓤}
+
+-- @generated 𝕄-subtrees-are-iterative
+abbrev pub 𝕄-subtrees-are-iterative {𝓤} : (M : 𝕄 {𝓤}) → (x : is-iterative-set {𝓤} M) → (x' : 𝕄-root {𝓤} M) → is-iterative-set {𝓤} (𝕄-forest {𝓤} M x')
+𝕄-subtrees-are-iterative (ssup x φ') = λ r. (r).pr₂
+
+-- @generated 𝕍-forest
+abbrev pub 𝕍-forest {𝓤} : (A' : 𝕍 {𝓤}) → (x : 𝕍-root {𝓤} A') → 𝕍 {𝓤}
+𝕍-forest A' x = record { pr₁ = Iterative⋅Multisets.𝕄-forest {𝓤} (A').pr₁ x ; pr₂ = 𝕄-subtrees-are-iterative {𝓤} (A').pr₁ (A').pr₂ x }
+
+-- @generated 𝕍-forest-is-embedding-split
+abbrev pub 𝕍-forest-is-embedding-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pr₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (pr₂ : is-iterative-set {𝓤} pr₁) → is-embedding {𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ }} {Y = 𝕍 {𝓤}} (𝕍-forest {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ })
+𝕍-forest-is-embedding-split ua₀ ua₁ (ssup X φ') r = pair-fun-is-embedding-special {𝓤, 𝓤 + 1, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (is-iterative-set {𝓤}) φ' (r).pr₂ (r).pr₁ (being-iset-is-prop {𝓤} ua₀ ua₁)
+
+-- @generated 𝕍-forest-is-embedding
+abbrev pub 𝕍-forest-is-embedding {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → is-embedding {𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} A'} {Y = 𝕍 {𝓤}} (𝕍-forest {𝓤} A')
+𝕍-forest-is-embedding ua₀ ua₁ A' = 𝕍-forest-is-embedding-split {𝓤} ua₀ ua₁ (A').pr₁ (A').pr₂
+
+-- @generated I₂
+abbrev pub I₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (x : X) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (underlying-mset {𝓤} (ϕ x)) (underlying-mset {𝓤} A')) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (ϕ x) A')
+I₂ ua₀ ua₁ A' X ϕ e x = embedding-criterion-converse {𝓤 + 1, 𝓤 + 1} {X = 𝕍 {𝓤}} {Y = 𝕄 {𝓤}} (λ r. (r).pr₁) (underlying-mset-is-embedding {𝓤} ua₀ ua₁) (ϕ x) A'
+
+-- @generated ∈-behaviour
+abbrev pub ∈-behaviour {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌∈◌ {𝓤} A' (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) (Sigma {𝓤, 𝓤 + 1} X (λ x. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (ϕ x) A'))
+∈-behaviour ua₀ ua₁ A' X ϕ e = let r = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤}) in ◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (Sigma {𝓤, 𝓤 + 1} X (λ x. ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (ϕ x).pr₁ (A').pr₁)) (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 + 1} {X = X} (λ x. ◌＝◌ {𝓤 + 1} {X = r} (ϕ x) A')) (Sigma {𝓤, 𝓤 + 1} X (λ x. ◌＝◌ {𝓤 + 1} {X = r} (ϕ x) A')) (Σ-cong {𝓤, 𝓤 + 1, 𝓤 + 1} {X = X} (λ x. ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (underlying-mset {𝓤} (ϕ x)) (underlying-mset {𝓤} A')) (λ x. ◌＝◌ {𝓤 + 1} {X = r} (ϕ x) A') (I₂ {𝓤} ua₀ ua₁ A' X ϕ e)) (◌■ {𝓤 + 1} (Sigma {𝓤, 𝓤 + 1} X (λ x. ◌＝◌ {𝓤 + 1} {X = r} (ϕ x) A')))
+
+-- @generated 𝕍-η'-split
+abbrev pub 𝕍-η'-split {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pr₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (pr₂ : is-iterative-set {𝓤} pr₁) → (e : is-embedding {𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ }} {Y = 𝕍 {𝓤}} (𝕍-forest {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ })) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ }) (𝕍-forest {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ }) e) record { pr₁ = pr₁ ; pr₂ = pr₂ }
+𝕍-η'-split ua₀ ua₁ (ssup x φ') pr₂ e = to-subtype-＝ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} {A = is-iterative-set {𝓤}} {x = ssup (𝕍-root {𝓤} record { pr₁ = ssup x φ' ; pr₂ = pr₂ }) (λ x'. (𝕍-forest {𝓤} record { pr₁ = ssup x φ' ; pr₂ = pr₂ } x').pr₁)} {y = ssup x φ'} {a = record { pr₁ = φ-emb {𝓤} ua₀ ua₁ (𝕍-root {𝓤} record { pr₁ = ssup x φ' ; pr₂ = pr₂ }) (𝕍-forest {𝓤} record { pr₁ = ssup x φ' ; pr₂ = pr₂ }) e ; pr₂ = λ x'. (𝕍-forest {𝓤} record { pr₁ = ssup x φ' ; pr₂ = pr₂ } x').pr₂ }} {b = pr₂} (being-iset-is-prop {𝓤} ua₀ ua₁) (refl {x = ssup (𝕍-root {𝓤} record { pr₁ = ssup x φ' ; pr₂ = pr₂ }) (λ x'. (𝕍-forest {𝓤} record { pr₁ = ssup x φ' ; pr₂ = pr₂ } x').pr₁)})
+
+-- @generated 𝕍-η'
+abbrev pub 𝕍-η' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} A'} {Y = 𝕍 {𝓤}} (𝕍-forest {𝓤} A')) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} A') (𝕍-forest {𝓤} A') e) A'
+𝕍-η' ua₀ ua₁ A' e = 𝕍-η'-split {𝓤} ua₀ ua₁ (A').pr₁ (A').pr₂ e
+
+-- @generated 𝕍-η
+abbrev pub 𝕍-η {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} A') (𝕍-forest {𝓤} A') (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ A')) A'
+𝕍-η ua₀ ua₁ A' = 𝕍-η' {𝓤} ua₀ ua₁ A' (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ A')
+
+-- @generated ∈-behaviour'
+abbrev pub ∈-behaviour' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌∈◌ {𝓤} A' B) (Sigma {𝓤, 𝓤 + 1} (𝕍-root {𝓤} B) (λ x. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (𝕍-forest {𝓤} B x) A'))
+∈-behaviour' ua₀ ua₁ A' B = transport {𝓤 + 1, 𝓤 + 1} {X = 𝕍 {𝓤}} (λ -'. ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌⁅◌ {𝓤} (A').pr₁ (-').pr₁) (Sigma {𝓤, 𝓤 + 1} (Iterative⋅Multisets.𝕄-root {𝓤} (-').pr₁) (λ x. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (𝕍-forest {𝓤} -' x) A'))) {x = 𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} B) (𝕍-forest {𝓤} B) (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ B)} {y = B} (𝕍-η {𝓤} ua₀ ua₁ B) (∈-behaviour {𝓤} ua₀ ua₁ A' (Iterative⋅Multisets.𝕄-root {𝓤} (B).pr₁) (𝕍-forest {𝓤} B) (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ B))
+
+-- @generated image
+abbrev pub image {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → {X : ◌̇ {𝓤₁}} → {Y : ◌̇ {𝓥}} → (x : X → Y) → ◌̇ {𝓤₁ ⊔ 𝓥}
+image pt = UF⋅ImageAndSurjection.image {𝓤₁, 𝓥} pt
+
+-- @generated Exists
+abbrev pub Exists {𝓤 𝓤₁ 𝓥} : (pt : propositional-truncations-exist₁ {𝓤₁ ⊔ 𝓥}) → (X : ◌̇ {𝓤₁}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤₁ ⊔ 𝓥}
+Exists pt = PropositionalTruncation.Exists {𝓤₁, 𝓥} pt
+
+-- @generated A₁
+abbrev pub A₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (IH : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (IH' : (x : X) → P (ϕ x)) → 𝕍 {𝓤}
+A₁ ua₀ ua₁ P IH X ϕ e IH' = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e
+
+-- @generated II₃
+abbrev pub II₃ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (IH : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (IH' : (x : X) → P (ϕ x)) → (x : Iterative⋅Multisets.𝕄-root {𝓤} (A₁ {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH').pr₁) → (j : is-iterative-set {𝓤} (Iterative⋅Multisets.𝕄-forest {𝓤} (A₁ {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH').pr₁ x)) → P record { pr₁ = underlying-mset {𝓤} (ϕ x) ; pr₂ = j }
+II₃ ua₀ ua₁ P IH X ϕ e IH' x j = transport {𝓤 + 1, 𝓥} {X = 𝕍 {𝓤}} P {x = ϕ x} {y = record { pr₁ = (ϕ x).pr₁ ; pr₂ = j }} (to-subtype-＝ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} {A = is-iterative-set {𝓤}} {x = (ϕ x).pr₁} {y = (ϕ x).pr₁} {a = (ϕ x).pr₂} {b = j} (being-iset-is-prop {𝓤} ua₀ ua₁) (refl {x = (ϕ x).pr₁})) (IH' x)
+
+-- @generated s-split
+abbrev pub s-split {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (IH : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (IH' : (x : X) → P (ϕ x)) → (B : 𝕍 {𝓤}) → (pr₁ : Iterative⋅Multisets.𝕄-root {𝓤} (A₁ {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH').pr₁) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Iterative⋅Multisets.𝕄-forest {𝓤} (A₁ {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH').pr₁ pr₁) (B).pr₁) → P B
+s-split ua₀ ua₁ P IH X ϕ e IH' r x refl = II₃ {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH' x (r).pr₂
+
+-- @generated s
+abbrev pub s {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (IH : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (IH' : (x : X) → P (ϕ x)) → (B : 𝕍 {𝓤}) → (x : ◌∈◌ {𝓤} B (A₁ {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH')) → P B
+s ua₀ ua₁ P IH X ϕ e IH' B x12 = s-split {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH' B (x12).pr₁ (x12).pr₂
+
+-- @generated f₁
+abbrev pub f₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (IH : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (x : (x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)
+f₁ ua₀ ua₁ P IH X ϕ e IH' = IH (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e) (s {𝓤, 𝓥} ua₀ ua₁ P IH X ϕ e IH')
+
+-- @generated I₃
+abbrev pub I₃ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (φ_iter : (x : X) → is-iterative-set {𝓤} (φ' x)) → (g : (x : 𝕍-root {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) → P (𝕍-forest {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } } x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X (𝕍-forest {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }))
+I₃ ua₀ ua₁ P f'' X φ' φ_emb φ_iter g = f'' X (𝕍-forest {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) g
+
+-- @generated II₂
+abbrev pub II₂ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (φ' : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (φ_emb : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} φ') → (φ_iter : (x : X) → is-iterative-set {𝓤} (φ' x)) → (g : (x : 𝕍-root {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) → P (𝕍-forest {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } } x)) → P record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }
+II₂ ua₀ ua₁ P f'' X φ' φ_emb φ_iter g = transport {𝓤 + 1, 𝓥} {X = 𝕍 {𝓤}} P {x = 𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) (𝕍-forest {𝓤} record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } })} {y = record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }} (𝕍-η {𝓤} ua₀ ua₁ record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = φ_emb ; pr₂ = φ_iter } }) (I₃ {𝓤, 𝓥} ua₀ ua₁ P f'' X φ' φ_emb φ_iter g)
+
+-- @generated f'-split
+abbrev pub f'-split {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (pr₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (pr₂ : is-iterative-set {𝓤} pr₁) → (x : (x : 𝕍-root {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ }) → P (𝕍-forest {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ } x)) → P record { pr₁ = pr₁ ; pr₂ = pr₂ }
+f'-split ua₀ ua₁ P f'' (ssup X φ') r g = II₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X φ' (r).pr₁ (r).pr₂ g
+
+-- @generated f'
+abbrev pub f' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (A' : 𝕍 {𝓤}) → (x : (x : 𝕍-root {𝓤} A') → P (𝕍-forest {𝓤} A' x)) → P A'
+f' ua₀ ua₁ P f'' A' x8 = f'-split {𝓤, 𝓥} ua₀ ua₁ P f'' (A').pr₁ (A').pr₂ x8
+
+-- @generated H
+abbrev pub H {𝓤 𝓥} : (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (A' : 𝕍 {𝓤}) → ((x : 𝕍-root {𝓤} A') → P (𝕍-forest {𝓤} A' x)) → P A') → (M : 𝕄 {𝓤}) → (i' : is-iterative-set {𝓤} M) → P record { pr₁ = M ; pr₂ = i' }
+H P f'' (ssup X φ') r = f'' record { pr₁ = ssup X φ' ; pr₂ = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } } (λ x. H {𝓤, 𝓥} P f'' (φ' x) ((r).pr₂ x))
+
+-- @generated p-split
+abbrev pub p-split {𝓤 𝓥} : (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (A' : 𝕍 {𝓤}) → ((x : 𝕍-root {𝓤} A') → P (𝕍-forest {𝓤} A' x)) → P A') → (pr₁ : Iterative⋅Multisets.𝕄 {𝓤}) → (pr₂ : is-iterative-set {𝓤} pr₁) → ◌＝◌ {𝓥} {X = P record { pr₁ = pr₁ ; pr₂ = pr₂ }} (H {𝓤, 𝓥} P f'' pr₁ pr₂) (f'' record { pr₁ = pr₁ ; pr₂ = pr₂ } (λ x. H {𝓤, 𝓥} P f'' (𝕍-forest {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ } x).pr₁ (𝕍-forest {𝓤} record { pr₁ = pr₁ ; pr₂ = pr₂ } x).pr₂))
+p-split P f'' (ssup X φ') r = refl {x = H {𝓤, 𝓥} P f'' (ssup X φ') record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }}
+
+-- @generated p₁
+abbrev pub p₁ {𝓤 𝓥} : (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (A' : 𝕍 {𝓤}) → ((x : 𝕍-root {𝓤} A') → P (𝕍-forest {𝓤} A' x)) → P A') → (A' : 𝕍 {𝓤}) → ◌＝◌ {𝓥} {X = P A'} (H {𝓤, 𝓥} P f'' (A').pr₁ (A').pr₂) (f'' A' (λ x. H {𝓤, 𝓥} P f'' (𝕍-forest {𝓤} A' x).pr₁ (𝕍-forest {𝓤} A' x).pr₂))
+p₁ P f'' A' = p-split {𝓤, 𝓥} P f'' (A').pr₁ (A').pr₂
+
+-- @generated 𝕍-Induction'
+abbrev pub 𝕍-Induction' {𝓤 𝓥} : (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (A' : 𝕍 {𝓤}) → ((x : 𝕍-root {𝓤} A') → P (𝕍-forest {𝓤} A' x)) → P A') → Sigma {(𝓤 + 1) ⊔ 𝓥, (𝓤 + 1) ⊔ 𝓥} ((A' : 𝕍 {𝓤}) → P A') (λ h'. (A' : 𝕍 {𝓤}) → ◌＝◌ {𝓥} {X = P A'} (h' A') (f'' A' (λ x. h' (𝕍-forest {𝓤} A' x))))
+𝕍-Induction' P f'' = record { pr₁ = λ patternInTele0. H {𝓤, 𝓥} P f'' (patternInTele0).pr₁ (patternInTele0).pr₂ ; pr₂ = p₁ {𝓤, 𝓥} P f'' }
+
+-- @generated h
+abbrev pub h {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (A' : 𝕍 {𝓤}) → P A'
+h ua₀ ua₁ P f'' = (𝕍-Induction' {𝓤, 𝓥} P (f' {𝓤, 𝓥} ua₀ ua₁ P f'')).pr₁
+
+-- @generated A
+abbrev pub A {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → 𝕍 {𝓤}
+A ua₀ ua₁ P f'' X ϕ e = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e
+
+-- @generated e'
+abbrev pub e' {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → is-embedding {𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {Y = 𝕍 {𝓤}} (𝕍-forest {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e))
+e' ua₀ ua₁ P f'' X ϕ e = 𝕍-forest-is-embedding {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)
+
+-- @generated p₂
+abbrev pub p₂ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓤 + 1} {X = (y : 𝕍 {𝓤}) → is-prop {𝓤 + 1} (fiber {𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {Y = 𝕍 {𝓤}} (𝕍-forest {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) y)} (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) e
+p₂ ua₀ ua₁ P f'' X ϕ e = being-embedding-is-prop {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤 ⊔ (𝓤 + 1), 𝓤 ⊔ (𝓤 + 1)} ua₁ ua₁) {X = X} {Y = 𝕍 {𝓤}} ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) e
+
+-- @generated iii
+abbrev pub iii {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} (transport {𝓤 + 1, 𝓥} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} (λ x. P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ x)) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {y = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))) (f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))
+iii ua₀ ua₁ P f'' X ϕ e = apd {𝓤 + 1, 𝓥} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {A = λ x. P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ x)} (λ -'. f'' X ϕ -' (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {y = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)
+
+-- @generated t
+abbrev pub t {𝓤 𝓥 𝓤₁ 𝓥₁} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → (X' : ◌̇ {𝓤₁}) → (A' : X' → ◌̇ {𝓥₁}) → {x : X'} → {y : X'} → (x' : ◌＝◌ {𝓤₁} {X = X'} x y) → (x'' : A' x) → A' y
+t ua₀ ua₁ P f'' X ϕ e X' A' {x = x} {y = y} x' x'' = transport {𝓤₁, 𝓥₁} {X = X'} A' {x = x} {y = y} x' x''
+
+-- @generated ii
+abbrev pub ii {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} (transport {𝓤 + 1, 𝓥} {X = 𝕍 {𝓤}} P {x = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {y = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e} (ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))) (transport {𝓤 + 1, 𝓥} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓥 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} {Z = λ x. ◌̇ {𝓥}} P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ)) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {y = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))))
+ii ua₀ ua₁ P f'' X ϕ e = let r = f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)) in ◌⁻¹ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} {x = transport {𝓤 + 1, 𝓥} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓥 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} {Z = λ x. ◌̇ {𝓥}} P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ)) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {y = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) r} {y = transport {𝓤 + 1, 𝓥} {X = 𝕍 {𝓤}} P {x = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {y = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e} (ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) r} (transport-ap {𝓤 + 1, 𝓤 + 1, 𝓥} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) r)
+
+-- @generated q
+abbrev pub q {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (𝕍-forest {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e))) (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} (𝕍-η {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = 𝕍-forest-is-embedding {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e))
+q ua₀ ua₁ P f'' X ϕ e = let r = 𝕍-forest-is-embedding {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) in 𝕍-is-set {𝓤} ua₀ ua₁ (𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (𝕍-forest {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) r) (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (𝕍-η {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = r} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e))
+
+-- @generated i
+abbrev pub i {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} (t {𝓤, 𝓥, 𝓤 + 1, 𝓥} ua₀ ua₁ P f'' X ϕ e (𝕍 {𝓤}) P {x = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {y = A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} (𝕍-η {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))) (t {𝓤, 𝓥, 𝓤 + 1, 𝓥} ua₀ ua₁ P f'' X ϕ e (𝕍 {𝓤}) P {x = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {y = A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} (ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = 𝕍-forest-is-embedding {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))))
+i ua₀ ua₁ P f'' X ϕ e = ap {𝓤 + 1, 𝓥} {X = ◌＝◌ {𝓤 + 1} {X = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {Y = P (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} (λ -'. t {𝓤, 𝓥, 𝓤 + 1, 𝓥} ua₀ ua₁ P f'' X ϕ e (𝕍 {𝓤}) P {x = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {y = A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} -' (f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))) {x = 𝕍-η {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {x' = ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = 𝕍-forest-is-embedding {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} (q {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)
+
+-- @generated III₂
+abbrev pub III₂ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (A' : 𝕍 {𝓤}) → ◌＝◌ {𝓥} {X = P A'} (h {𝓤, 𝓥} ua₀ ua₁ P f'' A') (f' {𝓤, 𝓥} ua₀ ua₁ P f'' A' (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (𝕍-forest {𝓤} A' x)))
+III₂ ua₀ ua₁ P f'' = (𝕍-Induction' {𝓤, 𝓥} P (f' {𝓤, 𝓥} ua₀ ua₁ P f'')).pr₂
+
+-- @generated IV₁
+abbrev pub IV₁ {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} (h {𝓤, 𝓥} ua₀ ua₁ P f'' (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) (f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))
+IV₁ ua₀ ua₁ P f'' X ϕ e = let r = f'' X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)) in let r' = 𝕍-forest-is-embedding {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) in ◌＝⟨◌⟩◌ {𝓥} {X = P (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} (h {𝓤, 𝓥} ua₀ ua₁ P f'' (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) {y = f' {𝓤, 𝓥} ua₀ ua₁ P f'' (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (𝕍-forest {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) x))} {z = f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))} (III₂ {𝓤, 𝓥} ua₀ ua₁ P f'' (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (◌＝⟨◌⟩◌ {𝓥} {X = P (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} (t {𝓤, 𝓥, 𝓤 + 1, 𝓥} ua₀ ua₁ P f'' X ϕ e (𝕍 {𝓤}) P {x = 𝕍-ssup {𝓤} ua₀ ua₁ (𝕍-root {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) (𝕍-forest {𝓤} (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) r'} {y = A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} (𝕍-η {𝓤} ua₀ ua₁ (A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) r) {y = t {𝓤, 𝓥, 𝓤 + 1, 𝓥} ua₀ ua₁ P f'' X ϕ e (𝕍 {𝓤}) P {x = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {y = A {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} (ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = r'} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) r} {z = f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))} (i {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (◌＝⟨◌⟩◌ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} (t {𝓤, 𝓥, 𝓤 + 1, 𝓥} ua₀ ua₁ P f'' X ϕ e (𝕍 {𝓤}) P {x = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ (e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)} {y = 𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e} (ap {𝓤 + 1, 𝓤 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {x' = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e)) r) {y = transport {𝓤 + 1, 𝓥} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓥 + 1} {X = is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ} {Y = 𝕍 {𝓤}} {Z = λ x. ◌̇ {𝓥}} P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ)) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {y = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) r} {z = f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))} (ii {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (◌＝⟨◌⟩◌ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} (t {𝓤, 𝓥, 𝓤 + 1, 𝓥} ua₀ ua₁ P f'' X ϕ e (is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) (λ x. P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ x)) {x = e' {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e} {y = e} (p₂ {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) r) {y = f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))} {z = f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))} (iii {𝓤, 𝓥} ua₀ ua₁ P f'' X ϕ e) (refl {x = f'' X ϕ e (λ x. h {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x))}))))
+
+-- @generated 𝕍-Induction
+abbrev pub 𝕍-Induction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → Sigma {(𝓤 + 1) ⊔ 𝓥, (𝓤 + 1) ⊔ 𝓥} ((A' : 𝕍 {𝓤}) → P A') (λ h'. (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} (h' (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) (f'' X ϕ e (λ x. h' (ϕ x))))
+𝕍-Induction ua₀ ua₁ P f'' = record { pr₁ = h {𝓤, 𝓥} ua₀ ua₁ P f'' ; pr₂ = IV₁ {𝓤, 𝓥} ua₀ ua₁ P f'' }
+
+-- @generated 𝕍-induction
+abbrev pub 𝕍-induction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (x : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (A' : 𝕍 {𝓤}) → P A'
+𝕍-induction ua₀ ua₁ P f'' = (𝕍-Induction {𝓤, 𝓥} ua₀ ua₁ P f'').pr₁
+
+-- @generated ∈-induction
+abbrev pub ∈-induction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (x : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (A' : 𝕍 {𝓤}) → P A'
+∈-induction ua₀ ua₁ P IH = 𝕍-induction {𝓤, 𝓥} ua₀ ua₁ P (f₁ {𝓤, 𝓥} ua₀ ua₁ P IH)
 

@@ -8,12 +8,12 @@ checker and its libraries, is used as Anthropic provides it.
 
 | kind of change | how many | where |
 |---|---|---|
-| changes to TypeTopology before translating | 2 patches, a third decided | `translation/*.patch` |
+| changes to TypeTopology before translating | 3 patches | `translation/*.patch` |
 | names written otherwise | 9 | `translation/SPELLINGS.tsv` |
-| changes to the translator | 60 | `translator/CHANGES.md` and the patch beside it |
-| hand repairs | 39 files | `translation/overrides/` |
+| changes to the translator | 63 | `translator/CHANGES.md` and the patch beside it |
+| hand repairs | 41 files | `translation/overrides/` |
 | hand repairs retired since | 3 files | `translation/retired/` |
-| declarations left out | 79 | `residue/` |
+| declarations left out | 70 | `residue/` |
 
 ## Changes to TypeTopology
 
@@ -35,8 +35,8 @@ They are made to a copy of TypeTopology at version 949fc5d5, and
    `E' : Ordᵀ → 𝓤₁ ̇`, since AnTT has indexed families and TypeTopology
    uses induction-recursion here. The codes move from `𝓤₀` to `𝓤₁`, so
    `Definition-7-1` is stated at `𝓤₁`. Decided by Martin.
-3. **Shulman's splitting construction** (`UF.Size`; decided by Martin on
-   2026-12-21, to be applied from the next stage on).
+3. **Shulman's splitting construction** (`splitting.patch`, 1 module:
+   `UF.Size`). Decided by Martin on 2026-12-21.
    `Shulman's-Splitting-Construction` loses its hypothesis `Fun-Ext`,
    and the call `ssc fe ρ` in `retracts-of-small-types-are-small`
    becomes `ssc ρ`. The definition is a statement in `𝓤ω` with a
@@ -58,9 +58,9 @@ of an operator where Agda writes `_`.
 
 ## Changes to the translator
 
-The translator is Anthropic's `agda2antt`. The patch adds about 12,850
+The translator is Anthropic's `agda2antt`. The patch adds about 13,100
 lines to its 38,500, with ten new passes and three new test fixtures,
-and its own 176 tests pass. `translator/CHANGES.md` describes the 60
+and its own 176 tests pass. `translator/CHANGES.md` describes the 63
 changes one by one, with the declarations that called for them.
 
 The new passes:
@@ -68,7 +68,7 @@ The new passes:
 | pass | what it does |
 |---|---|
 | `omega.rs` | renders hypotheses, types, records and definitions in `𝓤ω`, as `FunExt` and `propositional-truncations-exist`, at the levels at which they are used |
-| `inner.rs` | makes records in `𝓤ω` that hold other such records flat, as `Id-Sys` |
+| `inner.rs` | makes records in `𝓤ω` that hold other such records flat, as `Id-Sys`, and makes a record in `𝓤ω` built in place as an argument a definition of its own, as in `NotionsOfDecidability.QuasiDecidable` |
 | `levelfun.rs` | copies a declaration over a function on universes for each function it is applied to |
 | `nested.rs` | takes apart a constructor's field that is a record over the type being declared |
 | `tuple.rs` | writes functions defined by recursion together, where the type of one names another, as one function into a `Σ` type |
@@ -123,6 +123,8 @@ table says otherwise.
 | `UF.SemistrictIdentity` | `to-＝ₛ-is-equiv` | the same |
 | `UF.Powerset-Fin` | `γ` of `Kuratowski-finite-subset-if-in-image-of-κ` | an argument solved by `refl` moved after what solves it |
 | `UF.SIP-Examples` | `v` of `type-valued-preorder` | the same |
+| `MGS.SIP` | `v` of `type-valued-preorder` | the same |
+| `Naturals.Parity` | `even-not-odd'` | structural recursion for size-change termination, with Agda's own clauses written out |
 
 Three more repairs, `β` and `delete` of `MLTT.List` and `recurs` of
 `Ordinals.Fin`, were retired once the translator learned to write those
@@ -136,7 +138,8 @@ declarations.
 - `global-invariance-under-≃-false` of `Various.LawvereFPT` with its two
   where-functions. Its hypothesis takes a function of universes as its
   argument.
-- `Shulman's-Splitting-Construction` and
-  `retracts-of-small-types-are-small` of `UF.Size` with its 13
-  where-functions, 15 declarations, until the restatement above is
-  applied.
+- `Question₀`, `Question₀-variation₀`, `Question₀-variation₁`,
+  `Question₁`, `of-course` and `positive-answer-to-Question₁` of
+  `Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`. The first four are
+  types with a type in `𝓤ω` as conclusion or as hypothesis, and the last
+  two use them.

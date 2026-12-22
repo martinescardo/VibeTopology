@@ -90,3 +90,10 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
     those that rest on Shulman's splitting construction taken as a
     hypothesis. The library holds 22,363 declarations in 680
     modules, with 39 files of hand repairs.
+21. **`source/InjectiveTypes`.** With Shulman's splitting construction
+    restated without its hypothesis `Fun-Ext`, which completed
+    `source/UF` too, all 19 modules were admitted after two changes to
+    the translator. The ten directories they rest on, among them `MGS`,
+    came with them, whole but for six declarations about open questions
+    stated in `𝓤ω`. The library holds 30,320 declarations in 867
+    modules, with 41 files of hand repairs.

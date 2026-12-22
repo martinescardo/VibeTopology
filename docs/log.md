@@ -810,6 +810,30 @@ are listed only where the mistake was mine rather than the code's.
 - 2026-12-21, evening: found that an earlier commit of mine had taken in
   a compiled Python file, translation/__pycache__. It is removed, and
   .gitignore has such files.
+- 2026-12-21, evening: ran the regeneration, five modules at a time,
+  beside the dumps of DomainTheory, two at a time. The three article
+  modules and DomainTheory.Bilimits.Dinfinity came together, the swap
+  file grew to 58 GB, and both jobs were stopped for lack of memory at
+  89 of 425 and 29 of 138 modules. regen.sh now carries on an
+  interrupted run, which kept the 89, and the two jobs run one after the
+  other.
+- 2026-12-22, early morning: the first form of the new unfolding in
+  passed.rs looped on Ordinals and TypeTopology: a projection at a value
+  that is no constructor unfolded by η to itself. dl17 passed the six
+  smaller regressions, and I started the two larger ones in the
+  background and went on to other work; they ran twelve minutes before
+  I looked, at a quarter of an hour's cost. Each regression run now has a
+  time limit, and the unfolding a budget.
+- 2026-12-22, early morning: build.sh copied an old binary twice under a
+  new name, dl18 and dl20, because `cargo fmt` failed first inside an
+  `&&` list, where `set -e` does not stop the script. I caught both before
+  using them. build.sh now stops unless the binary is newer than every
+  source file.
+- 2026-12-22, early morning: put an override in the folder named after
+  the output file's module (…Retracts.Defs.Idl-…) where the translator
+  looks in the folder of the module that other files find it in
+  (…Retracts.Idl-…), so it was silently not applied. emit-names.tsv of
+  the run gives that module.
 
 ## 2026-12-21, 17:30 GMT: paused on euler, to continue on tychonoff
 
@@ -953,5 +977,100 @@ State at the pause:
   take Shulman's-Splitting-Construction {𝓤, 𝓤 + 1}, as restated.
 - The translator (frozen25) passes its 176 tests; mltt, ff, og, tt,
   various and uf lose nothing, uf gains one.
-- Next: the 118 modules of Notation, Naturals, NotionsOfDecidability, W,
-  Quotient, Apartness, CoNaturals, Lifting, Taboos and MGS, whole.
+- Then the 118 modules of the directories that InjectiveTypes rests on,
+  whole: Notation, Naturals, NotionsOfDecidability, W, Quotient,
+  Apartness, CoNaturals, Lifting, Taboos and MGS. Dumped in about 6
+  minutes, five at a time, with the regeneration of UF beside it.
+- First run: 8,367 of 8,416 of their closure. Two hand repairs gave 35
+  more: even-not-odd' of Naturals.Parity, whose call exchanges its
+  arguments (size-change termination), and v of the type-valued
+  preorders of MGS.SIP, the counterpart of the one in UF.SIP-Examples.
+- NotionsOfDecidability.QuasiDecidable builds a record in 𝓤ω in place as
+  an argument. A new step of inner.rs makes each such record a
+  definition, with its parameters read off the type of the function that
+  receives it, since Agda leaves them out. That completed the module.
+- Result: 8,413 of 8,419 admitted. The six others are in
+  Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard: the statements
+  Question₀, its two variations and Question₁, with of-course and
+  positive-answer-to-Question₁, which rest on them. The statements have
+  a type in 𝓤ω as conclusion or as hypothesis. The theorem that answers
+  Question₁, stronger-consequence-of-Ω∀-being-freely-generated, is
+  admitted.
+- frozen26 (now in bin/): 176 tests pass; mltt, ff, og, tt, various, uf
+  and InjectiveTypes lose nothing. splitting.patch is applied by
+  translation/regen.sh, ROOTS has 425 modules, and the regeneration of
+  the whole library began at 20:32.
+- The regeneration was stopped at 21:00 for lack of memory (see My
+  mistakes), carried on alone with three modules at a time, and ended at
+  21:37. Installed at 21:37: 30,320 declarations in 867 modules, all
+  admitted and checked together in under 2 seconds. source/UF is now
+  complete, 4,822 of 4,822, with Shulman's construction restated. Left
+  out: 70, the 64 of Various and the 6 of the Lifting blackboard.
+- The documents, README table and changes-needed.md updated; the pages
+  rendered again. Not yet committed: Martin is asked.
+- DomainTheory and Locales: 138 modules, all type-check with Agda; 29
+  dumped before the stop, the other 109 being dumped, two at a time.
+
+## 2026-12-21, night: source/DomainTheory and source/Locales (test runs)
+
+- 138 modules, type-checked with Agda; dumps in ~/.cache/VibeTopology-dlall.
+- First run: the translator overflowed its stack while writing.
+- Three changes to the translator (not yet frozen): omega.rs treats a
+  record in a universe whose parameters include hypotheses in 𝓤ω, with
+  its constructor and its fields, as it treats a data type (is-small-basis
+  in DomainTheory takes pt); omega.rs binds the left-out arguments of a
+  copy of a function with hypotheses in 𝓤ω (open Joins (…) in
+  Locales.Frame); new pass gentel.rs makes Agda's records of generalized
+  levels, GeneralizeTel, level arguments (Locales.Frame and the modules
+  that use it). The stack overflow went with the first.
+- Result (dl4): 14,209 of 14,993 admitted. About 20 roots are left:
+  record copies made by module applications written as separate records
+  (β-is-compact-small-basis in Dinfinity, Uᴿ and truth in Locales),
+  recursion through helpers (ω-chains-increase, lemma of
+  PatchConstruction, † in SpectralScottLocaleConstruction), refl inside
+  a pattern-matching λ (β'-is-surjection), refl with equal sides in
+  Locales.SIP.DistributiveLatticeSIP, and a few unsolved implicits.
+
+- 2026-12-21, late night. frozen27. A record rebuilt from the variables
+  of a record pattern at the top of a clause is now written as the
+  pattern's variable, where an argument after the pattern has a type that
+  depends on another argument after it (or the result type does, for
+  arguments past the signature). This is what antt's recursion check
+  needs in `lemma` of Locales.PatchLocale (`is` ranges over the indices
+  of `𝒦`). Applied to every top-level record pattern, the contraction
+  changed the fixture Capture.antt, so it is limited to this case and
+  the fixtures are unchanged. 176 tests pass. DomainTheory and Locales:
+  14,389 of 14,993 admitted. Regressions against frozen26: nothing lost
+  in mltt, ff, tt, various, uf, inj, found; Ordinals 12,128 of 12,128
+  (2 more), f-lemma now keeps Agda's argument list.
+- 2026-12-22, early morning. dl21: DomainTheory and Locales 14,992 of
+  14,993 admitted; the one hole is UF.PropTrunc's record in 𝓤ω, as in
+  UF. Four more changes to the translator, all with 176 tests passing:
+  - passed.rs reads the type of a function through one more kind of
+    unfolding: a function of one clause whose patterns are variables and
+    constructors, at arguments that unfold to those constructors, or, for
+    a record's constructor, at any argument, through its projections (η).
+    A projection is left alone at a value that is no constructor, and one
+    reading of a type takes at most 200 unfoldings. This gave the types of
+    𝜸₀-is-upwards-closed, 𝜸-below-𝜸₁, 𝔡𝔦𝔯-prenuclei and others in Locales.
+  - copies.rs compares levels by their normal form (each variable with
+    its largest successor, a constant absorbed by a larger one), which
+    resolved three more record copies in Dinfinity: 190 records in all.
+  - params.rs gives back the left-out arguments of a call of a function
+    Agda treats like a projection in two more cases: where the type of the
+    principal argument shows only some of them, by their positions there,
+    and where the principal argument is a record constructor whose
+    parameters the types of its field values show (`funᵈ _ _ _ _ (record
+    { h = … ; h-is-homomorphism = ϑ })`, after Agda split a variable into
+    a record pattern). 160 calls get their arguments back, 47 keep `_`.
+  - gentel.rs and the omega.rs changes of the night before.
+  Eight hand overrides: β'-is-surjection (CompactBasis), ω-chains-increase
+  and I (Dcpo), ‡₂₁ (SpectralScottLocaleConstruction), ‡ (SmallPatch,
+  the join over K₀ of the empty family, which antt keeps apart from the
+  join over the empty family), characterization-of-distributive-lattice-＝
+  (helpers at a path with equal ends made constant, which avoids axiom K),
+  r-cancels-s (NucleusImage, a pair written out where Agda had its η
+  contraction at another type) and ↓⊑-criterion-converse (two truncation
+  hypotheses written in).
+  Runs: dl10 14,540, dl12 14,565, dl14 14,617, dl16 14,660, dl17 14,892,
+  dl19 14,973, dl21 14,979, then with the overrides 14,992.

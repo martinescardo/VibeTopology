@@ -8,12 +8,14 @@ from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Addition use ◌+◌
-from VibeTopology.Naturals.Division use 1-divides-all, division, everything-divides-zero, factor-of-sum-consequence, left-factor-one, ∣-anti, ∣-refl, ◌∣◌
+from VibeTopology.Naturals.Division use 1-divides-all, division, division-refl-right-factor, everything-divides-zero, factor-of-sum-consequence, left-factor-one, zero-does-not-divide-positive, ∣-anti, ∣-refl, ◌∣◌, ◌∣◌-is-prop
 from VibeTopology.Naturals.Multiplication use distributivity-mult-over-addition, mult-associativity, mult-commutativity, mult-left-cancellable, ◌*◌
 from VibeTopology.Naturals.Order use Strict-Order-ℕ-ℕ, course-of-values-induction
-from VibeTopology.Naturals.Properties use positive-not-zero
+from VibeTopology.Naturals.Properties use positive-not-zero, succ-lc
 from VibeTopology.UF.DiscreteAndSeparated use ℕ-is-set
-from VibeTopology.UF.Subsingletons use is-prop
+from VibeTopology.UF.FunExt use Fun-Ext
+from VibeTopology.UF.Subsingletons use is-prop, to-subtype-＝, ×-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use Π₂-is-prop
 
 -- @generated is-common-divisor
 abbrev pub is-common-divisor : (d : ℕ) → (x : ℕ) → (y : ℕ) → ◌̇ {0}
@@ -31,50 +33,50 @@ is-hcf h x y = ◌×'◌ {0, 0} (is-common-divisor h x y) ((d : ℕ) → is-comm
 abbrev pub hcf-comm : (x : ℕ) → (y : ℕ) → (h : ℕ) → (x' : is-hcf h x y) → is-hcf h y x
 hcf-comm x y h r = record { pr₁ = record { pr₁ = (r).pr₁.pr₂ ; pr₂ = (r).pr₁.pr₁ } ; pr₂ = γ x y h (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂ }
 
--- @generated i₁
-abbrev pub i₁ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → (d : ℕ) → (u : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (◌*◌ d u) x) → (v : ℕ) → (e₃ : ◌＝◌ {0} {X = ℕ} (◌*◌ d v) y) → ◌＝◌ {0} {X = ℕ} (◌*◌ d u) (◌+◌ (◌*◌ d (◌*◌ q v)) r)
-i₁ x y q r h e' a e₀ b e₁ f d u e₂ v e₃ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ d u) {y = x} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} e₂ (◌＝⟨◌⟩◌ {0} {X = ℕ} x {y = ◌+◌ (◌*◌ q y) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} e' (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q y) r) {y = ◌+◌ (◌*◌ q (◌*◌ d v)) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ q -') r) {x = y} {x' = ◌*◌ d v} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ d v} {y = y} e₃)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q (◌*◌ d v)) r) {y = ◌+◌ (◌*◌ (◌*◌ q d) v) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ q (◌*◌ d v)} {x' = ◌*◌ (◌*◌ q d) v} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ q d) v} {y = ◌*◌ q (◌*◌ d v)} (mult-associativity q d v))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ q d) v) r) {y = ◌+◌ (◌*◌ (◌*◌ d q) v) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ -' v) r) {x = ◌*◌ q d} {x' = ◌*◌ d q} (mult-commutativity q d)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ d q) v) r) {y = ◌+◌ (◌*◌ d (◌*◌ q v)) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ (◌*◌ d q) v} {x' = ◌*◌ d (◌*◌ q v)} (mult-associativity d q v)) (refl {x = ◌+◌ (◌*◌ d (◌*◌ q v)) r}))))))
+-- @generated i₃
+abbrev pub i₃ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → (d : ℕ) → (u : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (◌*◌ d u) x) → (v : ℕ) → (e₃ : ◌＝◌ {0} {X = ℕ} (◌*◌ d v) y) → ◌＝◌ {0} {X = ℕ} (◌*◌ d u) (◌+◌ (◌*◌ d (◌*◌ q v)) r)
+i₃ x y q r h e' a e₀ b e₁ f d u e₂ v e₃ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ d u) {y = x} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} e₂ (◌＝⟨◌⟩◌ {0} {X = ℕ} x {y = ◌+◌ (◌*◌ q y) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} e' (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q y) r) {y = ◌+◌ (◌*◌ q (◌*◌ d v)) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ q -') r) {x = y} {x' = ◌*◌ d v} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ d v} {y = y} e₃)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q (◌*◌ d v)) r) {y = ◌+◌ (◌*◌ (◌*◌ q d) v) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ q (◌*◌ d v)} {x' = ◌*◌ (◌*◌ q d) v} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ q d) v} {y = ◌*◌ q (◌*◌ d v)} (mult-associativity q d v))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ q d) v) r) {y = ◌+◌ (◌*◌ (◌*◌ d q) v) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ -' v) r) {x = ◌*◌ q d} {x' = ◌*◌ d q} (mult-commutativity q d)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ d q) v) r) {y = ◌+◌ (◌*◌ d (◌*◌ q v)) r} {z = ◌+◌ (◌*◌ d (◌*◌ q v)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ (◌*◌ d q) v} {x' = ◌*◌ d (◌*◌ q v)} (mult-associativity d q v)) (refl {x = ◌+◌ (◌*◌ d (◌*◌ q v)) r}))))))
 
 -- @generated ii
 abbrev pub ii : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → (d : ℕ) → (u : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (◌*◌ d u) x) → (v : ℕ) → (e₃ : ◌＝◌ {0} {X = ℕ} (◌*◌ d v) y) → ◌∣◌ d r
-ii x y q r h e' a e₀ b e₁ f d u e₂ v e₃ = factor-of-sum-consequence d u (◌*◌ q v) r (i₁ x y q r h e' a e₀ b e₁ f d u e₂ v e₃)
+ii x y q r h e' a e₀ b e₁ f d u e₂ v e₃ = factor-of-sum-consequence d u (◌*◌ q v) r (i₃ x y q r h e' a e₀ b e₁ f d u e₂ v e₃)
 
--- @generated II
-abbrev pub II : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → (d : ℕ) → (x' : is-common-divisor d x y) → ◌∣◌ d h
-II x y q r h e' a e₀ b e₁ f d r' = f d record { pr₁ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } ; pr₂ = ii x y q r h e' a e₀ b e₁ f d (r').pr₁.pr₁ (r').pr₁.pr₂ (r').pr₂.pr₁ (r').pr₂.pr₂ }
+-- @generated II₂
+abbrev pub II₂ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → (d : ℕ) → (x' : is-common-divisor d x y) → ◌∣◌ d h
+II₂ x y q r h e' a e₀ b e₁ f d r' = f d record { pr₁ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } ; pr₂ = ii x y q r h e' a e₀ b e₁ f d (r').pr₁.pr₁ (r').pr₁.pr₂ (r').pr₂.pr₁ (r').pr₂.pr₂ }
 
--- @generated i
-abbrev pub i : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → ◌＝◌ {0} {X = ℕ} (◌*◌ h (◌+◌ (◌*◌ q a) b)) x
-i x y q r h e' a e₀ b e₁ f = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ h (◌+◌ (◌*◌ q a) b)) {y = ◌+◌ (◌*◌ h (◌*◌ q a)) (◌*◌ h b)} {z = x} (distributivity-mult-over-addition h (◌*◌ q a) b) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ h (◌*◌ q a)) (◌*◌ h b)) {y = ◌+◌ (◌*◌ h (◌*◌ q a)) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌+◌ (◌*◌ h (◌*◌ q a))) {x = ◌*◌ h b} {x' = r} e₁) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ h (◌*◌ q a)) r) {y = ◌+◌ (◌*◌ (◌*◌ h q) a) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ h (◌*◌ q a)} {x' = ◌*◌ (◌*◌ h q) a} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ h q) a} {y = ◌*◌ h (◌*◌ q a)} (mult-associativity h q a))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ h q) a) r) {y = ◌+◌ (◌*◌ (◌*◌ q h) a) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ -' a) r) {x = ◌*◌ h q} {x' = ◌*◌ q h} (mult-commutativity h q)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ q h) a) r) {y = ◌+◌ (◌*◌ q (◌*◌ h a)) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ (◌*◌ q h) a} {x' = ◌*◌ q (◌*◌ h a)} (mult-associativity q h a)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q (◌*◌ h a)) r) {y = ◌+◌ (◌*◌ q y) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ q -') r) {x = ◌*◌ h a} {x' = y} e₀) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q y) r) {y = x} {z = x} (◌⁻¹ {0} {X = ℕ} {x = x} {y = ◌+◌ (◌*◌ q y) r} e') (refl {x = x})))))))
+-- @generated i₂
+abbrev pub i₂ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → ◌＝◌ {0} {X = ℕ} (◌*◌ h (◌+◌ (◌*◌ q a) b)) x
+i₂ x y q r h e' a e₀ b e₁ f = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ h (◌+◌ (◌*◌ q a) b)) {y = ◌+◌ (◌*◌ h (◌*◌ q a)) (◌*◌ h b)} {z = x} (distributivity-mult-over-addition h (◌*◌ q a) b) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ h (◌*◌ q a)) (◌*◌ h b)) {y = ◌+◌ (◌*◌ h (◌*◌ q a)) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌+◌ (◌*◌ h (◌*◌ q a))) {x = ◌*◌ h b} {x' = r} e₁) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ h (◌*◌ q a)) r) {y = ◌+◌ (◌*◌ (◌*◌ h q) a) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ h (◌*◌ q a)} {x' = ◌*◌ (◌*◌ h q) a} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ h q) a} {y = ◌*◌ h (◌*◌ q a)} (mult-associativity h q a))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ h q) a) r) {y = ◌+◌ (◌*◌ (◌*◌ q h) a) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ -' a) r) {x = ◌*◌ h q} {x' = ◌*◌ q h} (mult-commutativity h q)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ q h) a) r) {y = ◌+◌ (◌*◌ q (◌*◌ h a)) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ (◌*◌ q h) a} {x' = ◌*◌ q (◌*◌ h a)} (mult-associativity q h a)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q (◌*◌ h a)) r) {y = ◌+◌ (◌*◌ q y) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ q -') r) {x = ◌*◌ h a} {x' = y} e₀) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q y) r) {y = x} {z = x} (◌⁻¹ {0} {X = ℕ} {x = x} {y = ◌+◌ (◌*◌ q y) r} e') (refl {x = x})))))))
 
--- @generated I
-abbrev pub I : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → is-common-divisor h x y
-I x y q r h e' a e₀ b e₁ f = record { pr₁ = record { pr₁ = ◌+◌ (◌*◌ q a) b ; pr₂ = i x y q r h e' a e₀ b e₁ f } ; pr₂ = record { pr₁ = a ; pr₂ = e₀ } }
+-- @generated I₂
+abbrev pub I₂ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) y) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) r) → (f : (d : ℕ) → is-common-divisor d y r → ◌∣◌ d h) → is-common-divisor h x y
+I₂ x y q r h e' a e₀ b e₁ f = record { pr₁ = record { pr₁ = ◌+◌ (◌*◌ q a) b ; pr₂ = i₂ x y q r h e' a e₀ b e₁ f } ; pr₂ = record { pr₁ = a ; pr₂ = e₀ } }
 
 -- @generated euclids-algorithm-lemma'
 abbrev pub euclids-algorithm-lemma' : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (x' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (x'' : is-hcf h y r) → is-hcf h x y
-euclids-algorithm-lemma' x y q r h e' r' = record { pr₁ = I x y q r h e' (r').pr₁.pr₁.pr₁ (r').pr₁.pr₁.pr₂ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂ ; pr₂ = II x y q r h e' (r').pr₁.pr₁.pr₁ (r').pr₁.pr₁.pr₂ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂ }
+euclids-algorithm-lemma' x y q r h e' r' = record { pr₁ = I₂ x y q r h e' (r').pr₁.pr₁.pr₁ (r').pr₁.pr₁.pr₂ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂ ; pr₂ = II₂ x y q r h e' (r').pr₁.pr₁.pr₁ (r').pr₁.pr₁.pr₂ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂ }
 
 -- @generated ii₁
 abbrev pub ii₁ : (x : ℕ) → (IH : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r (succ x) → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} y (◌+◌ (◌*◌ q (succ x)) r)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (h : ℕ) → (h_is_hcf : is-hcf h r (succ x)) → is-hcf h y (succ x)
 ii₁ x IH y q r e₀ l h h_is_hcf = euclids-algorithm-lemma' y (succ x) q r h e₀ (hcf-comm r (succ x) h h_is_hcf)
 
--- @generated II₁
-abbrev pub II₁ : (x : ℕ) → (IH : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r (succ x) → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} y (◌+◌ (◌*◌ q (succ x)) r)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (x' : Sigma {0, 0} ℕ (λ h. is-hcf h r (succ x))) → Sigma {0, 0} ℕ (λ h. is-hcf h (succ x) y)
-II₁ x IH y q r e₀ l r' = record { pr₁ = (r').pr₁ ; pr₂ = hcf-comm y (succ x) (r').pr₁ (ii₁ x IH y q r e₀ l (r').pr₁ (r').pr₂) }
+-- @generated II₃
+abbrev pub II₃ : (x : ℕ) → (IH : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r (succ x) → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} y (◌+◌ (◌*◌ q (succ x)) r)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (x' : Sigma {0, 0} ℕ (λ h. is-hcf h r (succ x))) → Sigma {0, 0} ℕ (λ h. is-hcf h (succ x) y)
+II₃ x IH y q r e₀ l r' = record { pr₁ = (r').pr₁ ; pr₂ = hcf-comm y (succ x) (r').pr₁ (ii₁ x IH y q r e₀ l (r').pr₁ (r').pr₂) }
 
--- @generated I₁
-abbrev pub I₁ : (x : ℕ) → (IH : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r (succ x) → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → (x' : Sigma {0, 0} ℕ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} y (◌+◌ (◌*◌ q (succ x)) r)) ((Strict-Order-ℕ-ℕ).◌<◌ r (succ x))))) → Sigma {0, 0} ℕ (λ h. is-hcf h (succ x) y)
-I₁ x IH y r' = II₁ x IH y (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂ (IH (r').pr₂.pr₁ (r').pr₂.pr₂.pr₂ (succ x))
+-- @generated I₃
+abbrev pub I₃ : (x : ℕ) → (IH : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r (succ x) → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → (x' : Sigma {0, 0} ℕ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} y (◌+◌ (◌*◌ q (succ x)) r)) ((Strict-Order-ℕ-ℕ).◌<◌ r (succ x))))) → Sigma {0, 0} ℕ (λ h. is-hcf h (succ x) y)
+I₃ x IH y r' = II₃ x IH y (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂ (IH (r').pr₂.pr₁ (r').pr₂.pr₂.pr₂ (succ x))
 
--- @generated γ₂
-abbrev pub γ₂ : (IH : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r zero → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → (d : ℕ) → (x : is-common-divisor d zero y) → ◌∣◌ d y
-γ₂ IH y d r = (r).pr₂
+-- @generated γ₄
+abbrev pub γ₄ : (IH : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r zero → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → (d : ℕ) → (x : is-common-divisor d zero y) → ◌∣◌ d y
+γ₄ IH y d r = (r).pr₂
 
 -- @generated step
 abbrev pub step : (x : ℕ) → (x' : (r : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ r x → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h r y)) → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h x y)
-step zero IH y = record { pr₁ = y ; pr₂ = record { pr₁ = record { pr₁ = everything-divides-zero y ; pr₂ = ∣-refl y } ; pr₂ = γ₂ IH y } }
-step (succ x) IH y = I₁ x IH y (division y x)
+step zero IH y = record { pr₁ = y ; pr₂ = record { pr₁ = record { pr₁ = everything-divides-zero y ; pr₂ = ∣-refl y } ; pr₂ = γ₄ IH y } }
+step (succ x) IH y = I₃ x IH y (division y x)
 
 -- @generated HCF
 abbrev pub HCF : (x : ℕ) → (y : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h x y)
@@ -100,13 +102,13 @@ coprime a b = is-hcf (succ zero) a b
 abbrev pub coprime'-to-coprime : (x : ℕ) → (y : ℕ) → (x' : coprime' x y) → coprime x y
 coprime'-to-coprime x y p = transport {0, 0} {X = ℕ} (λ -'. is-hcf -' x y) {x = hcf x y} {y = succ zero} p (hcf-is-HCF x y)
 
--- @generated γ₁
-abbrev pub γ₁ : (x : ℕ) → (d : ℕ) → (x' : is-common-divisor d zero x) → ◌∣◌ d x
-γ₁ x d r = (r).pr₂
+-- @generated γ₃
+abbrev pub γ₃ : (x : ℕ) → (d : ℕ) → (x' : is-common-divisor d zero x) → ◌∣◌ d x
+γ₃ x d r = (r).pr₂
 
 -- @generated hcf-zero-left
 abbrev pub hcf-zero-left : (x : ℕ) → is-hcf x zero x
-hcf-zero-left x = record { pr₁ = record { pr₁ = everything-divides-zero x ; pr₂ = ∣-refl x } ; pr₂ = γ₁ x }
+hcf-zero-left x = record { pr₁ = record { pr₁ = everything-divides-zero x ; pr₂ = ∣-refl x } ; pr₂ = γ₃ x }
 
 -- @generated hcf-unique
 abbrev pub hcf-unique : (a : ℕ) → (b : ℕ) → (patternInTele0 : Sigma {0, 0} ℕ (λ h. is-hcf h a b)) → (patternInTele1 : Sigma {0, 0} ℕ (λ h'. is-hcf h' a b)) → ◌＝◌ {0} {X = ℕ} (patternInTele0).pr₁ (patternInTele1).pr₁
@@ -128,49 +130,168 @@ abbrev pub αₚ' : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (x�
 abbrev pub e : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (f' : ℕ) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' α) x) → (β : ℕ) → (βₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' β) y) → (δ : ℕ) → (δₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ (succ h) f') δ) (succ h)) → ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) (◌*◌ f' δ)) (◌*◌ (succ h) (succ zero))
 e a b h x xₚ y yₚ τ f' α αₚ β βₚ δ δₚ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (succ h) (◌*◌ f' δ)) {y = ◌*◌ (◌*◌ (succ h) f') δ} {z = ◌*◌ (succ h) (succ zero)} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ (succ h) f') δ} {y = ◌*◌ (succ h) (◌*◌ f' δ)} (mult-associativity (succ h) f' δ)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ (succ h) f') δ) {y = succ h} {z = ◌*◌ (succ h) (succ zero)} δₚ (refl {x = succ h}))
 
--- @generated γ₃
-abbrev pub γ₃ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (f' : ℕ) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' α) x) → (β : ℕ) → (βₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' β) y) → (δ : ℕ) → (δₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ (succ h) f') δ) (succ h)) → ◌＝◌ {0} {X = ℕ} (◌*◌ f' δ) (succ zero)
-γ₃ a b h x xₚ y yₚ τ f' α αₚ β βₚ δ δₚ = mult-left-cancellable (◌*◌ f' δ) (succ zero) h (e a b h x xₚ y yₚ τ f' α αₚ β βₚ δ δₚ)
+-- @generated γ₇
+abbrev pub γ₇ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (f' : ℕ) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' α) x) → (β : ℕ) → (βₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' β) y) → (δ : ℕ) → (δₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (◌*◌ (succ h) f') δ) (succ h)) → ◌＝◌ {0} {X = ℕ} (◌*◌ f' δ) (succ zero)
+γ₇ a b h x xₚ y yₚ τ f' α αₚ β βₚ δ δₚ = mult-left-cancellable (◌*◌ f' δ) (succ zero) h (e a b h x xₚ y yₚ τ f' α αₚ β βₚ δ δₚ)
 
 -- @generated III₁
 abbrev pub III₁ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (f' : ℕ) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' α) x) → (β : ℕ) → (βₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ f' β) y) → (x' : ◌∣◌ (◌*◌ (succ h) f') (succ h)) → ◌∣◌ f' (succ zero)
-III₁ a b h x xₚ y yₚ τ f' α αₚ β βₚ r = record { pr₁ = succ zero ; pr₂ = left-factor-one f' (r).pr₁ (γ₃ a b h x xₚ y yₚ τ f' α αₚ β βₚ (r).pr₁ (r).pr₂) }
+III₁ a b h x xₚ y yₚ τ f' α αₚ β βₚ r = record { pr₁ = succ zero ; pr₂ = left-factor-one f' (r).pr₁ (γ₇ a b h x xₚ y yₚ τ f' α αₚ β βₚ (r).pr₁ (r).pr₂) }
 
--- @generated II₃
-abbrev pub II₃ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (f' : ℕ) → (x' : is-common-divisor f' x y) → ◌∣◌ f' (succ zero)
-II₃ a b h x xₚ y yₚ τ f' r = III₁ a b h x xₚ y yₚ τ f' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂ (τ (◌*◌ (succ h) f') record { pr₁ = record { pr₁ = (r).pr₁.pr₁ ; pr₂ = αₚ' a b h x xₚ y yₚ τ f' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂ } ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = βₚ' a b h x xₚ y yₚ τ f' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂ } })
+-- @generated II₆
+abbrev pub II₆ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (f' : ℕ) → (x' : is-common-divisor f' x y) → ◌∣◌ f' (succ zero)
+II₆ a b h x xₚ y yₚ τ f' r = III₁ a b h x xₚ y yₚ τ f' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂ (τ (◌*◌ (succ h) f') record { pr₁ = record { pr₁ = (r).pr₁.pr₁ ; pr₂ = αₚ' a b h x xₚ y yₚ τ f' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂ } ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = βₚ' a b h x xₚ y yₚ τ f' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂ } })
 
 -- @generated goal
 abbrev pub goal : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → coprime x y
-goal a b h x xₚ y yₚ τ = record { pr₁ = record { pr₁ = 1-divides-all x ; pr₂ = 1-divides-all y } ; pr₂ = II₃ a b h x xₚ y yₚ τ }
+goal a b h x xₚ y yₚ τ = record { pr₁ = record { pr₁ = 1-divides-all x ; pr₂ = 1-divides-all y } ; pr₂ = II₆ a b h x xₚ y yₚ τ }
 
--- @generated II₂
-abbrev pub II₂ : (a : ℕ) → (b : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ zero x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ zero y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d zero) → ◌＝◌ {0} {X = ℕ} (succ a) zero
-II₂ a b x xₚ y yₚ τ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ a) {y = ◌*◌ zero x} {z = zero} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ zero x} {y = succ a} xₚ) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ zero x) {y = ◌*◌ x zero} {z = zero} (mult-commutativity zero x) (refl {x = zero}))
+-- @generated II₅
+abbrev pub II₅ : (a : ℕ) → (b : ℕ) → (x : ℕ) → (xₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ zero x) (succ a)) → (y : ℕ) → (yₚ : ◌＝◌ {0} {X = ℕ} (◌*◌ zero y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d zero) → ◌＝◌ {0} {X = ℕ} (succ a) zero
+II₅ a b x xₚ y yₚ τ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ a) {y = ◌*◌ zero x} {z = zero} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ zero x} {y = succ a} xₚ) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ zero x) {y = ◌*◌ x zero} {z = zero} (mult-commutativity zero x) (refl {x = zero}))
 
--- @generated I₃
-abbrev pub I₃ : (a : ℕ) → (b : ℕ) → (pr₁ : ℕ) → (pr₂ : is-hcf pr₁ (succ a) b) → Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) (succ a)) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))
-I₃ a b zero r = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) (succ a)) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))} (positive-not-zero a (II₂ a b (r).pr₁.pr₁.pr₁ (r).pr₁.pr₁.pr₂ (r).pr₁.pr₂.pr₁ (r).pr₁.pr₂.pr₂ (r).pr₂))
-I₃ a b (succ h) r = record { pr₁ = succ h ; pr₂ = record { pr₁ = (r).pr₁.pr₁.pr₁ ; pr₂ = record { pr₁ = (r).pr₁.pr₂.pr₁ ; pr₂ = record { pr₁ = record { pr₁ = (r).pr₁.pr₁.pr₂ ; pr₂ = (r).pr₁.pr₂.pr₂ } ; pr₂ = goal a b h (r).pr₁.pr₁.pr₁ (r).pr₁.pr₁.pr₂ (r).pr₁.pr₂.pr₁ (r).pr₁.pr₂.pr₂ (r).pr₂ } } } }
+-- @generated I₆
+abbrev pub I₆ : (a : ℕ) → (b : ℕ) → (pr₁ : ℕ) → (pr₂ : is-hcf pr₁ (succ a) b) → Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) (succ a)) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))
+I₆ a b zero r = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) (succ a)) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))} (positive-not-zero a (II₅ a b (r).pr₁.pr₁.pr₁ (r).pr₁.pr₁.pr₂ (r).pr₁.pr₂.pr₁ (r).pr₁.pr₂.pr₂ (r).pr₂))
+I₆ a b (succ h) r = record { pr₁ = succ h ; pr₂ = record { pr₁ = (r).pr₁.pr₁.pr₁ ; pr₂ = record { pr₁ = (r).pr₁.pr₂.pr₁ ; pr₂ = record { pr₁ = record { pr₁ = (r).pr₁.pr₁.pr₂ ; pr₂ = (r).pr₁.pr₂.pr₂ } ; pr₂ = goal a b h (r).pr₁.pr₁.pr₁ (r).pr₁.pr₁.pr₂ (r).pr₁.pr₂.pr₁ (r).pr₁.pr₂.pr₂ (r).pr₂ } } } }
 
 -- @generated III
 abbrev pub III : (b : ℕ) → (d : ℕ) → (x : is-common-divisor d zero (succ zero)) → ◌∣◌ d (succ zero)
 III b d r = (r).pr₂
 
--- @generated I₂
-abbrev pub I₂ : (b : ℕ) → ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ b zero) zero) (◌＝◌ {0} {X = ℕ} (◌*◌ b (succ zero)) b)
-I₂ b = record { pr₁ = refl {x = ◌*◌ b zero} ; pr₂ = refl {x = ◌*◌ b (succ zero)} }
+-- @generated I₅
+abbrev pub I₅ : (b : ℕ) → ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ b zero) zero) (◌＝◌ {0} {X = ℕ} (◌*◌ b (succ zero)) b)
+I₅ b = record { pr₁ = refl {x = ◌*◌ b zero} ; pr₂ = refl {x = ◌*◌ b (succ zero)} }
 
 -- @generated divbyhcf
 abbrev pub divbyhcf : (a : ℕ) → (b : ℕ) → Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) a) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))
-divbyhcf zero b = record { pr₁ = b ; pr₂ = record { pr₁ = zero ; pr₂ = record { pr₁ = succ zero ; pr₂ = record { pr₁ = I₂ b ; pr₂ = record { pr₁ = record { pr₁ = everything-divides-zero (succ zero) ; pr₂ = 1-divides-all (succ zero) } ; pr₂ = III b } } } } }
-divbyhcf (succ a) b = I₃ a b (HCF (succ a) b).pr₁ (HCF (succ a) b).pr₂
+divbyhcf zero b = record { pr₁ = b ; pr₂ = record { pr₁ = zero ; pr₂ = record { pr₁ = succ zero ; pr₂ = record { pr₁ = I₅ b ; pr₂ = record { pr₁ = record { pr₁ = everything-divides-zero (succ zero) ; pr₂ = 1-divides-all (succ zero) } ; pr₂ = III b } } } } }
+divbyhcf (succ a) b = I₆ a b (HCF (succ a) b).pr₁ (HCF (succ a) b).pr₂
 
--- @generated γ₄
-abbrev pub γ₄ : (x : ℕ) → (y : ℕ) → (p : coprime x y) → ◌＝◌ {0} {X = ℕ} (hcf x y) (succ zero)
-γ₄ x y p = hcf-unique x y (HCF x y) record { pr₁ = succ zero ; pr₂ = p }
+-- @generated γ₈
+abbrev pub γ₈ : (x : ℕ) → (y : ℕ) → (p : coprime x y) → ◌＝◌ {0} {X = ℕ} (hcf x y) (succ zero)
+γ₈ x y p = hcf-unique x y (HCF x y) record { pr₁ = succ zero ; pr₂ = p }
 
 -- @generated coprime-to-coprime'
 abbrev pub coprime-to-coprime' : (x : ℕ) → (y : ℕ) → (x' : coprime x y) → coprime' x y
-coprime-to-coprime' x y p = γ₄ x y p
+coprime-to-coprime' x y p = γ₈ x y p
+
+-- @generated γ₅
+abbrev pub γ₅ : (d : ℕ) → (x : is-common-divisor d zero (succ zero)) → ◌∣◌ d (succ zero)
+γ₅ d r = (r).pr₂
+
+-- @generated coprime-0-1
+abbrev pub coprime-0-1 : coprime zero (succ zero)
+coprime-0-1 = record { pr₁ = record { pr₁ = 1-divides-all zero ; pr₂ = 1-divides-all (succ zero) } ; pr₂ = γ₅ }
+
+-- @generated I
+abbrev pub I : (h : ℕ) → (x : ℕ) → (y : ℕ) → (p : is-hcf (succ h) x y) → (q : is-hcf (succ h) x y) → (d : ℕ) → (x' : is-common-divisor d x y) → is-prop {0} (◌∣◌ d (succ h))
+I h x y p q zero i' = λ x'. 𝟘-elim {0, 0} {A = (y' : ◌∣◌ zero (succ h)) → ◌＝◌ {0} {X = ◌∣◌ zero (succ h)} x' y'} (zero-does-not-divide-positive h x')
+I h x y p q (succ d) i' = ◌∣◌-is-prop d (succ h)
+
+-- @generated II
+abbrev pub II : (fe : Fun-Ext {0, 0}) → (h : ℕ) → (x : ℕ) → (y : ℕ) → (p : is-hcf (succ h) x y) → (q : is-hcf (succ h) x y) → is-prop {0} ((d : ℕ) → is-common-divisor d x y → ◌∣◌ d (succ h))
+II fe h x y p q p' q' = Π₂-is-prop {0, 0, 0} fe fe {X = ℕ} {Y = λ x'. is-common-divisor x' x y} (λ x' x''. ◌∣◌ x' (succ h)) (I h x y p q) p' q'
+
+-- @generated is-common-divisor-is-prop
+abbrev pub is-common-divisor-is-prop : (d : ℕ) → (x : ℕ) → (y : ℕ) → is-prop {0} (is-common-divisor (succ d) x y)
+is-common-divisor-is-prop d x y = ×-is-prop {0, 0} (◌∣◌ (succ d) x) (◌∣◌ (succ d) y) (◌∣◌-is-prop d x) (◌∣◌-is-prop d y)
+
+-- @generated is-hcf-is-prop
+abbrev pub is-hcf-is-prop : (fe : Fun-Ext {0, 0}) → (h : ℕ) → (x : ℕ) → (y : ℕ) → is-prop {0} (is-hcf (succ h) x y)
+is-hcf-is-prop fe h x y p q = ×-is-prop {0, 0} (is-common-divisor (succ h) x y) ((d : ℕ) → is-common-divisor d x y → ◌∣◌ d (succ h)) (is-common-divisor-is-prop h x y) (II fe h x y p q) p q
+
+-- @generated coprime-is-prop
+abbrev pub coprime-is-prop : (fe : Fun-Ext {0, 0}) → (a : ℕ) → (b : ℕ) → is-prop {0} (coprime a b)
+coprime-is-prop fe a b = is-hcf-is-prop fe zero a b
+
+-- @generated I₄
+abbrev pub I₄ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (α : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (β : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (d : ℕ) → (k : ℕ) → (δ : ◌＝◌ {0} {X = ℕ} (◌*◌ d k) x) → (l : ℕ) → (ψ : ◌＝◌ {0} {X = ℕ} (◌*◌ d l) y) → (k' : ℕ) → (x' : ℕ) → (a' : ℕ) → (x'' : ◌＝◌ {0} {X = ℕ} (◌*◌ d k') x') → (x''' : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x') a') → ◌∣◌ (◌*◌ (succ h) d) a'
+I₄ a b h x α y β τ d k δ l ψ k' x' a' e₁ e₂ = record { pr₁ = k' ; pr₂ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (◌*◌ (succ h) d) k') {y = ◌*◌ (succ h) (◌*◌ d k')} {z = a'} (mult-associativity (succ h) d k') (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (succ h) (◌*◌ d k')) {y = ◌*◌ (succ h) x'} {z = a'} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌*◌ (succ h)) {x = ◌*◌ d k'} {x' = x'} e₁) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ (succ h) x') {y = a'} {z = a'} e₂ (refl {x = a'}))) }
+
+-- @generated II₄
+abbrev pub II₄ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (α : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (β : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (d : ℕ) → (k : ℕ) → (δ : ◌＝◌ {0} {X = ℕ} (◌*◌ d k) x) → (l : ℕ) → (ψ : ◌＝◌ {0} {X = ℕ} (◌*◌ d l) y) → ◌∣◌ (◌*◌ (succ h) d) (succ h)
+II₄ a b h x α y β τ d k δ l ψ = τ (◌*◌ (succ h) d) record { pr₁ = I₄ a b h x α y β τ d k δ l ψ k x (succ a) δ α ; pr₂ = I₄ a b h x α y β τ d k δ l ψ l y b ψ β }
+
+-- @generated γ₂₁
+abbrev pub γ₂₁ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (α : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (β : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → (d : ℕ) → (x' : is-common-divisor d x y) → ◌∣◌ d (succ zero)
+γ₂₁ a b h x α y β τ d r = division-refl-right-factor h d (II₄ a b h x α y β τ d (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂)
+
+-- @generated γ₆
+abbrev pub γ₆ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (x : ℕ) → (α : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) x) (succ a)) → (y : ℕ) → (β : ◌＝◌ {0} {X = ℕ} (◌*◌ (succ h) y) b) → (τ : (d : ℕ) → is-common-divisor d (succ a) b → ◌∣◌ d (succ h)) → coprime x y
+γ₆ a b h x α y β τ = record { pr₁ = record { pr₁ = 1-divides-all x ; pr₂ = 1-divides-all y } ; pr₂ = γ₂₁ a b h x α y β τ }
+
+-- @generated γ'
+abbrev pub γ' : (a : ℕ) → (b : ℕ) → (pr₁ : ℕ) → (pr₂ : is-hcf pr₁ (succ a) b) → Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) (succ a)) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))
+γ' a b zero r = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) (succ a)) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))} (zero-does-not-divide-positive a (r).pr₁.pr₁)
+γ' a b (succ h) r = record { pr₁ = succ h ; pr₂ = record { pr₁ = (r).pr₁.pr₁.pr₁ ; pr₂ = record { pr₁ = (r).pr₁.pr₂.pr₁ ; pr₂ = record { pr₁ = record { pr₁ = (r).pr₁.pr₁.pr₂ ; pr₂ = (r).pr₁.pr₂.pr₂ } ; pr₂ = γ₆ a b h (r).pr₁.pr₁.pr₁ (r).pr₁.pr₁.pr₂ (r).pr₁.pr₂.pr₁ (r).pr₁.pr₂.pr₂ (r).pr₂ } } } }
+
+-- @generated divbyhcf'
+abbrev pub divbyhcf' : (a : ℕ) → (b : ℕ) → Sigma {0, 0} ℕ (λ h. Sigma {0, 0} ℕ (λ x. Sigma {0, 0} ℕ (λ y. ◌×'◌ {0, 0} (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (◌*◌ h x) a) (◌＝◌ {0} {X = ℕ} (◌*◌ h y) b)) (coprime x y))))
+divbyhcf' zero b = record { pr₁ = b ; pr₂ = record { pr₁ = zero ; pr₂ = record { pr₁ = succ zero ; pr₂ = record { pr₁ = record { pr₁ = refl {x = ◌*◌ b zero} ; pr₂ = refl {x = ◌*◌ b (succ zero)} } ; pr₂ = coprime-0-1 } } } }
+divbyhcf' (succ a) b = γ' a b (HCF (succ a) b).pr₁ (HCF (succ a) b).pr₂
+
+-- @generated i₁
+abbrev pub i₁ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) x) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) y) → (f : (d : ℕ) → is-common-divisor d x y → ◌∣◌ d h) → (d : ℕ) → (u : ℕ) → (e₁' : ◌＝◌ {0} {X = ℕ} (◌*◌ d u) y) → (v : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (◌*◌ d v) r) → ◌＝◌ {0} {X = ℕ} (◌*◌ d (◌+◌ (◌*◌ q u) v)) x
+i₁ x y q r h e' a e₀ b e₁ f d u e₁' v e₂ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ d (◌+◌ (◌*◌ q u) v)) {y = ◌+◌ (◌*◌ d (◌*◌ q u)) (◌*◌ d v)} {z = x} (distributivity-mult-over-addition d (◌*◌ q u) v) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ d (◌*◌ q u)) (◌*◌ d v)) {y = ◌+◌ (◌*◌ d (◌*◌ q u)) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌+◌ (◌*◌ d (◌*◌ q u))) {x = ◌*◌ d v} {x' = r} e₂) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ d (◌*◌ q u)) r) {y = ◌+◌ (◌*◌ (◌*◌ d q) u) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ d (◌*◌ q u)} {x' = ◌*◌ (◌*◌ d q) u} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ d q) u} {y = ◌*◌ d (◌*◌ q u)} (mult-associativity d q u))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ d q) u) r) {y = ◌+◌ (◌*◌ (◌*◌ q d) u) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ -' u) r) {x = ◌*◌ d q} {x' = ◌*◌ q d} (mult-commutativity d q)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ q d) u) r) {y = ◌+◌ (◌*◌ q (◌*◌ d u)) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ (◌*◌ q d) u} {x' = ◌*◌ q (◌*◌ d u)} (mult-associativity q d u)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q (◌*◌ d u)) r) {y = ◌+◌ (◌*◌ q y) r} {z = x} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ q -') r) {x = ◌*◌ d u} {x' = y} e₁') (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q y) r) {y = x} {z = x} (◌⁻¹ {0} {X = ℕ} {x = x} {y = ◌+◌ (◌*◌ q y) r} e') (refl {x = x})))))))
+
+-- @generated II₁
+abbrev pub II₁ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) x) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) y) → (f : (d : ℕ) → is-common-divisor d x y → ◌∣◌ d h) → (d : ℕ) → (x' : is-common-divisor d y r) → ◌∣◌ d h
+II₁ x y q r h e' a e₀ b e₁ f d r' = f d record { pr₁ = record { pr₁ = ◌+◌ (◌*◌ q (r').pr₁.pr₁) (r').pr₂.pr₁ ; pr₂ = i₁ x y q r h e' a e₀ b e₁ f d (r').pr₁.pr₁ (r').pr₁.pr₂ (r').pr₂.pr₁ (r').pr₂.pr₂ } ; pr₂ = record { pr₁ = (r').pr₁.pr₁ ; pr₂ = (r').pr₁.pr₂ } }
+
+-- @generated i
+abbrev pub i : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) x) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) y) → (f : (d : ℕ) → is-common-divisor d x y → ◌∣◌ d h) → ◌＝◌ {0} {X = ℕ} (◌*◌ h a) (◌+◌ (◌*◌ h (◌*◌ q b)) r)
+i x y q r h e' a e₀ b e₁ f = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌*◌ h a) {y = x} {z = ◌+◌ (◌*◌ h (◌*◌ q b)) r} e₀ (◌＝⟨◌⟩◌ {0} {X = ℕ} x {y = ◌+◌ (◌*◌ q y) r} {z = ◌+◌ (◌*◌ h (◌*◌ q b)) r} e' (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q y) r) {y = ◌+◌ (◌*◌ q (◌*◌ h b)) r} {z = ◌+◌ (◌*◌ h (◌*◌ q b)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ q -') r) {x = y} {x' = ◌*◌ h b} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ h b} {y = y} e₁)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ q (◌*◌ h b)) r) {y = ◌+◌ (◌*◌ (◌*◌ q h) b) r} {z = ◌+◌ (◌*◌ h (◌*◌ q b)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ q (◌*◌ h b)} {x' = ◌*◌ (◌*◌ q h) b} (◌⁻¹ {0} {X = ℕ} {x = ◌*◌ (◌*◌ q h) b} {y = ◌*◌ q (◌*◌ h b)} (mult-associativity q h b))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ q h) b) r) {y = ◌+◌ (◌*◌ (◌*◌ h q) b) r} {z = ◌+◌ (◌*◌ h (◌*◌ q b)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. ◌+◌ (◌*◌ -' b) r) {x = ◌*◌ q h} {x' = ◌*◌ h q} (mult-commutativity q h)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌*◌ (◌*◌ h q) b) r) {y = ◌+◌ (◌*◌ h (◌*◌ q b)) r} {z = ◌+◌ (◌*◌ h (◌*◌ q b)) r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. ◌+◌ section r) {x = ◌*◌ (◌*◌ h q) b} {x' = ◌*◌ h (◌*◌ q b)} (mult-associativity h q b)) (refl {x = ◌+◌ (◌*◌ h (◌*◌ q b)) r}))))))
+
+-- @generated I₁
+abbrev pub I₁ : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (e' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (a : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} (◌*◌ h a) x) → (b : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (◌*◌ h b) y) → (f : (d : ℕ) → is-common-divisor d x y → ◌∣◌ d h) → is-common-divisor h y r
+I₁ x y q r h e' a e₀ b e₁ f = record { pr₁ = record { pr₁ = b ; pr₂ = e₁ } ; pr₂ = factor-of-sum-consequence h a (◌*◌ q b) r (i x y q r h e' a e₀ b e₁ f) }
+
+-- @generated euclids-algorithm-lemma
+abbrev pub euclids-algorithm-lemma : (x : ℕ) → (y : ℕ) → (q : ℕ) → (r : ℕ) → (h : ℕ) → (x' : ◌＝◌ {0} {X = ℕ} x (◌+◌ (◌*◌ q y) r)) → (x'' : is-hcf h x y) → is-hcf h y r
+euclids-algorithm-lemma x y q r h e' r' = record { pr₁ = I₁ x y q r h e' (r').pr₁.pr₁.pr₁ (r').pr₁.pr₁.pr₂ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂ ; pr₂ = II₁ x y q r h e' (r').pr₁.pr₁.pr₁ (r').pr₁.pr₁.pr₂ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂ }
+
+-- @generated has-hcf
+abbrev pub has-hcf : (x : ℕ) → (y : ℕ) → ◌̇ {0}
+has-hcf x y = Sigma {0, 0} ℕ (λ d. is-hcf (succ d) x y)
+
+-- @generated γ₂₂
+abbrev pub γ₂₂ : (x : ℕ) → (y : ℕ) → (h₁ : ℕ) → (h₁_hcf : is-hcf (succ h₁) x y) → (h₂ : ℕ) → (h₂_hcf : is-hcf (succ h₂) x y) → ◌＝◌ {0} {X = ℕ} h₁ h₂
+γ₂₂ x y h₁ h₁_hcf h₂ h₂_hcf = succ-lc {i = h₁} {j = h₂} (hcf-unique x y record { pr₁ = succ h₁ ; pr₂ = h₁_hcf } record { pr₁ = succ h₂ ; pr₂ = h₂_hcf })
+
+-- @generated has-hcf-is-prop
+abbrev pub has-hcf-is-prop : (fe : Fun-Ext {0, 0}) → (x : ℕ) → (y : ℕ) → is-prop {0} (has-hcf x y)
+has-hcf-is-prop fe x y r r' = to-subtype-＝ {0, 0} {X = ℕ} {A = λ d. is-hcf (succ d) x y} {x = (r).pr₁} {y = (r').pr₁} {a = (r).pr₂} {b = (r').pr₂} (λ d. is-hcf-is-prop fe d x y) (γ₂₂ x y (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂)
+
+-- @generated hcf-comm'
+abbrev pub hcf-comm' : (x : ℕ) → (y : ℕ) → (x' : Sigma {0, 0} ℕ (λ h. is-hcf h x y)) → Sigma {0, 0} ℕ (λ h. is-hcf h y x)
+hcf-comm' x y r = record { pr₁ = (r).pr₁ ; pr₂ = hcf-comm x y (r).pr₁ (r).pr₂ }
+
+-- @generated γ₁
+abbrev pub γ₁ : (x : ℕ) → (d : ℕ) → (x' : is-common-divisor d (succ zero) x) → ◌∣◌ d (succ zero)
+γ₁ x d r = (r).pr₁
+
+-- @generated hcf-one-left
+abbrev pub hcf-one-left : (x : ℕ) → is-hcf (succ zero) (succ zero) x
+hcf-one-left x = record { pr₁ = record { pr₁ = ∣-refl (succ zero) ; pr₂ = 1-divides-all x } ; pr₂ = γ₁ x }
+
+-- @generated hcf-one-right
+abbrev pub hcf-one-right : (x : ℕ) → is-hcf (succ zero) x (succ zero)
+hcf-one-right x = hcf-comm (succ zero) x (succ zero) (hcf-one-left x)
+
+-- @generated γ₂
+abbrev pub γ₂ : (x : ℕ) → (d : ℕ) → (x' : is-common-divisor d x x) → ◌∣◌ d x
+γ₂ x d r = (r).pr₁
+
+-- @generated hcf-refl
+abbrev pub hcf-refl : (x : ℕ) → is-hcf x x x
+hcf-refl x = record { pr₁ = record { pr₁ = ∣-refl x ; pr₂ = ∣-refl x } ; pr₂ = γ₂ x }
+
+-- @generated hcf-zero-right
+abbrev pub hcf-zero-right : (x : ℕ) → is-hcf x x zero
+hcf-zero-right x = hcf-comm zero x x (hcf-zero-left x)
+
+-- @generated is-hcf-gives-is-common-divisor
+abbrev pub is-hcf-gives-is-common-divisor : (h : ℕ) → (x : ℕ) → (y : ℕ) → (x' : is-hcf h x y) → is-common-divisor h x y
+is-hcf-gives-is-common-divisor h x y r = (r).pr₁
 

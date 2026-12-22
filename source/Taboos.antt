@@ -1,4 +1,9 @@
 pub mod BasicDiscontinuity
+pub mod Decomposability
+pub mod DrinkerParadox
+pub mod FiniteSubsetTaboo
+pub mod LLPO
 pub mod LPO
 pub mod MarkovsPrinciple
+pub mod P2
 pub mod WLPO

@@ -188,3 +188,7 @@ abbrev pub ρ {𝓤 𝓦 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {�
 abbrev pub image-≃-quotient {𝓤 𝓦 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓤 ⊔ 𝓦} sq₀) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓦}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → ◌≃◌ {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} (image {𝓤, 𝓦} pt₀ {X = X} {Y = Y} f) (X/≈ {𝓤, 𝓦, 𝓥} sq₀ {X = X} {Y = Y} f Y_is_loc_small Y_is_set)
 image-≃-quotient sq₀ sq₁ pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set = qinveq {𝓤 ⊔ 𝓦, 𝓤 ⊔ 𝓦} {X = image {𝓤, 𝓦} pt₀ {X = X} {Y = Y} f} {Y = X/≈ {𝓤, 𝓦, 𝓥} sq₀ {X = X} {Y = Y} f Y_is_loc_small Y_is_set} (ϕ {𝓤, 𝓦, 𝓥} sq₀ pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set) record { pr₁ = ψ {𝓤, 𝓦, 𝓥} sq₀ sq₁ pt₀ {X = X} {Y = Y} f Y_is_loc_small Y_is_set ; pr₂ = record { pr₁ = ρ {𝓤, 𝓦, 𝓥} sq₀ sq₁ pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set ; pr₂ = σ {𝓤, 𝓦, 𝓥} sq₀ sq₁ pt₀ pt₁ {X = X} {Y = Y} f Y_is_loc_small Y_is_set } }
 
+-- @generated ≈-is-reflexive
+abbrev pub ≈-is-reflexive {𝓤 𝓦 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓦}} → (f : X → Y) → (Y_is_loc_small : ◌is-locally◌small {𝓦, 𝓥} Y) → (Y_is_set : is-set {𝓦} Y) → reflexive {𝓤, 𝓦} {X = X} (◌≈◌ {𝓤, 𝓦, 𝓥} {X = X} {Y = Y} f Y_is_loc_small Y_is_set)
+≈-is-reflexive {X = X} {Y = Y} f Y_is_loc_small Y_is_set x = refl {x = f x}
+

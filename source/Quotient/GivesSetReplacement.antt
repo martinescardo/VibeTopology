@@ -7,9 +7,11 @@ from VibeTopology.MLTT.Identity-Type use ◌＝◌
 from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Quotient.GivesPropTrunc use propositional-truncations-from-set-quotients₁, propositional-truncations-from-set-quotients₂
 from VibeTopology.Quotient.Type' use general-set-quotients-exist⁼₂, general-set-quotients-exist⁼₃
 from VibeTopology.UF.Equiv use is-equiv, ≃-sym, ⌜◌⌝, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
 from VibeTopology.UF.EquivalenceExamples use Σ-change-of-variable, Σ-cong, ∥∥-cong
+from VibeTopology.UF.FunExt use Fun-Ext
 use VibeTopology.UF.ImageAndSurjection as UF⋅ImageAndSurjection
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 from VibeTopology.UF.Sets use is-set
@@ -35,4 +37,8 @@ e pt₀ sq₀ sq₁ pt₁ pt₂ pt₃ pt₄ sq₂ sq₃ sq₄ sq₅ {X = X} {Y =
 -- @generated set-replacement-from-set-quotients-and-prop-trunc
 abbrev pub set-replacement-from-set-quotients-and-prop-trunc {𝓦 𝓣 𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓦 ⊔ 𝓣}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓦 ⊔ 𝓤} sq₀) → (pt₁ : propositional-truncations-exist₁ {𝓦 ⊔ 𝓤}) → (pt₂ : propositional-truncations-exist₂ {𝓦 ⊔ 𝓣, 𝓦 ⊔ 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓦 ⊔ 𝓤, 𝓦 ⊔ 𝓣} pt₁) → (pt₄ : propositional-truncations-exist₂ {𝓦 ⊔ 𝓤, 𝓦 ⊔ 𝓤} pt₁) → (sq₂ : general-set-quotients-exist⁼₂ {𝓤, 𝓥}) → (sq₃ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓤 ⊔ 𝓥} sq₀) → (sq₄ : general-set-quotients-exist⁼₃ {𝓤, 𝓥, 𝓦 ⊔ 𝓤} sq₂) → (sq₅ : general-set-quotients-exist⁼₃ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} sq₂) → Set-Replacement {𝓦, 𝓣, 𝓤, 𝓥} pt₀
 set-replacement-from-set-quotients-and-prop-trunc pt₀ sq₀ sq₁ pt₁ pt₂ pt₃ pt₄ sq₂ sq₃ sq₄ sq₅ X Y f X_is_small Y_is_loc_small Y_is_set = let r = set-replacement-construction.X/≈⁻ {𝓤, 𝓦, 𝓥} sq₂ {X = X' {𝓦, 𝓣, 𝓤, 𝓥} {X = X} {Y = Y} f X_is_small Y_is_loc_small Y_is_set} {Y = Y} (f' {𝓦, 𝓣, 𝓤, 𝓥} {X = X} {Y = Y} f X_is_small Y_is_loc_small Y_is_set) Y_is_loc_small Y_is_set in record { pr₁ = r ; pr₂ = ≃-sym {𝓦 ⊔ 𝓣, 𝓤 ⊔ 𝓥} (UF⋅ImageAndSurjection.image {𝓣, 𝓦} pt₀ {X = X} {Y = Y} f) r (e {𝓦, 𝓣, 𝓤, 𝓥} pt₀ sq₀ sq₁ pt₁ pt₂ pt₃ pt₄ sq₂ sq₃ sq₄ sq₅ {X = X} {Y = Y} f X_is_small Y_is_loc_small Y_is_set) }
+
+-- @generated set-replacement-from-set-quotients-and-funext
+abbrev pub set-replacement-from-set-quotients-and-funext {𝓦 𝓣 𝓤 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {𝓦 ⊔ 𝓣, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓣, 0, 𝓦 ⊔ 𝓣} sq₀) → (fe₀ : Fun-Ext {𝓦 ⊔ 𝓣, 𝓦 ⊔ 𝓣}) → (sq₂ : general-set-quotients-exist⁼₂ {𝓦 ⊔ 𝓤, 0}) → (sq₃ : general-set-quotients-exist⁼₂ {𝓤, 𝓦}) → (sq₄ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓣, 0, 𝓦 ⊔ 𝓤} sq₀) → (sq₅ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓤, 0, 𝓦 ⊔ 𝓣} sq₂) → (sq₆ : general-set-quotients-exist⁼₃ {𝓦 ⊔ 𝓤, 0, 𝓦 ⊔ 𝓤} sq₂) → (sq₇ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓦 ⊔ 𝓤} sq₃) → (fe₁ : Fun-Ext {𝓦 ⊔ 𝓤, 𝓦 ⊔ 𝓤}) → (sq₈ : general-set-quotients-exist⁼₂ {𝓤, 𝓥}) → (sq₉ : general-set-quotients-exist⁼₃ {𝓤, 𝓦, 𝓤 ⊔ 𝓥} sq₃) → (sq₁₀ : general-set-quotients-exist⁼₃ {𝓤, 𝓥, 𝓦 ⊔ 𝓤} sq₈) → (sq₁₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} sq₈) → Set-Replacement {𝓦, 𝓣, 𝓤, 𝓥} (propositional-truncations-from-set-quotients₁ {𝓦 ⊔ 𝓣} sq₀ sq₁ fe₀)
+set-replacement-from-set-quotients-and-funext sq₀ sq₁ fe₀ sq₂ sq₃ sq₄ sq₅ sq₆ sq₇ fe₁ sq₈ sq₉ sq₁₀ sq₁₁ X Y = set-replacement-from-set-quotients-and-prop-trunc {𝓦, 𝓣, 𝓤, 𝓥} (propositional-truncations-from-set-quotients₁ {𝓦 ⊔ 𝓣} sq₀ sq₁ fe₀) sq₃ sq₇ (propositional-truncations-from-set-quotients₁ {𝓦 ⊔ 𝓤} sq₂ sq₆ fe₁) (propositional-truncations-from-set-quotients₂ {𝓦 ⊔ 𝓣, 𝓦 ⊔ 𝓤} sq₀ sq₁ fe₀ sq₄) (propositional-truncations-from-set-quotients₂ {𝓦 ⊔ 𝓤, 𝓦 ⊔ 𝓣} sq₂ sq₆ fe₁ sq₅) (propositional-truncations-from-set-quotients₂ {𝓦 ⊔ 𝓤, 𝓦 ⊔ 𝓤} sq₂ sq₆ fe₁ sq₆) sq₈ sq₉ sq₁₀ sq₁₁ X Y
 

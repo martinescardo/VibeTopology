@@ -2,16 +2,43 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
-from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Empty use 𝟘-elim, 𝟘-induction
 from VibeTopology.MLTT.Id use ap
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Sigma use Sigma
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.Naturals.Addition use ◌+◌
-from VibeTopology.Naturals.Order use Order-ℕ-ℕ
+from VibeTopology.Naturals.Order use Order-ℕ-ℕ, Strict-Order-ℕ-ℕ
 
 -- @generated subtraction
 abbrev pub subtraction : (m : ℕ) → (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ m n) → Sigma {0, 0} ℕ (λ k. ◌＝◌ {0} {X = ℕ} (◌+◌ k m) n)
 subtraction zero n l = record { pr₁ = n ; pr₂ = refl {x = ◌+◌ n zero} }
 subtraction (succ m) zero l = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ k. ◌＝◌ {0} {X = ℕ} (◌+◌ k (succ m)) zero)} l
 subtraction (succ m) (succ n) l = record { pr₁ = (subtraction m n l).pr₁ ; pr₂ = ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = ◌+◌ (subtraction m n l).pr₁ m} {x' = n} (subtraction m n l).pr₂ }
+
+-- @generated subtraction''
+abbrev pub subtraction'' : (x : ℕ) → (y : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → Sigma {0, 0} ℕ (λ z. ◌＝◌ {0} {X = ℕ} (◌+◌ (succ z) x) y)
+subtraction'' x zero l = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ z. ◌＝◌ {0} {X = ℕ} (◌+◌ (succ z) x) zero)} l
+subtraction'' zero (succ y) l = record { pr₁ = y ; pr₂ = refl {x = ◌+◌ (succ y) zero} }
+subtraction'' (succ x) (succ y) l = record { pr₁ = (subtraction'' x y l).pr₁ ; pr₂ = ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = ◌+◌ (succ (subtraction'' x y l).pr₁) x} {x' = y} (subtraction'' x y l).pr₂ }
+
+-- @generated cosubtraction-split-gen
+abbrev pub cosubtraction-split-gen : (m : ℕ) → (n : ℕ) → (pr₁ : ℕ) → (v : ℕ) → (pr₂ : ◌＝◌ {0} {X = ℕ} v n) → (e : ◌＝◌ v (◌+◌ pr₁ m)) → (Order-ℕ-ℕ).◌≤◌ m n
+cosubtraction-split-gen zero k _ v refl refl = record {  }
+cosubtraction-split-gen (succ m) _ k v refl refl = cosubtraction-split-gen m (◌+◌ k m) k (◌+◌ k m) (refl {x = ◌+◌ k m}) refl
+
+-- @generated cosubtraction-split
+abbrev pub cosubtraction-split : (m : ℕ) → (n : ℕ) → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = ℕ} (◌+◌ pr₁ m) n) → (Order-ℕ-ℕ).◌≤◌ m n
+cosubtraction-split m n pr₁ pr₂ = cosubtraction-split-gen m n pr₁ (◌+◌ pr₁ m) pr₂ refl
+
+-- @generated cosubtraction
+abbrev pub cosubtraction : (m : ℕ) → (n : ℕ) → (x : Sigma {0, 0} ℕ (λ k. ◌＝◌ {0} {X = ℕ} (◌+◌ k m) n)) → (Order-ℕ-ℕ).◌≤◌ m n
+cosubtraction m n x3 = cosubtraction-split m n (x3).pr₁ (x3).pr₂
+
+-- @generated subtraction'
+abbrev pub subtraction' : (x : ℕ) → (y : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → Sigma {0, 0} ℕ (λ z. ◌＝◌ {0} {X = ℕ} (◌+◌ z x) y)
+subtraction' zero zero l = 𝟘-induction {0, 0} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ z. ◌＝◌ {0} {X = ℕ} (◌+◌ z zero) zero)) l
+subtraction' zero (succ y) l = record { pr₁ = succ y ; pr₂ = refl {x = ◌+◌ (succ y) zero} }
+subtraction' (succ x) zero l = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ z. ◌＝◌ {0} {X = ℕ} (◌+◌ z (succ x)) zero)} l
+subtraction' (succ x) (succ y) l = record { pr₁ = (subtraction' x y l).pr₁ ; pr₂ = ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = ◌+◌ (subtraction' x y l).pr₁ x} {x' = y} (subtraction' x y l).pr₂ }
 

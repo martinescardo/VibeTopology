@@ -19,7 +19,7 @@ from VibeTopology.UF.Subsingletons use is-singleton, singleton-type, singleton-t
 from VibeTopology.UF.UA-FunExt use Univalence-gives-Fun-Ext
 from VibeTopology.UF.Univalence use Univalence
 from VibeTopology.W.Properties use W-＝, to-W-＝
-from VibeTopology.W.Type' use W, W-forest, W-root, ssup
+from VibeTopology.W.Type' use W, W-forest, W-root, W-η, ssup
 
 -- @generated 𝕄
 abbrev pub 𝕄 {𝓤} : ◌̇ {𝓤 + 1}
@@ -158,4 +158,8 @@ abbrev pub ◌⁅⁻◌ {𝓤} : (x : 𝕄 {𝓤}) → (x' : 𝕄 {𝓤}) → �
 -- @generated ⁅⁻≃⁅
 abbrev pub ⁅⁻≃⁅ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (M : 𝕄 {𝓤}) → (N : 𝕄 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} M N) (◌⁅⁻◌ {𝓤} M N)
 ⁅⁻≃⁅ ua₀ ua₁ M N = Σ-cong {𝓤, 𝓤 + 1, 𝓤} {X = 𝕄-root {𝓤} N} (λ x. ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (𝕄-forest {𝓤} N x) M) (λ x. ◌≃ᴹ◌ {𝓤} (𝕄-forest {𝓤} N x) M) (λ x. 𝕄-＝-≃ {𝓤} ua₀ ua₁ (𝕄-forest {𝓤} N x) M)
+
+-- @generated 𝕄-η
+abbrev pub 𝕄-η {𝓤} : (M : 𝕄 {𝓤}) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (ssup (𝕄-root {𝓤} M) (𝕄-forest {𝓤} M)) M
+𝕄-η = W-η {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} {A = λ x. x}
 

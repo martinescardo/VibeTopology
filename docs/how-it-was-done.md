@@ -302,6 +302,24 @@ itself has the hypothesis `Fun-Ext`, and
 `retracts-of-small-types-are-small`, which takes it as a hypothesis,
 with its where-functions.
 
+### 21 December: `source/InjectiveTypes`
+
+Martin decided to restate Shulman's splitting construction without its
+own hypothesis `Fun-Ext`, which every theorem that uses it assumes. The
+19 modules of `source/InjectiveTypes` with everything they use, 6,682
+declarations, were then admitted at the second run, after two changes to
+the translator.
+
+The ten directories they rest on were translated whole, 6,285
+declarations in 118 modules: `Notation`, `Naturals`,
+`NotionsOfDecidability`, `W`, `Quotient`, `Apartness`, `CoNaturals`,
+`Lifting`, `Taboos` and `MGS`, the last being Martin's lecture notes on
+univalent foundations. They needed two hand repairs, and one more step in
+the translator, for a record in `𝓤ω` built in place as an argument in
+`NotionsOfDecidability.QuasiDecidable`. Six declarations of
+`Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`, open questions stated
+as types in `𝓤ω`, are left out.
+
 ### The figures
 
 The closure of `source/TypeTopology` with everything it uses, as
@@ -337,15 +355,16 @@ At 10:00 the closure of `Ordinals.index` was complete but for the record
 `source/Groups` names, and the 94 declarations left all lie in
 `source/Groups`, `source/EGroups` and `source/Iterative`.
 
-The library in VibeTopology holds 22,363 declarations in 680 modules,
+The library in VibeTopology holds 30,320 declarations in 867 modules,
 those of the roots and what they use, after pruning and without the
 test runs' scaffolding:
 514 from the MLTT modules, 4,384 from the modules of
 `source/TypeTopology`, 6,250 from the modules of `source/Ordinals`,
 1,638 from those of `source/Groups`, 171 from those of
 `source/Factorial`, 502 from those of `source/Fin`, 1,305 from those of
-`source/Various`, 4,805 from those of `source/UF`,
-2,789 that these use from elsewhere, and 5 built-in types.
+`source/Various`, 4,822 from those of `source/UF`, 1,917 from
+those of `source/InjectiveTypes`, 6,285 from the ten directories that
+it rests on, 2,527 that these use from elsewhere, and 5 built-in types.
 
 ### How long it took
 
@@ -378,6 +397,9 @@ record, in GMT.
 | 21 Dec, 18:35 | the library regenerated with `source/Various` and installed, 19,515 declarations |
 | 21 Dec, 19:15 | the closure of `source/UF` at 7,849 of 7,867 |
 | 21 Dec, 20:05 | the library regenerated with `source/UF` and installed, 22,363 declarations |
+| 21 Dec, 19:52 | the closure of `source/InjectiveTypes` complete, 6,682 declarations |
+| 21 Dec, 20:28 | the closure of the ten directories it rests on at 8,413 of 8,419 |
+| 21 Dec, 21:37 | the library regenerated with these and installed, 30,320 declarations |
 
 So `source/TypeTopology` with everything it uses was translated in 35½
 hours from the first question, of which 8 hours were the pause
@@ -398,15 +420,23 @@ was begun, a little under 2 hours.
 `source/Various` took a little over 2 hours, from about 16:20 to 18:35,
 the last of them on the Mac mini, with the regeneration in 31 minutes.
 
+`source/UF` took a little over 1½ hours, to 20:05. `source/InjectiveTypes`
+with the ten directories that it rests on took about 2 hours, from 19:30
+to 21:37, part of it beside the installation of `source/UF`. Its
+regeneration ran beside other work at first and was stopped for lack of
+memory, and the script now carries on such a run with the modules
+already finished.
+
 ## What the translation needed
 
 ### Changes to TypeTopology
 
-Two patches are applied to the work copy of TypeTopology before
-translating, and both are in `translation/`. `builtins.patch` makes the
+Three patches are applied to the work copy of TypeTopology before
+translating, and all are in `translation/`. `builtins.patch` makes the
 built-in types Agda's own, as described above. `ir-codes.patch` writes
-the inductive-recursive codes as an indexed family. Agda accepts both
-patched versions. The README describes each.
+the inductive-recursive codes as an indexed family. `splitting.patch`
+states Shulman's splitting construction without its hypothesis
+`Fun-Ext`. Agda accepts the patched versions. The README describes each.
 
 ### Configuration
 
@@ -418,7 +448,7 @@ operator `¬◌`.
 
 ### Changes to the translator
 
-The translator grew by about 12,850 lines, to about 51,000, with ten new
+The translator grew by about 13,100 lines, to about 51,000, with ten new
 passes. `translator/CHANGES.md` describes each change with the
 TypeTopology declarations that called for it, in the order in which
 they were made. By theme:
@@ -427,7 +457,8 @@ they were made. By theme:
   levels: hypotheses, type formers, records, records with parameters,
   definitions whose value is a record, names of records, and data types
   with parameters in `𝓤ω`. `inner.rs` first makes flat the records in
-  `𝓤ω` that hold other such records. `levelfun.rs` copies declarations over a
+  `𝓤ω` that hold other such records, and makes those built in place as
+  arguments definitions of their own. `levelfun.rs` copies declarations over a
   function on universes for each function they are applied to.
 - Recursion. Functions that call each other become one mutual block.
   A where-helper's call of the function it belongs to is made in the
@@ -617,27 +648,25 @@ univalence, which refutes axiom K, can be taken as a hypothesis.
 
 ### What it leaves out
 
-Of the modules translated, 79 declarations are left out, with their
+Of the modules translated, 70 declarations are left out, with their
 reasons in `residue/`: the section of `Various.RootsOfBooleanFunctions`
 on formulas, 61 declarations that rest on the nested data type `E`;
 `global-invariance-under-≃-false` of `Various.LawvereFPT` with its two
-where-functions; and `Shulman's-Splitting-Construction` of `UF.Size`
-with `retracts-of-small-types-are-small`, which takes it as a
-hypothesis, and the 13 where-functions of the latter.
+where-functions; and the four statements of open questions in
+`Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`, with two
+declarations whose types use them.
 
 The modules outside `MLTT` and the directories translated, namely
 `source/TypeTopology`, `source/Ordinals`, `source/Groups`,
-`source/Factorial`, `source/Fin`, `source/Various` and `source/UF`, are
+`source/Factorial`, `source/Fin`, `source/Various`, `source/UF`,
+`source/InjectiveTypes` and the ten directories that the last rests on, are
 present only in part, with the definitions that these use. The other
 directories of TypeTopology are still to be tried.
 
 ## What comes next
 
-The next stage is `source/InjectiveTypes` with the directories that it
-rests on, and after it the other directories of TypeTopology. Several
-of its theorems assume Shulman's splitting construction, which Martin
-decided to restate for this without its own hypothesis `Fun-Ext`, which
-every theorem that uses the construction assumes. The formulas
+The next stage is `source/DomainTheory` and `source/Locales`, and after
+them the other directories of TypeTopology. The formulas
 of `Various.RootsOfBooleanFunctions` would come with a translation of
 nested data types into mutually defined ones.
 
@@ -645,7 +674,7 @@ nested data types into mutually defined ones.
 
 `translation/regen.sh WORKDIR` regenerates `source/` and `residue/`
 from scratch: it copies TypeTopology at the version in
-`translation/TYPETOPOLOGY-VERSION`, applies the two patches, runs Agda
+`translation/TYPETOPOLOGY-VERSION`, applies the three patches, runs Agda
 2.8.0 and the translator with the spellings and the hand repairs, has
 AnTT check the result, writes the residue and prunes. It needs AnTT at
 the version named in `translator/README.md`, with the patch applied.

@@ -1,0 +1,7 @@
+declaration	status	detail	generated signature
+Question₀	unsolved		abbrev pub Question₀ {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → Type _
+Question₀-variation₀	unsolved		abbrev pub Question₀-variation₀ {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → Type _
+Question₀-variation₁	unsolved		abbrev pub Question₀-variation₁ {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → Type _
+Question₁	unsolved		abbrev pub Question₁ {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → Type _
+of-course	blocked-by:Question₀		abbrev pub of-course {𝓣} : (fe : Fun-Ext {𝓣, 𝓣}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → (x : Question₀ {𝓣} fe pe G G_is_set ι) → (x' : Question₁ {𝓣} fe pe G G_is_set ι) → (x'' : ¬¬◌ {𝓣 + 1} (EM {𝓣})) → EM {𝓣}
+positive-answer-to-Question₁	blocked-by:Question₁		abbrev pub positive-answer-to-Question₁ {𝓣} : (fe₀ : Fun-Ext {𝓣, 0}) → (fe₁ : Fun-Ext {𝓣, 𝓣}) → (fe₂ : Fun-Ext {𝓣, 𝓣 + 1}) → (fe₃ : Fun-Ext {𝓣 + 1, 𝓣 + 1}) → (pe : Prop-Ext {𝓣}) → (G : ◌̇ {𝓣}) → (G_is_set : is-set {𝓣} G) → (ι : G → Ω {𝓣}) → Question₁ {𝓣} fe₁ pe G G_is_set ι

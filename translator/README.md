@@ -7,7 +7,7 @@ checker and its libraries were used as they come, and the translator was
 extended for TypeTopology.
 
 - `agda2antt-changes.patch` holds those extensions, as differences from
-  the translator of that version: about 12,850 lines added to its
+  the translator of that version: about 13,100 lines added to its
   38,500, among them ten new passes (`omega.rs`, `inner.rs`,
   `levelfun.rs`, `nested.rs`, `tuple.rs`, `dots.rs`, `generalize.rs`, `implicit.rs`,
   `undot.rs` and `unfold.rs`), and three new test fixtures. The

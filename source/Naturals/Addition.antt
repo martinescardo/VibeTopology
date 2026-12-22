@@ -102,3 +102,15 @@ abbrev pub sum-to-zero-gives-zero : (x : ℕ) → (y : ℕ) → (x' : ◌＝◌ 
 sum-to-zero-gives-zero x zero e = refl {x = zero}
 sum-to-zero-gives-zero x (succ y) e = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ y) zero} (positive-not-zero (◌+◌ x y) e)
 
+-- @generated ◌+ᴸ◌
+abbrev pub ◌+ᴸ◌ : (x : ℕ) → (x' : ℕ) → ℕ
+◌+ᴸ◌ m n = ◌+◌ n m
+
+-- @generated succ-right
+abbrev pub succ-right : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℕ} (◌+◌ x (succ y)) (succ (◌+◌ x y))
+succ-right x y = refl {x = ◌+◌ x (succ y)}
+
+-- @generated trivial-addition-rearrangement
+abbrev pub trivial-addition-rearrangement : (x : ℕ) → (y : ℕ) → (z : ℕ) → ◌＝◌ {0} {X = ℕ} (◌+◌ (◌+◌ x y) z) (◌+◌ (◌+◌ x z) y)
+trivial-addition-rearrangement x y z = ◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ (◌+◌ x y) z) {y = ◌+◌ x (◌+◌ y z)} {z = ◌+◌ (◌+◌ x z) y} (addition-associativity x y z) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ x (◌+◌ y z)) {y = ◌+◌ x (◌+◌ z y)} {z = ◌+◌ (◌+◌ x z) y} (ap {0, 0} {X = ℕ} {Y = ℕ} (◌+◌ x) {x = ◌+◌ y z} {x' = ◌+◌ z y} (addition-commutativity y z)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (◌+◌ x (◌+◌ z y)) {y = ◌+◌ (◌+◌ x z) y} {z = ◌+◌ (◌+◌ x z) y} (◌⁻¹ {0} {X = ℕ} {x = ◌+◌ (◌+◌ x z) y} {y = ◌+◌ x (◌+◌ z y)} (addition-associativity x z y)) (refl {x = ◌+◌ (◌+◌ x z) y})))
+

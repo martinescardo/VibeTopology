@@ -3,17 +3,18 @@
 
 from VibeTopology.Agda.Builtin.Int use negsucc, pos, ℤ
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
-from VibeTopology.Integers.Multiplication use negation-dist-over-mult, pos-multiplication-equiv-to-ℕ, ℤ*-assoc, ℤ*-comm, ◌*◌
+from VibeTopology.Integers.Multiplication use negation-dist-over-mult, pos-multiplication-equiv-to-ℕ, ℤ*-assoc, ℤ*-comm, ℤ-zero-left-base, ◌*◌
 from VibeTopology.Integers.Negation use -◌
 from VibeTopology.Integers.Order use non-zero-multiplication, ℤ-mult-left-cancellable
-from VibeTopology.Integers.Type' use from-is-zero, not-zero, pos-succ-not-zero
+from VibeTopology.Integers.Type' use abs, from-is-zero, negsucc-not-pos, not-zero, pos-lc, pos-succ-not-zero
 from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Naturals.HCF use coprime, coprime-to-coprime', divbyhcf
+from VibeTopology.Naturals.HCF use coprime, coprime-to-coprime', divbyhcf, hcf
 use VibeTopology.Naturals.Multiplication as Naturals⋅Multiplication
 from VibeTopology.Naturals.Multiplication use zero-left-base
 from VibeTopology.Naturals.Properties use positive-not-zero
@@ -290,4 +291,46 @@ abbrev pub 1/2 : ℚ
 -- @generated 1ℚ
 abbrev pub 1ℚ : ℚ
 1ℚ = toℚ record { pr₁ = pos (succ zero) ; pr₂ = zero }
+
+-- @generated 1/4
+abbrev pub 1/4 : ℚ
+1/4 = toℚ record { pr₁ = pos (succ zero) ; pr₂ = succ (succ (succ zero)) }
+
+-- @generated I₄
+abbrev pub I₄ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos zero) (pos zero)) → ◌≈◌ record { pr₁ = pos zero ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero }
+I₄ a p e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (pos (succ zero))) {y = ◌*◌ (pos zero) (pos (succ zero))} {z = ◌*◌ (pos zero) (pos (succ a))} (refl {x = ◌*◌ (pos zero) (pos (succ zero))}) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos zero) {y = ◌*◌ (pos zero) (pos (succ a))} {z = ◌*◌ (pos zero) (pos (succ a))} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (pos (succ a))} {y = pos zero} (ℤ-zero-left-base (pos (succ a)))) (refl {x = ◌*◌ (pos zero) (pos (succ a))}))
+
+-- @generated γ₈
+abbrev pub γ₈ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos zero) (pos zero)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p } 0ℚ
+γ₈ a p e = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p } {y = toℚ record { pr₁ = pos zero ; pr₂ = a }} {z = 0ℚ} (toℚ-to𝔽 record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p }) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos zero ; pr₂ = a }) {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (equiv→equality record { pr₁ = pos zero ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero } (I₄ a p e)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos zero ; pr₂ = zero }) {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (refl {x = toℚ record { pr₁ = pos zero ; pr₂ = zero }}) (refl {x = 0ℚ})))
+
+-- @generated γ₇
+abbrev pub γ₇ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos (succ x)) (pos zero)) → 𝟘 {0}
+γ₇ x a p e = positive-not-zero x (pos-lc {x = succ x} {y = zero} e)
+
+-- @generated numerator-zero-is-zero-split
+abbrev pub numerator-zero-is-zero-split : (pr₁ : ℤ) → (pr₂ : ℕ) → (pr₂' : is-in-lowest-terms record { pr₁ = pr₁ ; pr₂ = pr₂ }) → (x : ◌＝◌ {0} {X = ℤ} pr₁ (pos zero)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' } 0ℚ
+numerator-zero-is-zero-split (negsucc x) a p e = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = p } 0ℚ} (negsucc-not-pos x zero e)
+numerator-zero-is-zero-split (pos (succ x)) a p e = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p } 0ℚ} (γ₇ x a p e)
+numerator-zero-is-zero-split (pos zero) a p e = γ₈ a p e
+
+-- @generated numerator-zero-is-zero
+abbrev pub numerator-zero-is-zero : (patternInTele0 : ℚ) → (x : ◌＝◌ {0} {X = ℤ} (patternInTele0).pr₁.pr₁ (pos zero)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} patternInTele0 0ℚ
+numerator-zero-is-zero patternInTele0 x2 = numerator-zero-is-zero-split (patternInTele0).pr₁.pr₁ (patternInTele0).pr₁.pr₂ (patternInTele0).pr₂ x2
+
+-- @generated 2/3
+abbrev pub 2/3 : ℚ
+2/3 = toℚ record { pr₁ = pos (succ (succ zero)) ; pr₂ = succ (succ zero) }
+
+-- @generated I₃
+abbrev pub I₃ : (p : 𝔽') → (α : is-in-lowest-terms p) → (q' : 𝔽') → (β : is-in-lowest-terms q') → (e : ◌≈◌ p q') → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} p q'
+I₃ p α q' β e = equiv-with-lowest-terms-is-equal p q' e α β
+
+-- @generated ℚ-＝
+abbrev pub ℚ-＝ : (patternInTele0 : ℚ) → (patternInTele1 : ℚ) → (x : ◌≈◌ (patternInTele0).pr₁ (patternInTele1).pr₁) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x''. ℕ)} (λ v. ◌＝◌ {0} {X = ℕ} (hcf (abs (v).pr₁) (succ (v).pr₂)) (succ zero))} patternInTele0 patternInTele1
+ℚ-＝ r r' e = to-subtype-＝ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} {A = λ v. ◌＝◌ {0} {X = ℕ} (hcf (abs (v).pr₁) (succ (v).pr₂)) (succ zero)} {x = (r).pr₁} {y = (r').pr₁} {a = (r).pr₂} {b = (r').pr₂} is-in-lowest-terms-is-prop (I₃ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ e)
+
+-- @generated 1/3
+abbrev pub 1/3 : ℚ
+1/3 = toℚ record { pr₁ = pos (succ zero) ; pr₂ = succ (succ zero) }
 

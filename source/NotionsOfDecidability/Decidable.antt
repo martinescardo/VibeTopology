@@ -5,7 +5,9 @@ from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use transport, ◌⁻¹
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Negation use is-decidable, ¬¬-stable, ¬¬◌, ¬◌
+from VibeTopology.MLTT.Negation use is-decidable, is-empty, ¬¬-stable, ¬¬◌, ¬◌
+from VibeTopology.MLTT.Pi use id
+from VibeTopology.MLTT.Plus use cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
@@ -13,9 +15,13 @@ from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use one-is-zero-elim, zero-is-one-elim
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use ◌↔◌
-from VibeTopology.UF.Equiv use ⌜◌⌝, ◌≃◌
+from VibeTopology.Notation.General use each-fiber-of, ◌↔◌
+from VibeTopology.UF.Equiv use inverses-are-sections', ⌜◌⌝, ◌≃◌
+use VibeTopology.UF.Logic.Disjunction
+from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop, 𝟙-is-prop
+from VibeTopology.UF.SubtypeClassifier use Ω, ◌holds
+pub mod propositional-truncation-of-decidable-type
 
 -- @generated 𝟘-is-decidable
 abbrev pub 𝟘-is-decidable {𝓤} : is-decidable {𝓤} (𝟘 {𝓤})
@@ -193,4 +199,107 @@ decidability-is-closed-under-≃ A B r = map-decidable {𝓤, 𝓥} {A = A} {B =
 -- @generated decidable-cong
 abbrev pub decidable-cong {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → (x' : is-decidable {𝓤} X) → is-decidable {𝓥} Y
 decidable-cong X Y e = decidable-↔ {𝓤, 𝓥} X Y record { pr₁ = ⌜◌⌝ {𝓤, 𝓥} {X = X} {Y = Y} e ; pr₂ = (e).pr₂.pr₁.pr₁ }
+
+-- @generated indicator-property₀
+abbrev pub indicator-property₀ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h' : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → (x' : ◌＝◌ {0} {X = 𝟚} (indicator-map {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x) ₀) → A₀ x
+indicator-property₀ {X = X} {A₀ = A₀} {A₁ = A₁} h' x = (indicator-property {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x).pr₁
+
+-- @generated indicator-property₁
+abbrev pub indicator-property₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {A₀ : X → ◌̇ {𝓥}} → {A₁ : X → ◌̇ {𝓦}} → (h' : (x : X) → ◌+◌ {𝓥, 𝓦} (A₀ x) (A₁ x)) → (x : X) → (x' : ◌＝◌ {0} {X = 𝟚} (indicator-map {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x) ₁) → A₁ x
+indicator-property₁ {X = X} {A₀ = A₀} {A₁ = A₁} h' x = (indicator-property {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A₀} {A₁ = A₁} h' x).pr₂
+
+-- @generated +-preserves-decidability
+abbrev pub +-preserves-decidability {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (x : is-decidable {𝓤} A) → (x' : is-decidable {𝓥} B) → is-decidable {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} A B)
++-preserves-decidability A B (inl a) x = inl (inl a)
++-preserves-decidability A B (inr u) (inl b) = inl (inr b)
++-preserves-decidability A B (inr u) (inr v) = inr (cases {𝓤, 𝓥, 0} {X = A} {Y = B} {A = 𝟘 {0}} u v)
+
+-- @generated all-types-are-¬¬-decidable
+abbrev pub all-types-are-¬¬-decidable {𝓤} : (X : ◌̇ {𝓤}) → ¬¬◌ {𝓤} (is-decidable {𝓤} X)
+all-types-are-¬¬-decidable X h' = h' (inr (λ x. h' (inl x)))
+
+-- @generated boolean-value
+abbrev pub boolean-value {𝓤} : (A : ◌̇ {𝓤}) → (x : is-decidable {𝓤} A) → Sigma {0, 𝓤} 𝟚 (λ b. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {0} {X = 𝟚} b ₀ → A) (◌＝◌ {0} {X = 𝟚} b ₁ → ¬◌ {𝓤} A))
+boolean-value A = which-of {𝓤, 𝓤} {A = A} {B = ¬◌ {𝓤} A}
+
+-- @generated decidable-inhabited-types-are-pointed
+abbrev pub decidable-inhabited-types-are-pointed {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → {X : ◌̇ {𝓤}} → (x : (pt₀).∥◌∥ X) → (x' : is-decidable {𝓤} X) → X
+decidable-inhabited-types-are-pointed pt₀ pt₁ {X = X} ∣x∣ (inl x) = x
+decidable-inhabited-types-are-pointed pt₀ pt₁ {X = X} ∣x∣ (inr ¬x) = 𝟘-elim {𝓤, 0} {A = X} ((pt₁).∥∥-rec X (𝟘 {0}) (𝟘-is-prop {0}) ¬x ∣x∣)
+
+-- @generated empty-is-decidable
+abbrev pub empty-is-decidable {𝓤} : (X : ◌̇ {𝓤}) → (x : is-empty {𝓤} X) → is-decidable {𝓤} X
+empty-is-decidable X = inr
+
+-- @generated equivs-are-decidable
+abbrev pub equivs-are-decidable {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (𝕗 : ◌≃◌ {𝓤, 𝓥} X Y) → each-fiber-of {𝓤, 𝓥, 𝓤 ⊔ 𝓥} {X = X} {Y = Y} (⌜◌⌝ {𝓤, 𝓥} {X = X} {Y = Y} 𝕗) (is-decidable {𝓤 ⊔ 𝓥})
+equivs-are-decidable X Y 𝕗 y = inl record { pr₁ = (𝕗).pr₂.pr₁.pr₁ y ; pr₂ = inverses-are-sections' {𝓤, 𝓥} X Y 𝕗 y }
+
+-- @generated id-is-decidable
+abbrev pub id-is-decidable {𝓤} : (X : ◌̇ {𝓤}) → each-fiber-of {𝓤, 𝓤, 𝓤} {X = X} {Y = X} (id {𝓤} {X = X}) (is-decidable {𝓤})
+id-is-decidable X x = inl record { pr₁ = x ; pr₂ = refl {x = id {𝓤} {X = X} x} }
+
+-- @generated map-decidable'
+abbrev pub map-decidable' {𝓤 𝓥} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (x : A → ¬◌ {𝓥} B) → (x' : ¬◌ {𝓤} A → B) → (x'' : is-decidable {𝓤} A) → is-decidable {𝓥} B
+map-decidable' {A = A} {B = B} f' g' (inl x) = inr (f' x)
+map-decidable' {A = A} {B = B} f' g' (inr h') = inl (g' h')
+
+-- @generated map-decidable-↔
+abbrev pub map-decidable-↔ {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (x : ◌↔◌ {𝓤, 𝓥} A B) → ◌↔◌ {𝓤, 𝓥} (is-decidable {𝓤} A) (is-decidable {𝓥} B)
+map-decidable-↔ A B r = record { pr₁ = map-decidable {𝓤, 𝓥} {A = A} {B = B} (r).pr₁ (r).pr₂ ; pr₂ = map-decidable {𝓥, 𝓤} {A = B} {B = A} (r).pr₂ (r).pr₁ }
+
+-- @generated pointed-is-decidable
+abbrev pub pointed-is-decidable {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → is-decidable {𝓤} X
+pointed-is-decidable {X = X} = inl
+
+-- @generated γ
+abbrev pub γ {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (φ' : ¬◌ {𝓥} B → is-decidable {𝓤} A) → (v : ¬◌ {𝓥} B) → (x : is-decidable {𝓤} A) → is-decidable {𝓤 ⊔ 𝓥} (A → B)
+γ A B φ' v (inl a) = inr (λ f'. v (f' a))
+γ A B φ' v (inr u) = inl (λ a. 𝟘-elim {𝓥, 0} {A = B} (u a))
+
+-- @generated →-preserves-decidability'
+abbrev pub →-preserves-decidability' {𝓤 𝓥} : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (x : ¬◌ {𝓥} B → is-decidable {𝓤} A) → (x' : is-decidable {𝓥} B) → is-decidable {𝓤 ⊔ 𝓥} (A → B)
+→-preserves-decidability' A B φ' (inl b) = inl (λ x. b)
+→-preserves-decidability' A B φ' (inr v) = γ {𝓤, 𝓥} A B φ' v (φ' v)
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤 𝓥} : {A : ◌̇ {𝓤}} → (B : ◌̇ {𝓥}) → (a : A) → (φ' : A → is-decidable {𝓥} B) → (x : is-decidable {𝓥} B) → is-decidable {𝓤 ⊔ 𝓥} (A → B)
+γ₁ {A = A} B a φ' (inl b) = inl (λ x. b)
+γ₁ {A = A} B a φ' (inr v) = inr (λ f'. v (f' a))
+
+-- @generated →-preserves-decidability''
+abbrev pub →-preserves-decidability'' {𝓤 𝓥} : {A : ◌̇ {𝓤}} → (B : ◌̇ {𝓥}) → (x : is-decidable {𝓤} A) → (x' : A → is-decidable {𝓥} B) → is-decidable {𝓤 ⊔ 𝓥} (A → B)
+→-preserves-decidability'' {A = A} B (inl a) φ' = γ₁ {𝓤, 𝓥} {A = A} B a φ' (φ' a)
+→-preserves-decidability'' {A = A} B (inr u) φ' = inl (λ a. 𝟘-elim {𝓥, 0} {A = B} (u a))
+
+-- @generated ∣∣⟨◌⟩-exit-is-section
+abbrev pub ∣∣⟨◌⟩-exit-is-section {𝓤} : (X : ◌̇ {𝓤}) → (δ : is-decidable {𝓤} X) → (s : ∥◌∥⟨◌⟩ {𝓤} X δ) → ◌＝◌ {0} {X = ∥◌∥⟨◌⟩ {𝓤} X δ} (∣◌∣⟨◌⟩ {𝓤} {X = X} (∣∣⟨◌⟩-exit {𝓤} {X = X} δ s) δ) s
+∣∣⟨◌⟩-exit-is-section X (inl x) _ = refl {x = record {  }}
+∣∣⟨◌⟩-exit-is-section X (inr ν) s = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ∥◌∥⟨◌⟩ {𝓤} X (inr ν)} (∣◌∣⟨◌⟩ {𝓤} {X = X} (∣∣⟨◌⟩-exit {𝓤} {X = X} (inr ν) s) (inr ν)) s} s
+
+-- @generated ∥∥⟨◌⟩-induction-equation
+abbrev pub ∥∥⟨◌⟩-induction-equation {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (δ : is-decidable {𝓤} X) → (A : ∥◌∥⟨◌⟩ {𝓤} X δ → ◌̇ {𝓥}) → (x : (s : ∥◌∥⟨◌⟩ {𝓤} X δ) → is-prop {𝓥} (A s)) → (f' : (x' : X) → A (∣◌∣⟨◌⟩ {𝓤} {X = X} x' δ)) → (x' : X) → ◌＝◌ {𝓥} {X = A (∣◌∣⟨◌⟩ {𝓤} {X = X} x' δ)} (∥∥⟨◌⟩-induction {𝓤, 𝓥} {X = X} δ A f' (∣◌∣⟨◌⟩ {𝓤} {X = X} x' δ)) (f' x')
+∥∥⟨◌⟩-induction-equation {X = X} (inl x) A A_is_prop f' x' = A_is_prop record {  } (f' x) (f' x')
+∥∥⟨◌⟩-induction-equation {X = X} (inr ν) A A_is_prop f' x = 𝟘-elim {𝓥, 0} {A = ◌＝◌ {𝓥} {X = A (∣◌∣⟨◌⟩ {𝓤} {X = X} x (inr ν))} (∥∥⟨◌⟩-induction {𝓤, 𝓥} {X = X} (inr ν) A f' (∣◌∣⟨◌⟩ {𝓤} {X = X} x (inr ν))) (f' x)} (ν x)
+
+-- @generated ◌∨'◌
+abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : Ω {𝓤}) → (x' : Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
+◌∨'◌ pt = Disjunction.◌∨'◌ {𝓤, 𝓥} pt
+
+-- @generated case₂
+abbrev pub case₂ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (φ' : is-decidable {𝓤} (◌holds {𝓤} P)) → (ψ : is-decidable {𝓥} (◌holds {𝓥} Q)) → (x : ¬◌ {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q))) → is-decidable {𝓤 ⊔ 𝓥} (◌holds {𝓤 ⊔ 𝓥} (◌∨'◌ {𝓤, 𝓥} pt₀ P Q))
+case₂ pt₀ pt₁ P Q φ' ψ = λ x. inr ((pt₁).∥∥-rec (◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q)) (𝟘 {0}) (𝟘-is-prop {0}) x)
+
+-- @generated case₁
+abbrev pub case₁ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (φ' : is-decidable {𝓤} (◌holds {𝓤} P)) → (ψ : is-decidable {𝓥} (◌holds {𝓥} Q)) → (x : ◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q)) → is-decidable {𝓤 ⊔ 𝓥} (◌holds {𝓤 ⊔ 𝓥} (◌∨'◌ {𝓤, 𝓥} pt P Q))
+case₁ pt P Q φ' ψ (inl p) = inl ((pt).∣◌∣ (◌+◌ {𝓤, 𝓥} (P).pr₁ (◌holds {𝓥} Q)) (inl p))
+case₁ pt P Q φ' ψ (inr q) = inl ((pt).∣◌∣ (◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (Q).pr₁) (inr q))
+
+-- @generated ∨-preserves-decidability
+abbrev pub ∨-preserves-decidability {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 0} pt₀) → (P : Ω {𝓤}) → (Q : Ω {𝓥}) → (x : is-decidable {𝓤} (◌holds {𝓤} P)) → (x' : is-decidable {𝓥} (◌holds {𝓥} Q)) → is-decidable {𝓤 ⊔ 𝓥} (◌holds {𝓤 ⊔ 𝓥} (◌∨'◌ {𝓤, 𝓥} pt₀ P Q))
+∨-preserves-decidability pt₀ pt₁ P Q φ' ψ = cases {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q)} {Y = ¬◌ {𝓤 ⊔ 𝓥} (◌+◌ {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q))} {A = is-decidable {𝓤 ⊔ 𝓥} (◌holds {𝓤 ⊔ 𝓥} (◌∨'◌ {𝓤, 𝓥} pt₀ P Q))} (case₁ {𝓤, 𝓥} pt₀ P Q φ' ψ) (case₂ {𝓤, 𝓥} pt₀ pt₁ P Q φ' ψ) (+-preserves-decidability {𝓤, 𝓥} (◌holds {𝓤} P) (◌holds {𝓥} Q) φ' ψ)
+
+-- @generated 𝟙-is-decidable
+abbrev pub 𝟙-is-decidable {𝓤} : is-decidable {𝓤} (𝟙 {𝓤})
+𝟙-is-decidable = inl record {  }
 

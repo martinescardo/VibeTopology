@@ -2,14 +2,20 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 use VibeTopology.MGS.MLTT as MGS⋅MLTT
-from VibeTopology.MGS.MLTT use -Σ, Id, ap, pr₁, pr₂, transport, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MGS.MLTT use !𝟘, -Σ, Id, ap, id, is-empty, pr₁, pr₂, transport, ¬◌, ◌×'◌, ◌⁻¹, ◌⇔◌, ◌∘◌, ◌∙◌, ◌＝⟨◌⟩◌, 𝟘, 𝟙, 𝟙-induction
+use VibeTopology.MLTT.Empty-Type as MLTT⋅Empty-Type
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+use VibeTopology.MLTT.Unit-Type as MLTT⋅Unit-Type
+from VibeTopology.MLTT.Unit-Type use ⋆
 from VibeTopology.MLTT.Universes use ◌̇
+pub mod magmas
+pub mod monoids
 
 -- @generated is-singleton
 abbrev pub is-singleton {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
-is-singleton X = -Σ {𝓤, 𝓤} X (λ c. (x : X) → ◌＝◌ {𝓤} {X = X} c x)
+is-singleton X = -Σ {𝓤, 𝓤} X (λ c'. (x : X) → ◌＝◌ {𝓤} {X = X} c' x)
 
 -- @generated center
 abbrev pub center {𝓤} : (X : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X) → X
@@ -21,7 +27,7 @@ centrality X r = (r).pr₂
 
 -- @generated to-Σ-＝'
 abbrev pub to-Σ-＝' {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (x : X) → {a : A x} → {a' : A x} → (x' : ◌＝◌ {𝓥} {X = A x} a a') → Id {𝓤 ⊔ 𝓥} (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A) record { pr₁ = x ; pr₂ = a } record { pr₁ = x ; pr₂ = a' }
-to-Σ-＝' X A x {a = a} {a' = a'} = ap {𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (λ -'. record { pr₁ = x ; pr₂ = -' }) {x = a} {x' = a'}
+to-Σ-＝' X A x {a = a'} {a' = a''} = ap {𝓥, 𝓤 ⊔ 𝓥} {X = A x} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} (λ -'. record { pr₁ = x ; pr₂ = -' }) {x = a'} {x' = a''}
 
 -- @generated Nat
 abbrev pub Nat {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (x : X → ◌̇ {𝓥}) → (x' : X → ◌̇ {𝓦}) → ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
@@ -46,4 +52,175 @@ is-subsingleton X = (x : X) → (y : X) → ◌＝◌ {𝓤} {X = X} x y
 -- @generated singletons-are-subsingletons
 abbrev pub singletons-are-subsingletons {𝓤} : (X : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X) → is-subsingleton {𝓤} X
 singletons-are-subsingletons X r = λ x y. ◌＝⟨◌⟩◌ {𝓤} {X = X} x {y = (r).pr₁} {z = y} (◌⁻¹ {𝓤} {X = X} {x = (r).pr₁} {y = x} ((r).pr₂ x)) (◌＝⟨◌⟩◌ {𝓤} {X = X} (r).pr₁ {y = y} {z = y} ((r).pr₂ y) (refl {x = y}))
+
+-- @generated Color
+pub data Color : Type 0 where
+  Black : Color
+  White : Color
+
+-- @generated EM
+abbrev pub EM {𝓤} : ◌̇ {𝓤 + 1}
+EM = (X : ◌̇ {𝓤}) → is-subsingleton {𝓤} X → ◌+◌ {𝓤, 𝓤} X (¬◌ {𝓤} X)
+
+-- @generated EM'
+abbrev pub EM' {𝓤} : ◌̇ {𝓤 + 1}
+EM' = (X : ◌̇ {𝓤}) → is-subsingleton {𝓤} X → ◌+◌ {𝓤, 𝓤} (is-singleton {𝓤} X) (is-empty {𝓤} X)
+
+-- @generated γ₁
+abbrev pub γ₁ {𝓤} : (em' : EM' {𝓤}) → (X : ◌̇ {𝓤}) → (s : is-subsingleton {𝓤} X) → (x : ◌+◌ {𝓤, 𝓤} (is-singleton {𝓤} X) (is-empty {𝓤} X)) → ◌+◌ {𝓤, 𝓤} X (¬◌ {𝓤} X)
+γ₁ em' X s (inl i) = inl (center {𝓤} X i)
+γ₁ em' X s (inr e) = inr e
+
+-- @generated EM'-gives-EM
+abbrev pub EM'-gives-EM {𝓤} : (x : EM' {𝓤}) → EM {𝓤}
+EM'-gives-EM em' X s = γ₁ {𝓤} em' X s (em' X s)
+
+-- @generated pointed-subsingletons-are-singletons
+abbrev pub pointed-subsingletons-are-singletons {𝓤} : (X : ◌̇ {𝓤}) → (x : X) → (x' : is-subsingleton {𝓤} X) → is-singleton {𝓤} X
+pointed-subsingletons-are-singletons X x s = record { pr₁ = x ; pr₂ = s x }
+
+-- @generated γ
+abbrev pub γ {𝓤} : (em : EM {𝓤}) → (X : ◌̇ {𝓤}) → (s : is-subsingleton {𝓤} X) → (x : ◌+◌ {𝓤, 𝓤} X (¬◌ {𝓤} X)) → ◌+◌ {𝓤, 𝓤} (is-singleton {𝓤} X) (is-empty {𝓤} X)
+γ em X s (inl x) = inl (pointed-subsingletons-are-singletons {𝓤} X x s)
+γ em X s (inr ν) = inr ν
+
+-- @generated EM-gives-EM'
+abbrev pub EM-gives-EM' {𝓤} : (x : EM {𝓤}) → EM' {𝓤}
+EM-gives-EM' em X s = γ {𝓤} em X s (em X s)
+
+-- @generated Nats-are-natural
+abbrev pub Nats-are-natural {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → (τ : Nat {𝓤, 𝓥, 𝓦} {X = X} A B) → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥 ⊔ 𝓦} {X = A x → B y} (◌∘◌ {𝓥, 𝓥, 𝓦} {X = A x} {Y = A y} {Z = λ x'. B y} (τ y) (transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p)) (◌∘◌ {𝓥, 𝓦, 𝓦} {X = A x} {Y = B x} {Z = λ x'. B y} (transport {𝓤, 𝓦} {X = X} B {x = x} {y = y} p) (τ x))
+Nats-are-natural {X = X} A B τ {x = x} refl = refl {x = τ x}
+
+-- @generated ap-id
+abbrev pub ap-id {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} (id {𝓤} {X = X} x) (id {𝓤} {X = X} y)} (ap {𝓤, 𝓤} {X = X} {Y = X} (id {𝓤} {X = X}) {x = x} {x' = y} p) p
+ap-id {X = X} {x = x} refl = refl {x = refl {x = x}}
+
+-- @generated ap-refl
+abbrev pub ap-refl {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : X) → ◌＝◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f x) (f x)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = x} (refl {x = x})) (refl {x = f x})
+ap-refl {X = X} {Y = Y} f x = refl {x = refl {x = f x}}
+
+-- @generated ap-∘
+abbrev pub ap-∘ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → {Z : ◌̇ {𝓦}} → (f : X → Y) → (g : Y → Z) → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓦} {X = ◌＝◌ {𝓦} {X = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g f x) (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g f y)} (ap {𝓤, 𝓦} {X = X} {Y = Z} (◌∘◌ {𝓤, 𝓥, 𝓦} {X = X} {Y = Y} {Z = λ x'. Z} g f) {x = x} {x' = y} p) (◌∘◌ {𝓤, 𝓥, 𝓦} {X = ◌＝◌ {𝓤} {X = X} x y} {Y = ◌＝◌ {𝓥} {X = Y} (f x) (f y)} {Z = λ x'. ◌＝◌ {𝓦} {X = Z} (g (f x)) (g (f y))} (ap {𝓥, 𝓦} {X = Y} {Y = Z} g {x = f x} {x' = f y}) (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = y}) p)
+ap-∘ {X = X} {Y = Y} {Z = Z} f g {x = x} refl = refl {x = refl {x = g (f x)}}
+
+-- @generated ap-∙
+abbrev pub ap-∙ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → {x : X} → {y : X} → {z : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → (q : ◌＝◌ {𝓤} {X = X} y z) → ◌＝◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f x) (f z)} (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = z} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p q)) (◌∙◌ {𝓥} {X = Y} {x = f x} {y = f y} {z = f z} (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = y} p) (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = y} {x' = z} q))
+ap-∙ {X = X} {Y = Y} f {x = x} {y = y} p refl = refl {x = ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = y} p}
+
+-- @generated apd
+abbrev pub apd {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → (f : (x : X) → A x) → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = A y} (transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p (f x)) (f y)
+apd {X = X} {A = A} f {x = x} refl = refl {x = f x}
+
+-- @generated ap⁻¹
+abbrev pub ap⁻¹ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓥} {X = ◌＝◌ {𝓥} {X = Y} (f y) (f x)} (◌⁻¹ {𝓥} {X = Y} {x = f x} {y = f y} (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = y} p)) (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = y} {x' = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p))
+ap⁻¹ {X = X} {Y = Y} f {x = x} refl = refl {x = refl {x = f x}}
+
+-- @generated from-Σ-＝
+abbrev pub from-Σ-＝ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {σ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {τ : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} σ τ) → -Σ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (pr₁ {𝓤, 𝓥} {X = X} {Y = A} σ) (pr₁ {𝓤, 𝓥} {X = X} {Y = A} τ)) (λ p. ◌＝◌ {𝓥} {X = A (τ).pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (σ).pr₁} {y = (τ).pr₁} p (pr₂ {𝓤, 𝓥} {X = X} {Y = A} σ)) (pr₂ {𝓤, 𝓥} {X = X} {Y = A} τ))
+from-Σ-＝ {X = X} {A = A} {σ = r} refl = record { pr₁ = refl {x = (r).pr₁} ; pr₂ = refl {x = (r).pr₂} }
+
+-- @generated from-Σ-＝-again
+abbrev pub from-Σ-＝-again {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {patternInTele1 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 patternInTele1) → -Σ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ (patternInTele1).pr₁) (λ p. ◌＝◌ {𝓥} {X = A (patternInTele1).pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (patternInTele0).pr₁} {y = (patternInTele1).pr₁} p (patternInTele0).pr₂) (patternInTele1).pr₂)
+from-Σ-＝-again {X = X} {A = A} {patternInTele0 = r} refl = record { pr₁ = refl {x = (r).pr₁} ; pr₂ = refl {x = (r).pr₂} }
+
+-- @generated is-center
+abbrev pub is-center {𝓤} : (X : ◌̇ {𝓤}) → (x : X) → ◌̇ {𝓤}
+is-center X c' = (x : X) → ◌＝◌ {𝓤} {X = X} c' x
+
+-- @generated is-prop
+abbrev pub is-prop {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-prop = is-subsingleton {𝓤}
+
+-- @generated is-set
+abbrev pub is-set {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-set X = (x : X) → (y : X) → is-subsingleton {𝓤} (◌＝◌ {𝓤} {X = X} x y)
+
+-- @generated is-truth-value
+abbrev pub is-truth-value {𝓤} : (x : ◌̇ {𝓤}) → ◌̇ {𝓤}
+is-truth-value = is-subsingleton {𝓤}
+
+-- @generated c
+abbrev pub c {𝓤} : (X : ◌̇ {𝓤}) → (i : is-subsingleton {𝓤} X) → (f : ¬◌ {𝓤} (is-singleton {𝓤} X)) → (g : ¬◌ {𝓤} (is-empty {𝓤} X)) → 𝟘
+c X i f g = g (λ x. f (pointed-subsingletons-are-singletons {𝓤} X x i))
+
+-- @generated no-unicorns
+abbrev pub no-unicorns {𝓤} : ¬◌ {𝓤 + 1} (-Σ {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ X. ◌×'◌ {𝓤, 𝓤} (is-subsingleton {𝓤} X) (◌×'◌ {𝓤, 𝓤} (¬◌ {𝓤} (is-singleton {𝓤} X)) (¬◌ {𝓤} (is-empty {𝓤} X)))))
+no-unicorns r = c {𝓤} (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂
+
+-- @generated refl-left
+abbrev pub refl-left {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → {p : ◌＝◌ {𝓤} {X = X} x y} → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌∙◌ {𝓤} {X = X} {x = x} {y = x} {z = y} (refl {x = x}) p) p
+refl-left {X = X} {x = x} {p = refl} = refl {x = refl {x = x}}
+
+-- @generated refl-right
+abbrev pub refl-right {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → {p : ◌＝◌ {𝓤} {X = X} x y} → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = y} p (refl {x = y})) p
+refl-right {X = X} {x = x} {y = y} {p = p} = refl {x = p}
+
+-- @generated b
+abbrev pub b {𝓤} : (X : ◌̇ {𝓤}) → (x : ◌×'◌ {𝓤, 𝓤} X (is-subsingleton {𝓤} X)) → is-singleton {𝓤} X
+b X r = pointed-subsingletons-are-singletons {𝓤} X (r).pr₁ (r).pr₂
+
+-- @generated a
+abbrev pub a {𝓤} : (X : ◌̇ {𝓤}) → (x : is-singleton {𝓤} X) → ◌×'◌ {𝓤, 𝓤} X (is-subsingleton {𝓤} X)
+a X s = record { pr₁ = center {𝓤} X s ; pr₂ = singletons-are-subsingletons {𝓤} X s }
+
+-- @generated singleton-iff-pointed-and-subsingleton
+abbrev pub singleton-iff-pointed-and-subsingleton {𝓤} : (X : ◌̇ {𝓤}) → ◌⇔◌ {𝓤, 𝓤} (is-singleton {𝓤} X) (◌×'◌ {𝓤, 𝓤} X (is-subsingleton {𝓤} X))
+singleton-iff-pointed-and-subsingleton X = record { pr₁ = a {𝓤} X ; pr₂ = b {𝓤} X }
+
+-- @generated to-Σ-＝-again-split
+abbrev pub to-Σ-＝-again-split {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (pr₁ : X) → (pr₂ : A pr₁) → (pr₁' : ◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ pr₁) → (pr₂' : ◌＝◌ {𝓥} {X = A pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (patternInTele0).pr₁} {y = pr₁} pr₁' (patternInTele0).pr₂) pr₂) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 record { pr₁ = pr₁ ; pr₂ = pr₂ }
+to-Σ-＝-again-split {X = X} {A = A} {patternInTele0 = patternInTele0} _ _ refl refl = refl {x = patternInTele0}
+
+-- @generated to-Σ-＝-again
+abbrev pub to-Σ-＝-again {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓥}} → {patternInTele0 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → {patternInTele1 : MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} → (x : -Σ {𝓤, 𝓥} (◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ (patternInTele1).pr₁) (λ p. ◌＝◌ {𝓥} {X = A (patternInTele1).pr₁} (transport {𝓤, 𝓥} {X = X} A {x = (patternInTele0).pr₁} {y = (patternInTele1).pr₁} p (patternInTele0).pr₂) (patternInTele1).pr₂)) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} A} patternInTele0 patternInTele1
+to-Σ-＝-again {X = X} {A = A} {patternInTele0 = patternInTele0} {patternInTele1 = patternInTele1} x7 = to-Σ-＝-again-split {𝓤, 𝓥} {X = X} {A = A} {patternInTele0 = patternInTele0} (patternInTele1).pr₁ (patternInTele1).pr₂ (x7).pr₁ (x7).pr₂
+
+-- @generated transport-ap
+abbrev pub transport-ap {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (A : Y → ◌̇ {𝓦}) → (f : X → Y) → {x : X} → {x' : X} → (p : ◌＝◌ {𝓤} {X = X} x x') → (a' : A (f x)) → ◌＝◌ {𝓦} {X = A (f x')} (transport {𝓤, 𝓦} {X = X} (◌∘◌ {𝓤, 𝓥, 𝓦 + 1} {X = X} {Y = Y} {Z = λ x''. ◌̇ {𝓦}} A f) {x = x} {y = x'} p a') (transport {𝓥, 𝓦} {X = Y} A {x = f x} {y = f x'} (ap {𝓤, 𝓥} {X = X} {Y = Y} f {x = x} {x' = x'} p) a')
+transport-ap {X = X} {Y = Y} A f {x = x} refl a' = refl {x = a'}
+
+-- @generated transport-×
+abbrev pub transport-× {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : X → ◌̇ {𝓦}) → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → (patternInTele0 : ◌×'◌ {𝓥, 𝓦} (A x) (B x)) → ◌＝◌ {𝓥 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = A y} (λ x'. B y)} (transport {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x'. ◌×'◌ {𝓥, 𝓦} (A x') (B x')) {x = x} {y = y} p patternInTele0) record { pr₁ = transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p (patternInTele0).pr₁ ; pr₂ = transport {𝓤, 𝓦} {X = X} B {x = x} {y = y} p (patternInTele0).pr₂ }
+transport-× {X = X} A B {x = x} refl patternInTele0 = refl {x = transport {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x'. ◌×'◌ {𝓥, 𝓦} (A x') (B x')) {x = x} {y = x} (refl {x = x}) patternInTele0}
+
+-- @generated transportd
+abbrev pub transportd {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : (x : X) → A x → ◌̇ {𝓦}) → {x : X} → (a' : A x) → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → (x' : B x a') → B y (transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p a')
+transportd {X = X} A B {x = x} a' refl = λ x'. x'
+
+-- @generated transport-Σ
+abbrev pub transport-Σ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (B : (x : X) → A x → ◌̇ {𝓦}) → {x : X} → (y : X) → (p : ◌＝◌ {𝓤} {X = X} x y) → (a' : A x) → (b' : B x a') → ◌＝◌ {𝓥 ⊔ 𝓦} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓦} {X = A y} (B y)} (transport {𝓤, 𝓥 ⊔ 𝓦} {X = X} (λ x'. -Σ {𝓥, 𝓦} (A x') (B x')) {x = x} {y = y} p record { pr₁ = a' ; pr₂ = b' }) record { pr₁ = transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p a' ; pr₂ = transportd {𝓤, 𝓥, 𝓦} {X = X} A B {x = x} a' {y = y} p b' }
+transport-Σ {X = X} A B x refl a' b' = refl {x = record { pr₁ = a' ; pr₂ = b' }}
+
+-- @generated transport∙
+abbrev pub transport∙ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → {x : X} → {y : X} → {z : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → (q : ◌＝◌ {𝓤} {X = X} y z) → ◌＝◌ {𝓥} {X = A x → A z} (transport {𝓤, 𝓥} {X = X} A {x = x} {y = z} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p q)) (◌∘◌ {𝓥, 𝓥, 𝓥} {X = A x} {Y = A y} {Z = λ x'. A z} (transport {𝓤, 𝓥} {X = X} A {x = y} {y = z} q) (transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p))
+transport∙ {X = X} A {x = x} {y = y} p refl = refl {x = transport {𝓤, 𝓥} {X = X} A {x = x} {y = y} p}
+
+-- @generated ⁻¹-involutive
+abbrev pub ⁻¹-involutive {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x y} (◌⁻¹ {𝓤} {X = X} {x = y} {y = x} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p)) p
+⁻¹-involutive {X = X} {x = x} refl = refl {x = refl {x = x}}
+
+-- @generated ⁻¹-left∙
+abbrev pub ⁻¹-left∙ {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} y y} (◌∙◌ {𝓤} {X = X} {x = y} {y = x} {z = y} (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p) p) (refl {x = y})
+⁻¹-left∙ {X = X} {x = x} refl = refl {x = refl {x = x}}
+
+-- @generated ⁻¹-right∙
+abbrev pub ⁻¹-right∙ {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x x} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = x} p (◌⁻¹ {𝓤} {X = X} {x = x} {y = y} p)) (refl {x = x})
+⁻¹-right∙ {X = X} {x = x} refl = refl {x = refl {x = x}}
+
+-- @generated ∙assoc
+abbrev pub ∙assoc {𝓤} : {X : ◌̇ {𝓤}} → {x : X} → {y : X} → {z : X} → {t : X} → (p : ◌＝◌ {𝓤} {X = X} x y) → (q : ◌＝◌ {𝓤} {X = X} y z) → (r : ◌＝◌ {𝓤} {X = X} z t) → ◌＝◌ {𝓤} {X = ◌＝◌ {𝓤} {X = X} x t} (◌∙◌ {𝓤} {X = X} {x = x} {y = z} {z = t} (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p q) r) (◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = t} p (◌∙◌ {𝓤} {X = X} {x = y} {y = z} {z = t} q r))
+∙assoc {X = X} {x = x} {y = y} {z = z} p q refl = refl {x = ◌∙◌ {𝓤} {X = X} {x = x} {y = y} {z = z} p q}
+
+-- @generated 𝟘-is-subsingleton
+abbrev pub 𝟘-is-subsingleton : is-subsingleton {0} 𝟘
+𝟘-is-subsingleton x y = !𝟘 {0} (◌＝◌ {0} {X = MLTT⋅Empty-Type.𝟘 {0}} x y) x
+
+-- @generated 𝟙-is-singleton
+abbrev pub 𝟙-is-singleton : is-singleton {0} 𝟙
+𝟙-is-singleton = record { pr₁ = ⋆ ; pr₂ = 𝟙-induction {0} (◌＝◌ {0} {X = MLTT⋅Unit-Type.𝟙 {0}} ⋆) (refl {x = ⋆}) }
+
+-- @generated 𝟙-is-subsingleton
+abbrev pub 𝟙-is-subsingleton : is-subsingleton {0} 𝟙
+𝟙-is-subsingleton = singletons-are-subsingletons {0} 𝟙 𝟙-is-singleton
 

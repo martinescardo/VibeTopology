@@ -1,3 +1,4 @@
+pub mod AbsoluteDifference
 pub mod Addition
 pub mod Binary
 pub mod Division
@@ -7,7 +8,9 @@ pub mod Exponentiation
 pub mod HCF
 pub mod Multiplication
 pub mod Order
+pub mod Parity
 pub mod Properties
+pub mod RootsTruncation
 pub mod Sequence
 pub mod Subtraction
 pub mod UniversalProperty

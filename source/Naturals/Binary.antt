@@ -2,24 +2,32 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
-from VibeTopology.MLTT.Id use ap, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
-from VibeTopology.MLTT.Sigma use ◌×'◌
+from VibeTopology.MLTT.NaturalNumbers use ◌^◌
+from VibeTopology.MLTT.Pi use ◌∘◌
+use VibeTopology.MLTT.Plus-Type as MLTT⋅Plus-Type
+from VibeTopology.MLTT.Plus-Type use inl, inr
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
-from VibeTopology.UF.Base use to-×-＝
-from VibeTopology.UF.Equiv use qinveq, ◌≃◌
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Naturals.Double use double, power2
+from VibeTopology.Naturals.Properties use pred, succ-lc
+from VibeTopology.UF.Base use Nats-are-natural-∼, apd, to-×-＝, transport-ap, transport-∙
+from VibeTopology.UF.DiscreteAndSeparated use ℕ-is-set
+from VibeTopology.UF.Equiv use qinveq, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
+from VibeTopology.UF.EquivalenceExamples use +-cong, +comm, Ap+
 
 -- @generated g
-abbrev pub g : (x : ℕ) → ◌+◌ {0, 0} ℕ (𝟙 {0})
+abbrev pub g : (x : ℕ) → MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})
 g zero = inr record {  }
 g (succ n) = inl n
 
 -- @generated f
-abbrev pub f : (x : ◌+◌ {0, 0} ℕ (𝟙 {0})) → ℕ
+abbrev pub f : (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) → ℕ
 f (inl n) = succ n
-f (inr *) = zero
+f (inr *') = zero
 
 -- @generated η
 abbrev pub η : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (f (g n)) n
@@ -27,13 +35,13 @@ abbrev pub η : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (f (g n)) n
 η (succ n) = refl {x = f (g (succ n))}
 
 -- @generated ε
-abbrev pub ε : (z : ◌+◌ {0, 0} ℕ (𝟙 {0})) → ◌＝◌ {0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} (g (f z)) z
+abbrev pub ε : (z : MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})} (g (f z)) z
 ε (inl n) = refl {x = g (f (inl n))}
 ε (inr _) = refl {x = g (f (inr record {  }))}
 
 -- @generated ℕ-plus-𝟙
-abbrev pub ℕ-plus-𝟙 : ◌≃◌ {0, 0} (◌+◌ {0, 0} ℕ (𝟙 {0})) ℕ
-ℕ-plus-𝟙 = qinveq {0, 0} {X = ◌+◌ {0, 0} ℕ (𝟙 {0})} {Y = ℕ} f record { pr₁ = g ; pr₂ = record { pr₁ = ε ; pr₂ = η } }
+abbrev pub ℕ-plus-𝟙 : ◌≃◌ {0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) ℕ
+ℕ-plus-𝟙 = qinveq {0, 0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})} {Y = ℕ} f record { pr₁ = g ; pr₂ = record { pr₁ = ε ; pr₂ = η } }
 
 -- @generated 𝔹
 pub data 𝔹 : Type 0 where
@@ -173,4 +181,491 @@ riap-pair r = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} 
 -- @generated pairing
 abbrev pub pairing : ◌≃◌ {0, 0} (◌×'◌ {0, 0} ℕ ℕ) ℕ
 pairing = qinveq {0, 0} {X = ◌×'◌ {0, 0} ℕ ℕ} {Y = ℕ} pair record { pr₁ = riap ; pr₂ = record { pr₁ = riap-pair ; pr₂ = pair-riap } }
+
+-- @generated ◌+◌
+abbrev pub ◌+◌ : (x : ℕ) → (x' : ℕ) → ℕ
+◌+◌ x zero = x
+◌+◌ x (succ y) = succ (◌+◌ x y)
+
+-- @generated ◌*◌
+abbrev pub ◌*◌ : (x : ℕ) → (x' : ℕ) → ℕ
+◌*◌ m zero = zero
+◌*◌ m (succ n) = ◌+◌ (◌*◌ m n) m
+
+-- @generated Succ₂
+abbrev pub Succ₂ : (x : 𝔹) → 𝔹
+Succ₂ Z = R Z
+Succ₂ (L x) = L (Succ x)
+Succ₂ (R x) = R (Succ x)
+
+-- @generated ◌+₁◌
+abbrev mutual
+  pub ◌+₁◌ : (x : 𝔹) → (x' : 𝔹) → 𝔹
+  ◌+₁◌ x Z = Succ x
+  ◌+₁◌ Z (L y) = R y
+  ◌+₁◌ (L x) (L y) = L (◌+₁◌ x y)
+  ◌+₁◌ (R x) (L y) = R (◌+₁◌ x y)
+  ◌+₁◌ Z (R y) = L (Succ y)
+  ◌+₁◌ (L x) (R y) = R (◌+₁◌ x y)
+  ◌+₁◌ (R x) (R y) = L (◌+₂◌ x y)
+
+  pub ◌+₂◌ : (x : 𝔹) → (x' : 𝔹) → 𝔹
+  ◌+₂◌ x Z = Succ₂ x
+  ◌+₂◌ Z (L y) = L (Succ y)
+  ◌+₂◌ (L x) (L y) = R (◌+₁◌ x y)
+  ◌+₂◌ (R x) (L y) = L (◌+₂◌ x y)
+  ◌+₂◌ Z (R y) = R (Succ y)
+  ◌+₂◌ (L x) (R y) = L (◌+₂◌ x y)
+  ◌+₂◌ (R x) (R y) = R (◌+₂◌ x y)
+
+
+-- @generated ◌+₀◌
+abbrev pub ◌+₀◌ : (x : 𝔹) → (x' : 𝔹) → 𝔹
+◌+₀◌ x Z = x
+◌+₀◌ Z (L y) = L y
+◌+₀◌ (L x) (L y) = R (◌+₀◌ x y)
+◌+₀◌ (R x) (L y) = L (◌+₁◌ x y)
+◌+₀◌ Z (R y) = R y
+◌+₀◌ (L x) (R y) = L (◌+₁◌ x y)
+◌+₀◌ (R x) (R y) = R (◌+₁◌ x y)
+
+-- @generated Double
+abbrev pub Double : (x : 𝔹) → 𝔹
+Double Z = Z
+Double (L m) = R (Double m)
+Double (R m) = Succ (Succ (R (Double m)))
+
+-- @generated ◌*₁◌
+abbrev pub ◌*₁◌ : (x : 𝔹) → (x' : 𝔹) → 𝔹
+◌*₁◌ m Z = Z
+◌*₁◌ Z (L n) = Z
+◌*₁◌ (L m) (L n) = L (◌+₀◌ (◌+₀◌ (Double (◌*₁◌ m n)) m) n)
+◌*₁◌ (R m) (L n) = R (◌+₀◌ (Double (◌+₀◌ (◌*₁◌ m n) n)) m)
+◌*₁◌ Z (R n) = Z
+◌*₁◌ (L m) (R n) = R (◌+₀◌ (Double (◌+₀◌ (◌*₁◌ m n) m)) n)
+◌*₁◌ (R m) (R n) = Double (Double (◌+₀◌ (◌*₁◌ m n) (◌+₁◌ m n)))
+
+-- @generated ◌+♭◌
+abbrev pub ◌+♭◌ : (x : 𝔹) → (x' : 𝔹) → 𝔹
+◌+♭◌ x Z = x
+◌+♭◌ Z (L y) = L y
+◌+♭◌ (L x) (L y) = R (◌+♭◌ x y)
+◌+♭◌ (R x) (L y) = L (Succ (◌+♭◌ x y))
+◌+♭◌ Z (R y) = R y
+◌+♭◌ (L x) (R y) = L (Succ (◌+♭◌ x y))
+◌+♭◌ (R x) (R y) = R (Succ (◌+♭◌ x y))
+
+-- @generated ◌*♭◌
+abbrev pub ◌*♭◌ : (x : 𝔹) → (x' : 𝔹) → 𝔹
+◌*♭◌ m Z = Z
+◌*♭◌ m (L n) = ◌+♭◌ (Double (◌*♭◌ m n)) m
+◌*♭◌ m (R n) = Double (◌+♭◌ (◌*♭◌ m n) m)
+
+-- @generated +♭-lemma
+abbrev pub +♭-lemma : (m : 𝔹) → (n : 𝔹) → ◌＝◌ {0} {X = 𝔹} (Succ (◌+♭◌ m n)) (◌+♭◌ m (Succ n))
++♭-lemma Z Z = refl {x = Succ (◌+♭◌ Z Z)}
++♭-lemma (L m) Z = refl {x = Succ (◌+♭◌ (L m) Z)}
++♭-lemma (R m) Z = refl {x = Succ (◌+♭◌ (R m) Z)}
++♭-lemma Z (L n) = refl {x = Succ (◌+♭◌ Z (L n))}
++♭-lemma (L m) (L n) = refl {x = Succ (◌+♭◌ (L m) (L n))}
++♭-lemma (R m) (L n) = refl {x = Succ (◌+♭◌ (R m) (L n))}
++♭-lemma Z (R n) = refl {x = Succ (◌+♭◌ Z (R n))}
++♭-lemma (L m) (R n) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = Succ (◌+♭◌ m n)} {x' = ◌+♭◌ m (Succ n)} (+♭-lemma m n)
++♭-lemma (R m) (R n) = ap {0, 0} {X = 𝔹} {Y = 𝔹} (λ -'. L (Succ -')) {x = Succ (◌+♭◌ m n)} {x' = ◌+♭◌ m (Succ n)} (+♭-lemma m n)
+
+-- @generated +diagram
+abbrev pub +diagram : (m : ℕ) → (n : ℕ) → ◌＝◌ {0} {X = 𝔹} (binary (◌+◌ m n)) (◌+♭◌ (binary m) (binary n))
++diagram m zero = refl {x = binary (◌+◌ m zero)}
++diagram m (succ n) = ◌＝⟨◌⟩◌ {0} {X = 𝔹} (Succ (binary (◌+◌ m n))) {y = Succ (◌+♭◌ (binary m) (binary n))} {z = ◌+♭◌ (binary m) (binary (succ n))} (ap {0, 0} {X = 𝔹} {Y = 𝔹} Succ {x = binary (◌+◌ m n)} {x' = ◌+♭◌ (binary m) (binary n)} (+diagram m n)) (◌＝⟨◌⟩◌ {0} {X = 𝔹} (Succ (◌+♭◌ (binary m) (binary n))) {y = ◌+♭◌ (binary m) (Succ (binary n))} {z = ◌+♭◌ (binary m) (binary (succ n))} (+♭-lemma (binary m) (binary n)) (refl {x = ◌+♭◌ (binary m) (binary (succ n))}))
+
+-- @generated Succ₂-spec
+abbrev pub Succ₂-spec : (x : 𝔹) → ◌＝◌ {0} {X = 𝔹} (Succ₂ x) (Succ (Succ x))
+Succ₂-spec Z = refl {x = Succ₂ Z}
+Succ₂-spec (L x) = refl {x = Succ₂ (L x)}
+Succ₂-spec (R x) = refl {x = Succ₂ (R x)}
+
+-- @generated +₁-spec
+abbrev mutual
+  pub +₁-spec : (x : 𝔹) → (y : 𝔹) → ◌＝◌ {0} {X = 𝔹} (◌+₁◌ x y) (Succ (◌+♭◌ x y))
+  +₁-spec x Z = refl {x = ◌+₁◌ x Z}
+  +₁-spec Z (L y) = refl {x = ◌+₁◌ Z (L y)}
+  +₁-spec (L x) (L y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = ◌+₁◌ x y} {x' = Succ (◌+♭◌ x y)} (+₁-spec x y)
+  +₁-spec (R x) (L y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = ◌+₁◌ x y} {x' = Succ (◌+♭◌ x y)} (+₁-spec x y)
+  +₁-spec Z (R y) = refl {x = ◌+₁◌ Z (R y)}
+  +₁-spec (L x) (R y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = ◌+₁◌ x y} {x' = Succ (◌+♭◌ x y)} (+₁-spec x y)
+  +₁-spec (R x) (R y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = ◌+₂◌ x y} {x' = Succ (Succ (◌+♭◌ x y))} (+₂-spec x y)
+
+  pub +₂-spec : (x : 𝔹) → (y : 𝔹) → ◌＝◌ {0} {X = 𝔹} (◌+₂◌ x y) (Succ (Succ (◌+♭◌ x y)))
+  +₂-spec x Z = Succ₂-spec x
+  +₂-spec Z (L y) = refl {x = ◌+₂◌ Z (L y)}
+  +₂-spec (L x) (L y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = ◌+₁◌ x y} {x' = Succ (◌+♭◌ x y)} (+₁-spec x y)
+  +₂-spec (R x) (L y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = ◌+₂◌ x y} {x' = Succ (Succ (◌+♭◌ x y))} (+₂-spec x y)
+  +₂-spec Z (R y) = refl {x = ◌+₂◌ Z (R y)}
+  +₂-spec (L x) (R y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = ◌+₂◌ x y} {x' = Succ (Succ (◌+♭◌ x y))} (+₂-spec x y)
+  +₂-spec (R x) (R y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = ◌+₂◌ x y} {x' = Succ (Succ (◌+♭◌ x y))} (+₂-spec x y)
+
+
+-- @generated +₀-spec
+abbrev pub +₀-spec : (x : 𝔹) → (y : 𝔹) → ◌＝◌ {0} {X = 𝔹} (◌+₀◌ x y) (◌+♭◌ x y)
++₀-spec x Z = refl {x = ◌+₀◌ x Z}
++₀-spec Z (L y) = refl {x = ◌+₀◌ Z (L y)}
++₀-spec (L x) (L y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = ◌+₀◌ x y} {x' = ◌+♭◌ x y} (+₀-spec x y)
++₀-spec (R x) (L y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = ◌+₁◌ x y} {x' = Succ (◌+♭◌ x y)} (+₁-spec x y)
++₀-spec Z (R y) = refl {x = ◌+₀◌ Z (R y)}
++₀-spec (L x) (R y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = ◌+₁◌ x y} {x' = Succ (◌+♭◌ x y)} (+₁-spec x y)
++₀-spec (R x) (R y) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = ◌+₁◌ x y} {x' = Succ (◌+♭◌ x y)} (+₁-spec x y)
+
+-- @generated eqright
+abbrev pub eqright {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (h' : (n : ℕ) → A n) → Type 𝓤
+eqright {A = A} a f' g' h' = (n : ℕ) → ◌＝◌ {𝓤} {X = A (right n)} (h' (right n)) (g' n (h' n))
+
+-- @generated eqleft
+abbrev pub eqleft {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (h' : (n : ℕ) → A n) → Type 𝓤
+eqleft {A = A} a f' g' h' = (n : ℕ) → ◌＝◌ {𝓤} {X = A (left n)} (h' (left n)) (f' n (h' n))
+
+-- @generated eq0
+abbrev pub eq0 {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (h' : (n : ℕ) → A n) → Type 𝓤
+eq0 {A = A} a f' g' h' = ◌＝◌ {𝓤} {X = A zero} (h' zero) a
+
+-- @generated Binary-induction-equations
+abbrev pub Binary-induction-equations {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (h' : (n : ℕ) → A n) → ◌̇ {𝓤}
+Binary-induction-equations {A = A} a f' g' h' = ◌×'◌ {𝓤, 𝓤} (eq0 {𝓤} {A = A} a f' g' h') (◌×'◌ {𝓤, 𝓤} (eqleft {𝓤} {A = A} a f' g' h') (eqright {𝓤} {A = A} a f' g' h'))
+
+-- @generated 𝒉₁
+abbrev pub 𝒉₁ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (m : 𝔹) → A (unary m)
+𝒉₁ A a f' g' Z = a
+𝒉₁ A a f' g' (L m) = f' (unary m) (𝒉₁ {𝓤} A a f' g' m)
+𝒉₁ A a f' g' (R m) = g' (unary m) (𝒉₁ {𝓤} A a f' g' m)
+
+-- @generated 𝕙₁
+abbrev pub 𝕙₁ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → A (unary (binary n))
+𝕙₁ A a f' g' n = 𝒉₁ {𝓤} A a f' g' (binary n)
+
+-- @generated τ
+abbrev pub τ {𝓤 𝓤₁ 𝓥} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → {X : ◌̇ {𝓤₁}} → (A' : X → ◌̇ {𝓥}) → {x : X} → {y : X} → (x' : ◌＝◌ {𝓤₁} {X = X} x y) → (x'' : A' x) → A' y
+τ A a f' g' {X = X} A' {x = x} {y = y} x' x'' = transport {𝓤₁, 𝓥} {X = X} A' {x = x} {y = y} x' x''
+
+-- @generated h₃
+abbrev pub h₃ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → A n
+h₃ A a f' g' n = τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary n)} {y = n} (unary-binary n) (𝕙₁ {𝓤} A a f' g' n)
+
+-- @generated by-naturarity
+abbrev pub by-naturarity {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (right n)} (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A (right (unary (binary n)))} {Z = λ x. A (right n)} (transport {0, 𝓤} {X = ℕ} (λ x. A (right x)) {x = unary (binary n)} {y = n} (unary-binary n)) (g' (unary (binary n))) (𝕙₁ {𝓤} A a f' g' n)) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A n} {Z = λ x. A (right n)} (g' n) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary n)} {y = n} (unary-binary n)) (𝕙₁ {𝓤} A a f' g' n))
+by-naturarity A a f' g' n = ◌⁻¹ {𝓤} {X = A (right n)} {x = ◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A n} {Z = λ x. A (right n)} (g' n) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary n)} {y = n} (unary-binary n)) (𝕙₁ {𝓤} A a f' g' n)} {y = ◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A (right (unary (binary n)))} {Z = λ x. A (right n)} (transport {0, 𝓤} {X = ℕ} (λ x. A (right x)) {x = unary (binary n)} {y = n} (unary-binary n)) (g' (unary (binary n))) (𝕙₁ {𝓤} A a f' g' n)} (Nats-are-natural-∼ {0, 𝓤, 𝓤} {X = ℕ} A (λ x. A (right x)) g' {x = unary (binary n)} {y = n} (unary-binary n) (𝕙₁ {𝓤} A a f' g' n))
+
+-- @generated by-transport-ap-again₁
+abbrev pub by-transport-ap-again₁ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (right n)} (transport {0, 𝓤} {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)) (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))) (transport {0, 𝓤} {X = ℕ} (◌∘◌ {0, 0, 𝓤 + 1} {X = ℕ} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A right) {x = unary (binary n)} {y = n} (unary-binary n) (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n)))
+by-transport-ap-again₁ A a f' g' n = ◌⁻¹ {𝓤} {X = A (right n)} {x = transport {0, 𝓤} {X = ℕ} (◌∘◌ {0, 0, 𝓤 + 1} {X = ℕ} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A right) {x = unary (binary n)} {y = n} (unary-binary n) (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))} {y = transport {0, 𝓤} {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)) (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))} (transport-ap {0, 0, 𝓤} {X = ℕ} {Y = ℕ} A right {x = unary (binary n)} {x' = n} (unary-binary n) (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n)))
+
+-- @generated 𝒈
+abbrev pub 𝒈 {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (m : 𝔹) → (x : A (unary m)) → A (right (unary m))
+𝒈 A a f' g' m = g' (unary m)
+
+-- @generated IIb
+abbrev pub IIb {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (unary (R (binary n)))} (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n))) (𝒈 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n))
+IIb A a f' g' n = ◌＝⟨◌⟩◌ {𝓤} {X = A (unary (R (binary n)))} (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (λ x. A (unary x)) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝒉₁ {𝓤} A a f' g' (binary (right n)))) {y = 𝒉₁ {𝓤} A a f' g' (R (binary n))} {z = 𝒈 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n)} (apd {0, 𝓤} {X = 𝔹} {A = λ x. A (unary x)} (𝒉₁ {𝓤} A a f' g') {x = binary (right n)} {y = R (binary n)} (rdiagram n)) (refl {x = g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n)})
+
+-- @generated by-IIb
+abbrev pub by-IIb {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)) (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n)))) (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)) (𝒈 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n)))
+by-IIb A a f' g' n = ap {𝓤, 𝓤} {X = A (right (unary (binary n)))} {Y = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n))) {x = τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n))} {x' = 𝒈 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n)} (IIb {𝓤} A a f' g' n)
+
+-- @generated by-transport-ap₁
+abbrev pub by-transport-ap₁ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (right n))} {y = unary (R (binary n))} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (𝕙₁ {𝓤} A a f' g' (right n)))) (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)) (transport {0, 𝓤} {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n))))
+by-transport-ap₁ A a f' g' n = let r = transport {0, 𝓤} {X = ℕ} A {x = unary (binary (right n))} {y = unary (R (binary n))} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (𝕙₁ {𝓤} A a f' g' (right n)) in let r' = transport {0, 𝓤} {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n)) in ap {𝓤, 𝓤} {X = A (right (unary (binary n)))} {Y = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n))) {x = r} {x' = r'} (◌⁻¹ {𝓤} {X = A (right (unary (binary n)))} {x = r'} {y = r} (transport-ap {0, 0, 𝓤} {X = 𝔹} {Y = ℕ} A unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n))))
+
+-- @generated by-transport-∙₁
+abbrev pub by-transport-∙₁ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → (a' : A (unary (binary (right n)))) → ◌＝◌ {𝓤} {X = A (right n)} (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (right n))} {y = right n} (◌∙◌ {0} {X = ℕ} {x = unary (binary (right n))} {y = unary (R (binary n))} {z = right n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n))) a') (transport {0, 𝓤} {X = ℕ} A {x = unary (R (binary n))} {y = right n} (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (right n))} {y = unary (R (binary n))} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) a'))
+by-transport-∙₁ A a f' g' n = transport-∙ {0, 𝓤} {X = ℕ} A {x = unary (binary (right n))} {y = unary (R (binary n))} {z = right n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n))
+
+-- @generated Ib
+abbrev pub Ib {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {0} {X = ◌＝◌ {0} {X = ℕ} (unary (binary (right n))) (right n)} (unary-binary (right n)) (◌∙◌ {0} {X = ℕ} {x = unary (binary (right n))} {y = unary (R (binary n))} {z = right n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)))
+Ib A a f' g' n = ℕ-is-set (unary (binary (right n))) (right n) (unary-binary (right n)) (◌∙◌ {0} {X = ℕ} {x = unary (binary (right n))} {y = unary (R (binary n))} {z = right n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n)))
+
+-- @generated by-Ib
+abbrev pub by-Ib {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (right n))} {y = right n} (unary-binary (right n)) (𝕙₁ {𝓤} A a f' g' (right n))) (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (right n))} {y = right n} (◌∙◌ {0} {X = ℕ} {x = unary (binary (right n))} {y = unary (R (binary n))} {z = right n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n))) (𝕙₁ {𝓤} A a f' g' (right n)))
+by-Ib A a f' g' n = ap {0, 𝓤} {X = ◌＝◌ {0} {X = ℕ} (unary (binary (right n))) (right n)} {Y = A (right n)} (λ -'. τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (right n))} {y = right n} -' (𝕙₁ {𝓤} A a f' g' (right n))) {x = unary-binary (right n)} {x' = ◌∙◌ {0} {X = ℕ} {x = unary (binary (right n))} {y = unary (R (binary n))} {z = right n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n))} (Ib {𝓤} A a f' g' n)
+
+-- @generated IIIb
+abbrev pub IIIb {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (right n)} (h₃ {𝓤} A a f' g' (right n)) (g' n (h₃ {𝓤} A a f' g' n))
+IIIb A a f' g' n = let r = ap {0, 0} {X = ℕ} {Y = ℕ} right {x = unary (binary n)} {x' = n} (unary-binary n) in let r' = τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (right n))} {y = right n} (◌∙◌ {0} {X = ℕ} {x = unary (binary (right n))} {y = unary (R (binary n))} {z = right n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n)) r) (𝕙₁ {𝓤} A a f' g' (right n)) in let r'' = ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (right n)} {x' = R (binary n)} (rdiagram n) in ◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (right n))} {y = right n} (unary-binary (right n)) (𝕙₁ {𝓤} A a f' g' (right n))) {y = r'} {z = g' n (h₃ {𝓤} A a f' g' n)} (by-Ib {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} r' {y = transport {0, 𝓤} {X = ℕ} A {x = unary (R (binary n))} {y = right n} r (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (right n))} {y = unary (R (binary n))} r'' (𝕙₁ {𝓤} A a f' g' (right n)))} {z = g' n (h₃ {𝓤} A a f' g' n)} (by-transport-∙₁ {𝓤} A a f' g' n (𝕙₁ {𝓤} A a f' g' (right n))) (◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} r (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (right n))} {y = unary (R (binary n))} r'' (𝕙₁ {𝓤} A a f' g' (right n)))) {y = τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} r (transport {0, 𝓤} {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n)))} {z = g' n (h₃ {𝓤} A a f' g' n)} (by-transport-ap₁ {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} r (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (λ x. A (unary x)) {x = binary (right n)} {y = R (binary n)} (rdiagram n) (𝕙₁ {𝓤} A a f' g' (right n)))) {y = τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} r (𝒈 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n))} {z = g' n (h₃ {𝓤} A a f' g' n)} (by-IIb {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = right (unary (binary n))} {y = right n} r (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))) {y = transport {0, 𝓤} {X = ℕ} (◌∘◌ {0, 0, 𝓤 + 1} {X = ℕ} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A right) {x = unary (binary n)} {y = n} (unary-binary n) (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))} {z = g' n (h₃ {𝓤} A a f' g' n)} (by-transport-ap-again₁ {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} (λ x. A (right x)) {x = unary (binary n)} {y = n} (unary-binary n) (g' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))) {y = ◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A n} {Z = λ x. A (right n)} (g' n) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary n)} {y = n} (unary-binary n)) (𝕙₁ {𝓤} A a f' g' n)} {z = g' n (h₃ {𝓤} A a f' g' n)} (by-naturarity {𝓤} A a f' g' n) (refl {x = g' n (h₃ {𝓤} A a f' g' n)}))))))
+
+-- @generated by-naturality
+abbrev pub by-naturality {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (left n)} (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A (left (unary (binary n)))} {Z = λ x. A (left n)} (transport {0, 𝓤} {X = ℕ} (λ x. A (left x)) {x = unary (binary n)} {y = n} (unary-binary n)) (f' (unary (binary n))) (𝕙₁ {𝓤} A a f' g' n)) (◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A n} {Z = λ x. A (left n)} (f' n) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary n)} {y = n} (unary-binary n)) (𝕙₁ {𝓤} A a f' g' n))
+by-naturality A a f' g' n = ◌⁻¹ {𝓤} {X = A (left n)} {x = ◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A n} {Z = λ x. A (left n)} (f' n) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary n)} {y = n} (unary-binary n)) (𝕙₁ {𝓤} A a f' g' n)} {y = ◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A (left (unary (binary n)))} {Z = λ x. A (left n)} (transport {0, 𝓤} {X = ℕ} (λ x. A (left x)) {x = unary (binary n)} {y = n} (unary-binary n)) (f' (unary (binary n))) (𝕙₁ {𝓤} A a f' g' n)} (Nats-are-natural-∼ {0, 𝓤, 𝓤} {X = ℕ} A (λ x. A (left x)) f' {x = unary (binary n)} {y = n} (unary-binary n) (𝕙₁ {𝓤} A a f' g' n))
+
+-- @generated by-transport-ap-again
+abbrev pub by-transport-ap-again {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (left n)} (transport {0, 𝓤} {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)) (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))) (transport {0, 𝓤} {X = ℕ} (◌∘◌ {0, 0, 𝓤 + 1} {X = ℕ} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A left) {x = unary (binary n)} {y = n} (unary-binary n) (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n)))
+by-transport-ap-again A a f' g' n = ◌⁻¹ {𝓤} {X = A (left n)} {x = transport {0, 𝓤} {X = ℕ} (◌∘◌ {0, 0, 𝓤 + 1} {X = ℕ} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A left) {x = unary (binary n)} {y = n} (unary-binary n) (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))} {y = transport {0, 𝓤} {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)) (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))} (transport-ap {0, 0, 𝓤} {X = ℕ} {Y = ℕ} A left {x = unary (binary n)} {x' = n} (unary-binary n) (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n)))
+
+-- @generated 𝒇
+abbrev pub 𝒇 {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (m : 𝔹) → (x : A (unary m)) → A (left (unary m))
+𝒇 A a f' g' m = f' (unary m)
+
+-- @generated IIa
+abbrev pub IIa {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (unary (L (binary n)))} (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n))) (𝒇 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n))
+IIa A a f' g' n = ◌＝⟨◌⟩◌ {𝓤} {X = A (unary (L (binary n)))} (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (λ x. A (unary x)) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝒉₁ {𝓤} A a f' g' (binary (left n)))) {y = 𝒉₁ {𝓤} A a f' g' (L (binary n))} {z = 𝒇 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n)} (apd {0, 𝓤} {X = 𝔹} {A = λ x. A (unary x)} (𝒉₁ {𝓤} A a f' g') {x = binary (left n)} {y = L (binary n)} (ldiagram n)) (refl {x = f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n)})
+
+-- @generated by-IIa
+abbrev pub by-IIa {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)) (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n)))) (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)) (𝒇 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n)))
+by-IIa A a f' g' n = ap {𝓤, 𝓤} {X = A (left (unary (binary n)))} {Y = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n))) {x = τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n))} {x' = 𝒇 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n)} (IIa {𝓤} A a f' g' n)
+
+-- @generated by-transport-ap
+abbrev pub by-transport-ap {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (left n))} {y = unary (L (binary n))} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (𝕙₁ {𝓤} A a f' g' (left n)))) (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)) (transport {0, 𝓤} {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n))))
+by-transport-ap A a f' g' n = let r = transport {0, 𝓤} {X = ℕ} A {x = unary (binary (left n))} {y = unary (L (binary n))} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (𝕙₁ {𝓤} A a f' g' (left n)) in let r' = transport {0, 𝓤} {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n)) in ap {𝓤, 𝓤} {X = A (left (unary (binary n)))} {Y = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n))) {x = r} {x' = r'} (◌⁻¹ {𝓤} {X = A (left (unary (binary n)))} {x = r'} {y = r} (transport-ap {0, 0, 𝓤} {X = 𝔹} {Y = ℕ} A unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n))))
+
+-- @generated by-transport-∙
+abbrev pub by-transport-∙ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → (a' : A (unary (binary (left n)))) → ◌＝◌ {𝓤} {X = A (left n)} (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (left n))} {y = left n} (◌∙◌ {0} {X = ℕ} {x = unary (binary (left n))} {y = unary (L (binary n))} {z = left n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n))) a') (transport {0, 𝓤} {X = ℕ} A {x = unary (L (binary n))} {y = left n} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (left n))} {y = unary (L (binary n))} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) a'))
+by-transport-∙ A a f' g' n = transport-∙ {0, 𝓤} {X = ℕ} A {x = unary (binary (left n))} {y = unary (L (binary n))} {z = left n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n))
+
+-- @generated Ia
+abbrev pub Ia {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {0} {X = ◌＝◌ {0} {X = ℕ} (unary (binary (left n))) (left n)} (unary-binary (left n)) (◌∙◌ {0} {X = ℕ} {x = unary (binary (left n))} {y = unary (L (binary n))} {z = left n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)))
+Ia A a f' g' n = ℕ-is-set (unary (binary (left n))) (left n) (unary-binary (left n)) (◌∙◌ {0} {X = ℕ} {x = unary (binary (left n))} {y = unary (L (binary n))} {z = left n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n)))
+
+-- @generated by-Ia
+abbrev pub by-Ia {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (left n))} {y = left n} (unary-binary (left n)) (𝕙₁ {𝓤} A a f' g' (left n))) (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (left n))} {y = left n} (◌∙◌ {0} {X = ℕ} {x = unary (binary (left n))} {y = unary (L (binary n))} {z = left n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n))) (𝕙₁ {𝓤} A a f' g' (left n)))
+by-Ia A a f' g' n = ap {0, 𝓤} {X = ◌＝◌ {0} {X = ℕ} (unary (binary (left n))) (left n)} {Y = A (left n)} (λ -'. τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (left n))} {y = left n} -' (𝕙₁ {𝓤} A a f' g' (left n))) {x = unary-binary (left n)} {x' = ◌∙◌ {0} {X = ℕ} {x = unary (binary (left n))} {y = unary (L (binary n))} {z = left n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n))} (Ia {𝓤} A a f' g' n)
+
+-- @generated IIIa
+abbrev pub IIIa {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → ◌＝◌ {𝓤} {X = A (left n)} (h₃ {𝓤} A a f' g' (left n)) (f' n (h₃ {𝓤} A a f' g' n))
+IIIa A a f' g' n = let r = ap {0, 0} {X = ℕ} {Y = ℕ} left {x = unary (binary n)} {x' = n} (unary-binary n) in let r' = τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (left n))} {y = left n} (◌∙◌ {0} {X = ℕ} {x = unary (binary (left n))} {y = unary (L (binary n))} {z = left n} (ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) r) (𝕙₁ {𝓤} A a f' g' (left n)) in let r'' = ap {0, 0} {X = 𝔹} {Y = ℕ} unary {x = binary (left n)} {x' = L (binary n)} (ldiagram n) in ◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (left n))} {y = left n} (unary-binary (left n)) (𝕙₁ {𝓤} A a f' g' (left n))) {y = r'} {z = f' n (h₃ {𝓤} A a f' g' n)} (by-Ia {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} r' {y = transport {0, 𝓤} {X = ℕ} A {x = unary (L (binary n))} {y = left n} r (transport {0, 𝓤} {X = ℕ} A {x = unary (binary (left n))} {y = unary (L (binary n))} r'' (𝕙₁ {𝓤} A a f' g' (left n)))} {z = f' n (h₃ {𝓤} A a f' g' n)} (by-transport-∙ {𝓤} A a f' g' n (𝕙₁ {𝓤} A a f' g' (left n))) (◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} r (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = unary (binary (left n))} {y = unary (L (binary n))} r'' (𝕙₁ {𝓤} A a f' g' (left n)))) {y = τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} r (transport {0, 𝓤} {X = 𝔹} (◌∘◌ {0, 0, 𝓤 + 1} {X = 𝔹} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A unary) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n)))} {z = f' n (h₃ {𝓤} A a f' g' n)} (by-transport-ap {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} r (τ {𝓤, 0, 𝓤} A a f' g' {X = 𝔹} (λ x. A (unary x)) {x = binary (left n)} {y = L (binary n)} (ldiagram n) (𝕙₁ {𝓤} A a f' g' (left n)))) {y = τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} r (𝒇 {𝓤} A a f' g' (binary n) (𝕙₁ {𝓤} A a f' g' n))} {z = f' n (h₃ {𝓤} A a f' g' n)} (by-IIa {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} A {x = left (unary (binary n))} {y = left n} r (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))) {y = transport {0, 𝓤} {X = ℕ} (◌∘◌ {0, 0, 𝓤 + 1} {X = ℕ} {Y = ℕ} {Z = λ x. ◌̇ {𝓤}} A left) {x = unary (binary n)} {y = n} (unary-binary n) (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))} {z = f' n (h₃ {𝓤} A a f' g' n)} (by-transport-ap-again {𝓤} A a f' g' n) (◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (τ {𝓤, 0, 𝓤} A a f' g' {X = ℕ} (λ x. A (left x)) {x = unary (binary n)} {y = n} (unary-binary n) (f' (unary (binary n)) (𝕙₁ {𝓤} A a f' g' n))) {y = ◌∘◌ {𝓤, 𝓤, 𝓤} {X = A (unary (binary n))} {Y = A n} {Z = λ x. A (left n)} (f' n) (transport {0, 𝓤} {X = ℕ} A {x = unary (binary n)} {y = n} (unary-binary n)) (𝕙₁ {𝓤} A a f' g' n)} {z = f' n (h₃ {𝓤} A a f' g' n)} (by-naturality {𝓤} A a f' g' n) (refl {x = f' n (h₃ {𝓤} A a f' g' n)}))))))
+
+-- @generated Binary-induction-on-ℕ
+abbrev pub Binary-induction-on-ℕ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → Sigma {𝓤, 𝓤} ((n : ℕ) → A n) (Binary-induction-equations {𝓤} {A = A} a f' g')
+Binary-induction-on-ℕ A a f' g' = record { pr₁ = h₃ {𝓤} A a f' g' ; pr₂ = record { pr₁ = refl {x = h₃ {𝓤} A a f' g' zero} ; pr₂ = record { pr₁ = IIIa {𝓤} A a f' g' ; pr₂ = IIIb {𝓤} A a f' g' } } }
+
+-- @generated binary-induction-on-ℕ
+abbrev pub binary-induction-on-ℕ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (x : A zero) → (x' : (n : ℕ) → A n → A (left n)) → (x'' : (n : ℕ) → A n → A (right n)) → (n : ℕ) → A n
+binary-induction-on-ℕ A a f' g' = (Binary-induction-on-ℕ {𝓤} A a f' g').pr₁
+
+-- @generated Binary-induction-uniqueness
+abbrev pub Binary-induction-uniqueness {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (a : A zero) → (f' : (n : ℕ) → A n → A (left n)) → (g' : (n : ℕ) → A n → A (right n)) → (h' : (n : ℕ) → A n) → (k : (n : ℕ) → A n) → (x : Binary-induction-equations {𝓤} {A = A} a f' g' h') → (x' : Binary-induction-equations {𝓤} {A = A} a f' g' k) → ◌∼◌ {0, 𝓤} ℕ A h' k
+Binary-induction-uniqueness {A = A} a f' g' h' k r r' = binary-induction-on-ℕ {𝓤} (λ n. ◌＝◌ {𝓤} {X = A n} (h' n) (k n)) (◌＝⟨◌⟩◌ {𝓤} {X = A zero} (h' zero) {y = a} {z = k zero} (r).pr₁ (◌＝⟨◌⟩◌ {𝓤} {X = A zero} a {y = k zero} {z = k zero} (◌⁻¹ {𝓤} {X = A zero} {x = k zero} {y = a} (r').pr₁) (refl {x = k zero}))) (λ n s. ◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (h' (left n)) {y = f' n (h' n)} {z = k (left n)} ((r).pr₂.pr₁ n) (◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (f' n (h' n)) {y = f' n (k n)} {z = k (left n)} (ap {𝓤, 𝓤} {X = A n} {Y = A (left n)} (f' n) {x = h' n} {x' = k n} s) (◌＝⟨◌⟩◌ {𝓤} {X = A (left n)} (f' n (k n)) {y = k (left n)} {z = k (left n)} (◌⁻¹ {𝓤} {X = A (left n)} {x = k (left n)} {y = f' n (k n)} ((r').pr₂.pr₁ n)) (refl {x = k (left n)})))) (λ n s. ◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (h' (right n)) {y = g' n (h' n)} {z = k (right n)} ((r).pr₂.pr₂ n) (◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (g' n (h' n)) {y = g' n (k n)} {z = k (right n)} (ap {𝓤, 𝓤} {X = A n} {Y = A (right n)} (g' n) {x = h' n} {x' = k n} s) (◌＝⟨◌⟩◌ {𝓤} {X = A (right n)} (g' n (k n)) {y = k (right n)} {z = k (right n)} (◌⁻¹ {𝓤} {X = A (right n)} {x = k (right n)} {y = g' n (k n)} ((r').pr₂.pr₂ n)) (refl {x = k (right n)}))))
+
+-- @generated Double-lemma
+abbrev pub Double-lemma : (m : 𝔹) → ◌＝◌ {0} {X = 𝔹} (Succ (Succ (Double m))) (Double (Succ m))
+Double-lemma Z = refl {x = Succ (Succ (Double Z))}
+Double-lemma (L m) = refl {x = Succ (Succ (Double (L m)))}
+Double-lemma (R m) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = Succ (Succ (Double m))} {x' = Double (Succ m)} (Double-lemma m)
+
+-- @generated Height
+abbrev pub Height : Sigma {0, 0} (ℕ → ℕ) (λ height'. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height' zero) zero) (◌×'◌ {0, 0} ((n : ℕ) → ◌＝◌ {0} {X = ℕ} (height' (left n)) (succ (height' n))) ((n : ℕ) → ◌＝◌ {0} {X = ℕ} (height' (right n)) (succ (height' n)))))
+Height = Binary-induction-on-ℕ {0} (λ x. ℕ) zero (λ x. succ) (λ x. succ)
+
+-- @generated size
+abbrev pub size : (x : 𝔹) → ℕ
+size Z = zero
+size (L m) = succ (size m)
+size (R m) = succ (size m)
+
+-- @generated height
+abbrev pub height : (x : ℕ) → ℕ
+height n = size (binary n)
+
+-- @generated height-equationᵣ
+abbrev pub height-equationᵣ : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (height (right n)) (succ (height n))
+height-equationᵣ n = ◌＝⟨◌⟩◌ {0} {X = ℕ} (size (binary (right n))) {y = size (R (binary n))} {z = succ (height n)} (ap {0, 0} {X = 𝔹} {Y = ℕ} size {x = Succ (binary (left n))} {x' = R (binary n)} (rdiagram n)) (refl {x = succ (height n)})
+
+-- @generated height-equationₗ
+abbrev pub height-equationₗ : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (height (left n)) (succ (height n))
+height-equationₗ n = ◌＝⟨◌⟩◌ {0} {X = ℕ} (size (binary (left n))) {y = size (L (binary n))} {z = succ (height n)} (ap {0, 0} {X = 𝔹} {Y = ℕ} size {x = binary (left n)} {x' = L (binary n)} (ldiagram n)) (refl {x = succ (height n)})
+
+-- @generated height-equation₀
+abbrev pub height-equation₀ : ◌＝◌ {0} {X = ℕ} (height zero) zero
+height-equation₀ = refl {x = height zero}
+
+-- @generated Height-example
+abbrev pub Height-example : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (height n) ((Height).pr₁ n)
+Height-example = Binary-induction-uniqueness {0} {A = λ x. ℕ} zero (λ x. succ) (λ x. succ) height (Height).pr₁ record { pr₁ = height-equation₀ ; pr₂ = record { pr₁ = height-equationₗ ; pr₂ = height-equationᵣ } } (Height).pr₂
+
+-- @generated Height-example₁₃
+abbrev pub Height-example₁₃ : ◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))) ((Height).pr₁ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))))))
+Height-example₁₃ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))}
+
+-- @generated NB-left-right
+abbrev pub NB-left-right : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (left (succ n)) (succ (right n))
+NB-left-right n = refl {x = left (succ n)}
+
+-- @generated NB-right-left
+abbrev pub NB-right-left : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (right (succ n)) (succ (left (succ n)))
+NB-right-left n = refl {x = right (succ n)}
+
+-- @generated binary-equiv
+abbrev pub binary-equiv : ◌≃◌ {0, 0} 𝔹 ℕ
+binary-equiv = qinveq {0, 0} {X = 𝔹} {Y = ℕ} unary record { pr₁ = binary ; pr₂ = record { pr₁ = binary-unary ; pr₂ = unary-binary } }
+
+-- @generated ddiagram
+abbrev pub ddiagram : (n : ℕ) → ◌＝◌ {0} {X = 𝔹} (binary (double n)) (Double (binary n))
+ddiagram zero = refl {x = binary (double zero)}
+ddiagram (succ n) = ◌＝⟨◌⟩◌ {0} {X = 𝔹} (Succ (Succ (binary (double n)))) {y = Succ (Succ (Double (binary n)))} {z = Double (binary (succ n))} (ap {0, 0} {X = 𝔹} {Y = 𝔹} (λ x. Succ (Succ x)) {x = binary (double n)} {x' = Double (binary n)} (ddiagram n)) (◌＝⟨◌⟩◌ {0} {X = 𝔹} (Succ (Succ (Double (binary n)))) {y = Double (Succ (binary n))} {z = Double (binary (succ n))} (Double-lemma (binary n)) (refl {x = Double (binary (succ n))}))
+
+-- @generated double₁
+abbrev mutual
+  pub double₁ : (x : 𝔹) → 𝔹
+  double₁ Z = L Z
+  double₁ (L x) = L (double₁ x)
+  double₁ (R x) = L (double₂ x)
+
+  pub double₂ : (x : 𝔹) → 𝔹
+  double₂ Z = R Z
+  double₂ (L x) = R (double₁ x)
+  double₂ (R x) = R (double₂ x)
+
+
+-- @generated double₀
+abbrev pub double₀ : (x : 𝔹) → 𝔹
+double₀ Z = Z
+double₀ (L x) = R (double₀ x)
+double₀ (R x) = R (double₁ x)
+
+-- @generated double₁-spec
+abbrev mutual
+  pub double₁-spec : (x : 𝔹) → ◌＝◌ {0} {X = 𝔹} (double₁ x) (◌+₁◌ x x)
+  double₁-spec Z = refl {x = double₁ Z}
+  double₁-spec (L x) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = double₁ x} {x' = ◌+₁◌ x x} (double₁-spec x)
+  double₁-spec (R x) = ap {0, 0} {X = 𝔹} {Y = 𝔹} L {x = double₂ x} {x' = ◌+₂◌ x x} (double₂-spec x)
+
+  pub double₂-spec : (x : 𝔹) → ◌＝◌ {0} {X = 𝔹} (double₂ x) (◌+₂◌ x x)
+  double₂-spec Z = refl {x = double₂ Z}
+  double₂-spec (L x) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = double₁ x} {x' = ◌+₁◌ x x} (double₁-spec x)
+  double₂-spec (R x) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = double₂ x} {x' = ◌+₂◌ x x} (double₂-spec x)
+
+
+-- @generated double₀-spec
+abbrev pub double₀-spec : (x : 𝔹) → ◌＝◌ {0} {X = 𝔹} (double₀ x) (◌+₀◌ x x)
+double₀-spec Z = refl {x = double₀ Z}
+double₀-spec (L x) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = double₀ x} {x' = ◌+₀◌ x x} (double₀-spec x)
+double₀-spec (R x) = ap {0, 0} {X = 𝔹} {Y = 𝔹} R {x = double₁ x} {x' = ◌+₁◌ x x} (double₁-spec x)
+
+-- @generated height-examples
+abbrev pub height-examples : ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height zero) zero) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ zero)) (succ zero)) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ zero))) (succ zero)) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ zero)))) (succ (succ zero))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ zero))))) (succ (succ zero))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ zero)))))) (succ (succ zero))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ zero))))))) (succ (succ zero))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ zero)))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))))))) (succ (succ (succ zero)))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))) (succ (succ (succ (succ zero))))) (◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))))))))) (succ (succ (succ (succ zero))))) (◌＝◌ {0} {X = ℕ} (height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))))) (succ (succ (succ (succ zero)))))))))))))))))))))
+height-examples = record { pr₁ = refl {x = height zero} ; pr₂ = record { pr₁ = refl {x = height (succ zero)} ; pr₂ = record { pr₁ = refl {x = height (succ (succ zero))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ zero)))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ zero))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ zero)))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ zero))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ zero)))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))} ; pr₂ = record { pr₁ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))))))))))} ; pr₂ = refl {x = height (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))))} } } } } } } } } } } } } } } } } }
+
+-- @generated powerl
+abbrev pub powerl : (n : ℕ) → (x : ℕ) → ℕ
+powerl n zero = zero
+powerl n (succ n') = left (powerl n n')
+
+-- @generated V'
+abbrev pub V' : (n : ℕ) → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (height (powerl n n')) n'
+V' n zero = refl {x = height (powerl n zero)}
+V' n (succ n') = ◌＝⟨◌⟩◌ {0} {X = ℕ} (height (left (powerl n n'))) {y = succ (height (powerl n n'))} {z = succ n'} (height-equationₗ (powerl n n')) (◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (height (powerl n n'))) {y = succ n'} {z = succ n'} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = size (binary (powerl n n'))} {x' = n'} (V' n n')) (refl {x = succ n'}))
+
+-- @generated I
+abbrev pub I : (n : ℕ) → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (left (double n')) (succ (double (double n')))
+I n zero = refl {x = left (double zero)}
+I n (succ n') = ap {0, 0} {X = ℕ} {Y = ℕ} (◌^◌ {0} {X = ℕ} succ (succ (succ (succ (succ zero))))) {x = left (double n')} {x' = succ (double (double n'))} (I n n')
+
+-- @generated II
+abbrev pub II : (n : ℕ) → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (left (power2 n')) (succ (power2 (succ n')))
+II n zero = refl {x = left (power2 zero)}
+II n (succ n') = I n (power2 n')
+
+-- @generated p
+abbrev pub p : (n : ℕ) → (n' : ℕ) → (rec : ◌＝◌ {0} {X = ℕ} (succ (powerl n n')) (power2 n')) → ◌＝◌ {0} {X = ℕ} (succ (succ (powerl n (succ n')))) (succ (power2 (succ n')))
+p n n' rec = ◌＝⟨◌⟩◌ {0} {X = ℕ} (left (succ (powerl n n'))) {y = left (power2 n')} {z = succ (power2 (succ n'))} (ap {0, 0} {X = ℕ} {Y = ℕ} left {x = succ (powerl n n')} {x' = power2 n'} rec) (◌＝⟨◌⟩◌ {0} {X = ℕ} (left (power2 n')) {y = succ (power2 (succ n'))} {z = succ (power2 (succ n'))} (II n n') (refl {x = succ (power2 (succ n'))}))
+
+-- @generated III
+abbrev pub III : (n : ℕ) → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (succ (powerl n n')) (power2 n')
+III n zero = refl {x = succ (powerl n zero)}
+III n (succ n') = succ-lc {i = succ (powerl n (succ n'))} {j = power2 (succ n')} (p n n' (III n n'))
+
+-- @generated IV
+abbrev pub IV : (n : ℕ) → (n' : ℕ) → ◌＝◌ {0} {X = ℕ} (powerl n n') (pred (power2 n'))
+IV n n' = ap {0, 0} {X = ℕ} {Y = ℕ} pred {x = succ (powerl n n')} {x' = power2 n'} (III n n')
+
+-- @generated VI
+abbrev pub VI : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (height (pred (power2 n))) n
+VI n = ◌＝⟨◌⟩◌ {0} {X = ℕ} (height (pred (power2 n))) {y = height (powerl n n)} {z = n} (ap {0, 0} {X = ℕ} {Y = ℕ} height {x = pred (power2 n)} {x' = powerl n n} (◌⁻¹ {0} {X = ℕ} {x = powerl n n} {y = pred (power2 n)} (IV n n))) (◌＝⟨◌⟩◌ {0} {X = ℕ} (height (powerl n n)) {y = n} {z = n} (V' n n) (refl {x = n}))
+
+-- @generated height-power2-equation
+abbrev pub height-power2-equation : (n : ℕ) → ◌＝◌ {0} {X = ℕ} (height (pred (power2 n))) n
+height-power2-equation n = VI n
+
+-- @generated test
+abbrev pub test : ◌＝◌ {0} {X = ℕ} (unary (◌*₁◌ (binary 172) (binary 133))) (◌*◌ 172 133)
+test = refl {x = unary (◌*₁◌ (binary 172) (binary 133))}
+
+-- @generated g₁
+abbrev pub g₁ : (x : 𝔹) → MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0}))
+g₁ Z = inr (inr record {  })
+g₁ (L b) = inl b
+g₁ (R b) = inr (inl b)
+
+-- @generated f₁
+abbrev pub f₁ : (x : MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0}))) → 𝔹
+f₁ (inl b) = L b
+f₁ (inr (inl b)) = R b
+f₁ (inr (inr _)) = Z
+
+-- @generated η₁
+abbrev pub η₁ : (b : 𝔹) → ◌＝◌ {0} {X = 𝔹} (f₁ (g₁ b)) b
+η₁ Z = refl {x = f₁ (g₁ Z)}
+η₁ (L b) = refl {x = f₁ (g₁ (L b))}
+η₁ (R b) = refl {x = f₁ (g₁ (R b))}
+
+-- @generated ε₁
+abbrev pub ε₁ : (z : MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0}))) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0}))} (g₁ (f₁ z)) z
+ε₁ (inl b) = refl {x = g₁ (f₁ (inl b))}
+ε₁ (inr (inl b)) = refl {x = g₁ (f₁ (inr (inl b)))}
+ε₁ (inr (inr _)) = refl {x = g₁ (f₁ (inr (inr record {  })))}
+
+-- @generated two-𝔹-plus-𝟙
+abbrev pub two-𝔹-plus-𝟙 : ◌≃◌ {0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0}))) 𝔹
+two-𝔹-plus-𝟙 = qinveq {0, 0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0}))} {Y = 𝔹} f₁ record { pr₁ = g₁ ; pr₂ = record { pr₁ = ε₁ ; pr₂ = η₁ } }
+
+-- @generated two-ℕ-plus-𝟙
+abbrev pub two-ℕ-plus-𝟙 : ◌≃◌ {0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0}))) ℕ
+two-ℕ-plus-𝟙 = let r = MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0})) in ◌≃⟨◌⟩◌ {0, 0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0}))) r ℕ (+-cong {0, 0, 0, 0} ℕ (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) 𝔹 (MLTT⋅Plus-Type.◌+◌ {0, 0} 𝔹 (𝟙 {0})) (≃-sym {0, 0} 𝔹 ℕ binary-equiv) (Ap+ {0, 0, 0} ℕ 𝔹 (𝟙 {0}) (≃-sym {0, 0} 𝔹 ℕ binary-equiv))) (◌≃⟨◌⟩◌ {0, 0, 0} r 𝔹 ℕ two-𝔹-plus-𝟙 (◌≃⟨◌⟩◌ {0, 0, 0} 𝔹 ℕ ℕ binary-equiv (◌■ {0} ℕ)))
+
+-- @generated two-ℕ
+abbrev pub two-ℕ : ◌≃◌ {0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ ℕ) ℕ
+two-ℕ = let r = MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) in let r' = MLTT⋅Plus-Type.◌+◌ {0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) ℕ in ◌≃⟨◌⟩◌ {0, 0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ ℕ) r' ℕ (Ap+ {0, 0, 0} ℕ (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) ℕ (≃-sym {0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) ℕ ℕ-plus-𝟙)) (◌≃⟨◌⟩◌ {0, 0, 0} r' r ℕ (+comm {0, 0} (MLTT⋅Plus-Type.◌+◌ {0, 0} ℕ (𝟙 {0})) ℕ) (◌≃⟨◌⟩◌ {0, 0, 0} r ℕ ℕ two-ℕ-plus-𝟙 (◌■ {0} ℕ)))
+
+-- @generated 𝒉
+abbrev pub 𝒉 {𝓤} : {B : 𝔹 → ◌̇ {𝓤}} → (b : B Z) → (f' : (n : 𝔹) → B n → B (Succ n)) → (n : ℕ) → B (binary n)
+𝒉 {B = B} b f' zero = b
+𝒉 {B = B} b f' (succ n) = f' (binary n) (𝒉 {𝓤} {B = B} b f' n)
+
+-- @generated 𝕙
+abbrev pub 𝕙 {𝓤} : {B : 𝔹 → ◌̇ {𝓤}} → (b : B Z) → (f' : (n : 𝔹) → B n → B (Succ n)) → (m : 𝔹) → B (binary (unary m))
+𝕙 {B = B} b f' m = 𝒉 {𝓤} {B = B} b f' (unary m)
+
+-- @generated t
+abbrev pub t {𝓤} : {B : 𝔹 → ◌̇ {𝓤}} → (b : B Z) → (f' : (n : 𝔹) → B n → B (Succ n)) → (m : 𝔹) → (x : B (binary (unary m))) → B m
+t {B = B} b f' m = transport {0, 𝓤} {X = 𝔹} B {x = binary (unary m)} {y = m} (binary-unary m)
+
+-- @generated h₂
+abbrev pub h₂ {𝓤} : {B : 𝔹 → ◌̇ {𝓤}} → (b : B Z) → (f' : (n : 𝔹) → B n → B (Succ n)) → (m : 𝔹) → B m
+h₂ {B = B} b f' m = t {𝓤} {B = B} b f' m (𝕙 {𝓤} {B = B} b f' m)
+
+-- @generated unary-induction-on-𝔹
+abbrev pub unary-induction-on-𝔹 {𝓤} : {B : 𝔹 → ◌̇ {𝓤}} → (x : B Z) → (x' : (n : 𝔹) → B n → B (Succ n)) → (n : 𝔹) → B n
+unary-induction-on-𝔹 {B = B} b f' = h₂ {𝓤} {B = B} b f'
+
+-- @generated h
+abbrev pub h {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (a : A zero) → (f' : (n : ℕ) → A n → A (succ n)) → (n : ℕ) → A n
+h {A = A} a f' zero = a
+h {A = A} a f' (succ n) = f' n (h {𝓤} {A = A} a f' n)
+
+-- @generated ℕ-induction
+abbrev pub ℕ-induction {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (x : A zero) → (x' : (n : ℕ) → A n → A (succ n)) → (n : ℕ) → A n
+ℕ-induction {A = A} a f' = h {𝓤} {A = A} a f'
+
+-- @generated h₁
+abbrev pub h₁ {𝓤} : {B : 𝔹 → ◌̇ {𝓤}} → (b : B Z) → (f' : (m : 𝔹) → B m → B (L m)) → (g' : (m : 𝔹) → B m → B (R m)) → (m : 𝔹) → B m
+h₁ {B = B} b f' g' Z = b
+h₁ {B = B} b f' g' (L m) = f' m (h₁ {𝓤} {B = B} b f' g' m)
+h₁ {B = B} b f' g' (R m) = g' m (h₁ {𝓤} {B = B} b f' g' m)
+
+-- @generated 𝔹-induction
+abbrev pub 𝔹-induction {𝓤} : {B : 𝔹 → ◌̇ {𝓤}} → (x : B Z) → (x' : (m : 𝔹) → B m → B (L m)) → (x'' : (m : 𝔹) → B m → B (R m)) → (m : 𝔹) → B m
+𝔹-induction {B = B} b f' g' = h₁ {𝓤} {B = B} b f' g'
+
+-- @generated examples-example-pair
+abbrev pub examples-example-pair : ◌＝◌ {0} {X = ℕ} (pair record { pr₁ = succ zero ; pr₂ = succ (succ (succ (succ zero))) }) (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))))
+examples-example-pair = refl {x = pair record { pr₁ = succ zero ; pr₂ = succ (succ (succ (succ zero))) }}
+
+-- @generated examples-example-riap
+abbrev pub examples-example-riap : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ x. ℕ)} (riap (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))))) record { pr₁ = succ zero ; pr₂ = succ (succ (succ (succ zero))) }
+examples-example-riap = refl {x = riap (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))))}
 

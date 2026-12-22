@@ -1,2 +1,4 @@
+pub mod Addition
 pub mod Order
+pub mod Properties
 pub mod Type'

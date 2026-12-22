@@ -47,3 +47,16 @@ abbrev pub succ-pred' : (x : ℕ) → (x' : ¬◌ {0} (◌＝◌ {0} {X = ℕ} x
 succ-pred' zero ν = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ (pred zero)) zero} (ν (refl {x = zero}))
 succ-pred' (succ n) x = refl {x = succ (pred (succ n))}
 
+-- @generated pred-succ
+abbrev pub pred-succ : (x : ℕ) → ◌＝◌ {0} {X = ℕ} (pred (succ x)) x
+pred-succ x = refl {x = pred (succ x)}
+
+-- @generated succ-pred
+abbrev pub succ-pred : (x : ℕ) → ◌＝◌ {0} {X = ℕ} (succ (pred (succ x))) (succ x)
+succ-pred x = refl {x = succ (pred (succ x))}
+
+-- @generated ℕ-cases
+abbrev pub ℕ-cases {𝓦} : (P : ℕ → ◌̇ {𝓦}) → (n : ℕ) → (x : ◌＝◌ {0} {X = ℕ} n zero → P n) → (x' : (m : ℕ) → ◌＝◌ {0} {X = ℕ} n (succ m) → P n) → P n
+ℕ-cases P zero c₀ cₛ = c₀ (refl {x = zero})
+ℕ-cases P (succ n) c₀ cₛ = cₛ n (refl {x = succ n})
+

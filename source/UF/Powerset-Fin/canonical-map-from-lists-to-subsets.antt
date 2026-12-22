@@ -42,6 +42,10 @@ abbrev pub κ-of-list-is-Kuratowski-finite-subset {𝓤} : (pt₀ : propositiona
 κ-of-list-is-Kuratowski-finite-subset pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set [] = ∅-is-Kuratowski-finite-subset {𝓤} pt₁ X
 κ-of-list-is-Kuratowski-finite-subset pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set (◌∷◌ x l) = ∪-is-Kuratowski-finite-subset {𝓤} pt₀ pt₁ pt₂ pt₃ X (singleton-subsets.❴◌❵ {𝓤} {X = X} X_is_set x) (κ {𝓤} pt₁ {X = X} X_is_set l) (❴❵-is-Kuratowski-finite-subset {𝓤} pt₁ X X_is_set x) (κ-of-list-is-Kuratowski-finite-subset {𝓤} pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set l)
 
+-- @generated γ-split-reordered
+abbrev pub γ-split-reordered {𝓤} : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {𝓤}) → (pt₂ : propositional-truncations-exist₂ {0, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₁) → {X : ◌̇ {𝓤}} → (X_is_set : is-set {𝓤} X) → (pr₁ : List {𝓤} X) → (A : 𝓟 {𝓤} X) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = X → Ω {𝓤}} (κ {𝓤} pt₁ {X = X} X_is_set pr₁) A) → is-Kuratowski-finite-subset {𝓤} pt₁ X A
+γ-split-reordered pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set l _ refl = κ-of-list-is-Kuratowski-finite-subset {𝓤} pt₀ pt₁ pt₂ pt₃ {X = X} X_is_set l
+
 -- @generated γ
 -- OVERRIDE (hand-written: overrides/UF.Powerset-Fin.canonical-map-from-lists-to-subsets/γ.antt)
 -- OVERRIDE (hand-written). Agda matches (l , refl), which solves the subset A by the list l.

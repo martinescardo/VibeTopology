@@ -2,14 +2,17 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
-from VibeTopology.MLTT.Id use ap, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Pi use ◌∘◌
 from VibeTopology.MLTT.Sigma use ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Naturals.Addition use ◌+◌
+from VibeTopology.Notation.General use Sigma!
 from VibeTopology.UF.Equiv use qinveq, ◌≃◌
 from VibeTopology.UF.FunExt use FunExt, dfunext
+from VibeTopology.UF.Retracts use has-section'
 
 -- @generated head
 abbrev pub head {𝓤} : {X : ℕ → ◌̇ {𝓤}} → (x : (n : ℕ) → X n) → X zero
@@ -79,4 +82,25 @@ head-tail-eta fe {X = X} {α = α} = dfunext {0, 𝓤} fe ℕ X (◌∶∶◌ {�
 -- @generated head-tail-≃
 abbrev pub head-tail-≃ {𝓤} : (fe : FunExt {0, 𝓤}) → (X : ℕ → ◌̇ {𝓤}) → ◌≃◌ {𝓤, 𝓤} ((n : ℕ) → X n) (◌×'◌ {𝓤, 𝓤} (X zero) ((n : ℕ) → X (succ n)))
 head-tail-≃ fe X = qinveq {𝓤, 𝓤} {X = (n : ℕ) → X n} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X zero} (λ v. (n : ℕ) → X (succ n))} (λ α. record { pr₁ = α zero ; pr₂ = λ n. α (succ n) }) record { pr₁ = cons {𝓤} X ; pr₂ = record { pr₁ = λ α. head-tail-eta {𝓤} fe {X = X} {α = α} ; pr₂ = λ x. refl {x = record { pr₁ = cons {𝓤} X x zero ; pr₂ = λ n. cons {𝓤} X x (succ n) }} } }
+
+-- @generated cons-has-section'
+abbrev pub cons-has-section' {𝓤} : (fe : FunExt {0, 𝓤}) → (X : ℕ → ◌̇ {𝓤}) → has-section' {𝓤, 𝓤} {X = ◌×'◌ {𝓤, 𝓤} (X zero) ((n : ℕ) → X (succ n))} {Y = (n : ℕ) → X n} (cons {𝓤} X)
+cons-has-section' fe X α = record { pr₁ = record { pr₁ = α zero ; pr₂ = λ n. α (succ n) } ; pr₂ = head-tail-eta {𝓤} fe {X = X} {α = α} }
+
+-- @generated itail
+abbrev pub itail {𝓤} : {X : ℕ → ◌̇ {𝓤}} → (n : ℕ) → (x : (i : ℕ) → X i) → (i : ℕ) → X (◌+◌ i n)
+itail {X = X} n α i = α (◌+◌ i n)
+
+-- @generated r₁
+abbrev pub r₁ {𝓤 𝓥} : {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓥}} → (h' : X → A) → (t : X → X) → (f' : X → ℕ → A) → (f'' : X → ℕ → A) → (a : ◌∼◌ {𝓥, 𝓤} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ v. A} (head {𝓤} {X = λ x. A}) f') h') → (b : ◌∼◌ {𝓥, 𝓤} X (λ x. ℕ → A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x. ℕ → A} (tail {𝓤} {X = λ x. A}) f') (◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x. ℕ → A} f' t)) → (c' : ◌∼◌ {𝓥, 𝓤} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ v. A} (head {𝓤} {X = λ x. A}) f'') h') → (d : ◌∼◌ {𝓥, 𝓤} X (λ x. ℕ → A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x. ℕ → A} (tail {𝓤} {X = λ x. A}) f'') (◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x. ℕ → A} f'' t)) → (x : X) → (n : ℕ) → ◌＝◌ {𝓤} {X = A} (f' x n) (f'' x n)
+r₁ {A = A} {X = X} h' t f' f'' a b c' d x zero = ◌∙◌ {𝓤} {X = A} {x = f' x zero} {y = h' x} {z = f'' x zero} (a x) (◌⁻¹ {𝓤} {X = A} {x = f'' x zero} {y = h' x} (c' x))
+r₁ {A = A} {X = X} h' t f' f'' a b c' d x (succ n) = let r' = ◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x'. ℕ → A} (tail {𝓤} {X = λ x'. A}) f'' x n in ◌＝⟨◌⟩◌ {𝓤} {X = A} (f' x (succ n)) {y = ◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x'. ℕ → A} f' t x n} {z = f'' x (succ n)} (ap {𝓤, 𝓤} {X = ℕ → A} {Y = A} (λ -'. -' n) {x = ◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x'. ℕ → A} (tail {𝓤} {X = λ x'. A}) f' x} {x' = ◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x'. ℕ → A} f' t x} (b x)) (◌＝⟨◌⟩◌ {𝓤} {X = A} (f' (t x) n) {y = f'' (t x) n} {z = f'' x (succ n)} (r₁ {𝓤, 𝓥} {A = A} {X = X} h' t f' f'' a b c' d (t x) n) (◌＝⟨◌⟩◌ {𝓤} {X = A} (f'' (t x) n) {y = r'} {z = f'' x (succ n)} (◌⁻¹ {𝓤} {X = A} {x = r'} {y = f'' (t x) n} (ap {𝓤, 𝓤} {X = ℕ → A} {Y = A} (λ -'. -' n) {x = ◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x'. ℕ → A} (tail {𝓤} {X = λ x'. A}) f'' x} {x' = ◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x'. ℕ → A} f'' t x} (d x))) (refl {x = f'' x (succ n)})))
+
+-- @generated c
+abbrev pub c {𝓤 𝓥} : (fe₀ : FunExt {0, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓤}) → {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓥}} → (h' : X → A) → (t : X → X) → (f' : X → ℕ → A) → (f'' : X → ℕ → A) → (x : ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌∼◌ {𝓥, 𝓤} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ v. A} (head {𝓤} {X = λ x. A}) f') h') (◌∼◌ {𝓥, 𝓤} X (λ x. ℕ → A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x. ℕ → A} (tail {𝓤} {X = λ x. A}) f') (◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x. ℕ → A} f' t))) → (x' : ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌∼◌ {𝓥, 𝓤} X (λ x'. A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ v. A} (head {𝓤} {X = λ x'. A}) f'') h') (◌∼◌ {𝓥, 𝓤} X (λ x'. ℕ → A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x'. ℕ → A} (tail {𝓤} {X = λ x'. A}) f'') (◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x'. ℕ → A} f'' t))) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = X → ℕ → A} f' f''
+c fe₀ fe₁ {A = A} {X = X} h' t f' f'' r' r'' = dfunext {𝓥, 𝓤} fe₁ X (λ x. ℕ → A) f' f'' (λ x. dfunext {0, 𝓤} fe₀ ℕ (λ x'. A) (f' x) (f'' x) (r₁ {𝓤, 𝓥} {A = A} {X = X} h' t f' f'' (r').pr₁ (r').pr₂ (r'').pr₁ (r'').pr₂ x))
+
+-- @generated seq-final
+abbrev pub seq-final {𝓤 𝓥} : (fe₀ : FunExt {0, 𝓤}) → (fe₁ : FunExt {𝓥, 𝓤}) → {A : ◌̇ {𝓤}} → {X : ◌̇ {𝓥}} → (h' : X → A) → (t : X → X) → Sigma! {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (X → ℕ → A) (λ f'. ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌∼◌ {𝓥, 𝓤} X (λ x. A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ v. A} (head {𝓤} {X = λ x. A}) f') h') (◌∼◌ {𝓥, 𝓤} X (λ x. ℕ → A) (◌∘◌ {𝓥, 𝓤, 𝓤} {X = X} {Y = ℕ → A} {Z = λ x. ℕ → A} (tail {𝓤} {X = λ x. A}) f') (◌∘◌ {𝓥, 𝓥, 𝓤} {X = X} {Y = X} {Z = λ x. ℕ → A} f' t)))
+seq-final fe₀ fe₁ {A = A} {X = X} h' t = record { pr₁ = record { pr₁ = seq-corec {𝓤, 𝓥} {A = A} {X = X} h' t ; pr₂ = record { pr₁ = seq-corec-head {𝓤, 𝓥} {A = A} {X = X} h' t ; pr₂ = seq-corec-tail {𝓤, 𝓥} fe₀ {A = A} {X = X} h' t } } ; pr₂ = c {𝓤, 𝓥} fe₀ fe₁ {A = A} {X = X} h' t }
 

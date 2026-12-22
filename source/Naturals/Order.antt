@@ -4,10 +4,10 @@
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.MLTT.Empty use unique-from-𝟘, 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹
+from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∙◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Negation use ¬◌, ◌≠◌
-from VibeTopology.MLTT.Plus use cases
+from VibeTopology.MLTT.Negation use is-decidable, ¬◌, ◌≠◌
+from VibeTopology.MLTT.Plus use Cases, cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
@@ -18,8 +18,9 @@ from VibeTopology.Naturals.Addition use addition-commutativity
 from VibeTopology.Naturals.Properties use positive-not-zero, succ-lc
 from VibeTopology.Notation.Order use Order, Strict-Order, ◌≥◌₁
 from VibeTopology.NotionsOfDecidability.Complemented use is-complemented
-from VibeTopology.Ordinals.Notions use acc, is-accessible, is-extensional, is-well-order, prev, transfinite-induction, ◌≼◌
-from VibeTopology.UF.Base use transport₂
+from VibeTopology.Ordinals.Notions use acc, cotransitive, is-accessible, is-extensional, is-well-order, prev, transfinite-induction, ◌≼◌
+from VibeTopology.UF.Base use to-Σ-＝, transport₂
+from VibeTopology.UF.DiscreteAndSeparated use ℕ-is-set
 from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-prop, 𝟙-is-prop
 
 -- @generated ◌≤ℕ◌
@@ -135,13 +136,13 @@ abbrev pub zero-least'' : (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ n zero) �
 zero-least'' zero l = refl {x = zero}
 zero-least'' (succ n) l = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ n) zero} l
 
--- @generated γ
-abbrev pub γ : (m : ℕ) → (n : ℕ) → (l : ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n m) → (u : (Strict-Order-ℕ-ℕ).◌<◌ n m) → (Order-ℕ-ℕ).◌≤◌ (succ n) n
-γ m n l u = ≤-trans (succ n) m n u l
+-- @generated γ₁
+abbrev pub γ₁ : (m : ℕ) → (n : ℕ) → (l : ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n m) → (u : (Strict-Order-ℕ-ℕ).◌<◌ n m) → (Order-ℕ-ℕ).◌≤◌ (succ n) n
+γ₁ m n l u = ≤-trans (succ n) m n u l
 
 -- @generated bigger-or-equal-not-less
 abbrev pub bigger-or-equal-not-less : (m : ℕ) → (n : ℕ) → (x : ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n m) → ¬◌ {0} ((Strict-Order-ℕ-ℕ).◌<◌ n m)
-bigger-or-equal-not-less m n l u = not-less-than-itself n (γ m n l u)
+bigger-or-equal-not-less m n l u = not-less-than-itself n (γ₁ m n l u)
 
 -- @generated less-not-bigger-or-equal
 abbrev pub less-not-bigger-or-equal : (m : ℕ) → (n : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ m n) → ¬◌ {0} ((Order-ℕ-ℕ).◌≤◌ n m)
@@ -149,8 +150,8 @@ less-not-bigger-or-equal m n l u = bigger-or-equal-not-less n m u l
 
 -- @generated regress
 abbrev pub regress {𝓤} : (P : ℕ → ◌̇ {𝓤}) → (x : (n : ℕ) → P (succ n) → P n) → (n : ℕ) → (m : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ m n) → (x'' : P n) → P m
-regress P ρ zero m l p = transport⁻¹ {0, 𝓤} {X = ℕ} P {x = m} {y = zero} (unique-least m l) p
-regress P ρ (succ n) m l p = cases {0, 0, 𝓤} {X = (Order-ℕ-ℕ).◌≤◌ m n} {Y = ◌＝◌ {0} {X = ℕ} m (succ n)} {A = P m} (λ l'. regress {𝓤} P ρ n m l' (ρ n p)) (λ r. transport⁻¹ {0, 𝓤} {X = ℕ} P {x = m} {y = succ n} r p) (≤-split m n l)
+regress P ρ' zero m l p = transport⁻¹ {0, 𝓤} {X = ℕ} P {x = m} {y = zero} (unique-least m l) p
+regress P ρ' (succ n) m l p = cases {0, 0, 𝓤} {X = (Order-ℕ-ℕ).◌≤◌ m n} {Y = ◌＝◌ {0} {X = ℕ} m (succ n)} {A = P m} (λ l''. regress {𝓤} P ρ' n m l'' (ρ' n p)) (λ r. transport⁻¹ {0, 𝓤} {X = ℕ} P {x = m} {y = succ n} r p) (≤-split m n l)
 
 -- @generated <-coarser-than-≤
 abbrev pub <-coarser-than-≤ : (m : ℕ) → (n : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ m n) → (Order-ℕ-ℕ).◌≤◌ m n
@@ -164,16 +165,16 @@ abbrev pub <-trans : (l : ℕ) → (m : ℕ) → (n : ℕ) → (x : (Strict-Orde
 abbrev pub γ₂ : (m : ℕ) → (n : ℕ) → (f' : ◌≼◌ {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (succ m) (succ n)) → (g' : ◌≼◌ {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (succ n) (succ m)) → (Order-ℕ-ℕ).◌≤◌ n m
 γ₂ m n f' g' = g' n (≤-refl n)
 
--- @generated γ₁
-abbrev pub γ₁ : (m : ℕ) → (n : ℕ) → (f' : ◌≼◌ {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (succ m) (succ n)) → (g' : ◌≼◌ {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (succ n) (succ m)) → (Order-ℕ-ℕ).◌≤◌ m n
-γ₁ m n f' g' = f' m (≤-refl m)
+-- @generated γ₁₁
+abbrev pub γ₁₁ : (m : ℕ) → (n : ℕ) → (f' : ◌≼◌ {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (succ m) (succ n)) → (g' : ◌≼◌ {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (succ n) (succ m)) → (Order-ℕ-ℕ).◌≤◌ m n
+γ₁₁ m n f' g' = f' m (≤-refl m)
 
 -- @generated <-is-extensional
 abbrev pub <-is-extensional : is-extensional {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌
 <-is-extensional zero zero = λ f' g'. refl {x = zero}
 <-is-extensional zero (succ n) = λ f' g'. unique-from-𝟘 {0, 0} {A = ◌＝◌ {0} {X = ℕ} zero (succ n)} (g' zero record {  })
 <-is-extensional (succ m) zero = λ f' g'. unique-from-𝟘 {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ m) zero} (f' zero record {  })
-<-is-extensional (succ m) (succ n) = λ f' g'. ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = m} {x' = n} (≤-anti m n (γ₁ m n f' g') (γ₂ m n f' g'))
+<-is-extensional (succ m) (succ n) = λ f' g'. ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = m} {x' = n} (≤-anti m n (γ₁₁ m n f' g') (γ₂ m n f' g'))
 
 -- @generated <-is-prop-valued
 abbrev pub <-is-prop-valued : (m : ℕ) → (n : ℕ) → is-prop {0} ((Strict-Order-ℕ-ℕ).◌<◌ m n)
@@ -183,18 +184,18 @@ abbrev pub <-is-prop-valued : (m : ℕ) → (n : ℕ) → is-prop {0} ((Strict-O
 abbrev pub ℕ-ordinal : is-well-order {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌
 ℕ-ordinal = record { pr₁ = <-is-prop-valued ; pr₂ = record { pr₁ = <-is-well-founded ; pr₂ = record { pr₁ = <-is-extensional ; pr₂ = <-trans } } }
 
--- @generated γ₅
-abbrev pub γ₅ : (n : ℕ) → (m : ℕ) → (x : ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ n m) (◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ} n m) ((Strict-Order-ℕ-ℕ).◌<◌ m n))) → ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ (succ n) (succ m)) (◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ} (succ n) (succ m)) ((Strict-Order-ℕ-ℕ).◌<◌ (succ m) (succ n)))
-γ₅ n m (inl k) = inl k
-γ₅ n m (inr (inl e)) = inr (inl (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = n} {x' = m} e))
-γ₅ n m (inr (inr l)) = inr (inr l)
+-- @generated γ₆
+abbrev pub γ₆ : (n : ℕ) → (m : ℕ) → (x : ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ n m) (◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ} n m) ((Strict-Order-ℕ-ℕ).◌<◌ m n))) → ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ (succ n) (succ m)) (◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ} (succ n) (succ m)) ((Strict-Order-ℕ-ℕ).◌<◌ (succ m) (succ n)))
+γ₆ n m (inl k) = inl k
+γ₆ n m (inr (inl e)) = inr (inl (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = n} {x' = m} e))
+γ₆ n m (inr (inr l)) = inr (inr l)
 
 -- @generated <-trichotomous
 abbrev pub <-trichotomous : (n : ℕ) → (m : ℕ) → ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ n m) (◌+◌ {0, 0} (◌＝◌ {0} {X = ℕ} n m) ((Strict-Order-ℕ-ℕ).◌<◌ m n))
 <-trichotomous zero zero = inr (inl (refl {x = zero}))
 <-trichotomous zero (succ m) = inl record {  }
 <-trichotomous (succ n) zero = inr (inr record {  })
-<-trichotomous (succ n) (succ m) = γ₅ n m (<-trichotomous n m)
+<-trichotomous (succ n) (succ m) = γ₆ n m (<-trichotomous n m)
 
 -- @generated <-succ
 abbrev pub <-succ : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n (succ n)
@@ -228,13 +229,13 @@ abbrev pub <-+ : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Strict-Order-�
 abbrev pub equal-gives-less-than-or-equal : (x : ℕ) → (y : ℕ) → (x' : ◌＝◌ {0} {X = ℕ} x y) → (Order-ℕ-ℕ).◌≤◌ x y
 equal-gives-less-than-or-equal x y p = transport {0, 0} {X = ℕ} (λ section. (Order-ℕ-ℕ).◌≤◌ section y) {x = y} {y = x} (◌⁻¹ {0} {X = ℕ} {x = x} {y = y} p) (≤-refl y)
 
--- @generated γ₆
-abbrev pub γ₆ : (x : ℕ) → (y : ℕ) → (r : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (p : ◌＝◌ {0} {X = ℕ} x y) → (Order-ℕ-ℕ).◌≤◌ y x
-γ₆ x y r p = equal-gives-less-than-or-equal y x (◌⁻¹ {0} {X = ℕ} {x = x} {y = y} p)
+-- @generated γ₇
+abbrev pub γ₇ : (x : ℕ) → (y : ℕ) → (r : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (p : ◌＝◌ {0} {X = ℕ} x y) → (Order-ℕ-ℕ).◌≤◌ y x
+γ₇ x y r p = equal-gives-less-than-or-equal y x (◌⁻¹ {0} {X = ℕ} {x = x} {y = y} p)
 
 -- @generated less-than-not-equal
 abbrev pub less-than-not-equal : (x : ℕ) → (y : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → ¬◌ {0} (◌＝◌ {0} {X = ℕ} x y)
-less-than-not-equal x y r p = less-not-bigger-or-equal x y r (γ₆ x y r p)
+less-than-not-equal x y r p = less-not-bigger-or-equal x y r (γ₇ x y r p)
 
 -- @generated max
 abbrev pub max : (x : ℕ) → (x' : ℕ) → ℕ
@@ -297,13 +298,13 @@ abbrev pub <-n-monotone-left : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (
 abbrev pub γ₂₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (l₂' : (Strict-Order-ℕ-ℕ).◌<◌ u v') → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v')
 γ₂₂ x y u v' l₁ l₂' = <-n-monotone-left u v' y l₂'
 
--- @generated γ₁₂
-abbrev pub γ₁₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (l₂' : (Strict-Order-ℕ-ℕ).◌<◌ u v') → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u)
-γ₁₂ x y u v' l₁ l₂' = <-n-monotone-right x y u l₁
+-- @generated γ₁₃
+abbrev pub γ₁₃ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (l₂' : (Strict-Order-ℕ-ℕ).◌<◌ u v') → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u)
+γ₁₃ x y u v' l₁ l₂' = <-n-monotone-right x y u l₁
 
 -- @generated <-adding
 abbrev pub <-adding : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (x'' : (Strict-Order-ℕ-ℕ).◌<◌ u v') → (Strict-Order-ℕ-ℕ).◌<◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y v')
-<-adding x y u v' l₁ l₂' = <-trans (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v') (γ₁₂ x y u v' l₁ l₂') (γ₂₂ x y u v' l₁ l₂')
+<-adding x y u v' l₁ l₂' = <-trans (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v') (γ₁₃ x y u v' l₁ l₂') (γ₂₂ x y u v' l₁ l₂')
 
 -- @generated ≤-<-trans
 abbrev pub ≤-<-trans : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (x'' : (Strict-Order-ℕ-ℕ).◌<◌ y z) → (Strict-Order-ℕ-ℕ).◌<◌ x z
@@ -330,13 +331,13 @@ abbrev pub ≤-n-monotone-left : (x : ℕ) → (y : ℕ) → (z : ℕ) → (x' :
 abbrev pub γ₂₁ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ x y) → (l₂' : (Order-ℕ-ℕ).◌≤◌ u v') → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v')
 γ₂₁ x y u v' l₁ l₂' = ≤-n-monotone-left u v' y l₂'
 
--- @generated γ₁₁
-abbrev pub γ₁₁ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ x y) → (l₂' : (Order-ℕ-ℕ).◌≤◌ u v') → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u)
-γ₁₁ x y u v' l₁ l₂' = ≤-n-monotone-right x y u l₁
+-- @generated γ₁₂
+abbrev pub γ₁₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ x y) → (l₂' : (Order-ℕ-ℕ).◌≤◌ u v') → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u)
+γ₁₂ x y u v' l₁ l₂' = ≤-n-monotone-right x y u l₁
 
 -- @generated ≤-adding
 abbrev pub ≤-adding : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (x'' : (Order-ℕ-ℕ).◌≤◌ u v') → (Order-ℕ-ℕ).◌≤◌ (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y v')
-≤-adding x y u v' l₁ l₂' = ≤-trans (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v') (γ₁₁ x y u v' l₁ l₂') (γ₂₁ x y u v' l₁ l₂')
+≤-adding x y u v' l₁ l₂' = ≤-trans (Naturals⋅Addition.◌+◌ x u) (Naturals⋅Addition.◌+◌ y u) (Naturals⋅Addition.◌+◌ y v') (γ₁₂ x y u v' l₁ l₂') (γ₂₁ x y u v' l₁ l₂')
 
 -- @generated not-less-bigger-or-equal
 abbrev pub not-less-bigger-or-equal : (m : ℕ) → (n : ℕ) → (x : ¬◌ {0} ((Strict-Order-ℕ-ℕ).◌<◌ n m)) → ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n m
@@ -369,30 +370,30 @@ abbrev pub ψ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0,
 abbrev pub conclusion {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → Type (𝓤 ⊔ 𝓤)
 conclusion A' δ k = ◌+◌ {𝓤, 𝓤} (Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m (succ k)) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ (succ k) n)
 
--- @generated g₁
-abbrev pub g₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (φ : (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n) → (x : ¬◌ {𝓤} (A' k)) → conclusion {𝓤} A' δ k
-g₁ A' δ k φ u = inr (ψ {𝓤} A' δ k φ u)
+-- @generated g₁₁
+abbrev pub g₁₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (φ : (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n) → (x : ¬◌ {𝓤} (A' k)) → conclusion {𝓤} A' δ k
+g₁₁ A' δ k φ u = inr (ψ {𝓤} A' δ k φ u)
 
 -- @generated g₀
 abbrev pub g₀ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (φ : (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n) → (x : A' k) → conclusion {𝓤} A' δ k
 g₀ A' δ k φ a = inl record { pr₁ = k ; pr₂ = record { pr₁ = ≤-refl k ; pr₂ = record { pr₁ = a ; pr₂ = φ } } }
 
--- @generated g
-abbrev pub g {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (x : (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n) → conclusion {𝓤} A' δ k
-g A' δ k φ = cases {𝓤, 𝓤, 𝓤} {X = A' k} {Y = ¬◌ {𝓤} (A' k)} {A = conclusion {𝓤} A' δ k} (g₀ {𝓤} A' δ k φ) (g₁ {𝓤} A' δ k φ) (δ k)
+-- @generated g₁
+abbrev pub g₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (x : (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n) → conclusion {𝓤} A' δ k
+g₁ A' δ k φ = cases {𝓤, 𝓤, 𝓤} {X = A' k} {Y = ¬◌ {𝓤} (A' k)} {A = conclusion {𝓤} A' δ k} (g₀ {𝓤} A' δ k φ) (g₁₁ {𝓤} A' δ k φ) (δ k)
 
 -- @generated f
 abbrev pub f {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (x : Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))) → conclusion {𝓤} A' δ k
 f A' δ k r = inl record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = <-trans (r).pr₁ k (succ k) (r).pr₂.pr₁ (<-succ k) ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } } }
 
--- @generated γ₃
-abbrev pub γ₃ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (rec : ◌+◌ {𝓤, 𝓤} (Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))) ((n : ℕ) → A' n → ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n k)) → conclusion {𝓤} A' δ k
-γ₃ A' δ k rec = cases {𝓤, 𝓤, 𝓤} {X = Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))} {Y = (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n} {A = conclusion {𝓤} A' δ k} (f {𝓤} A' δ k) (g {𝓤} A' δ k) rec
+-- @generated γ₄
+abbrev pub γ₄ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (rec : ◌+◌ {𝓤, 𝓤} (Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))) ((n : ℕ) → A' n → ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n k)) → conclusion {𝓤} A' δ k
+γ₄ A' δ k rec = cases {𝓤, 𝓤, 𝓤} {X = Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))} {Y = (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n} {A = conclusion {𝓤} A' δ k} (f {𝓤} A' δ k) (g₁ {𝓤} A' δ k) rec
 
 -- @generated βμ
 abbrev pub βμ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (x : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → ◌+◌ {𝓤, 𝓤} (Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))) ((n : ℕ) → A' n → ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n k)
 βμ A' δ zero = inr (λ n a. record {  })
-βμ A' δ (succ k) = γ₃ {𝓤} A' δ k (βμ {𝓤} A' δ k)
+βμ A' δ (succ k) = γ₄ {𝓤} A' δ k (βμ {𝓤} A' δ k)
 
 -- @generated Σμ
 abbrev pub Σμ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
@@ -402,11 +403,255 @@ abbrev pub Σμ {𝓤} : (x : ℕ → ◌̇ {𝓤}) → ◌̇ {𝓤}
 abbrev pub f₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (a : A' k) → (x : Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))) → Σμ {𝓤} A'
 f₁ A' δ k a r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } }
 
--- @generated γ₄
-abbrev pub γ₄ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (a : A' k) → Σμ {𝓤} A'
-γ₄ A' δ k a = cases {𝓤, 𝓤, 𝓤} {X = Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))} {Y = (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n} {A = Σμ {𝓤} A'} (f₁ {𝓤} A' δ k a) (λ φ. record { pr₁ = k ; pr₂ = record { pr₁ = a ; pr₂ = φ } }) (βμ {𝓤} A' δ k)
+-- @generated γ₅
+abbrev pub γ₅ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (a : A' k) → Σμ {𝓤} A'
+γ₅ A' δ k a = cases {𝓤, 𝓤, 𝓤} {X = Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ m n)))} {Y = (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n} {A = Σμ {𝓤} A'} (f₁ {𝓤} A' δ k a) (λ φ. record { pr₁ = k ; pr₂ = record { pr₁ = a ; pr₂ = φ } }) (βμ {𝓤} A' δ k)
 
 -- @generated least-from-given
 abbrev pub least-from-given {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (x : is-complemented {0, 𝓤} {X = ℕ} A') → (x' : MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} A') → Σμ {𝓤} A'
-least-from-given A' δ r = γ₄ {𝓤} A' δ (r).pr₁ (r).pr₂
+least-from-given A' δ r = γ₅ {𝓤} A' δ (r).pr₁ (r).pr₂
+
+-- @generated max-≤-upper-bound
+abbrev pub max-≤-upper-bound : (m : ℕ) → (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ m (max m n)
+max-≤-upper-bound zero n = record {  }
+max-≤-upper-bound (succ m) zero = ≤-refl m
+max-≤-upper-bound (succ m) (succ n) = max-≤-upper-bound m n
+
+-- @generated max-≤-upper-bound'
+abbrev pub max-≤-upper-bound' : (m : ℕ) → (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ m (max n m)
+max-≤-upper-bound' zero n = record {  }
+max-≤-upper-bound' (succ m) zero = ≤-refl m
+max-≤-upper-bound' (succ m) (succ n) = max-≤-upper-bound' m n
+
+-- @generated I₂
+abbrev pub I₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Order-ℕ-ℕ).◌≤◌ x y) → (l₂' : (Order-ℕ-ℕ).◌≤◌ y u) → (Order-ℕ-ℕ).◌≤◌ x u
+I₂ x y u v' l₁ l₂' = ≤-trans x y u l₁ l₂'
+
+-- @generated ≤-trans₂
+abbrev pub ≤-trans₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (x' : (Order-ℕ-ℕ).◌≤◌ x y) → (x'' : (Order-ℕ-ℕ).◌≤◌ y u) → (x''' : (Order-ℕ-ℕ).◌≤◌ u v') → (Order-ℕ-ℕ).◌≤◌ x v'
+≤-trans₂ x y u v' l₁ l₂' = ≤-trans x u v' (I₂ x y u v' l₁ l₂')
+
+-- @generated γ
+abbrev pub γ : (m : ℕ) → (n : ℕ) → ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ n m) (Naturals⋅Addition.◌+◌ m n)
+γ m n = addition-commutativity n m
+
+-- @generated ≤-+'
+abbrev pub ≤-+' : (m : ℕ) → (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ n (Naturals⋅Addition.◌+◌ m n)
+≤-+' m n = transport {0, 0} {X = ℕ} ((Order-ℕ-ℕ).◌≤◌ n) {x = Naturals⋅Addition.◌+◌ n m} {y = Naturals⋅Addition.◌+◌ m n} (γ m n) (≤-+ n m)
+
+-- @generated ≤-decidable
+abbrev pub ≤-decidable : (m : ℕ) → (n : ℕ) → is-decidable {0} ((Order-ℕ-ℕ).◌≤◌ m n)
+≤-decidable zero n = inl record {  }
+≤-decidable (succ m) zero = inr (λ l. l)
+≤-decidable (succ m) (succ n) = ≤-decidable m n
+
+-- @generated <-decidable
+abbrev pub <-decidable : (m : ℕ) → (n : ℕ) → is-decidable {0} ((Strict-Order-ℕ-ℕ).◌<◌ m n)
+<-decidable m n = ≤-decidable (succ m) n
+
+-- @generated <-succ-monotone
+abbrev pub <-succ-monotone : (x : ℕ) → (y : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (Strict-Order-ℕ-ℕ).◌<◌ (succ x) (succ y)
+<-succ-monotone x y = λ x'. x'
+
+-- @generated I₃
+abbrev pub I₃ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (l₂' : (Strict-Order-ℕ-ℕ).◌<◌ y u) → (Strict-Order-ℕ-ℕ).◌<◌ x u
+I₃ x y u v' l₁ l₂' = <-trans x y u l₁ l₂'
+
+-- @generated <-trans₂
+abbrev pub <-trans₂ : (x : ℕ) → (y : ℕ) → (u : ℕ) → (v' : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x y) → (x'' : (Strict-Order-ℕ-ℕ).◌<◌ y u) → (x''' : (Strict-Order-ℕ-ℕ).◌<◌ u v') → (Strict-Order-ℕ-ℕ).◌<◌ x v'
+<-trans₂ x y u v' l₁ l₂' = <-trans x u v' (I₃ x y u v' l₁ l₂')
+
+-- @generated no-maximal-element
+abbrev pub no-maximal-element {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → ◌̇ {𝓤}
+no-maximal-element A' k = (n : ℕ) → A' n → (Order-ℕ-ℕ).◌≤◌ k n
+
+-- @generated ρ₁
+abbrev pub ρ₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (¬Ak : ¬◌ {𝓤} (A' k)) → (ψ'' : no-maximal-element {𝓤} A' k) → (n : ℕ) → (An : A' n) → (x : ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ k n) (◌＝◌ {0} {X = ℕ} k n)) → ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n (succ k)
+ρ₁ A' δ k ¬Ak ψ'' n An (inl l'') = l''
+ρ₁ A' δ k ¬Ak ψ'' n An (inr e) = 𝟘-elim {0, 0} {A = ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n (succ k)} (¬Ak (transport {0, 𝓤} {X = ℕ} A' {x = n} {y = k} (◌⁻¹ {0} {X = ℕ} {x = k} {y = n} e) An))
+
+-- @generated ψ'₁
+abbrev pub ψ'₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (¬Ak : ¬◌ {𝓤} (A' k)) → (ψ'' : no-maximal-element {𝓤} A' k) → (n : ℕ) → (x : A' n) → ◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ n (succ k)
+ψ'₁ A' δ k ¬Ak ψ'' n An = ρ₁ {𝓤} A' δ k ¬Ak ψ'' n An (<-split k n (ψ'' n An))
+
+-- @generated ρ
+abbrev pub ρ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (¬Ak : ¬◌ {𝓤} (A' k)) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m k) → (Am : A' m) → (ψ'' : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n → (Order-ℕ-ℕ).◌≤◌ n m) → (n : ℕ) → (l'' : (Strict-Order-ℕ-ℕ).◌<◌ n (succ k)) → (An : A' n) → (x : ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ n k) (◌＝◌ {0} {X = ℕ} n k)) → (Strict-Order-ℕ-ℕ).◌<◌ n (succ m)
+ρ A' δ k ¬Ak m l Am ψ'' n l'' An (inl l''') = ψ'' n l''' An
+ρ A' δ k ¬Ak m l Am ψ'' n l'' An (inr e) = 𝟘-elim {0, 0} {A = (Strict-Order-ℕ-ℕ).◌<◌ n (succ m)} (¬Ak (transport {0, 𝓤} {X = ℕ} A' {x = n} {y = k} e An))
+
+-- @generated ψ'
+abbrev pub ψ' {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (¬Ak : ¬◌ {𝓤} (A' k)) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m k) → (Am : A' m) → (ψ'' : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n → (Order-ℕ-ℕ).◌≤◌ n m) → (n : ℕ) → (x : (Strict-Order-ℕ-ℕ).◌<◌ n (succ k)) → (x' : A' n) → (Strict-Order-ℕ-ℕ).◌<◌ n (succ m)
+ψ' A' δ k ¬Ak m l Am ψ'' n l'' An = ρ {𝓤} A' δ k ¬Ak m l Am ψ'' n l'' An (<-split n k l'')
+
+-- @generated l'
+abbrev pub l' {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (¬Ak : ¬◌ {𝓤} (A' k)) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m k) → (Am : A' m) → (ψ'' : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n → (Order-ℕ-ℕ).◌≤◌ n m) → (Strict-Order-ℕ-ℕ).◌<◌ m (succ k)
+l' A' δ k ¬Ak m l Am ψ'' = <-trans m k (succ k) l (<-succ k)
+
+-- @generated maximal-element
+abbrev pub maximal-element {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → ◌̇ {𝓤}
+maximal-element A' k = Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Strict-Order-ℕ-ℕ).◌<◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n → (Order-ℕ-ℕ).◌≤◌ n m)))
+
+-- @generated γ₈
+abbrev pub γ₈ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (x : ◌+◌ {𝓤, 𝓤} (A' k) (¬◌ {𝓤} (A' k))) → (x' : ◌+◌ {𝓤, 𝓤} (maximal-element {𝓤} A' k) (no-maximal-element {𝓤} A' k)) → ◌+◌ {𝓤, 𝓤} (maximal-element {𝓤} A' (succ k)) (no-maximal-element {𝓤} A' (succ k))
+γ₈ A' δ k (inl Ak) (inl r) = inl record { pr₁ = k ; pr₂ = record { pr₁ = <-succ k ; pr₂ = record { pr₁ = Ak ; pr₂ = λ n l'' An. l'' } } }
+γ₈ A' δ k (inr ¬Ak) (inl r) = inl record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = l' {𝓤} A' δ k ¬Ak (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = ψ' {𝓤} A' δ k ¬Ak (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ } } }
+γ₈ A' δ k (inl Ak) (inr ω) = inl record { pr₁ = k ; pr₂ = record { pr₁ = <-succ k ; pr₂ = record { pr₁ = Ak ; pr₂ = λ n l An. l } } }
+γ₈ A' δ k (inr ¬Ak) (inr ψ'') = inr (ψ'₁ {𝓤} A' δ k ¬Ak ψ'')
+
+-- @generated bounded-maximisation
+abbrev pub bounded-maximisation {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (x : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → ◌+◌ {𝓤, 𝓤} (maximal-element {𝓤} A' k) (no-maximal-element {𝓤} A' k)
+bounded-maximisation A' δ zero = inr (λ n x. record {  })
+bounded-maximisation A' δ (succ k) = γ₈ {𝓤} A' δ k (δ k) (bounded-maximisation {𝓤} A' δ k)
+
+-- @generated no-maximal-element'
+abbrev pub no-maximal-element' {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → ◌̇ {𝓤}
+no-maximal-element' A' k = (n : ℕ) → A' n → (Strict-Order-ℕ-ℕ).◌<◌ k n
+
+-- @generated maximal-element'
+abbrev pub maximal-element' {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → ◌̇ {𝓤}
+maximal-element' A' k = Sigma {0, 𝓤} ℕ (λ m. ◌×'◌ {0, 𝓤} ((Order-ℕ-ℕ).◌≤◌ m k) (◌×'◌ {𝓤, 𝓤} (A' m) ((n : ℕ) → (Order-ℕ-ℕ).◌≤◌ n k → A' n → (Order-ℕ-ℕ).◌≤◌ n m)))
+
+-- @generated bounded-maximisation'
+abbrev pub bounded-maximisation' {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (x : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → ◌+◌ {𝓤, 𝓤} (maximal-element' {𝓤} A' k) (no-maximal-element' {𝓤} A' k)
+bounded-maximisation' A' δ k = bounded-maximisation {𝓤} A' δ (succ k)
+
+-- @generated g
+abbrev pub g {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → (a : A' k) → (φ : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n) → (n : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ n (succ k)) → (x : ◌＝◌ {0} {X = ℕ} (succ n) (succ k)) → A' n
+g A' k a φ n l p = transport⁻¹ {0, 𝓤} {X = ℕ} A' {x = n} {y = k} (succ-lc {i = n} {j = k} p) a
+
+-- @generated bounded-∀-next
+abbrev pub bounded-∀-next {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → (x : A' k) → (x' : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n) → (n : ℕ) → (x'' : (Strict-Order-ℕ-ℕ).◌<◌ n (succ k)) → A' n
+bounded-∀-next A' k a φ n l = cases {0, 0, 𝓤} {X = (Strict-Order-ℕ-ℕ).◌<◌ n k} {Y = ◌＝◌ {0} {X = ℕ} (succ n) (succ k)} {A = A' n} (φ n) (g {𝓤} A' k a φ n l) (≤-split (succ n) k l)
+
+-- @generated II₂
+abbrev pub II₂ {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (σ : is-complemented {0, 𝓤} {X = ℕ} A) → (α' : ℕ) → (α₀ : A α') → (α₁' : (z : ℕ) → A z → (Order-ℕ-ℕ).◌≤◌ α' z) → (β' : ℕ) → (β₀ : A β') → (β₁' : (z : ℕ) → A z → (Order-ℕ-ℕ).◌≤◌ β' z) → (Order-ℕ-ℕ).◌≤◌ β' α'
+II₂ {A = A'} σ α' α₀ α₁' β' β₀ β₁' = β₁' α' α₀
+
+-- @generated I₄
+abbrev pub I₄ {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (σ : is-complemented {0, 𝓤} {X = ℕ} A) → (α' : ℕ) → (α₀ : A α') → (α₁' : (z : ℕ) → A z → (Order-ℕ-ℕ).◌≤◌ α' z) → (β' : ℕ) → (β₀ : A β') → (β₁' : (z : ℕ) → A z → (Order-ℕ-ℕ).◌≤◌ β' z) → (Order-ℕ-ℕ).◌≤◌ α' β'
+I₄ {A = A'} σ α' α₀ α₁' β' β₀ β₁' = α₁' β' β₀
+
+-- @generated least-element-unique
+abbrev pub least-element-unique {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (σ : is-complemented {0, 𝓤} {X = ℕ} A') → (patternInTele0 : Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' k) ((z : ℕ) → A' z → (Order-ℕ-ℕ).◌≤◌ k z))) → (patternInTele1 : Sigma {0, 𝓤} ℕ (λ n. ◌×'◌ {𝓤, 𝓤} (A' n) ((z : ℕ) → A' z → (Order-ℕ-ℕ).◌≤◌ n z))) → ◌＝◌ {0} {X = ℕ} (patternInTele0).pr₁ (patternInTele1).pr₁
+least-element-unique A' σ r r' = ≤-anti (r).pr₁ (r').pr₁ (I₄ {𝓤} {A = A'} σ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂) (II₂ {𝓤} {A = A'} σ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂)
+
+-- @generated least-element-unique'
+abbrev pub least-element-unique' {𝓤} : {A : ℕ → ◌̇ {𝓤}} → (σ : is-complemented {0, 𝓤} {X = ℕ} A) → (x : ℕ) → (y : ℕ) → (δ : MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} A) → (x' : ◌＝◌ {0} {X = ℕ} x (least-from-given {𝓤} A σ δ).pr₁) → (x'' : ◌＝◌ {0} {X = ℕ} y (least-from-given {𝓤} A σ δ).pr₁) → ◌＝◌ {0} {X = ℕ} x y
+least-element-unique' {A = A'} σ x y δ e₁ e₂ = ◌∙◌ {0} {X = ℕ} {x = x} {y = (least-from-given {𝓤} A' σ δ).pr₁} {z = y} e₁ (◌⁻¹ {0} {X = ℕ} {x = y} {y = (least-from-given {𝓤} A' σ δ).pr₁} e₂)
+
+-- @generated less-than-one-is-0
+abbrev pub less-than-one-is-0 : (x : ℕ) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ x (succ zero)) → ◌＝◌ {0} {X = ℕ} x zero
+less-than-one-is-0 zero l = refl {x = zero}
+less-than-one-is-0 (succ x) l = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (succ x) zero} l
+
+-- @generated minus
+abbrev pub minus : (m : ℕ) → (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ n m) → ℕ
+minus zero n le = zero
+minus (succ m) zero _ = succ m
+minus (succ m) (succ n) le = minus m n le
+
+-- @generated minus-property
+abbrev pub minus-property : (m : ℕ) → (n : ℕ) → (le : (Order-ℕ-ℕ).◌≤◌ n m) → ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ (minus m n le) n) m
+minus-property zero zero _ = refl {x = Naturals⋅Addition.◌+◌ (minus zero zero record {  }) zero}
+minus-property zero (succ n) le = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ (minus zero (succ n) le) (succ n)) zero} le
+minus-property (succ m) zero _ = refl {x = Naturals⋅Addition.◌+◌ (minus (succ m) zero record {  }) zero}
+minus-property (succ m) (succ n) le = ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = Naturals⋅Addition.◌+◌ (minus (succ m) (succ n) le) n} {x' = m} (minus-property m n le)
+
+-- @generated max-minus-property
+abbrev pub max-minus-property : (m : ℕ) → (n : ℕ) → ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ (minus (max m n) m (max-≤-upper-bound m n)) m) (max m n)
+max-minus-property m n = minus-property (max m n) m (max-≤-upper-bound m n)
+
+-- @generated α₁
+abbrev pub α₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (b : ℕ) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (Ak : A' k) → (l : (Strict-Order-ℕ-ℕ).◌<◌ k b) → (ω : no-maximal-element {𝓤} A' b) → (Order-ℕ-ℕ).◌≤◌ b k
+α₁ A' b δ k Ak l ω = ω k Ak
+
+-- @generated β₁
+abbrev pub β₁ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (b : ℕ) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (Ak : A' k) → (l : (Strict-Order-ℕ-ℕ).◌<◌ k b) → (ω : no-maximal-element {𝓤} A' b) → (Strict-Order-ℕ-ℕ).◌<◌ b b
+β₁ A' b δ k Ak l ω = ≤-<-trans b k b (α₁ {𝓤} A' b δ k Ak l ω) l
+
+-- @generated γ₂₃
+abbrev pub γ₂₃ {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (b : ℕ) → (δ : is-complemented {0, 𝓤} {X = ℕ} A') → (k : ℕ) → (Ak : A' k) → (l : (Strict-Order-ℕ-ℕ).◌<◌ k b) → (x : no-maximal-element {𝓤} A' b) → maximal-element {𝓤} A' b
+γ₂₃ A' b δ k Ak l ω = 𝟘-elim {𝓤, 0} {A = maximal-element {𝓤} A' b} (not-less-than-itself b (β₁ {𝓤} A' b δ k Ak l ω))
+
+-- @generated maximal-from-given
+abbrev pub maximal-from-given {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (b : ℕ) → (x : is-complemented {0, 𝓤} {X = ℕ} A') → (x' : Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 0} (A' k) ((Strict-Order-ℕ-ℕ).◌<◌ k b))) → maximal-element {𝓤} A' b
+maximal-from-given A' b δ r = Cases {𝓤, 𝓤, 𝓤} {X = maximal-element {𝓤} A' b} {Y = no-maximal-element {𝓤} A' b} {A = maximal-element {𝓤} A' b} (bounded-maximisation {𝓤} A' δ b) (λ x. x) (γ₂₃ {𝓤} A' b δ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂)
+
+-- @generated maximal-from-given'
+abbrev pub maximal-from-given' {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (b : ℕ) → (x : is-complemented {0, 𝓤} {X = ℕ} A') → (x' : Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 0} (A' k) ((Order-ℕ-ℕ).◌≤◌ k b))) → maximal-element' {𝓤} A' b
+maximal-from-given' A' b = maximal-from-given {𝓤} A' (succ b)
+
+-- @generated α
+abbrev pub α {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → (ω : no-maximal-element {𝓤} A' k) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m k) → (Am : A' m) → (ψ'' : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n → (Order-ℕ-ℕ).◌≤◌ n m) → (Order-ℕ-ℕ).◌≤◌ k m
+α A' k ω m l Am ψ'' = ω m Am
+
+-- @generated β
+abbrev pub β {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → (ω : no-maximal-element {𝓤} A' k) → (m : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ m k) → (Am : A' m) → (ψ'' : (n : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ n k → A' n → (Order-ℕ-ℕ).◌≤◌ n m) → (Strict-Order-ℕ-ℕ).◌<◌ k k
+β A' k ω m l Am ψ'' = ≤-<-trans k m k (α {𝓤} A' k ω m l Am ψ'') l
+
+-- @generated no-maximal-lemma
+abbrev pub no-maximal-lemma {𝓤} : (A' : ℕ → ◌̇ {𝓤}) → (k : ℕ) → (x : no-maximal-element {𝓤} A' k) → ¬◌ {𝓤} (maximal-element {𝓤} A' k)
+no-maximal-lemma A' k ω r = not-less-than-itself k (β {𝓤} A' k ω (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂)
+
+-- @generated not-less-or-equal-is-bigger
+abbrev pub not-less-or-equal-is-bigger : (x : ℕ) → (y : ℕ) → (x' : ¬◌ {0} ((Order-ℕ-ℕ).◌≤◌ x y)) → (Strict-Order-ℕ-ℕ).◌<◌ y x
+not-less-or-equal-is-bigger zero y l = l record {  }
+not-less-or-equal-is-bigger (succ x) zero l = record {  }
+not-less-or-equal-is-bigger (succ x) (succ y) l = not-less-or-equal-is-bigger x y l
+
+-- @generated right-addition-is-embedding-split
+abbrev pub right-addition-is-embedding-split : (m : ℕ) → (n : ℕ) → (pr₁ : ℕ) → (pr₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ pr₁ m) n) → (pr₁' : ℕ) → (pr₂' : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ pr₁' m) n) → ◌＝◌ {0} {X = Sigma {0, 0} ℕ (λ k. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k m) n)} record { pr₁ = pr₁ ; pr₂ = pr₂ } record { pr₁ = pr₁' ; pr₂ = pr₂' }
+right-addition-is-embedding-split zero n _ refl _ refl = refl {x = record { pr₁ = n ; pr₂ = refl {x = n} }}
+right-addition-is-embedding-split (succ m) zero k p k' p' = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = Sigma {0, 0} ℕ (λ k''. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k'' (succ m)) zero)} record { pr₁ = k ; pr₂ = p } record { pr₁ = k' ; pr₂ = p' }} (positive-not-zero (Naturals⋅Addition.◌+◌ k m) p)
+right-addition-is-embedding-split (succ m) (succ n) k p k' p' = let r' = ap {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ} (λ v'. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ v' m) n)} {Y = ℕ} (λ r. (r).pr₁) {x = record { pr₁ = k ; pr₂ = succ-lc {i = Naturals⋅Addition.◌+◌ k m} {j = n} p }} {x' = record { pr₁ = k' ; pr₂ = succ-lc {i = Naturals⋅Addition.◌+◌ k' m} {j = n} p' }} (right-addition-is-embedding-split m n k (succ-lc {i = Naturals⋅Addition.◌+◌ k m} {j = n} p) k' (succ-lc {i = Naturals⋅Addition.◌+◌ k' m} {j = n} p')) in to-Σ-＝ {0, 0} {X = ℕ} {A = λ k''. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k'' (succ m)) (succ n)} {σ = record { pr₁ = k ; pr₂ = p }} {τ = record { pr₁ = k' ; pr₂ = p' }} record { pr₁ = r' ; pr₂ = ℕ-is-set (Naturals⋅Addition.◌+◌ k' (succ m)) (succ n) (transport {0, 0} {X = ℕ} (λ k''. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k'' (succ m)) (succ n)) {x = k} {y = k'} r' p) p' }
+
+-- @generated right-addition-is-embedding
+abbrev pub right-addition-is-embedding : (m : ℕ) → (n : ℕ) → is-prop {0} (Sigma {0, 0} ℕ (λ k. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k m) n))
+right-addition-is-embedding m n x y = right-addition-is-embedding-split m n (x).pr₁ (x).pr₂ (y).pr₁ (y).pr₂
+
+-- @generated succ-monotone
+abbrev pub succ-monotone : (m : ℕ) → (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ m n) → (Order-ℕ-ℕ).◌≤◌ (succ m) (succ n)
+succ-monotone m n l = l
+
+-- @generated succ-order-injective
+abbrev pub succ-order-injective : (m : ℕ) → (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ (succ m) (succ n)) → (Order-ℕ-ℕ).◌≤◌ m n
+succ-order-injective m n l = l
+
+-- @generated succ≤＝
+abbrev pub succ≤＝ : (m : ℕ) → (n : ℕ) → ◌＝◌ {1} {X = Type 0} ((Order-ℕ-ℕ).◌≤◌ (succ m) (succ n)) ((Order-ℕ-ℕ).◌≤◌ m n)
+succ≤＝ m n = refl {x = (Order-ℕ-ℕ).◌≤◌ (succ m) (succ n)}
+
+-- @generated zero-least
+abbrev pub zero-least : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ zero n
+zero-least n = record {  }
+
+-- @generated zero-least'
+abbrev pub zero-least' : (n : ℕ) → ¬◌ {0} ((Order-ℕ-ℕ).◌≤◌ (succ n) zero)
+zero-least' n l = l
+
+-- @generated γ₃
+abbrev pub γ₃ : (x : ℕ) → (y : ℕ) → (z : ℕ) → (l : (Strict-Order-ℕ-ℕ).◌<◌ (succ x) (succ y)) → (x' : ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ x z) ((Strict-Order-ℕ-ℕ).◌<◌ z y)) → ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ (succ x) (succ z)) ((Strict-Order-ℕ-ℕ).◌<◌ (succ z) (succ y))
+γ₃ x y z l (inl l'') = inl l''
+γ₃ x y z l (inr r) = inr r
+
+-- @generated ℕ-cotransitive
+abbrev pub ℕ-cotransitive : cotransitive {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌
+ℕ-cotransitive zero y zero = λ l. inr l
+ℕ-cotransitive (succ x) y zero = λ l. inr (≤-trans (succ zero) (succ (succ x)) y record {  } l)
+ℕ-cotransitive zero zero (succ z) = λ l. 𝟘-elim {0, 0} {A = ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ zero (succ z)) ((Strict-Order-ℕ-ℕ).◌<◌ (succ z) zero)} l
+ℕ-cotransitive (succ x) zero (succ z) = λ l. 𝟘-elim {0, 0} {A = ◌+◌ {0, 0} ((Strict-Order-ℕ-ℕ).◌<◌ (succ x) (succ z)) ((Strict-Order-ℕ-ℕ).◌<◌ (succ z) zero)} l
+ℕ-cotransitive zero (succ y) (succ z) = λ l. inl record {  }
+ℕ-cotransitive (succ x) (succ y) (succ z) = λ l. γ₃ x y z l (ℕ-cotransitive x y z l)
+
+-- @generated ≤-induction
+abbrev pub ≤-induction {𝓤} : (P : (m : ℕ) → (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ m n → ◌̇ {𝓤}) → (x : (n : ℕ) → P zero n record {  }) → (x' : (m : ℕ) → (n : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ m n) → P m n l → P (succ m) (succ n) (succ-monotone m n l)) → (m : ℕ) → (n : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ m n) → P m n l
+≤-induction P b f' zero n _ = b n
+≤-induction P b f' (succ m) zero l = 𝟘-elim {𝓤, 0} {A = P (succ m) zero l} l
+≤-induction P b f' (succ m) (succ n) l = f' m n l (≤-induction {𝓤} P b f' m n l)
+
+-- @generated ≥-dichotomy
+abbrev pub ≥-dichotomy : (x : ℕ) → (y : ℕ) → ◌+◌ {0, 0} (◌≥◌₁ {0, 0, 0} {X = ℕ} {Y = ℕ} Order-ℕ-ℕ x y) ((Order-ℕ-ℕ).◌≤◌ x y)
+≥-dichotomy zero y = inr record {  }
+≥-dichotomy (succ x) zero = inl record {  }
+≥-dichotomy (succ x) (succ y) = ≥-dichotomy x y
 
