@@ -1,17 +1,19 @@
 # VibeTopology
 
 This repository, VibeTopology, is an automatic translation of
-[TypeTopology](https://github.com/martinescardo/TypeTopology) from Agda
-to AnTT.
+[TypeTopology](https://github.com/martinescardo/TypeTopology) from
+[Agda](https://agda.readthedocs.io/) to
+[AnTT](https://github.com/anthropics/rattle/tree/main/antt).
 
-**TypeTopology was created by people, for people.** Martin Escardo
-started it around 2010, and its contributors have written it with him
-ever since, as a blackboard for new mathematics and, in its own words,
-"to explain mathematics to people, not only to computers".
+**TypeTopology was created by people, for people.** [Martin
+Escardo](https://www.cs.bham.ac.uk/~mhe/) started it around 2010, and
+its contributors have written it with him ever since, as a blackboard
+for new mathematics and, in its own words, "to explain mathematics to
+people, not only to computers".
 
 The definitions, the theorems, the proofs and the ideas behind them are
-all theirs. The people who made it are listed in
-[TypeTopology's README](https://github.com/martinescardo/TypeTopology/blob/master/README.md#current-typetopology-contributors-in-alphabetical-order-of-first-name)
+all theirs. The people who made it are listed in [TypeTopology's
+README](https://github.com/martinescardo/TypeTopology/blob/master/README.md#current-typetopology-contributors-in-alphabetical-order-of-first-name)
 and in
 [`TT-AUTHORS.md`](https://github.com/martinescardo/TypeTopology/blob/master/TT-AUTHORS.md),
 and [TypeTopology](https://github.com/martinescardo/TypeTopology) itself
@@ -19,10 +21,17 @@ is the place to read, learn from and cite this mathematics.
 
 VibeTopology is a mechanical translation of their work into the proof
 assistant [AnTT](https://github.com/anthropics/rattle/tree/main/antt),
-made at Martin's request by Claude, Anthropic's AI model, with the
+made at Martin's request by [Claude](https://www.anthropic.com/claude),
+[Anthropic](https://www.anthropic.com)'s AI model, with the
 translator [`agda2antt`](translator/), and checked by AnTT. It restates
 TypeTopology so that a second checker can read it, and every page of it
 leads back to the original.
+
+## Who wrote this
+
+The creator of this repository didn't create any section themselves.
+Everything was prompted. With a **lot** of prompts.
+[`Human-declaration.md`](Human-declaration.md) says so formally.
 
 ## In a hurry?
 
@@ -35,11 +44,12 @@ leads back to the original.
   name linked to its definition here and to its original in TypeTopology.
 - **What it tells us.** Every recursion in it reduces to the eliminators
   of AnTT's data types, and the one inductive-recursive definition to an
-  indexed family, one universe up. [What the translation tells us](#what-the-translation-tells-us)
-  has the short answers.
+  indexed family, one universe up. [What the translation tells
+  us](#what-the-translation-tells-us) has the short answers.
 - **Spotted a difference?** If a statement here differs from
-  TypeTopology's, please tell us by opening an issue. Questions about the
-  mathematics itself belong to
+  TypeTopology's, please tell us by [opening an
+  issue](https://github.com/martinescardo/VibeTopology/issues).
+  Questions about the mathematics itself belong to
   [TypeTopology](https://github.com/martinescardo/TypeTopology).
 
 ## Contents
@@ -47,7 +57,8 @@ leads back to the original.
 - [A short tour](#a-short-tour)
 - [What is in it](#what-is-in-it)
 - [How it was made](#how-it-was-made)
-- [Where the translation needed a hand](#where-the-translation-needed-a-hand)
+- [Where the translation needed a
+  hand](#where-the-translation-needed-a-hand)
 - [What the translation tells us](#what-the-translation-tells-us)
 - [Checking it yourself](#checking-it-yourself)
 - [What is not done yet](#what-is-not-done-yet)
@@ -70,29 +81,33 @@ Two kinds of links lead home:
 - **The button in the corner** of each page opens the TypeTopology module
   that the page translates.
 - **The name of each declaration**, where it is defined, opens its
-  definition in
-  [TypeTopology's own pages](https://www.cs.bham.ac.uk/~mhe/TypeTopology/).
+  definition in [TypeTopology's own
+  pages](https://www.cs.bham.ac.uk/~mhe/TypeTopology/).
 
 So any line of the translation can be set beside the line of Agda it came
 from.
 
 The AnTT text itself is in [`source/`](source/), one file per module,
-with TypeTopology's module names. `MLTT.Id` is
+with TypeTopology's module names. [`MLTT.Id`](html/MLTT.Id.html) is
 [`source/MLTT/Id.antt`](source/MLTT/Id.antt), and another AnTT file uses
 it as `from VibeTopology.MLTT.Id use ap`.
 
 ## What is in it
 
 The library holds 42,138 declarations, all admitted by AnTT. They
-translate the MLTT modules and those of `source/TypeTopology`,
-`source/Ordinals`, `source/Groups`, `source/Factorial`, `source/Fin`,
-`source/Various`, `source/UF`, `source/InjectiveTypes` and the ten
-directories it rests on, `source/DomainTheory` and `source/Locales`.
-Everything they use comes along, which brings in parts of further
-directories such as `Integers` and `Rationals`.
+translate the [MLTT modules](source/MLTT/) and those of
+[`TypeTopology`](source/TypeTopology/), [`Ordinals`](source/Ordinals/),
+[`Groups`](source/Groups/), [`Factorial`](source/Factorial/),
+[`Fin`](source/Fin/), [`Various`](source/Various/), [`UF`](source/UF/),
+[`InjectiveTypes`](source/InjectiveTypes/) and the ten directories it
+rests on, [`DomainTheory`](source/DomainTheory/) and
+[`Locales`](source/Locales/). Everything they use comes along, which
+brings in parts of further directories such as
+[`Integers`](source/Integers/) and [`Rationals`](source/Rationals/).
 
-The rest of TypeTopology and its `deprecated` modules are being added
-now, and this section will then count them too.
+The rest of TypeTopology and its
+[`deprecated`](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)
+modules are being added now, and this section will then count them too.
 
 <details>
 <summary>The library by directory of TypeTopology</summary>
@@ -152,17 +167,20 @@ gives the same counts module by module.
 
 The 71 declarations left out are these:
 
-- **61 formulas** of `Various.RootsOfBooleanFunctions`, a nested data
-  type, which AnTT will take once it has nested types.
-- **3 declarations** of `Various.LawvereFPT`,
+- **61 formulas** of
+  [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html),
+  a nested data type, which AnTT will take once it has nested types.
+- **3 declarations** of
+  [`Various.LawvereFPT`](html/Various.LawvereFPT.html),
   `global-invariance-under-≃-false` and its where-functions, whose
   hypothesis takes a function of universes as its argument.
 - **6 open questions** of
-  `Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`, stated above every
-  universe.
-- **1 record**, `propositional-truncations-exist` of `UF.PropTrunc`
-  itself. Its two records over levels take its place everywhere, so
-  every use of propositional truncation is translated.
+  [`Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`](html/Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard.html),
+  stated above every universe.
+- **1 record**, `propositional-truncations-exist` of
+  [`UF.PropTrunc`](html/UF.PropTrunc.html) itself. Its two records over
+  levels take its place everywhere, so every use of propositional
+  truncation is translated.
 
 ## How it was made
 
@@ -227,9 +245,9 @@ hand repairs. All of them are gathered in one place in
   [`ir-codes.patch`](translation/ir-codes.patch). The codes of
   [`Ordinals.InductiveRecursiveCodesInterpretations`](html/Ordinals.InductiveRecursiveCodesInterpretations.html)
   are defined by induction-recursion, and the patch defines them as an
-  indexed family instead, as the
-  [section on induction-recursion](#induction-recursion) explains.
-  Decided by Martin.
+  indexed family instead, as the [section on
+  induction-recursion](#induction-recursion) explains. Decided by
+  Martin.
 - **Shulman's splitting construction**,
   [`splitting.patch`](translation/splitting.patch).
   `Shulman's-Splitting-Construction` of [`UF.Size`](html/UF.Size.html)
@@ -242,10 +260,11 @@ hand repairs. All of them are gathered in one place in
 
 [`SPELLINGS.tsv`](translation/SPELLINGS.tsv) gives the built-in types
 TypeTopology's names back. It also spells the module `Fin.Type` as
-`Fin.Type'`, since `Type` is a reserved word of AnTT, and writes the
-negation `¬` of [`MGS.MLTT`](html/MGS.MLTT.html) as the operator `¬◌`
-that AnTT's own library declares. Beyond that, the translator writes `◌`
-for the places of an operator where Agda writes `_`, so `_∘_` is `◌∘◌`.
+[`Fin.Type'`](html/Fin.Type'.html), since `Type` is a reserved word of
+AnTT, and writes the negation `¬` of [`MGS.MLTT`](html/MGS.MLTT.html) as
+the operator `¬◌` that AnTT's own library declares. Beyond that, the
+translator writes `◌` for the places of an operator where Agda writes
+`_`, so `_∘_` is `◌∘◌`.
 
 ### Hand repairs
 
@@ -280,17 +299,21 @@ few kinds:
   patterns become one record value, as for `φ` of
   [`Groups.Aut`](html/Groups.Aut.html).
 
-Each repair is described in [`docs/hand-repairs.md`](docs/hand-repairs.md).
+Each repair is described in
+[`docs/hand-repairs.md`](docs/hand-repairs.md).
 
 ## What the translation tells us
 
 Martin's [post of 22 December
 2026](https://mathstodon.xyz/@MartinEscardo/117830408376356757) asked
 three questions of a translation like this one: whether TypeTopology's
-recursions reduce to the eliminators of Martin-Löf type theory, whether
-its inductive-recursive definitions match the academic literature, and
-whether a proof assistant used as a blackboard can be trusted. We take
-recursion first, then induction-recursion, and close with trust.
+recursions reduce to the eliminators of [Martin-Löf type
+theory](https://en.wikipedia.org/wiki/Intuitionistic_type_theory),
+whether its
+[inductive-recursive](https://en.wikipedia.org/wiki/Induction-recursion)
+definitions match the academic literature, and whether a proof assistant
+used as a blackboard can be trusted. We take recursion first, then
+induction-recursion, and close with trust.
 
 ### Recursion
 
@@ -309,10 +332,12 @@ that TypeTopology proves: `mult-commutativity`, `twist-involute`,
 `Lemma[cons-＝⟦⟧-≤]` with its twin, all described in
 [`docs/hand-repairs.md`](docs/hand-repairs.md).
 
-These are the eliminators of AnTT's type theory, a predicative Cartesian
-cubical type theory, rather than of Martin-Löf type theory itself. The
-library uses no cubical primitive and declares no axiom: it is written
-with Π types, records, indexed inductive families and universes. Univalence, function
+These are the eliminators of AnTT's type theory, a [predicative
+Cartesian cubical type
+theory](https://github.com/anthropics/rattle/blob/main/antt/docs/kernel/theory.md),
+rather than of Martin-Löf type theory itself. The library uses no
+cubical primitive and declares no axiom: it is written with Π types,
+records, indexed inductive families and universes. Univalence, function
 extensionality and propositional truncations stay hypotheses, as in
 TypeTopology. AnTT's definitional equality has some rules of its own,
 such as η for records, and whether any proof relies on them is still to
@@ -344,10 +369,12 @@ click.
 
 Every declaration in [`source/`](source/) has been checked by AnTT,
 independently of Agda. The checks so far ran on macOS with AnTT's main
-kernel. AnTT's documentation vouches for its verdicts on x86-64 Linux,
-where it also has a proved kernel, and
-[`translation/check-linux.sh`](translation/check-linux.sh) is ready to
-check the library there with both.
+kernel. [AnTT's
+documentation](https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md)
+vouches for its verdicts on x86-64 Linux, where it also has a [proved
+kernel](https://github.com/anthropics/rattle/blob/main/antt/docs/core-checker.md),
+and [`translation/check-linux.sh`](translation/check-linux.sh) is ready
+to check the library there with both.
 
 The translator itself is unverified, so the agreement of each generated
 statement with TypeTopology's rests on it. That is what the
@@ -358,7 +385,8 @@ statements at levels, and three patches change TypeTopology before it is
 translated.
 
 The changes to the translator, the hand repairs and these documents were
-written by Claude, at Martin's request, and the decisions are recorded in
+written by Claude, at Martin's request, and the decisions are recorded
+in
 [`docs/difficulties-and-decisions.md`](docs/difficulties-and-decisions.md).
 
 ## Checking it yourself
@@ -369,7 +397,8 @@ To check the library, with AnTT built from the version that
     antt check source
 
 To check it again on x86-64 Linux, where AnTT vouches for its verdicts,
-also with AnTT's proved kernel:
+also with AnTT's [proved
+kernel](https://github.com/anthropics/rattle/blob/main/antt/docs/core-checker.md):
 
     translation/check-linux.sh
 
@@ -378,7 +407,8 @@ that script on GitHub's machines when started by hand.
 
 To make the whole translation again from TypeTopology, run
 [`translation/regen.sh`](translation/regen.sh). It applies the three
-patches, runs Agda 2.8.0 and the translator on the modules listed in
+patches, runs [Agda](https://agda.readthedocs.io/) 2.8.0 and the
+translator on the modules listed in
 [`translation/ROOTS`](translation/ROOTS), and keeps what AnTT admits.
 [`translator/README.md`](translator/README.md) says how to build the
 translator.
@@ -390,13 +420,15 @@ The library is made with 2.8.0, which keeps them by name.
 
 ## What is not done yet
 
-- The rest of TypeTopology and its `deprecated` modules, 434 modules in
-  all. In the test runs AnTT admits 22,640 of the 22,908 declarations of
-  the rest and nearly all of `deprecated`, and the whole library is
-  being made again with them now.
+- The rest of TypeTopology and its
+  [`deprecated`](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)
+  modules, 434 modules in all. In the test runs AnTT admits 22,640 of
+  the 22,908 declarations of the rest and nearly all of `deprecated`,
+  and the whole library is being made again with them now.
 - The nested data types: the formulas `E` of
-  `Various.RootsOfBooleanFunctions`, `Hydra` of `gist.Hydra` and `𝕊` of
-  `Iterative.Multisets-HFLO`, which wait for nested types in AnTT.
+  [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html),
+  `Hydra` of `gist.Hydra` and `𝕊` of `Iterative.Multisets-HFLO`, which
+  wait for nested types in AnTT.
 - A few records above every universe whose fields are used at several
   levels at once, such as `𝟙-Σ-structure` of
   `RelativeMonadOnStructuredTypes.OneSigmaStructure`, for which AnTT's
