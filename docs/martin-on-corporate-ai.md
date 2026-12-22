@@ -1,6 +1,6 @@
 # Why Martin is not fond of corporate AI
 
-VibeTopology was made by Claude, a model of the AI company Anthropic,
+VibeTopology was made by [Claude](https://www.anthropic.com/claude), a model of the AI company Anthropic,
 on Martin's request, in a project that he describes as "deliberately a
 vibe coded project". Martin is not particularly fond of corporate AI,
 and this document records why, in his own words, from his posts on
@@ -136,7 +136,7 @@ And ([14 December](https://mathstodon.xyz/@MartinEscardo/117786711069476279)):
 
 On why he trusts formal proofs
 ([20 November](https://mathstodon.xyz/@MartinEscardo/117649809489735571)):
-"the real reason I trust Agda code is because it is written by people
+"the real reason I trust [Agda](https://agda.readthedocs.io/) code is because it is written by people
 who know what they are doing, mathematically, rather than try to exploit
 the system adversarially in repeated rounds of guess/try/check and see
 what we get". And
@@ -146,8 +146,8 @@ it."
 
 ## AnTT, and the academic community
 
-On Anthropic's proof assistant AnTT, into which VibeTopology translates
-TypeTopology
+On Anthropic's proof assistant [AnTT](https://github.com/anthropics/rattle/tree/main/antt), into which VibeTopology translates
+[TypeTopology](https://github.com/martinescardo/TypeTopology)
 ([18 December](https://mathstodon.xyz/@MartinEscardo/117809219162152956)):
 
 > I thought we in type theory, particularly HoTT/UF, would be immune to

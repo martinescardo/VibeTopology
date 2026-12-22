@@ -1,10 +1,12 @@
 # Highlights
 
-The important steps of the translation of TypeTopology into AnTT, 19 to
-21 December 2026. The full account is
+The important steps of the translation of
+[TypeTopology](https://github.com/martinescardo/TypeTopology) into
+[AnTT](https://github.com/anthropics/rattle/tree/main/antt), 19 to 21
+December 2026. The full account is
 [`how-it-was-done.md`](how-it-was-done.md).
 
-1. **Built-in types.** TypeTopology binds Agda's built-in notions to its
+1. **Built-in types.** TypeTopology binds [Agda](https://agda.readthedocs.io/)'s built-in notions to its
    own `ℕ`, `Bool`, `List`, `Maybe` and `ℤ`, and the translator's
    reflection needs Agda's own.
    [`builtins.patch`](../translation/builtins.patch) makes them Agda's,
@@ -36,27 +38,27 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
    termination. The hand repair is a new proof by structural recursion,
    on which everything using commutativity of multiplication rests.
 9. **Induction-recursion.** By Martin's decision the codes of
-   `Ordinals.InductiveRecursiveCodesInterpretations` became an indexed
+   [`Ordinals.InductiveRecursiveCodesInterpretations`](../html/Ordinals.InductiveRecursiveCodesInterpretations.html) became an indexed
    family ([`ir-codes.patch`](../translation/ir-codes.patch), moving
    them to `𝓤₁`), and mutually defined functions became one function
    into a Σ type (`nested.rs`, `tuple.rs`).
-10. **First installation.** The closure of `source/TypeTopology` at
+10. **First installation.** The closure of [`source/TypeTopology`](../source/TypeTopology/) at
     11,380 of 11,388 admitted, with 10,025 declarations installed in
     VibeTopology.
 11. **Ordinals and Groups begun.** Recursion on accessibility proofs
     with computed indices (`generalize.rs`), eight hand repairs for the
     decreasing lists of the exponentiation of ordinals, and the free
-    groups of `Groups.Free` (`implicit.rs`, `undot.rs`, `unfold.rs`).
-12. **A deletion, and its recovery.** Claude deleted the translator's
+    groups of [`Groups.Free`](../html/Groups.Free.html) (`implicit.rs`, `undot.rs`, `unfold.rs`).
+12. **A deletion, and its recovery.** [Claude](https://www.anthropic.com/claude) deleted the translator's
     source through a symbolic link. It was restored from a Time Machine
     snapshot, and the rebuilt translator was identical byte for byte to
     the one before.
-13. **`source/TypeTopology` complete.** Names of records in `𝓤ω` and
+13. **[`source/TypeTopology`](../source/TypeTopology/) complete.** Names of records in `𝓤ω` and
     definitions that leave out their last argument were given families
     over levels too: 11,389 of 11,389 admitted, and the library of
     10,034 declarations in 336 modules installed, all admitted, on 8
     hand repairs.
-14. **The time taken.** `source/TypeTopology` with everything it uses
+14. **The time taken.** [`source/TypeTopology`](../source/TypeTopology/) with everything it uses
     was translated in about 27½ hours of work, over 35½ hours from the
     first question on 19 December at 10:21 to the last declaration on
     20 December at 21:53.
@@ -66,42 +68,44 @@ The important steps of the translation of TypeTopology into AnTT, 19 to
     value is a record in `𝓤ω` is rendered by its parts, one for each
     record over levels, and these now take its place in every call and
     projection. This brought in the free groups, the quotients and
-    `Ordinals.BuraliForti`.
-17. **`source/Ordinals` complete.** With families over functions on
+    [`Ordinals.BuraliForti`](../html/Ordinals.BuraliForti.html).
+17. **[`source/Ordinals`](../source/Ordinals/) complete.** With families over functions on
     universes completed, four more hand repairs in the exponentiation of
     ordinals and two more splits of pairs, the 76 modules of
     `source/Ordinals` joined the library on 21 December: 15,569
     declarations in 474 modules, all admitted, with 28 files of hand
     repairs.
-18. **`source/Groups`, `source/Factorial` and `source/Fin` complete.**
-    Five more hand repairs, sibling where-functions written as mutual
-    blocks, and `Definition-7-2` made two names over levels completed
+18. **[`source/Groups`](../source/Groups/),
+    [`source/Factorial`](../source/Factorial/) and
+    [`source/Fin`](../source/Fin/) complete.** Five more hand repairs,
+    sibling where-functions written as mutual blocks, and
+    `Definition-7-2` made two names over levels completed
     `source/Groups`; `source/Factorial` and `source/Fin` needed nothing
     new. The library holds 18,212 declarations in 557 modules, all
     admitted, with 33 files of hand repairs.
-19. **`source/Various`.** Two more changes to the translator brought in
+19. **[`source/Various`](../source/Various/).** Two more changes to the translator brought in
     all of its 15 modules but 64 declarations: the formulas of
-    `Various.RootsOfBooleanFunctions`, whose data type is nested, and a
+    [`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html), whose data type is nested, and a
     statement that takes a function of universes as an argument. The
     library holds 19,515 declarations in 587 modules, and is regenerated
     in half an hour, with Agda working on several modules at once.
-20. **`source/UF`.** Records in `𝓤ω` that hold other such records, as
+20. **[`source/UF`](../source/UF/).** Records in `𝓤ω` that hold other such records, as
     the identity systems do, are made flat before they are divided over
     levels, and six more hand repairs match `refl` in helpers. This
     brought in all of the 80 modules of `source/UF` but 15 declarations,
     those that rest on Shulman's splitting construction taken as a
     hypothesis. The library holds 22,363 declarations in 680
     modules, with 39 files of hand repairs.
-21. **`source/InjectiveTypes`.** With Shulman's splitting construction
+21. **[`source/InjectiveTypes`](../source/InjectiveTypes/).** With Shulman's splitting construction
     restated without its hypothesis `Fun-Ext`, which completed
-    `source/UF` too, all 19 modules were admitted after two changes to
-    the translator. The ten directories they rest on, among them `MGS`,
+    [`source/UF`](../source/UF/) too, all 19 modules were admitted after two changes to
+    the translator. The ten directories they rest on, among them [`MGS`](../html/MGS.html),
     came with them, whole but for six declarations about open questions
     stated in `𝓤ω`. The library holds 30,320 declarations in 867
     modules, with 41 files of hand repairs.
-22. **`source/DomainTheory` and `source/Locales`.** Their 138 modules
+22. **[`source/DomainTheory`](../source/DomainTheory/) and [`source/Locales`](../source/Locales/).** Their 138 modules
     were admitted whole after a new pass of the translator,
-    `gentel.rs`, which makes the levels that `Locales.Frame` generalizes
+    `gentel.rs`, which makes the levels that [`Locales.Frame`](../html/Locales.Frame.html) generalizes
     hidden level arguments, six more changes to the translator, and
     seven hand repairs. The translation has 4,991 declarations of
     `source/DomainTheory` and 6,697 of `source/Locales`. The library

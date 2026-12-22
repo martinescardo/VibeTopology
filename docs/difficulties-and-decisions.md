@@ -1,31 +1,35 @@
 # Difficulties and decisions
 
-How long the translation of TypeTopology into AnTT took, the main
+How long the translation of [TypeTopology](https://github.com/martinescardo/TypeTopology) into [AnTT](https://github.com/anthropics/rattle/tree/main/antt) took, the main
 difficulties met, and the decisions taken along the way, with who took
-each. Martin Escardo directed the work and Claude carried it out. The
+each. Martin Escardo directed the work and [Claude](https://www.anthropic.com/claude) carried it out. The
 full account is [`how-it-was-done.md`](how-it-was-done.md).
 
 ## How long it took
 
-`source/TypeTopology`, with everything it uses, was translated in one
+[`source/TypeTopology`](../source/TypeTopology/), with everything it uses, was translated in one
 continuous session of Claude Code: 35½ hours from Martin's first
 question, on 19 December at 10:21 GMT, to the last declaration, on 20
 December at 21:53. Of these, 8 hours were a pause overnight, which
 leaves about 27½ hours of work, including Martin's pauses during the day
-and the runs of Agda and of the full tests. The MLTT modules took the
+and the runs of [Agda](https://agda.readthedocs.io/) and of the full tests. The MLTT modules took the
 first 9 hours. The estimate given at the start foresaw a few months.
 
-`source/Ordinals` took about 7 hours of work more, over the evening of
-20 December and the morning of 21 December, and its installation two
-hours, most of them Agda's type checking of TypeTopology.
-`source/Groups` took about 3 hours more, `source/Factorial` and
-`source/Fin` half an hour, and their installation a little under 2
-hours. `source/Various` took a little over 2 hours, its installation
-included, `source/UF` a little over 1½ hours, likewise, and
-`source/InjectiveTypes` with the ten directories that it rests on about
-2 hours. `source/DomainTheory` and `source/Locales` took about 3 hours,
-2¼ on the evening of 21 December and ¾ on the morning of 22 December,
-and their regeneration 1½ hours more.
+[`source/Ordinals`](../source/Ordinals/) took about 7 hours of work
+more, over the evening of 20 December and the morning of 21 December,
+and its installation two hours, most of them Agda's type checking of
+TypeTopology. [`source/Groups`](../source/Groups/) took about 3 hours
+more, [`source/Factorial`](../source/Factorial/) and
+[`source/Fin`](../source/Fin/) half an hour, and their installation a
+little under 2 hours. [`source/Various`](../source/Various/) took a
+little over 2 hours, its installation included,
+[`source/UF`](../source/UF/) a little over 1½ hours, likewise, and
+[`source/InjectiveTypes`](../source/InjectiveTypes/) with the ten
+directories that it rests on about 2 hours.
+[`source/DomainTheory`](../source/DomainTheory/) and
+[`source/Locales`](../source/Locales/) took about 3 hours, 2¼ on the
+evening of 21 December and ¾ on the morning of 22 December, and their
+regeneration 1½ hours more.
 
 ## Difficulties
 
@@ -42,7 +46,7 @@ and their regeneration 1½ hours more.
    only, while TypeTopology matches freely inside pairs, including on
    `refl` under constructors.
 4. **Induction-recursion.** AnTT does not have it. The codes for ordinals
-   in `Ordinals.InductiveRecursiveCodesInterpretations` are defined by
+   in [`Ordinals.InductiveRecursiveCodesInterpretations`](../html/Ordinals.InductiveRecursiveCodesInterpretations.html) are defined by
    it.
 5. **Built-in types.** Agda binds each built-in notion once, and both
    the translator's reflection and TypeTopology want to bind `ℕ`, `Bool`,
@@ -59,19 +63,25 @@ and their regeneration 1½ hours more.
 9. **The proved kernel.** AnTT's second kernel, whose soundness is
    proved in Lean, rechecks through AnTT's cache, which does not work on
    macOS. The library has so far been checked by the main kernel only.
-10. **Generalized levels.** `Locales.Frame` declares its levels as
+10. **Generalized levels.** [`Locales.Frame`](../html/Locales.Frame.html) declares its levels as
     variables that Agda generalizes, and Agda elaborates them into
     records of levels, which AnTT does not have. The modules of
-    `source/Locales` that use frames all rest on this.
+    [`source/Locales`](../source/Locales/) that use frames all rest on this.
 
 ## Decisions taken by Martin
 
 1. **What to translate, and in what order:** the safe part of
-   TypeTopology, starting with MLTT, then `source/TypeTopology`, then
-   `source/Ordinals` and `source/Groups`, with `source/TypeTopology` to
-   be completed before Ordinals, then `source/Factorial`, `source/Fin`,
-   `source/Various`, `source/UF`, `source/InjectiveTypes`, and
-   `source/DomainTheory` with `source/Locales`.
+   TypeTopology, starting with MLTT, then
+   [`source/TypeTopology`](../source/TypeTopology/), then
+   [`source/Ordinals`](../source/Ordinals/) and
+   [`source/Groups`](../source/Groups/), with `source/TypeTopology` to
+   be completed before Ordinals, then
+   [`source/Factorial`](../source/Factorial/),
+   [`source/Fin`](../source/Fin/),
+   [`source/Various`](../source/Various/), [`source/UF`](../source/UF/),
+   [`source/InjectiveTypes`](../source/InjectiveTypes/), and
+   [`source/DomainTheory`](../source/DomainTheory/) with
+   [`source/Locales`](../source/Locales/).
 2. **The universe `𝓤ω`.** Of the three options Claude put forward, a
    hypothesis becomes one argument for each level instance at which a
    definition uses it. This keeps TypeTopology's discipline that every
@@ -79,10 +89,10 @@ and their regeneration 1½ hours more.
 3. **Induction-recursion.** To change TypeTopology, in the translated
    copy only: the codes become an indexed family, moving them from `𝓤₀`
    to `𝓤₁`, so that `Definition-7-1` is stated at `𝓤₁`.
-4. **Installing before completion.** To install `source/TypeTopology`
+4. **Installing before completion.** To install [`source/TypeTopology`](../source/TypeTopology/)
    at 11,380 of 11,388 declarations, and then to complete it.
 5. **Names:** the library is VibeTopology, and its source folder is
-   `source`, as in TypeTopology.
+   [`source`](../source/), as in TypeTopology.
 6. **Recovery.** To restore the translator's source, which Claude had
    deleted, from the Time Machine snapshot, as Claude recommended.
 7. **The record of the work:** to keep a record of Claude's mistakes, to
@@ -92,10 +102,10 @@ and their regeneration 1½ hours more.
 8. **A vibe coded project.** To leave the choices of method to Claude,
    while keeping a say.
 9. **The nested data type of formulas.** To leave out, for now, the type
-   `E` of `Various.RootsOfBooleanFunctions` and the 60 declarations that
-   depend on it, and to install the rest of `source/Various`.
+   `E` of [`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html) and the 60 declarations that
+   depend on it, and to install the rest of [`source/Various`](../source/Various/).
 10. **Shulman's splitting construction.** To restate the definition
-    `Shulman's-Splitting-Construction` of `UF.Size`, a statement in
+    `Shulman's-Splitting-Construction` of [`UF.Size`](../html/UF.Size.html), a statement in
     `𝓤ω`, without its hypothesis `Fun-Ext`, which every theorem that
     uses it assumes, as Claude recommended.
 
@@ -133,9 +143,9 @@ and their regeneration 1½ hours more.
    projection, so that the hypotheses of everything that calls it are
    rendered by their instances, and its own value, which AnTT has no
    type for, is left out.
-10. **All of `source/Ordinals` as roots.** The 76 modules of
+10. **All of [`source/Ordinals`](../source/Ordinals/) as roots.** The 76 modules of
     `source/Ordinals` are listed one by one, as those of
-    `source/TypeTopology` are, since a module contributes its own
+    [`source/TypeTopology`](../source/TypeTopology/) are, since a module contributes its own
     declarations and what they use.
 11. **`Definition-7-2` by the translator.** A hand repair repeats the
     generated statement, and the generated statement of `Definition-7-2`
@@ -147,7 +157,7 @@ and their regeneration 1½ hours more.
     and several copies of the result are translated at the same time,
     the modules with the most imports first.
 13. **A repair that keeps to the setting without K.** In
-    `Locales.SIP.DistributiveLatticeSIP` Agda matches against `refl` a
+    [`Locales.SIP.DistributiveLatticeSIP`](../html/Locales.SIP.DistributiveLatticeSIP.html) Agda matches against `refl` a
     path whose two ends it had already identified, which AnTT would
     accept only with axiom K. The repair gives the two helpers that do
     this as constant functions, which compute to `refl` at `refl` as the

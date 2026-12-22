@@ -1,5 +1,9 @@
 # VibeTopology
 
+Anthropic takes full responsibility for all mistakes. (A parody of
+recent AI declarations, whose authors take full responsibility.
+Anthropic has not been asked.)
+
 This repository, VibeTopology, is an automatic translation of
 [TypeTopology](https://github.com/martinescardo/TypeTopology) from
 [Agda](https://agda.readthedocs.io/) to
@@ -25,13 +29,16 @@ made at Martin's request by [Claude](https://www.anthropic.com/claude),
 [Anthropic](https://www.anthropic.com)'s AI model, with the
 translator [`agda2antt`](translator/), and checked by AnTT. It restates
 TypeTopology so that a second checker can read it, and every page of it
-leads back to the original.
+leads back to the original. [`Recursion.md`](Recursion.md) tells how
+each of TypeTopology's recursions was reduced to the eliminators that
+AnTT checks.
 
 ## Who wrote this
 
 The creator of this repository didn't create any section themselves.
 Everything was prompted. With a **lot** of prompts.
-[`Human-declaration.md`](Human-declaration.md) says so formally.
+[`Human-declaration.md`](Human-declaration.md) says so formally, and
+[`Prompts.md`](Prompts.md) reconstructs the prompts themselves.
 
 ## In a hurry?
 
@@ -45,7 +52,8 @@ Everything was prompted. With a **lot** of prompts.
 - **What it tells us.** Every recursion in it reduces to the eliminators
   of AnTT's data types, and the one inductive-recursive definition to an
   indexed family, one universe up. [What the translation tells
-  us](#what-the-translation-tells-us) has the short answers.
+  us](#what-the-translation-tells-us) has the short answers, and
+  [`Recursion.md`](Recursion.md) the whole story.
 - **Spotted a difference?** If a statement here differs from
   TypeTopology's, please tell us by [opening an
   issue](https://github.com/martinescardo/VibeTopology/issues).
@@ -319,7 +327,8 @@ induction-recursion, and close with trust.
 
 **Short answer:** every recursion in the library reduces to the
 eliminators of AnTT's data types, and AnTT has checked each one in that
-form.
+form. [`Recursion.md`](Recursion.md) tells the whole story, kind of
+recursion by kind of recursion.
 
 AnTT's kernel knows no recursion other than the eliminators of data
 types. Its elaborator turns each structural recursion into eliminators,
@@ -423,7 +432,7 @@ The library is made with 2.8.0, which keeps them by name.
 - The rest of TypeTopology and its
   [`deprecated`](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)
   modules, 434 modules in all. In the test runs AnTT admits 22,640 of
-  the 22,908 declarations of the rest and nearly all of `deprecated`,
+  the 22,908 declarations of the rest and nearly all of [`deprecated`](html/deprecated.html),
   and the whole library is being made again with them now.
 - The nested data types: the formulas `E` of
   [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html),
@@ -464,12 +473,12 @@ The library is made with 2.8.0, which keeps them by name.
   - [`overrides/`](translation/overrides/), the hand repairs, and
     [`retired/`](translation/retired/), the repairs that the translator
     has since learned to do without;
-  - [`regen.sh`](translation/regen.sh), which makes `source/` and
-    `residue/` from scratch;
+  - [`regen.sh`](translation/regen.sh), which makes [`source/`](source/) and
+    [`residue/`](residue/) from scratch;
   - [`check-linux.sh`](translation/check-linux.sh), which checks the
     library on Linux with both of AnTT's kernels;
-  - [`render-html.py`](translation/render-html.py), which writes `html/`
-    from `source/` with AnTT's `antt tokens`. It reads
+  - [`render-html.py`](translation/render-html.py), which writes [`html/`](html/)
+    from [`source/`](source/) with AnTT's `antt tokens`. It reads
     [`FIXITIES.tsv`](translation/FIXITIES.tsv), the fixities of
     TypeTopology's operators, [`Agda.css`](translation/Agda.css), the
     stylesheet, and [`ORIGINS.tsv`](translation/ORIGINS.tsv), the place
@@ -480,11 +489,16 @@ The library is made with 2.8.0, which keeps them by name.
   says how to apply them,
   [`agda2antt-changes.patch`](translator/agda2antt-changes.patch) is the
   patch, and [`CHANGES.md`](translator/CHANGES.md) describes each change.
+- [`Recursion.md`](Recursion.md) tells how each recursion of
+  TypeTopology was reduced to the eliminators that AnTT checks, and how
+  its one inductive-recursive definition became an indexed family.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) says where contributions go: to
   TypeTopology, since this repository is a mirror translation of it.
 - [`Human-declaration.md`](Human-declaration.md) declares that the only
   human contribution here is Martin's prompts, which got the translation
   done and discussed it.
+- [`Prompts.md`](Prompts.md) reconstructs those prompts, day by day, and
+  says what such a reconstruction can and cannot show.
 - [`docs/`](docs/) tells how the translation was done:
   - [`changes-needed.md`](docs/changes-needed.md), every change needed,
     in one place;

@@ -1,6 +1,6 @@
 # The working log
 
-A dated account of the translation of TypeTopology into AnTT: what was
+A dated account of the translation of [TypeTopology](https://github.com/martinescardo/TypeTopology) into [AnTT](https://github.com/anthropics/rattle/tree/main/antt): what was
 done, the figures after each step, and the decisions taken, as it was
 kept during the work. The list of changes to the translator is in
 [`translator/CHANGES.md`](../translator/CHANGES.md), the hand repairs
@@ -28,17 +28,18 @@ such a declaration.
 
 ## 2026-12-20
 
-- Work on the closure of `source/TypeTopology`, the modules that
+- Work on the closure of [`source/TypeTopology`](../source/TypeTopology/), the modules that
   `TypeTopology/index.lagda` imports: 11,243 declarations, 10,171
   admitted in the morning.
 - Translator changes for pairs matched under constructors, functions
   that call each other, dotted arguments, levels, literals and module
   copies, and three hand repairs, `mult-commutativity`, `recurs` and
   `𝔻-sequence-unfolds`, then a fourth, `id-is-vv-equiv`. The repair of
-  `β` in `MLTT.List` was retired, since the translator now writes it.
+  `β` in [`MLTT.List`](../html/MLTT.List.html) was retired, since the translator now writes it.
 - In the evening: 11,362 declarations, 10,998 admitted. The closure of
   UF has 7,566 of 7,743 admitted, and MLTT remains 660 of 660. Outside
-  the inductive-recursive codes of `Ordinals.InductiveRecursiveCodesInterpretations`
+  the inductive-recursive codes of
+  [`Ordinals.InductiveRecursiveCodesInterpretations`](../html/Ordinals.InductiveRecursiveCodesInterpretations.html)
   everything is admitted except seven declarations whose own type is
   `𝓤ω`, which AnTT has no type for. Their records and definitions over
   levels, which take their place, are admitted.
@@ -48,7 +49,7 @@ such a declaration.
   synonyms for the old constructors, so `E` moves from `𝓤₀` to `𝓤₁`.
   Two further edits follow from this: one level in `⌜Σ⌝-＝`, and
   `Definition-7-1 : 𝓤₁ ̇` in the Article and the Extended Abstract.
-  Agda accepts the result. The change is
+  [Agda](https://agda.readthedocs.io/) accepts the result. The change is
   `~/claude/VibeTopology/translation/ir-codes.patch`.
 - Translator: a new pass, `nested.rs`, takes apart a constructor field
   whose type is a record over the data type, `ν₀ : Σ E'` becoming
@@ -88,11 +89,11 @@ such a declaration.
   copy, as a public function does (`e-lc`), and a passed-in recursive
   call that reaches a where-helper twice is one argument (`f-is-order-
   preserving`, `γ` in `Κ-agreement`). The copy for `delete` in
-  `MLTT.List` makes its hand repair unnecessary, and the repair moved
-  to `translation/retired/`.
-- `regen.sh` now applies `ir-codes.patch`, and the VibeTopology README
+  [`MLTT.List`](../html/MLTT.List.html) makes its hand repair unnecessary, and the repair moved
+  to [`translation/retired/`](../translation/retired/).
+- [`regen.sh`](../translation/regen.sh) now applies [`ir-codes.patch`](../translation/ir-codes.patch), and the VibeTopology README
   describes it.
-- Full runs: with `ir-codes.patch`, TT 11,352 of 11,386 admitted (1
+- Full runs: with [`ir-codes.patch`](../translation/ir-codes.patch), TT 11,352 of 11,386 admitted (1
   refused, 4 holes, 29 blocked); without it, 10,990 of 11,355, as
   before. UF 7,560 of 7,737, MLTT 660 of 660. No declaration that was
   admitted before is lost. The translator's 176 tests pass.
@@ -113,7 +114,7 @@ such a declaration.
 - Translator: a passed-in recursive call that is an earlier one at
   other values is the earlier argument applied to those values. This
   settles `gf` in `Κ-agreement`.
-- Full runs: with `ir-codes.patch`, TT 11,380 of 11,388 admitted. The
+- Full runs: with [`ir-codes.patch`](../translation/ir-codes.patch), TT 11,380 of 11,388 admitted. The
   eight left are `propositional-truncations-exist`,
   `general-set-quotients-exist⁼` and `general-set-quotients-exist⁺`,
   whose types are in `𝓤ω`, and five declarations that use them whole
@@ -124,24 +125,25 @@ such a declaration.
   Extended Abstract are otherwise admitted in full. UF 7,560 of 7,737
   and MLTT 660 of 660, as before; no run lost a declaration. The
   translator's 176 tests pass.
-- Martin chose to install the translation of `source/TypeTopology` in
-  VibeTopology. `translation/ROOTS` now lists the 39 modules of
-  `source/TypeTopology` after the MLTT modules, and `regen.sh` is
+- Martin chose to install the translation of [`source/TypeTopology`](../source/TypeTopology/) in
+  VibeTopology. [`translation/ROOTS`](../translation/ROOTS) now lists the 39 modules of
+  `source/TypeTopology` after the MLTT modules, and [`regen.sh`](../translation/regen.sh) is
   running from scratch into `~/.cache/VibeTopology-regen-tt`.
-- Martin's order for what follows: `source/Ordinals`, then
-  `source/Groups`. At the pinned version these hold 76 and 29 modules,
-  all with `--safe`. `Ordinals.ToppedAdditionProperties` is the one
+- Martin's order for what follows: [`source/Ordinals`](../source/Ordinals/), then
+  [`source/Groups`](../source/Groups/). At the pinned version these hold 76 and 29 modules,
+  all with `--safe`. [`Ordinals.ToppedAdditionProperties`](../html/Ordinals.ToppedAdditionProperties.html) is the one
   module that `Ordinals.index` leaves out; it is translated with the
   rest of the directory.
-- Started the Agda stage for `source/Ordinals` and `source/Groups` (105
-  modules) in a work copy of their own, `~/.cache/VibeTopology-og`,
-  with both source patches, alongside the regeneration of
-  `source/TypeTopology`.
-- `regen.sh` finished and the result is installed in
-  `~/claude/VibeTopology` (`source/`, `residue/`), checked in place:
+- Started the Agda stage for [`source/Ordinals`](../source/Ordinals/)
+  and [`source/Groups`](../source/Groups/) (105 modules) in a work copy
+  of their own, `~/.cache/VibeTopology-og`, with both source patches,
+  alongside the regeneration of
+  [`source/TypeTopology`](../source/TypeTopology/).
+- [`regen.sh`](../translation/regen.sh) finished and the result is installed in
+  `~/claude/VibeTopology` ([`source/`](../source/), [`residue/`](../residue/)), checked in place:
   336 modules, 10,025 declarations, all admitted. Before pruning,
   10,033 declarations: MLTT 514 of 514, the modules of
-  `source/TypeTopology` 4,381 of 4,383 (the two blocked are
+  [`source/TypeTopology`](../source/TypeTopology/) 4,381 of 4,383 (the two blocked are
   `Definition-2-16` and `Prose-set-replacement-and-quotients`), what
   they use from elsewhere 5,125 of 5,131 (the three 𝓤ω holes and three
   declarations blocked by them). Every declaration of the
@@ -150,8 +152,8 @@ such a declaration.
 
 ## 2026-12-20, late night: Ordinals and Groups, first measurement
 
-- Agda stage and translation of the 105 modules of `source/Ordinals`
-  and `source/Groups`, with the current translator (run og1): 12,117
+- Agda stage and translation of the 105 modules of [`source/Ordinals`](../source/Ordinals/)
+  and [`source/Groups`](../source/Groups/), with the current translator (run og1): 12,117
   declarations in their closure, 10,709 admitted, 50 rejected, 25
   holes, 1,333 blocked. Not admitted, by directory: Ordinals 694,
   Groups 611, and a few in Quotient, EGroups, Iterative, Relations.
@@ -159,10 +161,10 @@ such a declaration.
   `general-set-quotients-exist` (172, a 𝓤ω hole), `PSL2Z` (114),
   `S-edge` (69), `exponentiationᴸ` (55). Most rejections in Ordinals
   are "too many arguments for this constructor", in
-  `Ordinals.Exponentiation.DecreasingList`.
+  [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html).
 - Translator, omega.rs `drop_unused_data_parameters`: a parameter in
   `𝓤ω` that a data type never uses (`ua` and `pt` of `is-decreasing`,
-  module parameters of `Ordinals.Exponentiation.DecreasingList`) was
+  module parameters of [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html)) was
   taken out of the data type, its constructors' types and its
   mentions, but not out of the constructor terms, which the dump
   writes with the parameters first; every use of a constructor then
@@ -199,14 +201,14 @@ such a declaration.
   it then stops at "an argument between an index and the matched
   argument depends on the index". No effect on any run, so reverted.
 - Hand repair (override) for `is-decreasing-pr₂-swap-tails` in
-  `Ordinals.Exponentiation.DecreasingList`: the pairs stay whole and
+  [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html): the pairs stay whole and
   the two `refl` matches become `transport`; the clause for an empty
   list, which Agda leaves out, is absurd. Run og10: 11,271 admitted
   (from 11,066), 9 rejected, 33 holes, 809 blocked; nothing lost.
-- Retired the hand repair of `recurs` (`Ordinals.Fin`), which
+- Retired the hand repair of `recurs` ([`Ordinals.Fin`](../html/Ordinals.Fin.html)), which
   generalize.rs now writes itself: without it the TT run admits
   11,381 of 11,389 (the extra declaration is `recurs-gen`). The file is
-  in `translation/retired/Ordinals.Fin/`. To do at the next install in
+  in [`translation/retired/Ordinals.Fin/`](../translation/retired/Ordinals.Fin/). To do at the next install in
   VibeTopology: the README's "Hand repairs" section loses `recurs` and
   gains `is-decreasing-pr₂-swap-tails`.
 - uncurry.rs, functions that call themselves and match a record
@@ -220,7 +222,7 @@ such a declaration.
   that passed.rs leaves the tail `l` alone and the call it passes in,
   at the parent's `xs`, is structural. og11 11,278, og14 11,385
   admitted (19 rejected, 26 holes, 741 blocked); nothing lost.
-- Hand repairs in `Ordinals.Exponentiation.DecreasingList`, all for
+- Hand repairs in [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html), all for
   Agda clauses that match `refl` inside a pair or write a dot inside a
   pair (AnTT's pair patterns bind variables only; a translator pass
   would have to rebuild the types of each clause's variables before
@@ -290,21 +292,20 @@ such a declaration.
     {𝓤 𝓥 𝓦} r = general-set-quotients-exist⁼₃ r`. The chain of names is
     followed, and arguments that the name leaves unused (the article
     module's hypotheses) are left out.
-  - A definition whose value is a record in Setω and whose clause
-    leaves out its last arguments, as
-    `Prose-set-replacement-and-quotients = set-quotients-from-set-replacement`,
-    binds them first, and so gets its parts like the other definitions
-    of this kind: `Prose-set-replacement-and-quotients₂` and `₃`, which
-    call the parts of `set-quotients-from-set-replacement` with
-    function and propositional extensionality given by univalence at
-    each level.
-  With these, nothing uses the declarations in Setω any more
-  (`propositional-truncations-exist`, `general-set-quotients-exist⁼`
-  and `⁺`, the three names, `set-quotients-from-set-replacement`,
-  `Prose-set-replacement-and-quotients`), and the translator takes
-  them out, as it already did for `large-set-quotients` and others:
-  AnTT has no Setω, and each of them is rendered by its family over
-  levels, every member of which is admitted.
+  - A definition whose value is a record in Setω and whose clause leaves
+    out its last arguments, as `Prose-set-replacement-and-quotients =
+    set-quotients-from-set-replacement`, binds them first, and so gets
+    its parts like the other definitions of this kind:
+    `Prose-set-replacement-and-quotients₂` and `₃`, which call the parts
+    of `set-quotients-from-set-replacement` with function and
+    propositional extensionality given by univalence at each level. With
+    these, nothing uses the declarations in Setω any more
+    (`propositional-truncations-exist`, `general-set-quotients-exist⁼`
+    and `⁺`, the three names, `set-quotients-from-set-replacement`,
+    `Prose-set-replacement-and-quotients`), and the translator takes
+    them out, as it already did for `large-set-quotients` and others:
+    AnTT has no Setω, and each of them is rendered by its family over
+    levels, every member of which is admitted.
 - Regression with the new binary: tt40 10,999 (+8), uf33 7,560,
   mltt-s27 660/660, og26 11,673; nothing lost in any. Binary installed,
   patch made again by a plain diff (41 files), AnTT apart from the
@@ -321,10 +322,10 @@ such a declaration.
 - At Martin's request, ~/claude/VibeTopology became a git repository and
   was pushed as the private GitHub repository martinescardo/VibeTopology
   (version 83b25584, committed under Martin's name only). Added for it:
-  `translator/` (the patch of translator changes, `CHANGES.md` with
+  [`translator/`](../translator/) (the patch of translator changes, [`CHANGES.md`](../translator/CHANGES.md) with
   their description, and a README naming AnTT version 3237c1496) and
-  `docs/` (`how-it-was-done.md`, an account of the work with its ups
-  and downs, and `log.md`, a copy of this log). The README points to
+  [`docs/`](../docs/) ([`how-it-was-done.md`](../docs/how-it-was-done.md), an account of the work with its ups
+  and downs, and [`log.md`](../docs/log.md), a copy of this log). The README points to
   both and describes the tools by the repository's own files. Martin
   left the choices to me: the repository is VibeTopology itself, AnTT
   is not included, and the account was pushed for him to revise there.
@@ -854,7 +855,7 @@ State at the pause:
   changes); bin/agda2antt is still frozen19. cargo test passes on the
   source. To continue: rebuild (target dir is per machine), install,
   regenerate the patch from a pristine copy of AnTT's translator (the
-  pd3/a tree was in euler's scratchpad; recreate it from Rattle commit
+  pd3/a tree was in euler's scratchpad; recreate it from [Rattle](https://github.com/anthropics/rattle) commit
   3237c1496).
 - Local to euler, not synced: work copies ~/.cache/VibeTopology-og,
   -ff, -various, -tt-ir, -uf-measure, -work, the run outputs in
@@ -874,7 +875,7 @@ State at the pause:
 
 - rustup installed with Homebrew (keg-only, no change to the shell
   profile) and AnTT's toolchain nightly-2026-08-15 downloaded, with
-  Martin's agreement. Claude Code upgraded to 2.1.353.
+  Martin's agreement. [Claude](https://www.anthropic.com/claude) Code upgraded to 2.1.353.
 - frozen23 built, cargo test 176 passed, installed in bin/ (frozen19
   kept in ~/.cache/VibeTopology-bin). The figures of euler came out
   again: mltt 660, ff 1,725, og 12,126, uf 7,750 of 7,835, various
@@ -1026,7 +1027,8 @@ State at the pause:
 
 ## 2026-12-21, night: source/DomainTheory and source/Locales (test runs)
 
-- 138 modules, type-checked with Agda; dumps in ~/.cache/VibeTopology-dlall.
+- 138 modules, type-checked with Agda; dumps in
+  ~/.cache/VibeTopology-dlall.
 - First run: the translator overflowed its stack while writing.
 - Three changes to the translator (not yet frozen): omega.rs treats a
   record in a universe whose parameters include hypotheses in 𝓤ω, with
@@ -1129,17 +1131,19 @@ State at the pause:
   has checked the 569 roots there), type-checks the 418 there once, and
   dumps them with two workers from a queue, as regen.sh does. Work folder
   ~/.cache/VibeTopology-rest, log ~/.cache/VibeTopology-rest.log.
-- Agda stopped at EffectfulForcing.MFPSAndVariations.LambdaCalculusVersionOfMFPS:
-  `mod (x ∷ s)` is ambiguous. Its module `examples` writes `open import
+- Agda stopped at
+  EffectfulForcing.MFPSAndVariations.LambdaCalculusVersionOfMFPS: `mod
+  (x ∷ s)` is ambiguous. Its module `examples` writes `open import
   MLTT.Athenian using (List)` and `open List`, and opening the data
   type's module gives the built-in `_∷_` at its own fixity, infixr 5,
-  where builtins.patch renames it at infixr 3 on import; the constructors
-  `_∷_` of EffectfulForcing.MFPSAndVariations.Continuity are infixr 3, and
-  Agda resolves overloaded constructors only at equal fixities. Fixed by
-  one more hunk of builtins.patch, a consequence of the built-in lists:
-  `open import MLTT.Athenian using (List ; [] ; _∷_)` in place of the two
-  lines. It is the only `open List` in TypeTopology. builtins.patch now
-  changes 8 modules. rdump.sh made to carry on after such a fix.
+  where builtins.patch renames it at infixr 3 on import; the
+  constructors `_∷_` of EffectfulForcing.MFPSAndVariations.Continuity
+  are infixr 3, and Agda resolves overloaded constructors only at equal
+  fixities. Fixed by one more hunk of builtins.patch, a consequence of
+  the built-in lists: `open import MLTT.Athenian using (List ; [] ;
+  _∷_)` in place of the two lines. It is the only `open List` in
+  TypeTopology. builtins.patch now changes 8 modules. rdump.sh made to
+  carry on after such a fix.
 - With the fix, Agda type-checked the rest in 47 s more (13:10), and the
   418 modules were dumped by 13:25, two at a time. Test run rest1 (dl21).
 - rest1 (dl21): 18,981 of 21,793 admitted, 57 rejected, 32 holes, 2,723
@@ -1211,7 +1215,7 @@ State at the pause:
   that a public version can carry a list of what is not done yet.
 - translation/origins.py writes translation/ORIGINS.tsv: for each
   declaration, the page and anchor of its definition in TypeTopology's
-  html (local html of 949fc5d5, whose anchors agree with the published
+  html (local html of [949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/), whose anchors agree with the published
   pages checked). Named anchors 13,567; the only definition of its name in
   the page 8,591; where-functions found as the first definition of their
   name after a parent that uses them 6,932; copies made by module
@@ -1232,16 +1236,16 @@ State at the pause:
   each recursion to eliminators, and a final section "Shortcomings, and
   what is not done yet" says the rest, including that Claude wrote the
   translator's changes, the repairs and the documents.
-- Martin asked the README to say loudly, and nicely, that TypeTopology was
-  created by people for people and that this is a mechanical translation.
-  The README now opens with that paragraph (contributors linked, TypeTopology
-  as the place to read and cite), followed by who made the translation
-  (Claude, at Martin's request, with agda2antt). The html index says the
-  same.
+- Martin asked the README to say loudly, and nicely, that TypeTopology
+  was created by people for people and that this is a mechanical
+  translation. The README now opens with that paragraph (contributors
+  linked, TypeTopology as the place to read and cite), followed by who
+  made the translation (Claude, at Martin's request, with agda2antt).
+  The html index says the same.
 - Martin: "I trust you and so do as you suggest" on the Linux check.
-  translation/check-linux.sh builds AnTT at 3237c1496 on x86-64 Linux, runs
-  `antt check source` with a fresh cache, then `antt-core` (proved kernel)
-  on that cache; .github/workflows/check-linux.yml runs it on GitHub only
-  when started by hand, meant for once the repository is public. Neither
-  has been run: macOS has no cache and no proved kernel, and there is no
-  Linux machine here.
+  translation/check-linux.sh builds AnTT at 3237c1496 on x86-64 Linux,
+  runs `antt check source` with a fresh cache, then `antt-core` (proved
+  kernel) on that cache; .github/workflows/check-linux.yml runs it on
+  GitHub only when started by hand, meant for once the repository is
+  public. Neither has been run: macOS has no cache and no proved kernel,
+  and there is no Linux machine here.
