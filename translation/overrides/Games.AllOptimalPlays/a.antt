@@ -1,0 +1,20 @@
+from VibeTopology.MLTT.Pi use id, ◌∘◌
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.List use is-non-empty
+from VibeTopology.MonadOnTypes.NonEmptyList use List⁺
+
+-- OVERRIDE (hand-written), the block of a. Agda's a matches a pair inside a list inside
+-- a pair, (([] , ν) ∷ _) , _ and (((r ∷ _) , _) ∷ _) , _, which antt has no spelling for. Here
+-- a-split matches the list, and a-split-cons the first list in it, given as its two components.
+abbrev a-split-cons {𝓥 𝓦₀} : (R : ◌̇ {𝓦₀}) → (R_is_discrete : is-discrete {𝓦₀} R) → (l : List {𝓦₀} R) → (ν : is-non-empty {𝓦₀} {X = R} l) → (xs : List {𝓦₀} (List⁺ {𝓦₀} R)) → (x₂ : is-non-empty {𝓦₀} {X = List⁺ {𝓦₀} R} (◌∷◌ (record { pr₁ = l ; pr₂ = ν }) xs)) → ◌＝◌ {𝓦₀} {X = R} (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor (List⁺ {𝓦₀} R)} {Y = List⁺ {𝓦₀} R} {Z = λ v. R} (head⁺ {𝓦₀} {X = R}) ((𝕃⁺₂ {𝓦₀, 𝓦₀}).ext (List⁺ {𝓦₀} R) R (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = List⁺ {𝓦₀} R} {Y = R} {Z = λ x'. (𝕃⁺₁ {𝓦₀}).functor R} ((𝕃⁺₁ {𝓦₀}).η R) (head⁺ {𝓦₀} {X = R}))) record { pr₁ = (◌∷◌ (record { pr₁ = l ; pr₂ = ν }) xs) ; pr₂ = x₂ }) (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor ((𝕃⁺₁ {𝓦₀}).functor R)} {Y = List⁺ {𝓦₀} R} {Z = λ v. R} (head⁺ {𝓦₀} {X = R}) ((𝕃⁺₂ {𝓦₀, 𝓦₀}).ext ((𝕃⁺₁ {𝓦₀}).functor R) R (id {𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor R})) record { pr₁ = (◌∷◌ (record { pr₁ = l ; pr₂ = ν }) xs) ; pr₂ = x₂ })
+a-split-cons R R_is_discrete [] ν xs x₂ = 𝟘-elim {𝓦₀, 𝓦₀} ν
+a-split-cons R R_is_discrete (◌∷◌ r rs) ν xs x₂ = refl
+
+abbrev a-split {𝓥 𝓦₀} : (R : ◌̇ {𝓦₀}) → (R_is_discrete : is-discrete {𝓦₀} R) → (x₁' : List {𝓦₀} (List⁺ {𝓦₀} R)) → (x₂ : is-non-empty {𝓦₀} {X = List⁺ {𝓦₀} R} x₁') → ◌＝◌ {𝓦₀} {X = R} (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor (List⁺ {𝓦₀} R)} {Y = List⁺ {𝓦₀} R} {Z = λ v. R} (head⁺ {𝓦₀} {X = R}) ((𝕃⁺₂ {𝓦₀, 𝓦₀}).ext (List⁺ {𝓦₀} R) R (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = List⁺ {𝓦₀} R} {Y = R} {Z = λ x'. (𝕃⁺₁ {𝓦₀}).functor R} ((𝕃⁺₁ {𝓦₀}).η R) (head⁺ {𝓦₀} {X = R}))) record { pr₁ = x₁' ; pr₂ = x₂ }) (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor ((𝕃⁺₁ {𝓦₀}).functor R)} {Y = List⁺ {𝓦₀} R} {Z = λ v. R} (head⁺ {𝓦₀} {X = R}) ((𝕃⁺₂ {𝓦₀, 𝓦₀}).ext ((𝕃⁺₁ {𝓦₀}).functor R) R (id {𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor R})) record { pr₁ = x₁' ; pr₂ = x₂ })
+a-split R R_is_discrete [] x₂ = 𝟘-elim {𝓦₀, 𝓦₀} x₂
+a-split R R_is_discrete (◌∷◌ x xs) x₂ = a-split-cons {𝓥, 𝓦₀} R R_is_discrete (x).pr₁ (x).pr₂ xs x₂
+
+abbrev pub a {𝓥 𝓦₀} : (R : ◌̇ {𝓦₀}) → (R_is_discrete : is-discrete {𝓦₀} R) → ◌∼◌ {𝓦₀, 𝓦₀} ((𝕃⁺₁ {𝓦₀}).functor (List⁺ {𝓦₀} R)) (λ v. R) (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor (List⁺ {𝓦₀} R)} {Y = List⁺ {𝓦₀} R} {Z = λ v. R} (head⁺ {𝓦₀} {X = R}) ((𝕃⁺₂ {𝓦₀, 𝓦₀}).ext (List⁺ {𝓦₀} R) R (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = List⁺ {𝓦₀} R} {Y = R} {Z = λ x'. (𝕃⁺₁ {𝓦₀}).functor R} ((𝕃⁺₁ {𝓦₀}).η R) (head⁺ {𝓦₀} {X = R})))) (◌∘◌ {𝓦₀, 𝓦₀, 𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor ((𝕃⁺₁ {𝓦₀}).functor R)} {Y = List⁺ {𝓦₀} R} {Z = λ v. R} (head⁺ {𝓦₀} {X = R}) ((𝕃⁺₂ {𝓦₀, 𝓦₀}).ext ((𝕃⁺₁ {𝓦₀}).functor R) R (id {𝓦₀} {X = (𝕃⁺₁ {𝓦₀}).functor R})))
+a R R_is_discrete = λ x'. a-split {𝓥, 𝓦₀} R R_is_discrete (x').pr₁ (x').pr₂

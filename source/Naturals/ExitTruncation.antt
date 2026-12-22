@@ -10,7 +10,6 @@ from VibeTopology.MLTT.Sigma use Sigma, uncurry, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Order use Order-ℕ-ℕ, Strict-Order-ℕ-ℕ, ≤-anti
-from VibeTopology.Notation.General use type-of
 from VibeTopology.UF.Hedberg use wconstant
 from VibeTopology.UF.Subsingletons use is-prop-valued-family, to-subtype-＝
 pub mod exit-truncations
@@ -21,17 +20,17 @@ I₀ A δ A' δ' n aₙ₊₁ j aⱼ₊₁ b ν₀ zero a₀ = 𝟘-elim {0, 0} 
 I₀ A δ A' δ' n aₙ₊₁ j aⱼ₊₁ b ν₀ (succ i) aᵢ₊₁ = b i aᵢ₊₁
 
 -- @generated I
-abbrev pub I {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (δ : (n : ℕ) → A n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A k)) → (A' : ℕ → ◌̇ {𝓤}) → (δ' : (n : ℕ) → A' n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A' k)) → (n : ℕ) → (aₙ₊₁ : A' (succ n)) → (rec : Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' (succ k)) ((i : ℕ) → A' (succ i) → (Order-ℕ-ℕ).◌≤◌ k i))) → (x : type-of {𝓤} {X = MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ j. ◌×'◌ {𝓤, 𝓤} (A' (succ j)) ((i : ℕ) → A' (succ i) → (Order-ℕ-ℕ).◌≤◌ j i))} rec) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' k) ((i : ℕ) → A' i → (Order-ℕ-ℕ).◌≤◌ k i))
-I A δ A' δ' n aₙ₊₁ rec r = Cases {𝓤, 𝓤, 𝓤} {X = A' zero} {Y = ¬◌ {𝓤} (A' zero)} {A = MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ v. ◌×'◌ {𝓤, 𝓤} (A' v) ((i : ℕ) → A' i → (Order-ℕ-ℕ).◌≤◌ v i))} (δ' (succ n) aₙ₊₁ zero record {  }) (λ a₀. record { pr₁ = zero ; pr₂ = record { pr₁ = a₀ ; pr₂ = λ i aᵢ. record {  } } }) (λ ν₀. record { pr₁ = succ (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = I₀ {𝓤} A δ A' δ' n aₙ₊₁ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ ν₀ } })
+abbrev pub I {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (δ : (n : ℕ) → A n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A k)) → (A' : ℕ → ◌̇ {𝓤}) → (δ' : (n : ℕ) → A' n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A' k)) → (n : ℕ) → (aₙ₊₁ : A' (succ n)) → (x : MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ j. ◌×'◌ {𝓤, 𝓤} (A' (succ j)) ((i : ℕ) → A' (succ i) → (Order-ℕ-ℕ).◌≤◌ j i))) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' k) ((i : ℕ) → A' i → (Order-ℕ-ℕ).◌≤◌ k i))
+I A δ A' δ' n aₙ₊₁ r = Cases {𝓤, 𝓤, 𝓤} {X = A' zero} {Y = ¬◌ {𝓤} (A' zero)} {A = MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ v. ◌×'◌ {𝓤, 𝓤} (A' v) ((i : ℕ) → A' i → (Order-ℕ-ℕ).◌≤◌ v i))} (δ' (succ n) aₙ₊₁ zero record {  }) (λ a₀. record { pr₁ = zero ; pr₂ = record { pr₁ = a₀ ; pr₂ = λ i aᵢ. record {  } } }) (λ ν₀. record { pr₁ = succ (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = I₀ {𝓤} A δ A' δ' n aₙ₊₁ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ ν₀ } })
 
 -- @generated II
-abbrev pub II {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (δ : (n : ℕ) → A n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A k)) → (A' : ℕ → ◌̇ {𝓤}) → (δ' : (n : ℕ) → A' n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A' k)) → (n : ℕ) → (aₙ₊₁ : A' (succ n)) → (rec1 : Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' (succ k)) ((i : ℕ) → A' (succ i) → (Order-ℕ-ℕ).◌≤◌ k i))) → (rec2 : ((n' : ℕ) → A' (succ n') → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n' → is-decidable {𝓤} (A' (succ k))) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' (succ k)) ((i : ℕ) → A' (succ i) → (Order-ℕ-ℕ).◌≤◌ k i))) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' k) ((i : ℕ) → A' i → (Order-ℕ-ℕ).◌≤◌ k i))
-II A δ A' δ' n aₙ₊₁ rec1 rec2 = I {𝓤} A δ A' δ' n aₙ₊₁ rec1 (rec2 (λ n' aₙ₊₁' j. δ' (succ n') aₙ₊₁' (succ j)))
+abbrev pub II {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (δ : (n : ℕ) → A n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A k)) → (A' : ℕ → ◌̇ {𝓤}) → (δ' : (n : ℕ) → A' n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A' k)) → (n : ℕ) → (aₙ₊₁ : A' (succ n)) → (rec : ((n' : ℕ) → A' (succ n') → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n' → is-decidable {𝓤} (A' (succ k))) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' (succ k)) ((i : ℕ) → A' (succ i) → (Order-ℕ-ℕ).◌≤◌ k i))) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' k) ((i : ℕ) → A' i → (Order-ℕ-ℕ).◌≤◌ k i))
+II A δ A' δ' n aₙ₊₁ rec = I {𝓤} A δ A' δ' n aₙ₊₁ (rec (λ n' aₙ₊₁' j. δ' (succ n') aₙ₊₁' (succ j)))
 
 -- @generated μ
 abbrev pub μ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (δ : (n : ℕ) → A n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A k)) → (A' : ℕ → ◌̇ {𝓤}) → (x : (n : ℕ) → A' n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A' k)) → (n : ℕ) → (x' : A' n) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A' k) ((i : ℕ) → A' i → (Order-ℕ-ℕ).◌≤◌ k i))
 μ A δ A' δ' zero a₀ = record { pr₁ = zero ; pr₂ = record { pr₁ = a₀ ; pr₂ = λ i aᵢ. record {  } } }
-μ A δ A' δ' (succ n) aₙ₊₁ = II {𝓤} A δ A' δ' n aₙ₊₁ (μ {𝓤} A δ (λ x. A' (succ x)) (λ n' aₙ₊₁' j. δ' (succ n') aₙ₊₁' (succ j)) n aₙ₊₁) (λ x. μ {𝓤} A δ (λ x'. A' (succ x')) x n aₙ₊₁)
+μ A δ A' δ' (succ n) aₙ₊₁ = II {𝓤} A δ A' δ' n aₙ₊₁ (λ x. μ {𝓤} A δ (λ x'. A' (succ x')) x n aₙ₊₁)
 
 -- @generated minimal-witness⁺
 abbrev pub minimal-witness⁺ {𝓤} : (A : ℕ → ◌̇ {𝓤}) → (δ : (n : ℕ) → A n → (k : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ k n → is-decidable {𝓤} (A k)) → (x : Sigma {0, 𝓤} ℕ A) → Sigma {0, 𝓤} ℕ (λ k. ◌×'◌ {𝓤, 𝓤} (A k) ((i : ℕ) → A i → (Order-ℕ-ℕ).◌≤◌ k i))

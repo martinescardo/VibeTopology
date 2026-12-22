@@ -42,9 +42,9 @@ Everything was prompted. With a **lot** of prompts.
 
 - **What it is.** TypeTopology, translated from Agda into AnTT by a
   machine, and checked again by AnTT, declaration by declaration.
-- **How much.** 42,138 declarations, all admitted by AnTT, with the rest
-  of TypeTopology on its way in. [What is in it](#what-is-in-it) has the
-  table.
+- **How much.** All of TypeTopology's safe part: 58,783 declarations,
+  all admitted by AnTT. 442 more wait for features that AnTT is still to
+  gain. [What is in it](#what-is-in-it) has the table.
 - **Where to look.** [`html/index.html`](html/index.html), with every
   name linked to its definition here and to its original in TypeTopology.
 - **What it tells us.** Every recursion in it reduces to the eliminators
@@ -100,20 +100,12 @@ it as `from VibeTopology.MLTT.Id use ap`.
 
 ## What is in it
 
-The library holds 42,138 declarations, all admitted by AnTT. They
-translate the [MLTT modules](source/MLTT/) and those of
-[`TypeTopology`](source/TypeTopology/), [`Ordinals`](source/Ordinals/),
-[`Groups`](source/Groups/), [`Factorial`](source/Factorial/),
-[`Fin`](source/Fin/), [`Various`](source/Various/), [`UF`](source/UF/),
-[`InjectiveTypes`](source/InjectiveTypes/) and the ten directories it
-rests on, [`DomainTheory`](source/DomainTheory/) and
-[`Locales`](source/Locales/). Everything they use comes along, which
-brings in parts of further directories such as
-[`Integers`](source/Integers/) and [`Rationals`](source/Rationals/).
-
-The rest of TypeTopology and its
+The library holds 58,783 declarations, all admitted by AnTT, in 1,836
+modules. They translate every module of TypeTopology that
+[`index.lagda`](https://github.com/martinescardo/TypeTopology/blob/949fc5d5/source/index.lagda)
+gathers, the MLTT modules and the
 [`deprecated`](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)
-modules are being added now, and this section will then count them too.
+ones included: 59,225 declarations, of which 442 are left out.
 
 <details>
 <summary>The library by directory of TypeTopology</summary>
@@ -126,67 +118,100 @@ gives the same counts module by module.
 | directory | modules | declarations | admitted |
 |---|---:|---:|---:|
 | [`Agda`](source/Agda/) | 5 | 5 | 5 |
+| [`AlgebraicStructuresForcingSethood`](source/AlgebraicStructuresForcingSethood/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/AlgebraicStructuresForcingSethood)) | 17 | 276 | 276 |
 | [`Apartness`](source/Apartness/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Apartness)) | 7 | 216 | 216 |
-| [`CantorSchroederBernstein`](source/CantorSchroederBernstein/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/CantorSchroederBernstein)) | 2 | 10 | 10 |
-| [`Categories`](source/Categories/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Categories)) | 3 | 9 | 9 |
+| [`BinarySystems`](source/BinarySystems/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/BinarySystems)) | 3 | 388 | 388 |
+| [`C-Spaces`](source/C-Spaces/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/C-Spaces)) | 37 | 1,295 | 1,295 |
+| [`CantorSchroederBernstein`](source/CantorSchroederBernstein/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/CantorSchroederBernstein)) | 7 | 346 | 346 |
+| [`Cardinals`](source/Cardinals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Cardinals)) | 3 | 40 | 40 |
+| [`Categories`](source/Categories/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Categories)) | 30 | 360 | 360 |
 | [`CoNaturals`](source/CoNaturals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/CoNaturals)) | 7 | 405 | 405 |
-| [`DedekindReals`](source/DedekindReals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/DedekindReals)) | 4 | 187 | 187 |
-| [`deprecated`](source/deprecated/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)) | 3 | 30 | 30 |
-| [`DiscreteGraphicMonoids`](source/DiscreteGraphicMonoids/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/DiscreteGraphicMonoids)) | 1 | 2 | 2 |
+| [`ContinuityAxiom`](source/ContinuityAxiom/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/ContinuityAxiom)) | 5 | 214 | 214 |
+| [`Coslice`](source/Coslice/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Coslice)) | 2 | 31 | 31 |
+| [`CrossedModules`](source/CrossedModules/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/CrossedModules)) | 2 | 21 | 21 |
+| [`DedekindReals`](source/DedekindReals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/DedekindReals)) | 6 | 572 | 572 |
+| [`deprecated`](source/deprecated/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)) | 55 | 686 | 676 |
+| [`DiscreteGraphicMonoids`](source/DiscreteGraphicMonoids/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/DiscreteGraphicMonoids)) | 9 | 227 | 227 |
 | [`DomainTheory`](source/DomainTheory/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/DomainTheory)) | 120 | 4,991 | 4,991 |
-| [`Dominance`](source/Dominance/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Dominance)) | 1 | 14 | 14 |
-| [`DyadicsInductive`](source/DyadicsInductive/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/DyadicsInductive)) | 3 | 54 | 54 |
-| [`EGroups`](source/EGroups/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/EGroups)) | 11 | 280 | 280 |
+| [`Dominance`](source/Dominance/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Dominance)) | 4 | 84 | 84 |
+| [`Duploids`](source/Duploids/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Duploids)) | 38 | 403 | 403 |
+| [`Dyadics`](source/Dyadics/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Dyadics)) | 5 | 334 | 334 |
+| [`DyadicsInductive`](source/DyadicsInductive/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/DyadicsInductive)) | 3 | 57 | 57 |
+| [`EffectfulForcing`](source/EffectfulForcing/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/EffectfulForcing)) | 27 | 1,077 | 1,077 |
+| [`EGroups`](source/EGroups/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/EGroups)) | 12 | 298 | 298 |
 | [`Factorial`](source/Factorial/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Factorial)) | 5 | 171 | 171 |
+| [`Field`](source/Field/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Field)) | 2 | 28 | 28 |
 | [`Fin`](source/Fin/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Fin)) | 19 | 502 | 502 |
-| [`Groups`](source/Groups/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Groups)) | 36 | 1,639 | 1,639 |
-| [`Higgs`](source/Higgs/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Higgs)) | 1 | 13 | 13 |
+| [`Games`](source/Games/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Games)) | 44 | 1,995 | 1,812 |
+| [`gist`](source/gist/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/gist)) | 27 | 773 | 737 |
+| [`Groups`](source/Groups/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Groups)) | 36 | 1,937 | 1,865 |
+| [`Higgs`](source/Higgs/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Higgs)) | 7 | 223 | 223 |
+| [`InductiveBars`](source/InductiveBars/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/InductiveBars)) | 9 | 230 | 230 |
+| [`InfinitePigeon`](source/InfinitePigeon/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/InfinitePigeon)) | 14 | 156 | 156 |
 | [`InjectiveTypes`](source/InjectiveTypes/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/InjectiveTypes)) | 36 | 1,917 | 1,917 |
-| [`Integers`](source/Integers/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Integers)) | 8 | 435 | 435 |
-| [`Iterative`](source/Iterative/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Iterative)) | 5 | 192 | 192 |
+| [`Integers`](source/Integers/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Integers)) | 10 | 728 | 728 |
+| [`Iterative`](source/Iterative/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Iterative)) | 10 | 646 | 635 |
 | [`Lifting`](source/Lifting/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Lifting)) | 30 | 786 | 780 |
 | [`Locales`](source/Locales/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Locales)) | 221 | 6,697 | 6,697 |
-| [`MetricSpaces`](source/MetricSpaces/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/MetricSpaces)) | 1 | 11 | 11 |
-| [`MGS`](source/MGS/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/MGS)) | 66 | 2,238 | 2,238 |
-| [`MLTT`](source/MLTT/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/MLTT)) | 32 | 514 | 514 |
-| [`Modal`](source/Modal/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Modal)) | 5 | 105 | 105 |
+| [`MetricSpaces`](source/MetricSpaces/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/MetricSpaces)) | 4 | 339 | 339 |
+| [`MGS`](source/MGS/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/MGS)) | 66 | 2,246 | 2,242 |
+| [`MLTT`](source/MLTT/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/MLTT)) | 32 | 516 | 516 |
+| [`Modal`](source/Modal/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Modal)) | 5 | 107 | 107 |
+| [`MonadOnTypes`](source/MonadOnTypes/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/MonadOnTypes)) | 20 | 879 | 861 |
 | [`Naturals`](source/Naturals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Naturals)) | 17 | 760 | 760 |
 | [`Notation`](source/Notation/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Notation)) | 6 | 105 | 105 |
 | [`NotionsOfDecidability`](source/NotionsOfDecidability/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/NotionsOfDecidability)) | 12 | 793 | 793 |
-| [`OrderedTypes`](source/OrderedTypes/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/OrderedTypes)) | 8 | 161 | 161 |
+| [`OrderedTypes`](source/OrderedTypes/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/OrderedTypes)) | 50 | 1,186 | 1,180 |
 | [`Ordinals`](source/Ordinals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Ordinals)) | 146 | 6,251 | 6,251 |
-| [`PCF`](source/PCF/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/PCF)) | 4 | 154 | 154 |
-| [`Quotient`](source/Quotient/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Quotient)) | 13 | 340 | 340 |
-| [`Rationals`](source/Rationals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Rationals)) | 11 | 779 | 779 |
-| [`Relations`](source/Relations/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Relations)) | 3 | 66 | 66 |
-| [`Slice`](source/Slice/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Slice)) | 2 | 13 | 13 |
-| [`SyntheticHomotopyTheory`](source/SyntheticHomotopyTheory/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/SyntheticHomotopyTheory)) | 5 | 107 | 107 |
+| [`PathSequences`](source/PathSequences/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/PathSequences)) | 8 | 121 | 121 |
+| [`PCF`](source/PCF/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/PCF)) | 15 | 443 | 443 |
+| [`Quotient`](source/Quotient/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Quotient)) | 14 | 542 | 538 |
+| [`Rationals`](source/Rationals/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Rationals)) | 13 | 1,277 | 1,277 |
+| [`ReflexiveGraphs`](source/ReflexiveGraphs/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/ReflexiveGraphs)) | 11 | 287 | 287 |
+| [`Relations`](source/Relations/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Relations)) | 3 | 68 | 68 |
+| [`RelativeMonadOnStructuredTypes`](source/RelativeMonadOnStructuredTypes/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/RelativeMonadOnStructuredTypes)) | 11 | 354 | 331 |
+| [`Slice`](source/Slice/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Slice)) | 6 | 122 | 122 |
+| [`SyntheticHomotopyTheory`](source/SyntheticHomotopyTheory/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/SyntheticHomotopyTheory)) | 9 | 386 | 386 |
 | [`Taboos`](source/Taboos/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Taboos)) | 13 | 492 | 492 |
-| [`TWA`](source/TWA/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/TWA)) | 3 | 33 | 33 |
+| [`TWA`](source/TWA/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/TWA)) | 50 | 1,885 | 1,885 |
 | [`TypeTopology`](source/TypeTopology/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/TypeTopology)) | 76 | 4,384 | 4,384 |
-| [`UF`](source/UF/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/UF)) | 161 | 4,823 | 4,822 |
+| [`UF`](source/UF/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/UF)) | 161 | 5,011 | 5,006 |
 | [`Various`](source/Various/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/Various)) | 30 | 1,369 | 1,305 |
 | [`W`](source/W/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/W)) | 5 | 156 | 156 |
-| all | 1,147 | 42,209 | 42,138 |
+| [`WildCategories`](source/WildCategories/) ([TypeTopology](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/WildCategories)) | 6 | 31 | 31 |
+| all | 1,663 | 59,225 | 58,783 |
 
 </details>
 
-The 71 declarations left out are these:
+The 442 declarations left out are these, each group with what it waits
+for:
 
-- **61 formulas** of
+- **206 declarations** that rest on `𝟙-Σ-structure` of
+  [`RelativeMonadOnStructuredTypes.OneSigmaStructure`](html/RelativeMonadOnStructuredTypes.OneSigmaStructure.html),
+  most of them in
+  [`Games.FiniteHistoryDependentRelativeMonadic`](html/Games.FiniteHistoryDependentRelativeMonadic.html).
+  It is a record above every universe whose fields are used at several
+  levels at once, and AnTT's records give each field one level.
+- **108 declarations** of the three nested data types: the formulas `E`
+  of
   [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html),
-  a nested data type, which AnTT will take once it has nested types.
-- **3 declarations** of
-  [`Various.LawvereFPT`](html/Various.LawvereFPT.html),
-  `global-invariance-under-≃-false` and its where-functions, whose
-  hypothesis takes a function of universes as its argument.
+  `Hydra` of [`gist.Hydra`](html/gist.Hydra.html) and `𝕊` of
+  [`Iterative.Multisets-HFLO`](html/Iterative.Multisets-HFLO.html), with
+  what is built on them. They wait for nested types in AnTT.
+- **114 declarations** that rest on records stated above every universe
+  and quantified over levels inside their types, such as the forms of
+  `general-set-quotients-exist` in
+  [`Quotient.Type'`](html/Quotient.Type'.html), of `Monad` in
+  [`MonadOnTypes.Definition`](html/MonadOnTypes.Definition.html), and
+  `propositional-truncations-exist` of
+  [`UF.PropTrunc`](html/UF.PropTrunc.html) itself. Their forms at fixed
+  levels take their place wherever those are enough.
 - **6 open questions** of
   [`Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`](html/Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard.html),
   stated above every universe.
-- **1 record**, `propositional-truncations-exist` of
-  [`UF.PropTrunc`](html/UF.PropTrunc.html) itself. Its two records over
-  levels take its place everywhere, so every use of propositional
-  truncation is translated.
+- **8 declarations** of `deprecated.alpha-beta.minimax`, where two
+  selection functions call each other in a way that the translator
+  leaves as holes, and a level stands where a value is expected.
 
 ## How it was made
 
@@ -256,7 +281,7 @@ hand repairs. All of them are gathered in one place in
   Martin.
 - **Shulman's splitting construction**,
   [`splitting.patch`](translation/splitting.patch).
-  `Shulman's-Splitting-Construction` of [`UF.Size`](html/UF.Size.html)
+  [`Shulman's-Splitting-Construction`](html/UF.Size.html#42140) of [`UF.Size`](html/UF.Size.html)
   is a statement above every universe with a hypothesis above every
   universe, `Fun-Ext`. The patch states it without that hypothesis, which
   every theorem that uses the construction assumes anyway. Decided by
@@ -268,9 +293,9 @@ hand repairs. All of them are gathered in one place in
 TypeTopology's names back. It also spells the module `Fin.Type` as
 [`Fin.Type'`](html/Fin.Type'.html), since `Type` is a reserved word of
 AnTT, and writes the negation `¬` of [`MGS.MLTT`](html/MGS.MLTT.html) as
-the operator `¬◌` that AnTT's own library declares. Beyond that, the
+the operator [`¬◌`](html/MGS.MLTT.html#5102) that AnTT's own library declares. Beyond that, the
 translator writes `◌` for the places of an operator where Agda writes
-`_`, so `_∘_` is `◌∘◌`.
+`_`, so `_∘_` is [`◌∘◌`](html/MGS.MLTT.html#2875).
 
 ### Hand repairs
 
@@ -293,16 +318,16 @@ few kinds:
   [`EffectfulForcing.Internal.Correctness`](html/EffectfulForcing.Internal.Correctness.html),
   are of this kind.
 - **Recursion by size-change termination, made structural.**
-  `mult-commutativity` of
+  [`mult-commutativity`](html/Naturals.Multiplication.html#3453) of
   [`Naturals.Multiplication`](html/Naturals.Multiplication.html) calls
   itself at three smaller pairs, none of whose components shrinks on its
   own, and the repair recurses on one argument with the help of a small
   lemma.
 - **`refl` inside a pair, moved into a helper.** A match on `refl` inside
   a pair, or in a pattern-matching λ, goes to a helper defined by
-  clauses, as for `id-is-vv-equiv` of [`UF.Equiv`](html/UF.Equiv.html).
+  clauses, as for [`id-is-vv-equiv`](html/UF.Equiv.html#125384) of [`UF.Equiv`](html/UF.Equiv.html).
 - **Copatterns, as one record value.** Copattern clauses with different
-  patterns become one record value, as for `φ` of
+  patterns become one record value, as for [`φ`](html/Groups.Aut.html#3801) of
   [`Groups.Aut`](html/Groups.Aut.html).
 
 Each repair is described in
@@ -427,23 +452,18 @@ The library is made with 2.8.0, which keeps them by name.
 
 ## What is not done yet
 
-- The rest of TypeTopology and its
-  [`deprecated`](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)
-  modules, 434 modules in all. In the test runs AnTT admits 22,640 of
-  the 22,908 declarations of the rest and nearly all of [`deprecated`](html/deprecated.html),
-  and the whole library is being made again with them now.
 - The nested data types: the formulas `E` of
   [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html),
-  `Hydra` of `gist.Hydra` and `𝕊` of `Iterative.Multisets-HFLO`, which
+  `Hydra` of [`gist.Hydra`](html/gist.Hydra.html) and `𝕊` of [`Iterative.Multisets-HFLO`](html/Iterative.Multisets-HFLO.html), which
   wait for nested types in AnTT.
 - A few records above every universe whose fields are used at several
   levels at once, such as `𝟙-Σ-structure` of
-  `RelativeMonadOnStructuredTypes.OneSigmaStructure`, for which AnTT's
+  [`RelativeMonadOnStructuredTypes.OneSigmaStructure`](html/RelativeMonadOnStructuredTypes.OneSigmaStructure.html), for which AnTT's
   records, whose fields have fixed levels, have no rendering yet.
 - A check of the whole library on x86-64 Linux and by AnTT's proved
   kernel, by [`translation/check-linux.sh`](translation/check-linux.sh)
-  on a Linux machine, or by its workflow on GitHub once the repository is
-  public.
+  on a Linux machine, or by its workflow on GitHub, which its owner can
+  start from the repository's Actions tab.
 
 ## A map of the repository
 

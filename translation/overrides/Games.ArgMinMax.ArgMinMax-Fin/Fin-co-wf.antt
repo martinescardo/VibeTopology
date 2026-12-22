@@ -1,0 +1,18 @@
+from VibeTopology.Fin.Topology use Fin-Compact
+-- OVERRIDE (hand-written), the block of Fin-co-wf. In Agda, the where-functions f and h of
+-- Fin-co-wf use the induction hypothesis, and the translation passes it to f twice, with its
+-- arguments in two orders, so that the bound f builds and the one h proves do not meet. Here
+-- Fin-co-wf-up turns the induction hypothesis into the result, as f and the clause at suc x do,
+-- Fin-co-wf recurses at n, and the generated helpers that take the hypothesis are dropped.
+-- drops: h r' f γ₁ h₂ IH
+abbrev Fin-co-wf-h {𝓤} : (n : ℕ) → (A : Fin (succ n) → ◌̇ {𝓤}) → (IH : Sigma {0, 𝓤} (Fin n) (λ r''. ◌×'◌ {𝓤, 𝓤} (A (inl r'')) ((s : Fin n) → A (inl s) → (Order-Fin-Fin n).◌≤◌ s r''))) → (s : Fin (succ n)) → (x' : A s) → (Order-Fin-Fin (succ n)).◌≤◌ s (inl (IH).pr₁)
+Fin-co-wf-h n A IH (inr _) c' = record {  }
+Fin-co-wf-h n A IH (inl x') c' = (IH).pr₂.pr₂ x' c'
+
+abbrev Fin-co-wf-up {𝓤} : (n : ℕ) → (A : Fin (succ n) → ◌̇ {𝓤}) → (IH : Sigma {0, 𝓤} (Fin n) (λ r''. ◌×'◌ {𝓤, 𝓤} (A (inl r'')) ((s : Fin n) → A (inl s) → (Order-Fin-Fin n).◌≤◌ s r''))) → Sigma {0, 𝓤} (Fin (succ n)) (λ r''. ◌×'◌ {𝓤, 𝓤} (A r'') ((s : Fin (succ n)) → A s → (Order-Fin-Fin (succ n)).◌≤◌ s r''))
+Fin-co-wf-up n A IH = record { pr₁ = inl (IH).pr₁ ; pr₂ = record { pr₁ = (IH).pr₂.pr₁ ; pr₂ = Fin-co-wf-h {𝓤} n A IH } }
+
+abbrev pub Fin-co-wf {𝓤} : (n : ℕ) → (A : Fin n → ◌̇ {𝓤}) → (r₀ : Fin n) → (x' : is-complemented {0, 𝓤} {X = Fin n} A) → (x'' : A r₀) → Sigma {0, 𝓤} (Fin n) (λ r''. ◌×'◌ {𝓤, 𝓤} (A r'') ((s : Fin n) → A s → (Order-Fin-Fin n).◌≤◌ s r''))
+Fin-co-wf zero A r₀ d a = 𝟘-elim {𝓤, 0} {A = Sigma {0, 𝓤} (Fin zero) (λ r''. ◌×'◌ {𝓤, 𝓤} (A r'') ((s : Fin zero) → A s → (Order-Fin-Fin zero).◌≤◌ s r''))} r₀
+Fin-co-wf (succ n) A (inr _) d a = Cases {𝓤, 𝓤, 𝓤} {X = Sigma {0, 𝓤} (Fin n) (λ i. A (inl i))} {Y = ¬◌ {𝓤} (Sigma {0, 𝓤} (Fin n) (λ i. A (inl i)))} {A = Γ {𝓤} n A d a} (Fin-Compact {𝓤} n (λ x'. A (inl x')) (λ x'. d (inl x'))) (λ r''. Fin-co-wf-up {𝓤} n A (Fin-co-wf {𝓤} n (λ x''. A (inl x'')) (r'').pr₁ (λ x''. d (inl x'')) (r'').pr₂)) (g {𝓤} n A d a)
+Fin-co-wf (succ n) A (inl x') d a = Fin-co-wf-up {𝓤} n A (Fin-co-wf {𝓤} n (λ x''. A (inl x'')) x' (λ x''. d (inl x'')) a)

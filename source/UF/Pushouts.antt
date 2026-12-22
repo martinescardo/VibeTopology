@@ -43,13 +43,16 @@ canonical-map-to-dependent-cocone {A = A} {B = B} {C = C} S f g s P d = record {
 abbrev pub Pushout-Dependent-Universal-Property {𝓤 𝓥 𝓦 𝓤' 𝓣} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (S : ◌̇ {𝓤'}) → (f : C → A) → (g : C → B) → (s : cocone {𝓤, 𝓥, 𝓦, 𝓤'} {A = A} {B = B} {C = C} f g S) → (P : S → ◌̇ {𝓣}) → ◌̇ {(((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓤') ⊔ 𝓣}
 Pushout-Dependent-Universal-Property {A = A} {B = B} {C = C} S f g s P = is-equiv {𝓤' ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = (x : S) → P x} {Y = dependent-cocone {𝓤, 𝓥, 𝓦, 𝓤', 𝓣} {A = A} {B = B} {C = C} f g S s P} (canonical-map-to-dependent-cocone {𝓤, 𝓥, 𝓦, 𝓤', 𝓣} {A = A} {B = B} {C = C} S f g s P)
 
--- @generated canonical-map-to-cocone
-abbrev pub canonical-map-to-cocone {𝓤 𝓥 𝓦 𝓤' 𝓣} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (S : ◌̇ {𝓤'}) → (f : C → A) → (g : C → B) → (s : cocone {𝓤, 𝓥, 𝓦, 𝓤'} {A = A} {B = B} {C = C} f g S) → (X : ◌̇ {𝓣}) → (x : S → X) → cocone {𝓤, 𝓥, 𝓦, 𝓣} {A = A} {B = B} {C = C} f g X
-canonical-map-to-cocone {A = A} {B = B} {C = C} S f g s X u = record { pr₁ = λ x. u ((s).pr₁ x) ; pr₂ = record { pr₁ = λ x. u ((s).pr₂.pr₁ x) ; pr₂ = ∼-ap-∘ {𝓦, 𝓤', 𝓣} C {Y = S} {Z = X} (λ x. (s).pr₁ (f x)) (λ x. (s).pr₂.pr₁ (g x)) u (s).pr₂.pr₂ } }
+-- @generated pushout-exists₀
+pub record pushout-exists₀ {𝓤 𝓥 𝓦} {A : ◌̇ {𝓤}} {B : ◌̇ {𝓥}} {C : ◌̇ {𝓦}} (f : C → A) (g : C → B) : Type _ where
+  pub pushout : ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
+  pub inll : A → pushout
+  pub inrr : B → pushout
+  pub glue : (c : C) → ◌＝◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = pushout} (inll (f c)) (inrr (g c))
 
--- @generated Pushout-Universal-Property
-abbrev pub Pushout-Universal-Property {𝓤 𝓥 𝓦 𝓤' 𝓣} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (S : ◌̇ {𝓤'}) → (f : C → A) → (g : C → B) → (s : cocone {𝓤, 𝓥, 𝓦, 𝓤'} {A = A} {B = B} {C = C} f g S) → (X : ◌̇ {𝓣}) → ◌̇ {(((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓤') ⊔ 𝓣}
-Pushout-Universal-Property {A = A} {B = B} {C = C} S f g s X = is-equiv {𝓤' ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = S → X} {Y = cocone {𝓤, 𝓥, 𝓦, 𝓣} {A = A} {B = B} {C = C} f g X} (canonical-map-to-cocone {𝓤, 𝓥, 𝓦, 𝓤', 𝓣} {A = A} {B = B} {C = C} S f g s X)
+-- @generated pushout-exists₁
+pub record pushout-exists₁ {𝓤 𝓥 𝓦 𝓣} {A : ◌̇ {𝓤}} {B : ◌̇ {𝓥}} {C : ◌̇ {𝓦}} (f : C → A) (g : C → B) (r : pushout-exists₀ {𝓤, 𝓥, 𝓦} {A = A} {B = B} {C = C} f g) : Type _ where
+  pub pushout-dependent-universal-property : (P : (r).pushout → ◌̇ {𝓣}) → Pushout-Dependent-Universal-Property {𝓤, 𝓥, 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} {A = A} {B = B} {C = C} (r).pushout f g record { pr₁ = (r).inll ; pr₂ = record { pr₁ = (r).inrr ; pr₂ = (r).glue } } P
 
 -- @generated pushouts-exist₃
 pub record pushouts-exist₃ {𝓤 𝓥 𝓦} : Type _ where
@@ -58,24 +61,21 @@ pub record pushouts-exist₃ {𝓤 𝓥 𝓦} : Type _ where
   pub push-ex-inrr : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (C : ◌̇ {𝓦}) → (f : C → A) → (g : C → B) → B → push-ex-pushout A B C f g
   pub push-ex-glue : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (C : ◌̇ {𝓦}) → (f : C → A) → (g : C → B) → (c : C) → ◌＝◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = push-ex-pushout A B C f g} (push-ex-inll A B C f g (f c)) (push-ex-inrr A B C f g (g c))
 
--- @generated pushout-exists₀
-pub record pushout-exists₀ {𝓤 𝓥 𝓦} {A : ◌̇ {𝓤}} {B : ◌̇ {𝓥}} {C : ◌̇ {𝓦}} (f : C → A) (g : C → B) : Type _ where
-  pub pushout : ◌̇ {(𝓤 ⊔ 𝓥) ⊔ 𝓦}
-  pub inll : A → pushout
-  pub inrr : B → pushout
-  pub glue : (c : C) → ◌＝◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = pushout} (inll (f c)) (inrr (g c))
-
--- @generated pushouts-exist-push-ex₀
-abbrev pub pushouts-exist-push-ex₀ {𝓤 𝓥 𝓦} : (r : pushouts-exist₃ {𝓤, 𝓥, 𝓦}) → {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (f : C → A) → (g : C → B) → pushout-exists₀ {𝓤, 𝓥, 𝓦} {A = A} {B = B} {C = C} f g
-pushouts-exist-push-ex₀ r {A = A} {B = B} {C = C} f g = record { pushout = (r).push-ex-pushout A B C f g ; inll = (r).push-ex-inll A B C f g ; inrr = (r).push-ex-inrr A B C f g ; glue = (r).push-ex-glue A B C f g }
-
 -- @generated pushouts-exist₄
 pub record pushouts-exist₄ {𝓤 𝓥 𝓦 𝓣} (r : pushouts-exist₃ {𝓤, 𝓥, 𝓦}) : Type _ where
   pub push-ex-pushout-dependent-universal-property : (A : ◌̇ {𝓤}) → (B : ◌̇ {𝓥}) → (C : ◌̇ {𝓦}) → (f : C → A) → (g : C → B) → (P : (r).push-ex-pushout A B C f g → ◌̇ {𝓣}) → Pushout-Dependent-Universal-Property {𝓤, 𝓥, 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} {A = A} {B = B} {C = C} ((r).push-ex-pushout A B C f g) f g record { pr₁ = (r).push-ex-inll A B C f g ; pr₂ = record { pr₁ = (r).push-ex-inrr A B C f g ; pr₂ = (r).push-ex-glue A B C f g } } P
 
--- @generated pushout-exists₁
-pub record pushout-exists₁ {𝓤 𝓥 𝓦 𝓣} {A : ◌̇ {𝓤}} {B : ◌̇ {𝓥}} {C : ◌̇ {𝓦}} (f : C → A) (g : C → B) (r : pushout-exists₀ {𝓤, 𝓥, 𝓦} {A = A} {B = B} {C = C} f g) : Type _ where
-  pub pushout-dependent-universal-property : (P : (r).pushout → ◌̇ {𝓣}) → Pushout-Dependent-Universal-Property {𝓤, 𝓥, 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦, 𝓣} {A = A} {B = B} {C = C} (r).pushout f g record { pr₁ = (r).inll ; pr₂ = record { pr₁ = (r).inrr ; pr₂ = (r).glue } } P
+-- @generated canonical-map-to-cocone
+abbrev pub canonical-map-to-cocone {𝓤 𝓥 𝓦 𝓤' 𝓣} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (S : ◌̇ {𝓤'}) → (f : C → A) → (g : C → B) → (s : cocone {𝓤, 𝓥, 𝓦, 𝓤'} {A = A} {B = B} {C = C} f g S) → (X : ◌̇ {𝓣}) → (x : S → X) → cocone {𝓤, 𝓥, 𝓦, 𝓣} {A = A} {B = B} {C = C} f g X
+canonical-map-to-cocone {A = A} {B = B} {C = C} S f g s X u = record { pr₁ = λ x. u ((s).pr₁ x) ; pr₂ = record { pr₁ = λ x. u ((s).pr₂.pr₁ x) ; pr₂ = ∼-ap-∘ {𝓦, 𝓤', 𝓣} C {Y = S} {Z = X} (λ x. (s).pr₁ (f x)) (λ x. (s).pr₂.pr₁ (g x)) u (s).pr₂.pr₂ } }
+
+-- @generated Pushout-Universal-Property
+abbrev pub Pushout-Universal-Property {𝓤 𝓥 𝓦 𝓤' 𝓣} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (S : ◌̇ {𝓤'}) → (f : C → A) → (g : C → B) → (s : cocone {𝓤, 𝓥, 𝓦, 𝓤'} {A = A} {B = B} {C = C} f g S) → (X : ◌̇ {𝓣}) → ◌̇ {(((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓤') ⊔ 𝓣}
+Pushout-Universal-Property {A = A} {B = B} {C = C} S f g s X = is-equiv {𝓤' ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = S → X} {Y = cocone {𝓤, 𝓥, 𝓦, 𝓣} {A = A} {B = B} {C = C} f g X} (canonical-map-to-cocone {𝓤, 𝓥, 𝓦, 𝓤', 𝓣} {A = A} {B = B} {C = C} S f g s X)
+
+-- @generated pushouts-exist-push-ex₀
+abbrev pub pushouts-exist-push-ex₀ {𝓤 𝓥 𝓦} : (r : pushouts-exist₃ {𝓤, 𝓥, 𝓦}) → {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (f : C → A) → (g : C → B) → pushout-exists₀ {𝓤, 𝓥, 𝓦} {A = A} {B = B} {C = C} f g
+pushouts-exist-push-ex₀ r {A = A} {B = B} {C = C} f g = record { pushout = (r).push-ex-pushout A B C f g ; inll = λ x. (r).push-ex-inll A B C f g x ; inrr = λ x. (r).push-ex-inrr A B C f g x ; glue = λ c. (r).push-ex-glue A B C f g c }
 
 -- @generated pushouts-exist-push-ex₁
 abbrev pub pushouts-exist-push-ex₁ {𝓤 𝓥 𝓦 𝓣} : (r₀ : pushouts-exist₃ {𝓤, 𝓥, 𝓦}) → {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → {C : ◌̇ {𝓦}} → (f : C → A) → (g : C → B) → (r₁ : pushouts-exist₄ {𝓤, 𝓥, 𝓦, 𝓣} r₀) → pushout-exists₁ {𝓤, 𝓥, 𝓦, 𝓣} {A = A} {B = B} {C = C} f g (pushouts-exist-push-ex₀ {𝓤, 𝓥, 𝓦} r₀ {A = A} {B = B} {C = C} f g)

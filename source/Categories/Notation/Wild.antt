@@ -2,7 +2,10 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Categories.Wild use WildCategory
+from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
+pub mod WildCategoryNotation
 
 -- @generated OBJ
 pub record OBJ {𝓤 𝓥} (A : ◌̇ {𝓤}) (B : ◌̇ {𝓥}) : Type (𝓤 ⊔ (𝓥 + 1)) where
@@ -19,13 +22,6 @@ wildcatobj = record { obj = self-obj }
 pub record HOM {𝓤 𝓥} (W : WildCategory {𝓤, 𝓥}) : Type ((𝓥 + 1) ⊔ 𝓤) where
   pub hom : (wildcatobj {𝓤, 𝓥}).obj W → (wildcatobj {𝓤, 𝓥}).obj W → ◌̇ {𝓥}
 
--- @generated WildCategoryNotation-wildcathomnotation
-abbrev pub WildCategoryNotation-wildcathomnotation {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → HOM {𝓤, 𝓥} W
-WildCategoryNotation-wildcathomnotation W = record { hom = self-hom }
-  where
-  self-hom : (wildcatobj {𝓤, 𝓥}).obj W → (wildcatobj {𝓤, 𝓥}).obj W → ◌̇ {𝓥}
-  self-hom = (W).hom
-
 -- @generated hom₁
 abbrev pub hom₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : HOM {𝓤, 𝓥} W) → (x : (wildcatobj {𝓤, 𝓥}).obj W) → (x' : (wildcatobj {𝓤, 𝓥}).obj W) → ◌̇ {𝓥}
 hom₁ W r = (r).hom
@@ -33,4 +29,104 @@ hom₁ W r = (r).hom
 -- @generated obj₁
 abbrev pub obj₁ {𝓤 𝓥} : {A : ◌̇ {𝓤}} → {B : ◌̇ {𝓥}} → (r : OBJ {𝓤, 𝓥} A B) → (x : A) → B
 obj₁ {A = A} {B = B} r = (r).obj
+
+-- @generated defnhom
+abbrev pub defnhom {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → HOM {𝓤, 𝓥} W
+defnhom W = record { hom = self-hom }
+  where
+  self-hom : (wildcatobj {𝓤, 𝓥}).obj W → (wildcatobj {𝓤, 𝓥}).obj W → ◌̇ {𝓥}
+  self-hom = (W).hom
+
+-- @generated ID
+pub record ID {𝓤 𝓥} (W : WildCategory {𝓤, 𝓥}) : Type ((𝓥 + 1) ⊔ 𝓤) where
+  pub 𝒊𝒅 : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (defnhom {𝓤, 𝓥} W).hom a a
+
+-- @generated defnid
+abbrev pub defnid {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → ID {𝓤, 𝓥} W
+defnid W = record { 𝒊𝒅 = self-𝒊𝒅 }
+  where
+  self-𝒊𝒅 : (a' : (wildcatobj {𝓤, 𝓥}).obj W) → (defnhom {𝓤, 𝓥} W).hom a' a'
+  self-𝒊𝒅 = λ a. (W).𝒊𝒅 a
+
+-- @generated COMP
+pub record COMP {𝓤 𝓥} (W : WildCategory {𝓤, 𝓥}) : Type (𝓤 ⊔ 𝓥) where
+  pub ◌◦◌ : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (c : (wildcatobj {𝓤, 𝓥}).obj W) → (defnhom {𝓤, 𝓥} W).hom b c → (defnhom {𝓤, 𝓥} W).hom a b → (defnhom {𝓤, 𝓥} W).hom a c
+
+-- @generated comp
+abbrev pub comp {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → COMP {𝓤, 𝓥} W
+comp W = record { ◌◦◌ = self-◌◦◌ }
+  where
+  self-◌◦◌ : (a' : (wildcatobj {𝓤, 𝓥}).obj W) → (b' : (wildcatobj {𝓤, 𝓥}).obj W) → (c' : (wildcatobj {𝓤, 𝓥}).obj W) → (defnhom {𝓤, 𝓥} W).hom b' c' → (defnhom {𝓤, 𝓥} W).hom a' b' → (defnhom {𝓤, 𝓥} W).hom a' c'
+  self-◌◦◌ = λ a b c. (W).◌◦◌ a b c
+
+-- @generated CATNotation
+pub record CATNotation {𝓤 𝓥} (W : WildCategory {𝓤, 𝓥}) : Type ((𝓥 + 1) ⊔ 𝓤) where
+  pub 𝒊𝒅-is-left-neutral : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → ◌＝◌ {𝓥} {X = (W).hom a b} ((comp {𝓤, 𝓥} W).◌◦◌ a b b ((defnid {𝓤, 𝓥} W).𝒊𝒅 b) f) f
+  pub 𝒊𝒅-is-right-neutral : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → ◌＝◌ {𝓥} {X = (W).hom a b} ((comp {𝓤, 𝓥} W).◌◦◌ a a b f ((defnid {𝓤, 𝓥} W).𝒊𝒅 a)) f
+  pub assoc : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (c : (wildcatobj {𝓤, 𝓥}).obj W) → (d : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (g : (defnhom {𝓤, 𝓥} W).hom b c) → (h : (defnhom {𝓤, 𝓥} W).hom c d) → ◌＝◌ {𝓥} {X = (W).hom a d} ((comp {𝓤, 𝓥} W).◌◦◌ a c d h ((comp {𝓤, 𝓥} W).◌◦◌ a b c g f)) ((comp {𝓤, 𝓥} W).◌◦◌ a b d ((comp {𝓤, 𝓥} W).◌◦◌ b c d h g) f)
+  pub inverse : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (defnhom {𝓤, 𝓥} W).hom a b → ◌̇ {𝓥}
+  pub ⌞◌⌟ : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → inverse a b f → (defnhom {𝓤, 𝓥} W).hom b a
+  pub at-most-one-inverse : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (𝕘 : inverse a b f) → (𝕙 : inverse a b f) → ◌＝◌ {𝓥} {X = (W).hom b a} (⌞◌⌟ a b f 𝕘) (⌞◌⌟ a b f 𝕙)
+  pub ⌞◌⌟-is-left-inverse : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (𝕗⁻¹ : inverse a b f) → ◌＝◌ {𝓥} {X = (W).hom a a} ((comp {𝓤, 𝓥} W).◌◦◌ a b a (⌞◌⌟ a b f 𝕗⁻¹) f) ((defnid {𝓤, 𝓥} W).𝒊𝒅 a)
+  pub ⌞◌⌟-is-right-inverse : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (𝕗⁻¹ : inverse a b f) → ◌＝◌ {𝓥} {X = (W).hom b b} ((comp {𝓤, 𝓥} W).◌◦◌ b a b f (⌞◌⌟ a b f 𝕗⁻¹)) ((defnid {𝓤, 𝓥} W).𝒊𝒅 b)
+  pub ◌≅◌ : (wildcatobj {𝓤, 𝓥}).obj W → (wildcatobj {𝓤, 𝓥}).obj W → ◌̇ {𝓥}
+  pub ⌜◌⌝ : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → ◌≅◌ a b → (defnhom {𝓤, 𝓥} W).hom a b
+  pub underlying-morphism-is-isomorphism : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : ◌≅◌ a b) → Sigma {𝓥, 𝓥} ((defnhom {𝓤, 𝓥} W).hom b a) (λ f⁻¹. ◌×'◌ {𝓥, 𝓥} (◌＝◌ {𝓥} {X = (W).hom a a} ((comp {𝓤, 𝓥} W).◌◦◌ a b a f⁻¹ (⌜◌⌝ a b f)) ((defnid {𝓤, 𝓥} W).𝒊𝒅 a)) (◌＝◌ {𝓥} {X = (W).hom b b} ((comp {𝓤, 𝓥} W).◌◦◌ b a b (⌜◌⌝ a b f) f⁻¹) ((defnid {𝓤, 𝓥} W).𝒊𝒅 b)))
+  pub id-to-iso : (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → ◌＝◌ {𝓤} {X = (W).obj} a b → ◌≅◌ a b
+
+-- @generated id-to-iso₁
+abbrev pub id-to-iso₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (x : ◌＝◌ {𝓤} {X = (W).obj} a b) → (r).◌≅◌ a b
+id-to-iso₁ W r = (r).id-to-iso
+
+-- @generated 𝒊𝒅₁
+abbrev pub 𝒊𝒅₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : ID {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (defnhom {𝓤, 𝓥} W).hom a a
+𝒊𝒅₁ W r = (r).𝒊𝒅
+
+-- @generated ◌◦◌₁
+abbrev pub ◌◦◌₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : COMP {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (c : (wildcatobj {𝓤, 𝓥}).obj W) → (x : (defnhom {𝓤, 𝓥} W).hom b c) → (x' : (defnhom {𝓤, 𝓥} W).hom a b) → (defnhom {𝓤, 𝓥} W).hom a c
+◌◦◌₁ W r = (r).◌◦◌
+
+-- @generated underlying-morphism-is-isomorphism₁
+abbrev pub underlying-morphism-is-isomorphism₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (r).◌≅◌ a b) → Sigma {𝓥, 𝓥} ((defnhom {𝓤, 𝓥} W).hom b a) (λ f⁻¹. ◌×'◌ {𝓥, 𝓥} (◌＝◌ {𝓥} {X = (W).hom a a} ((comp {𝓤, 𝓥} W).◌◦◌ a b a f⁻¹ ((r).⌜◌⌝ a b f)) ((defnid {𝓤, 𝓥} W).𝒊𝒅 a)) (◌＝◌ {𝓥} {X = (W).hom b b} ((comp {𝓤, 𝓥} W).◌◦◌ b a b ((r).⌜◌⌝ a b f) f⁻¹) ((defnid {𝓤, 𝓥} W).𝒊𝒅 b)))
+underlying-morphism-is-isomorphism₁ W r = (r).underlying-morphism-is-isomorphism
+
+-- @generated ⌜◌⌝₁
+abbrev pub ⌜◌⌝₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (x : (r).◌≅◌ a b) → (defnhom {𝓤, 𝓥} W).hom a b
+⌜◌⌝₁ W r = (r).⌜◌⌝
+
+-- @generated ◌≅◌₁
+abbrev pub ◌≅◌₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → ◌̇ {𝓥}
+◌≅◌₁ W r = (r).◌≅◌
+
+-- @generated at-most-one-inverse₁
+abbrev pub at-most-one-inverse₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (𝕘 : (r).inverse a b f) → (𝕙 : (r).inverse a b f) → ◌＝◌ {𝓥} {X = (W).hom b a} ((r).⌞◌⌟ a b f 𝕘) ((r).⌞◌⌟ a b f 𝕙)
+at-most-one-inverse₁ W r = (r).at-most-one-inverse
+
+-- @generated ⌞◌⌟-is-right-inverse₁
+abbrev pub ⌞◌⌟-is-right-inverse₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (𝕗⁻¹ : (r).inverse a b f) → ◌＝◌ {𝓥} {X = (W).hom b b} ((comp {𝓤, 𝓥} W).◌◦◌ b a b f ((r).⌞◌⌟ a b f 𝕗⁻¹)) ((defnid {𝓤, 𝓥} W).𝒊𝒅 b)
+⌞◌⌟-is-right-inverse₁ W r = (r).⌞◌⌟-is-right-inverse
+
+-- @generated ⌞◌⌟-is-left-inverse₁
+abbrev pub ⌞◌⌟-is-left-inverse₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (𝕗⁻¹ : (r).inverse a b f) → ◌＝◌ {𝓥} {X = (W).hom a a} ((comp {𝓤, 𝓥} W).◌◦◌ a b a ((r).⌞◌⌟ a b f 𝕗⁻¹) f) ((defnid {𝓤, 𝓥} W).𝒊𝒅 a)
+⌞◌⌟-is-left-inverse₁ W r = (r).⌞◌⌟-is-left-inverse
+
+-- @generated ⌞◌⌟₁
+abbrev pub ⌞◌⌟₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (x : (r).inverse a b f) → (defnhom {𝓤, 𝓥} W).hom b a
+⌞◌⌟₁ W r = (r).⌞◌⌟
+
+-- @generated inverse₁
+abbrev pub inverse₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → ◌̇ {𝓥}
+inverse₁ W r = (r).inverse
+
+-- @generated assoc₁
+abbrev pub assoc₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (c : (wildcatobj {𝓤, 𝓥}).obj W) → (d : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → (g : (defnhom {𝓤, 𝓥} W).hom b c) → (h : (defnhom {𝓤, 𝓥} W).hom c d) → ◌＝◌ {𝓥} {X = (W).hom a d} ((comp {𝓤, 𝓥} W).◌◦◌ a c d h ((comp {𝓤, 𝓥} W).◌◦◌ a b c g f)) ((comp {𝓤, 𝓥} W).◌◦◌ a b d ((comp {𝓤, 𝓥} W).◌◦◌ b c d h g) f)
+assoc₁ W r = (r).assoc
+
+-- @generated 𝒊𝒅-is-right-neutral₁
+abbrev pub 𝒊𝒅-is-right-neutral₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → ◌＝◌ {𝓥} {X = (W).hom a b} ((comp {𝓤, 𝓥} W).◌◦◌ a a b f ((defnid {𝓤, 𝓥} W).𝒊𝒅 a)) f
+𝒊𝒅-is-right-neutral₁ W r = (r).𝒊𝒅-is-right-neutral
+
+-- @generated 𝒊𝒅-is-left-neutral₁
+abbrev pub 𝒊𝒅-is-left-neutral₁ {𝓤 𝓥} : (W : WildCategory {𝓤, 𝓥}) → (r : CATNotation {𝓤, 𝓥} W) → (a : (wildcatobj {𝓤, 𝓥}).obj W) → (b : (wildcatobj {𝓤, 𝓥}).obj W) → (f : (defnhom {𝓤, 𝓥} W).hom a b) → ◌＝◌ {𝓥} {X = (W).hom a b} ((comp {𝓤, 𝓥} W).◌◦◌ a b b ((defnid {𝓤, 𝓥} W).𝒊𝒅 b) f) f
+𝒊𝒅-is-left-neutral₁ W r = (r).𝒊𝒅-is-left-neutral
 

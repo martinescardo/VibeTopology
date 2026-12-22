@@ -1,0 +1,3 @@
+-- OVERRIDE (hand-written): see the override of tree.
+abbrev pub with-238 : (p' : Player) → (A : Matrix) → (k : ℕ) → (w : Bool) → (w' : ◌+◌ {0, 0} (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing)) (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing) → 𝟘 {0})) → 𝑻 {0}
+with-238 p' A k w w' = tree-with p' A (λ b'. tree b' k) w w'

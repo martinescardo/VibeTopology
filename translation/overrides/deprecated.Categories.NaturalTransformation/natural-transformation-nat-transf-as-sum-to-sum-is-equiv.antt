@@ -1,0 +1,27 @@
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Pi use Π
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.UF.Base use to-Σ-＝
+from VibeTopology.UF.Equiv use equivs-are-lc, is-equiv, ◌≃◌
+from VibeTopology.UF.FunExt use Fun-Ext, dfunext
+from VibeTopology.UF.Retracts use has-section, is-section
+from VibeTopology.UF.Sets use is-set
+from VibeTopology.UF.Sets-Properties use equiv-to-set, Π-is-set, Σ-is-set
+from VibeTopology.UF.Subsingletons use is-prop
+from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
+from VibeTopology.UF.Subsingletons-Properties use props-are-sets
+use VibeTopology.deprecated.Categories.Category as deprecated⋅Categories⋅Category
+from VibeTopology.deprecated.Categories.Category use category-structure-hom
+use VibeTopology.deprecated.Categories.Functor.functor-of-precategories
+-- OVERRIDE (hand-written). In Agda, the last copattern clause matches the constructor make of
+-- the record nat-transf, which has η, so the clause is the λ that the converter leaves as a hole:
+-- from-sum (to-sum α) is α itself.
+abbrev pub natural-transformation-nat-transf-as-sum-to-sum-is-equiv {𝓤 𝓥 𝓤' 𝓥'} : (𝓒 : deprecated⋅Categories⋅Category.precategory {𝓤, 𝓥}) → (𝓓 : deprecated⋅Categories⋅Category.precategory {𝓤', 𝓥'}) → (F : functor-of-precategories.functor {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓) → (G : functor-of-precategories.functor {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓) → is-equiv {(𝓤 ⊔ 𝓥) ⊔ 𝓥', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} {X = natural-transformation-nat-transf {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G} {Y = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} {X = natural-transformation-transf {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G} (natural-transformation-is-natural {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G)} (natural-transformation-nat-transf-as-sum-to-sum {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G)
+natural-transformation-nat-transf-as-sum-to-sum-is-equiv 𝓒 𝓓 F G = record { pr₁ = self-pr₁ ; pr₂ = self-pr₂ }
+  where
+  self-pr₁ : has-section {(𝓤 ⊔ 𝓥) ⊔ 𝓥', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} {X = natural-transformation-nat-transf {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G} {Y = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} {X = natural-transformation-transf {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G} (natural-transformation-is-natural {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G)} (natural-transformation-nat-transf-as-sum-to-sum {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G)
+  self-pr₁ = record { pr₁ = natural-transformation-nat-transf-as-sum-from-sum {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G ; pr₂ = λ x. refl {x = natural-transformation-nat-transf-as-sum-to-sum {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G (natural-transformation-nat-transf-as-sum-from-sum {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G x)} }
+  self-pr₂ : is-section {(𝓤 ⊔ 𝓥) ⊔ 𝓥', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} {X = natural-transformation-nat-transf {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G} {Y = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} {X = natural-transformation-transf {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G} (natural-transformation-is-natural {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G)} (natural-transformation-nat-transf-as-sum-to-sum {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G)
+  self-pr₂ = record { pr₁ = natural-transformation-nat-transf-as-sum-from-sum {𝓤, 𝓥, 𝓤', 𝓥'} 𝓒 𝓓 F G ; pr₂ = λ α. refl {x = α} }

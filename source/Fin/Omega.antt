@@ -8,7 +8,7 @@ from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use has-three-distinct-points, is-decidable, ¬¬◌, ¬◌, ◌≠◌
-from VibeTopology.MLTT.Pi use codomain, id, ◌∘◌
+from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Plus-Properties use +disjoint, +disjoint', inl-lc
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use ◌×'◌
@@ -35,7 +35,7 @@ finite-type-with-three-distict-points (succ (succ zero)) l = 𝟘-elim {0, 0} {A
 finite-type-with-three-distict-points (succ (succ (succ k))) * = record { pr₁ = record { pr₁ = inr record {  } ; pr₂ = record { pr₁ = inl (inr record {  }) ; pr₂ = inl (inl (inr record {  })) } } ; pr₂ = record { pr₁ = +disjoint' {0, 0} (Fin (succ (succ k))) (𝟙 {0}) (inr record {  }) record {  } ; pr₂ = record { pr₁ = λ a. +disjoint' {0, 0} (Fin (succ k)) (𝟙 {0}) (inr record {  }) record {  } (inl-lc {0, 0} {X = ◌+◌ {0, 0} (Fin (succ k)) (𝟙 {0})} {Y = 𝟙 {0}} {x = inr record {  }} {x' = inl (inr record {  })} a) ; pr₂ = +disjoint {0, 0} (Fin (succ (succ k))) (𝟙 {0}) (inl (inr record {  })) record {  } } } }
 
 -- @generated γ
-abbrev pub γ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (f_is_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (x : X) → (y : X) → (z : X) → (u : ◌≠◌ {𝓤} {X = X} x y) → (v : ◌≠◌ {𝓤} {X = X} y z) → (w : ◌≠◌ {𝓤} {X = X} z x) → has-three-distinct-points {𝓥} (codomain {𝓤, 𝓥} {X = X} {Y = Y} f)
+abbrev pub γ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (f_is_emb : is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f) → (x : X) → (y : X) → (z : X) → (u : ◌≠◌ {𝓤} {X = X} x y) → (v : ◌≠◌ {𝓤} {X = X} y z) → (w : ◌≠◌ {𝓤} {X = X} z x) → has-three-distinct-points {𝓥} Y
 γ {X = X} {Y = Y} f f_is_emb x y z u v w = record { pr₁ = record { pr₁ = f x ; pr₂ = record { pr₁ = f y ; pr₂ = f z } } ; pr₂ = record { pr₁ = λ p'. u (embeddings-are-lc {𝓤, 𝓥} {X = X} {Y = Y} f f_is_emb x y p') ; pr₂ = record { pr₁ = λ q. v (embeddings-are-lc {𝓤, 𝓥} {X = X} {Y = Y} f f_is_emb y z q) ; pr₂ = λ r. w (embeddings-are-lc {𝓤, 𝓥} {X = X} {Y = Y} f f_is_emb z x r) } } }
 
 -- @generated having-three-distinct-points-covariant

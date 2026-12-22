@@ -1,0 +1,37 @@
+declaration	status	detail	generated signature
+Hydra	rejected	NestedRecursion: nested recursion is not supported: here `Hydra` stands inside another type, `List { 0 } Hydra`, and a field's type may mention it only at its end, as `X …` or `B → X …` with `X` the type. The occurrence may well be strictly positive: antt has no positivity checker and goes by that form alone; if `List` only stores values of the type being declared, declare a copy of it in the same `mutual` block as this declaration (start one if there is none), with a constructor for each of its own (`[]`, `◌∷◌`), and write the copy for `List { 0 } Hydra`. So for `node : A → List (Rose A) → Rose A`: `data Forest A` with `fnil : Forest A` and `fcons : Rose A → Forest A → Forest A`, then `node : A → Forest A → Rose A`	
+HeadLocation₀	blocked-by:Hydra		
+HeadLocation₁	blocked-by:Hydra		
+HeadLocation₀-gives-is-non-empty	blocked-by:Hydra		abbrev pub HeadLocation₀-gives-is-non-empty : {hs : List {0} Hydra} → (x : HeadLocation₀ hs) → is-non-empty {0} {X = Hydra} hs
+cut₀	blocked-by:Hydra		abbrev pub cut₀ : (hs : List {0} Hydra) → (x : HeadLocation₀ hs) → List {0} Hydra
+HeadLocation₁-gives-is-non-empty	blocked-by:Hydra		abbrev pub HeadLocation₁-gives-is-non-empty : {hs : List {0} Hydra} → (x : HeadLocation₁ hs) → is-non-empty {0} {X = Hydra} hs
+cut₁	blocked-by:Hydra		abbrev pub cut₁ : (x : ℕ) → (hs : List {0} Hydra) → (x' : HeadLocation₁ hs) → List {0} Hydra
+HeadLocation	blocked-by:Hydra		abbrev pub HeadLocation : (x : Hydra) → ◌̇ {0}
+cut	blocked-by:Hydra		abbrev pub cut : (x : ℕ) → (h : Hydra) → (x' : HeadLocation h) → Hydra
+◌⊲◌	blocked-by:Hydra		abbrev pub ◌⊲◌ : (x : Hydra) → (x' : Hydra) → ◌̇ {0}
+◌⊲'◌	blocked-by:Hydra		abbrev pub ◌⊲'◌ : (x : List {0} Hydra) → (x' : List {0} Hydra) → ◌̇ {0}
+xis-minimum-split	blocked-by:Hydra		abbrev pub xis-minimum-split : (hs : List {0} Hydra) → (pr₁ : ℕ) → (pr₂ : ◌+◌ {0, 0} (Sigma {0, 0} (HeadLocation₀ []) (λ l. ◌＝◌ {0} {X = List {0} Hydra} hs (cut₀ [] l))) (Sigma {0, 0} (HeadLocation₁ []) (λ l. ◌＝◌ {0} {X = List {0} Hydra} hs (cut₁ pr₁ [] l)))) → 𝟘 {0}
+xis-minimum	blocked-by:Hydra		abbrev pub xis-minimum : (hs : List {0} Hydra) → ¬◌ {0} (◌⊲'◌ hs [])
+defeated	blocked-by:Hydra		abbrev pub defeated : Hydra
+example₁	blocked-by:Hydra		abbrev pub example₁ : Hydra
+example₂	blocked-by:Hydra		abbrev pub example₂ : Hydra
+tall-hydra	blocked-by:Hydra		abbrev pub tall-hydra : (n : ℕ) → (n' : ℕ) → Hydra
+recurs₁	blocked-by:Hydra		abbrev pub recurs₁ : (h : Hydra) → (hs : List {0} Hydra) → (h' : Hydra) → (hs' : List {0} Hydra) → (x : is-accessible {0, 0} {X = Hydra} ◌⊲◌ h') → (x' : is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs') → (hs'' : List {0} Hydra) → (x'' : ◌⊲'◌ hs'' (◌∷◌ h' hs')) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs''
+recurs'	blocked-by:Hydra		abbrev pub recurs' : (h : Hydra) → (hs : List {0} Hydra) → (hs' : List {0} Hydra) → (rec₂ : (y : List {0} Hydra) → ◌⊲'◌ y hs' → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ y) → (n : ℕ) → (hs'' : List {0} Hydra) → (rec₁ : (y : Hydra) → ◌⊲◌ y (Node hs'') → is-accessible {0, 0} {X = Hydra} ◌⊲◌ y) → (l : HeadLocation₀ hs'') → (n' : ℕ) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ (cons-mult {0} {X = Hydra} (Node (cut₀ hs'' l)) (succ n') hs')
+⊲⇒⊲'-split	blocked-by:Hydra		abbrev pub ⊲⇒⊲'-split : {hs : List {0} Hydra} → (hs' : List {0} Hydra) → (pr₁ : ℕ) → (pr₁' : HeadLocation (Node hs')) → (pr₂ : ◌＝◌ {0} {X = Hydra} (Node hs) (cut pr₁ (Node hs') pr₁')) → ◌⊲'◌ hs hs'
+⊲⇒⊲'	blocked-by:Hydra		abbrev pub ⊲⇒⊲' : (hs : List {0} Hydra) → (hs' : List {0} Hydra) → (x : ◌⊲◌ (Node hs) (Node hs')) → ◌⊲'◌ hs hs'
+recurs	blocked-by:Hydra		abbrev pub recurs : (hs : List {0} Hydra) → (hs' : List {0} Hydra) → (x : is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs') → (h' : Hydra) → (x' : ◌⊲◌ h' (Node hs')) → is-accessible {0, 0} {X = Hydra} ◌⊲◌ h'
+⊲-is-well-founded	blocked-by:Hydra		  pub ⊲-is-well-founded : is-well-founded {0, 0} {X = Hydra} ◌⊲◌
+⊲'-is-well-founded	rejected		  pub ⊲'-is-well-founded : is-well-founded {0, 0} {X = List {0} Hydra} ◌⊲'◌
+heads	blocked-by:Hydra		abbrev pub heads : (x : Hydra) → List {0} Hydra
+leftmost-head₀'	blocked-by:Hydra		abbrev pub leftmost-head₀' : (h : Hydra) → (hs : List {0} Hydra) → (xs : List {0} Hydra) → (neq : ◌≠◌ {0} {X = List {0} Hydra} (◌∷◌ (Node (◌∷◌ h hs)) xs) []) → (x : ◌+◌ {0, 0} (HeadLocation₀ (◌∷◌ h hs)) (HeadLocation₁ (◌∷◌ h hs))) → ◌+◌ {0, 0} (HeadLocation₀ (◌∷◌ (Node (◌∷◌ h hs)) xs)) (HeadLocation₁ (◌∷◌ (Node (◌∷◌ h hs)) xs))
+leftmost-head₀	blocked-by:Hydra		abbrev pub leftmost-head₀ : (hs : List {0} Hydra) → (x : ◌≠◌ {0} {X = List {0} Hydra} hs []) → ◌+◌ {0, 0} (HeadLocation₀ hs) (HeadLocation₁ hs)
+leftmost-head	blocked-by:Hydra		abbrev pub leftmost-head : (h : Hydra) → (x : ◌≠◌ {0} {X = Hydra} h (Node [])) → HeadLocation h
+cut-head	blocked-by:Hydra		abbrev pub cut-head : (n : ℕ) → (turn : ℕ) → (h : Hydra) → (hs : List {0} Hydra) → (rec₁ : (y : Hydra) → ◌⊲◌ y (Node (◌∷◌ h hs)) → is-accessible {0, 0} {X = Hydra} ◌⊲◌ y) → HeadLocation (Node (◌∷◌ h hs))
+cut-hydra	blocked-by:Hydra		abbrev pub cut-hydra : (n : ℕ) → (turn : ℕ) → (h : Hydra) → (hs : List {0} Hydra) → (rec₁ : (y : Hydra) → ◌⊲◌ y (Node (◌∷◌ h hs)) → is-accessible {0, 0} {X = Hydra} ◌⊲◌ y) → Hydra
+battle	blocked-by:Hydra		abbrev pub battle : (n : ℕ) → (x : ℕ) → (h : Hydra) → (x' : is-accessible {0, 0} {X = Hydra} ◌⊲◌ h) → ℕ
+f-Hydra	blocked-by:battle		abbrev pub f-Hydra : (n : ℕ) → ℕ
+f-Hydra0	blocked-by:f-Hydra		abbrev pub f-Hydra0 : ◌＝◌ {0} {X = ℕ} (f-Hydra zero) zero
+f-Hydra1	blocked-by:f-Hydra		abbrev pub f-Hydra1 : ◌＝◌ {0} {X = ℕ} (f-Hydra (succ zero)) (succ zero)
+f-Hydra2	blocked-by:f-Hydra		abbrev pub f-Hydra2 : ◌＝◌ {0} {X = ℕ} (f-Hydra (succ (succ zero))) (succ (succ (succ zero)))
+f-Hydra3	blocked-by:f-Hydra		abbrev pub f-Hydra3 : ◌＝◌ {0} {X = ℕ} (f-Hydra (succ (succ (succ zero)))) (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))))))))))))))))))))))))))))))

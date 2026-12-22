@@ -4,11 +4,14 @@
 unfoldable pub from VibeTopology.TWA.Closeness.Defs use *
 pub use VibeTopology.TWA.Closeness.Defs.sequences
 from VibeTopology.Agda.Builtin.Nat use ℕ
+use VibeTopology.CoNaturals.Arithmetic as CoNaturals⋅Arithmetic
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Sigma use ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use 𝟚
-from VibeTopology.TypeTopology.GenericConvergentSequence use canonical-map-ℕ∞-ℕ→𝟚, is-decreasing, ℕ∞, ℕ∞-to-ℕ→𝟚-lc, ∞
-from VibeTopology.UF.DiscreteAndSeparated use 𝟚-is-discrete
+from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.TypeTopology.GenericConvergentSequence use Curly-Order-ℕ∞-ℕ∞, canonical-map-ℕ∞-ℕ→𝟚, is-decreasing, ℕ∞, ℕ∞-to-ℕ→𝟚-lc, ∞
+from VibeTopology.UF.DiscreteAndSeparated use is-discrete, ℕ-is-discrete, 𝟚-is-discrete
 from VibeTopology.UF.FunExt use FunExt
 mod Defs
 
@@ -31,4 +34,56 @@ abbrev pub γ : (fe : FunExt {0, 0}) → (u : ℕ∞) → (v : ℕ∞) → (r : 
 -- @generated ℕ∞-infinitely-close-are-equal
 abbrev pub ℕ∞-infinitely-close-are-equal : (fe : FunExt {0, 0}) → (u : ℕ∞) → (v : ℕ∞) → (x : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-closeness fe u v) ∞) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u v
 ℕ∞-infinitely-close-are-equal fe u v r = ℕ∞-to-ℕ→𝟚-lc fe u v (γ fe u v r)
+
+-- @generated is-ultra
+abbrev pub is-ultra {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (x : X → X → ℕ∞) → ◌̇ {𝓤}
+is-ultra fe {X = X} c = (x : X) → (y : X) → (z : X) → (Curly-Order-ℕ∞-ℕ∞).◌≼◌ (CoNaturals⋅Arithmetic.min fe record { pr₁ = c x y ; pr₂ = c y z }) (c x z)
+
+-- @generated is-symmetric
+abbrev pub is-symmetric {𝓤} : {X : ◌̇ {𝓤}} → (x : X → X → ℕ∞) → ◌̇ {𝓤}
+is-symmetric {X = X} c = (x : X) → (y : X) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (c x y) (c y x)
+
+-- @generated indistinguishable-are-equal
+abbrev pub indistinguishable-are-equal {𝓤} : {X : ◌̇ {𝓤}} → (x : X → X → ℕ∞) → ◌̇ {𝓤}
+indistinguishable-are-equal {X = X} c = (x : X) → (y : X) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (c x y) ∞ → ◌＝◌ {𝓤} {X = X} x y
+
+-- @generated is-closeness
+abbrev pub is-closeness {𝓤} : (fe : FunExt {0, 0}) → {X : ◌̇ {𝓤}} → (x : X → X → ℕ∞) → ◌̇ {𝓤}
+is-closeness fe {X = X} c = ◌×'◌ {𝓤, 𝓤} (indistinguishable-are-equal {𝓤} {X = X} c) (◌×'◌ {𝓤, 𝓤} ((x : X) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (c x x) ∞) (◌×'◌ {𝓤, 𝓤} (is-symmetric {𝓤} {X = X} c) (is-ultra {𝓤} fe {X = X} c)))
+
+-- @generated self-indistinguishable
+abbrev pub self-indistinguishable {𝓤} : {X : ◌̇ {𝓤}} → (x : X → X → ℕ∞) → ◌̇ {𝓤}
+self-indistinguishable {X = X} c = (x : X) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (c x x) ∞
+
+-- @generated ℕ→D-has-closeness
+abbrev pub ℕ→D-has-closeness {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {0, 𝓤}) → (fe₂ : FunExt {𝓤, 0}) → (X : ◌̇ {𝓤}) → (δ : is-discrete {𝓤} X) → is-closeness {𝓤} fe₀ {X = sequences.𝓢 {𝓤} X δ} (sequences.closeness {𝓤} fe₀ fe₂ X δ)
+ℕ→D-has-closeness fe₀ fe₁ fe₂ X δ = record { pr₁ = sequences.infinitely-close-are-equal {𝓤} fe₀ fe₁ fe₂ X δ ; pr₂ = record { pr₁ = sequences.infinitely-close-to-itself {𝓤} fe₀ fe₂ X δ ; pr₂ = record { pr₁ = sequences.symmetric-property {𝓤} fe₀ fe₂ X δ ; pr₂ = sequences.ultra-property {𝓤} fe₀ fe₂ X δ } } }
+
+-- @generated closeness
+abbrev pub closeness : (fe : FunExt {0, 0}) → (x : sequences.𝓢 {0} ℕ ℕ-is-discrete) → (x' : sequences.𝓢 {0} ℕ ℕ-is-discrete) → ℕ∞
+closeness fe x x' = sequences.closeness {0} fe fe ℕ ℕ-is-discrete x x'
+
+-- @generated ℕ→ℕ-has-closeness
+abbrev pub ℕ→ℕ-has-closeness : (fe : FunExt {0, 0}) → is-closeness {0} fe {X = sequences.𝓢 {0} ℕ ℕ-is-discrete} (closeness fe)
+ℕ→ℕ-has-closeness fe = ℕ→D-has-closeness {0} fe fe fe ℕ ℕ-is-discrete
+
+-- @generated ℕ∞-ultra-property
+abbrev pub ℕ∞-ultra-property : (fe : FunExt {0, 0}) → (u : ℕ∞) → (v : ℕ∞) → (w : ℕ∞) → (Curly-Order-ℕ∞-ℕ∞).◌≼◌ (min fe record { pr₁ = ℕ∞-closeness fe u v ; pr₂ = ℕ∞-closeness fe v w }) (ℕ∞-closeness fe u w)
+ℕ∞-ultra-property fe u v w = sequences.ultra-property {0} fe fe 𝟚 𝟚-is-discrete ((canonical-map-ℕ∞-ℕ→𝟚).ι u) ((canonical-map-ℕ∞-ℕ→𝟚).ι v) ((canonical-map-ℕ∞-ℕ→𝟚).ι w)
+
+-- @generated ℕ∞-symmetric-property
+abbrev pub ℕ∞-symmetric-property : (fe : FunExt {0, 0}) → (u : ℕ∞) → (v : ℕ∞) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-closeness fe u v) (ℕ∞-closeness fe v u)
+ℕ∞-symmetric-property fe u v = sequences.symmetric-property {0} fe fe 𝟚 𝟚-is-discrete ((canonical-map-ℕ∞-ℕ→𝟚).ι u) ((canonical-map-ℕ∞-ℕ→𝟚).ι v)
+
+-- @generated ℕ→ℕ∞-has-closeness
+abbrev pub ℕ→ℕ∞-has-closeness : (fe : FunExt {0, 0}) → is-closeness {0} fe {X = ℕ∞} (ℕ∞-closeness fe)
+ℕ→ℕ∞-has-closeness fe = record { pr₁ = ℕ∞-infinitely-close-are-equal fe ; pr₂ = record { pr₁ = ℕ∞-infinitely-close-to-itself fe ; pr₂ = record { pr₁ = ℕ∞-symmetric-property fe ; pr₂ = ℕ∞-ultra-property fe } } }
+
+-- @generated closeness₁
+abbrev pub closeness₁ : (fe : FunExt {0, 0}) → (x : sequences.𝓢 {0} 𝟚 𝟚-is-discrete) → (x' : sequences.𝓢 {0} 𝟚 𝟚-is-discrete) → ℕ∞
+closeness₁ fe x x' = sequences.closeness {0} fe fe 𝟚 𝟚-is-discrete x x'
+
+-- @generated ℕ→𝟚-has-closeness
+abbrev pub ℕ→𝟚-has-closeness : (fe : FunExt {0, 0}) → is-closeness {0} fe {X = sequences.𝓢 {0} 𝟚 𝟚-is-discrete} (closeness₁ fe)
+ℕ→𝟚-has-closeness fe = ℕ→D-has-closeness {0} fe fe fe 𝟚 𝟚-is-discrete
 

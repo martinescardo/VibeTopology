@@ -1,0 +1,3 @@
+-- OVERRIDE (hand-written): see the override of dep-discrete-finite-seq-csearchable'.
+abbrev pub head-predicate {𝓤 𝓦} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {0, 𝓤}) → (X : ℕ → ◌̇ {𝓤}) → (x' : Π {0, 𝓤} {X = ℕ} X) → (f : (n : ℕ) → finite-linear-order {𝓤} (X n)) → (ds : (n : ℕ) → is-discrete {𝓤} (X n)) → (δ : ℕ) → (x'' : decidable-uc-predicate-with-mod {𝓤, 𝓦} (ΠD-ClosenessSpace {𝓤} fe₀ fe₁ X ds) (succ δ)) → decidable-predicate {𝓤, 𝓦} (X zero)
+head-predicate fe₀ fe₁ X α f ds δ r = dfs-head-predicate {𝓤, 𝓦} fe₀ fe₁ X α f ds δ r (λ P. dep-discrete-finite-seq-csearchable' {𝓤, 𝓦} fe₀ fe₁ (λ x'. X (succ x')) (λ x'. α (succ x')) (λ x'. f (succ x')) (λ x'. ds (succ x')) δ P)

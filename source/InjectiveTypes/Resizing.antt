@@ -11,7 +11,6 @@ from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use type-of
 from VibeTopology.UF.NotNotStablePropositions use holds'-is-prop, to-Ω¬¬-＝, to-Ω¬¬-＝', Ω¬¬, Ω¬¬-to-Ω, ⊤Ω¬¬, ⊥Ω¬¬, ◌holds', 𝟘-is-¬¬-stable, 𝟚-to-Ω¬¬, 𝟚-to-Ω¬¬-is-embedding, 𝟚-to-Ω¬¬-is-small-map
 from VibeTopology.UF.Retracts use retract◌of◌
 from VibeTopology.UF.Size use Shulman's-Splitting-Construction, native-size, retracts-of-small-types-are-small, ◌is◌small
@@ -96,7 +95,7 @@ abbrev pub Ω¬¬-is-small {𝓤 𝓥 𝓦} : (ua : Univalence {𝓤}) → (ssc 
 Ω¬¬-is-small ua ssc D D_ainj x₀ x₁ distinct s extension_property = retracts-of-small-types-are-small {𝓤, 𝓤 + 1, 𝓤} ssc D (Ω¬¬ {𝓤}) (ρ {𝓤, 𝓥, 𝓦} ua D D_ainj x₀ x₁ distinct s extension_property) (native-size {𝓤} D)
 
 -- @generated II
-abbrev pub II {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ssc : Shulman's-Splitting-Construction {𝓤, 𝓤 + 1}) → (D : ◌̇ {𝓤}) → (D_ainj : ainjective-type {𝓤, 𝓤 ⊔ 𝓥, 𝓦} D) → (x₀ : D) → (x₁ : D) → (distinct : ◌≠◌ {𝓤} {X = D} x₀ x₁) → (x : type-of {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Ω¬¬ {𝓤} → D} (λ s. ◌∼◌ {0, 𝓤} 𝟚 (λ x. D) (◌∘◌ {0, 𝓤 + 1, 𝓤} {X = 𝟚} {Y = Ω¬¬ {𝓤}} {Z = λ x. D} s (𝟚-to-Ω¬¬ {𝓤})) (f {𝓤, 𝓥, 𝓦} D D_ainj x₀ x₁ distinct))} (I {𝓤, 𝓥, 𝓦} ua₀ ua₁ D D_ainj x₀ x₁ distinct)) → ◌is◌small {𝓤 + 1, 𝓤} (Ω¬¬ {𝓤})
+abbrev pub II {𝓤 𝓥 𝓦} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (ssc : Shulman's-Splitting-Construction {𝓤, 𝓤 + 1}) → (D : ◌̇ {𝓤}) → (D_ainj : ainjective-type {𝓤, 𝓤 ⊔ 𝓥, 𝓦} D) → (x₀ : D) → (x₁ : D) → (distinct : ◌≠◌ {𝓤} {X = D} x₀ x₁) → (x : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = Ω¬¬ {𝓤} → D} (λ s. ◌∼◌ {0, 𝓤} 𝟚 (λ x. D) (◌∘◌ {0, 𝓤 + 1, 𝓤} {X = 𝟚} {Y = Ω¬¬ {𝓤}} {Z = λ x. D} s (𝟚-to-Ω¬¬ {𝓤})) (f {𝓤, 𝓥, 𝓦} D D_ainj x₀ x₁ distinct))) → ◌is◌small {𝓤 + 1, 𝓤} (Ω¬¬ {𝓤})
 II ua₀ ua₁ ssc D D_ainj x₀ x₁ distinct r' = Ω¬¬-is-small {𝓤, 𝓥, 𝓦} ua₀ ssc D D_ainj x₀ x₁ distinct (r').pr₁ (r').pr₂
 
 -- @generated small-ainjective-type-with-two-distinct-points-gives-Ω¬¬-resizing

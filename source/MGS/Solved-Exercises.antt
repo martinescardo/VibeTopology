@@ -3,7 +3,7 @@
 
 from VibeTopology.MGS.Basic-UF use Nat, NatΣ, center, centrality, is-set, is-singleton, is-subsingleton, pointed-subsingletons-are-singletons, singletons-are-subsingletons, to-Σ-＝, ⁻¹-involutive
 from VibeTopology.MGS.Equivalences use equiv-to-singleton, equivs-are-invertible, fiber, inverse, inverse-of-∘, inverses-are-retractions, inverses-are-sections, invertibility-gives-≃, invertible, invertibles-are-equivs, is-equiv, to-×-＝, Σ-cong, ∘-is-equiv, ≃-gives-▷, ⌜⌝-is-equiv, ⌜◌⌝, ◌≃◌
-from VibeTopology.MGS.MLTT use -Π, -Σ, ap, domain, id, pr₁, pr₂, transport, Π, ◌×'◌, ◌⁻¹, ◌⇔◌, ◌∘◌, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MGS.MLTT use -Π, -Σ, ap, id, pr₁, pr₂, transport, Π, ◌×'◌, ◌⁻¹, ◌⇔◌, ◌∘◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MGS.Retracts use has-section, retract-of-singleton, singleton-type, singleton-type', ◌◁◌
 from VibeTopology.MGS.hlevels use types-with-wconstant-＝-endomaps-are-sets, wconstant-＝-endomaps
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
@@ -207,7 +207,7 @@ abbrev pub ap₂ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} �
 ap₂ {X = X} {Y = Y} {Z = Z} = sol₃₉ {𝓤, 𝓥, 𝓦, 𝓤, 𝓥, 𝓦} X Y Z X Y Z
 
 -- @generated sf
-abbrev pub sf {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (X' : ◌̇ {𝓤₁}) → (Y' : ◌̇ {𝓥₁}) → (f' : X' → Y') → (s : Y' → X') → (ε' : ◌∼◌ {𝓥₁, 𝓥₁} Y' (λ x. Y') (λ x. f' (s x)) (λ x. x)) → (r : Y' → X') → (η' : ◌∼◌ {𝓤₁, 𝓤₁} X' (λ x. X') (λ x. r (f' x)) (λ x. x)) → (x : domain {𝓤₁, 𝓥₁} {X = X'} {Y = Y'} f') → ◌＝◌ {𝓤₁} {X = X'} (s (f' x)) x
+abbrev pub sf {𝓤 𝓥 𝓤₁ 𝓥₁} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (X' : ◌̇ {𝓤₁}) → (Y' : ◌̇ {𝓥₁}) → (f' : X' → Y') → (s : Y' → X') → (ε' : ◌∼◌ {𝓥₁, 𝓥₁} Y' (λ x. Y') (λ x. f' (s x)) (λ x. x)) → (r : Y' → X') → (η' : ◌∼◌ {𝓤₁, 𝓤₁} X' (λ x. X') (λ x. r (f' x)) (λ x. x)) → (x : X') → ◌＝◌ {𝓤₁} {X = X'} (s (f' x)) x
 sf X Y X' Y' f' s ε' r η' = λ x. ◌＝⟨◌⟩◌ {𝓤₁} {X = X'} (s (f' x)) {y = r (f' (s (f' x)))} {z = x} (◌⁻¹ {𝓤₁} {X = X'} {x = r (f' (s (f' x)))} {y = s (f' x)} (η' (s (f' x)))) (◌＝⟨◌⟩◌ {𝓤₁} {X = X'} (r (f' (s (f' x)))) {y = r (f' x)} {z = x} (ap {𝓥₁, 𝓤₁} {X = Y'} {Y = X'} r {x = f' (s (f' x))} {x' = f' x} (ε' (f' x))) (◌＝⟨◌⟩◌ {𝓤₁} {X = X'} (r (f' x)) {y = x} {z = x} (η' x) (refl {x = x})))
 
 -- @generated is-joyal-equiv

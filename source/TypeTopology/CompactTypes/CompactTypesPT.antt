@@ -8,7 +8,6 @@ from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use type-of
 from VibeTopology.NotionsOfDecidability.Complemented use is-complemented
 from VibeTopology.NotionsOfDecidability.Decidable use ¬¬-elim
 from VibeTopology.TypeTopology.CompactTypes use is-Compact
@@ -78,18 +77,18 @@ A pt {P = P} i κ p = 𝟙 {𝓤}
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
 Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
--- @generated β
-abbrev pub β {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤, 𝓤} P pt) → is-decidable {𝓤} (Exists {𝓤, 𝓤} pt P (A {𝓤} pt {P = P} i κ))
-β pt P i κ = κ (λ p. 𝟙 {𝓤}) (λ p. inl record {  })
-
 -- @generated γ₂
-abbrev pub γ₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤, 𝓤} P pt₀) → (x : type-of {𝓤} {X = ◌+◌ {𝓤, 𝓤} (Exists {𝓤, 𝓤} pt₀ P (A {𝓤} pt₀ {P = P} i κ)) (¬◌ {𝓤} (Exists {𝓤, 𝓤} pt₀ P (A {𝓤} pt₀ {P = P} i κ)))} (β {𝓤} pt₀ P i κ)) → is-decidable {𝓤} P
+abbrev pub γ₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤, 𝓤} P pt₀) → (x : ◌+◌ {𝓤, 𝓤} (Exists {𝓤, 𝓤} pt₀ P (A {𝓤} pt₀ {P = P} i κ)) (¬◌ {𝓤} (Exists {𝓤, 𝓤} pt₀ P (A {𝓤} pt₀ {P = P} i κ)))) → is-decidable {𝓤} P
 γ₂ pt₀ pt₁ P i κ (inl e) = inl ((pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = P} (A {𝓤} pt₀ {P = P} i κ)) P i (λ r. (r).pr₁) e)
 γ₂ pt₀ pt₁ P i κ (inr ν) = inr (λ x. ν ((pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = P} (λ v''. 𝟙 {𝓤})) record { pr₁ = x ; pr₂ = record {  } }))
 
 -- @generated ∃-Compact-propositions-are-decidable
 abbrev pub ∃-Compact-propositions-are-decidable {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (P : ◌̇ {𝓤}) → (x : is-prop {𝓤} P) → (x' : is-∃-Compact {𝓤, 𝓤} P pt₀) → is-decidable {𝓤} P
 ∃-Compact-propositions-are-decidable pt₀ pt₁ P i κ = γ₂ {𝓤} pt₀ pt₁ P i κ (κ (λ p. 𝟙 {𝓤}) (λ p. inl record {  }))
+
+-- @generated β
+abbrev pub β {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤, 𝓤} P pt) → is-decidable {𝓤} (Exists {𝓤, 𝓤} pt P (A {𝓤} pt {P = P} i κ))
+β pt P i κ = κ (λ p. 𝟙 {𝓤}) (λ p. inl record {  })
 
 -- @generated A₁
 abbrev pub A₁ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {P : ◌̇ {𝓤}} → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤 ⊔ 𝓥, 𝓤} (◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) pt) → (x : ◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) → ◌̇ {𝓤}
@@ -119,7 +118,7 @@ abbrev pub δ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ �
 δ pt {P = P} i κ x7 = δ-split {𝓤, 𝓥} pt {P = P} i κ (x7).pr₁ (x7).pr₂
 
 -- @generated γ₃
-abbrev pub γ₃ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤} pt₀) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤 ⊔ 𝓥, 𝓤} (◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) pt₀) → (x : type-of {𝓤 ⊔ 𝓥} {X = ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Exists {𝓤 ⊔ 𝓥, 𝓤} pt₀ (◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) (A₁ {𝓤, 𝓥} pt₀ {P = P} i κ)) (¬◌ {𝓤 ⊔ 𝓥} (Exists {𝓤 ⊔ 𝓥, 𝓤} pt₀ (◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) (A₁ {𝓤, 𝓥} pt₀ {P = P} i κ)))} (β₁ {𝓤, 𝓥} pt₀ P i κ)) → is-decidable {𝓤} P
+abbrev pub γ₃ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤} pt₀) → (P : ◌̇ {𝓤}) → (i : is-prop {𝓤} P) → (κ : is-∃-Compact {𝓤 ⊔ 𝓥, 𝓤} (◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) pt₀) → (x : ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Exists {𝓤 ⊔ 𝓥, 𝓤} pt₀ (◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) (A₁ {𝓤, 𝓥} pt₀ {P = P} i κ)) (¬◌ {𝓤 ⊔ 𝓥} (Exists {𝓤 ⊔ 𝓥, 𝓤} pt₀ (◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})) (A₁ {𝓤, 𝓥} pt₀ {P = P} i κ)))) → is-decidable {𝓤} P
 γ₃ pt₀ pt₁ P i κ (inl e) = inl ((pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤} {X = ◌+◌ {𝓤, 𝓥} P (𝟙 {𝓥})} (A₁ {𝓤, 𝓥} pt₀ {P = P} i κ)) P i (δ {𝓤, 𝓥} pt₀ {P = P} i κ) e)
 γ₃ pt₀ pt₁ P i κ (inr ν) = inr (λ x. ν (ϕ {𝓤, 𝓥} pt₀ {P = P} i κ x))
 

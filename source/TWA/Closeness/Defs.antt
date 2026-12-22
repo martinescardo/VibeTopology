@@ -2,10 +2,13 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+use VibeTopology.CoNaturals.Arithmetic as CoNaturals⋅Arithmetic
 use VibeTopology.CoNaturals.UniversalProperty as CoNaturals⋅UniversalProperty
+from VibeTopology.MLTT.Sigma use ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
 use VibeTopology.Naturals.Sequence as Naturals⋅Sequence
 from VibeTopology.TypeTopology.GenericConvergentSequence use ℕ∞
+from VibeTopology.UF.FunExt use FunExt
 pub mod sequences
 
 -- @generated head
@@ -19,4 +22,8 @@ tail {X = X} x n = Naturals⋅Sequence.tail {𝓤} {X = X} x n
 -- @generated ℕ∞-bisimulation
 abbrev pub ℕ∞-bisimulation {𝓤} : (x : ℕ∞ → ℕ∞ → ◌̇ {𝓤}) → ◌̇ {𝓤}
 ℕ∞-bisimulation x = CoNaturals⋅UniversalProperty.ℕ∞-bisimulation {𝓤} x
+
+-- @generated min
+abbrev pub min : (fe : FunExt {0, 0}) → (x : ◌×'◌ {0, 0} ℕ∞ ℕ∞) → ℕ∞
+min fe x = CoNaturals⋅Arithmetic.min fe x
 

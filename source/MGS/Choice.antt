@@ -4,7 +4,7 @@
 from VibeTopology.MGS.Basic-UF use apd, center, centrality, is-singleton, to-Σ-＝, transport-ap
 from VibeTopology.MGS.Equivalences use inverse, inverses-are-sections
 from VibeTopology.MGS.FunExt-from-Univalence use happly, hfunext, vvfunext
-from VibeTopology.MGS.MLTT use -Σ, ap, domain, pr₁, pr₂, transport, Π, ◌×'◌, ◌⁻¹, ◌⇔◌, ◌∘◌, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MGS.MLTT use -Σ, ap, pr₁, pr₂, transport, Π, ◌×'◌, ◌⁻¹, ◌⇔◌, ◌∘◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MGS.Retracts use retract-of-singleton, singleton-types'-are-singletons
 from VibeTopology.MGS.Solved-Exercises use equiv-to-singleton', ×-is-singleton, ΠΣ-distr-≃
 from VibeTopology.MGS.Subsingleton-Theorems use global-hfunext
@@ -44,7 +44,7 @@ abbrev pub ii {𝓤 𝓥 𝓦} : (hfe : global-hfunext {𝓤, 𝓥}) → {X : �
 ii hfe {X = X} A R' f' g φ' h x = ap {𝓤 ⊔ 𝓥, 𝓦} {X = (x' : X) → ◌＝◌ {𝓥} {X = A x'} (f' x') (g x')} {Y = R' x (g x)} (λ -'. transport {𝓥, 𝓦} {X = A x} (R' x) {x = f' x} {y = g x} (-' x) (φ' x)) {x = happly {𝓤, 𝓥} {X = X} {A = A} f' g (hunapply {𝓤, 𝓥} hfe {X = X} {A = A} {f = f'} {g = g} h)} {x' = h} (b {𝓤, 𝓥, 𝓦} hfe {X = X} A R' f' g φ' h x)
 
 -- @generated a
-abbrev pub a {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (R' : (x : X) → A x → ◌̇ {𝓦}) → (f' : Π {𝓤, 𝓥} {X = X} A) → (g : Π {𝓤, 𝓥} {X = X} A) → (φ' : (x : X) → R' x (f' x)) → (h : ◌∼◌ {𝓤, 𝓥} X A f' g) → (x : X) → (f'' : Π {𝓤, 𝓥} {X = X} A) → (g' : Π {𝓤, 𝓥} {X = X} A) → (φ'' : (x' : X) → R' x' (f'' x')) → (p' : ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x' : X) → A x'} f'' g') → (x' : domain {𝓤, 𝓥 + 1} {X = X} {Y = ◌̇ {𝓥}} A) → ◌＝◌ {𝓦} {X = R' x' (g' x')} (transport {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = (x'' : X) → A x''} (λ -'. (x'' : X) → R' x'' (-' x'')) {x = f''} {y = g'} p' φ'' x') (transport {𝓥, 𝓦} {X = A x'} (R' x') {x = f'' x'} {y = g' x'} (happly {𝓤, 𝓥} {X = X} {A = A} f'' g' p' x') (φ'' x'))
+abbrev pub a {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A : X → ◌̇ {𝓥}) → (R' : (x : X) → A x → ◌̇ {𝓦}) → (f' : Π {𝓤, 𝓥} {X = X} A) → (g : Π {𝓤, 𝓥} {X = X} A) → (φ' : (x : X) → R' x (f' x)) → (h : ◌∼◌ {𝓤, 𝓥} X A f' g) → (x : X) → (f'' : Π {𝓤, 𝓥} {X = X} A) → (g' : Π {𝓤, 𝓥} {X = X} A) → (φ'' : (x' : X) → R' x' (f'' x')) → (p' : ◌＝◌ {𝓤 ⊔ 𝓥} {X = (x' : X) → A x'} f'' g') → (x' : X) → ◌＝◌ {𝓦} {X = R' x' (g' x')} (transport {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = (x'' : X) → A x''} (λ -'. (x'' : X) → R' x'' (-' x'')) {x = f''} {y = g'} p' φ'' x') (transport {𝓥, 𝓦} {X = A x'} (R' x') {x = f'' x'} {y = g' x'} (happly {𝓤, 𝓥} {X = X} {A = A} f'' g' p' x') (φ'' x'))
 a {X = X} A R' f' g φ' h x f'' _ φ'' refl x' = refl {x = transport {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} {X = (x'' : X) → A x''} (λ -'. (x'' : X) → R' x'' (-' x'')) {x = f''} {y = f''} (refl {x = f''}) φ'' x'}
 
 -- @generated i

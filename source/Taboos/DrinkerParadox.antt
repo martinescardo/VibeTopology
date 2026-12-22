@@ -6,7 +6,6 @@ from VibeTopology.MLTT.Negation use is-empty, ¬¬◌, ¬◌
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use type-of
 from VibeTopology.UF.ClassicalLogic use DNE, DNE-gives-EM, EM, non-empty-is-inhabited, ∃-not+Π
 from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
@@ -59,7 +58,7 @@ abbrev pub II {𝓤} : (em : EM {𝓤}) → (X' : ◌̇ {𝓤}) → (X_is_non_em
 II em X' X_is_non_empty drinks' r = record { pr₁ = (r).pr₁ ; pr₂ = λ x₀_is_not_sober. 𝟘-elim {𝓤, 0} {A = (x : X') → ◌holds {𝓤} (drinks' x)} ((r).pr₂ x₀_is_not_sober) }
 
 -- @generated IV
-abbrev pub IV {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (em : EM {𝓤}) → (X' : ◌̇ {𝓤}) → (X_is_non_empty : ¬◌ {𝓤} (is-empty {𝓤} X')) → (drinks' : X' → Ω {𝓤}) → (x : type-of {𝓤} {X = ◌+◌ {𝓤, 𝓤} (Exists {𝓤, 𝓤} pt₀ X' (λ x. ¬◌ {𝓤} (◌holds {𝓤} (drinks' x)))) ((x : X') → ◌holds {𝓤} (drinks' x))} (I {𝓤} pt₀ em X' X_is_non_empty drinks')) → Exists {𝓤, 𝓤} pt₀ X' (λ x₀. ◌holds {𝓤} (drinks' x₀) → (x'' : X') → ◌holds {𝓤} (drinks' x''))
+abbrev pub IV {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (em : EM {𝓤}) → (X' : ◌̇ {𝓤}) → (X_is_non_empty : ¬◌ {𝓤} (is-empty {𝓤} X')) → (drinks' : X' → Ω {𝓤}) → (x : ◌+◌ {𝓤, 𝓤} (Exists {𝓤, 𝓤} pt₀ X' (λ x. ¬◌ {𝓤} (◌holds {𝓤} (drinks' x)))) ((x : X') → ◌holds {𝓤} (drinks' x))) → Exists {𝓤, 𝓤} pt₀ X' (λ x₀. ◌holds {𝓤} (drinks' x₀) → (x'' : X') → ◌holds {𝓤} (drinks' x''))
 IV pt₀ pt₁ em X' X_is_non_empty drinks' (inl e) = PropositionalTruncation.∥∥-functor {𝓤, 𝓤} pt₀ pt₀ pt₁ {X = Sigma {𝓤, 𝓤} X' (λ x₀. ¬◌ {𝓤} (◌holds {𝓤} (drinks' x₀)))} {Y = Sigma {𝓤, 𝓤} X' (λ x₀. ◌holds {𝓤} (drinks' x₀) → (x' : X') → ◌holds {𝓤} (drinks' x'))} (II {𝓤} em X' X_is_non_empty drinks') e
 IV pt₀ pt₁ em X' X_is_non_empty drinks' (inr a) = PropositionalTruncation.∥∥-functor {𝓤, 𝓤} pt₀ pt₀ pt₁ {X = X'} {Y = Sigma {𝓤, 𝓤} X' (λ x₀. ◌holds {𝓤} (drinks' x₀) → (x' : X') → ◌holds {𝓤} (drinks' x'))} (λ x₀. record { pr₁ = x₀ ; pr₂ = λ x. a }) (non-empty-is-inhabited {𝓤} pt₀ em X' X_is_non_empty)
 

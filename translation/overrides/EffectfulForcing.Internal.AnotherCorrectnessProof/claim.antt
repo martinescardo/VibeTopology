@@ -1,0 +1,4 @@
+from VibeTopology.EffectfulForcing.Internal.ExtensionalEquality use ≡-syntax
+-- OVERRIDE (hand-written): see the override of encodes→≡.
+abbrev pub claim : {g : ℕ → 〖◌〗 ⌜𝒟⌝} → {φ : ℕ → 𝒟} → (enc' : (j : ℕ) → ◌encodes◌ (g j) (φ j)) → (i : ℕ) → (a : 〖◌〗 (◌⇒◌ ι type-2)) → (a' : 〖◌〗 (◌⇒◌ ι type-2)) → (p : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ ι type-2) a a') → (b : 〖◌〗 (◌⇒◌ (◌⇒◌ ι type-2) (◌⇒◌ ι type-2))) → (b' : 〖◌〗 (◌⇒◌ (◌⇒◌ ι type-2) (◌⇒◌ ι type-2))) → (q : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ (◌⇒◌ ι type-2) (◌⇒◌ ι type-2)) b b') → (x₁ : 〖◌〗 (◌⇒◌ ι ι)) → (x₂ : 〖◌〗 (◌⇒◌ ι ι)) → (j : ℕ) → (k : ℕ) → (x' : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ ι j k) → ≡-syntax type-2 (g j a b) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 type-2) (φ k) a' b')
+claim {g = g} {φ = φ} enc' i = encodes-claim-h {g = g} {φ = φ} enc' (λ j. encodes→≡ (g j) (φ j) (enc' j)) i

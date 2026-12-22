@@ -1,0 +1,27 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.C-Spaces.Preliminaries.Naturals.Order use Σ-min, ≤-succ, ≤-zero, ◌<◌
+from VibeTopology.C-Spaces.Preliminaries.Sequence use Lemma-<-＝⟦⟧-, Lemma-＝⟦⟧-<-, cons, ₂Fin, ₂ℕ, ◌∷◌, ⟨⟩, ◌＝⟦◌⟧◌, ＝⟦zero⟧
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Two use 𝟚
+
+-- OVERRIDE (hand-written). In Agda the where-functions of Lemma[cons-UC] use the induction
+-- hypothesis IH = Lemma[cons-UC] s m, and the translation passes it to prs and claim₀ in two
+-- forms whose types do not meet. Here the step from IH to the case b ∷ s, succ m is one
+-- function of IH, with Agda's where-functions claim₀, claim₁, prs, lemma and mins written out,
+-- and Lemma[cons-UC] computes IH and applies it. The generated where-functions that call
+-- Lemma[cons-UC] are dropped.
+-- drops: n prs mins claim₀₄ claim₁₄
+abbrev cons-UC-claim₀ : {n : ℕ} → (b : 𝟚) → (s'' : ₂Fin n) → (m : ℕ) → (α' : ₂ℕ) → (β' : ₂ℕ) → (x' : ◌＝⟦◌⟧◌ {X = 𝟚} (cons {m = n} s'' α') m (cons {m = n} s'' β')) → (i : ℕ) → (x'' : ◌<◌ i (succ m)) → ◌＝◌ {0} {X = 𝟚} (cons {m = succ n} (◌∷◌ {n = n} b s'') α' i) (cons {m = succ n} (◌∷◌ {n = n} b s'') β' i)
+cons-UC-claim₀ {n = n} b s'' m α' β' em zero r = refl {x = cons {m = succ n} (◌∷◌ {n = n} b s'') α' zero}
+cons-UC-claim₀ {n = n} b s'' _ α' β' em (succ i) (≤-succ {n = m} r) = Lemma-＝⟦⟧-<- {n = m} {α = cons {m = n} s'' α'} {β = cons {m = n} s'' β'} em i r
+
+abbrev cons-UC-lemma : {n : ℕ} → (b : 𝟚) → (s'' : ₂Fin n) → (m : ℕ) → (α' : ₂ℕ) → (β' : ₂ℕ) → (esm : ◌＝⟦◌⟧◌ {X = 𝟚} (cons {m = succ n} (◌∷◌ {n = n} b s'') α') (succ m) (cons {m = succ n} (◌∷◌ {n = n} b s'') β')) → ◌＝⟦◌⟧◌ {X = 𝟚} (cons {m = n} s'' α') m (cons {m = n} s'' β')
+cons-UC-lemma {n = n} b s'' m α' β' esm = Lemma-<-＝⟦⟧- {n = m} {α = cons {m = n} s'' α'} {β = cons {m = n} s'' β'} (λ i r. Lemma-＝⟦⟧-<- {n = succ m} {α = cons {m = succ n} (◌∷◌ {n = n} b s'') α'} {β = cons {m = succ n} (◌∷◌ {n = n} b s'') β'} esm (succ i) (≤-succ r))
+
+abbrev cons-UC-step : {n : ℕ} → (b : 𝟚) → (s'' : ₂Fin n) → (m : ℕ) → (IH : Σ-min (λ n'. (α' : ₂ℕ) → (β' : ₂ℕ) → ◌＝⟦◌⟧◌ {X = 𝟚} α' n' β' → ◌＝⟦◌⟧◌ {X = 𝟚} (cons {m = n} s'' α') m (cons {m = n} s'' β'))) → Σ-min (λ n'. (α' : ₂ℕ) → (β' : ₂ℕ) → ◌＝⟦◌⟧◌ {X = 𝟚} α' n' β' → ◌＝⟦◌⟧◌ {X = 𝟚} (cons {m = succ n} (◌∷◌ {n = n} b s'') α') (succ m) (cons {m = succ n} (◌∷◌ {n = n} b s'') β'))
+cons-UC-step {n = n} b s'' m IH = record { pr₁ = (IH).pr₁ ; pr₂ = record { pr₁ = λ α' β' en. Lemma-<-＝⟦⟧- {n = succ m} {α = cons {m = succ n} (◌∷◌ {n = n} b s'') α'} {β = cons {m = succ n} (◌∷◌ {n = n} b s'') β'} (cons-UC-claim₀ {n = n} b s'' m α' β' ((IH).pr₂.pr₁ α' β' en)) ; pr₂ = λ n' pr'. (IH).pr₂.pr₂ n' (λ α' β' en. cons-UC-lemma {n = n} b s'' m α' β' (pr' α' β' en)) } }
+
+abbrev pub Lemma-cons-UC- : {n : ℕ} → (s'' : ₂Fin n) → uniformly-continuous-₂ℕ (cons {m = n} s'')
+Lemma-cons-UC- {n = zero} ⟨⟩ m = Lemma-id-UC- m
+Lemma-cons-UC- {n = succ _} (◌∷◌ {n = n} b s'') zero = record { pr₁ = zero ; pr₂ = record { pr₁ = λ α' β' e. ＝⟦zero⟧ {α = cons {m = succ n} (◌∷◌ {n = n} b s'') α'} {β = cons {m = succ n} (◌∷◌ {n = n} b s'') β'} ; pr₂ = λ n' p. ≤-zero {n = n'} } }
+Lemma-cons-UC- {n = succ _} (◌∷◌ {n = n} b s'') (succ m) = cons-UC-step {n = n} b s'' m (Lemma-cons-UC- {n = n} s'' m)

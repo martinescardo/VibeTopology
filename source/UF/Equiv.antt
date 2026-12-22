@@ -6,7 +6,7 @@ from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use is-empty
-from VibeTopology.MLTT.Pi use Pi, codomain, domain, id, ◌∘◌
+from VibeTopology.MLTT.Pi use Pi, id, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
@@ -507,12 +507,12 @@ abbrev pub Id-retract-r {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (
 Id-retract-r {X = X} {Y = Y} p = ≃-gives-▷ {𝓤, 𝓤} X Y (idtoeq {𝓤} X Y p)
 
 -- @generated g
-abbrev pub g {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (l : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f') → (s' : (y : Y) → Sigma {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → (x : codomain {𝓤, 𝓥} {X = X} {Y = Y} f') → domain {𝓤, 𝓥} X (λ x'. Y) f'
+abbrev pub g {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (l : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f') → (s' : (y : Y) → Sigma {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → (x : Y) → X
 g {X = X} {Y = Y} f' l s' y = (s' y).pr₁
 
 -- @generated η
-abbrev pub η {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (l : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f') → (s' : (y : Y) → Sigma {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → ◌∼◌ {𝓤, 𝓤} X (λ x. domain {𝓤, 𝓥} X (λ x'. Y) f') (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = codomain {𝓤, 𝓥} {X = X} {Y = Y} f'} {Z = λ x. domain {𝓤, 𝓥} X (λ x'. Y) f'} (g {𝓤, 𝓥} {X = X} {Y = Y} f' l s') f') (id {𝓤} {X = X})
-η {X = X} {Y = Y} f' l s' x = l (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = codomain {𝓤, 𝓥} {X = X} {Y = Y} f'} {Z = λ x'. domain {𝓤, 𝓥} X (λ x''. Y) f'} (g {𝓤, 𝓥} {X = X} {Y = Y} f' l s') f' x) (id {𝓤} {X = X} x) (s' (f' x)).pr₂
+abbrev pub η {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (l : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f') → (s' : (y : Y) → Sigma {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → ◌∼◌ {𝓤, 𝓤} X (λ x. X) (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ x. X} (g {𝓤, 𝓥} {X = X} {Y = Y} f' l s') f') (id {𝓤} {X = X})
+η {X = X} {Y = Y} f' l s' x = l (◌∘◌ {𝓤, 𝓥, 𝓤} {X = X} {Y = Y} {Z = λ x'. X} (g {𝓤, 𝓥} {X = X} {Y = Y} f' l s') f' x) (id {𝓤} {X = X} x) (s' (f' x)).pr₂
 
 -- @generated lc-split-surjections-are-equivs
 abbrev pub lc-split-surjections-are-equivs {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (x : left-cancellable {𝓤, 𝓥} {X = X} {Y = Y} f') → (x' : (y : Y) → Sigma {𝓤, 𝓥} X (λ x'. ◌＝◌ {𝓥} {X = Y} (f' x') y)) → is-equiv {𝓤, 𝓥} {X = X} {Y = Y} f'

@@ -1,0 +1,2 @@
+declaration	status	detail	generated signature
+Reader	blocked-by:Monadᵖ⁼		abbrev pub Reader {𝓦₀} : (x : ◌̇ {𝓦₀}) → Monadᵖ⁼ {𝓦₀}

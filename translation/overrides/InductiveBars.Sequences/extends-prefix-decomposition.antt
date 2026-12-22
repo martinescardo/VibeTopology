@@ -1,0 +1,10 @@
+from VibeTopology.MLTT.Id use ap, ◌∙◌
+
+-- OVERRIDE (hand-written). Agda's last clause matches refl inside the pair that α extends
+-- (a ∷ s) is, which the translation splits into helpers that call each other. Here the
+-- clauses are Agda's, with the pair taken apart by its projections and the equation α 0 ＝ a
+-- used by ap rather than by matching refl, so the recursion is on the list and the number.
+abbrev pub extends-prefix-decomposition {𝓤} : {A : ◌̇ {𝓤}} → (α : ℕ → A) → (s : List {𝓤} A) → (n : ℕ) → (x : ◌extends◌ {𝓤} {A = A} α s) → (x' : ◌≤ℕ◌ n (length {𝓤} {X = A} s)) → Sigma {𝓤, 𝓤} (List {𝓤} A) (λ t. ◌＝◌ {𝓤} {X = List {𝓤} A} (◌++◌ {𝓤} {X = A} (prefix {𝓤} {A = A} n α) t) s)
+extends-prefix-decomposition {A = A} α s zero e r = record { pr₁ = s ; pr₂ = refl {x = ◌++◌ {𝓤} {X = A} (prefix {𝓤} {A = A} zero α) s} }
+extends-prefix-decomposition {A = A} α [] (succ n) e r = elim r [ ]
+extends-prefix-decomposition {A = A} α (◌∷◌ a s) (succ n) e r = let r' = extends-prefix-decomposition {𝓤} {A = A} (λ x. α (succ x)) s n (e).pr₂ r in record { pr₁ = (r').pr₁ ; pr₂ = ◌∙◌ {𝓤} {X = List {𝓤} A} (ap {𝓤, 𝓤} {X = List {𝓤} A} {Y = List {𝓤} A} (◌∷◌ (α zero)) {x = ◌++◌ {𝓤} {X = A} (prefix {𝓤} {A = A} n (λ x. α (succ x))) (r').pr₁} {x' = s} (r').pr₂) (ap {𝓤, 𝓤} {X = A} {Y = List {𝓤} A} (λ y. ◌∷◌ y s) {x = α zero} {x' = a} (e).pr₁) }

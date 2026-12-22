@@ -18,8 +18,8 @@ from VibeTopology.UF.Size use is-locally-small
 from VibeTopology.UF.Subsingletons use is-singleton, singleton-type, singleton-types-are-singletons
 from VibeTopology.UF.UA-FunExt use Univalence-gives-Fun-Ext
 from VibeTopology.UF.Univalence use Univalence
-from VibeTopology.W.Properties use W-＝, to-W-＝
-from VibeTopology.W.Type' use W, W-forest, W-root, W-η, ssup
+from VibeTopology.W.Properties use W-＝, from-W-＝, from-to-W-＝, to-W-＝, to-from-W-＝
+from VibeTopology.W.Type' use W, W-forest, W-induction, W-iteration, W-recursion, W-root, W-ssup-forest, W-ssup-root, W-η, ssup
 
 -- @generated 𝕄
 abbrev pub 𝕄 {𝓤} : ◌̇ {𝓤 + 1}
@@ -162,4 +162,40 @@ abbrev pub ⁅⁻≃⁅ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Unival
 -- @generated 𝕄-η
 abbrev pub 𝕄-η {𝓤} : (M : 𝕄 {𝓤}) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (ssup (𝕄-root {𝓤} M) (𝕄-forest {𝓤} M)) M
 𝕄-η = W-η {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} {A = λ x. x}
+
+-- @generated W-to-𝕄
+abbrev pub W-to-𝕄 {𝓤} : {X : ◌̇ {𝓤}} → {A : X → ◌̇ {𝓤}} → (x : W {𝓤, 𝓤} X A) → 𝕄 {𝓤}
+W-to-𝕄 {X = X} {A = A} x = elim x as (λ t. 𝕄 {𝓤}) [ ssup x (f' → f'ᴰ) ↦ ssup (A x) (λ a. f'ᴰ a) ]
+
+-- @generated from-𝕄-＝
+abbrev pub from-𝕄-＝ {𝓤} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓤}) → (φ : X → 𝕄 {𝓤}) → (γ : Y → 𝕄 {𝓤}) → (x : -Id {𝓤 + 1} (𝕄 {𝓤}) (ssup X φ) (ssup Y γ)) → Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) (λ p. ◌＝◌ {𝓤 + 1} {X = X → 𝕄 {𝓤}} φ (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x'. 𝕄 {𝓤}} γ (Idtofun {𝓤} {X = X} {Y = Y} p)))
+from-𝕄-＝ X Y φ γ = from-W-＝ {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x) X φ Y γ
+
+-- @generated from-to-𝕄-＝
+abbrev pub from-to-𝕄-＝ {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → {φ : X → 𝕄 {𝓤}} → (γ : Y → 𝕄 {𝓤}) → (σ : Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) (λ p. ◌＝◌ {𝓤 + 1} {X = X → 𝕄 {𝓤}} φ (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. 𝕄 {𝓤}} γ (Idtofun {𝓤} {X = X} {Y = Y} p)))) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y} (λ p. ◌＝◌ {𝓤 + 1} {X = X → 𝕄 {𝓤}} φ (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = X} {Y = Y} {Z = λ x. 𝕄 {𝓤}} γ (Idtofun {𝓤} {X = X} {Y = Y} p)))} (from-𝕄-＝ {𝓤} X Y φ γ (to-𝕄-＝ {𝓤} X Y φ γ σ)) σ
+from-to-𝕄-＝ {X = X} {Y = Y} {φ = φ} γ = from-to-W-＝ {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x) {x = X} {φ = φ} {x' = Y} γ
+
+-- @generated to-from-𝕄-＝
+abbrev pub to-from-𝕄-＝ {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → {φ : X → 𝕄 {𝓤}} → {γ : Y → 𝕄 {𝓤}} → (p : ◌＝◌ {𝓤 + 1} {X = 𝕄 {𝓤}} (ssup X φ) (ssup Y γ)) → ◌＝◌ {𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = 𝕄 {𝓤}} (ssup X φ) (ssup Y γ)} (to-𝕄-＝ {𝓤} X Y φ γ (from-𝕄-＝ {𝓤} X Y φ γ p)) p
+to-from-𝕄-＝ {X = X} {Y = Y} {φ = φ} {γ = γ} = to-from-W-＝ {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x) {x = X} {φ = φ} {x' = Y} {φ' = γ}
+
+-- @generated 𝕄-induction
+abbrev pub 𝕄-induction {𝓤 𝓥} : (P : 𝕄 {𝓤} → ◌̇ {𝓥}) → (x : (X : ◌̇ {𝓤}) → (φ : X → 𝕄 {𝓤}) → ((x : X) → P (φ x)) → P (ssup X φ)) → (M : 𝕄 {𝓤}) → P M
+𝕄-induction = W-induction {𝓤 + 1, 𝓤, 𝓥} {X = ◌̇ {𝓤}} {A = λ x. x}
+
+-- @generated 𝕄-iteration
+abbrev pub 𝕄-iteration {𝓤 𝓥} : (P : ◌̇ {𝓥}) → (x : (X : ◌̇ {𝓤}) → (X → P) → P) → (x' : 𝕄 {𝓤}) → P
+𝕄-iteration = W-iteration {𝓤 + 1, 𝓤, 𝓥} {X = ◌̇ {𝓤}} {A = λ x. x}
+
+-- @generated 𝕄-recursion
+abbrev pub 𝕄-recursion {𝓤 𝓥} : (P : ◌̇ {𝓥}) → (x : (X : ◌̇ {𝓤}) → (X → 𝕄 {𝓤}) → (X → P) → P) → (x' : 𝕄 {𝓤}) → P
+𝕄-recursion = W-recursion {𝓤 + 1, 𝓤, 𝓥} {X = ◌̇ {𝓤}} {A = λ x. x}
+
+-- @generated 𝕄-ssup-forest
+abbrev pub 𝕄-ssup-forest {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → 𝕄 {𝓤}) → ◌＝◌ {𝓤 + 1} {X = 𝕄-root {𝓤} (ssup X φ) → 𝕄 {𝓤}} (𝕄-forest {𝓤} (ssup X φ)) φ
+𝕄-ssup-forest = W-ssup-forest {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (λ x. x)
+
+-- @generated 𝕄-ssup-root
+abbrev pub 𝕄-ssup-root {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → 𝕄 {𝓤}) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕄-root {𝓤} (ssup X φ)) X
+𝕄-ssup-root = W-ssup-root {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (λ x. x)
 

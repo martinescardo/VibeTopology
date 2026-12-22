@@ -21,7 +21,7 @@ from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.ExitTruncation use minimal-number, minimal-witness⁺
 from VibeTopology.Naturals.Order use Order-ℕ-ℕ, max, max-comm, ≤-anti
 from VibeTopology.Naturals.Properties use succ-no-fp, zero-not-positive
-from VibeTopology.Notation.General use type-of, ◌↔◌
+from VibeTopology.Notation.General use ◌↔◌
 from VibeTopology.NotionsOfDecidability.Complemented use is-complemented
 from VibeTopology.NotionsOfDecidability.Decidable use map-decidable, ¬-preserves-decidability, ¬¬-elim
 from VibeTopology.Taboos.BasicDiscontinuity use WLPO-is-discontinuous, agreement-cotaboo'
@@ -438,13 +438,13 @@ e' fe g' m' a g'' m'' a' f'' e'' m_is_modulus zero = ◌＝⟨◌⟩◌ {0} {X =
 e' fe g' m' a g'' m'' a' f'' e'' m_is_modulus (succ n') = ◌＝⟨◌⟩◌ {0} {X = ℕ} (ℕ∞-cases {0} fe {X = ℕ} (g'' zero) f'' (Succ ((Canonical-Map-ℕ-ℕ∞).ι n'))) {y = f'' ((Canonical-Map-ℕ-ℕ∞).ι n')} {z = g'' (succ n')} (ℕ∞-cases-Succ {0} fe {X = ℕ} (g'' zero) f'' ((Canonical-Map-ℕ-ℕ∞).ι n')) (◌＝⟨◌⟩◌ {0} {X = ℕ} (f'' ((Canonical-Map-ℕ-ℕ∞).ι n')) {y = ◌∘◌ {0, 0, 0} {X = ℕ} {Y = ℕ} {Z = λ x. ℕ} g'' succ n'} {z = g'' (succ n')} (e'' n') (refl {x = g'' (succ n')}))
 
 -- @generated I₆
-abbrev pub I₆ : (fe : funext {0, 0}) → (g' : ℕ → ℕ) → (m' : ℕ) → (a : ◌is-modulus-of-constancy-of◌ fe m' g') → (g'' : ℕ → ℕ) → (m'' : ℕ) → (a' : ◌is-modulus-of-constancy-of◌ fe (succ m'') g'') → (rec : Sigma {0, 0} (ℕ∞-extensions-of fe (λ x. g'' (succ x))) (λ patternInTele0. ◌is-modulus-of-continuity-of◌ fe m'' (patternInTele0).pr₁)) → (x : type-of {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ∞-extensions-of fe (◌∘◌ {0, 0, 0} {X = ℕ} {Y = ℕ} {Z = λ x. ℕ} g'' succ)} (λ patternInTele0. ◌is-modulus-of-continuity-of◌ fe m'' (patternInTele0).pr₁)} rec) → Sigma {0, 0} (ℕ∞-extensions-of fe g'') (λ patternInTele0. ◌is-modulus-of-continuity-of◌ fe (succ m'') (patternInTele0).pr₁)
-I₆ fe g' m' a g'' m'' a' rec r = record { pr₁ = record { pr₁ = ℕ∞-cases {0} fe {X = ℕ} (g'' zero) (r).pr₁.pr₁ ; pr₂ = e' fe g' m' a g'' m'' a' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂ } ; pr₂ = succ-m-is-modulus fe g' m' a g'' m'' a' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂ }
+abbrev pub I₆ : (fe : funext {0, 0}) → (g' : ℕ → ℕ) → (m' : ℕ) → (a : ◌is-modulus-of-constancy-of◌ fe m' g') → (g'' : ℕ → ℕ) → (m'' : ℕ) → (a' : ◌is-modulus-of-constancy-of◌ fe (succ m'') g'') → (x : MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ∞-extensions-of fe (◌∘◌ {0, 0, 0} {X = ℕ} {Y = ℕ} {Z = λ x. ℕ} g'' succ)} (λ patternInTele0. ◌is-modulus-of-continuity-of◌ fe m'' (patternInTele0).pr₁)) → Sigma {0, 0} (ℕ∞-extensions-of fe g'') (λ patternInTele0. ◌is-modulus-of-continuity-of◌ fe (succ m'') (patternInTele0).pr₁)
+I₆ fe g' m' a g'' m'' a' r = record { pr₁ = record { pr₁ = ℕ∞-cases {0} fe {X = ℕ} (g'' zero) (r).pr₁.pr₁ ; pr₂ = e' fe g' m' a g'' m'' a' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂ } ; pr₂ = succ-m-is-modulus fe g' m' a g'' m'' a' (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂ }
 
 -- @generated h₂
 abbrev pub h₂ : (fe : funext {0, 0}) → (g' : ℕ → ℕ) → (m' : ℕ) → (a : ◌is-modulus-of-constancy-of◌ fe m' g') → (g'' : ℕ → ℕ) → (m'' : ℕ) → (x : ◌is-modulus-of-constancy-of◌ fe m'' g'') → Sigma {0, 0} (ℕ∞-extensions-of fe g'') (λ patternInTele0. ◌is-modulus-of-continuity-of◌ fe m'' (patternInTele0).pr₁)
 h₂ fe g' m' a g'' zero a' = record { pr₁ = record { pr₁ = λ x. g'' zero ; pr₂ = λ n'. ◌＝⟨◌⟩◌ {0} {X = ℕ} (g'' zero) {y = g'' (max zero n')} {z = g'' n'} (◌⁻¹ {0} {X = ℕ} {x = g'' (max zero n')} {y = g'' zero} (a' n')) (refl {x = g'' n'}) } ; pr₂ = λ n'. refl {x = g'' zero} }
-h₂ fe g' m' a g'' (succ m'') a' = I₆ fe g' m' a g'' m'' a' (h₂ fe g' m' a (λ x. g'' (succ x)) m'' (λ x. a' (succ x))) (h₂ fe g' m' a (λ x. g'' (succ x)) m'' (λ x. a' (succ x)))
+h₂ fe g' m' a g'' (succ m'') a' = I₆ fe g' m' a g'' m'' a' (h₂ fe g' m' a (λ x. g'' (succ x)) m'' (λ x. a' (succ x)))
 
 -- @generated eventual-constancy-data-gives-continuous-extension-data
 abbrev pub eventual-constancy-data-gives-continuous-extension-data : (fe : funext {0, 0}) → (g' : ℕ → ℕ) → (patternInTele0 : eventually-constant fe g') → Sigma {0, 0} (ℕ∞-extensions-of fe g') (λ patternInTele1. ◌is-modulus-of-continuity-of◌ fe (patternInTele0).pr₁ (patternInTele1).pr₁)

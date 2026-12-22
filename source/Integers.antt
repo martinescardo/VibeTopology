@@ -1,8 +1,10 @@
 pub mod Abs
 pub mod Addition
 pub mod Division
+pub mod Exponentiation
 pub mod HCF
 pub mod Multiplication
 pub mod Negation
 pub mod Order
+pub mod Parity
 pub mod Type'

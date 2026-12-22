@@ -3,9 +3,11 @@
 
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.Order use Strict-Order
-from VibeTopology.Rationals.Order use Strict-Order-ℚ-ℚ
-from VibeTopology.Rationals.Type' use 0ℚ, ℚ
+from VibeTopology.Notation.Order use Order, Strict-Order
+use VibeTopology.Rationals.Addition as Rationals⋅Addition
+use VibeTopology.Rationals.Multiplication as Rationals⋅Multiplication
+from VibeTopology.Rationals.Order use 0<1, 0<1/2, 0<1/4, Order-ℚ-ℚ, Strict-Order-ℚ-ℚ, ℚ<-adding-zero, ℚ<-pos-multiplication-preserves-order
+from VibeTopology.Rationals.Type' use 0ℚ, 1/2, 1/4, 1ℚ, ℚ
 
 -- @generated ℚ₊
 abbrev pub ℚ₊ : ◌̇ {0}
@@ -17,4 +19,53 @@ Strict-Order-ℚ-ℚ₊ = record { ◌<◌ = self-◌<◌ }
   where
   self-◌<◌ : ℚ → ℚ₊ → ◌̇ {0}
   self-◌<◌ p r = (Strict-Order-ℚ-ℚ).◌<◌ p (r).pr₁
+
+-- @generated ◌+◌
+abbrev pub ◌+◌ : (x : ℚ₊) → (x' : ℚ₊) → ℚ₊
+◌+◌ r r' = record { pr₁ = Rationals⋅Addition.◌+◌ (r).pr₁ (r').pr₁ ; pr₂ = ℚ<-adding-zero (r).pr₁ (r').pr₁ (r).pr₂ (r').pr₂ }
+
+-- @generated 1ℚ₊
+abbrev pub 1ℚ₊ : ℚ₊
+1ℚ₊ = record { pr₁ = 1ℚ ; pr₂ = 0<1 }
+
+-- @generated ◌*◌
+abbrev pub ◌*◌ : (x : ℚ₊) → (x' : ℚ₊) → ℚ₊
+◌*◌ r r' = record { pr₁ = Rationals⋅Multiplication.◌*◌ (r).pr₁ (r').pr₁ ; pr₂ = ℚ<-pos-multiplication-preserves-order (r).pr₁ (r').pr₁ (r).pr₂ (r').pr₂ }
+
+-- @generated 1/2*◌
+abbrev pub 1/2*◌ : (x : ℚ₊) → ℚ₊
+1/2*◌ p = ◌*◌ record { pr₁ = 1/2 ; pr₂ = 0<1/2 } p
+
+-- @generated ◌<ℚ₊◌
+abbrev pub ◌<ℚ₊◌ : (p : ℚ₊) → (q : ℚ₊) → ◌̇ {0}
+◌<ℚ₊◌ r r' = (Strict-Order-ℚ-ℚ).◌<◌ (r).pr₁ (r').pr₁
+
+-- @generated Strict-Order-ℚ₊-ℚ₊
+abbrev pub Strict-Order-ℚ₊-ℚ₊ : Strict-Order {0, 0, 0} ℚ₊ ℚ₊
+Strict-Order-ℚ₊-ℚ₊ = record { ◌<◌ = self-◌<◌ }
+  where
+  self-◌<◌ : ℚ₊ → ℚ₊ → ◌̇ {0}
+  self-◌<◌ = ◌<ℚ₊◌
+
+-- @generated 1/4*◌
+abbrev pub 1/4*◌ : (x : ℚ₊) → ℚ₊
+1/4*◌ p = ◌*◌ record { pr₁ = 1/4 ; pr₂ = 0<1/4 } p
+
+-- @generated ◌≤ℚ₊◌
+abbrev pub ◌≤ℚ₊◌ : (p : ℚ₊) → (q : ℚ₊) → ◌̇ {0}
+◌≤ℚ₊◌ r r' = (Order-ℚ-ℚ).◌≤◌ (r).pr₁ (r').pr₁
+
+-- @generated Order-ℚ₊-ℚ₊
+abbrev pub Order-ℚ₊-ℚ₊ : Order {0, 0, 0} ℚ₊ ℚ₊
+Order-ℚ₊-ℚ₊ = record { ◌≤◌ = self-◌≤◌ }
+  where
+  self-◌≤◌ : ℚ₊ → ℚ₊ → ◌̇ {0}
+  self-◌≤◌ = ◌≤ℚ₊◌
+
+-- @generated Strict-Order-ℚ₊-ℚ
+abbrev pub Strict-Order-ℚ₊-ℚ : Strict-Order {0, 0, 0} ℚ₊ ℚ
+Strict-Order-ℚ₊-ℚ = record { ◌<◌ = self-◌<◌ }
+  where
+  self-◌<◌ : ℚ₊ → ℚ → ◌̇ {0}
+  self-◌<◌ r q = (Strict-Order-ℚ-ℚ).◌<◌ (r).pr₁ q
 

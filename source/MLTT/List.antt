@@ -19,7 +19,7 @@ from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Order use Strict-Order-ℕ-ℕ, course-of-values-induction-on-value-of-function
 from VibeTopology.Naturals.Properties use succ-lc, zero-not-positive
-from VibeTopology.Notation.General use associative, type-of
+from VibeTopology.Notation.General use associative
 from VibeTopology.UF.Base use ap₂
 from VibeTopology.UF.Subsingletons use is-prop, is-prop-valued-family
 pub mod list-util
@@ -396,18 +396,22 @@ abbrev pub I₂ {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (ys : List {𝓤} X)
 I₂ {X = X} x ys yss m = split-++-membership {𝓤} {X = X} x ys (concat {𝓤} {X = X} yss) m
 
 -- @generated III₁
-abbrev pub III₁ {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (ys : List {𝓤} X) → (yss : List {𝓤} (List {𝓤} X)) → (m : member {𝓤} {X = X} x (concat {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ ys yss))) → (r : member {𝓤} {X = X} x (concat {𝓤} {X = X} yss)) → (rec : Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' yss) (member {𝓤} {X = X} x ys'))) → (x' : type-of {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = List {𝓤} X} (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' yss) (member {𝓤} {X = X} x ys'))} rec) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' (Agda⋅Builtin⋅List.◌∷◌ ys yss)) (member {𝓤} {X = X} x ys'))
-III₁ {X = X} x ys yss m r rec r' = record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = in-tail {x = (r').pr₁} {y = ys} {xs = yss} (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } }
+abbrev pub III₁ {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (ys : List {𝓤} X) → (yss : List {𝓤} (List {𝓤} X)) → (m : member {𝓤} {X = X} x (concat {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ ys yss))) → (r : member {𝓤} {X = X} x (concat {𝓤} {X = X} yss)) → (x' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = List {𝓤} X} (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' yss) (member {𝓤} {X = X} x ys'))) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' (Agda⋅Builtin⋅List.◌∷◌ ys yss)) (member {𝓤} {X = X} x ys'))
+III₁ {X = X} x ys yss m r r' = record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = in-tail {x = (r').pr₁} {y = ys} {xs = yss} (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } }
 
 -- @generated II₂
-abbrev pub II₂ {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (ys : List {𝓤} X) → (yss : List {𝓤} (List {𝓤} X)) → (m : member {𝓤} {X = X} x (concat {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ ys yss))) → (rec : member {𝓤} {X = X} x (concat {𝓤} {X = X} yss) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' yss) (member {𝓤} {X = X} x ys'))) → (x' : type-of {𝓤} {X = ◌+◌ {𝓤, 𝓤} (member {𝓤} {X = X} x ys) (member {𝓤} {X = X} x (concat {𝓤} {X = X} yss))} (I₂ {𝓤} {X = X} x ys yss m)) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' (Agda⋅Builtin⋅List.◌∷◌ ys yss)) (member {𝓤} {X = X} x ys'))
+abbrev pub II₂ {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (ys : List {𝓤} X) → (yss : List {𝓤} (List {𝓤} X)) → (m : member {𝓤} {X = X} x (concat {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ ys yss))) → (rec : member {𝓤} {X = X} x (concat {𝓤} {X = X} yss) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' yss) (member {𝓤} {X = X} x ys'))) → (x' : ◌+◌ {𝓤, 𝓤} (member {𝓤} {X = X} x ys) (member {𝓤} {X = X} x (concat {𝓤} {X = X} yss))) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' (Agda⋅Builtin⋅List.◌∷◌ ys yss)) (member {𝓤} {X = X} x ys'))
 II₂ {X = X} x ys yss m rec (inl l) = record { pr₁ = ys ; pr₂ = record { pr₁ = in-head {x = ys} {xs = yss} ; pr₂ = l } }
-II₂ {X = X} x ys yss m rec (inr r) = III₁ {𝓤} {X = X} x ys yss m r (rec r) (rec r)
+II₂ {X = X} x ys yss m rec (inr r) = III₁ {𝓤} {X = X} x ys yss m r (rec r)
 
 -- @generated member-of-concat←
 abbrev pub member-of-concat← {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (yss : List {𝓤} (List {𝓤} X)) → (x' : member {𝓤} {X = X} x (concat {𝓤} {X = X} yss)) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys yss) (member {𝓤} {X = X} x ys))
 member-of-concat← {X = X} x Agda⋅Builtin⋅List.[] m = 𝟘-elim {𝓤, 0} {A = Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys Agda⋅Builtin⋅List.[]) (member {𝓤} {X = X} x ys))} (empty-list-has-no-members {𝓤} {X = X} x m)
-member-of-concat← {X = X} x (Agda⋅Builtin⋅List.◌∷◌ ys yss) m = II₂ {𝓤} {X = X} x ys yss m (λ r. member-of-concat← {𝓤} {X = X} x yss r) (I₂ {𝓤} {X = X} x ys yss m)
+member-of-concat← {X = X} x (Agda⋅Builtin⋅List.◌∷◌ ys yss) m = II₂ {𝓤} {X = X} x ys yss m (λ x'. member-of-concat← {𝓤} {X = X} x yss x') (I₂ {𝓤} {X = X} x ys yss m)
+
+-- @generated IH
+abbrev pub IH {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (ys : List {𝓤} X) → (yss : List {𝓤} (List {𝓤} X)) → (m : member {𝓤} {X = X} x (concat {𝓤} {X = X} (Agda⋅Builtin⋅List.◌∷◌ ys yss))) → (r : member {𝓤} {X = X} x (concat {𝓤} {X = X} yss)) → Sigma {𝓤, 𝓤} (List {𝓤} X) (λ ys'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = List {𝓤} X} ys' yss) (member {𝓤} {X = X} x ys'))
+IH {X = X} x ys yss m r = member-of-concat← {𝓤} {X = X} x yss r
 
 -- @generated right-concatenation-preserves-membership
 abbrev pub right-concatenation-preserves-membership {𝓤} : {X : ◌̇ {𝓤}} → (x : X) → (xs : List {𝓤} X) → (ys : List {𝓤} X) → (x' : member {𝓤} {X = X} x xs) → member {𝓤} {X = X} x (◌++◌ {𝓤} {X = X} xs ys)
@@ -422,14 +426,18 @@ member-of-concat→ {X = X} x (Agda⋅Builtin⋅List.◌∷◌ ys yss) _ in-head
 member-of-concat→ {X = X} x (Agda⋅Builtin⋅List.◌∷◌ ys yss) zs (in-tail m₁) m₂ = left-concatenation-preserves-membership {𝓤} {X = X} x (concat {𝓤} {X = X} yss) ys (member-of-concat→ {𝓤} {X = X} x yss zs m₁ m₂)
 
 -- @generated I₃
-abbrev pub I₃ {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (f' : X → Y) → (y : Y) → (x : X) → (xs : List {𝓤} X) → (m : member {𝓤} {X = Y} y (map {𝓤, 𝓤} {X = X} {Y = Y} f' xs)) → (rec : Sigma {𝓤, 𝓤} X (λ x'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x' xs) (◌＝◌ {𝓤} {X = Y} (f' x') y))) → (x' : type-of {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x' xs) (◌＝◌ {𝓤} {X = Y} (f' x') y))} rec) → Sigma {𝓤, 𝓤} X (λ x''. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x'' (Agda⋅Builtin⋅List.◌∷◌ x xs)) (◌＝◌ {𝓤} {X = Y} (f' x'') y))
-I₃ {X = X} {Y = Y} f' y x xs m rec r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = in-tail {x = (r).pr₁} {y = x} {xs = xs} (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } }
+abbrev pub I₃ {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (f' : X → Y) → (y : Y) → (x : X) → (xs : List {𝓤} X) → (m : member {𝓤} {X = Y} y (map {𝓤, 𝓤} {X = X} {Y = Y} f' xs)) → (x' : MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = X} (λ x'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x' xs) (◌＝◌ {𝓤} {X = Y} (f' x') y))) → Sigma {𝓤, 𝓤} X (λ x''. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x'' (Agda⋅Builtin⋅List.◌∷◌ x xs)) (◌＝◌ {𝓤} {X = Y} (f' x'') y))
+I₃ {X = X} {Y = Y} f' y x xs m r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = in-tail {x = (r).pr₁} {y = x} {xs = xs} (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } }
 
 -- @generated member-of-map←
 abbrev pub member-of-map← {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (f' : X → Y) → (y : Y) → (xs : List {𝓤} X) → (x : member {𝓤} {X = Y} y (map {𝓤, 𝓤} {X = X} {Y = Y} f' xs)) → Sigma {𝓤, 𝓤} X (λ x'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x' xs) (◌＝◌ {𝓤} {X = Y} (f' x') y))
 member-of-map← {X = X} {Y = Y} f' y Agda⋅Builtin⋅List.[] m = 𝟘-elim {𝓤, 0} {A = Sigma {𝓤, 𝓤} X (λ x. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x Agda⋅Builtin⋅List.[]) (◌＝◌ {𝓤} {X = Y} (f' x) y))} (empty-list-has-no-members {𝓤} {X = Y} y m)
 member-of-map← {X = X} {Y = Y} f' _ (Agda⋅Builtin⋅List.◌∷◌ x xs) in-head = record { pr₁ = x ; pr₂ = record { pr₁ = in-head {x = x} {xs = xs} ; pr₂ = refl {x = f' x} } }
-member-of-map← {X = X} {Y = Y} f' y (Agda⋅Builtin⋅List.◌∷◌ x xs) (in-tail m) = I₃ {𝓤} {X = X} {Y = Y} f' y x xs m (member-of-map← {𝓤} {X = X} {Y = Y} f' y xs m) (member-of-map← {𝓤} {X = X} {Y = Y} f' y xs m)
+member-of-map← {X = X} {Y = Y} f' y (Agda⋅Builtin⋅List.◌∷◌ x xs) (in-tail m) = I₃ {𝓤} {X = X} {Y = Y} f' y x xs m (member-of-map← {𝓤} {X = X} {Y = Y} f' y xs m)
+
+-- @generated IH₁
+abbrev pub IH₁ {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (f' : X → Y) → (y : Y) → (x : X) → (xs : List {𝓤} X) → (m : member {𝓤} {X = Y} y (map {𝓤, 𝓤} {X = X} {Y = Y} f' xs)) → Sigma {𝓤, 𝓤} X (λ x'. ◌×'◌ {𝓤, 𝓤} (member {𝓤} {X = X} x' xs) (◌＝◌ {𝓤} {X = Y} (f' x') y))
+IH₁ {X = X} {Y = Y} f' y x xs m = member-of-map← {𝓤} {X = X} {Y = Y} f' y xs m
 
 -- @generated member-of-map→
 abbrev pub member-of-map→ {𝓤} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓤}} → (f' : X → Y) → (xs : List {𝓤} X) → (x : X) → (x' : member {𝓤} {X = X} x xs) → member {𝓤} {X = Y} (f' x) (map {𝓤, 𝓤} {X = X} {Y = Y} f' xs)

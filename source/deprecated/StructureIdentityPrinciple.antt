@@ -3,8 +3,15 @@
 
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
+pub mod gsip
 pub mod gsip'
+pub mod gsip-with-axioms
 pub mod gsip-with-axioms'
+pub mod monoids
+pub mod selection-spaces
+pub mod ∞-magma
+pub mod ∞-proto-metric-spaces
+pub mod ∞-proto-topological-spaces
 
 -- @generated ⟨◌⟩
 abbrev pub ⟨◌⟩ {𝓤 𝓥} : {S : ◌̇ {𝓤} → ◌̇ {𝓥}} → (x : MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓥} {X = ◌̇ {𝓤}} S) → ◌̇ {𝓤}

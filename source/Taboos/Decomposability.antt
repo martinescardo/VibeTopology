@@ -18,7 +18,7 @@ from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use equal-₀-different-from-₁, equal-₁-different-from-₀, 𝟚-equality-cases
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use fiber, type-of, ◌↔◌
+from VibeTopology.Notation.General use fiber, ◌↔◌
 use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
 from VibeTopology.Ordinals.Arithmetic use Ω-to-ordinal, ◌+ₒ◌, ◌×ₒ◌
 from VibeTopology.Ordinals.Equivalence use eqtoidₒ, the-type-of-ordinals-is-locally-small
@@ -66,7 +66,7 @@ abbrev pub Ω-Path {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → (x' : X) →
 Ω-Path {X = X} x y = Sigma {𝓤 ⊔ (𝓥 + 1), 𝓤} (Ω {𝓥} → X) (λ f'. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = X} (f' (⊥ {𝓥})) x) (◌＝◌ {𝓤} {X = X} (f' (⊤ {𝓥})) y))
 
 -- @generated II₅
-abbrev pub II₅ {𝓥 𝓤 𝓦} : (fe : FunExt {𝓥, 𝓥}) → (pe : propext {𝓥}) → (D : ◌̇ {𝓤}) → (D_ainj : ainjective-type {𝓤, 𝓥, 𝓦} D) → (x₀ : D) → (x₁ : D) → (x : type-of {(𝓥 + 1) ⊔ 𝓤} {X = MLTT⋅Sigma-Type.Σ {(𝓥 + 1) ⊔ 𝓤, 𝓤} {X = Ω {𝓥} → D} (λ g'. ◌∼◌ {0, 𝓤} 𝟚 (λ x. D) (◌∘◌ {0, 𝓥 + 1, 𝓤} {X = 𝟚} {Y = Ω {𝓥}} {Z = λ x. D} g' (𝟚-to-Ω {𝓥})) (f₄ {𝓥, 𝓤, 𝓦} pe D D_ainj x₀ x₁))} (I₆ {𝓥, 𝓤, 𝓦} fe pe D D_ainj x₀ x₁)) → Ω-Path {𝓤, 𝓥} {X = D} x₀ x₁
+abbrev pub II₅ {𝓥 𝓤 𝓦} : (fe : FunExt {𝓥, 𝓥}) → (pe : propext {𝓥}) → (D : ◌̇ {𝓤}) → (D_ainj : ainjective-type {𝓤, 𝓥, 𝓦} D) → (x₀ : D) → (x₁ : D) → (x : MLTT⋅Sigma-Type.Σ {(𝓥 + 1) ⊔ 𝓤, 𝓤} {X = Ω {𝓥} → D} (λ g'. ◌∼◌ {0, 𝓤} 𝟚 (λ x. D) (◌∘◌ {0, 𝓥 + 1, 𝓤} {X = 𝟚} {Y = Ω {𝓥}} {Z = λ x. D} g' (𝟚-to-Ω {𝓥})) (f₄ {𝓥, 𝓤, 𝓦} pe D D_ainj x₀ x₁))) → Ω-Path {𝓤, 𝓥} {X = D} x₀ x₁
 II₅ fe pe D D_ainj x₀ x₁ r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂ ₀ ; pr₂ = (r).pr₂ ₁ } }
 
 -- @generated has-Ω-paths
@@ -175,7 +175,7 @@ abbrev pub I₅ {𝓦 𝓤} : (fe : FunExt {𝓦, 𝓦}) → (pe : propext {𝓦
 I₅ fe pe D D_ainj x₀ x₁ = D_ainj 𝟚 (Ω {𝓦}) (𝟚-to-Ω {𝓦}) (𝟚-to-Ω-is-embedding {𝓦} (fe' {𝓦, 𝓦} fe) pe) (f₃ {𝓦, 𝓤} pe D D_ainj x₀ x₁)
 
 -- @generated II₄
-abbrev pub II₄ {𝓦 𝓤} : (fe : FunExt {𝓦, 𝓦}) → (pe : propext {𝓦}) → (D : ◌̇ {𝓤}) → (D_ainj : ainjective-type {𝓤, 0, 𝓦 + 1} D) → (x₀ : D) → (x₁ : D) → (x : type-of {(𝓦 + 1) ⊔ 𝓤} {X = MLTT⋅Sigma-Type.Σ {(𝓦 + 1) ⊔ 𝓤, 𝓤} {X = Ω {𝓦} → D} (λ g'. ◌∼◌ {0, 𝓤} 𝟚 (λ x. D) (◌∘◌ {0, 𝓦 + 1, 𝓤} {X = 𝟚} {Y = Ω {𝓦}} {Z = λ x. D} g' (𝟚-to-Ω {𝓦})) (f₃ {𝓦, 𝓤} pe D D_ainj x₀ x₁))} (I₅ {𝓦, 𝓤} fe pe D D_ainj x₀ x₁)) → Ω-Path {𝓤, 𝓦} {X = D} x₀ x₁
+abbrev pub II₄ {𝓦 𝓤} : (fe : FunExt {𝓦, 𝓦}) → (pe : propext {𝓦}) → (D : ◌̇ {𝓤}) → (D_ainj : ainjective-type {𝓤, 0, 𝓦 + 1} D) → (x₀ : D) → (x₁ : D) → (x : MLTT⋅Sigma-Type.Σ {(𝓦 + 1) ⊔ 𝓤, 𝓤} {X = Ω {𝓦} → D} (λ g'. ◌∼◌ {0, 𝓤} 𝟚 (λ x. D) (◌∘◌ {0, 𝓦 + 1, 𝓤} {X = 𝟚} {Y = Ω {𝓦}} {Z = λ x. D} g' (𝟚-to-Ω {𝓦})) (f₃ {𝓦, 𝓤} pe D D_ainj x₀ x₁))) → Ω-Path {𝓤, 𝓦} {X = D} x₀ x₁
 II₄ fe pe D D_ainj x₀ x₁ r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂ ₀ ; pr₂ = (r).pr₂ ₁ } }
 
 -- @generated ainjective-types-have-Ω-paths-naive

@@ -1,0 +1,2 @@
+declaration	status	detail	generated signature
+test†	blocked-by:TTT-optimal-play†		abbrev pub test† : (x : Fun-Ext) → List {0} ℕ

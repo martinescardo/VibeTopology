@@ -1,0 +1,12 @@
+-- OVERRIDE (hand-written). Agda's inductive-bar-section-implies-bars recurses on the list in its
+-- third clause and on the inductive bar in its second, where the list grows from [] to [ a ],
+-- and antt asks for one argument that every call makes smaller. Here the case of the empty list
+-- is the helper inductive-bar-implies-bars-[], by recursion on the bar alone, with the second
+-- clause unfolded through the third, and inductive-bar-section-implies-bars recurses on the list.
+abbrev inductive-bar-implies-bars-[] {𝓤 𝓥} : {A : ◌̇ {𝓤}} → (V' : List {𝓤} A → ◌̇ {𝓥}) → (b : is-inductive-bar {𝓤, 𝓥} {A = A} V') → ◌bars◌ {𝓤, 𝓥} {A = A} V' []
+inductive-bar-implies-bars-[] {A = A} V' (base v) = hit {s = []} v
+inductive-bar-implies-bars-[] {A = A} V' (step₁ φ) = step {s = []} (λ a. section₁-bars-implies-bars-cons {𝓤, 𝓥} {A = A} V' a [] (inductive-bar-implies-bars-[] {𝓤, 𝓥} {A = A} (section₁ {𝓤, 𝓥} {A = A} V' a) (φ a)))
+
+abbrev pub inductive-bar-section-implies-bars {𝓤 𝓥} : {A : ◌̇ {𝓤}} → (V' : List {𝓤} A → ◌̇ {𝓥}) → (s : List {𝓤} A) → (x : is-inductive-bar {𝓤, 𝓥} {A = A} (section {𝓤, 𝓥} {A = A} V' s)) → ◌bars◌ {𝓤, 𝓥} {A = A} V' s
+inductive-bar-section-implies-bars {A = A} V' [] b = inductive-bar-implies-bars-[] {𝓤, 𝓥} {A = A} V' b
+inductive-bar-section-implies-bars {A = A} V' (◌∷◌ a s) b = section₁-bars-implies-bars-cons {𝓤, 𝓥} {A = A} V' a s (inductive-bar-section-implies-bars {𝓤, 𝓥} {A = A} (λ s''. V' (◌++◌ {𝓤} {X = A} (◌∷◌ a []) s'')) s b)

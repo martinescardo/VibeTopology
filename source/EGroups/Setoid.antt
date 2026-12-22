@@ -4,6 +4,7 @@
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use reflexive, symmetric, transitive
+pub mod ≈-reasoning
 
 -- @generated is-equivalence-relation
 abbrev pub is-equivalence-relation {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -61,4 +62,12 @@ setoid-sym r' = (r').pr₂.pr₂.pr₂.pr₁
 -- @generated setoid-trans
 abbrev pub setoid-trans {𝓤 𝓥} : (S : Setoid {𝓤, 𝓥}) → transitive {𝓤, 𝓥} {X = ∣◌∣ {𝓤, 𝓥} S} (setoid-relation {𝓤, 𝓥} S)
 setoid-trans r' = (r').pr₂.pr₂.pr₂.pr₂
+
+-- @generated function-setoid
+abbrev pub function-setoid {𝓤 𝓥 𝓦} : (A : ◌̇ {𝓤}) → (T : Setoid {𝓥, 𝓦}) → Setoid {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦}
+function-setoid A T = record { pr₁ = A → ∣◌∣ {𝓥, 𝓦} T ; pr₂ = record { pr₁ = λ f g. (a : A) → setoid-relation {𝓥, 𝓦} T (f a) (g a) ; pr₂ = record { pr₁ = λ f a. setoid-refl {𝓥, 𝓦} T (f a) ; pr₂ = record { pr₁ = λ f g p a. setoid-sym {𝓥, 𝓦} T (f a) (g a) (p a) ; pr₂ = λ f g h p q a. setoid-trans {𝓥, 𝓦} T (f a) (g a) (h a) (p a) (q a) } } } }
+
+-- @generated setoid-map-setoid
+abbrev pub setoid-map-setoid {𝓤 𝓥 𝓤' 𝓥'} : (S : Setoid {𝓤, 𝓥}) → (T : Setoid {𝓤', 𝓥'}) → Setoid {((𝓤 ⊔ 𝓥) ⊔ 𝓤') ⊔ 𝓥', 𝓤 ⊔ 𝓥'}
+setoid-map-setoid S T = record { pr₁ = Sigma {𝓤 ⊔ 𝓤', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} (∣◌∣ {𝓤, 𝓥} S → ∣◌∣ {𝓤', 𝓥'} T) (is-setoid-map {𝓤, 𝓥, 𝓤', 𝓥'} S T) ; pr₂ = record { pr₁ = λ u v. (x : ∣◌∣ {𝓤, 𝓥} S) → setoid-relation {𝓤', 𝓥'} T ((u).pr₁ x) ((v).pr₁ x) ; pr₂ = record { pr₁ = λ u x. setoid-refl {𝓤', 𝓥'} T ((u).pr₁ x) ; pr₂ = record { pr₁ = λ u v p x. setoid-sym {𝓤', 𝓥'} T ((u).pr₁ x) ((v).pr₁ x) (p x) ; pr₂ = λ u v w p q x. setoid-trans {𝓤', 𝓥'} T ((u).pr₁ x) ((v).pr₁ x) ((w).pr₁ x) (p x) (q x) } } } }
 

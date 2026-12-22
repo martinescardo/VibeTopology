@@ -214,3 +214,15 @@ a₁ x₁ x₂ y l₁ l₂ k = γ₃ x₁ x₂ y l₁ l₂ k (≺-is-dense-Σ x�
 abbrev pub ≺-interpolation₂-Σ : (x₁ : 𝔻) → (x₂ : 𝔻) → (y : 𝔻) → (x : ◌≺◌ x₁ y) → (x' : ◌≺◌ x₂ y) → Sigma {0, 0} 𝔻 (λ z. ◌×'◌ {0, 0} (◌≺◌ x₁ z) (◌×'◌ {0, 0} (◌≺◌ x₂ z) (◌≺◌ z y)))
 ≺-interpolation₂-Σ x₁ x₂ y l₁ l₂ = cases₃ {0, 0, 0, 0} {X = ◌≺◌ x₁ x₂} {Y = ◌＝◌ {0} {X = 𝔻} x₁ x₂} {Z = ◌≺◌ x₂ x₁} {A = Sigma {0, 0} 𝔻 (λ z. ◌×'◌ {0, 0} (◌≺◌ x₁ z) (◌×'◌ {0, 0} (◌≺◌ x₂ z) (◌≺◌ z y)))} (a₁ x₁ x₂ y l₁ l₂) (b₂ x₁ x₂ y l₁ l₂) (c x₁ x₂ y l₁ l₂) (≺-is-trichotomous x₁ x₂)
 
+-- @generated left-monotone
+abbrev pub left-monotone : (x : 𝔻) → (y : 𝔻) → (x' : ◌≺◌ x y) → ◌≺◌ (left x) (left y)
+left-monotone x y = λ x'. x'
+
+-- @generated right-monotone
+abbrev pub right-monotone : (x : 𝔻) → (y : 𝔻) → (x' : ◌≺◌ x y) → ◌≺◌ (right x) (right y)
+right-monotone x y = λ x'. x'
+
+-- @generated ≺-to-≠'
+abbrev pub ≺-to-≠' : (x : 𝔻) → (y : 𝔻) → (x' : ◌≺◌ y x) → ◌≠◌ {0} {X = 𝔻} x y
+≺-to-≠' x y l e = ≺-to-≠ y x l (◌⁻¹ {0} {X = 𝔻} {x = x} {y = y} e)
+

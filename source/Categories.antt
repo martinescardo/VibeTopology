@@ -1,3 +1,11 @@
+pub mod AW-MSciProject
+pub mod Adjoint
+pub mod Displayed
+pub mod Examples
+pub mod Functor
+pub mod Functor-Composition
+pub mod NaturalTransformation
 pub mod Notation
 pub mod Pre
+pub mod Univalent
 pub mod Wild

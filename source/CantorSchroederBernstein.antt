@@ -1,2 +1,4 @@
 pub mod CSB
+pub mod CSB-TheoryLabLunch
 pub mod CSB-WLPO
+pub mod PerfectImages

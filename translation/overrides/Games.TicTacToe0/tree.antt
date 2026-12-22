@@ -1,0 +1,14 @@
+from VibeTopology.Games.TypeTrees use [], ◌∷◌
+-- OVERRIDE (hand-written), tree and its with-function with-238. In Agda, with-238 calls tree at
+-- k under a λ over the moves, whose type the dump leaves out. Here tree-with is with-238 with tree at
+-- k given as a function rec of the board, tree calls it at succ k with the
+-- value of wins written out, since wins stands further down, and with-238 (its own override)
+-- is tree-with at tree, so that tree at succ k and with-238 at k unfold to the same tree.
+abbrev tree-with : (p' : Player) → (A : Matrix) → (rec : Board → 𝑻 {0}) → (w : Bool) → (w' : ◌+◌ {0, 0} (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing)) (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing) → 𝟘 {0})) → 𝑻 {0}
+tree-with p' A rec true w' = []
+tree-with p' A rec false (inl x) = ◌∷◌ (Move record { pr₁ = p' ; pr₂ = A }) (λ m. rec (play record { pr₁ = p' ; pr₂ = A } m))
+tree-with p' A rec false (inr x) = []
+
+abbrev pub tree : (x : Board) → (x' : ℕ) → 𝑻 {0}
+tree b zero = []
+tree r' (succ k) = tree-with (r').pr₁ (r').pr₂ (λ b'. tree b' k) (◌||◌ (◌||◌ (◌||◌ (◌||◌ (◌&&◌ (◌&&◌ (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inr record {  } }) (opponent (r').pr₁)) (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inl (inr record {  }) }) (opponent (r').pr₁))) (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inl (inl (inr record {  })) }) (opponent (r').pr₁))) (l₁ (opponent (r').pr₁) (r').pr₂)) (l₂ (opponent (r').pr₁) (r').pr₂)) (col (opponent (r').pr₁) (r').pr₂)) (diag (opponent (r').pr₁) (r').pr₂)) (Move-decidable r')

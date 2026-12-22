@@ -1,0 +1,10 @@
+from VibeTopology.EffectfulForcing.Internal.ExtensionalEquality use ≡-syntax
+-- OVERRIDE (hand-written), encodes→≡. In Agda, its where-function claim calls encodes→≡ at
+-- enc j. Here encodes-claim-h takes that call as the parameter IH, and encodes→≡ passes it. claim (its
+-- own override) is encodes-claim-h at encodes→≡.
+abbrev encodes-claim-h : {g : ℕ → 〖◌〗 ⌜𝒟⌝} → {φ : ℕ → 𝒟} → (enc' : (j : ℕ) → ◌encodes◌ (g j) (φ j)) → (IH : (j : ℕ) → ≡-syntax ⌜𝒟⌝ (g j) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 type-2) (φ j))) → (i : ℕ) → (a : 〖◌〗 (◌⇒◌ ι type-2)) → (a' : 〖◌〗 (◌⇒◌ ι type-2)) → (p : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ ι type-2) a a') → (b : 〖◌〗 (◌⇒◌ (◌⇒◌ ι type-2) (◌⇒◌ ι type-2))) → (b' : 〖◌〗 (◌⇒◌ (◌⇒◌ ι type-2) (◌⇒◌ ι type-2))) → (q : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ (◌⇒◌ ι type-2) (◌⇒◌ ι type-2)) b b') → (x₁ : 〖◌〗 (◌⇒◌ ι ι)) → (x₂ : 〖◌〗 (◌⇒◌ ι ι)) → (j : ℕ) → (k : ℕ) → (x' : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ ι j k) → ≡-syntax type-2 (g j a b) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 type-2) (φ k) a' b')
+encodes-claim-h {g = g} {φ = φ} enc' IH i a a' p b b' q x₁ x₂ j _ refl = λ x₁' x₂'. IH j a a' p b b' q x₁' x₂'
+
+abbrev pub encodes→≡ : (t : 〖◌〗 ⌜𝒟⌝) → (d' : 𝒟) → (x' : ◌encodes◌ t d') → ≡-syntax ⌜𝒟⌝ t (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 type-2) d')
+encodes→≡ _ _ (enc-η n) = λ x₁ x₂ p x₁' x₂' x' x₁'' x₂''. p n n (refl {x = n}) x₁'' x₂''
+encodes→≡ _ _ (enc-β {g = g} {φ = φ} enc' i) = λ a a' p b b' q x₁ x₂. q (λ x'. g x' a b) (λ x'. church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 type-2) (φ x') a' b') (encodes-claim-h {g = g} {φ = φ} enc' (λ j. encodes→≡ (g j) (φ j) (enc' j)) i a a' p b b' q x₁ x₂) i i (refl {x = i}) x₁ x₂

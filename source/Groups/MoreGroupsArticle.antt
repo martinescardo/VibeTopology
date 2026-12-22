@@ -54,7 +54,7 @@ from VibeTopology.Quotient.GivesPropTrunc use propositional-truncations-from-set
 from VibeTopology.Quotient.GivesSetReplacement use set-replacement-from-set-quotients-and-prop-trunc
 from VibeTopology.Quotient.Large use large-effective-set-quotients, large-set-quotients₂, large-set-quotients₃
 use VibeTopology.Quotient.Large.large-quotient
-from VibeTopology.Quotient.Type' use EqRel, are-effective⁺, are-effective⁼, general-set-quotients-exist⁺₂, general-set-quotients-exist⁺₃, general-set-quotients-exist⁼₂, general-set-quotients-exist⁼₃
+from VibeTopology.Quotient.Type' use EqRel, are-effectiveᵖ⁺, are-effectiveᵖ⁼, are-effective⁺, are-effective⁼, general-set-quotients-existᵖ⁺₂, general-set-quotients-existᵖ⁺₃, general-set-quotients-existᵖ⁼₂, general-set-quotients-existᵖ⁼₃, general-set-quotients-exist⁺₂, general-set-quotients-exist⁺₃, general-set-quotients-exist⁼₂, general-set-quotients-exist⁼₃
 use VibeTopology.Quotient.Type'.general-set-quotients-exist
 use VibeTopology.Relations.ChurchRosser as Relations⋅ChurchRosser
 from VibeTopology.Relations.ChurchRosser use from-∿, to-∿
@@ -143,6 +143,14 @@ Definition-2-4⁼₂ = general-set-quotients-exist⁼₂ {𝓤, 𝓥}
 -- @generated Definition-2-4⁼₃
 abbrev pub Definition-2-4⁼₃ {𝓤 𝓥 𝓦} : (r : general-set-quotients-exist⁼₂ {𝓤, 𝓥}) → Type _
 Definition-2-4⁼₃ r = general-set-quotients-exist⁼₃ {𝓤, 𝓥, 𝓦} r
+
+-- @generated Definition-2-4'ᵖ⁺
+abbrev pub Definition-2-4'ᵖ⁺ {ℓ 𝓤 𝓥} : (x : general-set-quotients-existᵖ⁺₂ {ℓ, 𝓤, 𝓥}) → Type _
+Definition-2-4'ᵖ⁺ x = are-effectiveᵖ⁺ {ℓ, 𝓤, 𝓥} x
+
+-- @generated Definition-2-4'ᵖ⁼
+abbrev pub Definition-2-4'ᵖ⁼ {ℓ 𝓤 𝓥} : (x : general-set-quotients-existᵖ⁼₂ {ℓ, 𝓤, 𝓥}) → Type _
+Definition-2-4'ᵖ⁼ x = are-effectiveᵖ⁼ {ℓ, 𝓤, 𝓥} x
 
 -- @generated Definition-2-4'⁺
 abbrev pub Definition-2-4'⁺ {𝓤 𝓥} : (x : general-set-quotients-exist⁺₂ {𝓤, 𝓥}) → Type _
@@ -552,6 +560,14 @@ Prose-being-well-order-is-prop ua₀ ua₁ ua₂ {X = X'} -<- = being-well-order
 abbrev pub Prose-free-egroup {𝓤} : (A : ◌̇ {𝓤 + 1}) → (-≈- : A → A → ◌̇ {𝓤}) → (≈r : reflexive {𝓤 + 1, 𝓤} {X = A} -≈-) → (≈s : symmetric {𝓤 + 1, 𝓤} {X = A} -≈-) → (≈t : transitive {𝓤 + 1, 𝓤} {X = A} -≈-) → EGroup {𝓤 + 1, 𝓤 + 1}
 Prose-free-egroup = free-egroup {𝓤}
 
+-- @generated Prose-free-group-structureᵖ⁺
+abbrev pub Prose-free-group-structureᵖ⁺ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe'' : Fun-Ext {(𝓤 + 1) ⊔ ℓ, (𝓤 + 1) ⊔ ℓ}) → (sq₀ : general-set-quotients-existᵖ⁺₂ {ℓ, 𝓤, 𝓤}) → (sq₁ : general-set-quotients-existᵖ⁺₃ {ℓ, 𝓤, 𝓤, (𝓤 + 1) ⊔ ℓ} sq₀) → Group {𝓤 ⊔ (ℓ ⊔ (𝓤 + 1))}
+Prose-free-group-structureᵖ⁺ A pt₀ pt₁ fe'' sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-𝓕ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ fe'' sq₀ sq₁
+
+-- @generated Prose-free-group-structureᵖ⁼
+abbrev pub Prose-free-group-structureᵖ⁼ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe'' : Fun-Ext {𝓤 ⊔ ℓ, 𝓤 ⊔ ℓ}) → (sq₀ : general-set-quotients-existᵖ⁼₂ {ℓ, 𝓤, 𝓤}) → (sq₁ : general-set-quotients-existᵖ⁼₃ {ℓ, 𝓤, 𝓤, 𝓤 ⊔ ℓ} sq₀) → Group {𝓤 ⊔ (ℓ ⊔ 𝓤)}
+Prose-free-group-structureᵖ⁼ A pt₀ pt₁ fe'' sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-𝓕ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ fe'' sq₀ sq₁
+
 -- @generated Prose-free-group-structure⁺
 abbrev pub Prose-free-group-structure⁺ {𝓤} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe'' : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (sq₀ : general-set-quotients-exist⁺₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁺₃ {𝓤, 𝓤, 𝓤 + 1} sq₀) → Group {𝓤 ⊔ (𝓤 + 1)}
 Prose-free-group-structure⁺ A pt₀ pt₁ fe'' sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-𝓕⁺ {𝓤} A pt₀ pt₁ fe'' sq₀ sq₁
@@ -559,6 +575,14 @@ Prose-free-group-structure⁺ A pt₀ pt₁ fe'' sq₀ sq₁ = free-group-constr
 -- @generated Prose-free-group-structure⁼
 abbrev pub Prose-free-group-structure⁼ {𝓤} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe'' : Fun-Ext {𝓤, 𝓤}) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → Group {𝓤 ⊔ 𝓤}
 Prose-free-group-structure⁼ A pt₀ pt₁ fe'' sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-𝓕⁼ {𝓤} A pt₀ pt₁ fe'' sq₀ sq₁
+
+-- @generated Prose-free-group-structure'ᵖ⁺
+abbrev pub Prose-free-group-structure'ᵖ⁺ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq : general-set-quotients-existᵖ⁺₂ {ℓ, 𝓤, 𝓤}) → (x : A) → free-group-construction.free-group-construction-step₁-free-group-construction-step₂-FA/∾ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq
+Prose-free-group-structure'ᵖ⁺ A pt₀ pt₁ sq = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq
+
+-- @generated Prose-free-group-structure'ᵖ⁼
+abbrev pub Prose-free-group-structure'ᵖ⁼ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq : general-set-quotients-existᵖ⁼₂ {ℓ, 𝓤, 𝓤}) → (x : A) → free-group-construction.free-group-construction-step₁-free-group-construction-step₂-FA/∾ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq
+Prose-free-group-structure'ᵖ⁼ A pt₀ pt₁ sq = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq
 
 -- @generated Prose-free-group-structure'⁺
 abbrev pub Prose-free-group-structure'⁺ {𝓤} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq : general-set-quotients-exist⁺₂ {𝓤, 𝓤}) → (x : A) → free-group-construction.free-group-construction-step₁-free-group-construction-step₂-FA/∾⁺ {𝓤} A pt₀ pt₁ sq
@@ -568,6 +592,14 @@ Prose-free-group-structure'⁺ A pt₀ pt₁ sq = free-group-construction.free-g
 abbrev pub Prose-free-group-structure'⁼ {𝓤} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (x : A) → free-group-construction.free-group-construction-step₁-free-group-construction-step₂-FA/∾⁼ {𝓤} A pt₀ pt₁ sq
 Prose-free-group-structure'⁼ A pt₀ pt₁ sq = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁼ {𝓤} A pt₀ pt₁ sq
 
+-- @generated Prose-free-group-structure''ᵖ⁺
+abbrev pub Prose-free-group-structure''ᵖ⁺ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-existᵖ⁺₂ {ℓ, 𝓤, 𝓤}) → (sq₁ : general-set-quotients-existᵖ⁺₃ {ℓ, 𝓤, 𝓤, (𝓤 + 1) ⊔ ℓ} sq₀) → (s : free-group-construction.FA {𝓤} A) → (t : free-group-construction.FA {𝓤} A) → ◌＝◌ {𝓤 ⊔ (ℓ ⊔ (𝓤 + 1))} {X = (sq₀).◌/◌ (free-group-construction.FA {𝓤} A) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂--∾-ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-◌·◌ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁ (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ s) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ t)) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ (◌++◌ {𝓤} {X = free-group-construction.X {𝓤} A} s t))
+Prose-free-group-structure''ᵖ⁺ A pt₀ pt₁ sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-·-naturalᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁
+
+-- @generated Prose-free-group-structure''ᵖ⁼
+abbrev pub Prose-free-group-structure''ᵖ⁼ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-existᵖ⁼₂ {ℓ, 𝓤, 𝓤}) → (sq₁ : general-set-quotients-existᵖ⁼₃ {ℓ, 𝓤, 𝓤, 𝓤 ⊔ ℓ} sq₀) → (s : free-group-construction.FA {𝓤} A) → (t : free-group-construction.FA {𝓤} A) → ◌＝◌ {𝓤 ⊔ (ℓ ⊔ 𝓤)} {X = (sq₀).◌/◌ (free-group-construction.FA {𝓤} A) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂--∾-ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-◌·◌ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁ (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ s) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ t)) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ (◌++◌ {𝓤} {X = free-group-construction.X {𝓤} A} s t))
+Prose-free-group-structure''ᵖ⁼ A pt₀ pt₁ sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-·-naturalᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁
+
 -- @generated Prose-free-group-structure''⁺
 abbrev pub Prose-free-group-structure''⁺ {𝓤} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-exist⁺₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁺₃ {𝓤, 𝓤, 𝓤 + 1} sq₀) → (s : free-group-construction.FA {𝓤} A) → (t : free-group-construction.FA {𝓤} A) → ◌＝◌ {𝓤 ⊔ (𝓤 + 1)} {X = (sq₀).◌/◌ (free-group-construction.FA {𝓤} A) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂--∾-⁺ {𝓤} A pt₀ pt₁)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-◌·◌⁺ {𝓤} A pt₀ pt₁ sq₀ sq₁ (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁺ {𝓤} A pt₀ pt₁ sq₀ s) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁺ {𝓤} A pt₀ pt₁ sq₀ t)) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁺ {𝓤} A pt₀ pt₁ sq₀ (◌++◌ {𝓤} {X = free-group-construction.X {𝓤} A} s t))
 Prose-free-group-structure''⁺ A pt₀ pt₁ sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-·-natural⁺ {𝓤} A pt₀ pt₁ sq₀ sq₁
@@ -575,6 +607,14 @@ Prose-free-group-structure''⁺ A pt₀ pt₁ sq₀ sq₁ = free-group-construct
 -- @generated Prose-free-group-structure''⁼
 abbrev pub Prose-free-group-structure''⁼ {𝓤} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 𝓤, 𝓤} sq₀) → (s : free-group-construction.FA {𝓤} A) → (t : free-group-construction.FA {𝓤} A) → ◌＝◌ {𝓤 ⊔ 𝓤} {X = (sq₀).◌/◌ (free-group-construction.FA {𝓤} A) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂--∾-⁼ {𝓤} A pt₀ pt₁)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-◌·◌⁼ {𝓤} A pt₀ pt₁ sq₀ sq₁ (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁼ {𝓤} A pt₀ pt₁ sq₀ s) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁼ {𝓤} A pt₀ pt₁ sq₀ t)) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁼ {𝓤} A pt₀ pt₁ sq₀ (◌++◌ {𝓤} {X = free-group-construction.X {𝓤} A} s t))
 Prose-free-group-structure''⁼ A pt₀ pt₁ sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-·-natural⁼ {𝓤} A pt₀ pt₁ sq₀ sq₁
+
+-- @generated Prose-free-group-structure'''ᵖ⁺
+abbrev pub Prose-free-group-structure'''ᵖ⁺ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-existᵖ⁺₂ {ℓ, 𝓤, 𝓤}) → (sq₁ : general-set-quotients-existᵖ⁺₃ {ℓ, 𝓤, 𝓤, (𝓤 + 1) ⊔ ℓ} sq₀) → (s : free-group-construction.FA {𝓤} A) → ◌＝◌ {𝓤 ⊔ (ℓ ⊔ (𝓤 + 1))} {X = (sq₀).◌/◌ (free-group-construction.FA {𝓤} A) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂--∾-ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-inv/ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁ (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ s)) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ (free-group-construction.finv {𝓤} A s))
+Prose-free-group-structure'''ᵖ⁺ A pt₀ pt₁ sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-inv/-naturalᵖ⁺ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁
+
+-- @generated Prose-free-group-structure'''ᵖ⁼
+abbrev pub Prose-free-group-structure'''ᵖ⁼ {𝓤 ℓ} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-existᵖ⁼₂ {ℓ, 𝓤, 𝓤}) → (sq₁ : general-set-quotients-existᵖ⁼₃ {ℓ, 𝓤, 𝓤, 𝓤 ⊔ ℓ} sq₀) → (s : free-group-construction.FA {𝓤} A) → ◌＝◌ {𝓤 ⊔ (ℓ ⊔ 𝓤)} {X = (sq₀).◌/◌ (free-group-construction.FA {𝓤} A) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂--∾-ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-inv/ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁ (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ s)) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ (free-group-construction.finv {𝓤} A s))
+Prose-free-group-structure'''ᵖ⁼ A pt₀ pt₁ sq₀ sq₁ = free-group-construction.free-group-construction-step₁-free-group-construction-step₂-inv/-naturalᵖ⁼ {𝓤, ℓ} A pt₀ pt₁ sq₀ sq₁
 
 -- @generated Prose-free-group-structure'''⁺
 abbrev pub Prose-free-group-structure'''⁺ {𝓤} : (A : ◌̇ {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (sq₀ : general-set-quotients-exist⁺₂ {𝓤, 𝓤}) → (sq₁ : general-set-quotients-exist⁺₃ {𝓤, 𝓤, 𝓤 + 1} sq₀) → (s : free-group-construction.FA {𝓤} A) → ◌＝◌ {𝓤 ⊔ (𝓤 + 1)} {X = (sq₀).◌/◌ (free-group-construction.FA {𝓤} A) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂--∾-⁺ {𝓤} A pt₀ pt₁)} (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-inv/⁺ {𝓤} A pt₀ pt₁ sq₀ sq₁ (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁺ {𝓤} A pt₀ pt₁ sq₀ s)) (free-group-construction.free-group-construction-step₁-free-group-construction-step₂-η/∾⁺ {𝓤} A pt₀ pt₁ sq₀ (free-group-construction.finv {𝓤} A s))
@@ -647,6 +687,14 @@ Prose-ordinal-addition-monoid' ua₀ ua₁ α = 𝟘ₒ-left-neutral {𝓤} ua�
 -- @generated Prose-ordinal-addition-monoid''
 abbrev pub Prose-ordinal-addition-monoid'' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (α : Ordinal {𝓤}) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α (𝟘ₒ {𝓤})) α
 Prose-ordinal-addition-monoid'' ua₀ ua₁ α = 𝟘ₒ-right-neutral {𝓤} ua₀ ua₁ α
+
+-- @generated Prose-quotient-inductionᵖ⁺
+abbrev pub Prose-quotient-inductionᵖ⁺ {𝓤 𝓥 𝓦 ℓ} : (sq₀ : general-set-quotients-existᵖ⁺₂ {ℓ, 𝓤, 𝓥}) → (sq₁ : general-set-quotients-existᵖ⁺₃ {ℓ, 𝓤, 𝓥, ((𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦) ⊔ ℓ} sq₀) → (sq₂ : general-set-quotients-existᵖ⁺₃ {ℓ, 𝓤, 𝓥, (𝓤 ⊔ (𝓥 + 1)) ⊔ ℓ} sq₀) → {X : ◌̇ {𝓤}} → (≋ : EqRel {𝓤, 𝓥} X) → (P : (sq₀).◌/◌ X ≋ → ◌̇ {𝓦}) → (x : (x' : (sq₀).◌/◌ X ≋) → is-prop {𝓦} (P x')) → (x' : (x' : X) → P ((sq₀).η/ X ≋ x')) → (y : (sq₀).◌/◌ X ≋) → P y
+Prose-quotient-inductionᵖ⁺ sq₀ sq₁ sq₂ {X = X'} ≋ P i h y = general-set-quotients-exist./-inductionᵖ⁺ {ℓ, 𝓤, 𝓥, 𝓦} sq₀ sq₂ sq₁ {X = X'} ≋ P i h y
+
+-- @generated Prose-quotient-inductionᵖ⁼
+abbrev pub Prose-quotient-inductionᵖ⁼ {𝓤 𝓥 𝓦 ℓ} : (sq₀ : general-set-quotients-existᵖ⁼₂ {ℓ, 𝓤, 𝓥}) → (sq₁ : general-set-quotients-existᵖ⁼₃ {ℓ, 𝓤, 𝓥, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ ℓ} sq₀) → (sq₂ : general-set-quotients-existᵖ⁼₃ {ℓ, 𝓤, 𝓥, (𝓤 ⊔ 𝓥) ⊔ ℓ} sq₀) → {X : ◌̇ {𝓤}} → (≋ : EqRel {𝓤, 𝓥} X) → (P : (sq₀).◌/◌ X ≋ → ◌̇ {𝓦}) → (x : (x' : (sq₀).◌/◌ X ≋) → is-prop {𝓦} (P x')) → (x' : (x' : X) → P ((sq₀).η/ X ≋ x')) → (y : (sq₀).◌/◌ X ≋) → P y
+Prose-quotient-inductionᵖ⁼ sq₀ sq₁ sq₂ {X = X'} ≋ P i h y = general-set-quotients-exist./-inductionᵖ⁼ {ℓ, 𝓤, 𝓥, 𝓦} sq₀ sq₂ sq₁ {X = X'} ≋ P i h y
 
 -- @generated Prose-quotient-induction⁺
 abbrev pub Prose-quotient-induction⁺ {𝓤 𝓥 𝓦} : (sq₀ : general-set-quotients-exist⁺₂ {𝓤, 𝓥}) → (sq₁ : general-set-quotients-exist⁺₃ {𝓤, 𝓥, 𝓤 ⊔ (𝓥 + 1)} sq₀) → (sq₂ : general-set-quotients-exist⁺₃ {𝓤, 𝓥, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} sq₀) → {X : ◌̇ {𝓤}} → (≋ : EqRel {𝓤, 𝓥} X) → (P : (sq₀).◌/◌ X ≋ → ◌̇ {𝓦}) → (x : (x' : (sq₀).◌/◌ X ≋) → is-prop {𝓦} (P x')) → (x' : (x' : X) → P ((sq₀).η/ X ≋ x')) → (y : (sq₀).◌/◌ X ≋) → P y

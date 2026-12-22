@@ -5,7 +5,7 @@ from VibeTopology.MGS.Basic-UF use center, is-singleton, is-subsingleton, single
 from VibeTopology.MGS.Embeddings use being-embedding-is-subsingleton, is-embedding
 from VibeTopology.MGS.Equivalences use fiber, is-equiv
 from VibeTopology.MGS.FunExt-from-Univalence use hfunext-gives-dfunext
-from VibeTopology.MGS.MLTT use -Σ, domain, transport, Π, Σ-induction, ◌×'◌, ◌⇔◌, ◌∼◌
+from VibeTopology.MGS.MLTT use -Σ, transport, Π, Σ-induction, ◌×'◌, ◌⇔◌, ◌∼◌
 from VibeTopology.MGS.Powerset use propext
 from VibeTopology.MGS.Solved-Exercises use to-subtype-＝, ×-is-subsingleton
 from VibeTopology.MGS.Subsingleton-Theorems use being-equiv-is-subsingleton, global-hfunext, Π-is-subsingleton
@@ -76,12 +76,12 @@ abbrev pub being-surjection-is-subsingleton {𝓤 𝓥} : (pt : subsingleton-tru
 being-surjection-is-subsingleton pt hfe {X = X} {Y = Y} f' = Π-is-subsingleton {𝓥, 𝓤 ⊔ 𝓥} (λ X' A f'' g'. hunapply {𝓥, 𝓤 ⊔ 𝓥} hfe {X = X'} {A = A} {f = f''} {g = g'}) {X = Y} (λ x. ∃ {𝓤, 𝓥} pt {X = X} (λ x'. ◌＝◌ {𝓥} {X = Y} (f' x') x)) (λ y. ∃-is-subsingleton {𝓤, 𝓥} pt X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y))
 
 -- @generated g
-abbrev pub g {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (y : Y) → (s : -∃ {𝓤, 𝓥} pt X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → (x : -Σ {𝓤, 𝓥} (domain {𝓤, 𝓥} {X = X} {Y = Y} f') (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → -Σ {𝓤, 𝓤 ⊔ 𝓥} (domain {𝓤, 𝓥} {X = X} {Y = Y} f') (λ x'. ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (λ y'. -∃ {𝓤, 𝓥} pt X (λ x''. ◌＝◌ {𝓥} {X = Y} (f' x'') y'))} (corestriction {𝓤, 𝓥} pt {X = X} {Y = Y} f' x') record { pr₁ = y ; pr₂ = s })
+abbrev pub g {𝓤 𝓥} : (pt : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → (y : Y) → (s : -∃ {𝓤, 𝓥} pt X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → (x : -Σ {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y)) → -Σ {𝓤, 𝓤 ⊔ 𝓥} X (λ x'. ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (λ y'. -∃ {𝓤, 𝓥} pt X (λ x''. ◌＝◌ {𝓥} {X = Y} (f' x'') y'))} (corestriction {𝓤, 𝓥} pt {X = X} {Y = Y} f' x') record { pr₁ = y ; pr₂ = s })
 g pt {X = X} {Y = Y} f' y s r = record { pr₁ = (r).pr₁ ; pr₂ = to-subtype-＝ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} {A = λ y'. -∃ {𝓤, 𝓥} pt X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) y')} {x = f' (r).pr₁} {y = y} {a = (pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ v. ◌＝◌ {𝓥} {X = Y} (f' v) (f' (r).pr₁))) record { pr₁ = (r).pr₁ ; pr₂ = refl {x = f' (r).pr₁} }} {b = s} (λ x. ∃-is-subsingleton {𝓤, 𝓥} pt X (λ x'. ◌＝◌ {𝓥} {X = Y} (f' x') x)) (r).pr₂ }
 
 -- @generated corestriction-surjection
 abbrev pub corestriction-surjection {𝓤 𝓥} : (pt₀ : subsingleton-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f' : X → Y) → is-surjection {𝓤, 𝓤 ⊔ 𝓥} pt₀ {X = X} {Y = image {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f'} (corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f')
-corestriction-surjection pt₀ pt₁ {X = X} {Y = Y} f' r = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ pt₀ pt₁ {X = -Σ {𝓤, 𝓥} (domain {𝓤, 𝓥} {X = X} {Y = Y} f') (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) (r).pr₁)} {Y = -Σ {𝓤, 𝓤 ⊔ 𝓥} (domain {𝓤, 𝓥} {X = X} {Y = Y} f') (λ x. ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (λ y. -∃ {𝓤, 𝓥} pt₀ X (λ x'. ◌＝◌ {𝓥} {X = Y} (f' x') y))} (corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f' x) record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })} (g {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f' (r).pr₁ (r).pr₂) (r).pr₂
+corestriction-surjection pt₀ pt₁ {X = X} {Y = Y} f' r = ∥∥-functor {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀ pt₀ pt₁ {X = -Σ {𝓤, 𝓥} X (λ x. ◌＝◌ {𝓥} {X = Y} (f' x) (r).pr₁)} {Y = -Σ {𝓤, 𝓤 ⊔ 𝓥} X (λ x. ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓥, 𝓤 ⊔ 𝓥} {X = Y} (λ y. -∃ {𝓤, 𝓥} pt₀ X (λ x'. ◌＝◌ {𝓥} {X = Y} (f' x') y))} (corestriction {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f' x) record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ })} (g {𝓤, 𝓥} pt₀ {X = X} {Y = Y} f' (r).pr₁ (r).pr₂) (r).pr₂
 
 -- @generated c
 abbrev pub c {𝓤} : (pt₀ : subsingleton-truncations-exist₁ {𝓤}) → (pt₁ : subsingleton-truncations-exist₂ {𝓤, 𝓤} pt₀) → (X : ◌̇ {𝓤}) → (t : ∥◌∥ {𝓤} pt₀ X) → (i : is-subsingleton {𝓤} X) → X

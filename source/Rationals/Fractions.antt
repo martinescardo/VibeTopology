@@ -7,18 +7,22 @@ from VibeTopology.Integers.Abs use abs-over-mult
 from VibeTopology.Integers.HCF use coprime-with-division
 from VibeTopology.Integers.Multiplication use ℤ*-assoc, ℤ*-comm, ℤ-mult-rearrangement', ◌*◌
 from VibeTopology.Integers.Order use ℤ-mult-left-cancellable, ℤ-mult-right-cancellable
-from VibeTopology.Integers.Type' use abs
+from VibeTopology.Integers.Type' use abs, canonical-map-ℕ-to-ℤ, ℤ-is-discrete
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Sigma use ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Naturals.Division use ∣-anti, ◌∣◌
-from VibeTopology.Naturals.HCF use coprime, coprime', coprime'-is-prop, coprime'-to-coprime, hcf-comm
+from VibeTopology.Naturals.Division use 1-divides-all, ∣-anti, ◌∣◌
+from VibeTopology.Naturals.HCF use coprime, coprime', coprime'-is-prop, coprime'-to-coprime, coprime-to-coprime', hcf-comm, is-common-divisor
 use VibeTopology.Naturals.Multiplication as Naturals⋅Multiplication
 from VibeTopology.Naturals.Multiplication use mult-commutativity
 from VibeTopology.Naturals.Properties use succ-lc
+from VibeTopology.Notation.CanonicalMap use Canonical-Map
+from VibeTopology.TypeTopology.SigmaDiscrete use Σ-is-discrete
 from VibeTopology.UF.Base use to-×-＝
+from VibeTopology.UF.DiscreteAndSeparated use discrete-types-are-sets, is-discrete, ℕ-is-discrete
+from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Subsingletons use is-prop
 
 -- @generated 𝔽'
@@ -53,13 +57,13 @@ VI x a y b e lt₁ lt₂ = hcf-comm (abs y) (succ b) (succ zero) (coprime'-to-co
 abbrev pub b-divides-a : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌∣◌ (succ b) (succ a)
 b-divides-a x a y b e lt₁ lt₂ = coprime-with-division (succ b) (abs y) (succ a) (VI x a y b e lt₁ lt₂) (IV x a y b e lt₁ lt₂)
 
--- @generated I₁
-abbrev pub I₁ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ (succ a) (abs y)) (Naturals⋅Multiplication.◌*◌ (abs x) (succ b))
-I₁ x a y b e lt₁ lt₂ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ (succ a) (abs y)) {y = Naturals⋅Multiplication.◌*◌ (abs y) (succ a)} {z = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} (mult-commutativity (succ a) (abs y)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ (abs y) (succ a)) {y = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} {z = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} (◌⁻¹ {0} {X = ℕ} {x = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} {y = Naturals⋅Multiplication.◌*◌ (abs y) (succ a)} (δ x a y b e lt₁ lt₂)) (refl {x = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)}))
+-- @generated I₂
+abbrev pub I₂ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ (succ a) (abs y)) (Naturals⋅Multiplication.◌*◌ (abs x) (succ b))
+I₂ x a y b e lt₁ lt₂ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ (succ a) (abs y)) {y = Naturals⋅Multiplication.◌*◌ (abs y) (succ a)} {z = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} (mult-commutativity (succ a) (abs y)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ (abs y) (succ a)) {y = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} {z = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} (◌⁻¹ {0} {X = ℕ} {x = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)} {y = Naturals⋅Multiplication.◌*◌ (abs y) (succ a)} (δ x a y b e lt₁ lt₂)) (refl {x = Naturals⋅Multiplication.◌*◌ (abs x) (succ b)}))
 
--- @generated II
-abbrev pub II : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌∣◌ (succ a) (Naturals⋅Multiplication.◌*◌ (abs x) (succ b))
-II x a y b e lt₁ lt₂ = record { pr₁ = abs y ; pr₂ = I₁ x a y b e lt₁ lt₂ }
+-- @generated II₁
+abbrev pub II₁ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌∣◌ (succ a) (Naturals⋅Multiplication.◌*◌ (abs x) (succ b))
+II₁ x a y b e lt₁ lt₂ = record { pr₁ = abs y ; pr₂ = I₂ x a y b e lt₁ lt₂ }
 
 -- @generated V'
 abbrev pub V' : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → coprime (succ a) (abs x)
@@ -67,7 +71,7 @@ V' x a y b e lt₁ lt₂ = hcf-comm (abs x) (succ a) (succ zero) (coprime'-to-co
 
 -- @generated a-divides-b
 abbrev pub a-divides-b : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌∣◌ (succ a) (succ b)
-a-divides-b x a y b e lt₁ lt₂ = coprime-with-division (succ a) (abs x) (succ b) (V' x a y b e lt₁ lt₂) (II x a y b e lt₁ lt₂)
+a-divides-b x a y b e lt₁ lt₂ = coprime-with-division (succ a) (abs x) (succ b) (V' x a y b e lt₁ lt₂) (II₁ x a y b e lt₁ lt₂)
 
 -- @generated γ₁
 abbrev pub γ₁ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = ℕ} a b
@@ -81,13 +85,13 @@ e'' x a y b e lt₁ lt₂ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ x (pos (su
 abbrev pub γ₂ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = ℤ} x y
 γ₂ x a y b e lt₁ lt₂ = ℤ-mult-right-cancellable x y (pos (succ a)) (λ x'. x') (e'' x a y b e lt₁ lt₂)
 
--- @generated γ
-abbrev pub γ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }
-γ x a y b e lt₁ lt₂ = to-×-＝ {0, 0} {X = ℤ} {Y = ℕ} {x = x} {x' = y} {y = a} {y' = b} (γ₂ x a y b e lt₁ lt₂) (γ₁ x a y b e lt₁ lt₂)
+-- @generated γ₃
+abbrev pub γ₃ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (e : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (lt₁ : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → (lt₂ : is-in-lowest-terms record { pr₁ = y ; pr₂ = b }) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }
+γ₃ x a y b e lt₁ lt₂ = to-×-＝ {0, 0} {X = ℤ} {Y = ℕ} {x = x} {x' = y} {y = a} {y' = b} (γ₂ x a y b e lt₁ lt₂) (γ₁ x a y b e lt₁ lt₂)
 
 -- @generated equiv-with-lowest-terms-is-equal
 abbrev pub equiv-with-lowest-terms-is-equal : (a : 𝔽') → (b : 𝔽') → (x : ◌≈◌ a b) → (x' : is-in-lowest-terms a) → (x'' : is-in-lowest-terms b) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x'''. ℕ)} a b
-equiv-with-lowest-terms-is-equal r r' e lt₁ lt₂ = γ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ e lt₁ lt₂
+equiv-with-lowest-terms-is-equal r r' e lt₁ lt₂ = γ₃ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ e lt₁ lt₂
 
 -- @generated is-in-lowest-terms-is-prop
 abbrev pub is-in-lowest-terms-is-prop : (q : 𝔽') → is-prop {0} (is-in-lowest-terms q)
@@ -109,15 +113,69 @@ b' x a y b z c e₁ e₂ = pos (succ b)
 abbrev pub c' : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (z : ℤ) → (c : ℕ) → (e₁ : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (e₂ : ◌≈◌ record { pr₁ = y ; pr₂ = b } record { pr₁ = z ; pr₂ = c }) → ℤ
 c' x a y b z c e₁ e₂ = pos (succ c)
 
--- @generated I
-abbrev pub I : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (z : ℤ) → (c : ℕ) → (e₁ : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (e₂ : ◌≈◌ record { pr₁ = y ; pr₂ = b } record { pr₁ = z ; pr₂ = c }) → ◌＝◌ {0} {X = ℤ} (◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ x (c' x a y b z c e₁ e₂))) (◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂)))
-I x a y b z c e₁ e₂ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ x (c' x a y b z c e₁ e₂))) {y = ◌*◌ (◌*◌ (b' x a y b z c e₁ e₂) x) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ (b' x a y b z c e₁ e₂) x) (c' x a y b z c e₁ e₂)} {y = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ x (c' x a y b z c e₁ e₂))} (ℤ*-assoc (b' x a y b z c e₁ e₂) x (c' x a y b z c e₁ e₂))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (b' x a y b z c e₁ e₂) x) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (◌*◌ x (b' x a y b z c e₁ e₂)) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section (c' x a y b z c e₁ e₂)) {x = ◌*◌ (b' x a y b z c e₁ e₂) x} {x' = ◌*◌ x (b' x a y b z c e₁ e₂)} (ℤ*-comm (b' x a y b z c e₁ e₂) x)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ x (b' x a y b z c e₁ e₂)) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (◌*◌ y (pos (succ a))) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section (c' x a y b z c e₁ e₂)) {x = ◌*◌ x (b' x a y b z c e₁ e₂)} {x' = ◌*◌ y (pos (succ a))} e₁) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ y (a' x a y b z c e₁ e₂)) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (◌*◌ (a' x a y b z c e₁ e₂) y) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section (c' x a y b z c e₁ e₂)) {x = ◌*◌ y (a' x a y b z c e₁ e₂)} {x' = ◌*◌ (a' x a y b z c e₁ e₂) y} (ℤ*-comm y (a' x a y b z c e₁ e₂))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (a' x a y b z c e₁ e₂) y) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ y (c' x a y b z c e₁ e₂))} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ℤ*-assoc (a' x a y b z c e₁ e₂) y (c' x a y b z c e₁ e₂)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ y (c' x a y b z c e₁ e₂))) {y = ◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ z (pos (succ b)))} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (◌*◌ (a' x a y b z c e₁ e₂)) {x = ◌*◌ y (pos (succ c))} {x' = ◌*◌ z (pos (succ b))} e₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ z (b' x a y b z c e₁ e₂))) {y = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ℤ-mult-rearrangement' z (b' x a y b z c e₁ e₂) (a' x a y b z c e₁ e₂)) (refl {x = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))})))))))
+-- @generated I₁
+abbrev pub I₁ : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (z : ℤ) → (c : ℕ) → (e₁ : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (e₂ : ◌≈◌ record { pr₁ = y ; pr₂ = b } record { pr₁ = z ; pr₂ = c }) → ◌＝◌ {0} {X = ℤ} (◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ x (c' x a y b z c e₁ e₂))) (◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂)))
+I₁ x a y b z c e₁ e₂ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ x (c' x a y b z c e₁ e₂))) {y = ◌*◌ (◌*◌ (b' x a y b z c e₁ e₂) x) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ (b' x a y b z c e₁ e₂) x) (c' x a y b z c e₁ e₂)} {y = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ x (c' x a y b z c e₁ e₂))} (ℤ*-assoc (b' x a y b z c e₁ e₂) x (c' x a y b z c e₁ e₂))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (b' x a y b z c e₁ e₂) x) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (◌*◌ x (b' x a y b z c e₁ e₂)) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section (c' x a y b z c e₁ e₂)) {x = ◌*◌ (b' x a y b z c e₁ e₂) x} {x' = ◌*◌ x (b' x a y b z c e₁ e₂)} (ℤ*-comm (b' x a y b z c e₁ e₂) x)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ x (b' x a y b z c e₁ e₂)) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (◌*◌ y (pos (succ a))) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section (c' x a y b z c e₁ e₂)) {x = ◌*◌ x (b' x a y b z c e₁ e₂)} {x' = ◌*◌ y (pos (succ a))} e₁) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ y (a' x a y b z c e₁ e₂)) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (◌*◌ (a' x a y b z c e₁ e₂) y) (c' x a y b z c e₁ e₂)} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section (c' x a y b z c e₁ e₂)) {x = ◌*◌ y (a' x a y b z c e₁ e₂)} {x' = ◌*◌ (a' x a y b z c e₁ e₂) y} (ℤ*-comm y (a' x a y b z c e₁ e₂))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (a' x a y b z c e₁ e₂) y) (c' x a y b z c e₁ e₂)) {y = ◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ y (c' x a y b z c e₁ e₂))} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ℤ*-assoc (a' x a y b z c e₁ e₂) y (c' x a y b z c e₁ e₂)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ y (c' x a y b z c e₁ e₂))) {y = ◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ z (pos (succ b)))} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ap {0, 0} {X = ℤ} {Y = ℤ} (◌*◌ (a' x a y b z c e₁ e₂)) {x = ◌*◌ y (pos (succ c))} {x' = ◌*◌ z (pos (succ b))} e₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (a' x a y b z c e₁ e₂) (◌*◌ z (b' x a y b z c e₁ e₂))) {y = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} {z = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))} (ℤ-mult-rearrangement' z (b' x a y b z c e₁ e₂) (a' x a y b z c e₁ e₂)) (refl {x = ◌*◌ (b' x a y b z c e₁ e₂) (◌*◌ z (a' x a y b z c e₁ e₂))})))))))
 
 -- @generated conclusion
 abbrev pub conclusion : (x : ℤ) → (a : ℕ) → (y : ℤ) → (b : ℕ) → (z : ℤ) → (c : ℕ) → (e₁ : ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = y ; pr₂ = b }) → (e₂ : ◌≈◌ record { pr₁ = y ; pr₂ = b } record { pr₁ = z ; pr₂ = c }) → ◌≈◌ record { pr₁ = x ; pr₂ = a } record { pr₁ = z ; pr₂ = c }
-conclusion x a y b z c e₁ e₂ = ℤ-mult-left-cancellable (◌*◌ x (c' x a y b z c e₁ e₂)) (◌*◌ z (a' x a y b z c e₁ e₂)) (b' x a y b z c e₁ e₂) (λ x'. x') (I x a y b z c e₁ e₂)
+conclusion x a y b z c e₁ e₂ = ℤ-mult-left-cancellable (◌*◌ x (c' x a y b z c e₁ e₂)) (◌*◌ z (a' x a y b z c e₁ e₂)) (b' x a y b z c e₁ e₂) (λ x'. x') (I₁ x a y b z c e₁ e₂)
 
 -- @generated ≈-trans
 abbrev pub ≈-trans : (p : 𝔽') → (q : 𝔽') → (r : 𝔽') → (x : ◌≈◌ p q) → (x' : ◌≈◌ q r) → ◌≈◌ p r
 ≈-trans r r' r'' e₁ e₂ = conclusion (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ (r'').pr₁ (r'').pr₂ e₁ e₂
+
+-- @generated 𝔽-is-discrete
+abbrev pub 𝔽-is-discrete : is-discrete {0} 𝔽'
+𝔽-is-discrete = Σ-is-discrete {0, 0} {X = ℤ} (λ x. ℕ) ℤ-is-discrete (λ x. ℕ-is-discrete)
+
+-- @generated ℤ-to-𝔽
+abbrev pub ℤ-to-𝔽 : (x : ℤ) → 𝔽'
+ℤ-to-𝔽 z = record { pr₁ = z ; pr₂ = zero }
+
+-- @generated canonical-map-ℤ-to-𝔽
+abbrev pub canonical-map-ℤ-to-𝔽 : Canonical-Map {0, 0} ℤ 𝔽'
+canonical-map-ℤ-to-𝔽 = record { ι = self-ι }
+  where
+  self-ι : ℤ → 𝔽'
+  self-ι = ℤ-to-𝔽
+
+-- @generated is-in-lowest-terms'
+abbrev pub is-in-lowest-terms' : (x : 𝔽') → ◌̇ {0}
+is-in-lowest-terms' r = coprime (abs (r).pr₁) (succ (r).pr₂)
+
+-- @generated I
+abbrev pub I : (x : ℤ) → (d : ℕ) → (x' : is-common-divisor d (abs x) (succ zero)) → ◌∣◌ d (succ zero)
+I x d r = (r).pr₂
+
+-- @generated II
+abbrev pub II : (x : ℤ) → coprime (abs x) (succ zero)
+II x = record { pr₁ = record { pr₁ = 1-divides-all (abs x) ; pr₂ = 1-divides-all (succ zero) } ; pr₂ = I x }
+
+-- @generated γ
+abbrev pub γ : (x : ℤ) → coprime' (abs x) (succ zero)
+γ x = coprime-to-coprime' (abs x) (succ zero) (II x)
+
+-- @generated denom-zero-lt
+abbrev pub denom-zero-lt : (x : ℤ) → is-in-lowest-terms record { pr₁ = x ; pr₂ = zero }
+denom-zero-lt x = γ x
+
+-- @generated ℕ-to-𝔽
+abbrev pub ℕ-to-𝔽 : (x : ℕ) → 𝔽'
+ℕ-to-𝔽 n = (canonical-map-ℤ-to-𝔽).ι ((canonical-map-ℕ-to-ℤ).ι n)
+
+-- @generated canonical-map-ℕ-to-𝔽
+abbrev pub canonical-map-ℕ-to-𝔽 : Canonical-Map {0, 0} ℕ 𝔽'
+canonical-map-ℕ-to-𝔽 = record { ι = self-ι }
+  where
+  self-ι : ℕ → 𝔽'
+  self-ι = ℕ-to-𝔽
+
+-- @generated ≈-sym
+abbrev pub ≈-sym : (p : 𝔽') → (q : 𝔽') → (x : ◌≈◌ p q) → ◌≈◌ q p
+≈-sym p q e = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (p).pr₁ (pos (succ (q).pr₂))} {y = ◌*◌ (q).pr₁ (pos (succ (p).pr₂))} e
+
+-- @generated 𝔽-is-set
+abbrev pub 𝔽-is-set : is-set {0} 𝔽'
+𝔽-is-set x y = discrete-types-are-sets {0} 𝔽' 𝔽-is-discrete x y
 

@@ -18,6 +18,9 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use ◌↔◌
+use VibeTopology.Taboos.Decomposability as Taboos⋅Decomposability
+from VibeTopology.Taboos.Decomposability use decomposition-of-ainjective-type-gives-WEM
+from VibeTopology.UF.ClassicalLogic use typal-WEM
 from VibeTopology.UF.Embeddings use equivs-are-embeddings', is-embedding, pr₁-is-embedding, ∘-is-embedding
 from VibeTopology.UF.Equiv use inverses-are-sections', ⌜◌⌝, ⌜◌⌝⁻¹, ◌≃◌
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
@@ -26,7 +29,7 @@ from VibeTopology.UF.Subsingletons use to-subtype-＝
 from VibeTopology.UF.Subsingletons-FunExt use negations-are-props
 from VibeTopology.UF.SubtypeClassifier use holds-is-prop, Ω, ◌holds
 from VibeTopology.UF.UA-FunExt use Univalence-gives-Fun-Ext
-from VibeTopology.UF.Univalence use Univalence
+from VibeTopology.UF.Univalence use Univalence, univalence-gives-propext
 from VibeTopology.W.Type' use W, ssup
 
 -- @generated 𝕍
@@ -140,4 +143,12 @@ abbrev pub 𝕍-is-ainjective {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : 
 -- @generated 𝟘ⱽ-is-not-𝟙ⱽ
 abbrev pub 𝟘ⱽ-is-not-𝟙ⱽ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → ◌≠◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = 𝕄 {𝓤}} (is-iterative-set {𝓤})} (𝟘ⱽ {𝓤}) (𝟙ⱽ {𝓤} ua₀ ua₁)
 𝟘ⱽ-is-not-𝟙ⱽ ua₀ ua₁ p = 𝟘ᴹ-is-not-𝟙ᴹ {𝓤} (ap {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Sets.𝕍 {𝓤}} {Y = Iterative⋅Sets.𝕄 {𝓤}} (λ r. (r).pr₁) {x = record { pr₁ = ssup (𝟘 {𝓤}) (unique-from-𝟘 {𝓤 + 1, 𝓤} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)}) ; pr₂ = 𝟘ᴹ-is-iset {𝓤} }} {x' = record { pr₁ = ssup (𝟙 {𝓤}) (λ ⋆. 𝟘ᴹ {𝓤}) ; pr₂ = 𝟙ᴹ-is-iset {𝓤} ua₀ ua₁ }} p)
+
+-- @generated decomposition
+abbrev pub decomposition {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
+decomposition x = Taboos⋅Decomposability.decomposition {𝓤₁} x
+
+-- @generated decomposition-of-𝕍-gives-WEM
+abbrev pub decomposition-of-𝕍-gives-WEM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (pt₀ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₁ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₀) → (sr : Set-Replacement {𝓤 + 1, 𝓤, 𝓤, 𝓤} pt₀) → (x : decomposition {𝓤, 𝓤 + 1} (𝕍 {𝓤})) → typal-WEM {𝓤}
+decomposition-of-𝕍-gives-WEM ua₀ ua₁ pt₀ pt₁ sr x = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} (Univalence-gives-Fun-Ext {𝓤, 0} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (univalence-gives-propext {𝓤} ua₀) (Iterative⋅Sets.𝕍 {𝓤}) (𝕍-is-ainjective {𝓤} ua₀ ua₁ pt₀ pt₁ sr) x
 

@@ -1,0 +1,8 @@
+declaration	status	detail	generated signature
+Monad	hole	a Level quantifier inside a type (levels are prenex in antt); Setω (antt has no Typeω); a Level quantifier inside a type (levels are prenex in antt); a Level quantifier inside a type (levels are prenex in antt); a Level quantifier inside a type (levels are prenex in antt); a Level quantifier inside a type (levels are prenex in antt); a Level quantifier inside a type (levels are prenex in antt); a Level quantifier inside a type (levels are prenex in antt) (antt: ExpectedType: a record declaration's type is `Type ℓ`)	
+T-definitions-T	blocked-by:Monad		abbrev pub T-definitions-T {𝓤} : {ℓ : ?} → (𝕋 : Monad ℓ) → (x : ◌̇ {𝓤}) → ◌̇
+T-definitions-extᵀ	blocked-by:Monad		abbrev pub T-definitions-extᵀ {𝓤 𝓥} : {ℓ : ?} → (𝕋 : Monad ℓ) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : X → T-definitions-T {𝓥} {ℓ = ℓ} 𝕋 Y) → (x' : T-definitions-T {𝓤} {ℓ = ℓ} 𝕋 X) → T-definitions-T {𝓥} {ℓ = ℓ} 𝕋 Y
+extᵀ	blocked-by:Monad		abbrev pub extᵀ {𝓦 𝓤 𝓥} : {ℓ : ?} → (𝕋 : Monad ℓ) → (A : ◌̇ {𝓦}) → {X : ◌̇ {𝓤}} → (Y : ◌̇ {𝓥}) → (x : X → T-definitions-T {𝓥} {ℓ = ℓ} 𝕋 Y) → (x' : T-definitions-T {𝓤} {ℓ = ℓ} 𝕋 X) → T-definitions-T {𝓥} {ℓ = ℓ} 𝕋 Y
+T	blocked-by:Monad		abbrev pub T {𝓦 𝓤} : {ℓ : ?} → (𝕋 : Monad ℓ) → (A : ◌̇ {𝓦}) → (x : ◌̇ {𝓤}) → ◌̇
+T-definitions-ηᵀ	blocked-by:Monad		abbrev pub T-definitions-ηᵀ {𝓤} : {ℓ : ?} → (𝕋 : Monad ℓ) → {X : ◌̇ {𝓤}} → (x : X) → T-definitions-T {𝓤} {ℓ = ℓ} 𝕋 X
+ηᵀ	blocked-by:Monad		abbrev pub ηᵀ {𝓦 𝓤} : {ℓ : ?} → (𝕋 : Monad ℓ) → (A : ◌̇ {𝓦}) → {X : ◌̇ {𝓤}} → (x : X) → T-definitions-T {𝓤} {ℓ = ℓ} 𝕋 X

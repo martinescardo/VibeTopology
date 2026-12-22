@@ -5,7 +5,7 @@ from VibeTopology.Agda.Builtin.Int use negsucc, pos, ℤ
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.Integers.Addition use ℤ+-assoc, ℤ+-comm, ℤ-left-succ, ℤ-right-succ, ℤ-zero-left-neutral, ◌+◌
 from VibeTopology.Integers.Multiplication use distributivity-mult-over-ℤ, pos-multiplication-equiv-to-ℕ, ℤ*-assoc, ℤ*-comm, ℤ-mult-rearrangement, ℤ-mult-rearrangement''', ℤ-mult-right-id, ℤ-zero-left-base, ◌*◌
-from VibeTopology.Integers.Order use <-is-≤, Order-ℤ-ℤ, Strict-Order-ℤ-ℤ, ordering-right-cancellable, positive-multiplication-preserves-order, ℤ<-is-prop, ℤ<-trans
+from VibeTopology.Integers.Order use <-is-≤, Order-ℤ-ℤ, Strict-Order-ℤ-ℤ, ordering-right-cancellable, positive-multiplication-preserves-order, ℤ<-is-prop, ℤ<-trans, ℤ≤-is-prop
 from VibeTopology.Integers.Type' use negsucc-not-pos, succℤ
 from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
@@ -423,4 +423,28 @@ III₁ p q r s l₁ l₂ = transport₂ {0, 0, 0} {X = 𝔽'} {Y = 𝔽'} ◌�
 -- @generated 𝔽<-adding
 abbrev pub 𝔽<-adding : (p : 𝔽') → (q : 𝔽') → (r : 𝔽') → (s : 𝔽') → (x : ◌𝔽<◌ p q) → (x' : ◌𝔽<◌ r s) → ◌𝔽<◌ (Rationals⋅FractionsOperations.◌+◌ p r) (Rationals⋅FractionsOperations.◌+◌ q s)
 𝔽<-adding p q r s l₁ l₂ = 𝔽<-trans (Rationals⋅FractionsOperations.◌+◌ p r) (Rationals⋅FractionsOperations.◌+◌ q r) (Rationals⋅FractionsOperations.◌+◌ q s) (𝔽<-addition-preserves-order p q r l₁) (III₁ p q r s l₁ l₂)
+
+-- @generated ◌𝔽≥◌
+abbrev pub ◌𝔽≥◌ : (x : 𝔽') → (x' : 𝔽') → ◌̇ {0}
+◌𝔽≥◌ p q = ◌𝔽≤◌ q p
+
+-- @generated 0𝔽≤1
+abbrev pub 0𝔽≤1 : ◌𝔽≤◌ record { pr₁ = pos zero ; pr₂ = zero } record { pr₁ = pos (succ zero) ; pr₂ = zero }
+0𝔽≤1 = record { pr₁ = succ zero ; pr₂ = refl {x = ◌+◌ (◌*◌ (pos zero) (pos (succ zero))) (pos (succ zero))} }
+
+-- @generated 1𝔽≤1
+abbrev pub 1𝔽≤1 : ◌𝔽≤◌ record { pr₁ = pos (succ zero) ; pr₂ = zero } record { pr₁ = pos (succ zero) ; pr₂ = zero }
+1𝔽≤1 = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (◌*◌ (pos (succ zero)) (pos (succ zero))) (pos zero)} }
+
+-- @generated 2/3𝔽≤1
+abbrev pub 2/3𝔽≤1 : ◌𝔽≤◌ record { pr₁ = pos (succ (succ zero)) ; pr₂ = succ (succ zero) } record { pr₁ = pos (succ zero) ; pr₂ = zero }
+2/3𝔽≤1 = record { pr₁ = succ zero ; pr₂ = refl {x = ◌+◌ (◌*◌ (pos (succ (succ zero))) (pos (succ zero))) (pos (succ zero))} }
+
+-- @generated 𝔽<-adding-zero
+abbrev pub 𝔽<-adding-zero : (p : 𝔽') → (q : 𝔽') → (x : ◌𝔽<◌ record { pr₁ = pos zero ; pr₂ = zero } p) → (x' : ◌𝔽<◌ record { pr₁ = pos zero ; pr₂ = zero } q) → ◌𝔽<◌ record { pr₁ = pos zero ; pr₂ = zero } (Rationals⋅FractionsOperations.◌+◌ p q)
+𝔽<-adding-zero p q l₁ l₂ = 𝔽<-adding record { pr₁ = pos zero ; pr₂ = zero } p record { pr₁ = pos zero ; pr₂ = zero } q l₁ l₂
+
+-- @generated 𝔽≤-is-prop
+abbrev pub 𝔽≤-is-prop : (p : 𝔽') → (q : 𝔽') → is-prop {0} (◌𝔽≤◌ p q)
+𝔽≤-is-prop r r' = ℤ≤-is-prop (◌*◌ (r).pr₁ (pos (succ (r').pr₂))) (◌*◌ (r').pr₁ (pos (succ (r).pr₂)))
 

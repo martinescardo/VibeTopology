@@ -3,7 +3,7 @@
 
 from VibeTopology.MLTT.Id use ap, transport, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
-from VibeTopology.MLTT.Pi use Pi, domain, id, Π, ◌∘◌
+from VibeTopology.MLTT.Pi use Pi, id, Π, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
@@ -158,13 +158,13 @@ IH X A fe x f' g u rec a = rec a
 abbrev pub I {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (fe : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (x : X) → (f' : A x → W {𝓤, 𝓥} X A) → (g : A x → W {𝓤, 𝓥} X A) → (u : (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (g (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) a))) → (rec : (a : A x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (◌＝ʷ◌ {𝓤, 𝓥} X A (f' a))} (W-center {𝓤, 𝓥} X A (f' a)) record { pr₁ = g a ; pr₂ = u a }) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = (a : A x) → MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (◌＝ʷ◌ {𝓤, 𝓥} X A (f' a))} (λ a. W-center {𝓤, 𝓥} X A (f' a)) (λ a. record { pr₁ = g a ; pr₂ = u a })
 I X A fe x f' g u rec = dfunext {𝓥, 𝓤 ⊔ 𝓥} fe (A x) (λ x'. MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (◌＝ʷ◌ {𝓤, 𝓥} X A (f' x'))) (λ a. W-center {𝓤, 𝓥} X A (f' a)) (λ a. record { pr₁ = g a ; pr₂ = u a }) (IH {𝓤, 𝓥} X A fe x f' g u rec)
 
+-- @generated II
+abbrev pub II {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (fe : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (x : X) → (f' : A x → W {𝓤, 𝓥} X A) → (g : A x → W {𝓤, 𝓥} X A) → (u : (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (g (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) a))) → (rec : (a : A x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (◌＝ʷ◌ {𝓤, 𝓥} X A (f' a))} (W-center {𝓤, 𝓥} X A (f' a)) record { pr₁ = g a ; pr₂ = u a }) → -Id {𝓤 ⊔ 𝓥} (Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (A x → 𝕎 {𝓤, 𝓥} X A) (λ h'. (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (h' a))) record { pr₁ = f' ; pr₂ = λ a. ＝ʷ-refl {𝓤, 𝓥} X A (f' a) } record { pr₁ = g ; pr₂ = u }
+II X A fe x f' g u rec = ap {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Pi {𝓥, 𝓤 ⊔ 𝓥} (A x) (λ x'. Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (𝕎 {𝓤, 𝓥} X A) (◌＝ʷ◌ {𝓤, 𝓥} X A (f' x')))} {Y = Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Π {𝓥, 𝓤 ⊔ 𝓥} {X = A x} (λ x'. 𝕎 {𝓤, 𝓥} X A)) (λ f''. Pi {𝓥, 𝓤 ⊔ 𝓥} (A x) (λ x'. ◌＝ʷ◌ {𝓤, 𝓥} X A (f' x') (f'' x')))} (ΠΣ-distr {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (A x) (λ x'. 𝕎 {𝓤, 𝓥} X A) (λ v. ◌＝ʷ◌ {𝓤, 𝓥} X A (f' v))) {x = λ x'. record { pr₁ = f' x' ; pr₂ = ＝ʷ-refl {𝓤, 𝓥} X A (f' x') }} {x' = λ x'. record { pr₁ = g x' ; pr₂ = u x' }} (I {𝓤, 𝓥} X A fe x f' g u rec)
+
 -- @generated π
 abbrev pub π {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (x : X) → (f' : A x → W {𝓤, 𝓥} X A) → (g : A x → W {𝓤, 𝓥} X A) → (u : (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (g (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) a))) → (x' : Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (A x → 𝕎 {𝓤, 𝓥} X A) (λ h'. (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (h' a))) → singleton-typeʷ {𝓤, 𝓥} X A (ssup x f')
 π X A x f' g u r = record { pr₁ = ssup x (r).pr₁ ; pr₂ = record { pr₁ = refl {x = x} ; pr₂ = (r).pr₂ } }
-
--- @generated II
-abbrev pub II {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (fe : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (x : X) → (f' : A x → W {𝓤, 𝓥} X A) → (g : A x → W {𝓤, 𝓥} X A) → (u : (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (g (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) a))) → (rec : (a : A x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (◌＝ʷ◌ {𝓤, 𝓥} X A (f' a))} (W-center {𝓤, 𝓥} X A (f' a)) record { pr₁ = g a ; pr₂ = u a }) → -Id {𝓤 ⊔ 𝓥} (domain {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (A x → 𝕎 {𝓤, 𝓥} X A) (λ h'. (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (h' a))) (λ x'. singleton-typeʷ {𝓤, 𝓥} X A (ssup x f')) (π {𝓤, 𝓥} X A x f' g u)) record { pr₁ = f' ; pr₂ = λ a. ＝ʷ-refl {𝓤, 𝓥} X A (f' a) } record { pr₁ = g ; pr₂ = u }
-II X A fe x f' g u rec = ap {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = Pi {𝓥, 𝓤 ⊔ 𝓥} (A x) (λ x'. Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (𝕎 {𝓤, 𝓥} X A) (◌＝ʷ◌ {𝓤, 𝓥} X A (f' x')))} {Y = Sigma {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Π {𝓥, 𝓤 ⊔ 𝓥} {X = A x} (λ x'. 𝕎 {𝓤, 𝓥} X A)) (λ f''. Pi {𝓥, 𝓤 ⊔ 𝓥} (A x) (λ x'. ◌＝ʷ◌ {𝓤, 𝓥} X A (f' x') (f'' x')))} (ΠΣ-distr {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (A x) (λ x'. 𝕎 {𝓤, 𝓥} X A) (λ v. ◌＝ʷ◌ {𝓤, 𝓥} X A (f' v))) {x = λ x'. record { pr₁ = f' x' ; pr₂ = ＝ʷ-refl {𝓤, 𝓥} X A (f' x') }} {x' = λ x'. record { pr₁ = g x' ; pr₂ = u x' }} (I {𝓤, 𝓥} X A fe x f' g u rec)
 
 -- @generated III
 abbrev pub III {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (A : X → ◌̇ {𝓥}) → (fe : Fun-Ext {𝓥, 𝓤 ⊔ 𝓥}) → (x : X) → (f' : A x → W {𝓤, 𝓥} X A) → (g : A x → W {𝓤, 𝓥} X A) → (u : (a : A x) → ◌＝ʷ◌ {𝓤, 𝓥} X A (f' a) (g (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) a))) → (rec : (a : A x) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (◌＝ʷ◌ {𝓤, 𝓥} X A (f' a))} (W-center {𝓤, 𝓥} X A (f' a)) record { pr₁ = g a ; pr₂ = u a }) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} {X = 𝕎 {𝓤, 𝓥} X A} (◌＝ʷ◌ {𝓤, 𝓥} X A (ssup x f'))} record { pr₁ = ssup x f' ; pr₂ = record { pr₁ = refl {x = x} ; pr₂ = λ a. ＝ʷ-refl {𝓤, 𝓥} X A (f' a) } } record { pr₁ = ssup x (λ x'. g (transport {𝓤, 𝓥} {X = X} A {x = x} {y = x} (refl {x = x}) x')) ; pr₂ = record { pr₁ = refl {x = x} ; pr₂ = u } }

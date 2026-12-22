@@ -4,7 +4,8 @@
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.Fin.Type' use Fin
 from VibeTopology.MLTT.Empty use 𝟘-elim
-from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Id use ◌⁻¹
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Pi use ◌∘◌
 from VibeTopology.MLTT.Plus-Type use inl, inr
 from VibeTopology.MLTT.Universes use ◌̇
@@ -42,4 +43,20 @@ abbrev pub ∨ⁿ-is-upperbound {𝓥 𝓣} : (r : JoinSemiLattice {𝓥, 𝓣})
 ∨ⁿ-is-upperbound r zero σ k = 𝟘-elim {𝓣, 0} {A = (r).◌⊑◌ (σ k) (∨ⁿ {𝓥, 𝓣} r zero σ)} k
 ∨ⁿ-is-upperbound r (succ n) σ (inr _) = (r).∨-is-upperbound₂ (∨ⁿ {𝓥, 𝓣} r n (λ x. σ (inl x))) (σ (inr record {  }))
 ∨ⁿ-is-upperbound r (succ n) σ (inl k) = (r).⊑-is-transitive (σ (inl k)) (∨ⁿ {𝓥, 𝓣} r n (λ x. σ (inl x))) (∨ⁿ {𝓥, 𝓣} r (succ n) σ) (∨ⁿ-is-upperbound {𝓥, 𝓣} r n (λ x. σ (inl x)) k) ((r).⊑-is-transitive (∨ⁿ {𝓥, 𝓣} r n (λ x. σ (inl x))) ((r).◌∨'◌ (∨ⁿ {𝓥, 𝓣} r n (λ x. σ (inl x))) (σ (inr record {  }))) (∨ⁿ {𝓥, 𝓣} r (succ n) σ) ((r).∨-is-upperbound₁ (∨ⁿ {𝓥, 𝓣} r n (λ x. σ (inl x))) (σ (inr record {  }))) ((r).⊑-is-reflexive (∨ⁿ {𝓥, 𝓣} r (succ n) σ)))
+
+-- @generated ＝-to-⊑
+abbrev pub ＝-to-⊑ {𝓥 𝓣} : (r : JoinSemiLattice {𝓥, 𝓣}) → {x : (r).L} → {y : (r).L} → (x' : ◌＝◌ {𝓥} {X = (r).L} x y) → (r).◌⊑◌ x y
+＝-to-⊑ r {x = x} refl = (r).⊑-is-reflexive x
+
+-- @generated ＝-to-⊒
+abbrev pub ＝-to-⊒ {𝓥 𝓣} : (r : JoinSemiLattice {𝓥, 𝓣}) → {x : (r).L} → {y : (r).L} → (x' : ◌＝◌ {𝓥} {X = (r).L} y x) → (r).◌⊑◌ x y
+＝-to-⊒ r {x = x} {y = y} p = ＝-to-⊑ {𝓥, 𝓣} r {x = x} {y = y} (◌⁻¹ {𝓥} {X = (r).L} {x = y} {y = x} p)
+
+-- @generated reflexivity'
+abbrev pub reflexivity' {𝓥 𝓣} : (r : JoinSemiLattice {𝓥, 𝓣}) → (x : (r).L) → (r).◌⊑◌ x x
+reflexivity' r x = (r).⊑-is-reflexive x
+
+-- @generated transitivity'
+abbrev pub transitivity' {𝓥 𝓣} : (r : JoinSemiLattice {𝓥, 𝓣}) → (x : (r).L) → (y : (r).L) → (z : (r).L) → (x' : (r).◌⊑◌ x y) → (x'' : (r).◌⊑◌ y z) → (r).◌⊑◌ x z
+transitivity' r x y z = (r).⊑-is-transitive x y z
 

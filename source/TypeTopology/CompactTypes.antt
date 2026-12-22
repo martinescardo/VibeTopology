@@ -17,7 +17,7 @@ from VibeTopology.MLTT.Two use ₀, ₁, 𝟚, 𝟚-cases, 𝟚-induction
 from VibeTopology.MLTT.Two-Properties use different-from-₀-equal-₁, different-from-₁-equal-₀, equal-₀-different-from-₁, equal-₁-different-from-₀, zero-is-not-one, zero-is-one-elim, 𝟚-equality-cases
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use type-of, ◌↔◌
+from VibeTopology.Notation.General use ◌↔◌
 from VibeTopology.NotionsOfDecidability.Complemented use characteristic-function, is-complemented
 from VibeTopology.NotionsOfDecidability.Decidable use decidable-↔, indicator, indicator-map, indicator-property, ¬-preserves-decidability, ¬¬-elim, 𝟘-is-decidable
 from VibeTopology.TypeTopology.TotallySeparated use is-totally-separated
@@ -441,7 +441,7 @@ abbrev pub II₁ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A'' : X → ◌̇ {�
 II₁ {X = X} A'' X_compact A_complemented A_is_prop_valued B'' B_complemented = X_compact (λ x'. Sigma {𝓥, 𝓦} (A'' x') (λ a'. B'' record { pr₁ = x' ; pr₂ = a' })) (I₁ {𝓤, 𝓥, 𝓦} {X = X} A'' X_compact A_complemented A_is_prop_valued B'' B_complemented)
 
 -- @generated γ₁₃
-abbrev pub γ₁₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A'' : X → ◌̇ {𝓥}) → (X_compact : is-Compact {𝓤, 𝓥 ⊔ 𝓦} X) → (A_complemented : is-complemented {𝓤, 𝓥} {X = X} A'') → (A_is_prop_valued : (x' : X) → is-prop {𝓥} (A'' x')) → (B'' : Sigma {𝓤, 𝓥} X A'' → ◌̇ {𝓦}) → (B_complemented : is-complemented {𝓤 ⊔ 𝓥, 𝓦} {X = Sigma {𝓤, 𝓥} X A''} B'') → (x' : type-of {(𝓤 ⊔ 𝓥) ⊔ 𝓦} {X = ◌+◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. Sigma {𝓥, 𝓦} (A'' x') (λ a'. B'' record { pr₁ = x' ; pr₂ = a' }))) (¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. Sigma {𝓥, 𝓦} (A'' x') (λ a'. B'' record { pr₁ = x' ; pr₂ = a' }))))} (II₁ {𝓤, 𝓥, 𝓦} {X = X} A'' X_compact A_complemented A_is_prop_valued B'' B_complemented)) → is-decidable {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤 ⊔ 𝓥, 𝓦} (Sigma {𝓤, 𝓥} X A'') B'')
+abbrev pub γ₁₃ {𝓤 𝓥 𝓦} : {X : ◌̇ {𝓤}} → (A'' : X → ◌̇ {𝓥}) → (X_compact : is-Compact {𝓤, 𝓥 ⊔ 𝓦} X) → (A_complemented : is-complemented {𝓤, 𝓥} {X = X} A'') → (A_is_prop_valued : (x' : X) → is-prop {𝓥} (A'' x')) → (B'' : Sigma {𝓤, 𝓥} X A'' → ◌̇ {𝓦}) → (B_complemented : is-complemented {𝓤 ⊔ 𝓥, 𝓦} {X = Sigma {𝓤, 𝓥} X A''} B'') → (x' : ◌+◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦, (𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. Sigma {𝓥, 𝓦} (A'' x') (λ a'. B'' record { pr₁ = x' ; pr₂ = a' }))) (¬◌ {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤, 𝓥 ⊔ 𝓦} X (λ x'. Sigma {𝓥, 𝓦} (A'' x') (λ a'. B'' record { pr₁ = x' ; pr₂ = a' }))))) → is-decidable {(𝓤 ⊔ 𝓥) ⊔ 𝓦} (Sigma {𝓤 ⊔ 𝓥, 𝓦} (Sigma {𝓤, 𝓥} X A'') B'')
 γ₁₃ {X = X} A'' X_compact A_complemented A_is_prop_valued B'' B_complemented (inl r') = inl record { pr₁ = record { pr₁ = (r').pr₁ ; pr₂ = (r').pr₂.pr₁ } ; pr₂ = (r').pr₂.pr₂ }
 γ₁₃ {X = X} A'' X_compact A_complemented A_is_prop_valued B'' B_complemented (inr ν) = inr (λ patternInTele0. ν record { pr₁ = (patternInTele0).pr₁.pr₁ ; pr₂ = record { pr₁ = (patternInTele0).pr₁.pr₂ ; pr₂ = (patternInTele0).pr₂ } })
 
@@ -458,7 +458,7 @@ abbrev pub II₂ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (A'' : X → ◌̇ {�
 II₂ X A'' B'' κ q = κ (indicator-map {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A''} {A₁ = B''} q)
 
 -- @generated III₁
-abbrev pub III₁ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (A'' : X → ◌̇ {𝓥}) → (B'' : X → ◌̇ {𝓦}) → (κ : is-compact {𝓤} X) → (q : (x' : X) → ◌+◌ {𝓥, 𝓦} (A'' x') (B'' x')) → (x' : type-of {𝓤} {X = ◌+◌ {𝓤, 𝓤} (Sigma {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (p₂ {𝓤, 𝓥, 𝓦} X A'' B'' κ q x') ₀)) (Pi {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (p₂ {𝓤, 𝓥, 𝓦} X A'' B'' κ q x') ₁))} (II₂ {𝓤, 𝓥, 𝓦} X A'' B'' κ q)) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓥} X A'') (Pi {𝓤, 𝓦} X B'')
+abbrev pub III₁ {𝓤 𝓥 𝓦} : (X : ◌̇ {𝓤}) → (A'' : X → ◌̇ {𝓥}) → (B'' : X → ◌̇ {𝓦}) → (κ : is-compact {𝓤} X) → (q : (x' : X) → ◌+◌ {𝓥, 𝓦} (A'' x') (B'' x')) → (x' : ◌+◌ {𝓤, 𝓤} (Sigma {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (p₂ {𝓤, 𝓥, 𝓦} X A'' B'' κ q x') ₀)) (Pi {𝓤, 0} X (λ x'. ◌＝◌ {0} {X = 𝟚} (p₂ {𝓤, 𝓥, 𝓦} X A'' B'' κ q x') ₁))) → ◌+◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓦} (Sigma {𝓤, 𝓥} X A'') (Pi {𝓤, 𝓦} X B'')
 III₁ X A'' B'' κ q (inl r') = inl record { pr₁ = (r').pr₁ ; pr₂ = (indicator-property {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A''} {A₁ = B''} q (r').pr₁).pr₁ (r').pr₂ }
 III₁ X A'' B'' κ q (inr ϕ) = inr (λ x'. (indicator-property {𝓤, 𝓥, 𝓦} {X = X} {A₀ = A''} {A₁ = B''} q x').pr₂ (ϕ x'))
 
@@ -782,7 +782,7 @@ abbrev pub δ {𝓤} : {X : ◌̇ {𝓤}} → (τ : is-totally-separated {𝓤} 
 δ {X = X} τ κ x' y' = κ (λ p'. ◌＝◌ {0} {X = 𝟚} (p' x') (p' y')) (d {𝓤} {X = X} τ κ x' y')
 
 -- @generated γ₁₂
-abbrev pub γ₁₂ {𝓤} : {X : ◌̇ {𝓤}} → (τ : is-totally-separated {𝓤} X) → (κ : is-Π-Compact {𝓤, 0} (X → 𝟚)) → (x' : X) → (y' : X) → (x'' : type-of {𝓤} {X = ◌+◌ {𝓤, 𝓤} ((p' : X → 𝟚) → ◌＝◌ {0} {X = 𝟚} (p' x') (p' y')) (¬◌ {𝓤} ((p' : X → 𝟚) → ◌＝◌ {0} {X = 𝟚} (p' x') (p' y')))} (δ {𝓤} {X = X} τ κ x' y')) → is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} x' y')
+abbrev pub γ₁₂ {𝓤} : {X : ◌̇ {𝓤}} → (τ : is-totally-separated {𝓤} X) → (κ : is-Π-Compact {𝓤, 0} (X → 𝟚)) → (x' : X) → (y' : X) → (x'' : ◌+◌ {𝓤, 𝓤} ((p' : X → 𝟚) → ◌＝◌ {0} {X = 𝟚} (p' x') (p' y')) (¬◌ {𝓤} ((p' : X → 𝟚) → ◌＝◌ {0} {X = 𝟚} (p' x') (p' y')))) → is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} x' y')
 γ₁₂ {X = X} τ κ x' y' (inl α) = inl (τ x' y' α)
 γ₁₂ {X = X} τ κ x' y' (inr u) = inr (λ x''. u (λ p'. ap {𝓤, 0} {X = X} {Y = 𝟚} p' {x = x'} {x' = y'} x''))
 

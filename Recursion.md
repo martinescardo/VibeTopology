@@ -77,32 +77,36 @@ repeats the generated statement. All of them are described in
 
 - **Size-change termination.** Seven recursions that Agda accepts by
   size-change termination were rewritten as structural ones:
-  `mult-commutativity` of
+  [`mult-commutativity`](html/Naturals.Multiplication.html#3453) of
   [`Naturals.Multiplication`](html/Naturals.Multiplication.html),
-  `twist-involute` of
+  [`twist-involute`](html/Groups.ModularGroup.Twist.html#15576) of
   [`Groups.ModularGroup.Twist`](html/Groups.ModularGroup.Twist.html),
-  `backward-is-order-preserving'` of
+  [`backward-is-order-preserving'`](html/Ordinals.Exponentiation.DecreasingListProperties-Concrete.html#61840) of
   [`Ordinals.Exponentiation.DecreasingListProperties-Concrete`](html/Ordinals.Exponentiation.DecreasingListProperties-Concrete.html),
-  `even-not-odd'` of [`Naturals.Parity`](html/Naturals.Parity.html),
-  `ℤeven-or-odd` of `Integers.Parity`, and `Lemma[cons-＝⟦⟧-≤]` of
-  `C-Spaces.Preliminaries.Sequence` with its twin in
-  `ContinuityAxiom.Preliminaries`. Two of them, `mult-commutativity` and
+  [`even-not-odd'`](html/Naturals.Parity.html#6729) of [`Naturals.Parity`](html/Naturals.Parity.html),
+  [`ℤeven-or-odd`](html/Integers.Parity.html#6563) of [`Integers.Parity`](html/Integers.Parity.html), and `Lemma[cons-＝⟦⟧-≤]` of
+  [`C-Spaces.Preliminaries.Sequence`](html/C-Spaces.Preliminaries.Sequence.html) with its twin in
+  [`ContinuityAxiom.Preliminaries`](html/ContinuityAxiom.Preliminaries.html). Two of them, `mult-commutativity` and
   `backward-is-order-preserving'`, needed proofs of their own: the first
   recurses on one argument with the help of a small lemma, and the
   second rests on three lemmas on lists, each by structural recursion.
   The others follow Agda's clauses, through helpers whose calls are
   structural, or by writing a call out with Agda's own clauses.
 - **A where-function that calls both the function and itself.** The
-  translator makes a structural recursion out of one of these calls,
-  but not out of both, and leaves such a group as it is. In the repair
-  the where-function takes the calls of the function that it needs as
+  translator makes a structural recursion out of one of these calls, but
+  not out of both, and leaves such a group as it is. In the repair the
+  where-function takes the calls of the function that it needs as
   parameters, so that it recurses on its own, and the function passes
   them. This is the most frequent repair in the later parts of
-  TypeTopology, as in `main-lemma` of `EffectfulForcing.Internal.External`
-  and in `Fin-argmin` of `Games.ArgMinMax.ArgMinMax-Fin`.
+  TypeTopology, as in
+  [`main-lemma`](html/EffectfulForcing.Internal.External.html#9175) of
+  [`EffectfulForcing.Internal.External`](html/EffectfulForcing.Internal.External.html)
+  and in [`Fin-argmin`](html/Games.ArgMinMax.ArgMinMax-Fin.html#15521)
+  of
+  [`Games.ArgMinMax.ArgMinMax-Fin`](html/Games.ArgMinMax.ArgMinMax-Fin.html).
 - **A where-function given the recursive call abstracted.** In
   `remove-length` of [`MLTT.List`](html/MLTT.List.html) and
-  `𝔻-sequence-unfolds` of
+  [`𝔻-sequence-unfolds`](html/TypeTopology.SquashedCantor.html#148767) of
   [`TypeTopology.SquashedCantor`](html/TypeTopology.SquashedCantor.html),
   the repair passes the call fixed at the tail of the list, or at the
   predecessor, where AnTT can see it.
@@ -134,8 +138,8 @@ type being defined inside another type, as a vector or a list of it.
 They are the formulas `E` of
 [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html),
 whose constructor `𝕗` takes a vector of formulas, `Hydra` of
-`gist.Hydra`, whose heads are a list of hydras, and `𝕊` of
-`Iterative.Multisets-HFLO`. AnTT asks a constructor to mention the type
+[`gist.Hydra`](html/gist.Hydra.html), whose heads are a list of hydras, and `𝕊` of
+[`Iterative.Multisets-HFLO`](html/Iterative.Multisets-HFLO.html). AnTT asks a constructor to mention the type
 directly, so these wait for nested types in AnTT, together with what is
 built on them.
 

@@ -1,0 +1,12 @@
+-- OVERRIDE (hand-written). In Agda the recursive call of δ-deletion-lemma stands in the clause
+-- h (inl refl) of its where-function, where x is y, and the translation moves it out to the
+-- clause of δ-deletion-lemma, where its argument no longer has the right type. Here h takes
+-- the induction hypothesis δ-deletion-lemma y xs itself, with Agda's clauses, and applies it in
+-- the clause for inl refl.
+abbrev δ-deletion-lemma-h {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (d' : is-discrete' {𝓤} X) → (y : X) → (x : X) → (xs : List {𝓤} X) → (zs : List {𝓤} X) → (p : ◌＝◌ {𝓤} {X = List {𝓤} X} (δ {𝓤} {X = X} d' y (◌∷◌ x xs)) (◌∷◌ y zs)) → (IH : ¬◌ {𝓤} (Sigma {𝓤, 𝓤} (List {𝓤} X) (λ zs'. ◌＝◌ {𝓤} {X = List {𝓤} X} (δ {𝓤} {X = X} d' y xs) (◌∷◌ y zs')))) → ¬◌ {𝓤} (is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} y x))
+δ-deletion-lemma-h fe {X = X} d' y _ xs zs p IH (inl refl) = IH record { pr₁ = zs ; pr₂ = ◌＝⟨◌⟩◌ {𝓤} {X = List {𝓤} X} (δ {𝓤} {X = X} d' y xs) {y = δ {𝓤} {X = X} d' y (◌∷◌ y xs)} {z = ◌∷◌ y zs} (◌⁻¹ {𝓤} {X = List {𝓤} X} {x = δ {𝓤} {X = X} d' y (◌∷◌ y xs)} {y = δ {𝓤} {X = X} d' y xs} (δ-same {𝓤} {X = X} d' y xs)) (◌＝⟨◌⟩◌ {𝓤} {X = List {𝓤} X} (δ {𝓤} {X = X} d' y (◌∷◌ y xs)) {y = ◌∷◌ y zs} {z = ◌∷◌ y zs} p (refl {x = ◌∷◌ y zs})) }
+δ-deletion-lemma-h fe {X = X} d' y x xs zs p IH (inr u) = u (equal-heads {𝓤} {X = X} {x = y} {y = x} {s = zs} {t = δ {𝓤} {X = X} d' y xs} (◌＝⟨◌⟩◌ {𝓤} {X = List {𝓤} X} (◌∷◌ y zs) {y = δ {𝓤} {X = X} d' y (◌∷◌ x xs)} {z = ◌∷◌ x (δ {𝓤} {X = X} d' y xs)} (◌⁻¹ {𝓤} {X = List {𝓤} X} {x = δ {𝓤} {X = X} d' y (◌∷◌ x xs)} {y = ◌∷◌ y zs} p) (◌＝⟨◌⟩◌ {𝓤} {X = List {𝓤} X} (δ {𝓤} {X = X} d' y (◌∷◌ x xs)) {y = ◌∷◌ x (δ {𝓤} {X = X} d' y xs)} {z = ◌∷◌ x (δ {𝓤} {X = X} d' y xs)} (δ-≠ {𝓤} fe {X = X} d' y x xs u) (refl {x = ◌∷◌ x (δ {𝓤} {X = X} d' y xs)}))))
+
+abbrev pub δ-deletion-lemma {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (d' : is-discrete' {𝓤} X) → (y : X) → (xs : List {𝓤} X) → ¬◌ {𝓤} (Sigma {𝓤, 𝓤} (List {𝓤} X) (λ zs. ◌＝◌ {𝓤} {X = List {𝓤} X} (δ {𝓤} {X = X} d' y xs) (◌∷◌ y zs)))
+δ-deletion-lemma fe {X = X} d' y [] r = xis-not-cons {𝓤} {X = X} y (r).pr₁ (r).pr₂
+δ-deletion-lemma fe {X = X} d' y (◌∷◌ x xs) r = δ-deletion-lemma-h {𝓤} fe {X = X} d' y x xs (r).pr₁ (r).pr₂ (δ-deletion-lemma {𝓤} fe {X = X} d' y xs) ((d').discrete'-gives-discrete y x)

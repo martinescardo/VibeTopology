@@ -74,7 +74,7 @@ from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use reflexive, type-of, ◌↔◌
+from VibeTopology.Notation.General use reflexive, ◌↔◌
 from VibeTopology.UF.DiscreteAndSeparated use is-discrete
 from VibeTopology.UF.Equiv use equiv-to-prop, ≃-sym, ◌≃◌
 from VibeTopology.UF.EquivalenceExamples use Σ-cong
@@ -107,8 +107,8 @@ abbrev pub DCPO₃ {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist�
 DCPO₃ pt₀ pt₁ = DomainTheory⋅Basics⋅Dcpo.DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁
 
 -- @generated Corollary-6-32-ad
-abbrev pub Corollary-6-32-ad {𝓥} : (fe₀ : Fun-Ext {𝓥, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓥 + 1}) → (pe : Prop-Ext {𝓥}) → (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓥, 𝓥} pt₀) → (ab : abstract-basis {𝓥} pt₀) → ◌＝◌ {𝓥 + 3} {X = Type (𝓥 + 2)} (type-of {𝓥 + 2} {X = MLTT⋅Sigma-Type.Σ {(((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥) + 1, ((𝓥 + 1) ⊔ (((𝓥 ⊔ 𝓥) ⊔ 𝓥) + 1)) ⊔ (((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥)} {X = ◌̇ {((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥}} (DCPO-structure {𝓥, ((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥, (𝓥 ⊔ 𝓥) ⊔ 𝓥} pt₀ pt₀)} (Ideals-of-small-abstract-basis.Idl-DCPO₁ {𝓥} fe₀ fe₁ pe pt₀ pt₁ ab)) (DCPO₃ {𝓥, 𝓥 + 1, 𝓥} pt₀ pt₀)
-Corollary-6-32-ad fe₀ fe₁ pe pt₀ pt₁ ab = refl {x = type-of {𝓥 + 2} {X = MLTT⋅Sigma-Type.Σ {(((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥) + 1, ((𝓥 + 1) ⊔ (((𝓥 ⊔ 𝓥) ⊔ 𝓥) + 1)) ⊔ (((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥)} {X = ◌̇ {((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥}} (DCPO-structure {𝓥, ((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥, (𝓥 ⊔ 𝓥) ⊔ 𝓥} pt₀ pt₀)} (Ideals-of-small-abstract-basis.Idl-DCPO₁ {𝓥} fe₀ fe₁ pe pt₀ pt₁ ab)}
+abbrev pub Corollary-6-32-ad {𝓥} : (fe₀ : Fun-Ext {𝓥, 𝓥}) → (fe₁ : Fun-Ext {𝓥, 𝓥 + 1}) → (pe : Prop-Ext {𝓥}) → (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓥, 𝓥} pt₀) → (ab : abstract-basis {𝓥} pt₀) → ◌＝◌ {𝓥 + 3} {X = Type (𝓥 + 2)} (MLTT⋅Sigma-Type.Σ {(((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥) + 1, ((𝓥 + 1) ⊔ (((𝓥 ⊔ 𝓥) ⊔ 𝓥) + 1)) ⊔ (((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥)} {X = ◌̇ {((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥}} (DCPO-structure {𝓥, ((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥, (𝓥 ⊔ 𝓥) ⊔ 𝓥} pt₀ pt₀)) (DCPO₃ {𝓥, 𝓥 + 1, 𝓥} pt₀ pt₀)
+Corollary-6-32-ad fe₀ fe₁ pe pt₀ pt₁ ab = refl {x = MLTT⋅Sigma-Type.Σ {(((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥) + 1, ((𝓥 + 1) ⊔ (((𝓥 ⊔ 𝓥) ⊔ 𝓥) + 1)) ⊔ (((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥)} {X = ◌̇ {((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥}} (DCPO-structure {𝓥, ((𝓥 + 1) ⊔ (𝓥 + 1)) ⊔ 𝓥, (𝓥 ⊔ 𝓥) ⊔ 𝓥} pt₀ pt₀)}
 
 -- @generated ◌≃ᵈᶜᵖᵒ◌
 abbrev pub ◌≃ᵈᶜᵖᵒ◌ {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (𝓓 : DomainTheory⋅Basics⋅Miscelanea.DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (𝓔 : DomainTheory⋅Basics⋅Miscelanea.DCPO {𝓥, 𝓤', 𝓣'} pt₀ pt₂) → ◌̇ {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}

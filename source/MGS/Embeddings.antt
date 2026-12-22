@@ -6,7 +6,7 @@ from VibeTopology.MGS.Equivalence-Induction use singleton-equiv-lemma
 from VibeTopology.MGS.Equivalences use equiv-to-singleton, fiber, id-is-equiv, is-equiv, Σ-cong, ≃-sym, ⌜◌⌝, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
 from VibeTopology.MGS.FunExt-from-Univalence use dfunext, hfunext, hfunext-gives-dfunext
 use VibeTopology.MGS.MLTT as MGS⋅MLTT
-from VibeTopology.MGS.MLTT use -Π, -Σ, ap, codomain, pr₁, pr₂, transport, Π, ◌×'◌, ◌⁻¹, ◌∘◌, ◌∼◌, ◌＝⟨◌⟩◌, 𝑖𝑑
+from VibeTopology.MGS.MLTT use -Π, -Σ, ap, pr₁, pr₂, transport, Π, ◌×'◌, ◌⁻¹, ◌∘◌, ◌∼◌, ◌＝⟨◌⟩◌, 𝑖𝑑
 from VibeTopology.MGS.More-FunExt-Consequences use being-subsingleton-is-subsingleton, hfunext-≃, Π-cong
 from VibeTopology.MGS.Retracts use has-section, singleton-type, singleton-types-are-singletons
 from VibeTopology.MGS.Solved-Exercises use equiv-to-subsingleton, lc-maps-reflect-subsingletons, left-cancellable, sections-are-lc, to-subtype-＝, ΠΣ-distr-≃, Σ-is-subsingleton, ⁻¹-≃
@@ -27,36 +27,32 @@ abbrev pub ◌↪◌ {𝓤 𝓥} : (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) �
 abbrev pub Emb→fun {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (x : ◌↪◌ {𝓤, 𝓥} X Y) → (x' : X) → Y
 Emb→fun {X = X'} {Y = Y} r = (r).pr₁
 
--- @generated X
-abbrev pub X {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → ◌̇ {𝓤}
-X {X = X'} {Y = Y} f e = X'
-
 -- @generated a
-abbrev pub a {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → (x : package.VibeTopology.MGS.Embeddings.X {𝓤, 𝓥} {X = X} {Y = Y} f e) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤} (-Σ {𝓤, 𝓥} (package.VibeTopology.MGS.Embeddings.X {𝓤, 𝓥} {X = X} {Y = Y} f e) (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') (f x))) (-Σ {𝓤, 𝓤} (package.VibeTopology.MGS.Embeddings.X {𝓤, 𝓥} {X = X} {Y = Y} f e) (λ x'. ◌＝◌ {𝓤} {X = X} x' x))
+abbrev pub a {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → (x : X) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤} (-Σ {𝓤, 𝓥} X (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') (f x))) (-Σ {𝓤, 𝓤} X (λ x'. ◌＝◌ {𝓤} {X = X} x' x))
 a {X = X'} {Y = Y} f e x = Σ-cong {𝓤, 𝓥, 𝓤} {X = X'} (λ x'. ◌＝◌ {𝓥} {X = Y} (f x') (f x)) (λ x'. ◌＝◌ {𝓤} {X = X'} x' x) (λ x'. e x' x)
 
 -- @generated a'
-abbrev pub a' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → (x : package.VibeTopology.MGS.Embeddings.X {𝓤, 𝓥} {X = X} {Y = Y} f e) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) (singleton-type {𝓤} {X = X} x)
+abbrev pub a' {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → (x : X) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) (singleton-type {𝓤} {X = X} x)
 a' {X = X'} {Y = Y} f e = a {𝓤, 𝓥} {X = X'} {Y = Y} f e
 
 -- @generated b
-abbrev pub b {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → (x : package.VibeTopology.MGS.Embeddings.X {𝓤, 𝓥} {X = X} {Y = Y} f e) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))
-b {X = X'} {Y = Y} f e x = equiv-to-singleton {𝓤 ⊔ 𝓥, 𝓤} (fiber {𝓤, 𝓥} {X = X'} {Y = Y} f (f x)) (singleton-type {𝓤} {X = X'} x) (a' {𝓤, 𝓥} {X = X'} {Y = Y} f e x) (singleton-types-are-singletons {𝓤} (X {𝓤, 𝓥} {X = X'} {Y = Y} f e) x)
+abbrev pub b {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))
+b {X = X'} {Y = Y} f e x = equiv-to-singleton {𝓤 ⊔ 𝓥, 𝓤} (fiber {𝓤, 𝓥} {X = X'} {Y = Y} f (f x)) (singleton-type {𝓤} {X = X'} x) (a' {𝓤, 𝓥} {X = X'} {Y = Y} f e x) (singleton-types-are-singletons {𝓤} X' x)
 
 -- @generated q
-abbrev pub q {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : codomain {𝓤, 𝓥} {X = X} {Y = Y} f) → (x : X) → (p' : ◌＝◌ {𝓥} {X = Y} (f x) y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y)
+abbrev pub q {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : Y) → (x : X) → (p' : ◌＝◌ {𝓥} {X = Y} (f x) y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x)) (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y)
 q {X = X'} {Y = Y} f φ' y x p' v = ap {𝓥, (𝓤 + 1) ⊔ (𝓥 + 1)} {X = Y} {Y = ◌̇ {𝓤 ⊔ 𝓥}} (fiber {𝓤, 𝓥} {X = X'} {Y = Y} f) {x = f x} {x' = y} p'
 
 -- @generated i₁
-abbrev pub i₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : codomain {𝓤, 𝓥} {X = X} {Y = Y} f) → (x : X) → (p' : ◌＝◌ {𝓥} {X = Y} (f x) y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y)
+abbrev pub i₁ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : Y) → (x : X) → (p' : ◌＝◌ {𝓥} {X = Y} (f x) y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y)
 i₁ {X = X'} {Y = Y} f φ' y x p' v = transport {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} {X = ◌̇ {𝓤 ⊔ 𝓥}} (is-singleton {𝓤 ⊔ 𝓥}) {x = fiber {𝓤, 𝓥} {X = X'} {Y = Y} f (f x)} {y = fiber {𝓤, 𝓥} {X = X'} {Y = Y} f y} (q {𝓤, 𝓥} {X = X'} {Y = Y} f φ' y x p' v) (φ' x)
 
 -- @generated j
-abbrev pub j {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : codomain {𝓤, 𝓥} {X = X} {Y = Y} f) → (x : X) → (p' : ◌＝◌ {𝓥} {X = Y} (f x) y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → is-subsingleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y)
+abbrev pub j {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : Y) → (x : X) → (p' : ◌＝◌ {𝓥} {X = Y} (f x) y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → is-subsingleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f y)
 j {X = X'} {Y = Y} f φ' y x p' v = singletons-are-subsingletons {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X'} {Y = Y} f y) (i₁ {𝓤, 𝓥} {X = X'} {Y = Y} f φ' y x p' v)
 
 -- @generated γ₂
-abbrev pub γ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : codomain {𝓤, 𝓥} {X = X} {Y = Y} f) → (u' : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) y)} u' v
+abbrev pub γ₂ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (φ' : (x : X) → is-singleton {𝓤 ⊔ 𝓥} (fiber {𝓤, 𝓥} {X = X} {Y = Y} f (f x))) → (y : Y) → (u' : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → (v : fiber {𝓤, 𝓥} {X = X} {Y = Y} f y) → ◌＝◌ {𝓤 ⊔ 𝓥} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓥} {X = X} (λ x. ◌＝◌ {𝓥} {X = Y} (f x) y)} u' v
 γ₂ {X = X'} {Y = Y} f φ' y r v = j {𝓤, 𝓥} {X = X'} {Y = Y} f φ' y (r).pr₁ (r).pr₂ v record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } v
 
 -- @generated embedding-lemma
@@ -66,6 +62,10 @@ embedding-lemma {X = X'} {Y = Y} f φ' = γ₂ {𝓤, 𝓥} {X = X'} {Y = Y} f �
 -- @generated embedding-criterion
 abbrev pub embedding-criterion {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (x : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → is-embedding {𝓤, 𝓥} {X = X} {Y = Y} f
 embedding-criterion {X = X'} {Y = Y} f e = embedding-lemma {𝓤, 𝓥} {X = X'} {Y = Y} f (b {𝓤, 𝓥} {X = X'} {Y = Y} f e)
+
+-- @generated X
+abbrev pub X {𝓤 𝓥} : {X : ◌̇ {𝓤}} → {Y : ◌̇ {𝓥}} → (f : X → Y) → (e : (x : X) → (x' : X) → ◌≃◌ {𝓥, 𝓤} (◌＝◌ {𝓥} {X = Y} (f x) (f x')) (◌＝◌ {𝓤} {X = X} x x')) → ◌̇ {𝓤}
+X {X = X'} {Y = Y} f e = X'
 
 -- @generated NatΠ
 abbrev pub NatΠ {𝓤 𝓥 𝓦} : (X' : ◌̇ {𝓤}) → (A' : X' → ◌̇ {𝓥}) → (B : X' → ◌̇ {𝓦}) → (x : Nat {𝓤, 𝓥, 𝓦} {X = X'} A' B) → (x' : Π {𝓤, 𝓥} {X = X'} A') → Π {𝓤, 𝓦} {X = X'} B

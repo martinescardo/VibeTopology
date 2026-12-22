@@ -15,6 +15,7 @@ from VibeTopology.MLTT.NaturalNumbers use rec, ℕ-induction
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.MetricSpaces.Rationals use ℚ-zero-dist
 use VibeTopology.Naturals.Addition as Naturals⋅Addition
 from VibeTopology.Naturals.Division use division
 use VibeTopology.Naturals.Multiplication as Naturals⋅Multiplication
@@ -33,7 +34,7 @@ use VibeTopology.Rationals.Negation as Rationals⋅Negation
 from VibeTopology.Rationals.Negation use -◌
 from VibeTopology.Rationals.Order use Order-Chain-ℚ-ℚ-ℚ, Order-ℚ-ℚ, Strict-Order-Chain-ℚ-ℚ-ℚ, Strict-Order-ℚ-ℚ, toℚ-<, toℚ-≤, ℚ-inv-preserves-pos, ℚ<-coarser-than-≤, ℚ<-irrefl, ℚ<-pos-multiplication-preserves-order, ℚ<-pos-multiplication-preserves-order', ℚ<-positive-not-zero, ℚ<-≤-trans, ℚ≤-<-trans, ℚ≤-addition-preserves-order, ℚ≤-pos-multiplication-preserves-order', ℚ≤-trans, ◌<ℚ◌
 from VibeTopology.Rationals.Positive use Strict-Order-ℚ-ℚ₊, ℚ₊
-from VibeTopology.Rationals.Type' use 0ℚ, 1ℚ, 2/3, numerator-zero-is-zero, toℚ, toℚ-to𝔽, ℚ
+from VibeTopology.Rationals.Type' use 0ℚ, 1/2, 1ℚ, 2/3, numerator-zero-is-zero, toℚ, toℚ-to𝔽, ℚ
 from VibeTopology.UF.Base use transport₂
 
 -- @generated p'
@@ -68,13 +69,13 @@ x' a n x q r e l₁' l₂ = succ x
 abbrev pub VII₁ : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Order-ℤ-ℤ).◌≤◌ (◌*◌ (pos (q' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂))) (◌*◌ (pos (n' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂)))
 VII₁ a n x q r e l₁' l₂ = positive-multiplication-preserves-order' (pos (q' a n x q r e l₁' l₂)) (pos (n' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂)) record {  } (VI₁ a n x q r e l₁' l₂)
 
--- @generated I₂
-abbrev pub I₂ : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Strict-Order-ℤ-ℤ).◌<◌ (pos r) (pos (x' a n x q r e l₁' l₂))
-I₂ a n x q r e l₁' l₂ = ℕ-order-respects-ℤ-order r (x' a n x q r e l₁' l₂) l₁'
+-- @generated I₃
+abbrev pub I₃ : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Strict-Order-ℤ-ℤ).◌<◌ (pos r) (pos (x' a n x q r e l₁' l₂))
+I₃ a n x q r e l₁' l₂ = ℕ-order-respects-ℤ-order r (x' a n x q r e l₁' l₂) l₁'
 
 -- @generated II₂
 abbrev pub II₂ : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Strict-Order-ℤ-ℤ).◌<◌ (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (x' a n x q r e l₁' l₂))) (pos r)) (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (x' a n x q r e l₁' l₂))) (pos (x' a n x q r e l₁' l₂)))
-II₂ a n x q r e l₁' l₂ = ℤ<-adding-left (pos r) (pos (x' a n x q r e l₁' l₂)) (pos (Naturals⋅Multiplication.◌*◌ q (x' a n x q r e l₁' l₂))) (I₂ a n x q r e l₁' l₂)
+II₂ a n x q r e l₁' l₂ = ℤ<-adding-left (pos r) (pos (x' a n x q r e l₁' l₂)) (pos (Naturals⋅Multiplication.◌*◌ q (x' a n x q r e l₁' l₂))) (I₃ a n x q r e l₁' l₂)
 
 -- @generated iv
 abbrev pub iv : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (x' a n x q r e l₁' l₂)) (pos (q' a n x q r e l₁' l₂))) (◌*◌ (pos (q' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂)))
@@ -108,13 +109,13 @@ III₁ a n x q r e l₁' l₂ = let r' = Naturals⋅Addition.◌+◌ (Naturals�
 abbrev pub V'₁ : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Strict-Order-ℤ-ℤ).◌<◌ (pos (a' a n x q r e l₁' l₂)) (◌*◌ (pos (q' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂)))
 V'₁ a n x q r e l₁' l₂ = transport₂ {0, 0, 0} {X = ℤ} {Y = ℤ} (Strict-Order-ℤ-ℤ).◌<◌ {x = ◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (x' a n x q r e l₁' l₂))) (pos r)} {x' = pos (a' a n x q r e l₁' l₂)} {y = ◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (x' a n x q r e l₁' l₂))) (pos (x' a n x q r e l₁' l₂))} {y' = ◌*◌ (pos (q' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂))} (III₁ a n x q r e l₁' l₂) (IV₁ a n x q r e l₁' l₂) (II₂ a n x q r e l₁' l₂)
 
--- @generated γ₅
-abbrev pub γ₅ : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Strict-Order-ℤ-ℤ).◌<◌ (pos (a' a n x q r e l₁' l₂)) (◌*◌ (pos (n' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂)))
-γ₅ a n x q r e l₁' l₂ = ℤ<-≤-trans (pos (a' a n x q r e l₁' l₂)) (◌*◌ (pos (q' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂))) (◌*◌ (pos (n' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂))) (V'₁ a n x q r e l₁' l₂) (VII₁ a n x q r e l₁' l₂)
+-- @generated γ₆
+abbrev pub γ₆ : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (l₂ : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Strict-Order-ℤ-ℤ).◌<◌ (pos (a' a n x q r e l₁' l₂)) (◌*◌ (pos (n' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂)))
+γ₆ a n x q r e l₁' l₂ = ℤ<-≤-trans (pos (a' a n x q r e l₁' l₂)) (◌*◌ (pos (q' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂))) (◌*◌ (pos (n' a n x q r e l₁' l₂)) (pos (x' a n x q r e l₁' l₂))) (V'₁ a n x q r e l₁' l₂) (VII₁ a n x q r e l₁' l₂)
 
 -- @generated ⟨1/sn⟩-converges-lemma
 abbrev pub ⟨1/sn⟩-converges-lemma : (a : ℕ) → (n : ℕ) → (x : ℕ) → (q : ℕ) → (r : ℕ) → (x'' : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (x''' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (x'''' : (Order-ℕ-ℕ).◌≤◌ (succ q) (succ n)) → (Strict-Order-ℤ-ℤ).◌<◌ (pos (succ a)) (◌*◌ (pos (succ n)) (pos (succ x)))
-⟨1/sn⟩-converges-lemma a n x q r e l₁' l₂ = γ₅ a n x q r e l₁' l₂
+⟨1/sn⟩-converges-lemma a n x q r e l₁' l₂ = γ₆ a n x q r e l₁' l₂
 
 -- @generated VI₂
 abbrev pub VI₂ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (n : ℕ) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ (succ q) (succ (succ n))) → (Strict-Order-ℤ-ℤ).◌<◌ (pos (succ a)) (◌*◌ (pos (succ n)) (pos (succ x)))
@@ -140,13 +141,13 @@ ii₁ x a p 0<ε q r e l₁' n l₂ = let r' = Rationals⋅Addition.◌+◌ (to�
 abbrev pub ⟨1/n⟩ : (x : ℕ) → ℚ
 ⟨1/n⟩ n = toℚ record { pr₁ = pos (succ zero) ; pr₂ = n }
 
--- @generated I₃
-abbrev pub I₃ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (n : ℕ) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ (succ q) (succ (succ n))) → ◌＝◌ {0} {X = ℤ} (pos zero) (◌*◌ (pos zero) (pos (succ n)))
-I₃ x a p 0<ε q r e l₁' n l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (pos (succ n))} {y = pos zero} (ℤ-zero-left-base (pos (succ n)))
+-- @generated I₄
+abbrev pub I₄ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (n : ℕ) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ (succ q) (succ (succ n))) → ◌＝◌ {0} {X = ℤ} (pos zero) (◌*◌ (pos zero) (pos (succ n)))
+I₄ x a p 0<ε q r e l₁' n l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (pos (succ n))} {y = pos zero} (ℤ-zero-left-base (pos (succ n)))
 
 -- @generated II₄
 abbrev pub II₄ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (n : ℕ) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ (succ q) (succ (succ n))) → (Strict-Order-ℤ-ℤ).◌<◌ (◌*◌ (pos zero) (pos (succ n))) (pos (succ zero))
-II₄ x a p 0<ε q r e l₁' n l₂ = transport {0, 0} {X = ℤ} (λ section. (Strict-Order-ℤ-ℤ).◌<◌ section (pos (succ zero))) {x = pos zero} {y = ◌*◌ (pos zero) (pos (succ n))} (I₃ x a p 0<ε q r e l₁' n l₂) record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (pos zero)) (pos zero)} }
+II₄ x a p 0<ε q r e l₁' n l₂ = transport {0, 0} {X = ℤ} (λ section. (Strict-Order-ℤ-ℤ).◌<◌ section (pos (succ zero))) {x = pos zero} {y = ◌*◌ (pos zero) (pos (succ n))} (I₄ x a p 0<ε q r e l₁' n l₂) record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (pos zero)) (pos zero)} }
 
 -- @generated III₂
 abbrev pub III₂ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) → (l₁' : (Strict-Order-ℕ-ℕ).◌<◌ r (succ x)) → (n : ℕ) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ (succ q) (succ (succ n))) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (toℚ record { pr₁ = pos (succ zero) ; pr₂ = n })
@@ -174,23 +175,23 @@ abbrev pub γ'₁ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record {
 γ'₁ x a p 0<ε q r e l₁' zero l₂ = 𝟘-elim {0, 0} {A = ◌<ℚ◌ (abs (Rationals⋅Negation.◌-◌ (⟨1/sn⟩ zero) 0ℚ)) record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }} l₂
 γ'₁ x a p 0<ε q r e l₁' (succ n) l₂ = γ''₁ x a p 0<ε q r e l₁' n l₂
 
--- @generated γ₇
-abbrev pub γ₇ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }) → (x'' : Sigma {0, 0} ℕ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) ((Strict-Order-ℕ-ℕ).◌<◌ r (succ x))))) → Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨1/sn⟩ n) 0ℚ)) record { pr₁ = record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p } ; pr₂ = 0<ε })
-γ₇ x a p 0<ε r' = record { pr₁ = succ (r').pr₁ ; pr₂ = γ'₁ x a p 0<ε (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂ }
+-- @generated γ₈
+abbrev pub γ₈ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p }) → (x'' : Sigma {0, 0} ℕ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ x)) r)) ((Strict-Order-ℕ-ℕ).◌<◌ r (succ x))))) → Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨1/sn⟩ n) 0ℚ)) record { pr₁ = record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p } ; pr₂ = 0<ε })
+γ₈ x a p 0<ε r' = record { pr₁ = succ (r').pr₁ ; pr₂ = γ'₁ x a p 0<ε (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂ }
 
 -- @generated II₃
 abbrev pub II₃ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p }) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ 0ℚ
 II₃ a p 0<ε = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ 0ℚ) {x = record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p }} {y = 0ℚ} (numerator-zero-is-zero record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p } (refl {x = pos zero})) 0<ε
 
--- @generated γ₆
-abbrev pub γ₆ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p }) → 𝟘 {0}
-γ₆ a p 0<ε = ℚ<-irrefl 0ℚ (II₃ a p 0<ε)
+-- @generated γ₇
+abbrev pub γ₇ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p }) → 𝟘 {0}
+γ₇ a p 0<ε = ℚ<-irrefl 0ℚ (II₃ a p 0<ε)
 
 -- @generated ⟨1/sn⟩-converges-split
 abbrev pub ⟨1/sn⟩-converges-split : (pr₁ : ℤ) → (pr₂ : ℕ) → (pr₂' : is-in-lowest-terms record { pr₁ = pr₁ ; pr₂ = pr₂ }) → (pr₂'' : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' }) → Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨1/sn⟩ n) 0ℚ)) record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' })
-⟨1/sn⟩-converges-split (pos zero) a p 0<ε = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨1/sn⟩ n) 0ℚ)) record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p })} (γ₆ a p 0<ε)
+⟨1/sn⟩-converges-split (pos zero) a p 0<ε = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨1/sn⟩ n) 0ℚ)) record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p })} (γ₇ a p 0<ε)
 ⟨1/sn⟩-converges-split (negsucc x) a p 0<ε = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨1/sn⟩ n) 0ℚ)) record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = p })} (negative-not-greater-than-zero x a 0<ε)
-⟨1/sn⟩-converges-split (pos (succ x)) a p 0<ε = γ₇ x a p 0<ε (division (succ a) x)
+⟨1/sn⟩-converges-split (pos (succ x)) a p 0<ε = γ₈ x a p 0<ε (division (succ a) x)
 
 -- @generated ◌⟶◌
 abbrev pub ◌⟶◌ : (f : ℕ → ℚ) → (L : ℚ) → ◌̇ {0}
@@ -272,9 +273,9 @@ i₂ n = ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (6' n)) {x =
 abbrev pub II₅ : (n : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (3' n) (n'₁ n)) (6' n)) (◌*◌ (1' n) (pos (succ (pred (Naturals⋅Multiplication.◌*◌ (n+2 n) (succ (succ (succ zero))))))))
 II₅ n = let r = Naturals⋅Multiplication.◌*◌ (n+2 n) (succ (succ (succ zero))) in let r' = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ (succ (succ zero))) n) (succ (succ (succ (succ (succ (succ zero)))))) in let r'' = ◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ (succ (succ zero))) n)) (6' n) in ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ (3' n) (n'₁ n)) (6' n)) {y = r''} {z = ◌*◌ (1' n) (pos (succ (pred r)))} (i₂ n) (◌＝⟨◌⟩◌ {0} {X = ℤ} r'' {y = pos r'} {z = ◌*◌ (1' n) (pos (succ (pred r)))} (ii₂ n) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos r') {y = pos (Naturals⋅Multiplication.◌*◌ (succ (succ (succ zero))) (Naturals⋅Addition.◌+◌ n (succ (succ zero))))} {z = ◌*◌ (1' n) (pos (succ (pred r)))} (iii₁ n) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (Naturals⋅Multiplication.◌*◌ (succ (succ (succ zero))) (n+2 n))) {y = pos r} {z = ◌*◌ (1' n) (pos (succ (pred r)))} (iv₁ n) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos r) {y = pos (succ (pred (Naturals⋅Multiplication.◌*◌ (succ (succ n)) (succ (succ (succ zero))))))} {z = ◌*◌ (1' n) (pos (succ (pred r)))} (v n) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (succ (pred r))) {y = ◌*◌ (pos (succ zero)) (pos (succ (pred r)))} {z = ◌*◌ (1' n) (pos (succ (pred r)))} (vi n) (refl {x = ◌*◌ (1' n) (pos (succ (pred r)))}))))))
 
--- @generated I₄
-abbrev pub I₄ : (n : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)) (◌*◌ (2' n) (pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero))))))
-I₄ n = let r = ◌*◌ (2' n) (pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero))))) in ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)) {y = ◌*◌ (2' n) (◌+◌ (n'₁ n) (3' n))} {z = r} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (2' n) (◌+◌ (n'₁ n) (3' n))} {y = ◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)} (distributivity-mult-over-ℤ' (n'₁ n) (3' n) (2' n))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (2' n) (◌+◌ (n'₁ n) (3' n))) {y = r} {z = r} (ap {0, 0} {X = ℤ} {Y = ℤ} (◌*◌ (2' n)) {x = ◌+◌ (n'₁ n) (3' n)} {x' = pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero))))} (distributivity-pos-addition n (succ (succ (succ zero))))) (refl {x = r}))
+-- @generated I₅
+abbrev pub I₅ : (n : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)) (◌*◌ (2' n) (pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero))))))
+I₅ n = let r = ◌*◌ (2' n) (pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero))))) in ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)) {y = ◌*◌ (2' n) (◌+◌ (n'₁ n) (3' n))} {z = r} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (2' n) (◌+◌ (n'₁ n) (3' n))} {y = ◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)} (distributivity-mult-over-ℤ' (n'₁ n) (3' n) (2' n))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (2' n) (◌+◌ (n'₁ n) (3' n))) {y = r} {z = r} (ap {0, 0} {X = ℤ} {Y = ℤ} (◌*◌ (2' n)) {x = ◌+◌ (n'₁ n) (3' n)} {x' = pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero))))} (distributivity-pos-addition n (succ (succ (succ zero))))) (refl {x = r}))
 
 -- @generated n+3
 abbrev pub n+3 : (n : ℕ) → ℕ
@@ -282,7 +283,7 @@ n+3 n = succ (n+2 n)
 
 -- @generated VI₃
 abbrev pub VI₃ : (n : ℕ) → (Order-ℤ-ℤ).◌≤◌ (◌*◌ (2' n) (pos (n+3 n))) (◌*◌ (1' n) (pos (succ (pred (Naturals⋅Multiplication.◌*◌ (n+2 n) (succ (succ (succ zero))))))))
-VI₃ n = transport₂ {0, 0, 0} {X = ℤ} {Y = ℤ} (Order-ℤ-ℤ).◌≤◌ {x = ◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)} {x' = ◌*◌ (2' n) (pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero)))))} {y = ◌+◌ (◌*◌ (3' n) (n'₁ n)) (6' n)} {y' = ◌*◌ (1' n) (pos (succ (pred (Naturals⋅Multiplication.◌*◌ (n+2 n) (succ (succ (succ zero)))))))} (I₄ n) (II₅ n) (V'₃ n)
+VI₃ n = transport₂ {0, 0, 0} {X = ℤ} {Y = ℤ} (Order-ℤ-ℤ).◌≤◌ {x = ◌+◌ (◌*◌ (2' n) (n'₁ n)) (6' n)} {x' = ◌*◌ (2' n) (pos (Naturals⋅Addition.◌+◌ n (succ (succ (succ zero)))))} {y = ◌+◌ (◌*◌ (3' n) (n'₁ n)) (6' n)} {y' = ◌*◌ (1' n) (pos (succ (pred (Naturals⋅Multiplication.◌*◌ (n+2 n) (succ (succ (succ zero)))))))} (I₅ n) (II₅ n) (V'₃ n)
 
 -- @generated VII₃
 abbrev pub VII₃ : (n : ℕ) → (Order-ℚ-ℚ).◌≤◌ (toℚ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = 1' n ; pr₂ = succ n } record { pr₁ = 2' n ; pr₂ = succ (succ zero) })) (toℚ record { pr₁ = 1' n ; pr₂ = n+2 n })
@@ -292,13 +293,13 @@ VII₃ n = toℚ-≤ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = 1
 abbrev pub VIII₂ : (n : ℕ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = 1' n ; pr₂ = succ n } record { pr₁ = 2' n ; pr₂ = succ (succ zero) })) (Rationals⋅Multiplication.◌*◌ (toℚ record { pr₁ = 1' n ; pr₂ = succ n }) 2/3)
 VIII₂ n = toℚ-* record { pr₁ = 1' n ; pr₂ = succ n } record { pr₁ = 2' n ; pr₂ = succ (succ zero) }
 
--- @generated γ₈
-abbrev pub γ₈ : (n : ℕ) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Multiplication.◌*◌ (⟨1/sn⟩ (n+2 n)) 2/3) (⟨1/sn⟩ (n+3 n))
-γ₈ n = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Order-ℚ-ℚ).◌≤◌ section (⟨1/sn⟩ (n+3 n))) {x = toℚ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = 1' n ; pr₂ = succ n } record { pr₁ = 2' n ; pr₂ = succ (succ zero) })} {y = Rationals⋅Multiplication.◌*◌ (toℚ record { pr₁ = 1' n ; pr₂ = succ n }) 2/3} (VIII₂ n) (VII₃ n)
+-- @generated γ₉
+abbrev pub γ₉ : (n : ℕ) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Multiplication.◌*◌ (⟨1/sn⟩ (n+2 n)) 2/3) (⟨1/sn⟩ (n+3 n))
+γ₉ n = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Order-ℚ-ℚ).◌≤◌ section (⟨1/sn⟩ (n+3 n))) {x = toℚ (Rationals⋅FractionsOperations.◌*◌ record { pr₁ = 1' n ; pr₂ = succ n } record { pr₁ = 2' n ; pr₂ = succ (succ zero) })} {y = Rationals⋅Multiplication.◌*◌ (toℚ record { pr₁ = 1' n ; pr₂ = succ n }) 2/3} (VIII₂ n) (VII₃ n)
 
 -- @generated ⟨1/sn⟩-bounds-⟨2/3⟩-lemma
 abbrev pub ⟨1/sn⟩-bounds-⟨2/3⟩-lemma : (n : ℕ) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Multiplication.◌*◌ (⟨1/sn⟩ (succ (succ n))) 2/3) (⟨1/sn⟩ (succ (succ (succ n))))
-⟨1/sn⟩-bounds-⟨2/3⟩-lemma n = γ₈ n
+⟨1/sn⟩-bounds-⟨2/3⟩-lemma n = γ₉ n
 
 -- @generated ⟨2/3⟩^◌
 abbrev pub ⟨2/3⟩^◌ : (x : ℕ) → ℚ
@@ -321,23 +322,23 @@ II₆ n IH = ⟨1/sn⟩-bounds-⟨2/3⟩-lemma n
 abbrev pub S₁⦅n+2⦆ : (n : ℕ) → (IH : (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ (succ (succ n))) (⟨1/sn⟩ (succ (succ n)))) → ℚ
 S₁⦅n+2⦆ n IH = ⟨2/3⟩^◌ (succ (succ n))
 
--- @generated I₅
-abbrev pub I₅ : (n : ℕ) → (IH : (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ (succ (succ n))) (⟨1/sn⟩ (succ (succ n)))) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Multiplication.◌*◌ (S₁⦅n+2⦆ n IH) 2/3) (Rationals⋅Multiplication.◌*◌ (S₂⦅n+2⦆ n IH) 2/3)
-I₅ n IH = ℚ≤-pos-multiplication-preserves-order' (S₁⦅n+2⦆ n IH) (S₂⦅n+2⦆ n IH) 2/3 IH record { pr₁ = succ (succ zero) ; pr₂ = refl {x = ◌+◌ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (2/3).pr₁.pr₂))) (pos (succ (succ zero)))} }
+-- @generated I₆
+abbrev pub I₆ : (n : ℕ) → (IH : (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ (succ (succ n))) (⟨1/sn⟩ (succ (succ n)))) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Multiplication.◌*◌ (S₁⦅n+2⦆ n IH) 2/3) (Rationals⋅Multiplication.◌*◌ (S₂⦅n+2⦆ n IH) 2/3)
+I₆ n IH = ℚ≤-pos-multiplication-preserves-order' (S₁⦅n+2⦆ n IH) (S₂⦅n+2⦆ n IH) 2/3 IH record { pr₁ = succ (succ zero) ; pr₂ = refl {x = ◌+◌ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (2/3).pr₁.pr₂))) (pos (succ (succ zero)))} }
 
 -- @generated S₁⦅n+3⦆
 abbrev pub S₁⦅n+3⦆ : (n : ℕ) → (IH : (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ (succ (succ n))) (⟨1/sn⟩ (succ (succ n)))) → ℚ
 S₁⦅n+3⦆ n IH = ⟨2/3⟩^◌ (succ (succ (succ n)))
 
--- @generated γ₉
-abbrev pub γ₉ : (n : ℕ) → (IH : (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ (succ (succ n))) (⟨1/sn⟩ (succ (succ n)))) → (Order-ℚ-ℚ).◌≤◌ (S₁⦅n+3⦆ n IH) (S₂⦅n+3⦆ n IH)
-γ₉ n IH = ℚ≤-trans (Rationals⋅Multiplication.◌*◌ (S₁⦅n+2⦆ n IH) 2/3) (Rationals⋅Multiplication.◌*◌ (S₂⦅n+2⦆ n IH) 2/3) (S₂⦅n+3⦆ n IH) (I₅ n IH) (II₆ n IH)
+-- @generated γ₁₀
+abbrev pub γ₁₀ : (n : ℕ) → (IH : (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ (succ (succ n))) (⟨1/sn⟩ (succ (succ n)))) → (Order-ℚ-ℚ).◌≤◌ (S₁⦅n+3⦆ n IH) (S₂⦅n+3⦆ n IH)
+γ₁₀ n IH = ℚ≤-trans (Rationals⋅Multiplication.◌*◌ (S₁⦅n+2⦆ n IH) 2/3) (Rationals⋅Multiplication.◌*◌ (S₂⦅n+2⦆ n IH) 2/3) (S₂⦅n+3⦆ n IH) (I₆ n IH) (II₆ n IH)
 
 -- @generated step
 abbrev pub step : (n : ℕ) → (x : (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ n) (⟨1/sn⟩ n)) → (Order-ℚ-ℚ).◌≤◌ (⟨2/3⟩^◌ (succ n)) (⟨1/sn⟩ (succ n))
 step zero IH = record { pr₁ = succ zero ; pr₂ = refl {x = ◌+◌ (◌*◌ (⟨2/3⟩^◌ (succ zero)).pr₁.pr₁ (pos (succ (⟨1/sn⟩ (succ zero)).pr₁.pr₂))) (pos (succ zero))} }
 step (succ zero) IH = record { pr₁ = succ zero ; pr₂ = refl {x = ◌+◌ (◌*◌ (⟨2/3⟩^◌ (succ (succ zero))).pr₁.pr₁ (pos (succ (⟨1/sn⟩ (succ (succ zero))).pr₁.pr₂))) (pos (succ zero))} }
-step (succ (succ n)) IH = γ₉ n IH
+step (succ (succ n)) IH = γ₁₀ n IH
 
 -- @generated base
 abbrev pub base : (Order-ℚ-ℚ).◌≤◌ 1ℚ 1ℚ
@@ -360,38 +361,38 @@ abbrev pub ⟨2/3⟩-to-mult : (n : ℕ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Typ
 ⟨2/3⟩-to-mult zero = refl {x = ⟨2/3⟩^◌ (succ zero)}
 ⟨2/3⟩-to-mult (succ n) = refl {x = ⟨2/3⟩^◌ (succ (succ n))}
 
--- @generated γ₃
-abbrev pub γ₃ : (n : ℕ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) 2/3) (⟨2/3⟩^◌ (succ n))
-γ₃ n = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = ⟨2/3⟩^◌ (succ n)} {y = Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) 2/3} (⟨2/3⟩-to-mult n)
+-- @generated γ₄
+abbrev pub γ₄ : (n : ℕ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) 2/3) (⟨2/3⟩^◌ (succ n))
+γ₄ n = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = ⟨2/3⟩^◌ (succ n)} {y = Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) 2/3} (⟨2/3⟩-to-mult n)
 
 -- @generated ⟨2/3⟩^n-positive
 abbrev pub ⟨2/3⟩^n-positive : (n : ℕ) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (⟨2/3⟩^◌ n)
 ⟨2/3⟩^n-positive zero = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (⟨2/3⟩^◌ zero).pr₁.pr₂)))) (pos zero)} }
-⟨2/3⟩^n-positive (succ n) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ 0ℚ) {x = Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) 2/3} {y = ⟨2/3⟩^◌ (succ n)} (γ₃ n) (II₁ n (⟨2/3⟩^n-positive n))
+⟨2/3⟩^n-positive (succ n) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ 0ℚ) {x = Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) 2/3} {y = ⟨2/3⟩^◌ (succ n)} (γ₄ n) (II₁ n (⟨2/3⟩^n-positive n))
 
--- @generated I₁
-abbrev pub I₁ : (n : ℕ) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (⟨2/3⟩^◌ n)
-I₁ n = ⟨2/3⟩^n-positive n
+-- @generated I₂
+abbrev pub I₂ : (n : ℕ) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (⟨2/3⟩^◌ n)
+I₂ n = ⟨2/3⟩^n-positive n
 
--- @generated γ₄
-abbrev pub γ₄ : (n : ℕ) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (⟨2/3⟩^◌ n)
-γ₄ n = ℚ<-coarser-than-≤ 0ℚ (⟨2/3⟩^◌ n) (I₁ n)
+-- @generated γ₅
+abbrev pub γ₅ : (n : ℕ) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (⟨2/3⟩^◌ n)
+γ₅ n = ℚ<-coarser-than-≤ 0ℚ (⟨2/3⟩^◌ n) (I₂ n)
 
 -- @generated ⟨2/3⟩-all-positive
 abbrev pub ⟨2/3⟩-all-positive : (n : ℕ) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (⟨2/3⟩^◌ n)
-⟨2/3⟩-all-positive n = γ₄ n
+⟨2/3⟩-all-positive n = γ₅ n
+
+-- @generated γ₁₂
+abbrev pub γ₁₂ : (n : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ (succ zero) n) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (⟨2/3⟩^◌ n)
+γ₁₂ n l = ⟨2/3⟩-all-positive n
 
 -- @generated γ₁₁
-abbrev pub γ₁₁ : (n : ℕ) → (l : (Order-ℕ-ℕ).◌≤◌ (succ zero) n) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (⟨2/3⟩^◌ n)
-γ₁₁ n l = ⟨2/3⟩-all-positive n
-
--- @generated γ₁₀
-abbrev pub γ₁₀ : (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ (succ zero) n) → (Order-Chain-ℚ-ℚ-ℚ).◌≤◌≤◌ (0f n) (⟨2/3⟩^◌ n) (⟨1/sn⟩ n)
-γ₁₀ n l = record { pr₁ = γ₁₁ n l ; pr₂ = γ₂₁ n l }
+abbrev pub γ₁₁ : (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ (succ zero) n) → (Order-Chain-ℚ-ℚ-ℚ).◌≤◌≤◌ (0f n) (⟨2/3⟩^◌ n) (⟨1/sn⟩ n)
+γ₁₁ n l = record { pr₁ = γ₁₂ n l ; pr₂ = γ₂₁ n l }
 
 -- @generated ⟨2/3⟩^n-squeezed
 abbrev pub ⟨2/3⟩^n-squeezed : Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Order-Chain-ℚ-ℚ-ℚ).◌≤◌≤◌ (0f n) (⟨2/3⟩^◌ n) (⟨1/sn⟩ n))
-⟨2/3⟩^n-squeezed = record { pr₁ = succ zero ; pr₂ = γ₁₀ }
+⟨2/3⟩^n-squeezed = record { pr₁ = succ zero ; pr₂ = γ₁₁ }
 
 -- @generated M
 abbrev pub M : (L : ℚ) → (f : ℕ → ℚ) → (g : ℕ → ℚ) → (h : ℕ → ℚ) → (N : ℕ) → (α : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Order-Chain-ℚ-ℚ-ℚ).◌≤◌≤◌ (f n) (g n) (h n)) → (f⟶L : ◌⟶◌ f L) → (h⟶L : ◌⟶◌ h L) → (ε : ℚ) → (pr₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (N₁ : ℕ) → (β : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N₁ n → (Strict-Order-ℚ-ℚ).◌<◌ (abs (Rationals⋅Negation.◌-◌ (f n) L)) ε) → (N₂ : ℕ) → (δ : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N₂ n → (Strict-Order-ℚ-ℚ).◌<◌ (abs (Rationals⋅Negation.◌-◌ (h n) L)) ε) → ℕ
@@ -469,9 +470,9 @@ sandwich-theorem L f g h r f⟶L h⟶L = γ L f g h (r).pr₁ (r).pr₂ f⟶L h�
 abbrev pub ⟨2/3⟩^n-converges : ◌⟶◌ ⟨2/3⟩^◌ 0ℚ
 ⟨2/3⟩^n-converges = sandwich-theorem 0ℚ (λ x. 0ℚ) ⟨2/3⟩^◌ ⟨1/sn⟩ ⟨2/3⟩^n-squeezed 0f-converges ⟨1/sn⟩-converges
 
--- @generated I₆
-abbrev pub I₆ : (ε : ℚ₊) → (N : ℕ) → (f : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ n) 0ℚ)) ε) → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ N) 0ℚ)) ε
-I₆ ε N f = f N (≤-refl N)
+-- @generated I₇
+abbrev pub I₇ : (ε : ℚ₊) → (N : ℕ) → (f : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ n) 0ℚ)) ε) → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ N) 0ℚ)) ε
+I₇ ε N f = f N (≤-refl N)
 
 -- @generated II₇
 abbrev pub II₇ : (ε : ℚ₊) → (N : ℕ) → (f : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ n) 0ℚ)) ε) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (⟨2/3⟩^◌ N)
@@ -483,19 +484,19 @@ III₄ ε N f = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = �
 
 -- @generated γ'₂
 abbrev pub γ'₂ : (ε : ℚ₊) → (N : ℕ) → (f : (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ n) 0ℚ)) ε) → (Strict-Order-ℚ-ℚ₊).◌<◌ (⟨2/3⟩^◌ N) ε
-γ'₂ ε N f = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ₊).◌<◌ section ε) {x = abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ N) 0ℚ)} {y = ⟨2/3⟩^◌ N} (III₄ ε N f) (I₆ ε N f)
+γ'₂ ε N f = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ₊).◌<◌ section ε) {x = abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ N) 0ℚ)} {y = ⟨2/3⟩^◌ N} (III₄ ε N f) (I₇ ε N f)
 
--- @generated γ₁₂
-abbrev pub γ₁₂ : (ε : ℚ₊) → (x : Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ n) 0ℚ)) ε)) → Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ₊).◌<◌ (⟨2/3⟩^◌ n) ε)
-γ₁₂ ε r = record { pr₁ = (r).pr₁ ; pr₂ = γ'₂ ε (r).pr₁ (r).pr₂ }
+-- @generated γ₁₃
+abbrev pub γ₁₃ : (ε : ℚ₊) → (x : Sigma {0, 0} ℕ (λ N. (n : ℕ) → (Order-ℕ-ℕ).◌≤◌ N n → (Strict-Order-ℚ-ℚ₊).◌<◌ (abs (Rationals⋅Negation.◌-◌ (⟨2/3⟩^◌ n) 0ℚ)) ε)) → Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ₊).◌<◌ (⟨2/3⟩^◌ n) ε)
+γ₁₃ ε r = record { pr₁ = (r).pr₁ ; pr₂ = γ'₂ ε (r).pr₁ (r).pr₂ }
 
 -- @generated ⟨2/3⟩^n<ε
 abbrev pub ⟨2/3⟩^n<ε : (ε : ℚ₊) → Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ₊).◌<◌ (⟨2/3⟩^◌ n) ε)
-⟨2/3⟩^n<ε ε = γ₁₂ ε (⟨2/3⟩^n-converges ε)
+⟨2/3⟩^n<ε ε = γ₁₃ ε (⟨2/3⟩^n-converges ε)
 
--- @generated I₇
-abbrev pub I₇ : (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (n : ℕ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p))) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) p) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)) p)
-I₇ ε 0<ε p 0<p n l = ℚ<-pos-multiplication-preserves-order' (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)) p l 0<p
+-- @generated I₈
+abbrev pub I₈ : (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (n : ℕ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p))) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) p) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)) p)
+I₈ ε 0<ε p 0<p n l = ℚ<-pos-multiplication-preserves-order' (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)) p l 0<p
 
 -- @generated II₈
 abbrev pub II₈ : (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (n : ℕ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p))) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)) p) ε
@@ -503,13 +504,42 @@ II₈ ε 0<ε p 0<p n l = let r = Rationals⋅Multiplication.◌*◌ ε (Rationa
 
 -- @generated γ'₃
 abbrev pub γ'₃ : (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (n : ℕ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p))) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) p) ε
-γ'₃ ε 0<ε p 0<p n l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) p)) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)) p} {y = ε} (II₈ ε 0<ε p 0<p n l) (I₇ ε 0<ε p 0<p n l)
+γ'₃ ε 0<ε p 0<p n l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) p)) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)) p} {y = ε} (II₈ ε 0<ε p 0<p n l) (I₈ ε 0<ε p 0<p n l)
 
--- @generated γ₁₃
-abbrev pub γ₁₃ : (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (x : Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ).◌<◌ (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)))) → Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) p) ε)
-γ₁₃ ε 0<ε p 0<p r = record { pr₁ = (r).pr₁ ; pr₂ = γ'₃ ε 0<ε p 0<p (r).pr₁ (r).pr₂ }
+-- @generated γ₁₄
+abbrev pub γ₁₄ : (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (x : Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ).◌<◌ (⟨2/3⟩^◌ n) (Rationals⋅Multiplication.◌*◌ ε (p' ε 0<ε p 0<p)))) → Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) p) ε)
+γ₁₄ ε 0<ε p 0<p r = record { pr₁ = (r).pr₁ ; pr₂ = γ'₃ ε 0<ε p 0<p (r).pr₁ (r).pr₂ }
 
 -- @generated ⟨2/3⟩^n<ε-consequence
 abbrev pub ⟨2/3⟩^n<ε-consequence : (ε : ℚ₊) → (patternInTele0 : ℚ₊) → Sigma {0, 0} ℕ (λ n. (Strict-Order-ℚ-ℚ₊).◌<◌ (Rationals⋅Multiplication.◌*◌ (⟨2/3⟩^◌ n) (patternInTele0).pr₁) ε)
-⟨2/3⟩^n<ε-consequence r r' = γ₁₃ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ (⟨2/3⟩^n<ε record { pr₁ = Rationals⋅Multiplication.◌*◌ (r).pr₁ (p' (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂) ; pr₂ = 0<εp' (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ })
+⟨2/3⟩^n<ε-consequence r r' = γ₁₄ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ (⟨2/3⟩^n<ε record { pr₁ = Rationals⋅Multiplication.◌*◌ (r).pr₁ (p' (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂) ; pr₂ = 0<εp' (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ })
+
+-- @generated constant-sequence
+abbrev pub constant-sequence : (q : ℚ) → (n : ℕ) → ℚ
+constant-sequence q n = q
+
+-- @generated I₁
+abbrev pub I₁ : (q : ℚ) → (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ zero n) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} 0ℚ (abs (Rationals⋅Negation.◌-◌ (constant-sequence q n) q))
+I₁ q ε 0<ε n x = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = abs (Rationals⋅Negation.◌-◌ (constant-sequence q n) q)} {y = 0ℚ} (ℚ-zero-dist q)
+
+-- @generated γ₃
+abbrev pub γ₃ : (q : ℚ) → (ε : ℚ) → (0<ε : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ ε) → (n : ℕ) → (x : (Order-ℕ-ℕ).◌≤◌ zero n) → (Strict-Order-ℚ-ℚ).◌<◌ (abs (Rationals⋅Negation.◌-◌ (constant-sequence q n) q)) ε
+γ₃ q ε 0<ε n x = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section ε) {x = 0ℚ} {y = abs (Rationals⋅Negation.◌-◌ (constant-sequence q n) q)} (I₁ q ε 0<ε n x) 0<ε
+
+-- @generated constant-sequence-converges
+abbrev pub constant-sequence-converges : (q : ℚ) → ◌⟶◌ (constant-sequence q) q
+constant-sequence-converges q r = record { pr₁ = zero ; pr₂ = γ₃ q (r).pr₁ (r).pr₂ }
+
+-- @generated ⟨1/2⟩^◌
+abbrev pub ⟨1/2⟩^◌ : (x : ℕ) → ℚ
+⟨1/2⟩^◌ zero = toℚ record { pr₁ = pos (succ zero) ; pr₂ = zero }
+⟨1/2⟩^◌ (succ n) = rec {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} 1/2 (λ section. Rationals⋅Multiplication.◌*◌ section 1/2) n
+
+-- @generated ⟨1/n⟩-1
+abbrev pub ⟨1/n⟩-1 : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (⟨1/n⟩ zero) 1ℚ
+⟨1/n⟩-1 = refl {x = ⟨1/n⟩ zero}
+
+-- @generated ⟨1/n⟩-1/2
+abbrev pub ⟨1/n⟩-1/2 : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (⟨1/n⟩ (succ zero)) 1/2
+⟨1/n⟩-1/2 = refl {x = ⟨1/n⟩ (succ zero)}
 

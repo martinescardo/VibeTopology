@@ -3,7 +3,7 @@
 
 from VibeTopology.MLTT.Id use ap, transport⁻¹, ◌⁻¹, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Pi use domain, id, ◌∘◌
+from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
@@ -181,7 +181,7 @@ abbrev pub lower-bound-of-upper-bounds-proof-p {𝓤} : (ua₀ : Univalence {�
 lower-bound-of-upper-bounds-proof-p ua₀ ua₁ {I = I} α β β_is_upper_bound γ i x e i' x' e'' = let r = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤}) in ◌＝⟨◌⟩◌ {𝓤 + 1} {X = r} (◌↓◌ {𝓤} β ((β_is_upper_bound i).pr₁ x)) {y = Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (α i) x} {z = ◌↓◌ {𝓤} β ((β_is_upper_bound i').pr₁ x')} (◌⁻¹ {𝓤 + 1} {X = r} {x = Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} (α i) x} {y = ◌↓◌ {𝓤} β ((β_is_upper_bound i).pr₁ x)} (lower-bound-of-upper-bounds-proof-f-key-property {𝓤} ua₀ ua₁ {I = I} α β β_is_upper_bound i x)) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = r} (◌↓◌ {𝓤} (α i) x) {y = γ} {z = ◌↓◌ {𝓤} β ((β_is_upper_bound i').pr₁ x')} (◌⁻¹ {𝓤 + 1} {X = r} {x = γ} {y = ◌↓◌ {𝓤} (α i) x} e) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = r} γ {y = ◌↓◌ {𝓤} (α i') x'} {z = ◌↓◌ {𝓤} β ((β_is_upper_bound i').pr₁ x')} e'' (◌＝⟨◌⟩◌ {𝓤 + 1} {X = r} (◌↓◌ {𝓤} (α i') x') {y = Ordinals⋅OrdinalOfOrdinalsSuprema.◌↓◌ {𝓤} β (lower-bound-of-upper-bounds-proof-f {𝓤} {I = I} α β β_is_upper_bound i' x')} {z = ◌↓◌ {𝓤} β ((β_is_upper_bound i').pr₁ x')} (lower-bound-of-upper-bounds-proof-f-key-property {𝓤} ua₀ ua₁ {I = I} α β β_is_upper_bound i' x') (refl {x = ◌↓◌ {𝓤} β ((β_is_upper_bound i').pr₁ x')}))))
 
 -- @generated lower-bound-of-upper-bounds-proof-f̃-is-constant
-abbrev pub lower-bound-of-upper-bounds-proof-f̃-is-constant {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (β_is_upper_bound : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α i) β) → (γ : Ordinal {𝓤}) → (p : domain {𝓤 + 1, 𝓤} (Sigma {𝓤, 𝓤 + 1} I (λ i. Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊲◌ {𝓤} γ (α i))) (λ x. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) (lower-bound-of-upper-bounds-proof-f̃ {𝓤} {I = I} α β β_is_upper_bound γ)) → (q : domain {𝓤 + 1, 𝓤} (Sigma {𝓤, 𝓤 + 1} I (λ i. Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊲◌ {𝓤} γ (α i))) (λ x. (underlying-type-of-ordinal {𝓤}).⟨◌⟩ β) (lower-bound-of-upper-bounds-proof-f̃ {𝓤} {I = I} α β β_is_upper_bound γ)) → ◌＝◌ {𝓤} {X = (β).pr₁} (lower-bound-of-upper-bounds-proof-f̃ {𝓤} {I = I} α β β_is_upper_bound γ p) (lower-bound-of-upper-bounds-proof-f̃ {𝓤} {I = I} α β β_is_upper_bound γ q)
+abbrev pub lower-bound-of-upper-bounds-proof-f̃-is-constant {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {I : ◌̇ {𝓤}} → (α : I → Ordinal {𝓤}) → (β : Ordinal {𝓤}) → (β_is_upper_bound : (i : I) → ◌⊴◌ {𝓤, 𝓤} (α i) β) → (γ : Ordinal {𝓤}) → (p : Sigma {𝓤, 𝓤 + 1} I (λ i. Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊲◌ {𝓤} γ (α i))) → (q : Sigma {𝓤, 𝓤 + 1} I (λ i. Ordinals⋅OrdinalOfOrdinalsSuprema.◌⊲◌ {𝓤} γ (α i))) → ◌＝◌ {𝓤} {X = (β).pr₁} (lower-bound-of-upper-bounds-proof-f̃ {𝓤} {I = I} α β β_is_upper_bound γ p) (lower-bound-of-upper-bounds-proof-f̃ {𝓤} {I = I} α β β_is_upper_bound γ q)
 lower-bound-of-upper-bounds-proof-f̃-is-constant ua₀ ua₁ {I = I} α β β_is_upper_bound γ r r' = ↓-lc {𝓤} β ((β_is_upper_bound (r).pr₁).pr₁ (r).pr₂.pr₁) ((β_is_upper_bound (r').pr₁).pr₁ (r').pr₂.pr₁) (lower-bound-of-upper-bounds-proof-p {𝓤} ua₀ ua₁ {I = I} α β β_is_upper_bound γ (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂ (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂)
 
 -- @generated ∣◌∣

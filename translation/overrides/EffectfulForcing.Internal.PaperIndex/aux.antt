@@ -1,0 +1,3 @@
+-- OVERRIDE (hand-written): see the override of church-encode-≡.
+abbrev pub aux : (A : Typeᵀ) → (ϕ : ℕ → D {0, 0, 0} ℕ ℕ ℕ) → (i : ℕ) → (η₁ : 〖◌〗 (◌⇒◌ ι A)) → (η₂ : 〖◌〗 (◌⇒◌ ι A)) → (η≡ : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ ι A) η₁ η₂) → (β₁ : 〖◌〗 (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ ι A))) → (β₂ : 〖◌〗 (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ ι A))) → (β≡ : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ ι A)) β₁ β₂) → (i' : ℕ) → {j : ℕ} → (x' : ◌＝◌ {0} {X = ℕ} i' j) → ≡-syntax A (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ i') η₁ β₁) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ j) η₂ β₂)
+aux A ϕ i η₁ η₂ η≡ β₁ β₂ β≡ = church-encode-≡-aux A ϕ (λ i'. church-encode-≡ A (ϕ i')) i η₁ η₂ η≡ β₁ β₂ β≡

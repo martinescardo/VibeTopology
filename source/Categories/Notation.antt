@@ -1,1 +1,5 @@
+pub mod Functor
+pub mod NaturalTransformation
+pub mod Pre
+pub mod Univalent
 pub mod Wild

@@ -20,7 +20,7 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Order use <-succ, Order-ℕ-ℕ, Strict-Order-ℕ-ℕ, least-from-given, less-not-bigger-or-equal, Σμ
-from VibeTopology.Notation.General use left-cancellable, type-of
+from VibeTopology.Notation.General use left-cancellable
 from VibeTopology.Notation.Order use ◌>◌
 from VibeTopology.NotionsOfDecidability.Complemented use is-complemented
 from VibeTopology.NotionsOfDecidability.Decidable use ¬-preserves-decidability, ¬¬-elim, ×-preserves-decidability
@@ -229,7 +229,7 @@ b₁ pt {X = X} φ -·- lc e x (succ m') zero ν p'' = record { pr₁ = m' ; pr�
 b₁ pt {X = X} φ -·- lc e x (succ m') (succ n) ν p'' = b₁ {𝓤} pt {X = X} φ -·- lc e x m' n (λ q'. ν (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = m'} {x' = n} q')) (lc x (◌↑◌ {𝓤} pt {X = X} φ -·- lc e x m') (◌↑◌ {𝓤} pt {X = X} φ -·- lc e x n) p'')
 
 -- @generated c₁
-abbrev pub c₁ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {0, 𝓤}) → (fe₁ : FunExt {𝓤, 0}) → (fe₂ : FunExt {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (φ : is-finite {𝓤} pt₀ X) → (-·- : X → X → X) → (lc : (x : X) → left-cancellable {𝓤, 𝓤} {X = X} {Y = X} (-·- x)) → (e : X) → (x : X) → (x' : type-of {𝓤} {X = MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ m'. Sigma {0, 𝓤} ℕ (λ n. ◌×'◌ {0, 𝓤} (◌≠◌ {0} {X = ℕ} m' n) (◌＝◌ {𝓤} {X = X} (◌↑◌ {𝓤} pt₀ {X = X} φ -·- lc e x m') (◌↑◌ {𝓤} pt₀ {X = X} φ -·- lc e x n))))} (a₃ {𝓤} pt₀ pt₁ pt₂ fe₀ fe₁ fe₂ {X = X} φ -·- lc e x)) → Sigma {0, 𝓤} ℕ (λ k. ◌＝◌ {𝓤} {X = X} (◌↑◌ {𝓤} pt₀ {X = X} φ -·- lc e x (succ k)) e)
+abbrev pub c₁ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 0} pt₀) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe₀ : FunExt {0, 𝓤}) → (fe₁ : FunExt {𝓤, 0}) → (fe₂ : FunExt {𝓤, 𝓤}) → {X : ◌̇ {𝓤}} → (φ : is-finite {𝓤} pt₀ X) → (-·- : X → X → X) → (lc : (x : X) → left-cancellable {𝓤, 𝓤} {X = X} {Y = X} (-·- x)) → (e : X) → (x : X) → (x' : MLTT⋅Sigma-Type.Σ {0, 𝓤} {X = ℕ} (λ m'. Sigma {0, 𝓤} ℕ (λ n. ◌×'◌ {0, 𝓤} (◌≠◌ {0} {X = ℕ} m' n) (◌＝◌ {𝓤} {X = X} (◌↑◌ {𝓤} pt₀ {X = X} φ -·- lc e x m') (◌↑◌ {𝓤} pt₀ {X = X} φ -·- lc e x n))))) → Sigma {0, 𝓤} ℕ (λ k. ◌＝◌ {𝓤} {X = X} (◌↑◌ {𝓤} pt₀ {X = X} φ -·- lc e x (succ k)) e)
 c₁ pt₀ pt₁ pt₂ fe₀ fe₁ fe₂ {X = X} φ -·- lc e x r'' = b₁ {𝓤} pt₀ {X = X} φ -·- lc e x (r'').pr₁ (r'').pr₂.pr₁ (r'').pr₂.pr₂.pr₁ (r'').pr₂.pr₂.pr₂
 
 -- @generated finite-order

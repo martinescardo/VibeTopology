@@ -42,7 +42,7 @@ to-point pt fe₀ fe₁ fe₂ X x = record { pr₁ = (x).point ; pr₂ = (x).poi
 
 -- @generated point-rec-equiv
 abbrev pub point-rec-equiv {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (X : Locale {𝓤 + 1, 𝓤, 𝓤} fe₂ fe₁ fe₁ fe₀ fe₁ fe₂ fe₂ fe₀) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (Pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X) (DefnOfCPF-Point {𝓤} pt fe₀ fe₁ fe₂ X)
-point-rec-equiv pt fe₀ fe₁ fe₂ X = record { pr₁ = to-point _ _ _ _ _ ; pr₂ = record { pr₁ = record { pr₁ = to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X ; pr₂ = λ x. refl {x = record { pr₁ = (to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X x).point ; pr₂ = (to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X x).point-is-cpf }} } ; pr₂ = record { pr₁ = to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X ; pr₂ = λ x. refl {x = to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X record { pr₁ = (x).point ; pr₂ = (x).point-is-cpf }} } } }
+point-rec-equiv pt fe₀ fe₁ fe₂ X = record { pr₁ = to-point pt _ _ _ X ; pr₂ = record { pr₁ = record { pr₁ = to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X ; pr₂ = λ x. refl {x = record { pr₁ = (to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X x).point ; pr₂ = (to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X x).point-is-cpf }} } ; pr₂ = record { pr₁ = to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X ; pr₂ = λ x. refl {x = to-pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X record { pr₁ = (x).point ; pr₂ = (x).point-is-cpf }} } } }
 
 -- @generated point'ᵣ-to-pointᵣ
 abbrev pub point'ᵣ-to-pointᵣ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (X : Locale {𝓤 + 1, 𝓤, 𝓤} fe₂ fe₁ fe₁ fe₀ fe₁ fe₂ fe₂ fe₀) → (x : Point'ᵣ {𝓤} pt fe₀ fe₁ fe₂ X) → Pointᵣ {𝓤} pt fe₀ fe₁ fe₂ X

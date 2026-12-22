@@ -294,7 +294,7 @@ abbrev pub ⊆ᵢ-is-reflexive {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pt : pr
 
 -- @generated ⊆ᵢ-is-partial-order
 abbrev pub ⊆ᵢ-is-partial-order {𝓤} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 + 1}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₃ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (pe : Prop-Ext {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (L : DistributiveLattice {𝓤}) → is-partial-order {𝓤 + 1, 𝓤} fe₃ fe₂ fe₀ (Ideal {𝓤} pt fe₀ L) (◌⊆ᵢ◌ {𝓤} fe₀ pt L)
-⊆ᵢ-is-partial-order fe₀ fe₁ fe₂ fe₃ pe pt L = record { pr₁ = record { pr₁ = ⊆ᵢ-is-reflexive _ _ _ ; pr₂ = ⊆ᵢ-is-transitive _ _ _ } ; pr₂ = λ x y. ⊆ᵢ-is-antisymmetric {𝓤} fe₀ fe₁ pe pt L {I₁ = x} {I₂ = y} }
+⊆ᵢ-is-partial-order fe₀ fe₁ fe₂ fe₃ pe pt L = record { pr₁ = record { pr₁ = ⊆ᵢ-is-reflexive _ pt L ; pr₂ = ⊆ᵢ-is-transitive _ pt L } ; pr₂ = λ x y. ⊆ᵢ-is-antisymmetric {𝓤} fe₀ fe₁ pe pt L {I₁ = x} {I₂ = y} }
 
 -- @generated frame-of-ideals
 abbrev pub frame-of-ideals {𝓤} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 + 1}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₃ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (pe : Prop-Ext {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (L : DistributiveLattice {𝓤}) → Frame {𝓤 + 1, 𝓤, 𝓤} fe₃ fe₂ fe₂ fe₀ fe₂ fe₃ fe₃ fe₀
@@ -302,7 +302,7 @@ frame-of-ideals fe₀ fe₁ fe₂ fe₃ pe pt₀ pt₁ L = record { pr₁ = Idea
 
 -- @generated poset-of-ideals
 abbrev pub poset-of-ideals {𝓤} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 + 1}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₃ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (pe : Prop-Ext {𝓤}) → (pt : propositional-truncations-exist₁ {𝓤}) → (L : DistributiveLattice {𝓤}) → Poset {𝓤 + 1, 𝓤} fe₃ fe₂ fe₀
-poset-of-ideals fe₀ fe₁ fe₂ fe₃ pe pt L = record { pr₁ = Ideal {𝓤} pt fe₀ L ; pr₂ = record { pr₁ = ◌⊆ᵢ◌ {𝓤} fe₀ pt L ; pr₂ = record { pr₁ = record { pr₁ = ⊆ᵢ-is-reflexive _ _ _ ; pr₂ = ⊆ᵢ-is-transitive _ _ _ } ; pr₂ = λ x y. ⊆ᵢ-is-antisymmetric {𝓤} fe₀ fe₁ pe pt L {I₁ = x} {I₂ = y} } } }
+poset-of-ideals fe₀ fe₁ fe₂ fe₃ pe pt L = record { pr₁ = Ideal {𝓤} pt fe₀ L ; pr₂ = record { pr₁ = ◌⊆ᵢ◌ {𝓤} fe₀ pt L ; pr₂ = record { pr₁ = record { pr₁ = ⊆ᵢ-is-reflexive _ pt L ; pr₂ = ⊆ᵢ-is-transitive _ pt L } ; pr₂ = λ x y. ⊆ᵢ-is-antisymmetric {𝓤} fe₀ fe₁ pe pt L {I₁ = x} {I₂ = y} } } }
 
 -- @generated spectrum
 abbrev pub spectrum {𝓤} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 + 1}) → (fe₂ : Fun-Ext {𝓤 + 1, 𝓤}) → (fe₃ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (pe : Prop-Ext {𝓤}) → (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (L : DistributiveLattice {𝓤}) → Locale {𝓤 + 1, 𝓤, 𝓤} fe₃ fe₂ fe₂ fe₀ fe₂ fe₃ fe₃ fe₀

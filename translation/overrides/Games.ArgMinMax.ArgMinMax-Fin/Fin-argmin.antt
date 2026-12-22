@@ -1,0 +1,33 @@
+from VibeTopology.MLTT.Negation use is-decidable
+from VibeTopology.Naturals.Order use <-coarser-than-≤, not-less-bigger-or-equal, ≤-decidable, ≤-refl, ≤-trans
+
+-- OVERRIDE (hand-written), the block of Fin-argmin. In Agda, the where-functions h and α of Fin-argmin
+-- at succ a use the induction hypothesis IH = Fin-argmin (p ∘ suc), and their types mention it, so
+-- the translation could not pass it to them. Here they take IH as an argument, as Fin-argmin-h,
+-- Fin-argmin-α₁ and Fin-argmin-α₂, Fin-argmin recurses on a, and the generated h₃, α₁ and α₂ are these at
+-- Fin-argmin (p ∘ suc).
+-- drops: h₃ α₁ α₂
+abbrev Fin-argmin-α₁ : (a : ℕ) → (r'' : ℕ) → (p : Fin (succ (succ a)) → Fin r'') → (IH : Sigma {0, 0} (Fin (succ a)) (λ x'. (y : Fin (succ a)) → (Order-Fin-Fin r'').◌≤◌ (p (inl x')) (p (inl y)))) → (l : (Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p (inl (IH).pr₁))) → (y : Fin (succ (succ a))) → (Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p y)
+Fin-argmin-α₁ a r'' p IH l (inr _) = ≤-refl (⟦◌⟧ r'' (p (inr record {  })))
+Fin-argmin-α₁ a r'' p IH l (inl y) = ≤-trans (⟦◌⟧ r'' (p (inr record {  }))) (⟦◌⟧ r'' (p (inl (IH).pr₁))) (⟦◌⟧ r'' (p (inl y))) l ((IH).pr₂ y)
+
+abbrev Fin-argmin-α₂ : (a : ℕ) → (r'' : ℕ) → (p : Fin (succ (succ a)) → Fin r'') → (IH : Sigma {0, 0} (Fin (succ a)) (λ x'. (y : Fin (succ a)) → (Order-Fin-Fin r'').◌≤◌ (p (inl x')) (p (inl y)))) → (ν : ¬◌ {0} ((Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p (inl (IH).pr₁)))) → (y : Fin (succ (succ a))) → (Order-Fin-Fin r'').◌≤◌ (p (inl (IH).pr₁)) (p y)
+Fin-argmin-α₂ a r'' p IH ν (inr _) = not-less-bigger-or-equal (⟦◌⟧ r'' (p (inl (IH).pr₁))) (⟦◌⟧ r'' (p (inr record {  }))) (λ c. ν (<-coarser-than-≤ (⟦◌⟧ r'' (p (inr record {  }))) (⟦◌⟧ r'' (p (inl (IH).pr₁))) c))
+Fin-argmin-α₂ a r'' p IH ν (inl y) = (IH).pr₂ y
+
+abbrev Fin-argmin-h : (a : ℕ) → (r'' : ℕ) → (p : Fin (succ (succ a)) → Fin r'') → (IH : Sigma {0, 0} (Fin (succ a)) (λ x'. (y : Fin (succ a)) → (Order-Fin-Fin r'').◌≤◌ (p (inl x')) (p (inl y)))) → (x' : is-decidable {0} ((Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p (inl (IH).pr₁)))) → Sigma {0, 0} (Fin (succ (succ a))) (λ x'. (y : Fin (succ (succ a))) → (Order-Fin-Fin r'').◌≤◌ (p x') (p y))
+Fin-argmin-h a r'' p IH (inl l) = record { pr₁ = (inr record {  }) ; pr₂ = Fin-argmin-α₁ a r'' p IH l }
+Fin-argmin-h a r'' p IH (inr ν) = record { pr₁ = inl (IH).pr₁ ; pr₂ = Fin-argmin-α₂ a r'' p IH ν }
+
+abbrev pub Fin-argmin : (a : ℕ) → (r'' : ℕ) → (p : Fin (succ a) → Fin r'') → Sigma {0, 0} (Fin (succ a)) (λ x'. (y : Fin (succ a)) → (Order-Fin-Fin r'').◌≤◌ (p x') (p y))
+Fin-argmin zero r'' p = record { pr₁ = (inr record {  }) ; pr₂ = α r'' p }
+Fin-argmin (succ a) r'' p = let IH = (Fin-argmin a r'' (λ x'. p (inl x'))) in Fin-argmin-h a r'' p IH (≤-decidable (⟦◌⟧ r'' (p (inr record {  }))) (⟦◌⟧ r'' (p (inl (IH).pr₁))))
+
+abbrev pub h₃ : (a : ℕ) → (r'' : ℕ) → (p : Fin (succ (succ a)) → Fin r'') → (x' : is-decidable {0} ((Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p (inl (Fin-argmin a r'' (λ x'. p (inl x'))).pr₁)))) → MLTT⋅Sigma-Type.Σ {0, 0} {X = Fin (succ (succ a))} (λ x''. (y : Fin (succ (succ a))) → (Order-Fin-Fin r'').◌≤◌ (p x'') (p y))
+h₃ a r'' p x' = Fin-argmin-h a r'' p (Fin-argmin a r'' (λ x'. p (inl x'))) x'
+
+abbrev pub α₁ : (a : ℕ) → (r'' : ℕ) → (p : Fin (succ (succ a)) → Fin r'') → (l' : (Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p (inl (Fin-argmin a r'' (λ x'. p (inl x'))).pr₁))) → (y : Fin (succ (succ a))) → (Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p y)
+α₁ a r'' p l' = Fin-argmin-α₁ a r'' p (Fin-argmin a r'' (λ x'. p (inl x'))) l'
+
+abbrev pub α₂ : (a : ℕ) → (r'' : ℕ) → (p : Fin (succ (succ a)) → Fin r'') → (ν : ¬◌ {0} ((Order-Fin-Fin r'').◌≤◌ (p (inr record {  })) (p (inl (Fin-argmin a r'' (λ x'. p (inl x'))).pr₁)))) → (y : Fin (succ (succ a))) → (Order-Fin-Fin r'').◌≤◌ (p (inl (Fin-argmin a r'' (λ x'. p (inl x'))).pr₁)) (p y)
+α₂ a r'' p ν = Fin-argmin-α₂ a r'' p (Fin-argmin a r'' (λ x'. p (inl x'))) ν

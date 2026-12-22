@@ -32,11 +32,11 @@ with an example each.
   at the tail of its list. The translator passes that call to `h` as an
   argument abstracted over the list, which hides the structural
   recursion from [AnTT](https://github.com/anthropics/rattle/tree/main/antt), and the repair passes it fixed at the tail.
-- `filter-member→`, `filter-member←` and `filter'-member←` in
+- [`filter-member→`](../html/MLTT.List.html#38878), [`filter-member←`](../html/MLTT.List.html#36589) and [`filter'-member←`](../html/MLTT.List.html#27006) in
   [`MLTT.List`](../html/MLTT.List.html) recurse through a where-helper that also calls itself. In
   the repairs the helper calls only itself, taking at the tail of the
   list the step that the function's own clauses take there. The results
-  agree by computation at every list built from `[]` and `_∷_`, and at
+  agree by computation at every list built from [`[]`](../html/MLTT.List.html#3732) and `_∷_`, and at
   a list variable the helper waits for the list, where Agda's reduces
   to a call of the function.
 - `nth-is-surjection` in the module `list-indexing` of
@@ -48,26 +48,28 @@ with an example each.
   the tail of its own arguments and takes the recursive call as an
   argument, which `nth-is-surjection` supplies at the tail. It replaces
   `†` and `IH`.
-- `mult-commutativity` in [`Naturals.Multiplication`](../html/Naturals.Multiplication.html) calls itself in the
-  case `(succ x , succ y)` at `(succ x , y)`, at `(y , x)` and at
-  `(succ y , x)`. Agda accepts this by size-change termination, and
-  AnTT accepts structural recursion, at which no single argument
-  decreases here. The repair recurses on `y` alone, since `x * succ y`
-  is `x + x * y` by definition, with a lemma `x + y * x ＝ succ y * x`
-  proved by recursion on `x` from the laws of addition that Agda's
+- [`mult-commutativity`](../html/Naturals.Multiplication.html#3453) in
+  [`Naturals.Multiplication`](../html/Naturals.Multiplication.html)
+  calls itself in the case `(succ x , succ y)` at `(succ x , y)`, at `(y
+  , x)` and at `(succ y , x)`. Agda accepts this by size-change
+  termination, and AnTT accepts structural recursion, at which no single
+  argument decreases here. The repair recurses on `y` alone, since `x *
+  succ y` is `x + x * y` by definition, with a lemma `x + y * x ＝ succ y
+  * x` proved by recursion on `x` from the laws of addition that Agda's
   where-helpers use. It replaces `γ`, `γ₁` and the steps `i` to `viii`.
   Everything that depends on multiplication being commutative, which
   includes the rationals, rests on this repair.
-- `𝔻-sequence-unfolds` in [`TypeTopology.SquashedCantor`](../html/TypeTopology.SquashedCantor.html) recurses
-  through its where-helper `II`, which binds the number afresh and makes
+- [`𝔻-sequence-unfolds`](../html/TypeTopology.SquashedCantor.html#148767) in [`TypeTopology.SquashedCantor`](../html/TypeTopology.SquashedCantor.html) recurses
+  through its where-helper [`II`](../html/TypeTopology.SquashedCantor.html#29302), which binds the number afresh and makes
   the recursive call at its predecessor. The translator passes that
   call to `II` abstracted over the number, which hides the structural
   recursion from AnTT. In the repair `𝔻-sequence-unfolds` matches on
   the number, as `II` does, and uses the two clauses of `II` as two
   helpers, the second taking the recursive call as an argument.
-- `id-is-vv-equiv` in [`UF.Equiv`](../html/UF.Equiv.html) gives the second component of its pair
-  as a pattern-matching λ that matches `refl` inside a pair, `λ (.y ,
-  refl) → refl`. In the repair the match is made by a helper
+- [`id-is-vv-equiv`](../html/UF.Equiv.html#125384) in
+  [`UF.Equiv`](../html/UF.Equiv.html) gives the second component of its
+  pair as a pattern-matching λ that matches `refl` inside a pair, `λ (.y
+  , refl) → refl`. In the repair the match is made by a helper
   `id-is-vv-equiv-γ` defined by clauses, which takes the two components
   of the pair as arguments.
 
@@ -97,7 +99,7 @@ replace by transport along each identification.
   cases and the other pair in the rest. The repair proves it from three
   lemmas on lists, each by structural recursion, since the order compares
   the lists alone.
-- `f'-initial-seg` and `g-initial-segment` of
+- [`f'-initial-seg`](../html/Ordinals.Exponentiation.Taboos.html#208465) and [`g-initial-segment`](../html/Ordinals.Exponentiation.Taboos.html#124549) of
   [`Ordinals.Exponentiation.Taboos`](../html/Ordinals.Exponentiation.Taboos.html) show that two maps between small
   concrete ordinals are initial segments, and Agda matches `refl` inside
   a pair in the case of a point below the image. The repairs go by cases
@@ -106,20 +108,22 @@ replace by transport along each identification.
 
 ## source/Groups
 
-- `＝-is-equivariant` in
-  [`Groups.GroupActions`](../html/Groups.GroupActions.html) and `φ` in
+- [`＝-is-equivariant`](../html/Groups.GroupActions.html#25002) in
+  [`Groups.GroupActions`](../html/Groups.GroupActions.html) and [`φ`](../html/Groups.Aut.html#3801) in
   [`Groups.Aut`](../html/Groups.Aut.html) are given by copattern clauses
   with different patterns, a mix that the repairs write as one record
   value, the first of them with helpers that match `refl` on the
   carriers and on the structures.
-- `twist-involute` in [`Groups.ModularGroup.Twist`](../html/Groups.ModularGroup.Twist.html) calls itself at `η se`
-  from the clauses at `sr∙ se`, `sr²∙ se`, `r∙ se` and `r²∙ se`, which
-  Agda accepts by size-change termination. The repair takes the clauses
-  at `inl` into a helper on `S-edge`, whose call at `se` is structural.
+- [`twist-involute`](../html/Groups.ModularGroup.Twist.html#15576) in
+  [`Groups.ModularGroup.Twist`](../html/Groups.ModularGroup.Twist.html)
+  calls itself at `η se` from the clauses at `sr∙ se`, `sr²∙ se`, `r∙
+  se` and `r²∙ se`, which Agda accepts by size-change termination. The
+  repair takes the clauses at `inl` into a helper on `S-edge`, whose
+  call at `se` is structural.
 - `h-respects-≈[FA]` in [`EGroups.Free`](../html/EGroups.Free.html) matches `refl` inside the pairs
   that relate two nonempty words, and the repair splits on the two signs
   in a helper on the components.
-- `M-centrality` in [`Iterative.Multisets`](../html/Iterative.Multisets.html) recurses through its
+- [`M-centrality`](../html/Iterative.Multisets.html#21036) in [`Iterative.Multisets`](../html/Iterative.Multisets.html) recurses through its
   where-helper `V`, which matches `refl` on `X ＝ Y`, and the repair
   passes the recursive call to that helper at `φ x`, with `X` and `φ`
   fixed.
@@ -130,39 +134,52 @@ Each of the six repairs for [`source/UF`](../source/UF/) makes a match on `refl`
 helper.
 
 - `to-＝-is-equiv` in the record module `Has-Id-Sys` of
-  [`UF.IdentitySystems`](../html/UF.IdentitySystems.html) and `to-＝ₛ-is-equiv` in [`UF.SemistrictIdentity`](../html/UF.SemistrictIdentity.html)
-  match `refl` in a copattern clause.
-- `𝕋-fiber` in [`UF.Powerset-MultiUniverse`](../html/UF.Powerset-MultiUniverse.html) and the where-function `γ` of
-  `pair-fun-is-surjection` in [`UF.PairFun`](../html/UF.PairFun.html) match `refl` inside pairs in
-  pattern-matching λs.
-- In the where-function `γ` of `Kuratowski-finite-subset-if-in-image-of-κ`
-  in [`UF.Powerset-Fin`](../html/UF.Powerset-Fin.html), and in the step `v` of the characterization of
-  equality of type-valued preorders in [`UF.SIP-Examples`](../html/UF.SIP-Examples.html), the match
-  solves an argument by terms that come after it, and the helper takes
-  these first.
+  [`UF.IdentitySystems`](../html/UF.IdentitySystems.html) and
+  [`to-＝ₛ-is-equiv`](../html/UF.SemistrictIdentity.html#3846) in
+  [`UF.SemistrictIdentity`](../html/UF.SemistrictIdentity.html) match
+  `refl` in a copattern clause.
+- [`𝕋-fiber`](../html/UF.Powerset-MultiUniverse.html#23507) in
+  [`UF.Powerset-MultiUniverse`](../html/UF.Powerset-MultiUniverse.html)
+  and the where-function [`γ`](../html/UF.PairFun.html#4606) of
+  `pair-fun-is-surjection` in [`UF.PairFun`](../html/UF.PairFun.html)
+  match `refl` inside pairs in pattern-matching λs.
+- In the where-function [`γ`](../html/UF.Powerset-Fin.html#7284) of
+  `Kuratowski-finite-subset-if-in-image-of-κ` in
+  [`UF.Powerset-Fin`](../html/UF.Powerset-Fin.html), and in the step
+  [`v`](../html/UF.Powerset-Fin.html#32887) of the characterization of
+  equality of type-valued preorders in
+  [`UF.SIP-Examples`](../html/UF.SIP-Examples.html), the match solves an
+  argument by terms that come after it, and the helper takes these
+  first.
 
 For the directories under [`source/InjectiveTypes`](../source/InjectiveTypes/) there are two.
 
 - `v` in the module `type-valued-preorder` of [`MGS.SIP`](../html/MGS.SIP.html) is the
   counterpart of the repair of the same name for [`UF.SIP-Examples`](../html/UF.SIP-Examples.html).
-- `even-not-odd'` in [`Naturals.Parity`](../html/Naturals.Parity.html) calls itself at `succ n` with its
-  two arguments exchanged, which Agda accepts by size-change termination,
-  and the repair writes that call out by Agda's own clauses, after which
-  the recursion is structural.
+- [`even-not-odd'`](../html/Naturals.Parity.html#6729) in
+  [`Naturals.Parity`](../html/Naturals.Parity.html) calls itself at
+  `succ n` with its two arguments exchanged, which Agda accepts by
+  size-change termination, and the repair writes that call out by Agda's
+  own clauses, after which the recursion is structural.
 
 ## source/DomainTheory and source/Locales
 
-- `ω-chains-increase` in [`DomainTheory.Basics.Dcpo`](../html/DomainTheory.Basics.Dcpo.html) recurses through its
-  where-function `I`, which matches `refl` on `n ＝ succ m`. The repair
-  gives the case analysis to a helper that takes the recursive call at
-  `m` as an argument, so that the recursion is structural; `I` has a file
-  of its own, which calls the same helper.
-- `β'-is-surjection` in [`DomainTheory.BasesAndContinuity.CompactBasis`](../html/DomainTheory.BasesAndContinuity.CompactBasis.html)
+- [`ω-chains-increase`](../html/DomainTheory.Basics.Dcpo.html#37655) in
+  [`DomainTheory.Basics.Dcpo`](../html/DomainTheory.Basics.Dcpo.html)
+  recurses through its where-function
+  [`I`](../html/DomainTheory.Basics.Dcpo.html#42713), which matches
+  `refl` on `n ＝ succ m`. The repair gives the case analysis to a helper
+  that takes the recursive call at `m` as an argument, so that the
+  recursion is structural; `I` has a file of its own, which calls the
+  same helper.
+- [`β'-is-surjection`](../html/DomainTheory.BasesAndContinuity.CompactBasis.html#19198) in [`DomainTheory.BasesAndContinuity.CompactBasis`](../html/DomainTheory.BasesAndContinuity.CompactBasis.html)
   matches `refl` inside a pair, and the repair takes the pair apart by its
   projections and passes the identification to `to-subtype-＝`.
-- `r-cancels-s` in [`Locales.Sublocale.NucleusImage`](../html/Locales.Sublocale.NucleusImage.html) gives a fixed point
-  where a point of another Σ-type with the same components is expected,
-  and the repair writes the pair of its projections.
+- [`r-cancels-s`](../html/Locales.Sublocale.NucleusImage.html#20417) in
+  [`Locales.Sublocale.NucleusImage`](../html/Locales.Sublocale.NucleusImage.html)
+  gives a fixed point where a point of another Σ-type with the same
+  components is expected, and the repair writes the pair of its
+  projections.
 - `↓⊑-criterion-converse` in
   [`DomainTheory.IdealCompletion.Retracts`](../html/DomainTheory.IdealCompletion.Retracts.html)
   uses two truncation hypotheses that Agda leaves implicit, and the
@@ -171,11 +188,13 @@ For the directories under [`source/InjectiveTypes`](../source/InjectiveTypes/) t
   membership of an element in a list of one element in a
   pattern-matching λ, which the repair writes as a function defined by
   clauses.
-- `‡` of [`Locales.PatchLocale.SmallPatchConstruction`](../html/Locales.PatchLocale.SmallPatchConstruction.html) states a step of a
-  chain of inequalities at the family `∅ 𝓦`, where the join that it
-  bounds is over a family built from `∅ 𝓦`, and the repair states the
-  step at that family.
-- `characterization-of-distributive-lattice-＝` in
+- [`‡`](../html/Locales.PatchLocale.SmallPatchConstruction.html#187456)
+  of
+  [`Locales.PatchLocale.SmallPatchConstruction`](../html/Locales.PatchLocale.SmallPatchConstruction.html)
+  states a step of a chain of inequalities at the family `∅ 𝓦`, where
+  the join that it bounds is over a family built from `∅ 𝓦`, and the
+  repair states the step at that family.
+- [`characterization-of-distributive-lattice-＝`](../html/Locales.SIP.DistributiveLatticeSIP.html#24802) in
   [`Locales.SIP.DistributiveLatticeSIP`](../html/Locales.SIP.DistributiveLatticeSIP.html) matches against `refl` a path
   whose two ends Agda had already identified, which AnTT would accept
   only with axiom K. The repair gives those two helpers as constant
@@ -191,44 +210,53 @@ leaves the group as it is. The repair gives the where-function the calls
 of the function that it needs as parameters, so that it recurses on its
 own, and the function passes them.
 
-- Size-change termination, as above: `ℤeven-or-odd` in
-  `Integers.Parity`, by two helpers that recurse on the natural number,
-  and `Lemma[cons-＝⟦⟧-≤]` in `C-Spaces.Preliminaries.Sequence` with its
-  twin `Lemma[cons-＝⟦]-≤]` in `ContinuityAxiom.Preliminaries`, by a
+- Size-change termination, as above: [`ℤeven-or-odd`](../html/Integers.Parity.html#6563) in
+  [`Integers.Parity`](../html/Integers.Parity.html), by two helpers that recurse on the natural number,
+  and `Lemma[cons-＝⟦⟧-≤]` in [`C-Spaces.Preliminaries.Sequence`](../html/C-Spaces.Preliminaries.Sequence.html) with its
+  twin `Lemma[cons-＝⟦]-≤]` in [`ContinuityAxiom.Preliminaries`](../html/ContinuityAxiom.Preliminaries.html), by a
   helper on the bound.
-- `Lemma[cons-UC]` in `C-Spaces.UniformContinuity`: the step from the
+- `Lemma[cons-UC]` in [`C-Spaces.UniformContinuity`](../html/C-Spaces.UniformContinuity.html): the step from the
   induction hypothesis is one function `cons-UC-step` of it, with Agda's
-  where-functions written out. All of `C-Spaces` that rests on the
+  where-functions written out. All of [`C-Spaces`](../html/C-Spaces.html) that rests on the
   coverage axiom rests on this repair.
-- `extends-prefix-decomposition` in `InductiveBars.Sequences`, and in
-  `InductiveBars.Basics` `inductive-bar-section-implies-bars`, whose
-  case `[]` is a recursion on the bar alone, and `goal₁`, which uses one
+- [`extends-prefix-decomposition`](../html/InductiveBars.Sequences.html#7103) in [`InductiveBars.Sequences`](../html/InductiveBars.Sequences.html), and in
+  [`InductiveBars.Basics`](../html/InductiveBars.Basics.html) [`inductive-bar-section-implies-bars`](../html/InductiveBars.Basics.html#6841), whose
+  case `[]` is a recursion on the bar alone, and [`goal₁`](../html/InductiveBars.Basics.html#25160), which uses one
   induction hypothesis where the translation had passed two copies of
   it.
-- `δ-length` and `δ-deletion-lemma` in
-  [`DiscreteGraphicMonoids.ListsWithoutRepetitions`](../html/DiscreteGraphicMonoids.ListsWithoutRepetitions.html), and `split` in
-  `DiscreteGraphicMonoids.ListsWithoutRepetitionsMore`.
-- In `Games.Discussion`, `g-split`, and `f'`, by recursion at `Xf x` with
-  a step function of the hypotheses. In `Games.AllOptimalPlays`, `a`,
-  which matches a pair inside a list inside a pair.
-- `Fin-argmin`, `Fin-argmax` and `Fin-co-wf` in
-  `Games.ArgMinMax.ArgMinMax-Fin`, each one helper of the induction
+- [`δ-length`](../html/DiscreteGraphicMonoids.ListsWithoutRepetitions.html#52003) and [`δ-deletion-lemma`](../html/DiscreteGraphicMonoids.ListsWithoutRepetitions.html#54769) in
+  [`DiscreteGraphicMonoids.ListsWithoutRepetitions`](../html/DiscreteGraphicMonoids.ListsWithoutRepetitions.html), and [`split`](../html/DiscreteGraphicMonoids.ListsWithoutRepetitionsMore.html#11228) in
+  [`DiscreteGraphicMonoids.ListsWithoutRepetitionsMore`](../html/DiscreteGraphicMonoids.ListsWithoutRepetitionsMore.html).
+- In [`Games.Discussion`](../html/Games.Discussion.html), `g-split`, and
+  `f'`, by recursion at `Xf x` with a step function of the hypotheses.
+  In [`Games.AllOptimalPlays`](../html/Games.AllOptimalPlays.html),
+  [`a`](../html/Games.AllOptimalPlays.html#6204), which matches a pair
+  inside a list inside a pair.
+- [`Fin-argmin`](../html/Games.ArgMinMax.ArgMinMax-Fin.html#15521), [`Fin-argmax`](../html/Games.ArgMinMax.ArgMinMax-Fin.html#9714) and [`Fin-co-wf`](../html/Games.ArgMinMax.ArgMinMax-Fin.html#4283) in
+  [`Games.ArgMinMax.ArgMinMax-Fin`](../html/Games.ArgMinMax.ArgMinMax-Fin.html), each one helper of the induction
   hypothesis, so that the where-functions see that they speak of the
   same value.
-- `q` in `Games.AlphaBeta.Examples`, a table of 36 values over `Fin 3 ×
-  Fin 2 × Fin 2 × Fin 3`, as a function of four arguments with Agda's
-  first-match order kept.
-- `φ*max-is-at-least-β-split` in `Games.AlphaBeta.Maximizer`, which splits
-  on the list first and recurses on its tail.
-- `tree`, `outcome`, `quantifiers` and `selections` of
-  `Games.TicTacToe0`, with their with-functions. Each with-function is a
+- [`q`](../html/Games.AlphaBeta.Examples.html#4600) in
+  [`Games.AlphaBeta.Examples`](../html/Games.AlphaBeta.Examples.html), a
+  table of 36 values over `Fin 3 × Fin 2 × Fin 2 × Fin 3`, as a function
+  of four arguments with Agda's first-match order kept.
+- `φ*max-is-at-least-β-split` in
+  [`Games.AlphaBeta.Maximizer`](../html/Games.AlphaBeta.Maximizer.html),
+  which splits on the list first and recurses on its tail.
+- [`tree`](../html/Games.TicTacToe0.html#10992), [`outcome`](../html/Games.TicTacToe0.html#13454), [`quantifiers`](../html/Games.TicTacToe0.html#19200) and [`selections`](../html/Games.TicTacToe0.html#22161) of
+  [`Games.TicTacToe0`](../html/Games.TicTacToe0.html), with their with-functions. Each with-function is a
   helper that takes the function at `k`, and the function calls it at
-  `succ k` with the value of `wins` written out.
-- `γ` and `q` of `TWA.BanachFixedPointTheorem`, the two mutual groups of
-  `TWA.Thesis.Chapter3.SearchableTypes-Examples`, and `γ` of
-  `TWA.Thesis.Chapter4.ApproxOrder-Examples`, whose where-function calls
-  `γ` at the predecessor and becomes a helper given that call.
-- In `EffectfulForcing.Internal`: `main-lemma` of `External`,
+  `succ k` with the value of [`wins`](../html/Games.TicTacToe0.html#143067) written out.
+- [`γ`](../html/TWA.BanachFixedPointTheorem.html#5585) and
+  [`q`](../html/TWA.BanachFixedPointTheorem.html#11408) of
+  [`TWA.BanachFixedPointTheorem`](../html/TWA.BanachFixedPointTheorem.html),
+  the two mutual groups of
+  [`TWA.Thesis.Chapter3.SearchableTypes-Examples`](../html/TWA.Thesis.Chapter3.SearchableTypes-Examples.html),
+  and `γ` of
+  [`TWA.Thesis.Chapter4.ApproxOrder-Examples`](../html/TWA.Thesis.Chapter4.ApproxOrder-Examples.html),
+  whose where-function calls `γ` at the predecessor and becomes a helper
+  given that call.
+- In [`EffectfulForcing.Internal`](../html/EffectfulForcing.Internal.html): `main-lemma` of `External`,
   `fundamental-lemma` and `encodes→≡` of `AnotherCorrectnessProof`,
   `Rnorm-lemma` and `church-encode-kleisli-extension` of `Correctness`,
   `church-encode-≡` of `PaperIndex` and `church-encode-respects-≡` of
@@ -238,9 +266,9 @@ own, and the function passes them.
 ## source/deprecated
 
 - `natural-transformation-nat-transf-as-sum-to-sum-is-equiv` in
-  `deprecated.Categories.NaturalTransformation`: the homotopy whose field
-  the translator left open is `refl`.
-- `h-resp-≋` in `deprecated.EGroups.FreeOnSetoid`, which matches the
+  [`deprecated.Categories.NaturalTransformation`](../html/deprecated.Categories.NaturalTransformation.html):
+  the homotopy whose field the translator left open is `refl`.
+- `h-resp-≋` in [`deprecated.EGroups.FreeOnSetoid`](../html/deprecated.EGroups.FreeOnSetoid.html), which matches the
   sign inside the pair at the head of each word. The repair splits the
   two words, and a helper `h-resp-≋-cons` splits the two signs, given the
   components of the pairs and the call at the tails.
@@ -248,7 +276,7 @@ own, and the function passes them.
   parameter `λ {A' m (refl , refl) → refl}` of `gsip-with-axioms` is a
   helper `fact-S-transport`, which takes the structure and the equations
   by their components and matches the two equations.
-- `wikipedia-q` in `deprecated.alpha-beta`, the outcomes of the example
+- `wikipedia-q` in [`deprecated.alpha-beta`](../html/deprecated.alpha-beta.html), the outcomes of the example
   tree of the Wikipedia page on alpha-beta pruning, by nine helpers that
   each split one numeral of [`Fin`](../html/Fin.html). With it AnTT
   computes the minimax value 6 of that tree, and checks
@@ -256,7 +284,7 @@ own, and the function passes them.
 
 ## Repairs retired
 
-Three repairs, `β` and `delete` of [`MLTT.List`](../html/MLTT.List.html) and `recurs` of
+Three repairs, [`β`](../html/MLTT.List.html#60890) and [`delete`](../html/MLTT.List.html#22166) of [`MLTT.List`](../html/MLTT.List.html) and [`recurs`](../html/Ordinals.Fin.html#4495) of
 [`Ordinals.Fin`](../html/Ordinals.Fin.html), are kept in [`translation/retired`](../translation/retired/),
 since the translator has since learned to write those declarations
 itself.

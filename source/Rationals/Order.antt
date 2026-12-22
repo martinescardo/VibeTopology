@@ -6,14 +6,15 @@ from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.Integers.Addition use ℤ+-comm, ℤ-left-succ, ℤ-zero-left-neutral, ℤ-zero-right-neutral, ◌+◌
 from VibeTopology.Integers.Multiplication use is-pos-succ-mult, ℤ*-assoc, ℤ*-comm, ℤ-zero-left-base, ◌*◌
 from VibeTopology.Integers.Negation use -◌
-from VibeTopology.Integers.Order use <-incrℤ, <-predℤ, Order-ℤ-ℤ, Strict-Order-ℤ-ℤ, ordering-right-cancellable, positive-multiplication-preserves-order, ℤ-equal-not-less-than, ℤ-trichotomous, ℤ≤-split
+from VibeTopology.Integers.Order use <-incrℤ, <-predℤ, Order-ℤ-ℤ, Strict-Order-ℤ-ℤ, ordering-right-cancellable, positive-multiplication-preserves-order, ℤ-dichotomous, ℤ-equal-not-less-than, ℤ-trichotomous, ℤ≤-split
 from VibeTopology.Integers.Type' use abs, is-pos-succ, pos-not-negsucc, predℤ, succℤ
 from VibeTopology.MLTT.Empty use unique-from-𝟘, 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use ¬◌
 from VibeTopology.MLTT.Plus use Cases, cases
+from VibeTopology.MLTT.Plus-Properties use equality-cases
 use VibeTopology.MLTT.Plus-Type as MLTT⋅Plus-Type
 from VibeTopology.MLTT.Plus-Type use inl, inr
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
@@ -24,21 +25,22 @@ use VibeTopology.Naturals.Division as Naturals⋅Division
 use VibeTopology.Naturals.HCF as Naturals⋅HCF
 from VibeTopology.Naturals.HCF use coprime-to-coprime', goal, hcf, is-hcf, step
 use VibeTopology.Naturals.Multiplication as Naturals⋅Multiplication
+from VibeTopology.Naturals.Multiplication use distributivity-mult-over-addition
 from VibeTopology.Naturals.Order use Strict-Order-ℕ-ℕ, unique-least
-from VibeTopology.Naturals.Properties use pred
+from VibeTopology.Naturals.Properties use pred, pred-succ
 from VibeTopology.Notation.Order use Order, Order-Chain, Strict-Order, Strict-Order-Chain
 use VibeTopology.Ordinals.Notions as Ordinals⋅Notions
 from VibeTopology.Ordinals.Notions use is-accessible
 use VibeTopology.Rationals.Addition as Rationals⋅Addition
-from VibeTopology.Rationals.Addition use 1/2+1/2, 1/3+1/3, 2/3+1/3, ℚ+-assoc, ℚ+-comm, ℚ+-rearrange, ℚ-zero-left-neutral, ℚ-zero-right-neutral
+from VibeTopology.Rationals.Addition use 1/2+1/2, 1/3+1/3, 1/4+1/4, 2/3+1/3, ℚ+-assoc, ℚ+-comm, ℚ+-rearrange, ℚ-zero-left-neutral, ℚ-zero-right-neutral
 from VibeTopology.Rationals.Fractions use equiv-with-lowest-terms-is-equal, is-in-lowest-terms, is-in-lowest-terms-is-prop, 𝔽'
 use VibeTopology.Rationals.FractionsOperations as Rationals⋅FractionsOperations
-from VibeTopology.Rationals.FractionsOrder use ◌𝔽<◌, ◌𝔽≤◌, 𝔽-pos-multiplication-preserves-order, 𝔽<-adding, 𝔽<-addition-preserves-order, 𝔽<-coarser-than-≤, 𝔽<-is-prop, 𝔽<-trans, 𝔽≤-pos-multiplication-preserves-order
+from VibeTopology.Rationals.FractionsOrder use ◌𝔽<◌, ◌𝔽≤◌, 𝔽-pos-multiplication-preserves-order, 𝔽<-adding, 𝔽<-addition-preserves-order, 𝔽<-coarser-than-≤, 𝔽<-is-prop, 𝔽<-trans, 𝔽≤-is-prop, 𝔽≤-pos-multiplication-preserves-order
 use VibeTopology.Rationals.Multiplication as Rationals⋅Multiplication
 from VibeTopology.Rationals.Multiplication use ℚ*-comm, ℚ*-inv, ℚ-distributivity, ℚ-distributivity', ℚ-mult-left-id, ℚ-mult-right-id
 use VibeTopology.Rationals.Negation as Rationals⋅Negation
-from VibeTopology.Rationals.Negation use 1-1/3, ℚ-inverse-intro', ℚ-inverse-sum-to-zero, ℚ-inverse-sum-to-zero', ℚ-minus-dist, ℚ-minus-minus, ℚ-negation-dist-over-mult, ℚ-negation-dist-over-mult'
-from VibeTopology.Rationals.Type' use 0ℚ, 1/2, 1/3, 1/4, 1ℚ, 2/3, dnomrP', dnomℚ, equiv→equality, hcf𝔽, numerator-zero-is-zero, numr, numℚ, toℚ, toℚlemma, ℚ, ℚ-＝, ≈-toℚ
+from VibeTopology.Rationals.Negation use 1-1/3, ℚ-inverse-intro', ℚ-inverse-intro'''', ℚ-inverse-sum-to-zero, ℚ-inverse-sum-to-zero', ℚ-minus-dist, ℚ-minus-minus, ℚ-minus-zero-is-zero, ℚ-negation-dist-over-mult, ℚ-negation-dist-over-mult'
+from VibeTopology.Rationals.Type' use 0ℚ, 1/2, 1/3, 1/4, 1/5, 1ℚ, 2/3, 4/5, dnomrP', dnomℚ, equiv→equality, hcf𝔽, numerator-zero-is-zero, numr, numℚ, toℚ, toℚlemma, ℚ, ℚ-is-set, ℚ-＝, ≈-toℚ
 from VibeTopology.UF.Base use ap₂, transport₂
 from VibeTopology.UF.Subsingletons use is-prop, to-subtype-＝
 
@@ -183,53 +185,53 @@ toℚ-< r r' l = γ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ l
 abbrev pub ℚ<-addition-preserves-order : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r)
 ℚ<-addition-preserves-order r' r'' r''' l = toℚ-< (Rationals⋅FractionsOperations.◌+◌ (r').pr₁ (r''').pr₁) (Rationals⋅FractionsOperations.◌+◌ (r'').pr₁ (r''').pr₁) (𝔽<-addition-preserves-order (r').pr₁ (r'').pr₁ (r''').pr₁ l)
 
--- @generated I₈
-abbrev pub I₈ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p p) (Rationals⋅Negation.◌-◌ q p)
-I₈ p q l = ℚ<-addition-preserves-order p q (Rationals⋅Negation.-◌ p) l
+-- @generated I₁₅
+abbrev pub I₁₅ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p p) (Rationals⋅Negation.◌-◌ q p)
+I₁₅ p q l = ℚ<-addition-preserves-order p q (Rationals⋅Negation.-◌ p) l
 
 -- @generated ℚ<-difference-positive
 abbrev pub ℚ<-difference-positive : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Negation.◌-◌ q p)
-ℚ<-difference-positive p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section (Rationals⋅Negation.◌-◌ q p)) {x = Rationals⋅Negation.◌-◌ p p} {y = 0ℚ} (ℚ-inverse-sum-to-zero p) (I₈ p q l)
+ℚ<-difference-positive p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section (Rationals⋅Negation.◌-◌ q p)) {x = Rationals⋅Negation.◌-◌ p p} {y = 0ℚ} (ℚ-inverse-sum-to-zero p) (I₁₅ p q l)
 
 -- @generated 0<1/2
 abbrev pub 0<1/2 : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ 1/2
 0<1/2 = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (1/2).pr₁.pr₂)))) (pos zero)} }
 
--- @generated γ₄
-abbrev pub γ₄ : (p : 𝔽') → (pr₂ : is-in-lowest-terms p) → (q : 𝔽') → (pr₂' : is-in-lowest-terms q) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = p ; pr₂ = pr₂ }) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = q ; pr₂ = pr₂' }) → (Strict-Order-ℚ-ℚ).◌<◌ (toℚ record { pr₁ = pos zero ; pr₂ = zero }) (toℚ (Rationals⋅FractionsOperations.◌*◌ p q))
-γ₄ p pr₂ q pr₂' l₁ l₂ = toℚ-< record { pr₁ = pos zero ; pr₂ = zero } (Rationals⋅FractionsOperations.◌*◌ p q) (𝔽-pos-multiplication-preserves-order p q l₁ l₂)
+-- @generated γ₆
+abbrev pub γ₆ : (p : 𝔽') → (pr₂ : is-in-lowest-terms p) → (q : 𝔽') → (pr₂' : is-in-lowest-terms q) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = p ; pr₂ = pr₂ }) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = q ; pr₂ = pr₂' }) → (Strict-Order-ℚ-ℚ).◌<◌ (toℚ record { pr₁ = pos zero ; pr₂ = zero }) (toℚ (Rationals⋅FractionsOperations.◌*◌ p q))
+γ₆ p pr₂ q pr₂' l₁ l₂ = toℚ-< record { pr₁ = pos zero ; pr₂ = zero } (Rationals⋅FractionsOperations.◌*◌ p q) (𝔽-pos-multiplication-preserves-order p q l₁ l₂)
 
 -- @generated ℚ<-pos-multiplication-preserves-order
 abbrev pub ℚ<-pos-multiplication-preserves-order : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p q)
-ℚ<-pos-multiplication-preserves-order r r' l₁ l₂ = γ₄ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ l₁ l₂
+ℚ<-pos-multiplication-preserves-order r r' l₁ l₂ = γ₆ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ l₁ l₂
 
 -- @generated halving-preserves-order
 abbrev pub halving-preserves-order : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p 1/2)
 halving-preserves-order p l = ℚ<-pos-multiplication-preserves-order p 1/2 l 0<1/2
 
--- @generated I₁₈
-abbrev pub I₁₈ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) 1/2)
-I₁₈ p q l = halving-preserves-order (Rationals⋅Negation.◌-◌ q p) (ℚ<-difference-positive p q l)
+-- @generated I₃₂
+abbrev pub I₃₂ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) 1/2)
+I₃₂ p q l = halving-preserves-order (Rationals⋅Negation.◌-◌ q p) (ℚ<-difference-positive p q l)
 
--- @generated II₁₂
-abbrev pub II₁₂ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))
-II₁₂ p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ 0ℚ) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) 1/2} {y = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)} (ℚ*-comm (Rationals⋅Negation.◌-◌ q p) 1/2) (I₁₈ p q l)
+-- @generated II₂₄
+abbrev pub II₂₄ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))
+II₂₄ p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ 0ℚ) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) 1/2} {y = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)} (ℚ*-comm (Rationals⋅Negation.◌-◌ q p) 1/2) (I₃₂ p q l)
 
 -- @generated III₄
 abbrev pub III₄ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ 0ℚ p) (Rationals⋅Addition.◌+◌ q p)
 III₄ p q l = ℚ<-addition-preserves-order 0ℚ q p l
 
--- @generated γ₆
-abbrev pub γ₆ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p q)
-γ₆ p q l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ 0ℚ p} {x' = p} {y = Rationals⋅Addition.◌+◌ q p} {y' = Rationals⋅Addition.◌+◌ p q} (ℚ-zero-left-neutral p) (ℚ+-comm q p) (III₄ p q l)
+-- @generated γ₈
+abbrev pub γ₈ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p q)
+γ₈ p q l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ 0ℚ p} {x' = p} {y = Rationals⋅Addition.◌+◌ q p} {y' = Rationals⋅Addition.◌+◌ p q} (ℚ-zero-left-neutral p) (ℚ+-comm q p) (III₄ p q l)
 
 -- @generated ℚ<-addition-preserves-order''
 abbrev pub ℚ<-addition-preserves-order'' : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p q)
-ℚ<-addition-preserves-order'' p q l = γ₆ p q l
+ℚ<-addition-preserves-order'' p q l = γ₈ p q l
 
--- @generated III₉
-abbrev pub III₉ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)))
-III₉ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in ℚ<-addition-preserves-order'' (Rationals⋅Addition.◌+◌ p r) r (II₁₂ p q l)
+-- @generated III₁₈
+abbrev pub III₁₈ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)))
+III₁₈ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in ℚ<-addition-preserves-order'' (Rationals⋅Addition.◌+◌ p r) r (II₂₄ p q l)
 
 -- @generated viii
 abbrev pub viii : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ 0ℚ q) q
@@ -251,33 +253,33 @@ v₃ p q l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is
 abbrev pub iv₄ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1ℚ (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ q p))
 iv₄ p q l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = Rationals⋅Multiplication.◌*◌ 1ℚ (Rationals⋅Negation.◌-◌ q p)} {x' = Rationals⋅Negation.◌-◌ q p} (ℚ-mult-left-id (Rationals⋅Negation.◌-◌ q p))
 
--- @generated iii₅
-abbrev pub iii₅ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1ℚ (Rationals⋅Negation.◌-◌ q p)))
-iii₅ p q l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ α'. Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ α' (Rationals⋅Negation.◌-◌ q p))) {x = Rationals⋅Addition.◌+◌ 1/2 1/2} {x' = 1ℚ} 1/2+1/2
+-- @generated iii₆
+abbrev pub iii₆ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1ℚ (Rationals⋅Negation.◌-◌ q p)))
+iii₆ p q l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ α'. Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ α' (Rationals⋅Negation.◌-◌ q p))) {x = Rationals⋅Addition.◌+◌ 1/2 1/2} {x' = 1ℚ} 1/2+1/2
 
--- @generated ii₅
-abbrev pub ii₅ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p)))
-ii₅ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in let r' = Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p) in ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = Rationals⋅Addition.◌+◌ r r} {x' = r'} (◌⁻¹ {0} {X = ℚ} {x = r'} {y = Rationals⋅Addition.◌+◌ r r} (ℚ-distributivity' (Rationals⋅Negation.◌-◌ q p) 1/2 1/2))
+-- @generated ii₆
+abbrev pub ii₆ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p)))
+ii₆ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in let r' = Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p) in ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = Rationals⋅Addition.◌+◌ r r} {x' = r'} (◌⁻¹ {0} {X = ℚ} {x = r'} {y = Rationals⋅Addition.◌+◌ r r} (ℚ-distributivity' (Rationals⋅Negation.◌-◌ q p) 1/2 1/2))
 
--- @generated i₅
-abbrev pub i₅ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))))
-i₅ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in ℚ+-assoc p r r
+-- @generated i₆
+abbrev pub i₆ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))))
+i₆ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in ℚ+-assoc p r r
 
 -- @generated IV₄
 abbrev pub IV₄ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) q
-IV₄ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in let r' = Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p)) in let r'' = Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1ℚ (Rationals⋅Negation.◌-◌ q p)) in let r''' = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p r) r) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ r r)} {z = q} (i₅ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ r r)) {y = r'} {z = q} (ii₅ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = r''} {z = q} (iii₅ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ q p)} {z = q} (iv₄ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ q p)) {y = r'''} {z = q} (v₃ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''' {y = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ p)) q} {z = q} (vi₁ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p p) q) {y = Rationals⋅Addition.◌+◌ 0ℚ q} {z = q} (vii₁ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ 0ℚ q) {y = q} {z = q} (viii p q l) (refl {x = q}))))))))
+IV₄ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in let r' = Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) (Rationals⋅Negation.◌-◌ q p)) in let r'' = Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1ℚ (Rationals⋅Negation.◌-◌ q p)) in let r''' = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p r) r) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ r r)} {z = q} (i₆ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ r r)) {y = r'} {z = q} (ii₆ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = r''} {z = q} (iii₆ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ q p)} {z = q} (iv₄ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ q p)) {y = r'''} {z = q} (v₃ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''' {y = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ p)) q} {z = q} (vi₁ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p p) q) {y = Rationals⋅Addition.◌+◌ 0ℚ q} {z = q} (vii₁ p q l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ 0ℚ q) {y = q} {z = q} (viii p q l) (refl {x = q}))))))))
 
 -- @generated γ₂₂
 abbrev pub γ₂₂ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) q
-γ₂₂ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p r) r} {y = q} (IV₄ p q l) (III₉ p q l)
+γ₂₂ p q l = let r = Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p) in transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p r) r} {y = q} (IV₄ p q l) (III₁₈ p q l)
 
--- @generated γ₁₅
-abbrev pub γ₁₅ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)))
-γ₁₅ p q l = ℚ<-addition-preserves-order'' p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)) (II₁₂ p q l)
+-- @generated γ₁₁₁
+abbrev pub γ₁₁₁ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)))
+γ₁₁₁ p q l = ℚ<-addition-preserves-order'' p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)) (II₂₄ p q l)
 
 -- @generated bisect
 abbrev pub bisect : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p)))) ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Multiplication.◌*◌ 1/2 (Rationals⋅Negation.◌-◌ q p))) q)
-bisect p q l = record { pr₁ = γ₁₅ p q l ; pr₂ = γ₂₂ p q l }
+bisect p q l = record { pr₁ = γ₁₁₁ p q l ; pr₂ = γ₂₂ p q l }
 
 -- @generated ℚ-dense
 abbrev pub ℚ-dense : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → Sigma {0, 0} ℚ (λ x''. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p x'') ((Strict-Order-ℚ-ℚ).◌<◌ x'' q))
@@ -294,15 +296,15 @@ Strict-Order-Chain-ℚ-ℚ-ℚ = record { ◌<◌<◌ = self-◌<◌<◌ }
 abbrev pub ℚ<-trans : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (Strict-Order-ℚ-ℚ).◌<◌ p r
 ℚ<-trans r' r'' r''' α' β' = 𝔽<-trans (r').pr₁ (r'').pr₁ (r''').pr₁ α' β'
 
--- @generated γ₂
-abbrev pub γ₂ : (p : ℚ) → (q : ℚ) → (x : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x q) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x q) ((Strict-Order-ℚ-ℚ).◌<◌ q x))) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p x) ((Strict-Order-ℚ-ℚ).◌<◌ x q)
-γ₂ p q x l (inl z) = inr z
-γ₂ p q x l (inr (inl z)) = inl (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = q} {y = x} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = x} {y = q} z) l)
-γ₂ p q x l (inr (inr z)) = inl (ℚ<-trans p q x l z)
+-- @generated γ₃
+abbrev pub γ₃ : (p : ℚ) → (q : ℚ) → (x : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x q) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x q) ((Strict-Order-ℚ-ℚ).◌<◌ q x))) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p x) ((Strict-Order-ℚ-ℚ).◌<◌ x q)
+γ₃ p q x l (inl z) = inr z
+γ₃ p q x l (inr (inl z)) = inl (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = q} {y = x} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = x} {y = q} z) l)
+γ₃ p q x l (inr (inr z)) = inl (ℚ<-trans p q x l z)
 
 -- @generated located-property
 abbrev pub located-property : (p : ℚ) → (q : ℚ) → (x : ℚ) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ p q) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p x) ((Strict-Order-ℚ-ℚ).◌<◌ x q)
-located-property p q x l = γ₂ p q x l (ℚ-trichotomous x q)
+located-property p q x l = γ₃ p q x l (ℚ-trichotomous x q)
 
 -- @generated pa'₁
 abbrev pub pa'₁ : (x : ℤ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = x ; pr₂ = a }) → ℤ
@@ -368,37 +370,37 @@ abbrev pub 1/4<1/2 : (Strict-Order-ℚ-ℚ).◌<◌ 1/4 1/2
 abbrev pub 0<1/4 : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ 1/4
 0<1/4 = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (1/4).pr₁.pr₂)))) (pos zero)} }
 
--- @generated γ₁₂
-abbrev pub γ₁₂ : (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (e : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ p p
-γ₁₂ p 0<p e = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section p) {x = 0ℚ} {y = p} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = 0ℚ} e) 0<p
+-- @generated γ₁₇
+abbrev pub γ₁₇ : (p : ℚ) → (0<p : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (e : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ p p
+γ₁₇ p 0<p e = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section p) {x = 0ℚ} {y = p} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = 0ℚ} e) 0<p
 
 -- @generated ℚ<-positive-not-zero
 abbrev pub ℚ<-positive-not-zero : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p 0ℚ)
-ℚ<-positive-not-zero p 0<p e = ℚ<-irrefl p (γ₁₂ p 0<p e)
+ℚ<-positive-not-zero p 0<p e = ℚ<-irrefl p (γ₁₇ p 0<p e)
 
--- @generated iii₁
-abbrev pub iii₁ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (succℤ (◌+◌ (pos zero) (pos x))) (succℤ (◌+◌ (pos x) (pos zero)))
-iii₁ x y = ap {0, 0} {X = ℤ} {Y = ℤ} succℤ {x = ◌+◌ (pos zero) (pos x)} {x' = ◌+◌ (pos x) (pos zero)} (ℤ+-comm (pos zero) (pos x))
+-- @generated iii₂
+abbrev pub iii₂ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (succℤ (◌+◌ (pos zero) (pos x))) (succℤ (◌+◌ (pos x) (pos zero)))
+iii₂ x y = ap {0, 0} {X = ℤ} {Y = ℤ} succℤ {x = ◌+◌ (pos zero) (pos x)} {x' = ◌+◌ (pos x) (pos zero)} (ℤ+-comm (pos zero) (pos x))
 
--- @generated ii₁
-abbrev pub ii₁ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (succℤ (pos zero)) (pos x)) (succℤ (◌+◌ (pos zero) (pos x)))
-ii₁ x y = ℤ-left-succ (pos zero) (pos x)
+-- @generated ii₂
+abbrev pub ii₂ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (succℤ (pos zero)) (pos x)) (succℤ (◌+◌ (pos zero) (pos x)))
+ii₂ x y = ℤ-left-succ (pos zero) (pos x)
 
--- @generated i₁
-abbrev pub i₁ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (succℤ (◌*◌ (pos zero) (pos (succ y)))) (pos x)) (◌+◌ (succℤ (pos zero)) (pos x))
-i₁ x y = ap {0, 0} {X = ℤ} {Y = ℤ} (λ α'. ◌+◌ (succℤ α') (pos x)) {x = ◌*◌ (pos zero) (pos (succ y))} {x' = pos zero} (ℤ-zero-left-base (pos (succ y)))
+-- @generated i₂
+abbrev pub i₂ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (succℤ (◌*◌ (pos zero) (pos (succ y)))) (pos x)) (◌+◌ (succℤ (pos zero)) (pos x))
+i₂ x y = ap {0, 0} {X = ℤ} {Y = ℤ} (λ α'. ◌+◌ (succℤ α') (pos x)) {x = ◌*◌ (pos zero) (pos (succ y))} {x' = pos zero} (ℤ-zero-left-base (pos (succ y)))
 
--- @generated γ₃
-abbrev pub γ₃ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (succℤ (◌*◌ (pos zero) (pos (succ y)))) (pos x)) (◌*◌ (pos (succ x)) (pos (succ zero)))
-γ₃ x y = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (succℤ (◌*◌ (pos zero) (pos (succ y)))) (pos x)) {y = ◌+◌ (succℤ (pos zero)) (pos x)} {z = ◌*◌ (pos (succ x)) (pos (succ zero))} (i₁ x y) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (succℤ (pos zero)) (pos x)) {y = succℤ (◌+◌ (pos zero) (pos x))} {z = ◌*◌ (pos (succ x)) (pos (succ zero))} (ii₁ x y) (◌＝⟨◌⟩◌ {0} {X = ℤ} (succℤ (◌+◌ (pos zero) (pos x))) {y = succℤ (◌+◌ (pos x) (pos zero))} {z = ◌*◌ (pos (succ x)) (pos (succ zero))} (iii₁ x y) (refl {x = ◌*◌ (pos (succ x)) (pos (succ zero))})))
+-- @generated γ₄
+abbrev pub γ₄ : (x : ℕ) → (y : ℕ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (succℤ (◌*◌ (pos zero) (pos (succ y)))) (pos x)) (◌*◌ (pos (succ x)) (pos (succ zero)))
+γ₄ x y = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (succℤ (◌*◌ (pos zero) (pos (succ y)))) (pos x)) {y = ◌+◌ (succℤ (pos zero)) (pos x)} {z = ◌*◌ (pos (succ x)) (pos (succ zero))} (i₂ x y) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (succℤ (pos zero)) (pos x)) {y = succℤ (◌+◌ (pos zero) (pos x))} {z = ◌*◌ (pos (succ x)) (pos (succ zero))} (ii₂ x y) (◌＝⟨◌⟩◌ {0} {X = ℤ} (succℤ (◌+◌ (pos zero) (pos x))) {y = succℤ (◌+◌ (pos x) (pos zero))} {z = ◌*◌ (pos (succ x)) (pos (succ zero))} (iii₂ x y) (refl {x = ◌*◌ (pos (succ x)) (pos (succ zero))})))
 
 -- @generated ℚ-zero-less-than-positive
 abbrev pub ℚ-zero-less-than-positive : (x : ℕ) → (y : ℕ) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (toℚ record { pr₁ = pos (succ x) ; pr₂ = y })
-ℚ-zero-less-than-positive x y = toℚ-< record { pr₁ = pos zero ; pr₂ = zero } record { pr₁ = pos (succ x) ; pr₂ = y } record { pr₁ = x ; pr₂ = γ₃ x y }
+ℚ-zero-less-than-positive x y = toℚ-< record { pr₁ = pos zero ; pr₂ = zero } record { pr₁ = pos (succ x) ; pr₂ = y } record { pr₁ = x ; pr₂ = γ₄ x y }
 
--- @generated γ₁₃
-abbrev pub γ₁₃ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = α' }) → (nz : ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = α' } 0ℚ)) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (toℚ record { pr₁ = pos (succ a) ; pr₂ = x })
-γ₁₃ x a α' l nz = ℚ-zero-less-than-positive a x
+-- @generated γ₁₈
+abbrev pub γ₁₈ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = α' }) → (nz : ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = α' } 0ℚ)) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (toℚ record { pr₁ = pos (succ a) ; pr₂ = x })
+γ₁₈ x a α' l nz = ℚ-zero-less-than-positive a x
 
 -- @generated ◌≤ℚ◌
 abbrev pub ◌≤ℚ◌ : (p : ℚ) → (q : ℚ) → ◌̇ {0}
@@ -415,39 +417,39 @@ Order-ℚ-ℚ = record { ◌≤◌ = self-◌≤◌ }
 abbrev pub ℚ<-coarser-than-≤ : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Order-ℚ-ℚ).◌≤◌ p q
 ℚ<-coarser-than-≤ r r' l = 𝔽<-coarser-than-≤ (r).pr₁ (r').pr₁ l
 
--- @generated γ₁₁
-abbrev pub γ₁₁ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }
-γ₁₁ x a α' l = ℚ<-coarser-than-≤ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' } l
+-- @generated γ₁₆
+abbrev pub γ₁₆ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }
+γ₁₆ x a α' l = ℚ<-coarser-than-≤ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' } l
 
--- @generated I₁₆
-abbrev pub I₁₆ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → (Order-ℤ-ℤ).◌≤◌ (◌*◌ (pos zero) (pos (succ a))) (◌*◌ (negsucc x) (pos (succ zero)))
-I₁₆ x a α' l = l
+-- @generated I₂₅
+abbrev pub I₂₅ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → (Order-ℤ-ℤ).◌≤◌ (◌*◌ (pos zero) (pos (succ a))) (◌*◌ (negsucc x) (pos (succ zero)))
+I₂₅ x a α' l = l
 
 -- @generated IV₂
 abbrev pub IV₂ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → (Order-ℤ-ℤ).◌≤◌ (pos zero) (negsucc x)
-IV₂ x a α' l = transport₂ {0, 0, 0} {X = ℤ} {Y = ℤ} (Order-ℤ-ℤ).◌≤◌ {x = ◌*◌ (pos zero) (pos (succ a))} {x' = pos zero} {y = ◌+◌ (negsucc x) (pos zero)} {y' = negsucc x} (ℤ-zero-left-base (pos (succ a))) (ℤ-zero-right-neutral (negsucc x)) (I₁₆ x a α' l)
+IV₂ x a α' l = transport₂ {0, 0, 0} {X = ℤ} {Y = ℤ} (Order-ℤ-ℤ).◌≤◌ {x = ◌*◌ (pos zero) (pos (succ a))} {x' = pos zero} {y = ◌+◌ (negsucc x) (pos zero)} {y' = negsucc x} (ℤ-zero-left-base (pos (succ a))) (ℤ-zero-right-neutral (negsucc x)) (I₂₅ x a α' l)
 
 -- @generated γ'₃
 abbrev pub γ'₃ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → (k : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌+◌ (pos zero) (pos k)) (negsucc x)) → ◌＝◌ {0} {X = ℤ} (pos k) (negsucc x)
 γ'₃ x a α' l k e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos k) {y = ◌+◌ (pos zero) (pos k)} {z = negsucc x} (◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (pos zero) (pos k)} {y = pos k} (ℤ-zero-left-neutral (pos k))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (pos zero) (pos k)) {y = negsucc x} {z = negsucc x} e (refl {x = negsucc x}))
 
--- @generated γ₁₀
-abbrev pub γ₁₀ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → ¬◌ {0} ((Order-ℤ-ℤ).◌≤◌ (pos zero) (negsucc x))
-γ₁₀ x a α' l r = pos-not-negsucc (r).pr₁ x (γ'₃ x a α' l (r).pr₁ (r).pr₂)
+-- @generated γ₁₅
+abbrev pub γ₁₅ : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → (l : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' }) → ¬◌ {0} ((Order-ℤ-ℤ).◌≤◌ (pos zero) (negsucc x))
+γ₁₅ x a α' l r = pos-not-negsucc (r).pr₁ x (γ'₃ x a α' l (r).pr₁ (r).pr₂)
 
 -- @generated ℚ-num-neg-not-pos
 abbrev pub ℚ-num-neg-not-pos : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → ¬◌ {0} ((Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' })
-ℚ-num-neg-not-pos x a α' l = 𝟘-elim {0, 0} {A = 𝟘 {0}} (γ₁₀ x a α' l (IV₂ x a α' l))
+ℚ-num-neg-not-pos x a α' l = 𝟘-elim {0, 0} {A = 𝟘 {0}} (γ₁₅ x a α' l (IV₂ x a α' l))
 
 -- @generated ℚ-num-neg-not-pos'
 abbrev pub ℚ-num-neg-not-pos' : (x : ℕ) → (a : ℕ) → (α' : is-in-lowest-terms record { pr₁ = negsucc x ; pr₂ = a }) → ¬◌ {0} ((Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' })
-ℚ-num-neg-not-pos' x a α' l = ℚ-num-neg-not-pos x a α' (γ₁₁ x a α' l)
+ℚ-num-neg-not-pos' x a α' l = ℚ-num-neg-not-pos x a α' (γ₁₆ x a α' l)
 
 -- @generated ℚ-inv-preserves-pos-split
 abbrev pub ℚ-inv-preserves-pos-split : (pr₁ : ℤ) → (pr₂ : ℕ) → (pr₂' : is-in-lowest-terms record { pr₁ = pr₁ ; pr₂ = pr₂ }) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' }) → (nz : ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' } 0ℚ)) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (ℚ*-inv record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' } nz)
 ℚ-inv-preserves-pos-split (pos zero) a α' l nz = 𝟘-elim {0, 0} {A = (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (ℚ*-inv record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = α' } nz)} (nz (numerator-zero-is-zero record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = α' } (refl {x = pos zero})))
 ℚ-inv-preserves-pos-split (negsucc x) a α' l nz = 𝟘-elim {0, 0} {A = (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (ℚ*-inv record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = α' } nz)} (ℚ-num-neg-not-pos' x a α' l)
-ℚ-inv-preserves-pos-split (pos (succ x)) a α' l nz = γ₁₃ x a α' l nz
+ℚ-inv-preserves-pos-split (pos (succ x)) a α' l nz = γ₁₈ x a α' l nz
 
 -- @generated ℚ-inv-preserves-pos
 abbrev pub ℚ-inv-preserves-pos : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (nz : ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p 0ℚ)) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (ℚ*-inv p nz)
@@ -489,46 +491,46 @@ toℚ-≤ r r' l = Cases {0, 0, 0} {X = (Strict-Order-ℤ-ℤ).◌<◌ (◌*◌ 
 abbrev pub ℚ≤-split : (p : ℚ) → (q : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)
 ℚ≤-split r r' l = cases {0, 0, 0} {X = (Strict-Order-ℤ-ℤ).◌<◌ (◌*◌ (r).pr₁.pr₁ (pos (succ (r').pr₁.pr₂))) (◌*◌ (r').pr₁.pr₁ (pos (succ (r).pr₁.pr₂)))} {Y = ◌＝◌ {0} {X = ℤ} (◌*◌ (r).pr₁.pr₁ (pos (succ (r').pr₁.pr₂))) (◌*◌ (r').pr₁.pr₁ (pos (succ (r).pr₁.pr₂)))} {A = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℤ-ℤ).◌<◌ (◌*◌ (r).pr₁.pr₁ (pos (succ (r').pr₁.pr₂))) (◌*◌ (r').pr₁.pr₁ (pos (succ (r).pr₁.pr₂)))) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v'. ℕ)} (λ v'. ◌＝◌ {0} {X = ℕ} (hcf (abs (v').pr₁) (succ (v').pr₂)) (succ zero))} r record { pr₁ = record { pr₁ = (r').pr₁.pr₁ ; pr₂ = (r').pr₁.pr₂ } ; pr₂ = (r').pr₂ })} inl (λ e. inr (ℚ-＝ r record { pr₁ = record { pr₁ = (r').pr₁.pr₁ ; pr₂ = (r').pr₁.pr₂ } ; pr₂ = (r').pr₂ } e)) (ℤ≤-split (◌*◌ (r).pr₁.pr₁ (pos (succ (r').pr₁.pr₂))) (◌*◌ (r').pr₁.pr₁ (pos (succ (r).pr₁.pr₂))) l)
 
--- @generated II₆
-abbrev pub II₆ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ p q) → (l'' : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r)
-II₆ p q r l l'' = ℚ<-addition-preserves-order p q r l''
+-- @generated II₁₂
+abbrev pub II₁₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ p q) → (l'' : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r)
+II₁₂ p q r l l'' = ℚ<-addition-preserves-order p q r l''
 
--- @generated I₅
-abbrev pub I₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ p q) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r)
-I₅ p q r l (inl l'') = ℚ<-coarser-than-≤ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r) (II₆ p q r l l'')
-I₅ p q r l (inr e) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ p r)) {x = Rationals⋅Addition.◌+◌ p r} {y = Rationals⋅Addition.◌+◌ q r} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section r) {x = p} {x' = q} e) (ℚ≤-refl (Rationals⋅Addition.◌+◌ p r))
+-- @generated I₁₂
+abbrev pub I₁₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ p q) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r)
+I₁₂ p q r l (inl l'') = ℚ<-coarser-than-≤ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r) (II₁₂ p q r l l'')
+I₁₂ p q r l (inr e) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ p r)) {x = Rationals⋅Addition.◌+◌ p r} {y = Rationals⋅Addition.◌+◌ q r} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section r) {x = p} {x' = q} e) (ℚ≤-refl (Rationals⋅Addition.◌+◌ p r))
 
 -- @generated ℚ≤-addition-preserves-order
 abbrev pub ℚ≤-addition-preserves-order : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r)
-ℚ≤-addition-preserves-order p q r l = I₅ p q r l (ℚ≤-split p q l)
+ℚ≤-addition-preserves-order p q r l = I₁₂ p q r l (ℚ≤-split p q l)
 
--- @generated I₆
-abbrev pub I₆ : (p : ℚ) → (q : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ p q) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ p p) (Rationals⋅Negation.◌-◌ q p)
-I₆ p q l = ℚ≤-addition-preserves-order p q (Rationals⋅Negation.-◌ p) l
+-- @generated I₁₃
+abbrev pub I₁₃ : (p : ℚ) → (q : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ p q) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ p p) (Rationals⋅Negation.◌-◌ q p)
+I₁₃ p q l = ℚ≤-addition-preserves-order p q (Rationals⋅Negation.-◌ p) l
 
 -- @generated ℚ≤-difference-positive
 abbrev pub ℚ≤-difference-positive : (p : ℚ) → (q : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (Rationals⋅Negation.◌-◌ q p)
-ℚ≤-difference-positive p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Order-ℚ-ℚ).◌≤◌ section (Rationals⋅Negation.◌-◌ q p)) {x = Rationals⋅Negation.◌-◌ p p} {y = 0ℚ} (ℚ-inverse-sum-to-zero p) (I₆ p q l)
+ℚ≤-difference-positive p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Order-ℚ-ℚ).◌≤◌ section (Rationals⋅Negation.◌-◌ q p)) {x = Rationals⋅Negation.◌-◌ p p} {y = 0ℚ} (ℚ-inverse-sum-to-zero p) (I₁₃ p q l)
 
 -- @generated I-lem
 abbrev pub I-lem : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (Rationals⋅Negation.◌-◌ q p)
 I-lem p q r l₁ l₂ = ℚ≤-difference-positive p q l₁
 
--- @generated γ₅
-abbrev pub γ₅ : (p : 𝔽') → (pr₂ : is-in-lowest-terms p) → (q : 𝔽') → (pr₂' : is-in-lowest-terms q) → (l₁ : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = p ; pr₂ = pr₂ }) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = q ; pr₂ = pr₂' }) → (Order-ℚ-ℚ).◌≤◌ (toℚ record { pr₁ = pos zero ; pr₂ = zero }) (toℚ (Rationals⋅FractionsOperations.◌*◌ p q))
-γ₅ p pr₂ q pr₂' l₁ l₂ = toℚ-≤ record { pr₁ = pos zero ; pr₂ = zero } (Rationals⋅FractionsOperations.◌*◌ p q) (𝔽≤-pos-multiplication-preserves-order p q l₁ l₂)
+-- @generated γ₇
+abbrev pub γ₇ : (p : 𝔽') → (pr₂ : is-in-lowest-terms p) → (q : 𝔽') → (pr₂' : is-in-lowest-terms q) → (l₁ : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = p ; pr₂ = pr₂ }) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ record { pr₁ = q ; pr₂ = pr₂' }) → (Order-ℚ-ℚ).◌≤◌ (toℚ record { pr₁ = pos zero ; pr₂ = zero }) (toℚ (Rationals⋅FractionsOperations.◌*◌ p q))
+γ₇ p pr₂ q pr₂' l₁ l₂ = toℚ-≤ record { pr₁ = pos zero ; pr₂ = zero } (Rationals⋅FractionsOperations.◌*◌ p q) (𝔽≤-pos-multiplication-preserves-order p q l₁ l₂)
 
 -- @generated ℚ≤-pos-multiplication-preserves-order
 abbrev pub ℚ≤-pos-multiplication-preserves-order : (p : ℚ) → (q : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ 0ℚ p) → (x'' : (Order-ℚ-ℚ).◌≤◌ 0ℚ q) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p q)
-ℚ≤-pos-multiplication-preserves-order r r' l₁ l₂ = γ₅ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ l₁ l₂
+ℚ≤-pos-multiplication-preserves-order r r' l₁ l₂ = γ₇ (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ l₁ l₂
 
--- @generated I₇
-abbrev pub I₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r)
-I₇ p q r l₁ l₂ = ℚ≤-pos-multiplication-preserves-order (Rationals⋅Negation.◌-◌ q p) r (I-lem p q r l₁ l₂) l₂
+-- @generated I₁₄
+abbrev pub I₁₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r)
+I₁₄ p q r l₁ l₂ = ℚ≤-pos-multiplication-preserves-order (Rationals⋅Negation.◌-◌ q p) r (I-lem p q r l₁ l₂) l₂
 
--- @generated II₇
-abbrev pub II₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r))
-II₇ p q r l₁ l₂ = ℚ≤-addition-preserves-order 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r) (I₇ p q r l₁ l₂)
+-- @generated II₁₃
+abbrev pub II₁₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r))
+II₁₃ p q r l₁ l₂ = ℚ≤-addition-preserves-order 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r) (I₁₄ p q r l₁ l₂)
 
 -- @generated v₁
 abbrev pub v₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ) (Rationals⋅Multiplication.◌*◌ q r)
@@ -538,36 +540,36 @@ v₁ p q r l₁ l₂ = ℚ-zero-right-neutral (Rationals⋅Multiplication.◌*�
 abbrev pub iv₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ)
 iv₂ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)} {x' = 0ℚ} (ℚ-inverse-sum-to-zero' (Rationals⋅Multiplication.◌*◌ p r))
 
--- @generated iii₃
-abbrev pub iii₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)))
-iii₃ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ z (Rationals⋅Multiplication.◌*◌ p r))) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r} {x' = Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)} (ℚ-negation-dist-over-mult p r)
+-- @generated iii₄
+abbrev pub iii₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)))
+iii₄ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ z (Rationals⋅Multiplication.◌*◌ p r))) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r} {x' = Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)} (ℚ-negation-dist-over-mult p r)
 
--- @generated ii₃
-abbrev pub ii₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)))
-ii₃ p q r l₁ l₂ = ℚ+-assoc (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)
+-- @generated ii₄
+abbrev pub ii₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)))
+ii₄ p q r l₁ l₂ = ℚ+-assoc (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)
 
--- @generated i₃
-abbrev pub i₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r))
-i₃ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section (Rationals⋅Multiplication.◌*◌ p r)) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r} {x' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)} (ℚ-distributivity' r q (Rationals⋅Negation.-◌ p))
+-- @generated i₄
+abbrev pub i₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r))
+i₄ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section (Rationals⋅Multiplication.◌*◌ p r)) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r} {x' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)} (ℚ-distributivity' r q (Rationals⋅Negation.-◌ p))
 
 -- @generated IV
 abbrev pub IV : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ q r)
-IV p q r l₁ l₂ = let r' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)) in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)) in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r) in let r'''' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)) {y = r'''} {z = Rationals⋅Multiplication.◌*◌ q r} (i₃ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''' {y = r''} {z = Rationals⋅Multiplication.◌*◌ q r} (ii₃ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = r'} {z = Rationals⋅Multiplication.◌*◌ q r} (iii₃ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = r''''} {z = Rationals⋅Multiplication.◌*◌ q r} (iv₂ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'''' {y = Rationals⋅Multiplication.◌*◌ q r} {z = Rationals⋅Multiplication.◌*◌ q r} (v₁ p q r l₁ l₂) (refl {x = Rationals⋅Multiplication.◌*◌ q r})))))
+IV p q r l₁ l₂ = let r' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)) in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)) in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r) in let r'''' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)) {y = r'''} {z = Rationals⋅Multiplication.◌*◌ q r} (i₄ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''' {y = r''} {z = Rationals⋅Multiplication.◌*◌ q r} (ii₄ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = r'} {z = Rationals⋅Multiplication.◌*◌ q r} (iii₄ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = r''''} {z = Rationals⋅Multiplication.◌*◌ q r} (iv₂ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'''' {y = Rationals⋅Multiplication.◌*◌ q r} {z = Rationals⋅Multiplication.◌*◌ q r} (v₁ p q r l₁ l₂) (refl {x = Rationals⋅Multiplication.◌*◌ q r})))))
 
 -- @generated ℚ≤-pos-multiplication-preserves-order'
 abbrev pub ℚ≤-pos-multiplication-preserves-order' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (x'' : (Order-ℚ-ℚ).◌≤◌ 0ℚ r) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Multiplication.◌*◌ p r) (Rationals⋅Multiplication.◌*◌ q r)
-ℚ≤-pos-multiplication-preserves-order' p q r l₁ l₂ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Order-ℚ-ℚ).◌≤◌ {x = Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)} {x' = Rationals⋅Multiplication.◌*◌ p r} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)} {y' = Rationals⋅Multiplication.◌*◌ q r} (ℚ-zero-left-neutral (Rationals⋅Multiplication.◌*◌ p r)) (IV p q r l₁ l₂) (II₇ p q r l₁ l₂)
+ℚ≤-pos-multiplication-preserves-order' p q r l₁ l₂ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Order-ℚ-ℚ).◌≤◌ {x = Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)} {x' = Rationals⋅Multiplication.◌*◌ p r} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)} {y' = Rationals⋅Multiplication.◌*◌ q r} (ℚ-zero-left-neutral (Rationals⋅Multiplication.◌*◌ p r)) (IV p q r l₁ l₂) (II₁₃ p q r l₁ l₂)
 
--- @generated I₁₀
-abbrev pub I₁₀ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ q r) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)) → (x'' : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ q r) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q r)) → (Order-ℚ-ℚ).◌≤◌ p r
-I₁₀ p q r l₁ l₂ (inl k) (inl e) = ℚ<-coarser-than-≤ p r (ℚ<-trans p q r k e)
-I₁₀ p q r l₁ l₂ (inl k) (inr e) = ℚ<-coarser-than-≤ p r (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = q} {y = r} e k)
-I₁₀ p q r l₁ l₂ (inr k) (inl e) = ℚ<-coarser-than-≤ p r (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section r) {x = q} {y = p} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = q} k) e)
-I₁₀ p q r l₁ l₂ (inr k) (inr e) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Order-ℚ-ℚ).◌≤◌ p) {x = q} {y = r} e l₁
+-- @generated I₁₇
+abbrev pub I₁₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ q r) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)) → (x'' : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ q r) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q r)) → (Order-ℚ-ℚ).◌≤◌ p r
+I₁₇ p q r l₁ l₂ (inl k) (inl e) = ℚ<-coarser-than-≤ p r (ℚ<-trans p q r k e)
+I₁₇ p q r l₁ l₂ (inl k) (inr e) = ℚ<-coarser-than-≤ p r (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = q} {y = r} e k)
+I₁₇ p q r l₁ l₂ (inr k) (inl e) = ℚ<-coarser-than-≤ p r (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section r) {x = q} {y = p} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = q} k) e)
+I₁₇ p q r l₁ l₂ (inr k) (inr e) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Order-ℚ-ℚ).◌≤◌ p) {x = q} {y = r} e l₁
 
 -- @generated ℚ≤-trans
 abbrev pub ℚ≤-trans : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (x'' : (Order-ℚ-ℚ).◌≤◌ q r) → (Order-ℚ-ℚ).◌≤◌ p r
-ℚ≤-trans p q r l₁ l₂ = I₁₀ p q r l₁ l₂ (ℚ≤-split p q l₁) (ℚ≤-split q r l₂)
+ℚ≤-trans p q r l₁ l₂ = I₁₇ p q r l₁ l₂ (ℚ≤-split p q l₁) (ℚ≤-split q r l₂)
 
 -- @generated Order-Chain-ℚ-ℚ-ℚ
 abbrev pub Order-Chain-ℚ-ℚ-ℚ : Order-Chain {0, 0, 0, 0, 0} ℚ ℚ ℚ (Order-ℚ-ℚ).◌≤◌ (Order-ℚ-ℚ).◌≤◌
@@ -576,22 +578,22 @@ Order-Chain-ℚ-ℚ-ℚ = record { ◌≤◌≤◌ = self-◌≤◌≤◌ }
   self-◌≤◌≤◌ : ℚ → ℚ → ℚ → ◌̇ {0 ⊔ 0}
   self-◌≤◌≤◌ = λ p q r. ◌×'◌ {0, 0} ((Order-ℚ-ℚ).◌≤◌ p q) ((Order-ℚ-ℚ).◌≤◌ q r)
 
--- @generated I₁₂
-abbrev pub I₁₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)) → (Strict-Order-ℚ-ℚ).◌<◌ p r
-I₁₂ p q r l₁ l₂ (inl l) = ℚ<-trans p q r l l₂
-I₁₂ p q r l₁ l₂ (inr l) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section r) {x = q} {y = p} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = q} l) l₂
+-- @generated I₁₉
+abbrev pub I₁₉ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)) → (Strict-Order-ℚ-ℚ).◌<◌ p r
+I₁₉ p q r l₁ l₂ (inl l) = ℚ<-trans p q r l l₂
+I₁₉ p q r l₁ l₂ (inr l) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section r) {x = q} {y = p} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = q} l) l₂
 
 -- @generated ℚ≤-<-trans
 abbrev pub ℚ≤-<-trans : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (Strict-Order-ℚ-ℚ).◌<◌ p r
-ℚ≤-<-trans p q r l₁ l₂ = I₁₂ p q r l₁ l₂ (ℚ≤-split p q l₁)
+ℚ≤-<-trans p q r l₁ l₂ = I₁₉ p q r l₁ l₂ (ℚ≤-split p q l₁)
 
--- @generated I₁₃
-abbrev pub I₁₃ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ x x) (Rationals⋅Negation.◌-◌ y x)
-I₁₃ x y l = ℚ≤-addition-preserves-order x y (Rationals⋅Negation.-◌ x) l
+-- @generated I₂₁
+abbrev pub I₂₁ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ x x) (Rationals⋅Negation.◌-◌ y x)
+I₂₁ x y l = ℚ≤-addition-preserves-order x y (Rationals⋅Negation.-◌ x) l
 
--- @generated II₉
-abbrev pub II₉ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y)
-II₉ x y l = ℚ≤-addition-preserves-order (Rationals⋅Negation.◌-◌ x x) (Rationals⋅Negation.◌-◌ y x) (Rationals⋅Negation.-◌ y) (I₁₃ x y l)
+-- @generated II₁₆
+abbrev pub II₁₆ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y)
+II₁₆ x y l = ℚ≤-addition-preserves-order (Rationals⋅Negation.◌-◌ x x) (Rationals⋅Negation.◌-◌ y x) (Rationals⋅Negation.-◌ y) (I₂₁ x y l)
 
 -- @generated β
 abbrev pub β : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y) (Rationals⋅Negation.-◌ x)
@@ -601,67 +603,67 @@ abbrev pub β : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) 
 abbrev pub α : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) (Rationals⋅Negation.-◌ y)
 α x y l = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) {y = Rationals⋅Negation.◌-◌ 0ℚ y} {z = Rationals⋅Negation.-◌ y} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Negation.◌-◌ section y) {x = (toℚlemma record { pr₁ = ◌+◌ (◌*◌ (x).pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ x).pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ x).pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ x).pr₁.pr₁ (pos (x).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (x).pr₁.pr₂) (succ (Rationals⋅Negation.-◌ x).pr₁.pr₂)) }).pr₁} {x' = 0ℚ} (ℚ-inverse-sum-to-zero x)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ 0ℚ y) {y = Rationals⋅Negation.-◌ y} {z = Rationals⋅Negation.-◌ y} (ℚ-zero-left-neutral (Rationals⋅Negation.-◌ y)) (refl {x = Rationals⋅Negation.-◌ y}))
 
--- @generated III₆
-abbrev pub III₆ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → ◌＝◌ {1} {X = Type 0} ((Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y)) ((Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x))
-III₆ x y l = ap₂ {0, 0, 1} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Z = ◌̇ {0}} (Order-ℚ-ℚ).◌≤◌ {x₀ = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y} {x₁ = Rationals⋅Negation.-◌ y} {y₀ = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y} {y₁ = Rationals⋅Negation.-◌ x} (α x y l) (β x y l)
+-- @generated III₁₂
+abbrev pub III₁₂ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ x y) → ◌＝◌ {1} {X = Type 0} ((Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y)) ((Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x))
+III₁₂ x y l = ap₂ {0, 0, 1} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Z = ◌̇ {0}} (Order-ℚ-ℚ).◌≤◌ {x₀ = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y} {x₁ = Rationals⋅Negation.-◌ y} {y₀ = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y} {y₁ = Rationals⋅Negation.-◌ x} (α x y l) (β x y l)
 
 -- @generated ℚ≤-swap
 abbrev pub ℚ≤-swap : (x : ℚ) → (y : ℚ) → (x'' : (Order-ℚ-ℚ).◌≤◌ x y) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)
-ℚ≤-swap x y l = transport {1, 0} {X = ◌̇ {0}} (λ x''. x'') {x = (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y)} {y = (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)} (III₆ x y l) (II₉ x y l)
+ℚ≤-swap x y l = transport {1, 0} {X = ◌̇ {0}} (λ x''. x'') {x = (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ x x) y) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ y x) y)} {y = (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)} (III₁₂ x y l) (II₁₆ x y l)
 
--- @generated I₁₄
-abbrev pub I₁₄ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)
-I₁₄ x y l = ℚ≤-swap x y (ℚ<-coarser-than-≤ x y l)
+-- @generated I₂₃
+abbrev pub I₂₃ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)
+I₂₃ x y l = ℚ≤-swap x y (ℚ<-coarser-than-≤ x y l)
 
 -- @generated γ'₂
 abbrev pub γ'₂ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (ir : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} y x
 γ'₂ x y l ir = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} y {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)} {z = x} (ℚ-minus-minus y) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)) {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} {z = x} (ap {0, 0} {X = ℚ} {Y = ℚ} Rationals⋅Negation.-◌ {x = (toℚlemma record { pr₁ = -◌ (y).pr₁.pr₁ ; pr₂ = (y).pr₁.pr₂ }).pr₁} {x' = Rationals⋅Negation.-◌ x} ir) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)) {y = x} {z = x} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = x} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} (ℚ-minus-minus x)) (refl {x = x})))
 
--- @generated γ₉
-abbrev pub γ₉ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (x'' : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x))) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)
-γ₉ x y l (inl il) = il
-γ₉ x y l (inr ir) = 𝟘-elim {0, 0} {A = (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)} (ℚ<-irrefl x (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ x) {x = y} {y = x} (γ'₂ x y l ir) l))
+-- @generated γ₁₄
+abbrev pub γ₁₄ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (x'' : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x))) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)
+γ₁₄ x y l (inl il) = il
+γ₁₄ x y l (inr ir) = 𝟘-elim {0, 0} {A = (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)} (ℚ<-irrefl x (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ x) {x = y} {y = x} (γ'₂ x y l ir) l))
 
 -- @generated ℚ<-swap
 abbrev pub ℚ<-swap : (x : ℚ) → (y : ℚ) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)
-ℚ<-swap x y l = γ₉ x y l (ℚ≤-split (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x) (I₁₄ x y l))
+ℚ<-swap x y l = γ₁₄ x y l (ℚ≤-split (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x) (I₂₃ x y l))
 
--- @generated I₁₁
-abbrev pub I₁₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ q r) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ q r) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q r)) → (Strict-Order-ℚ-ℚ).◌<◌ p r
-I₁₁ p q r l₁ l₂ (inl l) = ℚ<-trans p q r l₁ l
-I₁₁ p q r l₁ l₂ (inr l) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = q} {y = r} l l₁
+-- @generated I₁₈
+abbrev pub I₁₈ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ q r) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ q r) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q r)) → (Strict-Order-ℚ-ℚ).◌<◌ p r
+I₁₈ p q r l₁ l₂ (inl l) = ℚ<-trans p q r l₁ l
+I₁₈ p q r l₁ l₂ (inr l) = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = q} {y = r} l l₁
 
 -- @generated ℚ<-≤-trans
 abbrev pub ℚ<-≤-trans : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Order-ℚ-ℚ).◌≤◌ q r) → (Strict-Order-ℚ-ℚ).◌<◌ p r
-ℚ<-≤-trans p q r l₁ l₂ = I₁₁ p q r l₁ l₂ (ℚ≤-split q r l₂)
+ℚ<-≤-trans p q r l₁ l₂ = I₁₈ p q r l₁ l₂ (ℚ≤-split q r l₂)
 
--- @generated III₇
-abbrev pub III₇ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y))
-III₇ x y l = ℚ<-swap (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x) l
+-- @generated III₁₄
+abbrev pub III₁₄ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y))
+III₁₄ x y l = ℚ<-swap (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x) l
 
--- @generated II₁₀
-abbrev pub II₁₀ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)) y
-II₁₀ x y l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = y} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)} (ℚ-minus-minus y)
+-- @generated II₁₈
+abbrev pub II₁₈ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)) y
+II₁₈ x y l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = y} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)} (ℚ-minus-minus y)
 
--- @generated I₁₅
-abbrev pub I₁₅ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)) x
-I₁₅ x y l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = x} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} (ℚ-minus-minus x)
+-- @generated I₂₄
+abbrev pub I₂₄ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)) x
+I₂₄ x y l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = x} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} (ℚ-minus-minus x)
 
 -- @generated ℚ<-swap'''
 abbrev pub ℚ<-swap''' : (x : ℚ) → (y : ℚ) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → (Strict-Order-ℚ-ℚ).◌<◌ x y
-ℚ<-swap''' x y l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} {x' = x} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)} {y' = y} (I₁₅ x y l) (II₁₀ x y l) (III₇ x y l)
+ℚ<-swap''' x y l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} {x' = x} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)} {y' = y} (I₂₄ x y l) (II₁₈ x y l) (III₁₄ x y l)
 
 -- @generated I-lem₁
 abbrev pub I-lem₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Negation.◌-◌ q p)
 I-lem₁ p q r l₁ l₂ = ℚ<-difference-positive p q l₁
 
--- @generated I₉
-abbrev pub I₉ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r)
-I₉ p q r l₁ l₂ = ℚ<-pos-multiplication-preserves-order (Rationals⋅Negation.◌-◌ q p) r (I-lem₁ p q r l₁ l₂) l₂
+-- @generated I₁₆
+abbrev pub I₁₆ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r)
+I₁₆ p q r l₁ l₂ = ℚ<-pos-multiplication-preserves-order (Rationals⋅Negation.◌-◌ q p) r (I-lem₁ p q r l₁ l₂) l₂
 
--- @generated II₈
-abbrev pub II₈ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r))
-II₈ p q r l₁ l₂ = ℚ<-addition-preserves-order 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r) (I₉ p q r l₁ l₂)
+-- @generated II₁₄
+abbrev pub II₁₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r))
+II₁₄ p q r l₁ l₂ = ℚ<-addition-preserves-order 0ℚ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r) (I₁₆ p q r l₁ l₂)
 
 -- @generated v₂
 abbrev pub v₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ) (Rationals⋅Multiplication.◌*◌ q r)
@@ -671,25 +673,25 @@ v₂ p q r l₁ l₂ = ℚ-zero-right-neutral (Rationals⋅Multiplication.◌*�
 abbrev pub iv₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ)
 iv₃ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)} {x' = 0ℚ} (ℚ-inverse-sum-to-zero' (Rationals⋅Multiplication.◌*◌ p r))
 
--- @generated iii₄
-abbrev pub iii₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)))
-iii₄ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ z (Rationals⋅Multiplication.◌*◌ p r))) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r} {x' = Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)} (ℚ-negation-dist-over-mult p r)
+-- @generated iii₅
+abbrev pub iii₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)))
+iii₅ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ z (Rationals⋅Multiplication.◌*◌ p r))) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r} {x' = Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)} (ℚ-negation-dist-over-mult p r)
 
--- @generated ii₄
-abbrev pub ii₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)))
-ii₄ p q r l₁ l₂ = ℚ+-assoc (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)
+-- @generated ii₅
+abbrev pub ii₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)))
+ii₅ p q r l₁ l₂ = ℚ+-assoc (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)
 
--- @generated i₄
-abbrev pub i₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r))
-i₄ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section (Rationals⋅Multiplication.◌*◌ p r)) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r} {x' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)} (ℚ-distributivity' r q (Rationals⋅Negation.-◌ p))
+-- @generated i₅
+abbrev pub i₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r))
+i₅ p q r l₁ l₂ = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section (Rationals⋅Multiplication.◌*◌ p r)) {x = Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ p)) r} {x' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)} (ℚ-distributivity' r q (Rationals⋅Negation.-◌ p))
 
 -- @generated IV₁
 abbrev pub IV₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ q r)
-IV₁ p q r l₁ l₂ = let r' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)) in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)) in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r) in let r'''' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)) {y = r'''} {z = Rationals⋅Multiplication.◌*◌ q r} (i₄ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''' {y = r''} {z = Rationals⋅Multiplication.◌*◌ q r} (ii₄ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = r'} {z = Rationals⋅Multiplication.◌*◌ q r} (iii₄ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = r''''} {z = Rationals⋅Multiplication.◌*◌ q r} (iv₃ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'''' {y = Rationals⋅Multiplication.◌*◌ q r} {z = Rationals⋅Multiplication.◌*◌ q r} (v₂ p q r l₁ l₂) (refl {x = Rationals⋅Multiplication.◌*◌ q r})))))
+IV₁ p q r l₁ l₂ = let r' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ p r)) (Rationals⋅Multiplication.◌*◌ p r)) in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r) (Rationals⋅Multiplication.◌*◌ p r)) in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.-◌ p) r)) (Rationals⋅Multiplication.◌*◌ p r) in let r'''' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ q r) 0ℚ in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)) {y = r'''} {z = Rationals⋅Multiplication.◌*◌ q r} (i₅ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''' {y = r''} {z = Rationals⋅Multiplication.◌*◌ q r} (ii₅ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = r'} {z = Rationals⋅Multiplication.◌*◌ q r} (iii₅ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = r''''} {z = Rationals⋅Multiplication.◌*◌ q r} (iv₃ p q r l₁ l₂) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'''' {y = Rationals⋅Multiplication.◌*◌ q r} {z = Rationals⋅Multiplication.◌*◌ q r} (v₂ p q r l₁ l₂) (refl {x = Rationals⋅Multiplication.◌*◌ q r})))))
 
 -- @generated ℚ<-pos-multiplication-preserves-order'
 abbrev pub ℚ<-pos-multiplication-preserves-order' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ p r) (Rationals⋅Multiplication.◌*◌ q r)
-ℚ<-pos-multiplication-preserves-order' p q r l₁ l₂ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)} {x' = Rationals⋅Multiplication.◌*◌ p r} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)} {y' = Rationals⋅Multiplication.◌*◌ q r} (ℚ-zero-left-neutral (Rationals⋅Multiplication.◌*◌ p r)) (IV₁ p q r l₁ l₂) (II₈ p q r l₁ l₂)
+ℚ<-pos-multiplication-preserves-order' p q r l₁ l₂ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p r)} {x' = Rationals⋅Multiplication.◌*◌ p r} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ q p) r) (Rationals⋅Multiplication.◌*◌ p r)} {y' = Rationals⋅Multiplication.◌*◌ q r} (ℚ-zero-left-neutral (Rationals⋅Multiplication.◌*◌ p r)) (IV₁ p q r l₁ l₂) (II₁₄ p q r l₁ l₂)
 
 -- @generated d
 abbrev pub d : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → ℚ
@@ -707,17 +709,17 @@ abbrev pub γ₄₁ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).�
 abbrev pub 0<1/3 : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ 1/3
 0<1/3 = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (1/3).pr₁.pr₂)))) (pos zero)} }
 
--- @generated I₁₇
-abbrev pub I₁₇ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (d x y l)
-I₁₇ x y l = ℚ<-difference-positive x y l
+-- @generated I₂₉
+abbrev pub I₂₉ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (d x y l)
+I₂₉ x y l = ℚ<-difference-positive x y l
 
--- @generated II₁₁
-abbrev pub II₁₁ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)
-II₁₁ x y l = ℚ<-pos-multiplication-preserves-order (Rationals⋅Negation.◌-◌ y x) 1/3 (I₁₇ x y l) 0<1/3
+-- @generated II₂₂
+abbrev pub II₂₂ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)
+II₂₂ x y l = ℚ<-pos-multiplication-preserves-order (Rationals⋅Negation.◌-◌ y x) 1/3 (I₂₉ x y l) 0<1/3
 
 -- @generated V'
 abbrev pub V' : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3))
-V' x y l = ℚ<-addition-preserves-order'' (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 2/3)) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3) (II₁₁ x y l)
+V' x y l = ℚ<-addition-preserves-order'' (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 2/3)) (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3) (II₂₂ x y l)
 
 -- @generated VI
 abbrev pub VI : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) y
@@ -727,9 +729,9 @@ VI x y l = let r = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (y).pr₁.pr₁ 
 abbrev pub γ₃₁ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3)) y
 γ₃₁ x y l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 2/3))) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)} {y = y} (VI x y l) (V' x y l)
 
--- @generated III₈
-abbrev pub III₈ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3))
-III₈ x y l = let r = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3 in ℚ<-addition-preserves-order'' (Rationals⋅Addition.◌+◌ x r) r (II₁₁ x y l)
+-- @generated III₁₆
+abbrev pub III₁₆ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3))
+III₁₆ x y l = let r = Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3 in ℚ<-addition-preserves-order'' (Rationals⋅Addition.◌+◌ x r) r (II₂₂ x y l)
 
 -- @generated IV₃
 abbrev pub IV₃ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3))
@@ -737,73 +739,617 @@ IV₃ x y l = let r = Naturals⋅HCF.i₂ (succ (succ (succ (succ (succ (succ ze
 
 -- @generated γ₂₁
 abbrev pub γ₂₁ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3))
-γ₂₁ x y l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3))) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)} {y = Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3)} (IV₃ x y l) (III₈ x y l)
+γ₂₁ x y l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3))) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)) (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3)} {y = Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 2/3)} (IV₃ x y l) (III₁₆ x y l)
 
--- @generated γ₁₄
-abbrev pub γ₁₄ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ x (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3))
-γ₁₄ x y l = ℚ<-addition-preserves-order'' x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3) (II₁₁ x y l)
+-- @generated γ₁₁₀
+abbrev pub γ₁₁₀ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (Strict-Order-ℚ-ℚ).◌<◌ x (Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (d x y l) 1/3))
+γ₁₁₀ x y l = ℚ<-addition-preserves-order'' x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3) (II₂₂ x y l)
 
 -- @generated trisect
 abbrev pub trisect : (x : ℚ) → (y : ℚ) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ x y) → Sigma {0, 0} (◌×'◌ {0, 0} ℚ ℚ) (λ patternInTele0. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x (patternInTele0).pr₁) (◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ (patternInTele0).pr₁ (patternInTele0).pr₂) (◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ (patternInTele0).pr₂ y) (◌×'◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ y (patternInTele0).pr₁) (Rationals⋅Multiplication.◌*◌ 2/3 (Rationals⋅Negation.◌-◌ y x))) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (patternInTele0).pr₂ x) (Rationals⋅Multiplication.◌*◌ 2/3 (Rationals⋅Negation.◌-◌ y x)))))))
-trisect x y l = record { pr₁ = record { pr₁ = Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3) ; pr₂ = Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 2/3) } ; pr₂ = record { pr₁ = γ₁₄ x y l ; pr₂ = record { pr₁ = γ₂₁ x y l ; pr₂ = record { pr₁ = γ₃₁ x y l ; pr₂ = record { pr₁ = γ₄₁ x y l ; pr₂ = γ₅₁ x y l } } } } }
+trisect x y l = record { pr₁ = record { pr₁ = Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 1/3) ; pr₂ = Rationals⋅Addition.◌+◌ x (Rationals⋅Multiplication.◌*◌ (Rationals⋅Negation.◌-◌ y x) 2/3) } ; pr₂ = record { pr₁ = γ₁₁₀ x y l ; pr₂ = record { pr₁ = γ₂₁ x y l ; pr₂ = record { pr₁ = γ₃₁ x y l ; pr₂ = record { pr₁ = γ₄₁ x y l ; pr₂ = γ₅₁ x y l } } } } }
 
--- @generated III₅
-abbrev pub III₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)) (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r))
-III₅ p q r l = ℚ<-addition-preserves-order (Rationals⋅Negation.◌-◌ p q) r (Rationals⋅Negation.◌-◌ q r) l
+-- @generated III₈
+abbrev pub III₈ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)) (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r))
+III₈ p q r l = ℚ<-addition-preserves-order (Rationals⋅Negation.◌-◌ p q) r (Rationals⋅Negation.◌-◌ q r) l
 
--- @generated II₅
-abbrev pub II₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r)) q
-II₅ p q r l = let r' = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (q).pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (pos (q).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (q).pr₁.pr₂) (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂)) } in let r'' = Rationals⋅Addition.◌+◌ r (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) q) in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.-◌ r)) q in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r)) {y = r''} {z = q} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ r) {x = record { pr₁ = record { pr₁ = (Rationals⋅Negation.◌-◌ q r).pr₁.pr₁ ; pr₂ = (r').pr₁.pr₁.pr₂ } ; pr₂ = (r').pr₁.pr₂ }} {x' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) q} (ℚ+-comm q (Rationals⋅Negation.-◌ r))) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = r'''} {z = q} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = r'''} {y = r''} (ℚ+-assoc r (Rationals⋅Negation.-◌ r) q)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ r r) q) {y = Rationals⋅Addition.◌+◌ 0ℚ q} {z = q} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section q) {x = (toℚlemma record { pr₁ = ◌+◌ (◌*◌ (r).pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (pos (r).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (r).pr₁.pr₂) (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂)) }).pr₁} {x' = 0ℚ} (ℚ-inverse-sum-to-zero r)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ 0ℚ q) {y = q} {z = q} (ℚ-zero-left-neutral q) (refl {x = q}))))
+-- @generated II₁₁
+abbrev pub II₁₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r)) q
+II₁₁ p q r l = let r' = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (q).pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (pos (q).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (q).pr₁.pr₂) (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂)) } in let r'' = Rationals⋅Addition.◌+◌ r (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) q) in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.-◌ r)) q in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r)) {y = r''} {z = q} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ r) {x = record { pr₁ = record { pr₁ = (Rationals⋅Negation.◌-◌ q r).pr₁.pr₁ ; pr₂ = (r').pr₁.pr₁.pr₂ } ; pr₂ = (r').pr₁.pr₂ }} {x' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) q} (ℚ+-comm q (Rationals⋅Negation.-◌ r))) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = r'''} {z = q} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = r'''} {y = r''} (ℚ+-assoc r (Rationals⋅Negation.-◌ r) q)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ r r) q) {y = Rationals⋅Addition.◌+◌ 0ℚ q} {z = q} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Addition.◌+◌ section q) {x = (toℚlemma record { pr₁ = ◌+◌ (◌*◌ (r).pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ r).pr₁.pr₁ (pos (r).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (r).pr₁.pr₂) (succ (Rationals⋅Negation.-◌ r).pr₁.pr₂)) }).pr₁} {x' = 0ℚ} (ℚ-inverse-sum-to-zero r)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ 0ℚ q) {y = q} {z = q} (ℚ-zero-left-neutral q) (refl {x = q}))))
 
 -- @generated iv₁
 abbrev pub iv₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Negation.-◌ r))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ r))
 iv₁ p q r l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = Rationals⋅Addition.◌+◌ 0ℚ (Rationals⋅Negation.-◌ r)} {x' = Rationals⋅Negation.-◌ r} (ℚ-zero-left-neutral (Rationals⋅Negation.-◌ r))
 
--- @generated iii₂
-abbrev pub iii₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) r)) (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ 0ℚ r))
-iii₂ p q r l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ z r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q} {x' = 0ℚ} (ℚ-inverse-sum-to-zero' q)
+-- @generated iii₃
+abbrev pub iii₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) r)) (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ 0ℚ r))
+iii₃ p q r l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ z. Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ z r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q} {x' = 0ℚ} (ℚ-inverse-sum-to-zero' q)
 
--- @generated ii₂
-abbrev pub ii₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ r)))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) (Rationals⋅Negation.-◌ r)))
-ii₂ p q r l = let r' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ r)) in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) (Rationals⋅Negation.-◌ r) in ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = r'} {x' = r''} (◌⁻¹ {0} {X = ℚ} {x = r''} {y = r'} (ℚ+-assoc (Rationals⋅Negation.-◌ q) q (Rationals⋅Negation.-◌ r)))
+-- @generated ii₃
+abbrev pub ii₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ r)))) (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) (Rationals⋅Negation.-◌ r)))
+ii₃ p q r l = let r' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ r)) in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) (Rationals⋅Negation.-◌ r) in ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = r'} {x' = r''} (◌⁻¹ {0} {X = ℚ} {x = r''} {y = r'} (ℚ+-assoc (Rationals⋅Negation.-◌ q) q (Rationals⋅Negation.-◌ r)))
 
--- @generated i₂
-abbrev pub i₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ q)) (Rationals⋅Negation.◌-◌ q r)) (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.◌-◌ q r)))
-i₂ p q r l = ℚ+-assoc p (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.◌-◌ q r)
+-- @generated i₃
+abbrev pub i₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ q)) (Rationals⋅Negation.◌-◌ q r)) (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.◌-◌ q r)))
+i₃ p q r l = ℚ+-assoc p (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.◌-◌ q r)
 
--- @generated I₄
-abbrev pub I₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)) (Rationals⋅Negation.◌-◌ p r)
-I₄ p q r l = let r' = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.◌-◌ q r)) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)) {y = r'} {z = Rationals⋅Negation.◌-◌ p r} (i₂ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) (Rationals⋅Negation.-◌ r))} {z = Rationals⋅Negation.◌-◌ p r} (ii₂ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) r)) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ 0ℚ r)} {z = Rationals⋅Negation.◌-◌ p r} (iii₂ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ 0ℚ r)) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ r)} {z = Rationals⋅Negation.◌-◌ p r} (iv₁ p q r l) (refl {x = Rationals⋅Negation.◌-◌ p r}))))
+-- @generated I₁₁
+abbrev pub I₁₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)) (Rationals⋅Negation.◌-◌ p r)
+I₁₁ p q r l = let r' = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.◌-◌ q r)) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)) {y = r'} {z = Rationals⋅Negation.◌-◌ p r} (i₃ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r' {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) (Rationals⋅Negation.-◌ r))} {z = Rationals⋅Negation.◌-◌ p r} (ii₃ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) q) r)) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ 0ℚ r)} {z = Rationals⋅Negation.◌-◌ p r} (iii₃ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ 0ℚ r)) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ r)} {z = Rationals⋅Negation.◌-◌ p r} (iv₁ p q r l) (refl {x = Rationals⋅Negation.◌-◌ p r}))))
 
 -- @generated ℚ<-swap'
 abbrev pub ℚ<-swap' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p r) q
-ℚ<-swap' p q r l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)} {x' = Rationals⋅Negation.◌-◌ p r} {y = Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r)} {y' = q} (I₄ p q r l) (II₅ p q r l) (III₅ p q r l)
+ℚ<-swap' p q r l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q r)} {x' = Rationals⋅Negation.◌-◌ p r} {y = Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ q r)} {y' = q} (I₁₁ p q r l) (II₁₁ p q r l) (III₈ p q r l)
 
 -- @generated ℚ<-adding
 abbrev pub ℚ<-adding : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ r s) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q s)
 ℚ<-adding r' r'' r''' r'''' l₁ l₂ = toℚ-< (Rationals⋅FractionsOperations.◌+◌ (r').pr₁ (r''').pr₁) (Rationals⋅FractionsOperations.◌+◌ (r'').pr₁ (r'''').pr₁) (𝔽<-adding (r').pr₁ (r'').pr₁ (r''').pr₁ (r'''').pr₁ l₁ l₂)
 
--- @generated II₄
-abbrev pub II₄ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q q)
-II₄ p q l = ℚ<-addition-preserves-order p q (Rationals⋅Negation.-◌ q) l
+-- @generated II₁₀
+abbrev pub II₁₀ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ q q)
+II₁₀ p q l = ℚ<-addition-preserves-order p q (Rationals⋅Negation.-◌ q) l
 
--- @generated γ₈
-abbrev pub γ₈ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) 0ℚ
-γ₈ p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q)) {x = Rationals⋅Negation.◌-◌ q q} {y = 0ℚ} (ℚ-inverse-sum-to-zero q) (II₄ p q l)
+-- @generated γ₁₃
+abbrev pub γ₁₃ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) 0ℚ
+γ₁₃ p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q)) {x = Rationals⋅Negation.◌-◌ q q} {y = 0ℚ} (ℚ-inverse-sum-to-zero q) (II₁₀ p q l)
 
 -- @generated ℚ<-difference-positive'
 abbrev pub ℚ<-difference-positive' : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) 0ℚ
-ℚ<-difference-positive' p q l = γ₈ p q l
+ℚ<-difference-positive' p q l = γ₁₃ p q l
 
--- @generated I₃
-abbrev pub I₃ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ q 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ q p) (Rationals⋅Addition.◌+◌ 0ℚ p)
-I₃ p q l = ℚ<-addition-preserves-order q 0ℚ p l
+-- @generated I₄
+abbrev pub I₄ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ q 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ q p) (Rationals⋅Addition.◌+◌ 0ℚ p)
+I₄ p q l = ℚ<-addition-preserves-order q 0ℚ p l
 
--- @generated γ₇
-abbrev pub γ₇ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ q 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) p
-γ₇ p q l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ q p} {x' = Rationals⋅Addition.◌+◌ p q} {y = Rationals⋅Addition.◌+◌ 0ℚ p} {y' = p} (ℚ+-comm q p) (ℚ-zero-left-neutral p) (I₃ p q l)
+-- @generated γ₉
+abbrev pub γ₉ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ q 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) p
+γ₉ p q l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ q p} {x' = Rationals⋅Addition.◌+◌ p q} {y = Rationals⋅Addition.◌+◌ 0ℚ p} {y' = p} (ℚ+-comm q p) (ℚ-zero-left-neutral p) (I₄ p q l)
 
 -- @generated ℚ<-subtraction-preserves-order'
 abbrev pub ℚ<-subtraction-preserves-order' : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ q 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) p
-ℚ<-subtraction-preserves-order' p q l = γ₇ p q l
+ℚ<-subtraction-preserves-order' p q l = γ₉ p q l
+
+-- @generated halving-preserves-order'
+abbrev pub halving-preserves-order' : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ 1/2 p)
+halving-preserves-order' p l = ℚ<-pos-multiplication-preserves-order 1/2 p 0<1/2 l
+
+-- @generated I₃₁
+abbrev pub I₃₁ : (p : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ 1/2 p)
+I₃₁ p l = halving-preserves-order' p l
+
+-- @generated II₂₃
+abbrev pub II₂₃ : (p : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ 1/2 p) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 p) (Rationals⋅Multiplication.◌*◌ 1/2 p))
+II₂₃ p l = ℚ<-addition-preserves-order'' (Rationals⋅Multiplication.◌*◌ 1/2 p) (Rationals⋅Multiplication.◌*◌ 1/2 p) (I₃₁ p l)
+
+-- @generated III₁₇
+abbrev pub III₁₇ : (p : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 p) (Rationals⋅Multiplication.◌*◌ 1/2 p)) p
+III₁₇ p l = let r = Naturals⋅Division.I₈ (succ (succ (succ (succ zero)))) (succ (succ (succ zero))) (succ (succ (succ zero))) zero (succ (succ (succ zero))) (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = succ (succ zero)} {x' = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (succ (succ (succ (succ zero))))) (succ (succ zero))} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = succ zero} {x' = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (succ (succ (succ (succ zero))))) (succ zero)} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = zero} {x' = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (succ (succ (succ (succ zero))))) zero} (Naturals⋅Division.I₇ (succ (succ (succ (succ zero)))) (succ (succ (succ zero))))))) (Naturals⋅Division.II₂ (succ (succ (succ (succ zero)))) (succ (succ (succ zero)))) (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = succ (succ zero)} {x' = succ (succ zero)} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = succ zero} {x' = succ zero} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = zero} {x' = zero} (unique-least zero (Naturals⋅Division.II₂ (succ (succ (succ (succ zero)))) (succ (succ (succ zero)))))))) in let r' = Naturals⋅HCF.γ zero (succ (succ (succ (succ zero)))) (succ (succ (succ (succ zero)))) record { pr₁ = zero ; pr₂ = refl {x = Naturals⋅Multiplication.◌*◌ (succ (succ (succ (succ zero)))) zero} } record { pr₁ = succ zero ; pr₂ = refl {x = Naturals⋅Multiplication.◌*◌ (succ (succ (succ (succ zero)))) (succ zero)} } (Naturals⋅HCF.γ₄ (λ y l''. Ordinals⋅Notions.h {0, 0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ (λ x x''. (y'' : ℕ) → Sigma {0, 0} ℕ (λ h''. is-hcf h'' x y'')) (λ x x''. step x) y (unique-from-𝟘 {0, 0} {A = is-accessible {0, 0} {X = ℕ} (Strict-Order-ℕ-ℕ).◌<◌ y} l'')) (succ (succ (succ (succ zero))))) in let r'' = Naturals⋅HCF.i₂ (succ (succ (succ (succ zero)))) (succ (succ (succ (succ zero)))) (succ zero) zero (succ (succ (succ (succ zero)))) r (succ zero) (refl {x = Naturals⋅Multiplication.◌*◌ (succ (succ (succ (succ zero)))) (succ zero)}) zero (refl {x = Naturals⋅Multiplication.◌*◌ (succ (succ (succ (succ zero)))) zero}) r' in let r''' = Naturals⋅Multiplication.◌*◌ (succ (succ (succ (succ zero)))) (succ zero) in let r'''' = Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/2 1/2) p in let r''''' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 p) (Rationals⋅Multiplication.◌*◌ 1/2 p) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''''' {y = r''''} {z = p} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = r''''} {y = r'''''} (ℚ-distributivity' p 1/2 1/2)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'''' {y = Rationals⋅Multiplication.◌*◌ 1ℚ p} {z = p} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Multiplication.◌*◌ section p) {x = record { pr₁ = record { pr₁ = pos (succ zero) ; pr₂ = zero } ; pr₂ = coprime-to-coprime' (succ zero) (succ zero) (goal (succ (succ (succ zero))) (succ (succ (succ (succ zero)))) (succ (succ (succ zero))) (succ zero) (refl {x = r'''}) (succ zero) r'' (Naturals⋅HCF.γ (succ (succ (succ (succ zero)))) (succ (succ (succ (succ zero)))) (succ (succ (succ (succ zero)))) record { pr₁ = succ zero ; pr₂ = r'' } record { pr₁ = succ zero ; pr₂ = refl {x = r'''} } (Naturals⋅HCF.II₂ (succ (succ (succ (succ zero)))) (succ (succ (succ (succ zero)))) (succ zero) zero (succ (succ (succ (succ zero)))) r (succ zero) (refl {x = r'''}) zero (refl {x = Naturals⋅Multiplication.◌*◌ (succ (succ (succ (succ zero)))) zero}) r'))) }} {x' = 1ℚ} 1/2+1/2) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ 1ℚ p) {y = p} {z = p} (ℚ-mult-left-id p) (refl {x = p})))
+
+-- @generated half-of-pos-is-less
+abbrev pub half-of-pos-is-less : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ 1/2 p) p
+half-of-pos-is-less p l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ 1/2 p)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/2 p) (Rationals⋅Multiplication.◌*◌ 1/2 p)} {y = p} (III₁₇ p l) (II₂₃ p l)
+
+-- @generated III₁₀
+abbrev pub III₁₀ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ p r) (Rationals⋅Multiplication.◌*◌ q r)
+III₁₀ p q r l₁ l₂ = ℚ<-pos-multiplication-preserves-order' p q r l₁ l₂
+
+-- @generated ℚ<-pos-multiplication-preserves-order''
+abbrev pub ℚ<-pos-multiplication-preserves-order'' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ r p) (Rationals⋅Multiplication.◌*◌ r q)
+ℚ<-pos-multiplication-preserves-order'' p q r l₁ l₂ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Multiplication.◌*◌ p r} {x' = Rationals⋅Multiplication.◌*◌ r p} {y = Rationals⋅Multiplication.◌*◌ q r} {y' = Rationals⋅Multiplication.◌*◌ r q} (ℚ*-comm p r) (ℚ*-comm q r) (III₁₀ p q r l₁ l₂)
+
+-- @generated I₃
+abbrev pub I₃ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p q)
+I₃ p q l = ℚ<-addition-preserves-order'' p q l
+
+-- @generated II₅
+abbrev pub II₅ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q)
+II₅ p q l = ℚ<-addition-preserves-order p (Rationals⋅Addition.◌+◌ p q) (Rationals⋅Negation.-◌ q) (I₃ p q l)
+
+-- @generated III₆
+abbrev pub III₆ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q) p
+III₆ p q l = let r = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (q).pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ q).pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ q).pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ q).pr₁.pr₁ (pos (q).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (q).pr₁.pr₂) (succ (Rationals⋅Negation.-◌ q).pr₁.pr₂)) } in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ q))} {z = p} (ℚ+-assoc p q (Rationals⋅Negation.-◌ q)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ q q)) {y = Rationals⋅Addition.◌+◌ p 0ℚ} {z = p} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = record { pr₁ = record { pr₁ = (Rationals⋅Negation.◌-◌ q q).pr₁.pr₁ ; pr₂ = (r).pr₁.pr₁.pr₂ } ; pr₂ = (r).pr₁.pr₂ }} {x' = 0ℚ} (ℚ-inverse-sum-to-zero q)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p 0ℚ) {y = p} {z = p} (ℚ-zero-right-neutral p) (refl {x = p})))
+
+-- @generated ℚ<-subtraction-preserves-order
+abbrev pub ℚ<-subtraction-preserves-order : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) p
+ℚ<-subtraction-preserves-order p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q)) {x = Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q} {y = p} (III₆ p q l) (II₅ p q l)
+
+-- @generated III₅
+abbrev pub III₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ q r)
+III₅ p q r l₁ = ℚ<-addition-preserves-order p q r l₁
+
+-- @generated ℚ<-addition-preserves-order'''
+abbrev pub ℚ<-addition-preserves-order''' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ r p) (Rationals⋅Addition.◌+◌ r q)
+ℚ<-addition-preserves-order''' p q r l₁ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ p r} {x' = Rationals⋅Addition.◌+◌ r p} {y = Rationals⋅Addition.◌+◌ q r} {y' = Rationals⋅Addition.◌+◌ r q} (ℚ+-comm p r) (ℚ+-comm q r) (III₅ p q r l₁)
+
+-- @generated III₇
+abbrev pub III₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) q) (Rationals⋅Addition.◌+◌ r q)
+III₇ p q r l = ℚ<-addition-preserves-order (Rationals⋅Negation.◌-◌ p q) r q l
+
+-- @generated I₇
+abbrev pub I₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) q) p
+I₇ p q r l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = p} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) q} (ℚ-inverse-intro'''' p q)
+
+-- @generated γ₁₀
+abbrev pub γ₁₀ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)
+γ₁₀ p q r l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ p q) q} {x' = p} {y = Rationals⋅Addition.◌+◌ r q} {y' = Rationals⋅Addition.◌+◌ q r} (I₇ p q r l) (ℚ+-comm r q) (III₇ p q r l)
+
+-- @generated ℚ<-subtraction-order
+abbrev pub ℚ<-subtraction-order : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)
+ℚ<-subtraction-order p q r l = γ₁₀ p q r l
+
+-- @generated 0<1
+abbrev pub 0<1 : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ 1ℚ
+0<1 = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (1ℚ).pr₁.pr₂)))) (pos zero)} }
+
+-- @generated quarter-preserves-order'
+abbrev pub quarter-preserves-order' : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ 1/4 p)
+quarter-preserves-order' p l = ℚ<-pos-multiplication-preserves-order 1/4 p 0<1/4 l
+
+-- @generated I₃₄
+abbrev pub I₃₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (l₃ : (Strict-Order-ℚ-ℚ).◌<◌ r s) → (Strict-Order-ℚ-ℚ).◌<◌ p r
+I₃₄ p q r s l₁ l₂ l₃ = ℚ<-trans p q r l₁ l₂
+
+-- @generated ℚ<-trans₂
+abbrev pub ℚ<-trans₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (x''' : (Strict-Order-ℚ-ℚ).◌<◌ r s) → (Strict-Order-ℚ-ℚ).◌<◌ p s
+ℚ<-trans₂ p q r s l₁ l₂ l₃ = ℚ<-trans p r s (I₃₄ p q r s l₁ l₂ l₃) l₃
+
+-- @generated II₂₅
+abbrev pub II₂₅ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ a b) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ b c) → (l₃ : (Strict-Order-ℚ-ℚ).◌<◌ c d') → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ b) (Rationals⋅Negation.-◌ a)
+II₂₅ a b c d' l₁ l₂ l₃ = ℚ<-swap a b l₁
+
+-- @generated III₁₉
+abbrev pub III₁₉ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ a b) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ b c) → (l₃ : (Strict-Order-ℚ-ℚ).◌<◌ c d') → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ b) d') (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a) d')
+III₁₉ a b c d' l₁ l₂ l₃ = ℚ<-addition-preserves-order (Rationals⋅Negation.-◌ b) (Rationals⋅Negation.-◌ a) d' (II₂₅ a b c d' l₁ l₂ l₃)
+
+-- @generated IV₅
+abbrev pub IV₅ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ a b) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ b c) → (l₃ : (Strict-Order-ℚ-ℚ).◌<◌ c d') → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ d' b) (Rationals⋅Negation.◌-◌ d' a)
+IV₅ a b c d' l₁ l₂ l₃ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ b) d'} {x' = Rationals⋅Addition.◌+◌ d' (Rationals⋅Negation.-◌ b)} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a) d'} {y' = Rationals⋅Addition.◌+◌ d' (Rationals⋅Negation.-◌ a)} (ℚ+-comm (Rationals⋅Negation.-◌ b) d') (ℚ+-comm (Rationals⋅Negation.-◌ a) d') (III₁₉ a b c d' l₁ l₂ l₃)
+
+-- @generated I₃₃
+abbrev pub I₃₃ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ a b) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ b c) → (l₃ : (Strict-Order-ℚ-ℚ).◌<◌ c d') → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ c b) (Rationals⋅Negation.◌-◌ d' b)
+I₃₃ a b c d' l₁ l₂ l₃ = ℚ<-addition-preserves-order c d' (Rationals⋅Negation.-◌ b) l₃
+
+-- @generated γ₂₃
+abbrev pub γ₂₃ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ a b) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ b c) → (l₃ : (Strict-Order-ℚ-ℚ).◌<◌ c d') → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ c b) (Rationals⋅Negation.◌-◌ d' a)
+γ₂₃ a b c d' l₁ l₂ l₃ = ℚ<-trans (Rationals⋅Negation.◌-◌ c b) (Rationals⋅Negation.◌-◌ d' b) (Rationals⋅Negation.◌-◌ d' a) (I₃₃ a b c d' l₁ l₂ l₃) (IV₅ a b c d' l₁ l₂ l₃)
+
+-- @generated inequality-chain-outer-bounds-inner
+abbrev pub inequality-chain-outer-bounds-inner : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ a b) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ b c) → (x''' : (Strict-Order-ℚ-ℚ).◌<◌ c d') → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ c b) (Rationals⋅Negation.◌-◌ d' a)
+inequality-chain-outer-bounds-inner a b c d' l₁ l₂ l₃ = γ₂₃ a b c d' l₁ l₂ l₃
+
+-- @generated ε
+abbrev pub ε : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ℚ
+ε p q r l = Rationals⋅Negation.◌-◌ q p
+
+-- @generated I₄₁
+abbrev pub I₄₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (ε p q r l)
+I₄₁ p q r l = ℚ<-difference-positive p q l
+
+-- @generated II₂₈
+abbrev pub II₂₈ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Multiplication.◌*◌ 1/2 (ε p q r l)) (ε p q r l)
+II₂₈ p q r l = half-of-pos-is-less (ε p q r l) (I₄₁ p q r l)
+
+-- @generated viii₁
+abbrev pub viii₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r) (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))) (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))))
+viii₁ p q r l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Negation.◌-◌ section (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r} {x' = Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))} (ℚ+-comm (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r)
+
+-- @generated vii₂
+abbrev pub vii₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))))) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r) (Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))))))
+vii₂ p q r l = let r' = Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) in ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Negation.-◌ r')} {x' = Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ r r')} (ℚ-minus-dist r r')
+
+-- @generated vi₂
+abbrev pub vi₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))))) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))))
+vi₂ p q r l = let r' = Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) in ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ r) r')} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ r) r'))} (ℚ+-assoc (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ r) r'))
+
+-- @generated v₄
+abbrev pub v₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.-◌ r)) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ r (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))))))
+v₄ p q r l = let r' = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) in ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.-◌ r)) r'} {x' = Rationals⋅Addition.◌+◌ r (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) r')} (ℚ+-assoc r (Rationals⋅Negation.-◌ r) r')
+
+-- @generated iv₅
+abbrev pub iv₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ r r) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))))))
+iv₅ p q r l = let r' = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) in ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) {x = r'} {x' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ r r) r'} (ℚ-inverse-intro' r' r)
+
+-- @generated iii₇
+abbrev pub iii₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))))
+iii₇ p q r l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) {x = Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)} {x' = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (ℚ-minus-minus (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))
+
+-- @generated ii₇
+abbrev pub ii₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/4 1/4) (ε p q r l)) (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))
+ii₇ p q r l = ℚ-distributivity' (ε p q r l) 1/4 1/4
+
+-- @generated i₇
+abbrev pub i₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/4 1/4) (ε p q r l)) (Rationals⋅Multiplication.◌*◌ 1/2 (ε p q r l))
+i₇ p q r l = ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Multiplication.◌*◌ section (ε p q r l)) {x = Rationals⋅Addition.◌+◌ 1/4 1/4} {x' = 1/2} 1/4+1/4
+
+-- @generated III₂₁
+abbrev pub III₂₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ 1/2 (ε p q r l)) (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))))
+III₂₁ p q r l = let r' = Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) in let r'' = Rationals⋅Negation.-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r in let r'''' = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) in let r''''' = Rationals⋅Addition.◌+◌ r''' (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ r) r'') in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ 1/2 (ε p q r l)) {y = Rationals⋅Multiplication.◌*◌ 1/2 (ε p q r l)} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (i₇ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Multiplication.◌*◌ (Rationals⋅Addition.◌+◌ 1/4 1/4) (ε p q r l)) {y = r''''} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (ii₇ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'''' {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Negation.-◌ r'')} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (iii₇ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) r'') {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ r r) (Rationals⋅Negation.-◌ r''))} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (iv₅ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ r r) r'')) {y = Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ r (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Negation.-◌ r'')))} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (v₄ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)) (Rationals⋅Addition.◌+◌ r (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ r) r''))) {y = r'''''} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (vi₂ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''''' {y = Rationals⋅Addition.◌+◌ r''' (Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ r r''))} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (vii₂ p q r l) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ r''' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))) {y = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} {z = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (viii₁ p q r l) (refl {x = Rationals⋅Negation.◌-◌ r' (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))}))))))))
+
+-- @generated IV₇
+abbrev pub IV₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))) (Rationals⋅Negation.◌-◌ q p)
+IV₇ p q r l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section (Rationals⋅Negation.◌-◌ q p)) {x = Rationals⋅Multiplication.◌*◌ 1/2 (ε p q r l)} {y = Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))} (III₂₁ p q r l) (II₂₈ p q r l)
+
+-- @generated I₄₀
+abbrev pub I₄₀ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → (c<a : (Strict-Order-ℚ-ℚ).◌<◌ c a) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ a) (Rationals⋅Negation.-◌ c)
+I₄₀ a b c d' l c<a = ℚ<-swap c a c<a
+
+-- @generated II₂₇
+abbrev pub II₂₇ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → (c<a : (Strict-Order-ℚ-ℚ).◌<◌ c a) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a) (Rationals⋅Negation.◌-◌ a b)) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ c) (Rationals⋅Negation.◌-◌ c d'))
+II₂₇ a b c d' l c<a = ℚ<-adding (Rationals⋅Negation.-◌ a) (Rationals⋅Negation.-◌ c) (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d') (I₄₀ a b c d' l c<a) l
+
+-- @generated III₂₀
+abbrev pub III₂₀ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → (c<a : (Strict-Order-ℚ-ℚ).◌<◌ c a) → (a'' : ℚ) → (b'' : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a'') (Rationals⋅Negation.◌-◌ a'' b'')) (Rationals⋅Negation.-◌ b'')
+III₂₀ a b c d' l c<a a'' b'' = let r = toℚlemma record { pr₁ = -◌ (a'').pr₁.pr₁ ; pr₂ = (a'').pr₁.pr₂ } in let r' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a'') a'') (Rationals⋅Negation.-◌ b'') in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a'') (Rationals⋅Negation.◌-◌ a'' b'') in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = r'} {z = Rationals⋅Negation.-◌ b''} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = r'} {y = r''} (ℚ+-assoc (Rationals⋅Negation.-◌ a'') a'' (Rationals⋅Negation.-◌ b''))) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a'') a'') b'') {y = Rationals⋅Negation.◌-◌ 0ℚ b''} {z = Rationals⋅Negation.-◌ b''} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. Rationals⋅Negation.◌-◌ section b'') {x = (toℚlemma record { pr₁ = ◌+◌ (◌*◌ (r).pr₁.pr₁.pr₁ (pos (succ (a'').pr₁.pr₂))) (◌+◌ (a'').pr₁.pr₁ (◌*◌ (a'').pr₁.pr₁ (pos (r).pr₁.pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (r).pr₁.pr₁.pr₂) (succ (a'').pr₁.pr₂)) }).pr₁} {x' = 0ℚ} (ℚ-inverse-sum-to-zero' a'')) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ 0ℚ b'') {y = Rationals⋅Negation.-◌ b''} {z = Rationals⋅Negation.-◌ b''} (ℚ-zero-left-neutral (Rationals⋅Negation.-◌ b'')) (refl {x = Rationals⋅Negation.-◌ b''})))
+
+-- @generated IV₆
+abbrev pub IV₆ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → (c<a : (Strict-Order-ℚ-ℚ).◌<◌ c a) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ b) (Rationals⋅Negation.-◌ d')
+IV₆ a b c d' l c<a = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ a) (Rationals⋅Negation.◌-◌ a b)} {x' = Rationals⋅Negation.-◌ b} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ c) (Rationals⋅Negation.◌-◌ c d')} {y' = Rationals⋅Negation.-◌ d'} (III₂₀ a b c d' l c<a a b) (III₂₀ a b c d' l c<a c d') (II₂₇ a b c d' l c<a)
+
+-- @generated I₃₉
+abbrev pub I₃₉ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → (a＝c : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} a c) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ c b) (Rationals⋅Negation.◌-◌ c d')
+I₃₉ a b c d' l a＝c = transport {0, 0} {X = ℚ} (λ z. (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ z b) (Rationals⋅Negation.◌-◌ c d')) {x = a} {y = c} a＝c l
+
+-- @generated γ₂₅
+abbrev pub γ₂₅ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ b a) (Rationals⋅Addition.◌+◌ b c)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ a b) (Rationals⋅Addition.◌+◌ c b)
+γ₂₅ a b c l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Addition.◌+◌ b a} {x' = Rationals⋅Addition.◌+◌ a b} {y = Rationals⋅Addition.◌+◌ b c} {y' = Rationals⋅Addition.◌+◌ c b} (ℚ+-comm b a) (ℚ+-comm b c) l
+
+-- @generated γ₂₄
+abbrev pub γ₂₄ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ a b) (Rationals⋅Addition.◌+◌ c b)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ a b) b) (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ c b) b)
+γ₂₄ a b c l = ℚ<-addition-preserves-order (Rationals⋅Addition.◌+◌ a b) (Rationals⋅Addition.◌+◌ c b) (Rationals⋅Negation.-◌ b) l
+
+-- @generated I₃₈
+abbrev pub I₃₈ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ a b) (Rationals⋅Addition.◌+◌ c b)) → (a'' : ℚ) → (b'' : ℚ) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ a'' b'') b'') a''
+I₃₈ a b c l a'' b'' = let r = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (b'').pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ b'').pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ b'').pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ b'').pr₁.pr₁ (pos (b'').pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (b'').pr₁.pr₂) (succ (Rationals⋅Negation.-◌ b'').pr₁.pr₂)) } in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ a'' b'') b'') {y = Rationals⋅Addition.◌+◌ a'' (Rationals⋅Addition.◌+◌ b'' (Rationals⋅Negation.-◌ b''))} {z = a''} (ℚ+-assoc a'' b'' (Rationals⋅Negation.-◌ b'')) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ a'' (Rationals⋅Negation.◌-◌ b'' b'')) {y = Rationals⋅Addition.◌+◌ a'' 0ℚ} {z = a''} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ a'') {x = record { pr₁ = record { pr₁ = (Rationals⋅Negation.◌-◌ b'' b'').pr₁.pr₁ ; pr₂ = (r).pr₁.pr₁.pr₂ } ; pr₂ = (r).pr₁.pr₂ }} {x' = 0ℚ} (ℚ-inverse-sum-to-zero b'')) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ a'' 0ℚ) {y = a''} {z = a''} (ℚ-zero-right-neutral a'') (refl {x = a''})))
+
+-- @generated ℚ<-addition-cancellable
+abbrev pub ℚ<-addition-cancellable : (a : ℚ) → (b : ℚ) → (c : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ a b) (Rationals⋅Addition.◌+◌ c b)) → (Strict-Order-ℚ-ℚ).◌<◌ a c
+ℚ<-addition-cancellable a b c l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℚ-ℚ).◌<◌ {x = Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ a b) b} {x' = a} {y = Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ c b) b} {y' = c} (I₃₈ a b c l a b) (I₃₈ a b c l c b) (γ₂₄ a b c l)
+
+-- @generated ℚ<-addition-cancellable'
+abbrev pub ℚ<-addition-cancellable' : (a : ℚ) → (b : ℚ) → (c : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ b a) (Rationals⋅Addition.◌+◌ b c)) → (Strict-Order-ℚ-ℚ).◌<◌ a c
+ℚ<-addition-cancellable' a b c l = ℚ<-addition-cancellable a b c (γ₂₅ a b c l)
+
+-- @generated II₂₆
+abbrev pub II₂₆ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → (a＝c : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} a c) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ b) (Rationals⋅Negation.-◌ d')
+II₂₆ a b c d' l a＝c = ℚ<-addition-cancellable' (Rationals⋅Negation.-◌ b) c (Rationals⋅Negation.-◌ d') (I₃₉ a b c d' l a＝c)
+
+-- @generated γ₂₆
+abbrev pub γ₂₆ : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ a c) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} a c) ((Strict-Order-ℚ-ℚ).◌<◌ c a))) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ d' b) ((Strict-Order-ℚ-ℚ).◌<◌ a c)
+γ₂₆ a b c d' l (inl a<c) = inr a<c
+γ₂₆ a b c d' l (inr (inl a＝c)) = inl (ℚ<-swap''' d' b (II₂₆ a b c d' l a＝c))
+γ₂₆ a b c d' l (inr (inr c<a)) = inl (ℚ<-swap''' d' b (IV₆ a b c d' l c<a))
+
+-- @generated order-lemma
+abbrev pub order-lemma : (a : ℚ) → (b : ℚ) → (c : ℚ) → (d' : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ a b) (Rationals⋅Negation.◌-◌ c d')) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ d' b) ((Strict-Order-ℚ-ℚ).◌<◌ a c)
+order-lemma a b c d' l = γ₂₆ a b c d' l (ℚ-trichotomous a c)
+
+-- @generated γ₂₇
+abbrev pub γ₂₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l)))) ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) q)
+γ₂₇ p q r l = order-lemma (Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (ε p q r l))) q p (IV₇ p q r l)
+
+-- @generated order-lemma'
+abbrev pub order-lemma' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Negation.◌-◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (Rationals⋅Negation.◌-◌ q p)))) ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ r (Rationals⋅Multiplication.◌*◌ 1/4 (Rationals⋅Negation.◌-◌ q p))) q)
+order-lemma' p q r l = γ₂₇ p q r l
+
+-- @generated γ₂₀
+abbrev pub γ₂₀ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ y x) → (r : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) → (Strict-Order-ℚ-ℚ).◌<◌ x x
+γ₂₀ x y l r = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section x) {x = y} {y = x} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = x} {y = y} r) l
+
+-- @generated γ₁₉
+abbrev pub γ₁₉ : (x : ℚ) → (y : ℚ) → (l : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) → (r : (Strict-Order-ℚ-ℚ).◌<◌ y x) → (Strict-Order-ℚ-ℚ).◌<◌ y y
+γ₁₉ x y l r = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ y) {x = x} {y = y} l r
+
+-- @generated ℚ-equal-or-less-than-is-prop
+abbrev pub ℚ-equal-or-less-than-is-prop : (x : ℚ) → (y : ℚ) → is-prop {0} (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))
+ℚ-equal-or-less-than-is-prop x y (inl l) (inl r) = let r' = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y in ap {0, 0} {X = r'} {Y = MLTT⋅Plus-Type.◌+◌ {0, 0} r' ((Strict-Order-ℚ-ℚ).◌<◌ y x)} inl {x = l} {x' = r} (ℚ-is-set x y l r)
+ℚ-equal-or-less-than-is-prop x y (inl l) (inr r) = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)} (inl l) (inr r)} (ℚ<-irrefl y (γ₁₉ x y l r))
+ℚ-equal-or-less-than-is-prop x y (inr l) (inl r) = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)} (inr l) (inl r)} (ℚ<-irrefl x (γ₂₀ x y l r))
+ℚ-equal-or-less-than-is-prop x y (inr l) (inr r) = ap {0, 0} {X = (Strict-Order-ℚ-ℚ).◌<◌ y x} {Y = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)} inr {x = l} {x' = r} (ℚ<-is-prop y x l r)
+
+-- @generated II₂₀
+abbrev pub II₂₀ : (x : ℚ) → (y : ℚ) → (r : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)) → (s : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)) → (x'' : ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inr s)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inr r)
+II₂₀ x y r s e = let r' = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x) in ◌∙◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) r'} {x = ℚ-trichotomous x y} {y = inr s} {z = inr r} e (ap {0, 0} {X = r'} {Y = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) r'} inr {x = s} {x' = r} (ℚ-equal-or-less-than-is-prop x y s r))
+
+-- @generated I₂₇
+abbrev pub I₂₇ : (x : ℚ) → (y : ℚ) → (r : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (x'' : ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inl l)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inr r)
+I₂₇ x y r l x'' = let r' = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inr r) in Cases {0, 0, 0} {X = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y} {Y = (Strict-Order-ℚ-ℚ).◌<◌ y x} {A = r'} r (λ e. 𝟘-elim {0, 0} {A = r'} (ℚ<-irrefl y (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section y) {x = x} {y = y} e l))) (λ e. 𝟘-elim {0, 0} {A = r'} (ℚ<-irrefl x (ℚ<-trans x y x l e)))
+
+-- @generated ℚ-trich-b
+abbrev pub ℚ-trich-b : (x : ℚ) → (y : ℚ) → (r : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inr r)
+ℚ-trich-b x y r = let r' = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x) in equality-cases {0, 0, 0} {X = (Strict-Order-ℚ-ℚ).◌<◌ x y} {Y = r'} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) r'} (ℚ-trichotomous x y) (inr r)} (ℚ-trichotomous x y) (I₂₇ x y r) (II₂₀ x y r)
+
+-- @generated II₁₉
+abbrev pub II₁₉ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (y₁ : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)) → (x'' : ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inr y₁)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inl l)
+II₁₉ x y l (inl e) x'' = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inl l)} (ℚ<-irrefl y (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section y) {x = x} {y = y} e l))
+II₁₉ x y l (inr lt) x'' = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inl l)} (ℚ<-irrefl x (ℚ<-trans x y x l lt))
+
+-- @generated I₂₆
+abbrev pub I₂₆ : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ x y) → (x'' : ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inl l₂)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inl l)
+I₂₆ x y l l₂ e = let r = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x)) in ◌∙◌ {0} {X = r} {x = ℚ-trichotomous x y} {y = inl l₂} {z = inl l} e (ap {0, 0} {X = (Strict-Order-ℚ-ℚ).◌<◌ x y} {Y = r} inl {x = l₂} {x' = l} (ℚ<-is-prop x y l₂ l))
+
+-- @generated ℚ-trich-a
+abbrev pub ℚ-trich-a : (x : ℚ) → (y : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ x y) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x))} (ℚ-trichotomous x y) (inl l)
+ℚ-trich-a x y l = let r = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x y) ((Strict-Order-ℚ-ℚ).◌<◌ y x) in equality-cases {0, 0, 0} {X = (Strict-Order-ℚ-ℚ).◌<◌ x y} {Y = r} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x y) r} (ℚ-trichotomous x y) (inl l)} (ℚ-trichotomous x y) (I₂₆ x y l) (II₁₉ x y l)
+
+-- @generated I₄₃
+abbrev pub I₄₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌<ℚ◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Negation.-◌ (Rationals⋅Negation.◌-◌ p q))
+I₄₃ p q r l = ℚ<-swap (Rationals⋅Negation.◌-◌ p q) r l
+
+-- @generated II₃₀
+abbrev pub II₃₀ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.◌-◌ p q)) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q)
+II₃₀ p q r l = let r' = toℚlemma record { pr₁ = -◌ (toℚlemma record { pr₁ = -◌ (q).pr₁.pr₁ ; pr₂ = (q).pr₁.pr₂ }).pr₁.pr₁.pr₁ ; pr₂ = (toℚlemma record { pr₁ = -◌ (q).pr₁.pr₁ ; pr₂ = (q).pr₁.pr₂ }).pr₁.pr₁.pr₂ } in let r'' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ q)) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.◌-◌ p q)) {y = r''} {z = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = r''} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.◌-◌ p q)} (ℚ-minus-dist p (Rationals⋅Negation.-◌ q))) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ p) (Rationals⋅Negation.-◌ q)) {y = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q} {z = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p)) {x = record { pr₁ = record { pr₁ = (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ q)).pr₁.pr₁ ; pr₂ = (r').pr₁.pr₁.pr₂ } ; pr₂ = (r').pr₁.pr₂ }} {x' = q} (◌⁻¹ {0} {X = ℚ} {x = q} {y = record { pr₁ = record { pr₁ = (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ q)).pr₁.pr₁ ; pr₂ = (r').pr₁.pr₁.pr₂ } ; pr₂ = (r').pr₁.pr₂ }} (ℚ-minus-minus q))) (refl {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q}))
+
+-- @generated γ₂₉
+abbrev pub γ₂₉ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q)
+γ₂₉ p q r l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ r)) {x = Rationals⋅Negation.-◌ (Rationals⋅Negation.◌-◌ p q)} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q} (II₃₀ p q r l) (I₄₃ p q r l)
+
+-- @generated ℚ<-swap-left-neg
+abbrev pub ℚ<-swap-left-neg : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ p) q)
+ℚ<-swap-left-neg p q r l = γ₂₉ p q r l
+
+-- @generated I₄₂
+abbrev pub I₄₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ q r)) (Rationals⋅Negation.-◌ p)
+I₄₂ p q r l = ℚ<-swap p (Rationals⋅Addition.◌+◌ q r) l
+
+-- @generated II₂₉
+abbrev pub II₂₉ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ q r)) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ q) r)
+II₂₉ p q r l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ q) r} {y = Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ q r)} (ℚ-minus-dist q r)
+
+-- @generated γ₂₈
+abbrev pub γ₂₈ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ q) r) (Rationals⋅Negation.-◌ p)
+γ₂₈ p q r l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section (Rationals⋅Negation.-◌ p)) {x = Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ q r)} {y = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ q) r} (II₂₉ p q r l) (I₄₂ p q r l)
+
+-- @generated ℚ<-swap-right-add
+abbrev pub ℚ<-swap-right-add : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ q) r) (Rationals⋅Negation.-◌ p)
+ℚ<-swap-right-add p q r l = γ₂₈ p q r l
+
+-- @generated 0<1/5
+abbrev pub 0<1/5 : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ 1/5
+0<1/5 = record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (1/5).pr₁.pr₂)))) (pos zero)} }
+
+-- @generated ℚ<-adding-zero
+abbrev pub ℚ<-adding-zero : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ q) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ p q)
+ℚ<-adding-zero p q l₁ l₂ = ℚ<-adding 0ℚ p 0ℚ q l₁ l₂
+
+-- @generated I₆
+abbrev pub I₆ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q) (Rationals⋅Negation.◌-◌ r q)
+I₆ p q r l = ℚ<-addition-preserves-order (Rationals⋅Addition.◌+◌ p q) r (Rationals⋅Negation.-◌ q) l
+
+-- @generated II₇
+abbrev pub II₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) r) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q) p
+II₇ p q r l = let r' = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (q).pr₁.pr₁ (pos (succ (Rationals⋅Negation.-◌ q).pr₁.pr₂))) (◌+◌ (Rationals⋅Negation.-◌ q).pr₁.pr₁ (◌*◌ (Rationals⋅Negation.-◌ q).pr₁.pr₁ (pos (q).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (q).pr₁.pr₂) (succ (Rationals⋅Negation.-◌ q).pr₁.pr₂)) } in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q) {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ q (Rationals⋅Negation.-◌ q))} {z = p} (ℚ+-assoc p q (Rationals⋅Negation.-◌ q)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ q q)) {y = Rationals⋅Addition.◌+◌ p 0ℚ} {z = p} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = record { pr₁ = record { pr₁ = (Rationals⋅Negation.◌-◌ q q).pr₁.pr₁ ; pr₂ = (r').pr₁.pr₁.pr₂ } ; pr₂ = (r').pr₁.pr₂ }} {x' = 0ℚ} (ℚ-inverse-sum-to-zero q)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p 0ℚ) {y = p} {z = p} (ℚ-zero-right-neutral p) (refl {x = p})))
+
+-- @generated ℚ<-subtraction-preserves-order'''
+abbrev pub ℚ<-subtraction-preserves-order''' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) r) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Negation.◌-◌ r q)
+ℚ<-subtraction-preserves-order''' p q r l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section (Rationals⋅Negation.◌-◌ r q)) {x = Rationals⋅Negation.◌-◌ (Rationals⋅Addition.◌+◌ p q) q} {y = p} (II₇ p q r l) (I₆ p q r l)
+
+-- @generated I₈
+abbrev pub I₈ : (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) q) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Negation.◌-◌ q q)
+I₈ p q l = ℚ<-subtraction-preserves-order''' p q q l
+
+-- @generated ℚ<-subtraction-order'
+abbrev pub ℚ<-subtraction-order' : (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p q) q) → (Strict-Order-ℚ-ℚ).◌<◌ p 0ℚ
+ℚ<-subtraction-order' p q l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = Rationals⋅Negation.◌-◌ q q} {y = 0ℚ} (ℚ-inverse-sum-to-zero q) (I₈ p q l)
+
+-- @generated II₁₅
+abbrev pub II₁₅ : (x : ℚ) → (y : ℚ) → (u : ℚ) → (v' : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ x y) → (l₂ : (Order-ℚ-ℚ).◌≤◌ u v') → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ u y) (Rationals⋅Addition.◌+◌ v' y)
+II₁₅ x y u v' l₁ l₂ = ℚ≤-addition-preserves-order u v' y l₂
+
+-- @generated III₁₁
+abbrev pub III₁₁ : (x : ℚ) → (y : ℚ) → (u : ℚ) → (v' : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ x y) → (l₂ : (Order-ℚ-ℚ).◌≤◌ u v') → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ y u) (Rationals⋅Addition.◌+◌ y v')
+III₁₁ x y u v' l₁ l₂ = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Order-ℚ-ℚ).◌≤◌ {x = Rationals⋅Addition.◌+◌ u y} {x' = Rationals⋅Addition.◌+◌ y u} {y = Rationals⋅Addition.◌+◌ v' y} {y' = Rationals⋅Addition.◌+◌ y v'} (ℚ+-comm u y) (ℚ+-comm v' y) (II₁₅ x y u v' l₁ l₂)
+
+-- @generated I₂₀
+abbrev pub I₂₀ : (x : ℚ) → (y : ℚ) → (u : ℚ) → (v' : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ x y) → (l₂ : (Order-ℚ-ℚ).◌≤◌ u v') → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ x u) (Rationals⋅Addition.◌+◌ y u)
+I₂₀ x y u v' l₁ l₂ = ℚ≤-addition-preserves-order x y u l₁
+
+-- @generated ℚ≤-adding
+abbrev pub ℚ≤-adding : (x : ℚ) → (y : ℚ) → (u : ℚ) → (v' : ℚ) → (x'' : (Order-ℚ-ℚ).◌≤◌ x y) → (x''' : (Order-ℚ-ℚ).◌≤◌ u v') → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ x u) (Rationals⋅Addition.◌+◌ y v')
+ℚ≤-adding x y u v' l₁ l₂ = ℚ≤-trans (Rationals⋅Addition.◌+◌ x u) (Rationals⋅Addition.◌+◌ y u) (Rationals⋅Addition.◌+◌ y v') (I₂₀ x y u v' l₁ l₂) (III₁₁ x y u v' l₁ l₂)
+
+-- @generated I₁₀
+abbrev pub I₁₀ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p (Rationals⋅Addition.◌+◌ q r)) p
+I₁₀ p q r l = ℚ<-subtraction-preserves-order p (Rationals⋅Addition.◌+◌ q r) l
+
+-- @generated II₉
+abbrev pub II₉ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ p (Rationals⋅Addition.◌+◌ q r)) (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ p q) r)
+II₉ p q r l = let r' = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (q).pr₁.pr₁ (pos (succ (r).pr₁.pr₂))) (◌+◌ (r).pr₁.pr₁ (◌*◌ (r).pr₁.pr₁ (pos (q).pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (q).pr₁.pr₂) (succ (r).pr₁.pr₂)) } in let r'' = toℚlemma record { pr₁ = -◌ (r').pr₁.pr₁.pr₁ ; pr₂ = (r').pr₁.pr₁.pr₂ } in let r''' = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.-◌ r) in let r'''' = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.-◌ q)) (Rationals⋅Negation.-◌ r) in let r''''' = Rationals⋅Addition.◌+◌ p (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.-◌ q) r) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.◌-◌ p (Rationals⋅Addition.◌+◌ q r)) {y = Rationals⋅Addition.◌+◌ p r'''} {z = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ p q) r} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p) {x = record { pr₁ = record { pr₁ = (Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ q r)).pr₁.pr₁ ; pr₂ = (r'').pr₁.pr₁.pr₂ } ; pr₂ = (r'').pr₁.pr₂ }} {x' = r'''} (◌⁻¹ {0} {X = ℚ} {x = r'''} {y = record { pr₁ = record { pr₁ = (Rationals⋅Negation.-◌ (Rationals⋅Addition.◌+◌ q r)).pr₁.pr₁ ; pr₂ = (r'').pr₁.pr₁.pr₂ } ; pr₂ = (r'').pr₁.pr₂ }} (ℚ-minus-dist q r))) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r''''' {y = r''''} {z = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ p q) r} (◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = r''''} {y = r'''''} (ℚ+-assoc p (Rationals⋅Negation.-◌ q) (Rationals⋅Negation.-◌ r))) (refl {x = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ p q) r}))
+
+-- @generated γ₁₂
+abbrev pub γ₁₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ p q) r) p
+γ₁₂ p q r l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section p) {x = Rationals⋅Negation.◌-◌ p (Rationals⋅Addition.◌+◌ q r)} {y = Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ p q) r} (II₉ p q r l) (I₁₀ p q r l)
+
+-- @generated ℚ-subtraction-order
+abbrev pub ℚ-subtraction-order : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ (Rationals⋅Negation.◌-◌ p q) r) p
+ℚ-subtraction-order p q r l = γ₁₂ p q r l
+
+-- @generated I₉
+abbrev pub I₉ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ q r))
+I₉ p q r l = ℚ<-addition-preserves-order'' p (Rationals⋅Addition.◌+◌ q r) l
+
+-- @generated II₈
+abbrev pub II₈ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ q r)) (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p q) r)
+II₈ p q r l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p q) r} {y = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ q r)} (ℚ+-assoc p q r)
+
+-- @generated γ₁₁
+abbrev pub γ₁₁ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p q) r)
+γ₁₁ p q r l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ p) {x = Rationals⋅Addition.◌+◌ p (Rationals⋅Addition.◌+◌ q r)} {y = Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p q) r} (II₈ p q r l) (I₉ p q r l)
+
+-- @generated ℚ-addition-order
+abbrev pub ℚ-addition-order : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Addition.◌+◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ (Rationals⋅Addition.◌+◌ p q) r)
+ℚ-addition-order p q r l = γ₁₁ p q r l
+
+-- @generated III₉
+abbrev pub III₉ : (p : ℚ) → (q : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ 0ℚ q) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ 0ℚ p) (Rationals⋅Addition.◌+◌ q p)
+III₉ p q l = ℚ≤-addition-preserves-order 0ℚ q p l
+
+-- @generated ℚ≤-addition-preserves-order''
+abbrev pub ℚ≤-addition-preserves-order'' : (p : ℚ) → (q : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ 0ℚ q) → (Order-ℚ-ℚ).◌≤◌ p (Rationals⋅Addition.◌+◌ p q)
+ℚ≤-addition-preserves-order'' p q l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Order-ℚ-ℚ).◌≤◌ {x = Rationals⋅Addition.◌+◌ 0ℚ p} {x' = p} {y = Rationals⋅Addition.◌+◌ q p} {y' = Rationals⋅Addition.◌+◌ p q} (ℚ-zero-left-neutral p) (ℚ+-comm q p) (III₉ p q l)
+
+-- @generated I₅
+abbrev pub I₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Negation.◌-◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r) (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ q r) r)
+I₅ p q r l = ℚ<-addition-preserves-order p (Rationals⋅Negation.◌-◌ q r) r l
+
+-- @generated II₆
+abbrev pub II₆ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Negation.◌-◌ q r)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ q r) r) q
+II₆ p q r l = let r' = toℚlemma record { pr₁ = ◌+◌ (◌*◌ (toℚlemma record { pr₁ = -◌ (r).pr₁.pr₁ ; pr₂ = (r).pr₁.pr₂ }).pr₁.pr₁.pr₁ (pos (succ (r).pr₁.pr₂))) (◌+◌ (r).pr₁.pr₁ (◌*◌ (r).pr₁.pr₁ (pos (toℚlemma record { pr₁ = -◌ (r).pr₁.pr₁ ; pr₂ = (r).pr₁.pr₂ }).pr₁.pr₁.pr₂))) ; pr₂ = pred (Naturals⋅Multiplication.◌*◌ (succ (toℚlemma record { pr₁ = -◌ (r).pr₁.pr₁ ; pr₂ = (r).pr₁.pr₂ }).pr₁.pr₁.pr₂) (succ (r).pr₁.pr₂)) } in let r'' = Rationals⋅Addition.◌+◌ q (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) r) in ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ q r) r) {y = r''} {z = q} (ℚ+-assoc q (Rationals⋅Negation.-◌ r) r) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} r'' {y = Rationals⋅Addition.◌+◌ q 0ℚ} {z = q} (ap {0, 0} {X = ℚ} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ q) {x = record { pr₁ = record { pr₁ = (Rationals⋅Addition.◌+◌ (Rationals⋅Negation.-◌ r) r).pr₁.pr₁ ; pr₂ = (r').pr₁.pr₁.pr₂ } ; pr₂ = (r').pr₁.pr₂ }} {x' = 0ℚ} (ℚ-inverse-sum-to-zero' r)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Addition.◌+◌ q 0ℚ) {y = q} {z = q} (ℚ-zero-right-neutral q) (refl {x = q})))
+
+-- @generated ℚ<-subtraction-preserves-order''
+abbrev pub ℚ<-subtraction-preserves-order'' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Negation.◌-◌ q r)) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r) q
+ℚ<-subtraction-preserves-order'' p q r l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} ((Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p r)) {x = Rationals⋅Addition.◌+◌ (Rationals⋅Negation.◌-◌ q r) r} {y = q} (II₆ p q r l) (I₅ p q r l)
+
+-- @generated γ₂
+abbrev pub γ₂ : (p : ℚ) → (q : ℚ) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q) ((Strict-Order-ℚ-ℚ).◌<◌ q p))) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) ((Order-ℚ-ℚ).◌≤◌ q p)
+γ₂ p q (inl l) = inl l
+γ₂ p q (inr (inl e)) = inr (transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Order-ℚ-ℚ).◌≤◌ section p) {x = p} {y = q} e (ℚ≤-refl p))
+γ₂ p q (inr (inr l)) = inr (ℚ<-coarser-than-≤ q p l)
+
+-- @generated ℚ-dichotomous'
+abbrev pub ℚ-dichotomous' : (p : ℚ) → (q : ℚ) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) ((Order-ℚ-ℚ).◌≤◌ q p)
+ℚ-dichotomous' p q = γ₂ p q (ℚ-trichotomous p q)
+
+-- @generated ℚ≤-swap'
+abbrev pub ℚ≤-swap' : (x : ℚ) → (x'' : (Order-ℚ-ℚ).◌≤◌ x 0ℚ) → (Order-ℚ-ℚ).◌≤◌ 0ℚ (Rationals⋅Negation.-◌ x)
+ℚ≤-swap' x l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Order-ℚ-ℚ).◌≤◌ section (Rationals⋅Negation.-◌ x)) {x = 0ℚ} {y = Rationals⋅Negation.-◌ 0ℚ} ℚ-minus-zero-is-zero (ℚ≤-swap x 0ℚ l)
+
+-- @generated ℚ<-swap''
+abbrev pub ℚ<-swap'' : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p 0ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Negation.-◌ p)
+ℚ<-swap'' p l = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section (Rationals⋅Negation.-◌ p)) {x = 0ℚ} {y = Rationals⋅Negation.-◌ 0ℚ} ℚ-minus-zero-is-zero (ℚ<-swap p 0ℚ l)
+
+-- @generated III₁₃
+abbrev pub III₁₃ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)) (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y))
+III₁₃ x y l = ℚ≤-swap (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x) l
+
+-- @generated II₁₇
+abbrev pub II₁₇ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)) y
+II₁₇ x y l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = y} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)} (ℚ-minus-minus y)
+
+-- @generated I₂₂
+abbrev pub I₂₂ : (x : ℚ) → (y : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)) x
+I₂₂ x y l = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = x} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} (ℚ-minus-minus x)
+
+-- @generated ℚ≤-swap'''
+abbrev pub ℚ≤-swap''' : (x : ℚ) → (y : ℚ) → (x'' : (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Negation.-◌ y) (Rationals⋅Negation.-◌ x)) → (Order-ℚ-ℚ).◌≤◌ x y
+ℚ≤-swap''' x y l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Order-ℚ-ℚ).◌≤◌ {x = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ x)} {x' = x} {y = Rationals⋅Negation.-◌ (Rationals⋅Negation.-◌ y)} {y' = y} (I₂₂ x y l) (II₁₇ x y l) (III₁₃ x y l)
+
+-- @generated I₃₀
+abbrev pub I₃₀ : (p : ℚ) → (q : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ q p) → (x : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q)) → (x'' : MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ q p) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q p)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q
+I₃₀ p q l₁ l₂ (inl l) (inl r) = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q} (ℚ<-irrefl p (ℚ<-trans p q p l r))
+I₃₀ p q l₁ l₂ (inl l) (inr r) = ◌⁻¹ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {x = q} {y = p} r
+I₃₀ p q l₁ l₂ (inr e) (inl f) = e
+I₃₀ p q l₁ l₂ (inr e) (inr f) = e
+
+-- @generated ℚ≤-anti
+abbrev pub ℚ≤-anti : (p : ℚ) → (q : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (x'' : (Order-ℚ-ℚ).◌≤◌ q p) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q
+ℚ≤-anti p q l₁ l₂ = I₃₀ p q l₁ l₂ (ℚ≤-split p q l₁) (ℚ≤-split q p l₂)
+
+-- @generated 0<4/5
+abbrev pub 0<4/5 : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ 4/5
+0<4/5 = record { pr₁ = succ (succ (succ zero)) ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (4/5).pr₁.pr₂)))) (pos (succ (succ (succ zero))))} }
+
+-- @generated 1/4<1
+abbrev pub 1/4<1 : (Strict-Order-ℚ-ℚ).◌<◌ 1/4 1ℚ
+1/4<1 = record { pr₁ = succ (succ zero) ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (1/4).pr₁.pr₁ (pos (succ (1ℚ).pr₁.pr₂)))) (pos (succ (succ zero)))} }
+
+-- @generated half-𝔽
+abbrev pub half-𝔽 : (x : 𝔽') → 𝔽'
+half-𝔽 r = record { pr₁ = (r).pr₁ ; pr₂ = succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (r).pr₂) }
+
+-- @generated order1ℚ
+abbrev pub order1ℚ : (p : ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ p 1ℚ)
+order1ℚ p = ℚ<-addition-preserves-order'' p 1ℚ record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (1ℚ).pr₁.pr₂)))) (pos zero)} }
+
+-- @generated order1ℚ'
+abbrev pub order1ℚ' : (p : ℚ) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Negation.◌-◌ p 1ℚ) p
+order1ℚ' p = ℚ<-subtraction-preserves-order p 1ℚ record { pr₁ = zero ; pr₂ = refl {x = ◌+◌ (succℤ (◌*◌ (0ℚ).pr₁.pr₁ (pos (succ (1ℚ).pr₁.pr₂)))) (pos zero)} }
+
+-- @generated quarter-preserves-order
+abbrev pub quarter-preserves-order : (p : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ p) → (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ (Rationals⋅Multiplication.◌*◌ p 1/4)
+quarter-preserves-order p l = ℚ<-pos-multiplication-preserves-order p 1/4 l 0<1/4
+
+-- @generated iii₁
+abbrev pub iii₁ : (a : ℕ) → ◌＝◌ {0} {X = ℕ} (pred (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a)) (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ zero)))) (pred (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (Naturals⋅Addition.◌+◌ (succ a) (succ zero))))
+iii₁ a = let r = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a)) (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ zero)) in let r' = Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (Naturals⋅Addition.◌+◌ (succ a) (succ zero)) in ap {0, 0} {X = ℕ} {Y = ℕ} pred {x = r} {x' = r'} (◌⁻¹ {0} {X = ℕ} {x = r'} {y = r} (distributivity-mult-over-addition (succ (succ zero)) (succ a) (succ zero)))
+
+-- @generated ii₁
+abbrev pub ii₁ : (a : ℕ) → ◌＝◌ {0} {X = ℕ} (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a))) (pred (succ (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a)))))
+ii₁ a = ◌⁻¹ {0} {X = ℕ} {x = pred (succ (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a))))} {y = succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a))} (pred-succ (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a))))
+
+-- @generated i₁
+abbrev pub i₁ : (a : ℕ) → ◌＝◌ {0} {X = ℕ} (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (pred (succ (succ a))))) (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a)))
+i₁ a = ap {0, 0} {X = ℕ} {Y = ℕ} (λ -'. succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) -')) {x = pred (succ (succ a))} {x' = succ a} (pred-succ (succ a))
+
+-- @generated rounded-lemma₀
+abbrev pub rounded-lemma₀ : (a : ℕ) → ◌＝◌ {0} {X = ℕ} (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (pred (succ a)))) (pred (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a)))
+rounded-lemma₀ zero = refl {x = succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (pred (succ zero)))}
+rounded-lemma₀ (succ a) = let r = pred (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ (succ a))) in ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (pred (succ (succ a))))) {y = succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a))} {z = r} (i₁ a) (◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a))) {y = pred (succ (succ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a))))} {z = r} (ii₁ a) (◌＝⟨◌⟩◌ {0} {X = ℕ} (pred (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ a)) (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (succ zero)))) {y = pred (Naturals⋅Multiplication.◌*◌ (succ (succ zero)) (Naturals⋅Addition.◌+◌ (succ a) (succ zero)))} {z = r} (iii₁ a) (refl {x = r})))
+
+-- @generated ℚ-dichotomous
+abbrev pub ℚ-dichotomous : (p : ℚ) → (q : ℚ) → MLTT⋅Plus-Type.◌+◌ {0, 0} ((Order-ℚ-ℚ).◌≤◌ p q) ((Order-ℚ-ℚ).◌≤◌ q p)
+ℚ-dichotomous r r' = ℤ-dichotomous (◌*◌ (r).pr₁.pr₁ (pos (succ (r').pr₁.pr₂))) (◌*◌ (r').pr₁.pr₁ (pos (succ (r).pr₁.pr₂)))
+
+-- @generated III₁₅
+abbrev pub III₁₅ : (x : ℚ) → (e : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x)) → (k : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x)) → (l : ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr k)) → (x'' : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr e)
+III₁₅ x e k l z = let r = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x) in ◌∙◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) r} {x = ℚ-trichotomous x x} {y = inr k} {z = inr e} l (ap {0, 0} {X = r} {Y = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) r} inr {x = k} {x' = e} (ℚ-equal-or-less-than-is-prop x x k e))
+
+-- @generated II₂₁
+abbrev pub II₂₁ : (x : ℚ) → (e : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x)) → (k : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x)) → (x'' : ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr k)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr e)
+II₂₁ x e k l = let r = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr e) in Cases {0, 0, 0} {X = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x} {Y = (Strict-Order-ℚ-ℚ).◌<◌ x x} {A = r} k (III₁₅ x e k l) (λ -'. 𝟘-elim {0, 0} {A = r} (ℚ<-irrefl x -'))
+
+-- @generated I₂₈
+abbrev pub I₂₈ : (x : ℚ) → (e : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x)) → (k : (Strict-Order-ℚ-ℚ).◌<◌ x x) → (x'' : ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inl k)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr e)
+I₂₈ x e k f = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr e)} (ℚ<-irrefl x k)
+
+-- @generated ℚ-trich-c
+abbrev pub ℚ-trich-c : (x : ℚ) → (e : MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x)) → ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) (MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x))} (ℚ-trichotomous x x) (inr e)
+ℚ-trich-c x e = let r = MLTT⋅Plus-Type.◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} x x) ((Strict-Order-ℚ-ℚ).◌<◌ x x) in equality-cases {0, 0, 0} {X = (Strict-Order-ℚ-ℚ).◌<◌ x x} {Y = r} {A = ◌＝◌ {0} {X = MLTT⋅Plus-Type.◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ x x) r} (ℚ-trichotomous x x) (inr e)} (ℚ-trichotomous x x) (I₂₈ x e) (II₂₁ x e)
+
+-- @generated II₄
+abbrev pub II₄ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (m : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ (Rationals⋅Addition.◌+◌ p 0ℚ) (Rationals⋅Addition.◌+◌ q r)
+II₄ p q r l m = ℚ<-adding p q 0ℚ r l m
+
+-- @generated γ₅
+abbrev pub γ₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (m : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)
+γ₅ p q r l m = transport {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ section. (Strict-Order-ℚ-ℚ).◌<◌ section (Rationals⋅Addition.◌+◌ q r)) {x = Rationals⋅Addition.◌+◌ p 0ℚ} {y = p} (ℚ-zero-right-neutral p) (II₄ p q r l m)
+
+-- @generated ℚ<-addition-preserves-order'
+abbrev pub ℚ<-addition-preserves-order' : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ 0ℚ r) → (Strict-Order-ℚ-ℚ).◌<◌ p (Rationals⋅Addition.◌+◌ q r)
+ℚ<-addition-preserves-order' p q r l m = γ₅ p q r l m
+
+-- @generated I₃₅
+abbrev pub I₃₅ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (t : ℚ) → (l₁ : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (l₂ : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (l₃ : (Strict-Order-ℚ-ℚ).◌<◌ r s) → (l₄ : (Strict-Order-ℚ-ℚ).◌<◌ s t) → (Strict-Order-ℚ-ℚ).◌<◌ p s
+I₃₅ p q r s t l₁ l₂ l₃ l₄ = ℚ<-trans₂ p q r s l₁ l₂ l₃
+
+-- @generated ℚ<-trans₃
+abbrev pub ℚ<-trans₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (t : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x'' : (Strict-Order-ℚ-ℚ).◌<◌ q r) → (x''' : (Strict-Order-ℚ-ℚ).◌<◌ r s) → (x'''' : (Strict-Order-ℚ-ℚ).◌<◌ s t) → (Strict-Order-ℚ-ℚ).◌<◌ p t
+ℚ<-trans₃ p q r s t l₁ l₂ l₃ l₄ = ℚ<-trans p s t (I₃₅ p q r s t l₁ l₂ l₃ l₄) l₄
+
+-- @generated γ₃₀
+abbrev pub γ₃₀ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (l : (Order-ℚ-ℚ).◌≤◌ p q) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ r p) (Rationals⋅Addition.◌+◌ r q)
+γ₃₀ p q r l = transport₂ {0, 0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Order-ℚ-ℚ).◌≤◌ {x = Rationals⋅Addition.◌+◌ p r} {x' = Rationals⋅Addition.◌+◌ r p} {y = Rationals⋅Addition.◌+◌ q r} {y' = Rationals⋅Addition.◌+◌ r q} (ℚ+-comm p r) (ℚ+-comm q r) (ℚ≤-addition-preserves-order p q r l)
+
+-- @generated ℚ≤-addition-preserves-order-left
+abbrev pub ℚ≤-addition-preserves-order-left : (p : ℚ) → (q : ℚ) → (r : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (Order-ℚ-ℚ).◌≤◌ (Rationals⋅Addition.◌+◌ r p) (Rationals⋅Addition.◌+◌ r q)
+ℚ≤-addition-preserves-order-left p q r l = γ₃₀ p q r l
+
+-- @generated ℚ≤-is-prop
+abbrev pub ℚ≤-is-prop : (p : ℚ) → (q : ℚ) → is-prop {0} ((Order-ℚ-ℚ).◌≤◌ p q)
+ℚ≤-is-prop r r' = 𝔽≤-is-prop (r).pr₁ (r').pr₁
+
+-- @generated I₃₆
+abbrev pub I₃₆ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ q r) → (l₃ : (Order-ℚ-ℚ).◌≤◌ r s) → (Order-ℚ-ℚ).◌≤◌ p r
+I₃₆ p q r s l₁ l₂ l₃ = ℚ≤-trans p q r l₁ l₂
+
+-- @generated ℚ≤-trans₂
+abbrev pub ℚ≤-trans₂ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (x'' : (Order-ℚ-ℚ).◌≤◌ q r) → (x''' : (Order-ℚ-ℚ).◌≤◌ r s) → (Order-ℚ-ℚ).◌≤◌ p s
+ℚ≤-trans₂ p q r s l₁ l₂ l₃ = ℚ≤-trans p r s (I₃₆ p q r s l₁ l₂ l₃) l₃
+
+-- @generated I₃₇
+abbrev pub I₃₇ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (t : ℚ) → (l₁ : (Order-ℚ-ℚ).◌≤◌ p q) → (l₂ : (Order-ℚ-ℚ).◌≤◌ q r) → (l₃ : (Order-ℚ-ℚ).◌≤◌ r s) → (l₄ : (Order-ℚ-ℚ).◌≤◌ s t) → (Order-ℚ-ℚ).◌≤◌ p s
+I₃₇ p q r s t l₁ l₂ l₃ l₄ = ℚ≤-trans₂ p q r s l₁ l₂ l₃
+
+-- @generated ℚ≤-trans₃
+abbrev pub ℚ≤-trans₃ : (p : ℚ) → (q : ℚ) → (r : ℚ) → (s : ℚ) → (t : ℚ) → (x : (Order-ℚ-ℚ).◌≤◌ p q) → (x'' : (Order-ℚ-ℚ).◌≤◌ q r) → (x''' : (Order-ℚ-ℚ).◌≤◌ r s) → (x'''' : (Order-ℚ-ℚ).◌≤◌ s t) → (Order-ℚ-ℚ).◌≤◌ p t
+ℚ≤-trans₃ p q r s t l₁ l₂ l₃ l₄ = ℚ≤-trans p s t (I₃₇ p q r s t l₁ l₂ l₃ l₄) l₄
 

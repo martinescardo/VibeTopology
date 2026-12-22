@@ -18,7 +18,7 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Order use ℕ-ordinal, ◌<ℕ◌
-from VibeTopology.Notation.General use fiber, type-of
+from VibeTopology.Notation.General use fiber
 use VibeTopology.Ordinals.Arithmetic as Ordinals⋅Arithmetic
 from VibeTopology.Ordinals.Arithmetic use 𝟘ₒ-is-not-𝟙ₒ
 from VibeTopology.Ordinals.Equivalence use Idtofunₒ, eqtoidₒ, order-preserving-reflecting-equivs-are-order-equivs, the-type-of-ordinals-is-a-set, ◌≃ₒ◌
@@ -320,7 +320,7 @@ abbrev pub VI₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {�
 VI₁ ua₀ ua₁ em α' β' l' m' = ap {𝓤 + 1, 𝓤 + 1} {X = Ordinal {𝓤}} {Y = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (λ section. Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} section (Ordinals⋅Arithmetic.𝟙ₒ {𝓤})) {x = α'} {x' = β'} (V'₁ {𝓤} ua₀ ua₁ em α' β' l' m')
 
 -- @generated II₇
-abbrev pub II₇ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (em : EM {𝓤 + 1}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (l' : ◌⊴◌ {𝓤, 𝓤} α' β') → (x : type-of {𝓤 + 1} {X = ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌⊲◌ {𝓤} (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤}))) (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤}))) (◌⊲◌ {𝓤} (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤}))))} (I₁₀ {𝓤} ua₀ ua₁ em α' β' l')) → ◌⊴◌ {𝓤, 𝓤} (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤}))
+abbrev pub II₇ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (em : EM {𝓤 + 1}) → (α' : Ordinal {𝓤}) → (β' : Ordinal {𝓤}) → (l' : ◌⊴◌ {𝓤, 𝓤} α' β') → (x : ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌⊲◌ {𝓤} (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤}))) (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (OrdinalStructure {𝓤})} (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤}))) (◌⊲◌ {𝓤} (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤}))))) → ◌⊴◌ {𝓤, 𝓤} (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤}))
 II₇ ua₀ ua₁ em α' β' l' (inl m') = ⊲-gives-⊴ {𝓤} ua₀ ua₁ (◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})) (◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤})) m'
 II₇ ua₀ ua₁ em α' β' l' (inr (inl e'')) = transport {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} (Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓤} (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} α' (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}))) {x = ◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})} {y = ◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤})} e'' record { pr₁ = λ x. x ; pr₂ = record { pr₁ = λ x z' l''. record { pr₁ = z' ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z'} } } ; pr₂ = λ x y l''. l'' } }
 II₇ ua₀ ua₁ em α' β' l' (inr (inr m')) = transport {𝓤 + 1, 𝓤} {X = Ordinal {𝓤}} (Ordinals⋅OrdinalOfOrdinals.◌⊴◌ {𝓤, 𝓤} (Ordinals⋅Arithmetic.◌+ₒ◌ {𝓤} α' (Ordinals⋅Arithmetic.𝟙ₒ {𝓤}))) {x = ◌+ₒ◌ {𝓤} α' (𝟙ₒ {𝓤})} {y = ◌+ₒ◌ {𝓤} β' (𝟙ₒ {𝓤})} (VI₁ {𝓤} ua₀ ua₁ em α' β' l' m') record { pr₁ = λ x. x ; pr₂ = record { pr₁ = λ x z' l''. record { pr₁ = z' ; pr₂ = record { pr₁ = l'' ; pr₂ = refl {x = z'} } } ; pr₂ = λ x y l''. l'' } }

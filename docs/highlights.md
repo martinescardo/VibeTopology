@@ -72,7 +72,7 @@ December 2026. The full account is
 17. **[`source/Ordinals`](../source/Ordinals/) complete.** With families over functions on
     universes completed, four more hand repairs in the exponentiation of
     ordinals and two more splits of pairs, the 76 modules of
-    `source/Ordinals` joined the library on 21 December: 15,569
+    [`source/Ordinals`](../source/Ordinals/) joined the library on 21 December: 15,569
     declarations in 474 modules, all admitted, with 28 files of hand
     repairs.
 18. **[`source/Groups`](../source/Groups/),
@@ -80,9 +80,11 @@ December 2026. The full account is
     [`source/Fin`](../source/Fin/) complete.** Five more hand repairs,
     sibling where-functions written as mutual blocks, and
     `Definition-7-2` made two names over levels completed
-    `source/Groups`; `source/Factorial` and `source/Fin` needed nothing
-    new. The library holds 18,212 declarations in 557 modules, all
-    admitted, with 33 files of hand repairs.
+    [`source/Groups`](../source/Groups/);
+    [`source/Factorial`](../source/Factorial/) and
+    [`source/Fin`](../source/Fin/) needed nothing new. The library holds
+    18,212 declarations in 557 modules, all admitted, with 33 files of
+    hand repairs.
 19. **[`source/Various`](../source/Various/).** Two more changes to the translator brought in
     all of its 15 modules but 64 declarations: the formulas of
     [`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html), whose data type is nested, and a
@@ -92,7 +94,7 @@ December 2026. The full account is
 20. **[`source/UF`](../source/UF/).** Records in `𝓤ω` that hold other such records, as
     the identity systems do, are made flat before they are divided over
     levels, and six more hand repairs match `refl` in helpers. This
-    brought in all of the 80 modules of `source/UF` but 15 declarations,
+    brought in all of the 80 modules of [`source/UF`](../source/UF/) but 15 declarations,
     those that rest on Shulman's splitting construction taken as a
     hypothesis. The library holds 22,363 declarations in 680
     modules, with 39 files of hand repairs.
@@ -108,6 +110,20 @@ December 2026. The full account is
     `gentel.rs`, which makes the levels that [`Locales.Frame`](../html/Locales.Frame.html) generalizes
     hidden level arguments, six more changes to the translator, and
     seven hand repairs. The translation has 4,991 declarations of
-    `source/DomainTheory` and 6,697 of `source/Locales`. The library
+    [`source/DomainTheory`](../source/DomainTheory/) and 6,697 of [`source/Locales`](../source/Locales/). The library
     holds 42,138 declarations in 1,259 modules, with 49 files of hand
     repairs.
+23. **The rest of TypeTopology.** Its 418 modules in 41 directories went
+    from 18,981 of 21,793 declarations admitted at the first run to
+    22,640 of 22,908, after eighteen versions of the translator, among
+    them a new pass, `modparams.rs`, which gives back the module
+    parameters that Agda leaves out of calls inside a module, and 45
+    hand repairs.
+24. **[`deprecated`](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated).**
+    Its sixteen modules came last, with four hand repairs, and one more
+    change to the translator for definitions by copatterns whose fields
+    mention each other. The whole library, made again from scratch,
+    holds 58,783 declarations in 1,836 modules, every module that
+    `index.lagda` gathers, with 98 files of hand repairs. 442
+    declarations wait for features of AnTT, records whose fields live at
+    several levels above all, and nested data types.

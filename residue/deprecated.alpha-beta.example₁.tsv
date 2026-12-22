@@ -1,0 +1,3 @@
+declaration	status	detail	generated signature
+optimal-play†	blocked-by:optimal-play†		abbrev pub optimal-play† : (fe : Fun-Ext) → (-∞' : R) → (∞' : R) → Games⋅TypeTrees.Path {0} wikipedia-tree
+wikipedia-optimal-play†	blocked-by:optimal-play†		abbrev pub wikipedia-optimal-play† : (fe : Fun-Ext) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = Fin (succ (succ (succ zero)))} (λ x. Games⋅TypeTrees.Path {0} (◌∷◌ (Fin (succ (succ zero))) (λ x'. ◌∷◌ (Fin (succ (succ zero))) (λ x''. ◌∷◌ (Fin (succ (succ (succ zero)))) (λ x'''. [])))))} (optimal-play† fe -∞ ∞) record { pr₁ = suc {n = succ (succ zero)} (𝟎 {n = succ zero}) ; pr₂ = record { pr₁ = 𝟎 {n = succ zero} ; pr₂ = record { pr₁ = 𝟎 {n = succ zero} ; pr₂ = record { pr₁ = 𝟎 {n = succ (succ zero)} ; pr₂ = record {  } } } } }

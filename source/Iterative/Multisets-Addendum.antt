@@ -4,24 +4,41 @@
 use VibeTopology.InjectiveTypes.Blackboard as InjectiveTypes⋅Blackboard
 from VibeTopology.InjectiveTypes.Blackboard use aflabby-types-are-ainjective
 use VibeTopology.Iterative.Multisets as Iterative⋅Multisets
-from VibeTopology.Iterative.Multisets use idtoeqᴹ, 𝕄-η, 𝕄-＝-≃
+from VibeTopology.Iterative.Multisets use idtoeqᴹ, ⁅⁻≃⁅, 𝕄-η, 𝕄-＝, 𝕄-＝-≃
 use VibeTopology.Iterative.Sets as Iterative⋅Sets
 from VibeTopology.Iterative.Sets use isets-are-h-isolated
 from VibeTopology.MLTT.Empty use unique-from-𝟘, 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, transport, ◌＝⟨◌⟩◌
-from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Negation use ◌≠◌
-from VibeTopology.MLTT.Sigma use Sigma
+from VibeTopology.MLTT.Id use ap, transport, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
+from VibeTopology.MLTT.Negation use not-equivalent-to-own-negation, ¬◌, ◌≠◌
+from VibeTopology.MLTT.Pi use Pi, id, ◌∘◌
+from VibeTopology.MLTT.Plus use cases
+from VibeTopology.MLTT.Plus-Type use ◌+◌
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.Notation.General use fiber
+use VibeTopology.Taboos.Decomposability as Taboos⋅Decomposability
+from VibeTopology.Taboos.Decomposability use decomposition-of-ainjective-type-gives-WEM
+from VibeTopology.UF.Base use Idtofun
+from VibeTopology.UF.ClassicalLogic use typal-WEM
 from VibeTopology.UF.DiscreteAndSeparated use global-point-is-embedding
-from VibeTopology.UF.Embeddings use unique-from-𝟘-is-embedding
-from VibeTopology.UF.Equiv use ⌜◌⌝, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
-from VibeTopology.UF.PropIndexedPiSigma use prop-indexed-sum
-from VibeTopology.UF.Sets use is-h-isolated
-from VibeTopology.UF.Subsingletons use is-prop, 𝟘-is-not-𝟙
-from VibeTopology.UF.Univalence use Univalence
+from VibeTopology.UF.Embeddings use is-embedding, unique-from-𝟘-is-embedding
+from VibeTopology.UF.Equiv use equiv-to-prop, inverses-are-sections', is-equiv, qinveq, singleton-types'-are-props, ≃-sym, ⌜◌⌝, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
+from VibeTopology.UF.EquivalenceExamples use Σ-assoc, Σ-cong
+from VibeTopology.UF.FunExt use dfunext
+from VibeTopology.UF.HedbergApplications use constant-maps-are-h-isolated
+from VibeTopology.UF.PropIndexedPiSigma use prop-indexed-product, prop-indexed-sum
+from VibeTopology.UF.Retracts use retract◌of◌
+from VibeTopology.UF.Sets use is-h-isolated, is-set
+from VibeTopology.UF.Sets-Properties use retract-of-set
+from VibeTopology.UF.Size use embedded-retract-is-small, is-large, is-small, universes-are-large, ◌is◌small
+from VibeTopology.UF.Subsingletons use is-prop, singleton-type', subsets-of-props-are-props, 𝟘-is-not-𝟙
+from VibeTopology.UF.UA-FunExt use Univalence-gives-Fun-Ext
+from VibeTopology.UF.Univalence use Univalence, univalence-gives-propext
+from VibeTopology.UF.Universes use universes-are-not-sets
 from VibeTopology.W.Type' use W, W-forest, ssup
 
 -- @generated 𝕄
@@ -57,20 +74,20 @@ abbrev pub 𝕄-root {𝓤} : (x : Iterative⋅Multisets.𝕄 {𝓤}) → ◌̇ 
 𝕄-root = Iterative⋅Multisets.𝕄-root {𝓤}
 
 -- @generated 𝕄-forest
-abbrev pub 𝕄-forest {𝓤} : (M : Iterative⋅Multisets.𝕄 {𝓤}) → (x : Iterative⋅Multisets.𝕄-root {𝓤} M) → Iterative⋅Multisets.𝕄 {𝓤}
+abbrev pub 𝕄-forest {𝓤} : (M'' : Iterative⋅Multisets.𝕄 {𝓤}) → (x : Iterative⋅Multisets.𝕄-root {𝓤} M'') → Iterative⋅Multisets.𝕄 {𝓤}
 𝕄-forest = Iterative⋅Multisets.𝕄-forest {𝓤}
 
--- @generated I
-abbrev pub I {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (patternInTele0 : Sigma {𝓤, 𝓤} X (λ x. 𝕄-root {𝓤} (A x))) → (p : ◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ x₀) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (𝕄-forest {𝓤} (A (patternInTele0).pr₁) (patternInTele0).pr₂) (𝕄-forest {𝓤} (A x₀) (transport {𝓤, 𝓤} {X = X} (λ -'. 𝕄-root {𝓤} (A -')) {x = (patternInTele0).pr₁} {y = x₀} p (patternInTele0).pr₂))
-I {X = X} A i _ patternInTele0 refl = refl {x = 𝕄-forest {𝓤} (A (patternInTele0).pr₁) (patternInTele0).pr₂}
+-- @generated I₄
+abbrev pub I₄ {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (patternInTele0 : Sigma {𝓤, 𝓤} X (λ x. 𝕄-root {𝓤} (A x))) → (p : ◌＝◌ {𝓤} {X = X} (patternInTele0).pr₁ x₀) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (𝕄-forest {𝓤} (A (patternInTele0).pr₁) (patternInTele0).pr₂) (𝕄-forest {𝓤} (A x₀) (transport {𝓤, 𝓤} {X = X} (λ -'. 𝕄-root {𝓤} (A -')) {x = (patternInTele0).pr₁} {y = x₀} p (patternInTele0).pr₂))
+I₄ {X = X} A i _ patternInTele0 refl = refl {x = 𝕄-forest {𝓤} (A (patternInTele0).pr₁) (patternInTele0).pr₂}
 
 -- @generated 𝕗
 abbrev pub 𝕗 {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → ◌≃◌ {𝓤, 𝓤} (Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀))
 𝕗 {X = X} A i x₀ = ◌≃⟨◌⟩◌ {𝓤, 𝓤, 𝓤} (Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)) (prop-indexed-sum {𝓤, 𝓤} {X = X} (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x)) x₀ i) (◌■ {𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)))
 
--- @generated II
-abbrev pub II {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (patternInTele0 : Sigma {𝓤, 𝓤} X (λ x. 𝕄-root {𝓤} (A x))) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (𝕄-forest {𝓤} (A (patternInTele0).pr₁) (patternInTele0).pr₂) (𝕄-forest {𝓤} (A x₀) (⌜◌⌝ {𝓤, 𝓤} {X = Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)} (𝕗 {𝓤} {X = X} A i x₀) patternInTele0))
-II {X = X} A i x₀ r = I {𝓤} {X = X} A i x₀ record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } (i (r).pr₁ x₀)
+-- @generated II₃
+abbrev pub II₃ {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (patternInTele0 : Sigma {𝓤, 𝓤} X (λ x. 𝕄-root {𝓤} (A x))) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (𝕄-forest {𝓤} (A (patternInTele0).pr₁) (patternInTele0).pr₂) (𝕄-forest {𝓤} (A x₀) (⌜◌⌝ {𝓤, 𝓤} {X = Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)} (𝕗 {𝓤} {X = X} A i x₀) patternInTele0))
+II₃ {X = X} A i x₀ r = I₄ {𝓤} {X = X} A i x₀ record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } (i (r).pr₁ x₀)
 
 -- @generated Σᴹ
 abbrev pub Σᴹ {𝓤} : {X : ◌̇ {𝓤}} → (x : X → 𝕄 {𝓤}) → 𝕄 {𝓤}
@@ -80,13 +97,13 @@ abbrev pub Σᴹ {𝓤} : {X : ◌̇ {𝓤}} → (x : X → 𝕄 {𝓤}) → �
 abbrev pub ◌≃ᴹ◌ {𝓤} : (x : Iterative⋅Multisets.𝕄 {𝓤}) → (x' : Iterative⋅Multisets.𝕄 {𝓤}) → ◌̇ {𝓤}
 ◌≃ᴹ◌ = Iterative⋅Multisets.◌≃ᴹ◌ {𝓤}
 
--- @generated III
-abbrev pub III {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → ◌≃ᴹ◌ {𝓤} (Σᴹ {𝓤} {X = X} A) (ssup (𝕄-root {𝓤} (A x₀)) (𝕄-forest {𝓤} (A x₀)))
-III {X = X} A i x₀ = record { pr₁ = 𝕗 {𝓤} {X = X} A i x₀ ; pr₂ = λ σ. idtoeqᴹ {𝓤} (𝕄-forest {𝓤} (A (σ).pr₁) (σ).pr₂) (𝕄-forest {𝓤} (A x₀) (⌜◌⌝ {𝓤, 𝓤} {X = Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)} (𝕗 {𝓤} {X = X} A i x₀) σ)) (II {𝓤} {X = X} A i x₀ σ) }
+-- @generated III₁
+abbrev pub III₁ {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → ◌≃ᴹ◌ {𝓤} (Σᴹ {𝓤} {X = X} A) (ssup (𝕄-root {𝓤} (A x₀)) (𝕄-forest {𝓤} (A x₀)))
+III₁ {X = X} A i x₀ = record { pr₁ = 𝕗 {𝓤} {X = X} A i x₀ ; pr₂ = λ σ. idtoeqᴹ {𝓤} (𝕄-forest {𝓤} (A (σ).pr₁) (σ).pr₂) (𝕄-forest {𝓤} (A x₀) (⌜◌⌝ {𝓤, 𝓤} {X = Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)} (𝕗 {𝓤} {X = X} A i x₀) σ)) (II₃ {𝓤} {X = X} A i x₀ σ) }
 
 -- @generated IV
 abbrev pub IV {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Σᴹ {𝓤} {X = X} A) (A x₀)
-IV ua₀ ua₁ {X = X} A i x₀ = ◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Σᴹ {𝓤} {X = X} A) {y = ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀))} {z = A x₀} ((𝕄-＝-≃ {𝓤} ua₀ ua₁ (ssup (Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (λ x. W-forest {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x') (A (x).pr₁) (x).pr₂)) (ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀)))).pr₂.pr₁.pr₁ (III {𝓤} {X = X} A i x₀)) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀))) {y = A x₀} {z = A x₀} (𝕄-η {𝓤} (A x₀)) (refl {x = A x₀}))
+IV ua₀ ua₁ {X = X} A i x₀ = ◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Σᴹ {𝓤} {X = X} A) {y = ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀))} {z = A x₀} ((𝕄-＝-≃ {𝓤} ua₀ ua₁ (ssup (Sigma {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (λ x. W-forest {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x') (A (x).pr₁) (x).pr₂)) (ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀)))).pr₂.pr₁.pr₁ (III₁ {𝓤} {X = X} A i x₀)) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀))) {y = A x₀} {z = A x₀} (𝕄-η {𝓤} (A x₀)) (refl {x = A x₀}))
 
 -- @generated prop-indexed-sumᴹ
 abbrev pub prop-indexed-sumᴹ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (x : is-prop {𝓤} X) → (x₀ : X) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (Σᴹ {𝓤} {X = X} A) (A x₀)
@@ -98,7 +115,7 @@ aflabby x = InjectiveTypes⋅Blackboard.aflabby {𝓦, 𝓤₁} x
 
 -- @generated 𝕄-is-aflabby-Σ
 abbrev pub 𝕄-is-aflabby-Σ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → aflabby {𝓤, 𝓤 + 1, 𝓤} (𝕄 {𝓤})
-𝕄-is-aflabby-Σ ua₀ ua₁ P P_is_prop f = record { pr₁ = Σᴹ {𝓤} {X = P} f ; pr₂ = prop-indexed-sumᴹ {𝓤} ua₀ ua₁ {X = P} f P_is_prop }
+𝕄-is-aflabby-Σ ua₀ ua₁ P' P_is_prop f = record { pr₁ = Σᴹ {𝓤} {X = P'} f ; pr₂ = prop-indexed-sumᴹ {𝓤} ua₀ ua₁ {X = P'} f P_is_prop }
 
 -- @generated ainjective-type
 abbrev pub ainjective-type {𝓤 𝓦 𝓤₁ 𝓥} : (x : ◌̇ {𝓦}) → ◌̇ {((𝓤₁ + 1) ⊔ (𝓥 + 1)) ⊔ 𝓦}
@@ -115,4 +132,228 @@ abbrev pub 𝕄-is-ainjective {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : 
 -- @generated 𝟘ᴹ-is-not-𝟙ᴹ
 abbrev pub 𝟘ᴹ-is-not-𝟙ᴹ {𝓤} : ◌≠◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (𝟘ᴹ {𝓤}) (𝟙ᴹ {𝓤})
 𝟘ᴹ-is-not-𝟙ᴹ p = 𝟘-is-not-𝟙 {𝓤} (ap {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} {Y = ◌̇ {𝓤}} (Iterative⋅Multisets.𝕄-root {𝓤}) {x = 𝟘ᴹ {𝓤}} {x' = 𝟙ᴹ {𝓤}} p)
+
+-- @generated ◌+ᴹ◌
+abbrev pub ◌+ᴹ◌ {𝓤} : (x : 𝕄 {𝓤}) → (x' : 𝕄 {𝓤}) → 𝕄 {𝓤}
+◌+ᴹ◌ M'' N = Σᴹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (cases {𝓤, 𝓤, 𝓤 + 1} {X = 𝟙 {𝓤}} {Y = 𝟙 {𝓤}} {A = 𝕄 {𝓤}} (λ x. M'') (λ x. N))
+
+-- @generated Πᴹ
+abbrev pub Πᴹ {𝓤} : {X : ◌̇ {𝓤}} → (x : X → 𝕄 {𝓤}) → 𝕄 {𝓤}
+Πᴹ {X = X} A = ssup (Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (λ g'. Σᴹ {𝓤} {X = X} (λ x. Iterative⋅Multisets.𝕄-forest {𝓤} (A x) (g' x)))
+
+-- @generated ◌×ᴹ◌
+abbrev pub ◌×ᴹ◌ {𝓤} : (x : 𝕄 {𝓤}) → (x' : 𝕄 {𝓤}) → 𝕄 {𝓤}
+◌×ᴹ◌ M'' N = Πᴹ {𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (cases {𝓤, 𝓤, 𝓤 + 1} {X = 𝟙 {𝓤}} {Y = 𝟙 {𝓤}} {A = 𝕄 {𝓤}} (λ x. M'') (λ x. N))
+
+-- @generated ◌×ᴹ'◌
+abbrev pub ◌×ᴹ'◌ {𝓤} : (x : 𝕄 {𝓤}) → (x' : 𝕄 {𝓤}) → 𝕄 {𝓤}
+◌×ᴹ'◌ (ssup X φ) (ssup Y γ) = ssup (◌×'◌ {𝓤, 𝓤} X Y) (λ patternInTele0. ◌×ᴹ'◌ {𝓤} (φ (patternInTele0).pr₁) (γ (patternInTele0).pr₂))
+
+-- @generated Question
+abbrev pub Question {𝓤} : Type (𝓤 + 1)
+Question = (X : ◌̇ {𝓤}) → Sigma {𝓤 + 1, 𝓤 + 1} ((X → Iterative⋅Multisets.𝕄 {𝓤}) → Iterative⋅Multisets.𝕄 {𝓤}) (λ Πᴹ'. (A : X → Iterative⋅Multisets.𝕄 {𝓤}) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Πᴹ' A) (ssup (Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (λ g'. Πᴹ' (λ x. Iterative⋅Multisets.𝕄-forest {𝓤} (A x) (g' x)))))
+
+-- @generated decomposition
+abbrev pub decomposition {𝓤 𝓤₁} : (x : ◌̇ {𝓤₁}) → ◌̇ {𝓤₁}
+decomposition x = Taboos⋅Decomposability.decomposition {𝓤₁} x
+
+-- @generated decomposition-of-𝕄-gives-WEM
+abbrev pub decomposition-of-𝕄-gives-WEM {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (x : decomposition {𝓤, 𝓤 + 1} (𝕄 {𝓤})) → typal-WEM {𝓤}
+decomposition-of-𝕄-gives-WEM ua₀ ua₁ x = decomposition-of-ainjective-type-gives-WEM {𝓤, 𝓤 + 1, 𝓤} (Univalence-gives-Fun-Ext {𝓤, 0} ua₀ ua₀) (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua₀ ua₀) (univalence-gives-propext {𝓤} ua₀) (Iterative⋅Multisets.𝕄 {𝓤}) (𝕄-is-ainjective {𝓤} ua₀ ua₁) x
+
+-- @generated 𝕗₁
+abbrev pub 𝕗₁ {𝓤} : (ua : Univalence {𝓤}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → ◌≃◌ {𝓤, 𝓤} (Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀))
+𝕗₁ ua {X = X} A i x₀ = ◌≃⟨◌⟩◌ {𝓤, 𝓤, 𝓤} (Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)) (prop-indexed-product {𝓤, 𝓤} {X = X} (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x)) x₀ (Univalence-gives-Fun-Ext {𝓤, 𝓤} ua ua) i) (◌■ {𝓤} (Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)))
+
+-- @generated II₁₁
+abbrev pub II₁₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (g' : (x : X) → 𝕄-root {𝓤} (A x)) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Σᴹ {𝓤} {X = X} (λ x. Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀) (g' x₀))) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀) (g' x₀))
+II₁₁ ua₀ ua₁ {X = X} A i x₀ g' = prop-indexed-sumᴹ {𝓤} ua₀ ua₁ {X = X} (λ x. Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀) (g' x₀)) i x₀
+
+-- @generated I₅
+abbrev pub I₅ {𝓤} : {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (g' : (x : X) → 𝕄-root {𝓤} (A x)) → (x : X) → (p : ◌＝◌ {𝓤} {X = X} x x₀) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (𝕄-forest {𝓤} (A x) (g' x)) (𝕄-forest {𝓤} (A x₀) (g' x₀))
+I₅ {X = X} A i _ g' x refl = refl {x = 𝕄-forest {𝓤} (A x) (g' x)}
+
+-- @generated II₀
+abbrev pub II₀ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (g' : (x : X) → 𝕄-root {𝓤} (A x)) → ◌＝◌ {𝓤 + 1} {X = 𝕄 {𝓤}} (Σᴹ {𝓤} {X = X} (λ x. 𝕄-forest {𝓤} (A x) (g' x))) (Σᴹ {𝓤} {X = X} (λ x. 𝕄-forest {𝓤} (A x₀) (g' x₀)))
+II₀ ua₀ ua₁ {X = X} A i x₀ g' = ap {𝓤 + 1, 𝓤 + 1} {X = X → 𝕄 {𝓤}} {Y = 𝕄 {𝓤}} (Σᴹ {𝓤} {X = X}) {x = λ x. 𝕄-forest {𝓤} (A x) (g' x)} {x' = λ x. 𝕄-forest {𝓤} (A x₀) (g' x₀)} (dfunext {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) X (λ x. 𝕄 {𝓤}) (λ x. 𝕄-forest {𝓤} (A x) (g' x)) (λ x. 𝕄-forest {𝓤} (A x₀) (g' x₀)) (λ x. I₅ {𝓤} {X = X} A i x₀ g' x (i x x₀)))
+
+-- @generated II₄
+abbrev pub II₄ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → (g' : (x : X) → 𝕄-root {𝓤} (A x)) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Σᴹ {𝓤} {X = X} (λ x. 𝕄-forest {𝓤} (A x) (g' x))) (𝕄-forest {𝓤} (A x₀) (⌜◌⌝ {𝓤, 𝓤} {X = Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)} (𝕗₁ {𝓤} ua₀ {X = X} A i x₀) g'))
+II₄ ua₀ ua₁ {X = X} A i x₀ g' = let r = ⌜◌⌝ {𝓤, 𝓤} {X = Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)} (𝕗₁ {𝓤} ua₀ {X = X} A i x₀) g' in ◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Σᴹ {𝓤} {X = X} (λ x. Iterative⋅Multisets.𝕄-forest {𝓤} (A x) (g' x))) {y = Σᴹ {𝓤} {X = X} (λ x. 𝕄-forest {𝓤} (A x₀) (g' x₀))} {z = 𝕄-forest {𝓤} (A x₀) r} (II₀ {𝓤} ua₀ ua₁ {X = X} A i x₀ g') (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Σᴹ {𝓤} {X = X} (λ x. Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀) (g' x₀))) {y = Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀) (g' x₀)} {z = 𝕄-forest {𝓤} (A x₀) r} (II₁₁ {𝓤} ua₀ ua₁ {X = X} A i x₀ g') (refl {x = Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀) r}))
+
+-- @generated III₂
+abbrev pub III₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → ◌≃ᴹ◌ {𝓤} (Πᴹ {𝓤} {X = X} A) (ssup (𝕄-root {𝓤} (A x₀)) (𝕄-forest {𝓤} (A x₀)))
+III₂ ua₀ ua₁ {X = X} A i x₀ = record { pr₁ = 𝕗₁ {𝓤} ua₀ {X = X} A i x₀ ; pr₂ = λ g'. idtoeqᴹ {𝓤} (Σᴹ {𝓤} {X = X} (λ x. 𝕄-forest {𝓤} (A x) (g' x))) (𝕄-forest {𝓤} (A x₀) (⌜◌⌝ {𝓤, 𝓤} {X = Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))} {Y = Iterative⋅Multisets.𝕄-root {𝓤} (A x₀)} (𝕗₁ {𝓤} ua₀ {X = X} A i x₀) g')) (II₄ {𝓤} ua₀ ua₁ {X = X} A i x₀ g') }
+
+-- @generated IV₁
+abbrev pub IV₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (i : is-prop {𝓤} X) → (x₀ : X) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Πᴹ {𝓤} {X = X} A) (A x₀)
+IV₁ ua₀ ua₁ {X = X} A i x₀ = ◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Πᴹ {𝓤} {X = X} A) {y = ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀))} {z = A x₀} ((𝕄-＝-≃ {𝓤} ua₀ ua₁ (ssup (Pi {𝓤, 𝓤} X (λ x. Iterative⋅Multisets.𝕄-root {𝓤} (A x))) (λ x. ssup (Sigma {𝓤, 𝓤} X (λ x'. Iterative⋅Multisets.𝕄-root {𝓤} (Iterative⋅Multisets.𝕄-forest {𝓤} (A x') (x x')))) (λ patternInTele0. Iterative⋅Multisets.𝕄-forest {𝓤} (Iterative⋅Multisets.𝕄-forest {𝓤} (A (patternInTele0).pr₁) (x (patternInTele0).pr₁)) (patternInTele0).pr₂))) (ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀)))).pr₂.pr₁.pr₁ (III₂ {𝓤} ua₀ ua₁ {X = X} A i x₀)) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (ssup (𝕄-root {𝓤} (A x₀)) (Iterative⋅Multisets.𝕄-forest {𝓤} (A x₀))) {y = A x₀} {z = A x₀} (𝕄-η {𝓤} (A x₀)) (refl {x = A x₀}))
+
+-- @generated prop-indexed-productᴹ
+abbrev pub prop-indexed-productᴹ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → {X : ◌̇ {𝓤}} → (A : X → 𝕄 {𝓤}) → (x : is-prop {𝓤} X) → (x₀ : X) → ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (Πᴹ {𝓤} {X = X} A) (A x₀)
+prop-indexed-productᴹ ua₀ ua₁ {X = X} A i x₀ = IV₁ {𝓤} ua₀ ua₁ {X = X} A i x₀
+
+-- @generated M'
+abbrev pub M' {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → 𝕄 {𝓤}
+M' X φ P' = ssup (Sigma {𝓤, 𝓤} X (λ x. P' (φ x))) (λ patternInTele0. φ (patternInTele0).pr₁)
+
+-- @generated ◌⁅◌
+abbrev pub ◌⁅◌ {𝓤} : (x : Iterative⋅Multisets.𝕄 {𝓤}) → (x' : Iterative⋅Multisets.𝕄 {𝓤}) → ◌̇ {𝓤 + 1}
+◌⁅◌ = Iterative⋅Multisets.◌⁅◌ {𝓤}
+
+-- @generated Q←-split
+abbrev pub Q←-split {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → (pr₁ : Iterative⋅Multisets.𝕄-root {𝓤} (ssup X φ)) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) pr₁) N) → (pr₂' : P' N) → ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')
+Q←-split X φ P' _ x refl p = record { pr₁ = record { pr₁ = x ; pr₂ = p } ; pr₂ = refl {x = Iterative⋅Multisets.𝕄-forest {𝓤} (M' {𝓤} X φ P') record { pr₁ = x ; pr₂ = p }} }
+
+-- @generated Q←
+abbrev pub Q← {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → (x : ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)) → ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')
+Q← X φ P' N x6 = Q←-split {𝓤} X φ P' N (x6).pr₁.pr₁ (x6).pr₁.pr₂ (x6).pr₂
+
+-- @generated Q→-split
+abbrev pub Q→-split {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → (pr₁ : Iterative⋅Multisets.𝕄-root {𝓤} (M' {𝓤} X φ P')) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Iterative⋅Multisets.𝕄-forest {𝓤} (M' {𝓤} X φ P') pr₁) N) → ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)
+Q→-split X φ P' _ r refl = record { pr₁ = record { pr₁ = (r).pr₁ ; pr₂ = refl {x = Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) (r).pr₁} } ; pr₂ = (r).pr₂ }
+
+-- @generated Q→
+abbrev pub Q→ {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → (x : ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')) → ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)
+Q→ X φ P' N x6 = Q→-split {𝓤} X φ P' N (x6).pr₁ (x6).pr₂
+
+-- @generated ε-split
+abbrev pub ε-split {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → (pr₁ : Iterative⋅Multisets.𝕄-root {𝓤} (ssup X φ)) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) pr₁) N) → (pr₂' : P' N) → ◌＝◌ {𝓤 + 1} {X = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} {Y = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} {Z = λ x. ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} (Q→ {𝓤} X φ P' N) (Q← {𝓤} X φ P' N) record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' }) (id {𝓤 + 1} {X = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' })
+ε-split X φ P' _ x refl p = let r = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) x) (ssup X φ)) (P' (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) x)) in refl {x = ◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = r} {Y = ◌⁅◌ {𝓤} (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) x) (M' {𝓤} X φ P')} {Z = λ x'. r} (Q→ {𝓤} X φ P' (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) x)) (Q← {𝓤} X φ P' (Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) x)) record { pr₁ = record { pr₁ = x ; pr₂ = refl {x = Iterative⋅Multisets.𝕄-forest {𝓤} (ssup X φ) x} } ; pr₂ = p }}
+
+-- @generated ε
+abbrev pub ε {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → ◌∼◌ {𝓤 + 1, 𝓤 + 1} (◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)) (λ x. ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} {Y = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} {Z = λ x. ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} (Q→ {𝓤} X φ P' N) (Q← {𝓤} X φ P' N)) (id {𝓤 + 1} {X = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)})
+ε X φ P' N x = ε-split {𝓤} X φ P' N (x).pr₁.pr₁ (x).pr₁.pr₂ (x).pr₂
+
+-- @generated η-split
+abbrev pub η-split {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → (pr₁ : Iterative⋅Multisets.𝕄-root {𝓤} (M' {𝓤} X φ P')) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (Iterative⋅Multisets.𝕄-forest {𝓤} (M' {𝓤} X φ P') pr₁) N) → ◌＝◌ {𝓤 + 1} {X = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} {Y = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} {Z = λ x. ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} (Q← {𝓤} X φ P' N) (Q→ {𝓤} X φ P' N) record { pr₁ = pr₁ ; pr₂ = pr₂ }) (id {𝓤 + 1} {X = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} record { pr₁ = pr₁ ; pr₂ = pr₂ })
+η-split X φ P' _ r refl = let r' = Iterative⋅Multisets.𝕄-forest {𝓤} (M' {𝓤} X φ P') record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } in refl {x = ◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌⁅◌ {𝓤} r' (M' {𝓤} X φ P')} {Y = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} r' (ssup X φ)) (P' r')} {Z = λ x. ◌⁅◌ {𝓤} r' (M' {𝓤} X φ P')} (Q← {𝓤} X φ P' r') (Q→ {𝓤} X φ P' r') record { pr₁ = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } ; pr₂ = refl {x = r'} }}
+
+-- @generated η
+abbrev pub η {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → ◌∼◌ {𝓤 + 1, 𝓤 + 1} (◌⁅◌ {𝓤} N (M' {𝓤} X φ P')) (λ x. ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} {Y = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} {Z = λ x. ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} (Q← {𝓤} X φ P' N) (Q→ {𝓤} X φ P' N)) (id {𝓤 + 1} {X = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')})
+η X φ P' N x = η-split {𝓤} X φ P' N (x).pr₁ (x).pr₂
+
+-- @generated Q
+abbrev pub Q {𝓤} : (X : ◌̇ {𝓤}) → (φ : X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌⁅◌ {𝓤} N (M' {𝓤} X φ P')) (◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N))
+Q X φ P' N = qinveq {𝓤 + 1, 𝓤 + 1} {X = ◌⁅◌ {𝓤} N (M' {𝓤} X φ P')} {Y = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (ssup X φ)) (P' N)} (Q→ {𝓤} X φ P' N) record { pr₁ = Q← {𝓤} X φ P' N ; pr₂ = record { pr₁ = η {𝓤} X φ P' N ; pr₂ = ε {𝓤} X φ P' N } }
+
+-- @generated 𝕄-separation
+abbrev pub 𝕄-separation {𝓤} : (M'' : 𝕄 {𝓤}) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → Sigma {𝓤 + 1, 𝓤 + 1} (𝕄 {𝓤}) (λ M'''. (N : 𝕄 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌⁅◌ {𝓤} N M''') (◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N M'') (P' N)))
+𝕄-separation (ssup X φ) P' = record { pr₁ = M' {𝓤} X φ P' ; pr₂ = Q {𝓤} X φ P' }
+
+-- @generated submultiset
+abbrev pub submultiset {𝓤} : (x : 𝕄 {𝓤}) → (x' : 𝕄 {𝓤} → ◌̇ {𝓤}) → 𝕄 {𝓤}
+submultiset M'' P' = (𝕄-separation {𝓤} M'' P').pr₁
+
+-- @generated submultiset-≃
+abbrev pub submultiset-≃ {𝓤} : (M'' : 𝕄 {𝓤}) → (P' : 𝕄 {𝓤} → ◌̇ {𝓤}) → (N : 𝕄 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌⁅◌ {𝓤} N (submultiset {𝓤} M'' P')) (◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N M'') (P' N))
+submultiset-≃ M'' P' = (𝕄-separation {𝓤} M'' P').pr₂
+
+-- @generated universe-to-𝕄
+abbrev pub universe-to-𝕄 {𝓤} : (x : ◌̇ {𝓤}) → 𝕄 {𝓤}
+universe-to-𝕄 X = ssup X (λ x. 𝟘ᴹ {𝓤})
+
+-- @generated universe-to-𝕄-is-section
+abbrev pub universe-to-𝕄-is-section {𝓤} : ◌∼◌ {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ x. ◌̇ {𝓤}) (◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = Iterative⋅Multisets.𝕄 {𝓤}} {Z = λ x. ◌̇ {𝓤}} (𝕄-root {𝓤}) (universe-to-𝕄 {𝓤})) (id {𝓤 + 1} {X = ◌̇ {𝓤}})
+universe-to-𝕄-is-section X = refl {x = ◌∘◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = Iterative⋅Multisets.𝕄 {𝓤}} {Z = λ x. ◌̇ {𝓤}} (𝕄-root {𝓤}) (universe-to-𝕄 {𝓤}) X}
+
+-- @generated universe-is-retract-of-𝕄
+abbrev pub universe-is-retract-of-𝕄 {𝓤} : retract◌of◌ {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (𝕄 {𝓤})
+universe-is-retract-of-𝕄 = record { pr₁ = Iterative⋅Multisets.𝕄-root {𝓤} ; pr₂ = record { pr₁ = universe-to-𝕄 {𝓤} ; pr₂ = universe-to-𝕄-is-section {𝓤} } }
+
+-- @generated I₁
+abbrev pub I₁ {𝓤} : (Y : ◌̇ {𝓤}) → (φ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ x. Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y) (λ y. ◌＝◌ {𝓤 + 1} {X = x → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = x} {Y = Y} y x'))))) (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (λ x. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y)} (λ x. ◌＝◌ {𝓤 + 1} {X = (x).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = (x).pr₁} {Y = Y} (x).pr₂ x'))))
+I₁ Y φ = ≃-sym {𝓤 + 1, 𝓤 + 1} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (λ x. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y)} (λ x. ◌＝◌ {𝓤 + 1} {X = (x).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = (x).pr₁} {Y = Y} (x).pr₂ x')))) (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ x. Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y) (λ y. ◌＝◌ {𝓤 + 1} {X = x → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = x} {Y = Y} y x'))))) (Σ-assoc {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ x. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y) (λ x. ◌＝◌ {𝓤 + 1} {X = (x).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = (x).pr₁} {Y = Y} (x).pr₂ x'))))
+
+-- @generated I₀
+abbrev pub I₀ {𝓤} : (Y : ◌̇ {𝓤}) → (φ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (λ x. -Id {𝓤 + 1} (Iterative⋅Multisets.𝕄 {𝓤}) (ssup x (λ x'. 𝟘ᴹ {𝓤})) (ssup Y φ))) (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (λ x. Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y) (λ p. ◌＝◌ {𝓤 + 1} {X = x → Iterative⋅Multisets.𝕄 {𝓤}} (λ x'. 𝟘ᴹ {𝓤}) (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = x} {Y = Y} {Z = λ x'. Iterative⋅Multisets.𝕄 {𝓤}} φ (Idtofun {𝓤} {X = x} {Y = Y} p)))))
+I₀ Y φ = Σ-cong {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (λ x. -Id {𝓤 + 1} (Iterative⋅Multisets.𝕄 {𝓤}) (ssup x (λ x'. 𝟘ᴹ {𝓤})) (ssup Y φ)) (λ x. Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y) (λ p. ◌＝◌ {𝓤 + 1} {X = x → Iterative⋅Multisets.𝕄 {𝓤}} (λ x'. 𝟘ᴹ {𝓤}) (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = x} {Y = Y} {Z = λ x'. Iterative⋅Multisets.𝕄 {𝓤}} φ (Idtofun {𝓤} {X = x} {Y = Y} p)))) (λ X. 𝕄-＝ {𝓤} X Y (λ x. 𝟘ᴹ {𝓤}) φ)
+
+-- @generated I
+abbrev pub I {𝓤} : (Y : ◌̇ {𝓤}) → (φ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = fiber {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = 𝕄 {𝓤}} (universe-to-𝕄 {𝓤}) (ssup Y φ) → Sigma {𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y)) (λ patternInTele0. ◌＝◌ {𝓤 + 1} {X = (patternInTele0).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = (patternInTele0).pr₁} {Y = Y} (patternInTele0).pr₂ x')))} (is-equiv {𝓤 + 1, 𝓤 + 1} {X = fiber {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = 𝕄 {𝓤}} (universe-to-𝕄 {𝓤}) (ssup Y φ)} {Y = Sigma {𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y)) (λ patternInTele0. ◌＝◌ {𝓤 + 1} {X = (patternInTele0).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (λ x. 𝟘ᴹ {𝓤}) (λ x. φ (Idtofun {𝓤} {X = (patternInTele0).pr₁} {Y = Y} (patternInTele0).pr₂ x)))})
+I Y φ = let r = Sigma {𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y)) (λ patternInTele0. ◌＝◌ {𝓤 + 1} {X = (patternInTele0).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (λ x. 𝟘ᴹ {𝓤}) (λ x. φ (Idtofun {𝓤} {X = (patternInTele0).pr₁} {Y = Y} (patternInTele0).pr₂ x))) in ◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. ◌＝◌ {𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (ssup X (λ x. 𝟘ᴹ {𝓤})) (ssup Y φ))) (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (λ x. Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y) (λ p. ◌＝◌ {𝓤 + 1} {X = x → Iterative⋅Multisets.𝕄 {𝓤}} (λ x'. 𝟘ᴹ {𝓤}) (◌∘◌ {𝓤, 𝓤, 𝓤 + 1} {X = x} {Y = Y} {Z = λ x'. Iterative⋅Multisets.𝕄 {𝓤}} φ (Idtofun {𝓤} {X = x} {Y = Y} p))))) r (I₀ {𝓤} Y φ) (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. Sigma {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y) (λ p. ◌＝◌ {𝓤 + 1} {X = X → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (λ x. 𝟘ᴹ {𝓤}) (λ x. φ (Idtofun {𝓤} {X = X} {Y = Y} p x))))) (MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} (λ x. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} x Y)} (λ x. ◌＝◌ {𝓤 + 1} {X = (x).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = (x).pr₁} {Y = Y} (x).pr₂ x')))) r (I₁ {𝓤} Y φ) (◌■ {𝓤 + 1} r))
+
+-- @generated II
+abbrev pub II {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (Y : ◌̇ {𝓤}) → (φ : Y → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')) → is-prop {𝓤 + 1} (fiber {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = 𝕄 {𝓤}} (universe-to-𝕄 {𝓤}) (ssup Y φ))
+II ua₀ ua₁ Y φ = equiv-to-prop {𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (Sigma {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (λ X. ◌＝◌ {𝓤 + 1} {X = Type 𝓤} X Y)) (λ patternInTele0. ◌＝◌ {𝓤 + 1} {X = (patternInTele0).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (λ x. 𝟘ᴹ {𝓤}) (λ x. φ (Idtofun {𝓤} {X = (patternInTele0).pr₁} {Y = Y} (patternInTele0).pr₂ x)))) (fiber {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = 𝕄 {𝓤}} (universe-to-𝕄 {𝓤}) (ssup Y φ)) (I {𝓤} Y φ) (subsets-of-props-are-props {𝓤 + 1, 𝓤 + 1} (singleton-type' {𝓤 + 1} {X = Type 𝓤} Y) (λ x. ◌＝◌ {𝓤 + 1} {X = (x).pr₁ → W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x''. x'')} (λ x'. 𝟘ᴹ {𝓤}) (λ x'. φ (Idtofun {𝓤} {X = (x).pr₁} {Y = Y} (x).pr₂ x'))) (singleton-types'-are-props {𝓤 + 1} {X = Type 𝓤} Y) (λ x. constant-maps-are-h-isolated {𝓤, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤, 𝓤 + 1} ua₀ ua₁) (x).pr₁ {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x'. x')} (𝟘ᴹ {𝓤}) (𝟘ᴹ-is-h-isolated {𝓤} ua₀ ua₁) (λ x'. φ (Idtofun {𝓤} {X = (x).pr₁} {Y = Y} (x).pr₂ x'))))
+
+-- @generated universe-to-𝕄-is-embedding
+abbrev pub universe-to-𝕄-is-embedding {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → is-embedding {𝓤 + 1, 𝓤 + 1} {X = ◌̇ {𝓤}} {Y = 𝕄 {𝓤}} (universe-to-𝕄 {𝓤})
+universe-to-𝕄-is-embedding ua₀ ua₁ (ssup Y φ) = II {𝓤} ua₀ ua₁ Y φ
+
+-- @generated 𝕄-is-aflabby-Π
+abbrev pub 𝕄-is-aflabby-Π {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → aflabby {𝓤, 𝓤 + 1, 𝓤} (𝕄 {𝓤})
+𝕄-is-aflabby-Π ua₀ ua₁ P' P_is_prop f = record { pr₁ = Πᴹ {𝓤} {X = P'} f ; pr₂ = prop-indexed-productᴹ {𝓤} ua₀ ua₁ {X = P'} f P_is_prop }
+
+-- @generated 𝕄-is-ainjective-Π
+abbrev pub 𝕄-is-ainjective-Π {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → ainjective-type {𝓤, 𝓤 + 1, 𝓤, 𝓤} (𝕄 {𝓤})
+𝕄-is-ainjective-Π ua₀ ua₁ X Y = aflabby-types-are-ainjective {𝓤 + 1, 𝓤, 𝓤} (Iterative⋅Multisets.𝕄 {𝓤}) (𝕄-is-aflabby-Π {𝓤} ua₀ ua₁) X Y
+
+-- @generated P
+abbrev pub P {𝓤} : (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → (N : 𝕄 {𝓤}) → ◌̇ {𝓤}
+P X 𝕗' N = ¬◌ {𝓤} (Iterative⋅Multisets.◌⁅⁻◌ {𝓤} N N)
+
+-- @generated M
+abbrev pub M {𝓤} : (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → 𝕄 {𝓤}
+M X 𝕗' = ssup X (⌜◌⌝ {𝓤, 𝓤 + 1} {X = X} {Y = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} 𝕗')
+
+-- @generated R
+abbrev pub R {𝓤} : (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → 𝕄 {𝓤}
+R X 𝕗' = submultiset {𝓤} (M {𝓤} X 𝕗') (P {𝓤} X 𝕗')
+
+-- @generated M-universal
+abbrev pub M-universal {𝓤} : (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → (N : 𝕄 {𝓤}) → ◌⁅◌ {𝓤} N (M {𝓤} X 𝕗')
+M-universal X 𝕗' N = record { pr₁ = (𝕗').pr₂.pr₁.pr₁ N ; pr₂ = inverses-are-sections' {𝓤, 𝓤 + 1} X (𝕄 {𝓤}) 𝕗' N }
+
+-- @generated ◌⁅⁻◌
+abbrev pub ◌⁅⁻◌ {𝓤} : (x : Iterative⋅Multisets.𝕄 {𝓤}) → (x' : Iterative⋅Multisets.𝕄 {𝓤}) → ◌̇ {𝓤}
+◌⁅⁻◌ = Iterative⋅Multisets.◌⁅⁻◌ {𝓤}
+
+-- @generated g
+abbrev pub g {𝓤} : (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → (N : 𝕄 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌⁅◌ {𝓤} N (R {𝓤} X 𝕗')) (◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} N (M {𝓤} X 𝕗')) (¬◌ {𝓤} (◌⁅⁻◌ {𝓤} N N)))
+g X 𝕗' N = submultiset-≃ {𝓤} (M {𝓤} X 𝕗') (P {𝓤} X 𝕗') N
+
+-- @generated h
+abbrev pub h {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → ◌≃◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')) (◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗'))
+h ua₀ ua₁ X 𝕗' = ⁅⁻≃⁅ {𝓤} ua₀ ua₁ (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')
+
+-- @generated II₁
+abbrev pub II₁ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → (x : ¬◌ {𝓤} (◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗'))) → ◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')
+II₁ ua₀ ua₁ X 𝕗' ν = ⌜◌⌝ {𝓤 + 1, 𝓤} {X = ◌⁅◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')} {Y = ◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')} (h {𝓤} ua₀ ua₁ X 𝕗') ((g {𝓤} X 𝕗' (R {𝓤} X 𝕗')).pr₂.pr₁.pr₁ record { pr₁ = M-universal {𝓤} X 𝕗' (R {𝓤} X 𝕗') ; pr₂ = ν })
+
+-- @generated I₂
+abbrev pub I₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → (x : ◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')) → ¬◌ {𝓤} (◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗'))
+I₂ ua₀ ua₁ X 𝕗' i = (⌜◌⌝ {𝓤 + 1, 𝓤 + 1} {X = ◌⁅◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')} {Y = ◌×'◌ {𝓤 + 1, 𝓤} (◌⁅◌ {𝓤} (R {𝓤} X 𝕗') (M {𝓤} X 𝕗')) (¬◌ {𝓤} (◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')))} (g {𝓤} X 𝕗' (R {𝓤} X 𝕗')) ((h {𝓤} ua₀ ua₁ X 𝕗').pr₂.pr₁.pr₁ i)).pr₂
+
+-- @generated III
+abbrev pub III {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (𝕗' : ◌≃◌ {𝓤, 𝓤 + 1} X (𝕄 {𝓤})) → 𝟘 {0}
+III ua₀ ua₁ X 𝕗' = not-equivalent-to-own-negation {𝓤} (◌⁅⁻◌ {𝓤} (R {𝓤} X 𝕗') (R {𝓤} X 𝕗')) record { pr₁ = I₂ {𝓤} ua₀ ua₁ X 𝕗' ; pr₂ = II₁ {𝓤} ua₀ ua₁ X 𝕗' }
+
+-- @generated 𝕄-is-large
+abbrev pub 𝕄-is-large {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → is-large {𝓤} (𝕄 {𝓤})
+𝕄-is-large ua₀ ua₁ r = III {𝓤} ua₀ ua₁ (r).pr₁ (r).pr₂
+
+-- @generated I₃
+abbrev pub I₃ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (𝕄_is_small : is-small {𝓤} (𝕄 {𝓤})) → ◌is◌small {𝓤 + 1, 𝓤} (◌̇ {𝓤})
+I₃ ua₀ ua₁ 𝕄_is_small = embedded-retract-is-small {𝓤 + 1, 𝓤 + 1, 𝓤} (◌̇ {𝓤}) (𝕄 {𝓤}) (universe-is-retract-of-𝕄 {𝓤}) (universe-to-𝕄-is-embedding {𝓤} ua₀ ua₁) 𝕄_is_small
+
+-- @generated II₂
+abbrev pub II₂ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (𝕄_is_small : is-small {𝓤} (𝕄 {𝓤})) → 𝟘 {0}
+II₂ ua₀ ua₁ 𝕄_is_small = universes-are-large {𝓤} (I₃ {𝓤} ua₀ ua₁ 𝕄_is_small)
+
+-- @generated 𝕄-is-large'
+abbrev pub 𝕄-is-large' {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → is-large {𝓤} (𝕄 {𝓤})
+𝕄-is-large' ua₀ ua₁ 𝕄_is_small = II₂ {𝓤} ua₀ ua₁ 𝕄_is_small
+
+-- @generated 𝕄-is-not-set
+abbrev pub 𝕄-is-not-set {𝓤} : (ua : Univalence {𝓤}) → ¬◌ {𝓤 + 1} (is-set {𝓤 + 1} (𝕄 {𝓤}))
+𝕄-is-not-set ua i = universes-are-not-sets {𝓤} ua (retract-of-set {𝓤 + 1, 𝓤 + 1} (◌̇ {𝓤}) (𝕄 {𝓤}) (universe-is-retract-of-𝕄 {𝓤}) i)
+
+-- @generated 𝟙ᴹ-is-h-isolated
+abbrev pub 𝟙ᴹ-is-h-isolated {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → is-h-isolated {𝓤 + 1} {X = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (𝟙ᴹ {𝓤})
+𝟙ᴹ-is-h-isolated ua₀ ua₁ (ssup X φ) = isets-are-h-isolated {𝓤} ua₀ ua₁ (𝟙ᴹ {𝓤}) (𝟙ᴹ-is-iset {𝓤} ua₀ ua₁) (ssup X φ)
+
+-- @generated 𝟚ᴹ
+abbrev pub 𝟚ᴹ {𝓤} : 𝕄 {𝓤}
+𝟚ᴹ = ssup (◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})) (cases {𝓤, 𝓤, 𝓤 + 1} {X = 𝟙 {𝓤}} {Y = 𝟙 {𝓤}} {A = W {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ x. x)} (λ x. 𝟘ᴹ {𝓤}) (λ x. 𝟙ᴹ {𝓤}))
 

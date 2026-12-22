@@ -1,0 +1,3 @@
+-- OVERRIDE (hand-written): see the override of Rnorm-lemma.
+abbrev pub rnn' : {Γ : Cxt} → {σ : type} → (γ₁ : B【◌】 Γ) → (γ₂ : (A : type) → IB【◌】 Γ A) → (t : T Γ (◌⇒◌ ι (◌⇒◌ σ σ))) → (u : T Γ σ) → (v : T Γ ι) → (Rnorm_γs : Rnorms Γ γ₁ γ₂) → (n : ℕ) → Rnorm σ (rn {Γ = Γ} {σ = σ} γ₁ γ₂ t u v Rnorm_γs n) (λ A. ◌·◌ {Γ = 〈〉} {σ = ι} {τ = B-type〖◌〗 σ A} (rn' {Γ = Γ} {σ = σ} γ₁ γ₂ t u v Rnorm_γs A) (numeral {Γ = 〈〉} n))
+rnn' {Γ = Γ} {σ = σ} γ₁ γ₂ t u v Rnorm_γs n = rnn'-h {Γ = Γ} {σ = σ} γ₁ γ₂ t u v Rnorm_γs (Rnorm-lemma {Γ = Γ} {σ = ◌⇒◌ ι (◌⇒◌ σ σ)} γ₁ γ₂ t Rnorm_γs) (Rnorm-lemma {Γ = Γ} {σ = σ} γ₁ γ₂ u Rnorm_γs) n

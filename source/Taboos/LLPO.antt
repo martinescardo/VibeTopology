@@ -19,7 +19,6 @@ from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Double use double, double-is-not-sdouble, double-lc, sdouble, sdouble-lc
 from VibeTopology.Naturals.Parity use even-not-odd', even-or-odd', is-even', is-odd'
 from VibeTopology.Notation.CanonicalMap use Canonical-Map
-from VibeTopology.Notation.General use type-of
 from VibeTopology.Taboos.BasicDiscontinuity use basic-discontinuity-taboo
 from VibeTopology.Taboos.WLPO use WLPO, WLPO-traditional
 from VibeTopology.TypeTopology.GenericConvergentSequence use Canonical-Map-ℕ-ℕ∞, is-decreasing, is-finite, is-infinite-∞, ℕ-to-ℕ∞-is-finite, ℕ∞, ∞
@@ -172,7 +171,7 @@ abbrev pub I₂ : (fe : funext₀) → (llpo : untruncated-LLPO') → (u : ℕ�
 I₂ fe llpo u v μ = llpo ((canonical-map-ℕ∞'-ℕ→𝟚).ι u) ((canonical-map-ℕ∞'-ℕ→𝟚).ι v) (ℕ∞'-to-ℕ→𝟚-at-most-one-₁ u) (ℕ∞'-to-ℕ→𝟚-at-most-one-₁ v) μ
 
 -- @generated II₂
-abbrev pub II₂ : (fe : funext₀) → (llpo : untruncated-LLPO') → (u : ℕ∞') → (v : ℕ∞') → (μ : ¬◌ {0} (◌×'◌ {0, 0} (is-finite' u) (is-finite' v))) → (x : type-of {0} {X = ◌+◌ {0, 0} (¬◌ {0} (T ((canonical-map-ℕ∞'-ℕ→𝟚).ι u))) (¬◌ {0} (T ((canonical-map-ℕ∞'-ℕ→𝟚).ι v)))} (I₂ fe llpo u v μ)) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} u ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} v ∞')
+abbrev pub II₂ : (fe : funext₀) → (llpo : untruncated-LLPO') → (u : ℕ∞') → (v : ℕ∞') → (μ : ¬◌ {0} (◌×'◌ {0, 0} (is-finite' u) (is-finite' v))) → (x : ◌+◌ {0, 0} (¬◌ {0} (T ((canonical-map-ℕ∞'-ℕ→𝟚).ι u))) (¬◌ {0} (T ((canonical-map-ℕ∞'-ℕ→𝟚).ι v)))) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} u ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} v ∞')
 II₂ fe llpo u v μ (inl a') = inl (not-T-is-∞' fe u a')
 II₂ fe llpo u v μ (inr b) = inr (not-T-is-∞' fe v b)
 
@@ -193,7 +192,7 @@ abbrev pub I₅ : (fe : funext₀) → (llpo : untruncated-ℕ∞'-LLPO) → (u 
 I₅ fe llpo u v μ = llpo (ℕ∞-equivalence.ℕ∞-to-ℕ∞' fe u) (ℕ∞-equivalence.ℕ∞-to-ℕ∞' fe v) (λ patternInTele0. μ record { pr₁ = finite'-gives-finite fe u (patternInTele0).pr₁ ; pr₂ = finite'-gives-finite fe v (patternInTele0).pr₂ })
 
 -- @generated II₅
-abbrev pub II₅ : (fe : funext₀) → (llpo : untruncated-ℕ∞'-LLPO) → (u : ℕ∞) → (v : ℕ∞) → (μ : ¬◌ {0} (◌×'◌ {0, 0} (is-finite u) (is-finite v))) → (x : type-of {0} {X = ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} (ℕ∞-equivalence.ℕ∞-to-ℕ∞' fe u) ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} (ℕ∞-equivalence.ℕ∞-to-ℕ∞' fe v) ∞')} (I₅ fe llpo u v μ)) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ∞) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} v ∞)
+abbrev pub II₅ : (fe : funext₀) → (llpo : untruncated-ℕ∞'-LLPO) → (u : ℕ∞) → (v : ℕ∞) → (μ : ¬◌ {0} (◌×'◌ {0, 0} (is-finite u) (is-finite v))) → (x : ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} (ℕ∞-equivalence.ℕ∞-to-ℕ∞' fe u) ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} (ℕ∞-equivalence.ℕ∞-to-ℕ∞' fe v) ∞')) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} u ∞) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} v ∞)
 II₅ fe llpo u v μ (inl d) = inl (∞'-gives-∞ fe u d)
 II₅ fe llpo u v μ (inr e) = inr (∞'-gives-∞ fe v e)
 
@@ -209,18 +208,18 @@ untruncated-ℕ∞'-LLPO-gives-untruncated-ℕ∞-LLPO fe llpo u v μ = II₅ fe
 abbrev pub untruncated-LLPO-gives-untruncated-ℕ∞-LLPO : (x : funext₀) → (x' : untruncated-LLPO) → untruncated-ℕ∞-LLPO
 untruncated-LLPO-gives-untruncated-ℕ∞-LLPO fe ullpo = untruncated-ℕ∞'-LLPO-gives-untruncated-ℕ∞-LLPO fe (untruncated-LLPO'-gives-untruncated-ℕ∞'-LLPO fe (untrucated-LLPO-gives-untruncated-LLPO' ullpo))
 
--- @generated I₃
-abbrev pub I₃ : (fe : funext₀) → (llpo : untruncated-ℕ∞'-LLPO) → (α' : ℕ → 𝟚) → (β' : ℕ → 𝟚) → (a' : is-prop {0} (T α')) → (b : is-prop {0} (T β')) → (μ : ¬◌ {0} (◌×'◌ {0, 0} (T α') (T β'))) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = α' ; pr₂ = a' } ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = β' ; pr₂ = b } ∞')
-I₃ fe llpo α' β' a' b μ = llpo record { pr₁ = α' ; pr₂ = a' } record { pr₁ = β' ; pr₂ = b } μ
-
 -- @generated II₃
-abbrev pub II₃ : (fe : funext₀) → (llpo : untruncated-ℕ∞'-LLPO) → (α' : ℕ → 𝟚) → (β' : ℕ → 𝟚) → (a' : is-prop {0} (T α')) → (b : is-prop {0} (T β')) → (μ : ¬◌ {0} (◌×'◌ {0, 0} (T α') (T β'))) → (x : type-of {0} {X = ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = α' ; pr₂ = a' } ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = β' ; pr₂ = b } ∞')} (I₃ fe llpo α' β' a' b μ)) → ◌+◌ {0, 0} (¬◌ {0} (T α')) (¬◌ {0} (T β'))
+abbrev pub II₃ : (fe : funext₀) → (llpo : untruncated-ℕ∞'-LLPO) → (α' : ℕ → 𝟚) → (β' : ℕ → 𝟚) → (a' : is-prop {0} (T α')) → (b : is-prop {0} (T β')) → (μ : ¬◌ {0} (◌×'◌ {0, 0} (T α') (T β'))) → (x : ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = α' ; pr₂ = a' } ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = β' ; pr₂ = b } ∞')) → ◌+◌ {0, 0} (¬◌ {0} (T α')) (¬◌ {0} (T β'))
 II₃ fe llpo α' β' a' b μ (inl e) = inl (¬T-gives-not-T α' (λ n. ap {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} {Y = 𝟚} (λ -'. (-').pr₁ n) {x = record { pr₁ = α' ; pr₂ = a' }} {x' = ∞'} e))
 II₃ fe llpo α' β' a' b μ (inr e) = inr (¬T-gives-not-T β' (λ n. ap {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} {Y = 𝟚} (λ -'. (-').pr₁ n) {x = record { pr₁ = β' ; pr₂ = b }} {x' = ∞'} e))
 
 -- @generated untruncated-ℕ∞'-LLPO-gives-untruncated-LLPO'
 abbrev pub untruncated-ℕ∞'-LLPO-gives-untruncated-LLPO' : (x : funext₀) → (x' : untruncated-ℕ∞'-LLPO) → untruncated-LLPO'
 untruncated-ℕ∞'-LLPO-gives-untruncated-LLPO' fe llpo α' β' a' b μ = II₃ fe llpo α' β' a' b μ (llpo record { pr₁ = α' ; pr₂ = a' } record { pr₁ = β' ; pr₂ = b } μ)
+
+-- @generated I₃
+abbrev pub I₃ : (fe : funext₀) → (llpo : untruncated-ℕ∞'-LLPO) → (α' : ℕ → 𝟚) → (β' : ℕ → 𝟚) → (a' : is-prop {0} (T α')) → (b : is-prop {0} (T β')) → (μ : ¬◌ {0} (◌×'◌ {0, 0} (T α') (T β'))) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = α' ; pr₂ = a' } ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} record { pr₁ = β' ; pr₂ = b } ∞')
+I₃ fe llpo α' β' a' b μ = llpo record { pr₁ = α' ; pr₂ = a' } record { pr₁ = β' ; pr₂ = b } μ
 
 -- @generated D
 abbrev pub D : (fe : funext₀) → (llpo : untruncated-ℕ∞-LLPO) → (x : ℕ∞) → (x' : ℕ∞) → ◌̇ {0}
@@ -306,7 +305,7 @@ abbrev pub I₄ : (fe : funext₀) → (llpo : untruncated-ℕ∞-LLPO) → (u :
 I₄ fe llpo u v μ = llpo (ℕ∞-equivalence.ℕ∞'-to-ℕ∞ fe u) (ℕ∞-equivalence.ℕ∞'-to-ℕ∞ fe v) (λ patternInTele0. μ record { pr₁ = finite-gives-finite' fe u (patternInTele0).pr₁ ; pr₂ = finite-gives-finite' fe v (patternInTele0).pr₂ })
 
 -- @generated II₄
-abbrev pub II₄ : (fe : funext₀) → (llpo : untruncated-ℕ∞-LLPO) → (u : ℕ∞') → (v : ℕ∞') → (μ : ¬◌ {0} (◌×'◌ {0, 0} (is-finite' u) (is-finite' v))) → (x : type-of {0} {X = ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-equivalence.ℕ∞'-to-ℕ∞ fe u) ∞) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-equivalence.ℕ∞'-to-ℕ∞ fe v) ∞)} (I₄ fe llpo u v μ)) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} u ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} v ∞')
+abbrev pub II₄ : (fe : funext₀) → (llpo : untruncated-ℕ∞-LLPO) → (u : ℕ∞') → (v : ℕ∞') → (μ : ¬◌ {0} (◌×'◌ {0, 0} (is-finite' u) (is-finite' v))) → (x : ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-equivalence.ℕ∞'-to-ℕ∞ fe u) ∞) (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} is-decreasing} (ℕ∞-equivalence.ℕ∞'-to-ℕ∞ fe v) ∞)) → ◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} u ∞') (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℕ → 𝟚} has-at-most-one-₁} v ∞')
 II₄ fe llpo u v μ (inl d) = inl (∞-gives-∞' fe u d)
 II₄ fe llpo u v μ (inr e) = inr (∞-gives-∞' fe v e)
 

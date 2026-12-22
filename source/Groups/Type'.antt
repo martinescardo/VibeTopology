@@ -3,7 +3,7 @@
 
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Pi use codomain, id, Π, ◌∘◌
+from VibeTopology.MLTT.Pi use id, Π, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
@@ -118,7 +118,7 @@ abbrev pub δ {𝓤 𝓥} : (G' : Group {𝓤}) → (Y : ◌̇ {𝓥}) → (f : 
 δ G' Y f f_is_equiv r = record { pr₁ = record { pr₁ = Y ; pr₂ = (r).pr₁ } ; pr₂ = record { pr₁ = f ; pr₂ = record { pr₁ = f_is_equiv ; pr₂ = (r).pr₂ } } }
 
 -- @generated γ₅
-abbrev pub γ₅ {𝓤 𝓥} : (G' : Group {𝓤}) → (Y : ◌̇ {𝓥}) → (f : Y → ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G') → (f_is_equiv : is-equiv {𝓥, 𝓤} {X = Y} {Y = ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G'} f) → codomain {𝓤 ⊔ 𝓥, 𝓤 ⊔ (𝓥 + 1)} {X = Sigma {𝓥, 𝓤 ⊔ 𝓥} (Group-structure {𝓥} Y) (λ s'. is-hom {𝓥, 𝓤} record { pr₁ = Y ; pr₂ = s' } G' f)} {Y = Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (Group {𝓥}) (λ H. ◌≅◌ {𝓥, 𝓤} H G')} (δ {𝓤, 𝓥} G' Y f f_is_equiv)
+abbrev pub γ₅ {𝓤 𝓥} : (G' : Group {𝓤}) → (Y : ◌̇ {𝓥}) → (f : Y → ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G') → (f_is_equiv : is-equiv {𝓥, 𝓤} {X = Y} {Y = ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G'} f) → Sigma {𝓥 + 1, 𝓤 ⊔ 𝓥} (Group {𝓥}) (λ H. ◌≅◌ {𝓥, 𝓤} H G')
 γ₅ G' Y f f_is_equiv = δ {𝓤, 𝓥} G' Y f f_is_equiv (transport-Group-structure {𝓤, 𝓥} G' Y f f_is_equiv)
 
 -- @generated group-copy

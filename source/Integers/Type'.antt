@@ -5,7 +5,7 @@ from VibeTopology.Agda.Builtin.Int use negsucc, pos, ℤ
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
-from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use is-decidable, ¬◌, ◌≠◌
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
@@ -13,6 +13,7 @@ from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Unit-Properties use 𝟙-is-not-𝟘
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.Properties use positive-not-zero, succ-lc, succ-no-fp
+from VibeTopology.Notation.CanonicalMap use Canonical-Map
 from VibeTopology.UF.DiscreteAndSeparated use discrete-types-are-sets, is-discrete, ℕ-is-discrete
 from VibeTopology.UF.Sets use is-set
 
@@ -140,4 +141,36 @@ abbrev pub from-is-zero : (z : ℤ) → (x : is-zero z) → ◌＝◌ {0} {X = �
 from-is-zero (negsucc x) iz = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℤ} (negsucc x) (pos zero)} iz
 from-is-zero (pos zero) iz = refl {x = pos zero}
 from-is-zero (pos (succ m)) iz = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = ℤ} (pos (succ m)) (pos zero)} iz
+
+-- @generated canonical-map-ℕ-to-ℤ
+abbrev pub canonical-map-ℕ-to-ℤ : Canonical-Map {0, 0} ℕ ℤ
+canonical-map-ℕ-to-ℤ = record { ι = self-ι }
+  where
+  self-ι : ℕ → ℤ
+  self-ι = pos
+
+-- @generated negsucc-not-zero
+abbrev pub negsucc-not-zero : (x : ℕ) → ◌≠◌ {0} {X = ℤ} (negsucc x) (pos zero)
+negsucc-not-zero x p = pos-not-negsucc zero x (◌⁻¹ {0} {X = ℤ} {x = negsucc x} {y = pos zero} p)
+
+-- @generated ns
+abbrev pub ns : (x : ℕ) → ℤ
+ns = negsucc
+
+-- @generated predℤ-lc
+abbrev pub predℤ-lc : {x : ℤ} → {y : ℤ} → (x' : ◌＝◌ {0} {X = ℤ} (predℤ x) (predℤ y)) → ◌＝◌ {0} {X = ℤ} x y
+predℤ-lc {x = x} {y = y} p = ◌＝⟨◌⟩◌ {0} {X = ℤ} x {y = succℤ (predℤ x)} {z = y} (◌⁻¹ {0} {X = ℤ} {x = succℤ (predℤ x)} {y = x} (succpredℤ x)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (succℤ (predℤ x)) {y = succℤ (predℤ y)} {z = y} (ap {0, 0} {X = ℤ} {Y = ℤ} succℤ {x = predℤ x} {x' = predℤ y} p) (◌＝⟨◌⟩◌ {0} {X = ℤ} (succℤ (predℤ y)) {y = y} {z = y} (succpredℤ y) (refl {x = y})))
+
+-- @generated ps
+abbrev pub ps : (x : ℕ) → ℤ
+ps = λ x. pos (succ x)
+
+-- @generated ℤ-cases
+abbrev pub ℤ-cases {𝓤} : (A : ℤ → ◌̇ {𝓤}) → (x : ℤ) → (x' : (y : ℤ) → ◌＝◌ {0} {X = ℤ} x (succℤ y) → A x) → (x'' : (y : ℤ) → ◌＝◌ {0} {X = ℤ} x (predℤ y) → A x) → A x
+ℤ-cases A (pos x) cₛ cₚ = cₚ (pos (succ x)) (refl {x = pos x})
+ℤ-cases A (negsucc x) cₛ cₚ = cₛ (negsucc (succ x)) (refl {x = negsucc x})
+
+-- @generated ℤ-induction'
+abbrev pub ℤ-induction' {𝓤} : {A : ℤ → ◌̇ {𝓤}} → (x : A (pos zero)) → (x' : (k : ℤ) → A k → A (succℤ k)) → (x'' : (k : ℤ) → A k → A (predℤ k)) → (x''' : ℤ) → A x'''
+ℤ-induction' {A = A} c₀ cₛ cₙ = ℤ-induction {𝓤} {A = A} c₀ cₛ (λ k k_holds. transport {0, 𝓤} {X = ℤ} A {x = predℤ (succℤ k)} {y = k} (predsuccℤ k) (cₙ (succℤ k) k_holds))
 

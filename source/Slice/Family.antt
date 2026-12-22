@@ -3,6 +3,8 @@
 
 from VibeTopology.MLTT.Sigma use Sigma
 from VibeTopology.MLTT.Universes use ◌̇
+from VibeTopology.UF.Powerset-MultiUniverse use 𝓟, 𝕋
+from VibeTopology.UF.Size use ◌is◌small
 
 -- @generated Fam
 abbrev pub Fam {𝓦 𝓤} : (x : ◌̇ {𝓦}) → ◌̇ {(𝓤 + 1) ⊔ 𝓦}
@@ -23,4 +25,16 @@ fmap-syntax {A = A} {B = B} h r = record { pr₁ = (r).pr₁ ; pr₂ = λ x. h (
 -- @generated compr-syntax
 abbrev pub compr-syntax {𝓤 𝓦} : {A : ◌̇ {𝓤}} → (I : ◌̇ {𝓦}) → (x : I → A) → Fam {𝓤, 𝓦} A
 compr-syntax {A = A} I f = record { pr₁ = I ; pr₂ = f }
+
+-- @generated subset-to-family
+abbrev pub subset-to-family {𝓥 𝓤 𝓣} : {B : ◌̇ {𝓥}} → {A : ◌̇ {𝓤}} → (m : B → A) → (x : 𝓟 {𝓣, 𝓥} B) → Fam {𝓤, 𝓣 ⊔ 𝓥} A
+subset-to-family {B = B} {A = A} m S = record { pr₁ = 𝕋 {𝓥, 𝓣} B S ; pr₂ = λ x. m (x).pr₁ }
+
+-- @generated resize-family
+abbrev pub resize-family {𝓤 𝓥 𝓦} : (A : ◌̇ {𝓤}) → (S : Fam {𝓤, 𝓥} A) → (x : ◌is◌small {𝓥, 𝓦} (index {𝓤, 𝓥} A S)) → Fam {𝓤, 𝓦} A
+resize-family A S r = record { pr₁ = (r).pr₁ ; pr₂ = λ x. ◌['◌]' {𝓤, 𝓥} {A = A} S ((r).pr₂.pr₁ x) }
+
+-- @generated subset-to-family'
+abbrev pub subset-to-family' {𝓤 𝓣} : (A : ◌̇ {𝓤}) → (x : 𝓟 {𝓣, 𝓤} A) → Fam {𝓤, 𝓣 ⊔ 𝓤} A
+subset-to-family' A S = record { pr₁ = 𝕋 {𝓤, 𝓣} A S ; pr₂ = λ x. (x).pr₁ }
 

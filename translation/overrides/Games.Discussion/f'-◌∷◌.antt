@@ -1,0 +1,15 @@
+-- OVERRIDE (hand-written), the block of f'-◌∷◌ and f'. Agda's f' matches the tree X ∷ Xf and
+-- the pair that its proof of hereditary decidability is, and calls itself at Xf x in a where
+-- clause. Here f' passes those calls to the helper f'-step as one function of x, and the helper
+-- matches on the first component, so that f' recurses at Xf x itself. The function f'-◌∷◌,
+-- which other declarations call, is f' at X ∷ Xf.
+-- drops: f'
+abbrev f'-step {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (Xf : X → 𝔸 {𝓤}) → (rec : (x : X) → 𝔾 {𝓤} pt) → (pr₁ : is-decidable {𝓤} ((pt).∥◌∥ X)) → 𝔾 {𝓤} pt
+f'-step pt X Xf rec (inl s) = record { pr₁ = ◌∷◌ X (λ x. (rec x).pr₁) ; pr₂ = record { pr₁ = s ; pr₂ = λ x. (rec x).pr₂ } }
+f'-step pt X Xf rec (inr e) = record { pr₁ = [] ; pr₂ = record {  } }
+
+abbrev pub f' {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (Xt : 𝔸 {𝓤}) → (x : is-hereditarily-decidable {𝓤} pt Xt) → 𝔾 {𝓤} pt
+f' pt (◌∷◌₁ X Xf) x5 = f'-step {𝓤} pt X Xf (λ x. f' {𝓤} pt (Xf x) ((x5).pr₂ x)) (x5).pr₁
+
+abbrev pub f'-◌∷◌ {𝓤} : (pt : propositional-truncations-exist₁ {𝓤}) → (X : ◌̇ {𝓤}) → (Xf : X → 𝔸 {𝓤}) → (pr₁ : is-decidable {𝓤} ((pt).∥◌∥ X)) → (pr₂ : (x : X) → is-hereditarily-decidable {𝓤} pt (Xf x)) → 𝔾 {𝓤} pt
+f'-◌∷◌ pt X Xf pr₁ pr₂ = f'-step {𝓤} pt X Xf (λ x. f' {𝓤} pt (Xf x) (pr₂ x)) pr₁

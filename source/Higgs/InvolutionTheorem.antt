@@ -7,7 +7,8 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use involutive, left-cancellable
 from VibeTopology.UF.Embeddings use embeddings-are-lc, is-embedding
-from VibeTopology.UF.Equiv use equivs-are-lc, involutions-are-equivs, is-equiv
+from VibeTopology.UF.Equiv use Aut, equivs-are-lc, id-is-equiv, involutions-are-equivs, is-equiv, ∘-is-equiv, ◌●◌, 𝕚𝕕
+from VibeTopology.UF.Equiv-FunExt use to-≃-＝
 from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.Subsingletons use is-prop, propext
 use VibeTopology.UF.SubtypeClassifier as UF⋅SubtypeClassifier
@@ -23,7 +24,7 @@ II pe f lc p r s = lc p (⊤ {𝓤}) (◌＝⟨◌⟩◌ {𝓤 + 1} {X = MLTT⋅
 
 -- @generated I
 abbrev pub I {𝓤} : (pe : propext {𝓤}) → (f : Ω {𝓤} pe → Ω {𝓤} pe) → (lc : left-cancellable {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f) → (p : Ω {𝓤} pe) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f p) (⊤ {𝓤})) → (x' : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f (⊤ {𝓤})) (⊤ {𝓤})
-I pe f lc p r s = transport {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} (λ -. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f -) (⊤ {𝓤})) {x = p} {y = ⊤ {𝓤}} s r
+I pe f lc p r s = transport {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} (λ -'. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f -') (⊤ {𝓤})) {x = p} {y = ⊤ {𝓤}} s r
 
 -- @generated III
 abbrev pub III {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (f : Ω {𝓤} pe → Ω {𝓤} pe) → (lc : left-cancellable {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f) → (p : Ω {𝓤} pe) → (x : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (f p) (⊤ {𝓤})) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} p (f (⊤ {𝓤}))
@@ -64,4 +65,8 @@ autoembeddings-of-Ω-are-equivs fe pe f e = involutions-are-equivs {𝓤 + 1} {X
 -- @generated automorphisms-of-Ω-are-involutive
 abbrev pub automorphisms-of-Ω-are-involutive {𝓤} : (fe : Fun-Ext {𝓤, 𝓤}) → (pe : propext {𝓤}) → (f : Ω {𝓤} pe → Ω {𝓤} pe) → (x : is-equiv {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f) → involutive {𝓤 + 1} {X = Ω {𝓤} pe} f
 automorphisms-of-Ω-are-involutive fe pe f e = higgs-involution-theorem {𝓤} fe pe f (equivs-are-lc {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe} f e)
+
+-- @generated Aut-Ω-is-boolean
+abbrev pub Aut-Ω-is-boolean {𝓤} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤 + 1, 𝓤 + 1}) → (pe : propext {𝓤}) → (𝕗 : Aut {𝓤 + 1} (Ω {𝓤} pe)) → ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe → Ω {𝓤} pe} (is-equiv {𝓤 + 1, 𝓤 + 1} {X = Ω {𝓤} pe} {Y = Ω {𝓤} pe})} (◌●◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (Ω {𝓤} pe) (Ω {𝓤} pe) (Ω {𝓤} pe) 𝕗 𝕗) (𝕚𝕕 {𝓤 + 1} (Ω {𝓤} pe))
+Aut-Ω-is-boolean fe₀ fe₁ pe r = to-≃-＝ {𝓤 + 1, 𝓤 + 1} (Ω {𝓤} pe) (Ω {𝓤} pe) fe₁ fe₁ fe₁ fe₁ (λ x. (r).pr₁ ((r).pr₁ x)) (λ x. x) (∘-is-equiv {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (Ω {𝓤} pe) (Ω {𝓤} pe) (Ω {𝓤} pe) (r).pr₁ (r).pr₁ (r).pr₂ (r).pr₂) (id-is-equiv {𝓤 + 1} (Ω {𝓤} pe)) (automorphisms-of-Ω-are-involutive {𝓤} fe₀ pe (r).pr₁ (r).pr₂)
 

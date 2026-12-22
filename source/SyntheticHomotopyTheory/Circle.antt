@@ -1,4 +1,5 @@
 pub mod Construction
+pub mod Induction
 pub mod Integers
 pub mod Integers-Properties
 pub mod Integers-SymmetricInduction

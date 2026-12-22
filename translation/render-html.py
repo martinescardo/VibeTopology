@@ -659,7 +659,7 @@ def mark(mod):
                 break
             args.append((k, e))
             k = e + 1
-        if len(args) < arity:
+        if len(args) < arity or not args:
             continue
         q = next_sig(segs, args[-1][1])
         while q < n and m.covered[q] and q not in uni_at:

@@ -11,7 +11,7 @@ mod Defs
 
 -- @generated large-set-quotients₂
 abbrev pub large-set-quotients₂ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ (𝓥 + 1)}) → (fe₀ : Fun-Ext {𝓤, 𝓥 + 1}) → (fe₁ : Fun-Ext {𝓥, 𝓥}) → (pe : Prop-Ext {𝓥}) → general-set-quotients-exist⁺₂ {𝓤, 𝓥}
-large-set-quotients₂ pt fe₀ fe₁ pe = record { ◌/◌ = large-quotient.X/≈ {𝓤, 𝓥} pt ; η/ = λ X. large-quotient.η {𝓤, 𝓥} pt X ; η/-identifies-related-points = λ X. large-quotient.η-identifies-related-points {𝓤, 𝓥} pt fe₀ fe₁ pe X ; /-is-set = λ X. large-quotient.X/≈-is-set {𝓤, 𝓥} pt fe₀ fe₁ pe X }
+large-set-quotients₂ pt fe₀ fe₁ pe = record { ◌/◌ = λ X ≋. large-quotient.X/≈ {𝓤, 𝓥} pt X ≋ ; η/ = λ X. large-quotient.η {𝓤, 𝓥} pt X ; η/-identifies-related-points = λ X. large-quotient.η-identifies-related-points {𝓤, 𝓥} pt fe₀ fe₁ pe X ; /-is-set = λ X. large-quotient.X/≈-is-set {𝓤, 𝓥} pt fe₀ fe₁ pe X }
 
 -- @generated large-set-quotients₃
 abbrev pub large-set-quotients₃ {𝓤 𝓥 𝓦} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ (𝓥 + 1)}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} pt₀) → (fe₀ : Fun-Ext {𝓤, 𝓥 + 1}) → (fe₁ : Fun-Ext {𝓥, 𝓥}) → (pe : Prop-Ext {𝓥}) → (pt₂ : propositional-truncations-exist₁ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → (pt₃ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 ⊔ (𝓥 + 1), 𝓦} pt₀) → (pt₅ : propositional-truncations-exist₂ {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, 𝓦} pt₂) → (fe₂ : Fun-Ext {𝓤, 𝓦}) → (fe₃ : Fun-Ext {𝓤 ⊔ (𝓥 + 1), 𝓦}) → (fe₄ : Fun-Ext {(𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦, (𝓤 ⊔ (𝓥 + 1)) ⊔ 𝓦}) → general-set-quotients-exist⁺₃ {𝓤, 𝓥, 𝓦} (large-set-quotients₂ {𝓤, 𝓥} pt₀ fe₀ fe₁ pe)

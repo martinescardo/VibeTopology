@@ -3,6 +3,8 @@
 
 unfoldable pub from VibeTopology.EGroups.Type'.Defs use *
 pub use VibeTopology.EGroups.Type'.Defs.egroup-theory
+from VibeTopology.EGroups.Setoid use Setoid
+from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
 mod Defs
@@ -30,4 +32,28 @@ homs-preserve-unit G H f r = let r' = f (emultiplication-of {𝓤, 𝓥} G (eG {
 -- @generated homs-preserve-inv
 abbrev pub homs-preserve-inv {𝓤 𝓥 𝓤' 𝓥'} : (G : EGroup {𝓤, 𝓥}) → (H : EGroup {𝓤', 𝓥'}) → (f : ⟨◌⟩ {𝓤, 𝓥} G → ⟨◌⟩ {𝓤', 𝓥'} H) → (x : is-hom {𝓤, 𝓥, 𝓤', 𝓥'} G H f) → (x' : ⟨◌⟩ {𝓤, 𝓥} G) → underlying-relation {𝓤', 𝓥'} H (f (einv {𝓤, 𝓥} G x')) (einv {𝓤', 𝓥'} H (f x'))
 homs-preserve-inv G H f r x = egroup-theory.one-left-inv {𝓤', 𝓥'} H (f x) (f (einv {𝓤, 𝓥} G x)) (etrans {𝓤', 𝓥'} H (emultiplication-of {𝓤', 𝓥'} H (f (einv {𝓤, 𝓥} G x)) (f x)) (f (emultiplication-of {𝓤, 𝓥} G (einv {𝓤, 𝓥} G x) x)) (eunit-of {𝓤', 𝓥'} H) (esym {𝓤', 𝓥'} H (f (emultiplication-of {𝓤, 𝓥} G (einv {𝓤, 𝓥} G x) x)) (emultiplication-of {𝓤', 𝓥'} H (f (einv {𝓤, 𝓥} G x)) (f x)) ((r).pr₂ (einv {𝓤, 𝓥} G x) x)) (etrans {𝓤', 𝓥'} H (f (emultiplication-of {𝓤, 𝓥} G (einv {𝓤, 𝓥} G x) x)) (f (eunit-of {𝓤, 𝓥} G)) (eunit-of {𝓤', 𝓥'} H) ((r).pr₁ (emultiplication-of {𝓤, 𝓥} G (einv {𝓤, 𝓥} G x) x) (eunit-of {𝓤, 𝓥} G) (einv-left {𝓤, 𝓥} G x)) (etrans {𝓤', 𝓥'} H (f (eunit-of {𝓤, 𝓥} G)) (eunit-of {𝓤', 𝓥'} H) (eunit-of {𝓤', 𝓥'} H) (homs-preserve-unit {𝓤, 𝓥, 𝓤', 𝓥'} G H f record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ }) (erefl {𝓤', 𝓥'} H (eunit-of {𝓤', 𝓥'} H)))))
+
+-- @generated hom-setoid
+abbrev pub hom-setoid {𝓤 𝓥 𝓤' 𝓥'} : (G : EGroup {𝓤, 𝓥}) → (H : EGroup {𝓤', 𝓥'}) → Setoid {((𝓤 ⊔ 𝓤') ⊔ 𝓥) ⊔ 𝓥', 𝓤 ⊔ 𝓥'}
+hom-setoid G H = record { pr₁ = Sigma {𝓤 ⊔ 𝓤', (𝓤 ⊔ 𝓥) ⊔ 𝓥'} (⟨◌⟩ {𝓤, 𝓥} G → ⟨◌⟩ {𝓤', 𝓥'} H) (is-hom {𝓤, 𝓥, 𝓤', 𝓥'} G H) ; pr₂ = record { pr₁ = λ u v. (x : ⟨◌⟩ {𝓤, 𝓥} G) → underlying-relation {𝓤', 𝓥'} H ((u).pr₁ x) ((v).pr₁ x) ; pr₂ = record { pr₁ = λ u x. erefl {𝓤', 𝓥'} H ((u).pr₁ x) ; pr₂ = record { pr₁ = λ u v p x. esym {𝓤', 𝓥'} H ((u).pr₁ x) ((v).pr₁ x) (p x) ; pr₂ = λ u v w p q x. etrans {𝓤', 𝓥'} H ((u).pr₁ x) ((v).pr₁ x) ((w).pr₁ x) (p x) (q x) } } } }
+
+-- @generated id-is-hom
+abbrev pub id-is-hom {𝓤 𝓥} : (G : EGroup {𝓤, 𝓥}) → is-hom {𝓤, 𝓥, 𝓤, 𝓥} G G (id {𝓤} {X = ⟨◌⟩ {𝓤, 𝓥} G})
+id-is-hom G = record { pr₁ = λ x y p. p ; pr₂ = λ x y. erefl {𝓤, 𝓥} G (emultiplication-of {𝓤, 𝓥} G x y) }
+
+-- @generated ∘-is-hom
+abbrev pub ∘-is-hom {𝓤 𝓥 𝓤' 𝓥' 𝓦 𝓦'} : (F : EGroup {𝓤, 𝓥}) → (G : EGroup {𝓤', 𝓥'}) → (H : EGroup {𝓦, 𝓦'}) → (f : ⟨◌⟩ {𝓤, 𝓥} F → ⟨◌⟩ {𝓤', 𝓥'} G) → (g : ⟨◌⟩ {𝓤', 𝓥'} G → ⟨◌⟩ {𝓦, 𝓦'} H) → (x : is-hom {𝓤, 𝓥, 𝓤', 𝓥'} F G f) → (x' : is-hom {𝓤', 𝓥', 𝓦, 𝓦'} G H g) → is-hom {𝓤, 𝓥, 𝓦, 𝓦'} F H (◌∘◌ {𝓤, 𝓤', 𝓦} {X = ⟨◌⟩ {𝓤, 𝓥} F} {Y = ⟨◌⟩ {𝓤', 𝓥'} G} {Z = λ x''. ⟨◌⟩ {𝓦, 𝓦'} H} g f)
+∘-is-hom F G H f g r r' = record { pr₁ = λ x y p. (r').pr₁ (f x) (f y) ((r).pr₁ x y p) ; pr₂ = λ x y. etrans {𝓦, 𝓦'} H (g (f (emultiplication-of {𝓤, 𝓥} F x y))) (g (emultiplication-of {𝓤', 𝓥'} G (f x) (f y))) (emultiplication-of {𝓦, 𝓦'} H (g (f x)) (g (f y))) ((r').pr₁ (f (emultiplication-of {𝓤, 𝓥} F x y)) (emultiplication-of {𝓤', 𝓥'} G (f x) (f y)) ((r).pr₂ x y)) ((r').pr₂ (f x) (f y)) }
+
+-- @generated ≅-refl
+abbrev pub ≅-refl {𝓤 𝓥} : (G : EGroup {𝓤, 𝓥}) → ◌≅◌ {𝓤, 𝓥, 𝓤, 𝓥} G G
+≅-refl G = record { pr₁ = λ x. x ; pr₂ = record { pr₁ = id-is-hom {𝓤, 𝓥} G ; pr₂ = record { pr₁ = λ x. x ; pr₂ = record { pr₁ = id-is-hom {𝓤, 𝓥} G ; pr₂ = record { pr₁ = erefl {𝓤, 𝓥} G ; pr₂ = erefl {𝓤, 𝓥} G } } } } }
+
+-- @generated ≅-sym
+abbrev pub ≅-sym {𝓤 𝓥 𝓤' 𝓥'} : (G : EGroup {𝓤, 𝓥}) → (H : EGroup {𝓤', 𝓥'}) → (x : ◌≅◌ {𝓤, 𝓥, 𝓤', 𝓥'} G H) → ◌≅◌ {𝓤', 𝓥', 𝓤, 𝓥} H G
+≅-sym G H r = record { pr₁ = (r).pr₂.pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₂.pr₂.pr₂.pr₂ ; pr₂ = (r).pr₂.pr₂.pr₂.pr₂.pr₁ } } } } }
+
+-- @generated ≅-trans
+abbrev pub ≅-trans {𝓤 𝓥 𝓤' 𝓥' 𝓦 𝓦'} : (F : EGroup {𝓤, 𝓥}) → (G : EGroup {𝓤', 𝓥'}) → (H : EGroup {𝓦, 𝓦'}) → (x : ◌≅◌ {𝓤, 𝓥, 𝓤', 𝓥'} F G) → (x' : ◌≅◌ {𝓤', 𝓥', 𝓦, 𝓦'} G H) → ◌≅◌ {𝓤, 𝓥, 𝓦, 𝓦'} F H
+≅-trans F G H r r' = record { pr₁ = λ x. (r').pr₁ ((r).pr₁ x) ; pr₂ = record { pr₁ = ∘-is-hom {𝓤, 𝓥, 𝓤', 𝓥', 𝓦, 𝓦'} F G H (r).pr₁ (r').pr₁ (r).pr₂.pr₁ record { pr₁ = (r').pr₂.pr₁.pr₁ ; pr₂ = (r').pr₂.pr₁.pr₂ } ; pr₂ = record { pr₁ = λ x. (r).pr₂.pr₂.pr₁ ((r').pr₂.pr₂.pr₁ x) ; pr₂ = record { pr₁ = ∘-is-hom {𝓦, 𝓦', 𝓤', 𝓥', 𝓤, 𝓥} H G F (r').pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂.pr₁ record { pr₁ = (r).pr₂.pr₂.pr₂.pr₁.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂.pr₁.pr₂ } ; pr₂ = record { pr₁ = λ w. etrans {𝓦, 𝓦'} H ((r').pr₁ ((r).pr₁ ((r).pr₂.pr₂.pr₁ ((r').pr₂.pr₂.pr₁ w)))) ((r').pr₁ ((r').pr₂.pr₂.pr₁ w)) w ((r').pr₂.pr₁.pr₁ ((r).pr₁ ((r).pr₂.pr₂.pr₁ ((r').pr₂.pr₂.pr₁ w))) ((r').pr₂.pr₂.pr₁ w) ((r).pr₂.pr₂.pr₂.pr₂.pr₁ ((r').pr₂.pr₂.pr₁ w))) ((r').pr₂.pr₂.pr₂.pr₂.pr₁ w) ; pr₂ = λ x. etrans {𝓤, 𝓥} F ((r).pr₂.pr₂.pr₁ ((r').pr₂.pr₂.pr₁ ((r').pr₁ ((r).pr₁ x)))) ((r).pr₂.pr₂.pr₁ ((r).pr₁ x)) x ((r).pr₂.pr₂.pr₂.pr₁.pr₁ ((r').pr₂.pr₂.pr₁ ((r').pr₁ ((r).pr₁ x))) ((r).pr₁ x) ((r').pr₂.pr₂.pr₂.pr₂.pr₂ ((r).pr₁ x))) ((r).pr₂.pr₂.pr₂.pr₂.pr₂ x) } } } } }
 

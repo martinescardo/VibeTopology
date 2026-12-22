@@ -55,7 +55,6 @@ from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 use VibeTopology.Naturals.Addition as Naturals⋅Addition
 from VibeTopology.Naturals.Order use Order-ℕ-ℕ, ≤-+, ≤-+', ≤-is-prop-valued, ≤-refl, ≤-trans
-from VibeTopology.Notation.General use type-of
 from VibeTopology.Taboos.LPO use LPO
 from VibeTopology.UF.Base use happly
 from VibeTopology.UF.ClassicalLogic use EM
@@ -811,8 +810,8 @@ abbrev pub Remark-4-7 {𝓥} : (fe₀ : Fun-Ext {𝓥, 0}) → (fe₁ : Fun-Ext 
 Remark-4-7 fe₀ fe₁ pe pt₀ pt₁ = record { pr₁ = DomainTheory⋅Examples⋅Omega.Ω-DCPO {𝓥} pt₀ pt₁ fe₁ pe ; pr₂ = record { pr₁ = ν {𝓥} fe₀ ; pr₂ = II {𝓥} fe₀ fe₁ pe pt₀ pt₁ } }
 
 -- @generated Remark-5-11
-abbrev pub Remark-5-11 {𝓥 𝓤} : (X : ◌̇ {𝓤}) → ◌＝◌ {(𝓥 + 3) ⊔ (𝓤 + 2)} {X = Type ((𝓥 + 2) ⊔ (𝓤 + 1))} (type-of {(𝓥 + 2) ⊔ (𝓤 + 1)} {X = Type ((𝓥 + 1) ⊔ 𝓤)} (𝓛 {𝓥, 𝓤} X)) (◌̇ {(𝓥 + 1) ⊔ 𝓤})
-Remark-5-11 X = refl {x = type-of {(𝓥 + 2) ⊔ (𝓤 + 1)} {X = Type ((𝓥 + 1) ⊔ 𝓤)} (𝓛 {𝓥, 𝓤} X)}
+abbrev pub Remark-5-11 {𝓥 𝓤} : (X : ◌̇ {𝓤}) → ◌＝◌ {(𝓥 + 3) ⊔ (𝓤 + 2)} {X = Type ((𝓥 + 2) ⊔ (𝓤 + 1))} (Type ((𝓥 + 1) ⊔ 𝓤)) (◌̇ {(𝓥 + 1) ⊔ 𝓤})
+Remark-5-11 X = refl {x = Type ((𝓥 + 1) ⊔ 𝓤)}
 
 -- @generated ◌⋍·◌
 abbrev pub ◌⋍·◌ {𝓥 𝓤} : (X : ◌̇ {𝓤}) → (x : Lifting⋅IdentityViaSIP.𝓛 {𝓥, 𝓤, 𝓤} X X) → (x' : Lifting⋅IdentityViaSIP.𝓛 {𝓥, 𝓤, 𝓤} X X) → ◌̇ {𝓥 ⊔ 𝓤}
@@ -826,13 +825,13 @@ Remark-5-9 fe X ua = 𝓛-Id· {𝓥, 𝓤} X ua fe
 abbrev pub Remark-6-2 {𝓥 𝓤 𝓣} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (pt₂ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓣} pt₁) → (x : DCPO₃ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (x' : DCPO₃ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → DCPO₃ {𝓥, 𝓤, 𝓣} pt₀ pt₁
 Remark-6-2 pt₀ pt₁ pt₂ 𝓓' 𝓔 = DcpoProductsGeneral.◌×ᵈᶜᵖᵒ◌ {𝓥, 𝓤, 𝓣, 𝓤, 𝓣} pt₀ pt₁ pt₁ pt₁ pt₂ pt₂ 𝓓' 𝓔
 
+-- @generated Remark-6-6
+abbrev pub Remark-6-6 {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (fe₀ : Fun-Ext {𝓤, 𝓤'}) → (fe₁ : Fun-Ext {𝓥, 𝓣'}) → (fe₂ : Fun-Ext {𝓥 ⊔ 𝓤, ((𝓥 ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₃ : Fun-Ext {𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤') ⊔ 𝓣'}) → (fe₄ : Fun-Ext {𝓥 ⊔ 𝓣', 𝓣'}) → (fe₅ : Fun-Ext {𝓥 + 1, (((𝓥 ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₆ : Fun-Ext {𝓤, 𝓣'}) → (fe₇ : Fun-Ext {𝓤', 𝓥 ⊔ 𝓣'}) → (pt₂ : propositional-truncations-exist₁ {(𝓥 ⊔ 𝓤) ⊔ 𝓣'}) → (pt₃ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (pt₄ : propositional-truncations-exist₂ {(𝓥 ⊔ 𝓤) ⊔ 𝓣', 𝓥 ⊔ 𝓣'} pt₂) → (pt₅ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓣'} pt₁) → (𝓓' : DCPO₃ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (𝓔 : DCPO₃ {𝓥, 𝓤', 𝓣'} pt₀ pt₃) → ◌＝◌ {((((𝓥 + 3) ⊔ (𝓤 + 2)) ⊔ (𝓣 + 2)) ⊔ (𝓤' + 2)) ⊔ (𝓣' + 2)} {X = Type (((((𝓥 + 2) ⊔ (𝓤 + 1)) ⊔ (𝓣 + 1)) ⊔ (𝓤' + 1)) ⊔ (𝓣' + 1))} (MLTT⋅Sigma-Type.Σ {(((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣') + 1, ((𝓥 + 1) ⊔ ((𝓤 ⊔ 𝓣') + 1)) ⊔ (((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣')} {X = ◌̇ {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}} (DCPO-structure {𝓥, ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣', 𝓤 ⊔ 𝓣'} pt₀ pt₂)) (DCPO₃ {𝓥, ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓤') ⊔ 𝓣) ⊔ 𝓣', 𝓤 ⊔ 𝓣'} pt₀ pt₂)
+Remark-6-6 pt₀ pt₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ pt₂ pt₃ pt₄ pt₅ 𝓓' 𝓔 = refl {x = MLTT⋅Sigma-Type.Σ {(((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣') + 1, ((𝓥 + 1) ⊔ ((𝓤 ⊔ 𝓣') + 1)) ⊔ (((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣')} {X = ◌̇ {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}} (DCPO-structure {𝓥, ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣', 𝓤 ⊔ 𝓣'} pt₀ pt₂)}
+
 -- @generated ◌⟹ᵈᶜᵖᵒ◌
 abbrev pub ◌⟹ᵈᶜᵖᵒ◌ {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (fe₀ : Fun-Ext {𝓤, 𝓤'}) → (fe₁ : Fun-Ext {𝓥, 𝓣'}) → (fe₂ : Fun-Ext {𝓥 ⊔ 𝓤, ((𝓥 ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₃ : Fun-Ext {𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤') ⊔ 𝓣'}) → (fe₄ : Fun-Ext {𝓥 ⊔ 𝓣', 𝓣'}) → (fe₅ : Fun-Ext {𝓥 + 1, (((𝓥 ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₆ : Fun-Ext {𝓤, 𝓣'}) → (fe₇ : Fun-Ext {𝓤', 𝓥 ⊔ 𝓣'}) → (pt₂ : propositional-truncations-exist₁ {(𝓥 ⊔ 𝓤) ⊔ 𝓣'}) → (pt₃ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (pt₄ : propositional-truncations-exist₂ {(𝓥 ⊔ 𝓤) ⊔ 𝓣', 𝓥 ⊔ 𝓣'} pt₂) → (pt₅ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓣'} pt₁) → (x : DomainTheory⋅Basics⋅Exponential.DCPO {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (x' : DomainTheory⋅Basics⋅Exponential.DCPO {𝓥, 𝓤', 𝓣'} pt₀ pt₃) → DomainTheory⋅Basics⋅Exponential.DCPO {𝓥, ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣', 𝓤 ⊔ 𝓣'} pt₀ pt₂
 ◌⟹ᵈᶜᵖᵒ◌ pt₀ pt₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ pt₂ pt₃ pt₄ pt₅ x x' = DomainTheory⋅Basics⋅Exponential.◌⟹ᵈᶜᵖᵒ◌ {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ fe₀ pt₂ pt₃ pt₄ pt₅ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ x x'
-
--- @generated Remark-6-6
-abbrev pub Remark-6-6 {𝓥 𝓤 𝓣 𝓤' 𝓣'} : (pt₀ : propositional-truncations-exist₁ {𝓥}) → (pt₁ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣}) → (fe₀ : Fun-Ext {𝓤, 𝓤'}) → (fe₁ : Fun-Ext {𝓥, 𝓣'}) → (fe₂ : Fun-Ext {𝓥 ⊔ 𝓤, ((𝓥 ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₃ : Fun-Ext {𝓥 ⊔ 𝓣, (𝓥 ⊔ 𝓤') ⊔ 𝓣'}) → (fe₄ : Fun-Ext {𝓥 ⊔ 𝓣', 𝓣'}) → (fe₅ : Fun-Ext {𝓥 + 1, (((𝓥 ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}) → (fe₆ : Fun-Ext {𝓤, 𝓣'}) → (fe₇ : Fun-Ext {𝓤', 𝓥 ⊔ 𝓣'}) → (pt₂ : propositional-truncations-exist₁ {(𝓥 ⊔ 𝓤) ⊔ 𝓣'}) → (pt₃ : propositional-truncations-exist₁ {𝓥 ⊔ 𝓣'}) → (pt₄ : propositional-truncations-exist₂ {(𝓥 ⊔ 𝓤) ⊔ 𝓣', 𝓥 ⊔ 𝓣'} pt₂) → (pt₅ : propositional-truncations-exist₂ {𝓥 ⊔ 𝓣, 𝓥 ⊔ 𝓣'} pt₁) → (𝓓' : DCPO₃ {𝓥, 𝓤, 𝓣} pt₀ pt₁) → (𝓔 : DCPO₃ {𝓥, 𝓤', 𝓣'} pt₀ pt₃) → ◌＝◌ {((((𝓥 + 3) ⊔ (𝓤 + 2)) ⊔ (𝓣 + 2)) ⊔ (𝓤' + 2)) ⊔ (𝓣' + 2)} {X = Type (((((𝓥 + 2) ⊔ (𝓤 + 1)) ⊔ (𝓣 + 1)) ⊔ (𝓤' + 1)) ⊔ (𝓣' + 1))} (type-of {((((𝓥 + 2) ⊔ (𝓤 + 1)) ⊔ (𝓣 + 1)) ⊔ (𝓤' + 1)) ⊔ (𝓣' + 1)} {X = MLTT⋅Sigma-Type.Σ {(((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣') + 1, ((𝓥 + 1) ⊔ ((𝓤 ⊔ 𝓣') + 1)) ⊔ (((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣')} {X = ◌̇ {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}} (DCPO-structure {𝓥, ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣', 𝓤 ⊔ 𝓣'} pt₀ pt₂)} (◌⟹ᵈᶜᵖᵒ◌ {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ pt₂ pt₃ pt₄ pt₅ 𝓓' 𝓔)) (DCPO₃ {𝓥, ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓤') ⊔ 𝓣) ⊔ 𝓣', 𝓤 ⊔ 𝓣'} pt₀ pt₂)
-Remark-6-6 pt₀ pt₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ pt₂ pt₃ pt₄ pt₅ 𝓓' 𝓔 = refl {x = type-of {((((𝓥 + 2) ⊔ (𝓤 + 1)) ⊔ (𝓣 + 1)) ⊔ (𝓤' + 1)) ⊔ (𝓣' + 1)} {X = MLTT⋅Sigma-Type.Σ {(((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣') + 1, ((𝓥 + 1) ⊔ ((𝓤 ⊔ 𝓣') + 1)) ⊔ (((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣')} {X = ◌̇ {((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣'}} (DCPO-structure {𝓥, ((((𝓥 + 1) ⊔ 𝓤) ⊔ 𝓣) ⊔ 𝓤') ⊔ 𝓣', 𝓤 ⊔ 𝓣'} pt₀ pt₂)} (◌⟹ᵈᶜᵖᵒ◌ {𝓥, 𝓤, 𝓣, 𝓤', 𝓣'} pt₀ pt₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ fe₇ pt₂ pt₃ pt₄ pt₅ 𝓓' 𝓔)}
 
 -- @generated 𝓓∞⊥
 abbrev pub 𝓓∞⊥ : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (fe₂ : Fun-Ext {1, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₁ {1}) → (pt₂ : propositional-truncations-exist₂ {0, 0} pt₀) → (pt₃ : propositional-truncations-exist₂ {0, 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {1, 0} pt₁) → (pt₅ : propositional-truncations-exist₂ {1, 1} pt₁) → DomainTheory⋅Bilimits⋅Dinfinity.DCPO⊥ {1, 1} pt₀ pt₁

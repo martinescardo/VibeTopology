@@ -8,13 +8,15 @@ from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
 from VibeTopology.MLTT.Pi use id, Π, ◌∘◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
+from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use fiber
-from VibeTopology.Ordinals.Notions use extensionally-ordered-types-are-sets
+from VibeTopology.Ordinals.Notions use acc, extensionally-ordered-types-are-sets, is-accessible
 from VibeTopology.UF.Base use Idtofun, apd, transport-ap
-from VibeTopology.UF.Embeddings use Idtofun-is-embedding, being-embedding-is-prop, embedding-criterion-converse, embeddings-are-lc, is-embedding, postcomp-is-embedding, pr₁-is-embedding, to-subtype-＝-≃, ∘-is-embedding
+from VibeTopology.UF.DiscreteAndSeparated use global-point-is-embedding
+from VibeTopology.UF.Embeddings use Idtofun-is-embedding, being-embedding-is-prop, embedding-criterion-converse, embeddings-are-lc, is-embedding, postcomp-is-embedding, pr₁-is-embedding, subtypes-of-sets-are-sets, to-subtype-＝-≃, ∘-is-embedding
 from VibeTopology.UF.Equiv use equiv-to-prop, qinveq, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
-from VibeTopology.UF.EquivalenceExamples use Σ-cong, ＝-flip
+from VibeTopology.UF.EquivalenceExamples use Σ-cong, ＝-flip, 𝟙-lneutral
 from VibeTopology.UF.FunExt use dfunext
 use VibeTopology.UF.ImageAndSurjection as UF⋅ImageAndSurjection
 from VibeTopology.UF.PairFun use pair-fun-is-embedding-special
@@ -23,7 +25,7 @@ use VibeTopology.UF.PropTrunc.PropositionalTruncation
 from VibeTopology.UF.Sets use is-h-isolated, is-set
 from VibeTopology.UF.Size use is-locally-small, subtype-is-locally-small
 from VibeTopology.UF.Subsingletons use is-prop, to-subtype-＝, ×-is-prop
-from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use Π-is-prop, Π₂-is-prop
 from VibeTopology.UF.UA-FunExt use Univalence-gives-Fun-Ext
 from VibeTopology.UF.Univalence use Idtofun-eqtoid, Univalence
 from VibeTopology.W.Type' use W, ssup
@@ -346,4 +348,64 @@ abbrev pub 𝕍-induction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ :
 -- @generated ∈-induction
 abbrev pub ∈-induction {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (x : (A' : 𝕍 {𝓤}) → ((B : 𝕍 {𝓤}) → ◌∈◌ {𝓤} B A' → P B) → P A') → (A' : 𝕍 {𝓤}) → P A'
 ∈-induction ua₀ ua₁ P IH A' = 𝕍-induction {𝓤, 𝓥} ua₀ ua₁ P (f₁ {𝓤, 𝓥} ua₀ ua₁ P IH) A'
+
+-- @generated 𝕄-forest-is-embedding
+abbrev pub 𝕄-forest-is-embedding {𝓤} : (M : 𝕄 {𝓤}) → (x : is-iterative-set {𝓤} M) → is-embedding {𝓤, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄-root {𝓤} M} {Y = Iterative⋅Multisets.𝕄 {𝓤}} (𝕄-forest {𝓤} M)
+𝕄-forest-is-embedding (ssup x φ') = λ r. (r).pr₁
+
+-- @generated isets-are-iterative
+abbrev pub isets-are-iterative {𝓤} : (A' : 𝕍 {𝓤}) → is-iterative-set {𝓤} (underlying-mset {𝓤} A')
+isets-are-iterative = λ r. (r).pr₂
+
+-- @generated ∈-is-accessible
+abbrev pub ∈-is-accessible {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → is-accessible {𝓤 + 1, 𝓤 + 1} {X = 𝕍 {𝓤}} (◌∈◌ {𝓤}) A'
+∈-is-accessible ua₀ ua₁ A' = ∈-induction {𝓤, (𝓤 + 1) ⊔ (𝓤 + 1)} ua₀ ua₁ (is-accessible {𝓤 + 1, 𝓤 + 1} {X = 𝕍 {𝓤}} (λ A'' B. ◌⁅◌ {𝓤} (A'').pr₁ (B).pr₁)) (λ x. acc {x = x}) A'
+
+-- @generated ⊆-is-prop-valued
+abbrev pub ⊆-is-prop-valued {𝓤} : (ua : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → is-prop {𝓤 + 1} (◌⊆◌ {𝓤} A' B)
+⊆-is-prop-valued ua A' B = Π₂-is-prop {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (Univalence-gives-Fun-Ext {𝓤 + 1, (𝓤 + 1) ⊔ (𝓤 + 1)} ua ua) (Univalence-gives-Fun-Ext {𝓤 + 1, 𝓤 + 1} ua ua) {X = 𝕍 {𝓤}} {Y = λ x. ◌⁅◌ {𝓤} (x).pr₁ (A').pr₁} (λ x x'. ◌∈◌ {𝓤} x B) (λ C x. ∈-is-prop-valued {𝓤} C B)
+
+-- @generated ❴◌❵
+abbrev pub ❴◌❵ {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → 𝕍 {𝓤}
+❴◌❵ ua₀ ua₁ A' = 𝕍-ssup {𝓤} ua₀ ua₁ (𝟙 {𝓤}) (λ x. A') (global-point-is-embedding {𝓤 + 1, 𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} (λ x. A') (𝕍-is-set {𝓤} ua₀ ua₁ A'))
+
+-- @generated ❴❵-behaviour
+abbrev pub ❴❵-behaviour {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → (B : 𝕍 {𝓤}) → ◌≃◌ {𝓤 + 1, 𝓤 + 1} (◌∈◌ {𝓤} B (❴◌❵ {𝓤} ua₀ ua₁ A')) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤})} B A')
+❴❵-behaviour ua₀ ua₁ A' B = let r = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 + 1} {X = Iterative⋅Multisets.𝕄 {𝓤}} (is-iterative-set {𝓤}) in ◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌⁅◌ {𝓤} (B).pr₁ (❴◌❵ {𝓤} ua₀ ua₁ A').pr₁) (Sigma {𝓤, 𝓤 + 1} (𝕍-root {𝓤} (❴◌❵ {𝓤} ua₀ ua₁ A')) (λ x. ◌＝◌ {𝓤 + 1} {X = r} (𝕍-forest {𝓤} (❴◌❵ {𝓤} ua₀ ua₁ A') x) B)) (◌＝◌ {𝓤 + 1} {X = r} B A') (∈-behaviour' {𝓤} ua₀ ua₁ B (❴◌❵ {𝓤} ua₀ ua₁ A')) (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌×'◌ {𝓤, 𝓤 + 1} (𝟙 {𝓤}) (◌＝◌ {𝓤 + 1} {X = r} A' B)) (◌＝◌ {𝓤 + 1} {X = r} A' B) (◌＝◌ {𝓤 + 1} {X = r} B A') (𝟙-lneutral {𝓤 + 1, 𝓤} (◌＝◌ {𝓤 + 1} {X = r} A' B)) (◌≃⟨◌⟩◌ {𝓤 + 1, 𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = r} A' B) (◌＝◌ {𝓤 + 1} {X = r} B A') (◌＝◌ {𝓤 + 1} {X = r} B A') (＝-flip {𝓤 + 1} r A' B) (◌■ {𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = r} B A'))))
+
+-- @generated 𝕍-forest-∈
+abbrev pub 𝕍-forest-∈ {𝓤} : (A' : 𝕍 {𝓤}) → (x : 𝕍-root {𝓤} A') → ◌∈◌ {𝓤} (𝕍-forest {𝓤} A' x) A'
+𝕍-forest-∈ A' x = 𝕄-forest-⁅ {𝓤} (A').pr₁ x
+
+-- @generated 𝕍-induction-behaviour
+abbrev pub 𝕍-induction-behaviour {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : 𝕍 {𝓤} → ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ((x : X) → P (ϕ x)) → P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)} (𝕍-induction {𝓤, 𝓥} ua₀ ua₁ P f'' (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) (f'' X ϕ e (λ x. 𝕍-induction {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))
+𝕍-induction-behaviour ua₀ ua₁ P f'' = (𝕍-Induction {𝓤, 𝓥} ua₀ ua₁ P f'').pr₂
+
+-- @generated 𝕍-recursion
+abbrev pub 𝕍-recursion {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : ◌̇ {𝓥}) → (x : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ → (X → P) → P) → (x' : 𝕍 {𝓤}) → P
+𝕍-recursion ua₀ ua₁ P x x' = 𝕍-induction {𝓤, 𝓥} ua₀ ua₁ (λ x''. P) x x'
+
+-- @generated 𝕍-iteration
+abbrev pub 𝕍-iteration {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : ◌̇ {𝓥}) → (x : (X : ◌̇ {𝓤}) → (X → P) → P) → (x' : 𝕍 {𝓤}) → P
+𝕍-iteration ua₀ ua₁ P f'' x = 𝕍-recursion {𝓤, 𝓥} ua₀ ua₁ P (λ X ϕ e. f'' X) x
+
+-- @generated 𝕍-recursion-behaviour
+abbrev pub 𝕍-recursion-behaviour {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ → (X → P) → P) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P} (𝕍-recursion {𝓤, 𝓥} ua₀ ua₁ P f'' (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) (f'' X ϕ e (λ x. 𝕍-recursion {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))
+𝕍-recursion-behaviour ua₀ ua₁ P f'' X ϕ e = 𝕍-induction-behaviour {𝓤, 𝓥} ua₀ ua₁ (λ x. P) f'' X ϕ e
+
+-- @generated 𝕍-iteration-behaviour
+abbrev pub 𝕍-iteration-behaviour {𝓤 𝓥} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (P : ◌̇ {𝓥}) → (f'' : (X : ◌̇ {𝓤}) → (X → P) → P) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓥} {X = P} (𝕍-iteration {𝓤, 𝓥} ua₀ ua₁ P f'' (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) (f'' X (λ x. 𝕍-iteration {𝓤, 𝓥} ua₀ ua₁ P f'' (ϕ x)))
+𝕍-iteration-behaviour ua₀ ua₁ P f'' X ϕ e = 𝕍-recursion-behaviour {𝓤, 𝓥} ua₀ ua₁ P (λ X' ϕ' e''. f'' X') X ϕ e
+
+-- @generated 𝕍-root-is-set
+abbrev pub 𝕍-root-is-set {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (A' : 𝕍 {𝓤}) → is-set {𝓤} (𝕍-root {𝓤} A')
+𝕍-root-is-set ua₀ ua₁ A' x y = subtypes-of-sets-are-sets {𝓤, 𝓤 + 1} {X = 𝕍-root {𝓤} A'} {Y = 𝕍 {𝓤}} (𝕍-forest {𝓤} A') (𝕍-forest-is-embedding {𝓤} ua₀ ua₁ A') (𝕍-is-set {𝓤} ua₀ ua₁) x y
+
+-- @generated 𝕍-ssup-forest
+abbrev pub 𝕍-ssup-forest {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓤 + 1} {X = 𝕍-root {𝓤} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e) → 𝕍 {𝓤}} (𝕍-forest {𝓤} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) ϕ
+𝕍-ssup-forest ua₀ ua₁ X ϕ e = refl {x = 𝕍-forest {𝓤} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)}
+
+-- @generated 𝕍-ssup-root
+abbrev pub 𝕍-ssup-root {𝓤} : (ua₀ : Univalence {𝓤}) → (ua₁ : Univalence {𝓤 + 1}) → (X : ◌̇ {𝓤}) → (ϕ : X → 𝕍 {𝓤}) → (e : is-embedding {𝓤, 𝓤 + 1} {X = X} {Y = 𝕍 {𝓤}} ϕ) → ◌＝◌ {𝓤 + 1} {X = Type 𝓤} (𝕍-root {𝓤} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)) X
+𝕍-ssup-root ua₀ ua₁ X ϕ e = refl {x = 𝕍-root {𝓤} (𝕍-ssup {𝓤} ua₀ ua₁ X ϕ e)}
 

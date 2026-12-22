@@ -6,7 +6,7 @@ from VibeTopology.MGS.Basic-UF use ap⁻¹, center, is-singleton, is-subsingleto
 from VibeTopology.MGS.Equivalences use ≃-gives-▷
 from VibeTopology.MGS.FunExt-from-Univalence use dfunext, happly, hfunext, hfunext-gives-dfunext
 use VibeTopology.MGS.MLTT as MGS⋅MLTT
-from VibeTopology.MGS.MLTT use -Σ, ap, codomain, domain, h, pr₁, ℕ-iteration, ◌×'◌, ◌⁻¹, ◌∘◌, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
+from VibeTopology.MGS.MLTT use -Σ, ap, h, pr₁, ℕ-iteration, ◌×'◌, ◌⁻¹, ◌∘◌, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MGS.Retracts use has-section, retract-of-singleton, singleton-types-are-singletons, Σ-retract, ◌◁◌, ◌◁⟨◌⟩◌
 from VibeTopology.MGS.Solved-Exercises use to-subtype-＝
 from VibeTopology.MGS.Subsingleton-Theorems use being-singleton-is-subsingleton
@@ -69,7 +69,7 @@ abbrev pub v {𝓤} : (hfe : hfunext {0, 𝓤}) → (Y : ◌̇ {𝓤}) → (y₀
 v hfe Y y₀ g h p K = ap {𝓤, 𝓤} {X = (n : ℕ) → ◌＝◌ {𝓤} {X = Y} (h (succ n)) (g (h n))} {Y = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌＝◌ {𝓤} {X = Y} (h zero) y₀} (λ v'. (n : ℕ) → ◌＝◌ {𝓤} {X = Y} (h (succ n)) (g (h n)))} (λ section. record { pr₁ = p ; pr₂ = section }) {x = λ n. ◌∙◌ {𝓤} {X = Y} {x = h (succ n)} {y = ℕ-iteration {𝓤} Y y₀ g (succ n)} {z = g (h n)} (s {𝓤} hfe Y y₀ g h record { pr₁ = p ; pr₂ = K } (succ n)) (ap {𝓤, 𝓤} {X = Y} {Y = Y} g {x = MGS⋅MLTT.h {𝓤} (λ x. Y) y₀ (λ x. g) n} {x' = h n} (◌⁻¹ {𝓤} {X = Y} {x = h n} {y = MGS⋅MLTT.h {𝓤} (λ x. Y) y₀ (λ x. g) n} (s {𝓤} hfe Y y₀ g h record { pr₁ = p ; pr₂ = K } n)))} {x' = K} (hfunext-gives-dfunext {0, 𝓤} hfe ℕ (λ x. ◌＝◌ {𝓤} {X = Y} (h (succ x)) (g (h x))) (λ n. ◌∙◌ {𝓤} {X = Y} {x = h (succ n)} {y = ℕ-iteration {𝓤} Y y₀ g (succ n)} {z = g (h n)} (s {𝓤} hfe Y y₀ g h record { pr₁ = p ; pr₂ = K } (succ n)) (ap {𝓤, 𝓤} {X = Y} {Y = Y} g {x = MGS⋅MLTT.h {𝓤} (λ x. Y) y₀ (λ x. g) n} {x' = h n} (◌⁻¹ {𝓤} {X = Y} {x = h n} {y = MGS⋅MLTT.h {𝓤} (λ x. Y) y₀ (λ x. g) n} (s {𝓤} hfe Y y₀ g h record { pr₁ = p ; pr₂ = K } n)))) K (i {𝓤} hfe Y y₀ g h p K))
 
 -- @generated r
-abbrev pub r {𝓤} : (hfe : hfunext {0, 𝓤}) → (Y : ◌̇ {𝓤}) → (y₀ : Y) → (g : Y → Y) → (h : ℕ → Y) → (x : codomain {𝓤, 𝓤} {X = ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = Y} (h zero) y₀) (◌∼◌ {0, 𝓤} ℕ (λ x. Y) (◌∘◌ {0, 0, 𝓤} {X = ℕ} {Y = ℕ} {Z = λ x. Y} h succ) (◌∘◌ {0, 𝓤, 𝓤} {X = ℕ} {Y = Y} {Z = λ x. Y} g h))} {Y = ◌∼◌ {0, 𝓤} ℕ (λ x. Y) h (ℕ-iteration {𝓤} Y y₀ g)} (s {𝓤} hfe Y y₀ g h)) → domain {𝓤, 𝓤} {X = ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = Y} (h zero) y₀) (◌∼◌ {0, 𝓤} ℕ (λ x'. Y) (◌∘◌ {0, 0, 𝓤} {X = ℕ} {Y = ℕ} {Z = λ x'. Y} h succ) (◌∘◌ {0, 𝓤, 𝓤} {X = ℕ} {Y = Y} {Z = λ x'. Y} g h))} {Y = ◌∼◌ {0, 𝓤} ℕ (λ x'. Y) h (ℕ-iteration {𝓤} Y y₀ g)} (s {𝓤} hfe Y y₀ g h)
+abbrev pub r {𝓤} : (hfe : hfunext {0, 𝓤}) → (Y : ◌̇ {𝓤}) → (y₀ : Y) → (g : Y → Y) → (h : ℕ → Y) → (x : ◌∼◌ {0, 𝓤} ℕ (λ x. Y) h (ℕ-iteration {𝓤} Y y₀ g)) → ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = Y} (h zero) y₀) (◌∼◌ {0, 𝓤} ℕ (λ x'. Y) (◌∘◌ {0, 0, 𝓤} {X = ℕ} {Y = ℕ} {Z = λ x'. Y} h succ) (◌∘◌ {0, 𝓤, 𝓤} {X = ℕ} {Y = Y} {Z = λ x'. Y} g h))
 r hfe Y y₀ g h H = record { pr₁ = H zero ; pr₂ = λ n. ◌＝⟨◌⟩◌ {𝓤} {X = Y} (h (succ n)) {y = ℕ-iteration {𝓤} Y y₀ g (succ n)} {z = ◌∘◌ {0, 𝓤, 𝓤} {X = ℕ} {Y = Y} {Z = λ x. Y} g h n} (H (succ n)) (◌＝⟨◌⟩◌ {𝓤} {X = Y} (g (ℕ-iteration {𝓤} Y y₀ g n)) {y = g (h n)} {z = ◌∘◌ {0, 𝓤, 𝓤} {X = ℕ} {Y = Y} {Z = λ x. Y} g h n} (ap {𝓤, 𝓤} {X = Y} {Y = Y} g {x = ℕ-iteration {𝓤} Y y₀ g n} {x' = h n} (◌⁻¹ {𝓤} {X = Y} {x = h n} {y = ℕ-iteration {𝓤} Y y₀ g n} (H n))) (refl {x = g (h n)})) }
 
 -- @generated η

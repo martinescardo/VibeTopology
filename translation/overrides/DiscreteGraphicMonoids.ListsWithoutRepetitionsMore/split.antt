@@ -1,0 +1,18 @@
+from VibeTopology.MLTT.Plus-Properties use Left-fails-gives-right-holds
+
+-- OVERRIDE (hand-written). In Agda the where-function h of split uses the induction
+-- hypothesis IH = split z xs, and so does the where-function k inside it, through I. Here h
+-- and k take IH itself, with Agda's clauses, and split computes it at xs. The generated
+-- helpers that call split are dropped, and what I does with IH is written out.
+-- drops: h k I
+abbrev split-k {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (d' : is-discrete' {𝓤} X) → (z : X) → (x : X) → (xs : List {𝓤} X) → (ν : ¬◌ {𝓤} (◌＝◌ {𝓤} {X = X} z x)) → (IH : ◌+◌ {𝓤, 𝓤} (◌∉◌ {𝓤} {X = X} d' z xs) (Sigma {𝓤, 𝓤} (◌×'◌ {𝓤, 𝓤} (List {𝓤} X) (List {𝓤} X)) (λ patternInTele0. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = List {𝓤} X} xs (◌++◌ {𝓤} {X = X} (patternInTele0).pr₁ (◌∷◌ z (patternInTele0).pr₂))) (◌∉◌ {𝓤} {X = X} d' z (patternInTele0).pr₁)))) → (x' : is-decidable {𝓤} (◌∉◌ {𝓤} {X = X} d' z xs)) → ◌+◌ {𝓤, 𝓤} (◌∉◌ {𝓤} {X = X} d' z (◌∷◌ x xs)) (Sigma {𝓤, 𝓤} (◌×'◌ {𝓤, 𝓤} (List {𝓤} X) (List {𝓤} X)) (λ patternInTele0. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = List {𝓤} X} (◌∷◌ x xs) (◌++◌ {𝓤} {X = X} (patternInTele0).pr₁ (◌∷◌ z (patternInTele0).pr₂))) (◌∉◌ {𝓤} {X = X} d' z (patternInTele0).pr₁)))
+split-k fe {X = X} d' z x xs ν IH (inl μ) = inl (∉-step {𝓤} fe {X = X} d' z x xs ν μ)
+split-k fe {X = X} d' z x xs ν IH (inr ι) = inr (II {𝓤} fe {X = X} d' z x xs ν ι (Left-fails-gives-right-holds {𝓤, 𝓤} {P = ◌∉◌ {𝓤} {X = X} d' z xs} {Q = Sigma {𝓤, 𝓤} (◌×'◌ {𝓤, 𝓤} (List {𝓤} X) (List {𝓤} X)) (λ patternInTele0. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = List {𝓤} X} xs (◌++◌ {𝓤} {X = X} (patternInTele0).pr₁ (◌∷◌ z (patternInTele0).pr₂))) (◌∉◌ {𝓤} {X = X} d' z (patternInTele0).pr₁))} IH ι))
+
+abbrev split-h {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (d' : is-discrete' {𝓤} X) → (z : X) → (x : X) → (xs : List {𝓤} X) → (IH : ◌+◌ {𝓤, 𝓤} (◌∉◌ {𝓤} {X = X} d' z xs) (Sigma {𝓤, 𝓤} (◌×'◌ {𝓤, 𝓤} (List {𝓤} X) (List {𝓤} X)) (λ patternInTele0. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = List {𝓤} X} xs (◌++◌ {𝓤} {X = X} (patternInTele0).pr₁ (◌∷◌ z (patternInTele0).pr₂))) (◌∉◌ {𝓤} {X = X} d' z (patternInTele0).pr₁)))) → (x' : is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} z x)) → ◌+◌ {𝓤, 𝓤} (◌∉◌ {𝓤} {X = X} d' z (◌∷◌ x xs)) (Sigma {𝓤, 𝓤} (◌×'◌ {𝓤, 𝓤} (List {𝓤} X) (List {𝓤} X)) (λ patternInTele0. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = List {𝓤} X} (◌∷◌ x xs) (◌++◌ {𝓤} {X = X} (patternInTele0).pr₁ (◌∷◌ z (patternInTele0).pr₂))) (◌∉◌ {𝓤} {X = X} d' z (patternInTele0).pr₁)))
+split-h fe {X = X} d' _ _ xs IH (inl (refl {x = z})) = inr record { pr₁ = record { pr₁ = [] ; pr₂ = xs } ; pr₂ = record { pr₁ = refl {x = ◌∷◌ z xs} ; pr₂ = refl {x = DiscreteGraphicMonoids⋅ListsWithoutRepetitions.ρ {𝓤} {X = X} d' (◌∷◌ z [])} } }
+split-h fe {X = X} d' z x xs IH (inr ν) = split-k {𝓤} fe {X = X} d' z x xs ν IH (∉-is-decidable {𝓤} {X = X} d' z xs)
+
+abbrev pub split {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (d' : is-discrete' {𝓤} X) → (z : X) → (xs : List {𝓤} X) → ◌+◌ {𝓤, 𝓤} (◌∉◌ {𝓤} {X = X} d' z xs) (Sigma {𝓤, 𝓤} (◌×'◌ {𝓤, 𝓤} (List {𝓤} X) (List {𝓤} X)) (λ patternInTele0. ◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = List {𝓤} X} xs (◌++◌ {𝓤} {X = X} (patternInTele0).pr₁ (◌∷◌ z (patternInTele0).pr₂))) (◌∉◌ {𝓤} {X = X} d' z (patternInTele0).pr₁)))
+split fe {X = X} d' z [] = inl (refl {x = DiscreteGraphicMonoids⋅ListsWithoutRepetitions.ρ {𝓤} {X = X} d' (◌∷◌ z [])})
+split fe {X = X} d' z (◌∷◌ x xs) = split-h {𝓤} fe {X = X} d' z x xs (split {𝓤} fe {X = X} d' z xs) ((d').discrete'-gives-discrete z x)

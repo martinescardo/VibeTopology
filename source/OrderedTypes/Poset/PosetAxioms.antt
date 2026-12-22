@@ -6,6 +6,7 @@ from VibeTopology.MLTT.Pi use Π
 from VibeTopology.MLTT.Sigma use ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.FunExt use Fun-Ext
+from VibeTopology.UF.HedbergApplications use type-with-prop-valued-refl-antisym-rel-is-set
 from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Sets-Properties use being-set-is-prop
 from VibeTopology.UF.Subsingletons use is-prop, prop-criterion, ×₅-is-prop
@@ -42,4 +43,12 @@ poset-axioms-is-prop fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {D = D} -⊑- = prop-cr
 -- @generated is-greatest
 abbrev pub is-greatest {𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : D) → ◌̇ {𝓤 ⊔ 𝓣}
 is-greatest {D = D} -⊑- x = (y : D) → -⊑- y x
+
+-- @generated is-maximal
+abbrev pub is-maximal {𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : D) → ◌̇ {𝓤 ⊔ 𝓣}
+is-maximal {D = D} -⊑- x = (y : D) → -⊑- x y → ◌＝◌ {𝓤} {X = D} x y
+
+-- @generated posets-are-sets
+abbrev pub posets-are-sets {𝓤 𝓣} : {D : ◌̇ {𝓤}} → (-⊑- : D → D → ◌̇ {𝓣}) → (x : is-prop-valued {𝓤, 𝓣} {D = D} -⊑-) → (x' : is-reflexive {𝓤, 𝓣} {D = D} -⊑-) → (x'' : is-antisymmetric {𝓤, 𝓣} {D = D} -⊑-) → is-set {𝓤} D
+posets-are-sets {D = D} -⊑- = type-with-prop-valued-refl-antisym-rel-is-set {𝓤, 𝓣} {X = D} -⊑-
 

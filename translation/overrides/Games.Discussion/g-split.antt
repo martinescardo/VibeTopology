@@ -1,0 +1,5 @@
+-- OVERRIDE (hand-written). Agda's clauses of g, on the tree and its proof of being []-free,
+-- which recurse at Xf x, a proper part of X ∷ Xf.
+abbrev pub g-split {𝓤} : (pr₁ : 𝕋 {𝓤}) → (pr₂ : is-[]-free {𝓤} pr₁) → 𝔸 {𝓤}
+g-split [] φ = 𝟘-elim {𝓤 + 1, 𝓤} {A = 𝔸 {𝓤}} φ
+g-split (◌∷◌ X Xf) φ = ◌∷◌₁ X (λ x. g-split {𝓤} (Xf x) (φ x))

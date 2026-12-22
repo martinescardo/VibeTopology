@@ -1,0 +1,19 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.EffectfulForcing.MFPSAndVariations.Dialogue use B-functor, decode, decode-α-is-natural, dialogue, η
+from VibeTopology.EffectfulForcing.MFPSAndVariations.LambdaCalculusVersionOfMFPS use succ'
+from VibeTopology.MLTT.Id use ap, ◌＝⟨◌⟩◌
+-- OVERRIDE (hand-written), main-lemma. In Agda, its where-function rg calls main-lemma at a and
+-- b and calls itself at k. Here rg-h takes main-lemma at a and b as the parameters ma and mb and
+-- recurses on k alone, and main-lemma passes them. The where-function lemma of the ƛ case, which
+-- stands further down, is written out as a λ. rg (its own override) is rg-h at main-lemma.
+abbrev rg-h : {Γ : Cxt} → {σ : type} → (a : T Γ (◌⇒◌ ι (◌⇒◌ σ σ))) → (b : T Γ σ) → (t : T Γ ι) → (α : Baire) → (xs : 【◌】 Γ) → (ys : B【◌】 Γ) → (cr : Rs Γ α xs ys) → (ma : R (◌⇒◌ ι (◌⇒◌ σ σ)) α (⟦◌⟧ {Γ = Γ} {σ = (◌⇒◌ ι (◌⇒◌ σ σ))} a xs) (B⟦◌⟧ {Γ = Γ} {σ = (◌⇒◌ ι (◌⇒◌ σ σ))} a ys)) → (mb : R σ α (⟦◌⟧ {Γ = Γ} {σ = σ} b xs) (B⟦◌⟧ {Γ = Γ} {σ = σ} b ys)) → (k : ℕ) → R σ α (g {Γ = Γ} {σ = σ} a b t α xs ys cr k) (g' {Γ = Γ} {σ = σ} a b t α xs ys cr k)
+rg-h {Γ = Γ} {σ = σ} a b t α xs ys cr ma mb zero = mb
+rg-h {Γ = Γ} {σ = σ} a b t α xs ys cr ma mb (succ k) = ma k (η k) (refl {x = k}) (g {Γ = Γ} {σ = σ} a b t α xs ys cr k) (g' {Γ = Γ} {σ = σ} a b t α xs ys cr k) (rg-h {Γ = Γ} {σ = σ} a b t α xs ys cr ma mb k)
+
+abbrev pub main-lemma : {Γ : Cxt} → {σ : type} → (t : T Γ σ) → (α : Baire) → (xs : 【◌】 Γ) → (ys : B【◌】 Γ) → (x' : Rs Γ α xs ys) → R σ α (⟦◌⟧ {Γ = Γ} {σ = σ} t xs) (B⟦◌⟧ {Γ = Γ} {σ = σ} t ys)
+main-lemma {Γ = Γ} Zero α xs ys cr = refl {x = (⟦◌⟧ {Γ = Γ} {σ = ι} Zero xs)}
+main-lemma {Γ = Γ} (Succ t) α xs ys cr = ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (⟦◌⟧ {Γ = Γ} {σ = ι} t xs)) {y = succ (decode {0} {X = ℕ} α (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys))} {z = (decode {0} {X = ℕ} α (succ' (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys)))} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = (⟦◌⟧ {Γ = Γ} {σ = ι} t xs)} {x' = (dialogue {0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys) α)} (main-lemma {Γ = Γ} {σ = ι} t α xs ys cr)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (decode {0} {X = ℕ} α (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys))) {y = (decode {0} {X = ℕ} α (B-functor {0, 0} {X = ℕ} {Y = ℕ} succ (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys)))} {z = (decode {0} {X = ℕ} α (succ' (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys)))} (decode-α-is-natural {0, 0} {X = ℕ} {Y = ℕ} succ (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys) α) (refl {x = (decode {0} {X = ℕ} α (succ' (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys)))}))
+main-lemma {Γ = Γ} {σ = σ} (Rec a b t) α xs ys cr = R-kleisli-lemma σ α (g {Γ = Γ} {σ = σ} a b t α xs ys cr) (g' {Γ = Γ} {σ = σ} a b t α xs ys cr) (rg-h {Γ = Γ} {σ = σ} a b t α xs ys cr (main-lemma {Γ = Γ} {σ = (◌⇒◌ ι (◌⇒◌ σ σ))} a α xs ys cr) (main-lemma {Γ = Γ} {σ = σ} b α xs ys cr)) (⟦◌⟧ {Γ = Γ} {σ = ι} t xs) (B⟦◌⟧ {Γ = Γ} {σ = ι} t ys) (main-lemma {Γ = Γ} {σ = ι} t α xs ys cr)
+main-lemma {Γ = Γ} {σ = σ} (ν i) α xs ys cr = cr σ i
+main-lemma {Γ = Γ} (ƛ {σ = σ} {τ = τ} t) α xs ys cr = λ x' y r. main-lemma {Γ = ◌x◌ Γ σ} {σ = τ} t α (◌‚◌ Γ σ xs x') (◌‚‚◌ Γ σ ys y) (λ σ'. h {Γ = Γ} σ τ t α xs ys cr x' y r {σ₁ = σ'})
+main-lemma {Γ = Γ} {σ = σ} (◌·◌ {σ = σ'} t u) α xs ys cr = main-lemma {Γ = Γ} {σ = ◌⇒◌ σ' σ} t α xs ys cr (⟦◌⟧ {Γ = Γ} {σ = σ'} u xs) (B⟦◌⟧ {Γ = Γ} {σ = σ'} u ys) (main-lemma {Γ = Γ} {σ = σ'} u α xs ys cr)

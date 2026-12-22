@@ -54,7 +54,7 @@ retr-has-section fe₀ fe₁ fe₂ pe psz A ϕ ϕ_emb = record { pr₁ = self-pr
   self-pr₁ : (A → Ω₀) → A
   self-pr₁ = λ U. ϕ U
   self-pr₂ : ◌is-section·-of◌ {𝓤, 1} {A = A} {X = Ω₀} self-pr₁ (retr {𝓤} fe₁ fe₂ psz A ϕ ϕ_emb)
-  self-pr₂ = λ U a. to-Σ-＝ {1, 0} {X = ◌̇ {0}} {A = is-prop {0}} {σ = retr {𝓤} fe₁ fe₂ psz A ϕ ϕ_emb (self-pr₁ U) a} {τ = U a} record { pr₁ = lem·0 {𝓤} fe₀ fe₁ fe₂ pe psz A ϕ ϕ_emb U a ; pr₂ = being-prop-is-prop {0} (U a).pr₁ fe₀ (transport {1, 0} {X = ◌̇ {0}} (is-prop {0}) {x = (retr {𝓤} fe₁ fe₂ psz A ϕ ϕ_emb (self-pr₁ U) a).pr₁} {y = (U a).pr₁} (lem·0 {𝓤} fe₀ fe₁ fe₂ pe psz A ϕ ϕ_emb U a) (retr {𝓤} fe₁ fe₂ psz A ϕ ϕ_emb (self-pr₁ U) a).pr₂) (U a).pr₂ }
+  self-pr₂ = λ U a. to-Σ-＝ {1, 0} {X = ◌̇ {0}} {A = is-prop {0}} {σ = retr {𝓤} fe₁ fe₂ psz A ϕ ϕ_emb (ϕ U) a} {τ = U a} record { pr₁ = lem·0 {𝓤} fe₀ fe₁ fe₂ pe psz A ϕ ϕ_emb U a ; pr₂ = being-prop-is-prop {0} (U a).pr₁ fe₀ (transport {1, 0} {X = ◌̇ {0}} (is-prop {0}) {x = (retr {𝓤} fe₁ fe₂ psz A ϕ ϕ_emb (ϕ U) a).pr₁} {y = (U a).pr₁} (lem·0 {𝓤} fe₀ fe₁ fe₂ pe psz A ϕ ϕ_emb U a) (retr {𝓤} fe₁ fe₂ psz A ϕ ϕ_emb (ϕ U) a).pr₂) (U a).pr₂ }
 
 -- @generated cantor-theorem-for-embeddings
 abbrev pub cantor-theorem-for-embeddings {𝓤} : (fe₀ : FunExt {0, 0}) → (fe₁ : FunExt {1 ⊔ 𝓤, 𝓤}) → (fe₂ : FunExt {𝓤, 0}) → (pe : PropExt {0}) → (psz : Propositional-Resizing {1 ⊔ 𝓤, 0}) → (A : ◌̇ {𝓤}) → (ϕ : (A → Ω₀) → A) → ¬◌ {1 ⊔ 𝓤} (is-embedding {1 ⊔ 𝓤, 𝓤} {X = A → Ω₀} {Y = A} ϕ)

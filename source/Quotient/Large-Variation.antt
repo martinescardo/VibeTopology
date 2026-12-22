@@ -7,6 +7,22 @@ from VibeTopology.Notation.General use reflexive, symmetric, transitive
 from VibeTopology.UF.Subsingletons use is-prop
 pub mod quotient
 
+-- @generated is-prop-valuedᵖ⁺
+abbrev pub is-prop-valuedᵖ⁺ {F 𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+is-prop-valuedᵖ⁺ {X = X} -≈- = (x : X) → (y : X) → is-prop {𝓥} (-≈- x y)
+
+-- @generated is-equiv-relationᵖ⁺
+abbrev pub is-equiv-relationᵖ⁺ {F 𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+is-equiv-relationᵖ⁺ {X = X} -≈- = ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (is-prop-valuedᵖ⁺ {F, 𝓤, 𝓥} {X = X} -≈-) (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (reflexive {𝓤, 𝓥} {X = X} -≈-) (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (symmetric {𝓤, 𝓥} {X = X} -≈-) (transitive {𝓤, 𝓥} {X = X} -≈-)))
+
+-- @generated is-prop-valuedᵖ⁼
+abbrev pub is-prop-valuedᵖ⁼ {F 𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+is-prop-valuedᵖ⁼ {X = X} -≈- = (x : X) → (y : X) → is-prop {𝓥} (-≈- x y)
+
+-- @generated is-equiv-relationᵖ⁼
+abbrev pub is-equiv-relationᵖ⁼ {F 𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+is-equiv-relationᵖ⁼ {X = X} -≈- = ◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (is-prop-valuedᵖ⁼ {F, 𝓤, 𝓥} {X = X} -≈-) (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (reflexive {𝓤, 𝓥} {X = X} -≈-) (◌×'◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (symmetric {𝓤, 𝓥} {X = X} -≈-) (transitive {𝓤, 𝓥} {X = X} -≈-)))
+
 -- @generated is-prop-valued⁺
 abbrev pub is-prop-valued⁺ {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X → X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
 is-prop-valued⁺ {X = X} -≈- = (x : X) → (y : X) → is-prop {𝓥} (-≈- x y)

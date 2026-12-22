@@ -1,1 +1,7 @@
+pub mod AffineMonad
+pub mod Free
+pub mod LWRDGM
 pub mod ListsWithoutRepetitions
+pub mod ListsWithoutRepetitionsMore
+pub mod Monad
+pub mod Type'

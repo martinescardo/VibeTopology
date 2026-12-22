@@ -9,8 +9,12 @@ from VibeTopology.MLTT.Pi use id, ◌∘◌
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.SyntheticHomotopyTheory.Circle.Integers use ℤ
+from VibeTopology.SyntheticHomotopyTheory.Circle.Integers use ℕ-to-ℤ₊, ℕ-to-ℤ₋, ℤ
+from VibeTopology.UF.DiscreteAndSeparated use ℕ-is-set
 from VibeTopology.UF.Equiv use equiv-closed-under-∼, equivs-are-lc, id-is-equiv, is-equiv, qinvs-are-equivs, ≃-sym, ◌≃◌
+from VibeTopology.UF.Sets use +-is-set, is-set
+from VibeTopology.UF.Subsingletons use 𝟙-is-prop
+from VibeTopology.UF.Subsingletons-Properties use props-are-sets
 
 -- @generated succ-ℤ
 abbrev pub succ-ℤ : (x : ℤ) → ℤ
@@ -193,4 +197,82 @@ abbrev pub +ℤ-is-equiv-right : (y : ℤ) → is-equiv {0, 0} {X = ℤ} {Y = �
 -- @generated is-equiv-if-commute-with-succ-ℤ
 abbrev pub is-equiv-if-commute-with-succ-ℤ : (f : ℤ → ℤ) → (x : ◌∼◌ {0, 0} ℤ (λ x. ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} f succ-ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} succ-ℤ f)) → is-equiv {0, 0} {X = ℤ} {Y = ℤ} f
 is-equiv-if-commute-with-succ-ℤ f h = equiv-closed-under-∼ {0, 0} {X = ℤ} {Y = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (λ x. ◌+ℤ◌ x (f (inl record {  }))) f (+ℤ-is-equiv-right (f (inl record {  }))) (shift-if-commute-with-succ-ℤ f h)
+
+-- @generated commute-with-pred-ℤ^n
+abbrev pub commute-with-pred-ℤ^n : (f : ℤ → ℤ) → (x : ◌∼◌ {0, 0} ℤ (λ x. ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} f succ-ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} succ-ℤ f)) → (n : ℕ) → ◌∼◌ {0, 0} ℤ (λ x'. ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} f (◌^◌ {0} {X = ℤ} pred-ℤ n)) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} (◌^◌ {0} {X = ℤ} pred-ℤ n) f)
+commute-with-pred-ℤ^n f c = commute-with-iterated-function {0} {X = ℤ} f pred-ℤ (commute-with-pred-ℤ f c)
+
+-- @generated commute-with-succ-ℤ^n
+abbrev pub commute-with-succ-ℤ^n : (f : ℤ → ℤ) → (x : ◌∼◌ {0, 0} ℤ (λ x. ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} f succ-ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} succ-ℤ f)) → (n : ℕ) → ◌∼◌ {0, 0} ℤ (λ x'. ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} f (◌^◌ {0} {X = ℤ} succ-ℤ n)) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} (◌^◌ {0} {X = ℤ} succ-ℤ n) f)
+commute-with-succ-ℤ^n f c = commute-with-iterated-function {0} {X = ℤ} f succ-ℤ c
+
+-- @generated left-shift-commutes-with-succ-ℤ
+abbrev pub left-shift-commutes-with-succ-ℤ : (x : ℤ) → ◌∼◌ {0, 0} ℤ (λ x'. ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ x) succ-ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} succ-ℤ (◌+ℤ◌ x))
+left-shift-commutes-with-succ-ℤ (inl _) = λ y. refl {x = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ (inl record {  })) succ-ℤ y}
+left-shift-commutes-with-succ-ℤ (inr (inl n)) = λ y. ◌⁻¹ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} {x = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} succ-ℤ (◌+ℤ◌ (inr (inl n))) y} {y = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ (inr (inl n))) succ-ℤ y} (commute-with-succ-ℤ^n succ-ℤ (λ x. refl {x = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} succ-ℤ succ-ℤ x}) (succ n) y)
+left-shift-commutes-with-succ-ℤ (inr (inr n)) = λ y. ◌⁻¹ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} {x = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} succ-ℤ (◌+ℤ◌ (inr (inr n))) y} {y = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ (inr (inr n))) succ-ℤ y} (commute-with-pred-ℤ^n succ-ℤ (λ x. refl {x = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} succ-ℤ succ-ℤ x}) (succ n) y)
+
+-- @generated right-shift-commutes-with-succ-ℤ
+abbrev pub right-shift-commutes-with-succ-ℤ : (y : ℤ) → ◌∼◌ {0, 0} ℤ (λ x. ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (λ x. ◌+ℤ◌ x y) succ-ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} succ-ℤ (λ x. ◌+ℤ◌ x y))
+right-shift-commutes-with-succ-ℤ y x = let r = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} succ-ℤ (λ x'. ◌+ℤ◌ x' y) x in ◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ (succ-ℤ x) y) {y = ◌+ℤ◌ y (succ-ℤ x)} {z = r} (+ℤ-is-commutative (succ-ℤ x) y) (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ y (succ-ℤ x)) {y = ◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x'. ℤ} succ-ℤ (◌+ℤ◌ y) x} {z = r} (left-shift-commutes-with-succ-ℤ y x) (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (succ-ℤ (◌+ℤ◌ y x)) {y = succ-ℤ (◌+ℤ◌ x y)} {z = r} (ap {0, 0} {X = ℤ} {Y = ℤ} succ-ℤ {x = ◌+ℤ◌ y x} {x' = ◌+ℤ◌ x y} (+ℤ-is-commutative y x)) (refl {x = succ-ℤ (◌+ℤ◌ x y)})))
+
+-- @generated ℤ-is-set
+abbrev pub ℤ-is-set : is-set {0} ℤ
+ℤ-is-set x y = +-is-set {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ) (λ x' y'. props-are-sets {0} (𝟙 {0}) (𝟙-is-prop {0}) record {  } record {  }) (+-is-set {0, 0} ℕ ℕ ℕ-is-set ℕ-is-set) x y
+
+-- @generated succ-ℤ^n-is-retraction
+abbrev pub succ-ℤ^n-is-retraction : (n : ℕ) → ◌∼◌ {0, 0} ℤ (λ x. ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} (◌^◌ {0} {X = ℤ} succ-ℤ n) (◌^◌ {0} {X = ℤ} pred-ℤ n)) (id {0} {X = ℤ})
+succ-ℤ^n-is-retraction = iterated-function-is-section {0} {X = ℤ} pred-ℤ succ-ℤ succ-ℤ-is-retraction
+
+-- @generated succ-ℤ^n-is-section
+abbrev pub succ-ℤ^n-is-section : (n : ℕ) → ◌∼◌ {0, 0} ℤ (λ x. ℤ) (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} (◌^◌ {0} {X = ℤ} pred-ℤ n) (◌^◌ {0} {X = ℤ} succ-ℤ n)) (id {0} {X = ℤ})
+succ-ℤ^n-is-section = iterated-function-is-section {0} {X = ℤ} succ-ℤ pred-ℤ succ-ℤ-is-section
+
+-- @generated ℕ-to-ℤ₊-on-succ
+abbrev pub ℕ-to-ℤ₊-on-succ : (n : ℕ) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (ℕ-to-ℤ₊ (succ n)) (succ-ℤ (ℕ-to-ℤ₊ n))
+ℕ-to-ℤ₊-on-succ zero = refl {x = ℕ-to-ℤ₊ (succ zero)}
+ℕ-to-ℤ₊-on-succ (succ n) = refl {x = ℕ-to-ℤ₊ (succ (succ n))}
+
+-- @generated ℕ-to-ℤ₋-on-succ
+abbrev pub ℕ-to-ℤ₋-on-succ : (n : ℕ) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (ℕ-to-ℤ₋ (succ n)) (pred-ℤ (ℕ-to-ℤ₋ n))
+ℕ-to-ℤ₋-on-succ zero = refl {x = ℕ-to-ℤ₋ (succ zero)}
+ℕ-to-ℤ₋-on-succ (succ n) = refl {x = ℕ-to-ℤ₋ (succ (succ n))}
+
+-- @generated ─◌
+abbrev pub ─◌ : (x : ℤ) → ℤ
+─◌ (inl _) = inl record {  }
+─◌ (inr (inl n)) = inr (inr n)
+─◌ (inr (inr n)) = inr (inl n)
+
+-- @generated ─-is-involutive
+abbrev pub ─-is-involutive : (x : ℤ) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (─◌ (─◌ x)) x
+─-is-involutive (inl _) = refl {x = ─◌ (─◌ (inl record {  }))}
+─-is-involutive (inr (inl n)) = refl {x = ─◌ (─◌ (inr (inl n)))}
+─-is-involutive (inr (inr n)) = refl {x = ─◌ (─◌ (inr (inr n)))}
+
+-- @generated II₆
+abbrev pub II₆ : (n : ℕ) → ◌＝◌ {0} {X = ℤ} (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} (◌^◌ {0} {X = ℤ} pred-ℤ (succ n)) (◌^◌ {0} {X = ℤ} succ-ℤ (succ n)) (inl record {  })) (id {0} {X = ℤ} (inl record {  }))
+II₆ n = succ-ℤ^n-is-section (succ n) (inl record {  })
+
+-- @generated I₆
+abbrev pub I₆ : (n : ℕ) → ◌＝◌ {0} {X = ℤ} (◌^◌ {0} {X = ℤ} pred-ℤ (succ n) (inr (inl n))) (◌^◌ {0} {X = ℤ} pred-ℤ (succ n) (◌^◌ {0} {X = ℤ} succ-ℤ (succ n) (inl record {  })))
+I₆ n = ap {0, 0} {X = ℤ} {Y = ℤ} (◌^◌ {0} {X = ℤ} pred-ℤ (succ n)) {x = inr (inl n)} {x' = ◌^◌ {0} {X = ℤ} succ-ℤ (succ n) (inl record {  })} (pos-is-succ-ℤ-iterated n)
+
+-- @generated II₅
+abbrev pub II₅ : (n : ℕ) → ◌＝◌ {0} {X = ℤ} (◌∘◌ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = λ x. ℤ} (◌^◌ {0} {X = ℤ} succ-ℤ (succ n)) (◌^◌ {0} {X = ℤ} pred-ℤ (succ n)) (inl record {  })) (id {0} {X = ℤ} (inl record {  }))
+II₅ n = succ-ℤ^n-is-retraction (succ n) (inl record {  })
+
+-- @generated I₅
+abbrev pub I₅ : (n : ℕ) → ◌＝◌ {0} {X = ℤ} (◌^◌ {0} {X = ℤ} succ-ℤ (succ n) (inr (inr n))) (◌^◌ {0} {X = ℤ} succ-ℤ (succ n) (◌^◌ {0} {X = ℤ} pred-ℤ (succ n) (inl record {  })))
+I₅ n = ap {0, 0} {X = ℤ} {Y = ℤ} (◌^◌ {0} {X = ℤ} succ-ℤ (succ n)) {x = inr (inr n)} {x' = ◌^◌ {0} {X = ℤ} pred-ℤ (succ n) (inl record {  })} (neg-is-pred-ℤ-iterated n)
+
+-- @generated ─-is-linv
+abbrev pub ─-is-linv : (x : ℤ) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ x (─◌ x)) (inl record {  })
+─-is-linv (inl _) = refl {x = ◌+ℤ◌ (inl record {  }) (─◌ (inl record {  }))}
+─-is-linv (inr (inl n)) = let r = ◌^◌ {0} {X = ℤ} succ-ℤ (succ n) (◌^◌ {0} {X = ℤ} pred-ℤ (succ n) (inl record {  })) in ◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌^◌ {0} {X = ℤ} succ-ℤ (succ n) (inr (inr n))) {y = r} {z = inl record {  }} (I₅ n) (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} r {y = id {0} {X = ℤ} (inl record {  })} {z = inl record {  }} (II₅ n) (refl {x = inl record {  }}))
+─-is-linv (inr (inr n)) = let r = ◌^◌ {0} {X = ℤ} pred-ℤ (succ n) (◌^◌ {0} {X = ℤ} succ-ℤ (succ n) (inl record {  })) in ◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌^◌ {0} {X = ℤ} pred-ℤ (succ n) (inr (inl n))) {y = r} {z = inl record {  }} (I₆ n) (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} r {y = id {0} {X = ℤ} (inl record {  })} {z = inl record {  }} (II₆ n) (refl {x = inl record {  }}))
+
+-- @generated ─-is-rinv
+abbrev pub ─-is-rinv : (x : ℤ) → ◌＝◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ (─◌ x) x) (inl record {  })
+─-is-rinv x = ◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ (─◌ x) x) {y = ◌+ℤ◌ x (─◌ x)} {z = inl record {  }} (+ℤ-is-commutative (─◌ x) x) (◌＝⟨◌⟩◌ {0} {X = ◌+◌ {0, 0} (𝟙 {0}) (◌+◌ {0, 0} ℕ ℕ)} (◌+ℤ◌ x (─◌ x)) {y = inl record {  }} {z = inl record {  }} (─-is-linv x) (refl {x = inl record {  }}))
 

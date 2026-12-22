@@ -1,0 +1,51 @@
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Fin use Fin-0-is-empty
+-- OVERRIDE (hand-written). In Agda, the clauses match the numerals of Fin inside the tuple that
+-- is a path in the tree. Here the path is taken apart by projections, and helpers split one
+-- component each, in the order of Agda's clauses, so that each takes the value Agda gives.
+abbrev wikipedia-q-000 : Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-000 𝟎 = (succ (succ (succ (succ (succ zero)))))
+wikipedia-q-000 (suc i) = (succ (succ (succ (succ (succ (succ zero))))))
+
+abbrev wikipedia-q-001 : Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-001 𝟎 = (succ (succ (succ (succ (succ (succ (succ zero)))))))
+wikipedia-q-001 (suc 𝟎) = (succ (succ (succ (succ zero))))
+wikipedia-q-001 (suc (suc 𝟎)) = (succ (succ (succ (succ (succ zero)))))
+wikipedia-q-001 (suc (suc (suc i))) = 𝟘-elim {0, 0} (Fin-0-is-empty i)
+
+abbrev wikipedia-q-00 : Fin (succ (succ zero)) → Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-00 𝟎 d = wikipedia-q-000 d
+wikipedia-q-00 (suc 𝟎) d = wikipedia-q-001 d
+wikipedia-q-00 (suc (suc i)) d = 𝟘-elim {0, 0} (Fin-0-is-empty i)
+
+abbrev wikipedia-q-0 : Fin (succ (succ zero)) → Fin (succ (succ zero)) → Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-0 𝟎 c d = wikipedia-q-00 c d
+wikipedia-q-0 (suc 𝟎) c d = (succ (succ (succ zero)))
+wikipedia-q-0 (suc (suc i)) c d = 𝟘-elim {0, 0} (Fin-0-is-empty i)
+
+abbrev wikipedia-q-101 : Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-101 𝟎 = (succ (succ (succ (succ (succ (succ zero))))))
+wikipedia-q-101 (suc i) = (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))
+
+abbrev wikipedia-q-10 : Fin (succ (succ zero)) → Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-10 𝟎 d = (succ (succ (succ (succ (succ (succ zero))))))
+wikipedia-q-10 (suc 𝟎) d = wikipedia-q-101 d
+wikipedia-q-10 (suc (suc i)) d = 𝟘-elim {0, 0} (Fin-0-is-empty i)
+
+abbrev wikipedia-q-1 : Fin (succ (succ zero)) → Fin (succ (succ zero)) → Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-1 𝟎 c d = wikipedia-q-10 c d
+wikipedia-q-1 (suc 𝟎) c d = (succ (succ (succ (succ (succ (succ (succ zero)))))))
+wikipedia-q-1 (suc (suc i)) c d = 𝟘-elim {0, 0} (Fin-0-is-empty i)
+
+abbrev wikipedia-q-2 : Fin (succ (succ zero)) → ℕ
+wikipedia-q-2 𝟎 = (succ (succ (succ (succ (succ zero)))))
+wikipedia-q-2 (suc i) = (succ (succ (succ (succ (succ (succ (succ (succ (succ zero)))))))))
+
+abbrev wikipedia-q-split : Fin (succ (succ (succ zero))) → Fin (succ (succ zero)) → Fin (succ (succ zero)) → Fin (succ (succ (succ zero))) → ℕ
+wikipedia-q-split 𝟎 b c d = wikipedia-q-0 b c d
+wikipedia-q-split (suc 𝟎) b c d = wikipedia-q-1 b c d
+wikipedia-q-split (suc (suc 𝟎)) b c d = wikipedia-q-2 b
+wikipedia-q-split (suc (suc (suc i))) b c d = 𝟘-elim {0, 0} (Fin-0-is-empty i)
+
+abbrev pub wikipedia-q : (x : Games⋅TypeTrees.Path {0} wikipedia-tree) → R
+wikipedia-q x = wikipedia-q-split (x).pr₁ (x).pr₂.pr₁ (x).pr₂.pr₂.pr₁ (x).pr₂.pr₂.pr₂.pr₁

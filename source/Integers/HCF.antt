@@ -4,12 +4,14 @@
 from VibeTopology.Agda.Builtin.Int use pos, ℤ
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.Integers.Addition use distributivity-pos-addition, ℤ+-assoc, ℤ+-comm, ℤ-sum-of-inverse-is-zero, ◌+◌, ◌-◌
-from VibeTopology.Integers.Division use pos-div-to-nat-div, ℤ-∣-respects-addition-of-multiples, ◌∣◌
+from VibeTopology.Integers.Division use pos-div-to-nat-div, ℤ-∣-respects-addition-of-multiples, ◌ℤ∣◌-is-prop, ◌∣◌
 from VibeTopology.Integers.Multiplication use distributivity-mult-over-ℤ, distributivity-mult-over-ℤ', pos-multiplication-equiv-to-ℕ, ℤ*-assoc, ℤ*-comm, ℤ-mult-left-id, ◌*◌
 from VibeTopology.Integers.Negation use -◌
+from VibeTopology.Integers.Type' use not-zero
 from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
+from VibeTopology.MLTT.Universes use ◌̇
 use VibeTopology.Naturals.Addition as Naturals⋅Addition
 use VibeTopology.Naturals.Division as Naturals⋅Division
 from VibeTopology.Naturals.Division use division, factor-of-sum-consequence
@@ -18,6 +20,7 @@ use VibeTopology.Naturals.Multiplication as Naturals⋅Multiplication
 from VibeTopology.Naturals.Multiplication use distributivity-mult-over-addition, mult-associativity, mult-commutativity
 from VibeTopology.Naturals.Order use Strict-Order-ℕ-ℕ, course-of-values-induction
 from VibeTopology.UF.Base use ap₂
+from VibeTopology.UF.Subsingletons use is-prop, ×-is-prop
 
 -- @generated q'
 abbrev pub q' : (n : ℕ) → (IH : (a : ℕ) → (Strict-Order-ℕ-ℕ).◌<◌ a (succ n) → (b : ℕ) → Sigma {0, 0} ℕ (λ h. ◌×'◌ {0, 0} (is-hcf h a b) (Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos h) (◌+◌ (◌*◌ (pos a) (patternInTele0).pr₁) (◌*◌ (pos b) (patternInTele0).pr₂)))))) → (b : ℕ) → (q : ℕ) → (r : ℕ) → (e₀ : ◌＝◌ {0} {X = ℕ} b (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ n)) r)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ r (succ n)) → (h : ℕ) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ h α) r) → (β : ℕ) → (βₚ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ h β) (succ n)) → (γ''' : (d : ℕ) → is-common-divisor d r (succ n) → Naturals⋅Division.◌∣◌ d h) → (x : ℤ) → (y : ℤ) → (e₁ : ◌＝◌ {0} {X = ℤ} (pos h) (◌+◌ (◌*◌ (pos r) x) (◌*◌ (pos (succ n)) y))) → ℤ
@@ -220,13 +223,13 @@ abbrev pub ℤ-HCF : (a : ℕ) → (b : ℕ) → Sigma {0, 0} ℕ (λ h. ◌×'�
 abbrev pub III₁ : (a : ℕ) → (b : ℕ) → (h : ℕ) → (is_hcf : is-hcf h a b) → (x : ℤ) → (y : ℤ) → (α : ◌＝◌ {0} {X = ℤ} (pos h) (◌+◌ (◌*◌ (pos a) x) (◌*◌ (pos b) y))) → (h' : coprime a b) → ◌＝◌ {0} {X = ℤ} (pos h) (pos (succ zero))
 III₁ a b h is_hcf x y α h' = ap {0, 0} {X = ℕ} {Y = ℤ} pos {x = h} {x' = succ zero} (hcf-unique a b record { pr₁ = h ; pr₂ = is_hcf } record { pr₁ = succ zero ; pr₂ = h' })
 
--- @generated I₁
-abbrev pub I₁ : (a : ℕ) → (b : ℕ) → (x : Sigma {0, 0} ℕ (λ h. ◌×'◌ {0, 0} (is-hcf h a b) (Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos h) (◌+◌ (◌*◌ (pos a) (patternInTele0).pr₁) (◌*◌ (pos b) (patternInTele0).pr₂)))))) → (x' : coprime a b) → Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos (succ zero)) (◌+◌ (◌*◌ (pos a) (patternInTele0).pr₁) (◌*◌ (pos b) (patternInTele0).pr₂)))
-I₁ a b r h' = record { pr₁ = record { pr₁ = (r).pr₂.pr₂.pr₁.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₁.pr₂ } ; pr₂ = ◌∙◌ {0} {X = ℤ} {x = pos (succ zero)} {y = pos (r).pr₁} {z = ◌+◌ (◌*◌ (pos a) (r).pr₂.pr₂.pr₁.pr₁) (◌*◌ (pos b) (r).pr₂.pr₂.pr₁.pr₂)} (◌⁻¹ {0} {X = ℤ} {x = pos (r).pr₁} {y = pos (succ zero)} (III₁ a b (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁.pr₁ (r).pr₂.pr₂.pr₁.pr₂ (r).pr₂.pr₂.pr₂ h')) (r).pr₂.pr₂.pr₂ }
+-- @generated I₂
+abbrev pub I₂ : (a : ℕ) → (b : ℕ) → (x : Sigma {0, 0} ℕ (λ h. ◌×'◌ {0, 0} (is-hcf h a b) (Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos h) (◌+◌ (◌*◌ (pos a) (patternInTele0).pr₁) (◌*◌ (pos b) (patternInTele0).pr₂)))))) → (x' : coprime a b) → Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos (succ zero)) (◌+◌ (◌*◌ (pos a) (patternInTele0).pr₁) (◌*◌ (pos b) (patternInTele0).pr₂)))
+I₂ a b r h' = record { pr₁ = record { pr₁ = (r).pr₂.pr₂.pr₁.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₁.pr₂ } ; pr₂ = ◌∙◌ {0} {X = ℤ} {x = pos (succ zero)} {y = pos (r).pr₁} {z = ◌+◌ (◌*◌ (pos a) (r).pr₂.pr₂.pr₁.pr₁) (◌*◌ (pos b) (r).pr₂.pr₂.pr₁.pr₂)} (◌⁻¹ {0} {X = ℤ} {x = pos (r).pr₁} {y = pos (succ zero)} (III₁ a b (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁.pr₁ (r).pr₂.pr₂.pr₁.pr₂ (r).pr₂.pr₂.pr₂ h')) (r).pr₂.pr₂.pr₂ }
 
 -- @generated coprime-bezout
 abbrev pub coprime-bezout : (a : ℕ) → (b : ℕ) → (x : coprime a b) → Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos (succ zero)) (◌+◌ (◌*◌ (pos a) (patternInTele0).pr₁) (◌*◌ (pos b) (patternInTele0).pr₂)))
-coprime-bezout a b = I₁ a b (ℤ-HCF a b)
+coprime-bezout a b = I₂ a b (ℤ-HCF a b)
 
 -- @generated c'
 abbrev pub c' : (a : ℕ) → (b : ℕ) → (c : ℕ) → (coprime : coprime a b) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ a α) (Naturals⋅Multiplication.◌*◌ b c)) → ℤ
@@ -284,11 +287,31 @@ II₁ a b c coprime α αₚ x y e₁ = let r = ◌+◌ (◌*◌ (◌*◌ (a' a 
 abbrev pub IV₁ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (coprime : coprime a b) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ a α) (Naturals⋅Multiplication.◌*◌ b c)) → (x : ℤ) → (y : ℤ) → (e₁ : ◌＝◌ {0} {X = ℤ} (pos (succ zero)) (◌+◌ (◌*◌ (a' a b c coprime α αₚ) x) (◌*◌ (b' a b c coprime α αₚ) y))) → ◌∣◌ (a' a b c coprime α αₚ) (c' a b c coprime α αₚ)
 IV₁ a b c coprime α αₚ x y e₁ = transport {0, 0} {X = ℤ} (◌∣◌ (a' a b c coprime α αₚ)) {x = ◌+◌ (◌*◌ (a' a b c coprime α αₚ) (◌*◌ x (c' a b c coprime α αₚ))) (◌*◌ (◌*◌ (b' a b c coprime α αₚ) (c' a b c coprime α αₚ)) y)} {y = c' a b c coprime α αₚ} (II₁ a b c coprime α αₚ x y e₁) (III₂ a b c coprime α αₚ x y e₁)
 
--- @generated I₂
-abbrev pub I₂ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (coprime : coprime a b) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ a α) (Naturals⋅Multiplication.◌*◌ b c)) → (x : Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos (succ zero)) (◌+◌ (◌*◌ (a' a b c coprime α αₚ) (patternInTele0).pr₁) (◌*◌ (b' a b c coprime α αₚ) (patternInTele0).pr₂)))) → Naturals⋅Division.◌∣◌ a c
-I₂ a b c coprime α αₚ r = pos-div-to-nat-div a c (IV₁ a b c coprime α αₚ (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂)
+-- @generated I₃
+abbrev pub I₃ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (coprime : coprime a b) → (α : ℕ) → (αₚ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ a α) (Naturals⋅Multiplication.◌*◌ b c)) → (x : Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos (succ zero)) (◌+◌ (◌*◌ (a' a b c coprime α αₚ) (patternInTele0).pr₁) (◌*◌ (b' a b c coprime α αₚ) (patternInTele0).pr₂)))) → Naturals⋅Division.◌∣◌ a c
+I₃ a b c coprime α αₚ r = pos-div-to-nat-div a c (IV₁ a b c coprime α αₚ (r).pr₁.pr₁ (r).pr₁.pr₂ (r).pr₂)
 
 -- @generated coprime-with-division
 abbrev pub coprime-with-division : (a : ℕ) → (b : ℕ) → (c : ℕ) → (x : coprime a b) → (x' : Naturals⋅Division.◌∣◌ a (Naturals⋅Multiplication.◌*◌ b c)) → Naturals⋅Division.◌∣◌ a c
-coprime-with-division a b c coprime r = I₂ a b c coprime (r).pr₁ (r).pr₂ (coprime-bezout a b coprime)
+coprime-with-division a b c coprime r = I₃ a b c coprime (r).pr₁ (r).pr₂ (coprime-bezout a b coprime)
+
+-- @generated I₁
+abbrev pub I₁ : (a : ℕ) → (b : ℕ) → (x : Sigma {0, 0} ℕ (λ h. ◌×'◌ {0, 0} (is-hcf h a b) (Sigma {0, 0} (◌×'◌ {0, 0} ℤ ℤ) (λ patternInTele0. ◌＝◌ {0} {X = ℤ} (pos h) (◌+◌ (◌*◌ (pos a) (patternInTele0).pr₁) (◌*◌ (pos b) (patternInTele0).pr₂)))))) → Sigma {0, 0} ℕ (λ h. is-hcf h a b)
+I₁ a b r = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂.pr₁ }
+
+-- @generated ℤ-HCF'
+abbrev pub ℤ-HCF' : (a : ℕ) → (b : ℕ) → Sigma {0, 0} ℕ (λ h. is-hcf h a b)
+ℤ-HCF' a b = I₁ a b (ℤ-HCF a b)
+
+-- @generated ℤ-is-common-divisor
+abbrev pub ℤ-is-common-divisor : (d : ℤ) → (x : ℤ) → (y : ℤ) → ◌̇ {0}
+ℤ-is-common-divisor d x y = ◌×'◌ {0, 0} (◌∣◌ d x) (◌∣◌ d y)
+
+-- @generated ℤ-is-common-divisor-is-prop
+abbrev pub ℤ-is-common-divisor-is-prop : (d : ℤ) → (x : ℤ) → (y : ℤ) → (x' : not-zero d) → is-prop {0} (ℤ-is-common-divisor d x y)
+ℤ-is-common-divisor-is-prop d x y nz = ×-is-prop {0, 0} (◌∣◌ d x) (◌∣◌ d y) (◌ℤ∣◌-is-prop d x nz) (◌ℤ∣◌-is-prop d y nz)
+
+-- @generated ℤ-is-hcf
+abbrev pub ℤ-is-hcf : (d : ℕ) → (x : ℤ) → (y : ℤ) → ◌̇ {0}
+ℤ-is-hcf d x y = ◌×'◌ {0, 0} (ℤ-is-common-divisor (pos d) x y) ((f : ℕ) → ℤ-is-common-divisor (pos f) x y → ◌∣◌ (pos f) (pos d))
 

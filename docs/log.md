@@ -35,7 +35,7 @@ such a declaration.
   that call each other, dotted arguments, levels, literals and module
   copies, and three hand repairs, `mult-commutativity`, `recurs` and
   `𝔻-sequence-unfolds`, then a fourth, `id-is-vv-equiv`. The repair of
-  `β` in [`MLTT.List`](../html/MLTT.List.html) was retired, since the translator now writes it.
+  [`β`](../html/MLTT.List.html#60890) in [`MLTT.List`](../html/MLTT.List.html) was retired, since the translator now writes it.
 - In the evening: 11,362 declarations, 10,998 admitted. The closure of
   UF has 7,566 of 7,743 admitted, and MLTT remains 660 of 660. Outside
   the inductive-recursive codes of
@@ -157,13 +157,13 @@ such a declaration.
   declarations in their closure, 10,709 admitted, 50 rejected, 25
   holes, 1,333 blocked. Not admitted, by directory: Ordinals 694,
   Groups 611, and a few in Quotient, EGroups, Iterative, Relations.
-- The largest roots: `expᴸ[𝟙+◌]'` (217 blocked),
+- The largest roots: [`expᴸ[𝟙+◌]'`](../html/Ordinals.Exponentiation.DecreasingList.html#82656) (217 blocked),
   `general-set-quotients-exist` (172, a 𝓤ω hole), `PSL2Z` (114),
-  `S-edge` (69), `exponentiationᴸ` (55). Most rejections in Ordinals
+  `S-edge` (69), [`exponentiationᴸ`](../html/Ordinals.Exponentiation.DecreasingList.html#266225) (55). Most rejections in Ordinals
   are "too many arguments for this constructor", in
   [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html).
 - Translator, omega.rs `drop_unused_data_parameters`: a parameter in
-  `𝓤ω` that a data type never uses (`ua` and `pt` of `is-decreasing`,
+  `𝓤ω` that a data type never uses (`ua` and `pt` of [`is-decreasing`](../html/Ordinals.Exponentiation.DecreasingList.html#7393),
   module parameters of [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html)) was
   taken out of the data type, its constructors' types and its
   mentions, but not out of the constructor terms, which the dump
@@ -200,12 +200,12 @@ such a declaration.
   (`head-lex (inr (refl , u))`) and pairs with a dot pattern inside;
   it then stops at "an argument between an index and the matched
   argument depends on the index". No effect on any run, so reverted.
-- Hand repair (override) for `is-decreasing-pr₂-swap-tails` in
+- Hand repair (override) for [`is-decreasing-pr₂-swap-tails`](../html/Ordinals.Exponentiation.DecreasingList.html#19323) in
   [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html): the pairs stay whole and
   the two `refl` matches become `transport`; the clause for an empty
   list, which Agda leaves out, is absurd. Run og10: 11,271 admitted
   (from 11,066), 9 rejected, 33 holes, 809 blocked; nothing lost.
-- Retired the hand repair of `recurs` ([`Ordinals.Fin`](../html/Ordinals.Fin.html)), which
+- Retired the hand repair of [`recurs`](../html/Ordinals.Fin.html#4495) ([`Ordinals.Fin`](../html/Ordinals.Fin.html)), which
   generalize.rs now writes itself: without it the TT run admits
   11,381 of 11,389 (the extra declaration is `recurs-gen`). The file is
   in [`translation/retired/Ordinals.Fin/`](../translation/retired/Ordinals.Fin/). To do at the next install in
@@ -228,10 +228,10 @@ such a declaration.
   would have to rebuild the types of each clause's variables before
   unification, so these are written by hand, each following Agda's
   case split, with transport/ap/to-×-＝/segment-inclusion-lc where
-  Agda has refl): `expᴸ-tail-is-order-preserving`,
-  `expᴸ-map-is-order-preserving` (with a helper on lists),
-  `f` (the block holding `f-split'-split`), `f-is-order-preserving`
-  (26 clauses) and `gf-is-id`. Overrides apply to a whole emitted
+  Agda has refl): [`expᴸ-tail-is-order-preserving`](../html/Ordinals.Exponentiation.DecreasingList.html#176338),
+  [`expᴸ-map-is-order-preserving`](../html/Ordinals.Exponentiation.DecreasingList.html#116480) (with a helper on lists),
+  [`f`](../html/Ordinals.Exponentiation.DecreasingList.html#183638) (the block holding `f-split'-split`), [`f-is-order-preserving`](../html/Ordinals.Exponentiation.DecreasingList.html#225693)
+  (26 clauses) and [`gf-is-id`](../html/Ordinals.Exponentiation.DecreasingList.html#206955). Overrides apply to a whole emitted
   block, so a function the translator made is repaired through the
   block of the function it was made from. og18: 11,439 admitted
   (19 rejected, 23 holes, 691 blocked); nothing lost.
@@ -835,6 +835,51 @@ are listed only where the mistake was mine rather than the code's.
   looks in the folder of the module that other files find it in
   (…Retracts.Idl-…), so it was silently not applied. emit-names.tsv of
   the run gives that module.
+- 2026-12-22: when Martin said he was on tychonoff over ssh from euler
+  and asked that the connection not drop, I started `caffeinate` on
+  tychonoff and said it would keep the connection up, without checking
+  why connections drop. The session dropped at 15:46:33 anyway, as one
+  had at 13:59:04: tychonoff never slept (17 days up, Wi-Fi steady) and
+  the connection was closed from euler's side or on the way, and the
+  caffeinate, a child of the session, died with it.
+  [Claude](https://www.anthropic.com/claude) Code also runs its own
+  caffeinate while it works. The remedy is on the other side: run Claude
+  inside `screen` on tychonoff, so that a drop leaves it running.
+- 2026-12-22, evening: I checked hand repairs by splicing them into a
+  copy of an earlier run's tree, whose module happened to bring in names
+  that the full run's module does not (◌∘◌, id, Fin-Compact,
+  decidable-𝟚₁, Π-C-eta, ∼ⁿ-decidable), and called them checked. In the
+  full run they failed on scope and blocked 63 + 21 + 11 + 5
+  declarations for a run each. An override should state a use line for
+  every name it writes that the generated declaration it replaces did
+  not use, and the check that counts is the full run's.
+
+- 2026-12-22, evening. I ran a whole test run (rest15, about 10 minutes)
+  on a change to modparams.rs that let it write level arguments, without
+  first counting how many arguments it would write on one module. The
+  report line of the emit log gave the count (56,582, against 62 before)
+  and would have shown the fault at once on a single module.
+
+- 2026-12-22, evening. I typed the empty context 〈〉 of
+  EffectfulForcing in a generator script, which gave the characters
+  U+3008 and U+3009 where the library has U+2329 and U+232A, and antt
+  reported the name as out of scope. Text that is to match the library is
+  best copied from the emitted files, never typed.
+
+- 2026-12-22, night. From dl22 to dl36 I measured each translator only on
+  the rest, never on the installed modules, and the regression run before
+  installing found 217 declarations of Locales and DomainTheory lost to
+  dl36. The rule of modparams.rs was made for one case, Duploids, and I
+  excluded universes and levels from it without asking what else omega.rs
+  expects to find unknown: a hypothesis in Setω. A change to a pass that
+  every module goes through is to be checked on the installed modules as
+  well, before the next change is built on it.
+
+- 2026-12-22: three repairs of deprecated were checked only by splicing
+  them into a copy of the generated file, never through the translator.
+  In the full rebuild two were not found, being filed under the AnTT
+  module's name rather than the Agda module's, and the third lacked use
+  lines. A repair is now tested only by a translator run.
 
 ## 2026-12-21, 17:30 GMT: paused on euler, to continue on tychonoff
 
@@ -855,7 +900,7 @@ State at the pause:
   changes); bin/agda2antt is still frozen19. cargo test passes on the
   source. To continue: rebuild (target dir is per machine), install,
   regenerate the patch from a pristine copy of AnTT's translator (the
-  pd3/a tree was in euler's scratchpad; recreate it from [Rattle](https://github.com/anthropics/rattle) commit
+  pd3/a tree was in euler's scratchpad; recreate it from Rattle commit
   3237c1496).
 - Local to euler, not synced: work copies ~/.cache/VibeTopology-og,
   -ff, -various, -tt-ir, -uf-measure, -work, the run outputs in
@@ -875,7 +920,7 @@ State at the pause:
 
 - rustup installed with Homebrew (keg-only, no change to the shell
   profile) and AnTT's toolchain nightly-2026-08-15 downloaded, with
-  Martin's agreement. [Claude](https://www.anthropic.com/claude) Code upgraded to 2.1.353.
+  Martin's agreement. Claude Code upgraded to 2.1.353.
 - frozen23 built, cargo test 176 passed, installed in bin/ (frozen19
   kept in ~/.cache/VibeTopology-bin). The figures of euler came out
   again: mltt 660, ff 1,725, og 12,126, uf 7,750 of 7,835, various
@@ -1249,3 +1294,403 @@ State at the pause:
   GitHub only when started by hand, meant for once the repository is
   public. Neither has been run: macOS has no cache and no proved kernel,
   and there is no Linux machine here.
+
+## 2026-12-22, evening: the rest, continued
+
+- Committed and pushed da32b42 "Towards a public version" (Martin's
+  yes): README opening on TypeTopology's people, recursion section,
+  shortcomings, martin-on-corporate-ai.md, html back links (origins.py,
+  ORIGINS.tsv), check-linux.sh and its hand-started workflow, the four
+  rest repairs and the builtins.patch hunk. Martin: "Please carry on
+  until we finish completely." He works on tychonoff over ssh from
+  euler, so a `caffeinate -i -s -t 86400` keeps tychonoff awake.
+- dl26, levelfun.rs: open functions on levels. `𝕁-transf⁺` returns
+  `Monad {λ 𝓤 → 𝓦₀ ⁺ ⊔ 𝓤 ⁺ ⊔ 𝓤}`, closed but for `𝓦₀`. Such a function
+  is split, as a level in normal form (successors pushed into joins, each
+  base kept once at its most successors), into the summands free of its
+  argument, the part, and the rest; the shape `λ 𝓤 → p ⊔ rest` gets copies
+  of its own, suffix ᵖ (`ᵖ⁼`, `ᵖ⁺`, `ᵖ⁽ₙ⁾`), whose slot binder stays where
+  it is with type Level, the function put in place by `open_in`; a call
+  passes the part there. Single-slot declarations only. Tests 174+1+1.
+- rest7 (dl26): 21,121 of 22,851; nothing lost against rest6, 1,213 names
+  gained.
+- Hand repairs, each tested by emitting its module alone and checking
+  it: extends-prefix-decomposition (InductiveBars.Sequences), δ-length
+  and δ-deletion-lemma (DiscreteGraphicMonoids.ListsWithoutRepetitions),
+  split (…ListsWithoutRepetitionsMore), g-split (Games.Discussion).
+  Lesson: with an override present the translator leaves the helpers
+  calling the parent, and an override is placed by Agda's order where
+  pulling a named helper earlier would close a cycle, so the repair
+  drops the generated helpers that call the parent (`-- drops:`),
+  carries helpers of its own that take the induction hypothesis, and has
+  `use` lines for what the dropped helpers imported.
+- dl27, omega.rs `eta_expand_fields`: a field of a record value in Setω
+  that is a function with hypotheses in Setω applied to too few
+  arguments (`functor = JT fe 𝕋 R`) binds the rest. rest8: 21,144.
+- dl28, levelfun.rs: (1) a record value written with the record's
+  parameter takes the copy that parameter names, as a call does; (2)
+  where a type names several copies of one record (`𝕁-transf⁼ : … Monad⁼
+  … → Monadᵖ⁼`), the record values of the body take the copy in the
+  result type. With this 𝕁-transf⁼ builds Monadᵖ⁼ and is made level
+  families. Tests 174+1+1.
+- ~/bin/screen is an old xrandr script that shadows /usr/bin/screen in
+  Martin's PATH; my shell cannot detach jobs (no new process group), so
+  nohup and screen -dm fail from it.
+- rest9 (dl28): 21,319 of 22,864; nothing lost against rest8, 173 gained.
+- dl29: (1) names.rs: a file's module is learned first from the names of
+  it whose spelling shows it. Agda spells the fields that `open
+  𝟙-Σ-structure ρ` brings into
+  Games.FiniteHistoryDependentRelativeMonadic as `_.𝕊` and `_.⟨_⟩`, with
+  no module, and the first of them met sent the whole file to a guessed
+  module named Unknown. (2) omega.rs producer_of: a record value may
+  carry fewer parameter arguments than the record has (the copy `freeᵖ⁼`
+  keeps the one Agda's value left out), since the fields are read from
+  the end. Tests 174+1+1.
+- Hand repair of Lemma[cons-UC] (C-Spaces.UniformContinuity) in place of
+  the earlier prs repair: the step from the induction hypothesis is one
+  function cons-UC-step of it, with Agda's where-functions written out,
+  and the generated n, prs, mins, claim₀₄, claim₁₄ are dropped. It
+  unblocks all of C-Spaces that rests on the Coverage axiom.
+- rest10 (dl29): 21,971 of 22,882 admitted, 51 rejected, 32 holes, 828
+  blocked. The 156 names "lost" against rest9 are the declarations that
+  moved from Unknown.Games to Games.FiniteHistoryDependentRelativeMonadic
+  (220 admitted there now, against 148).
+- Further hand repairs, each checked inside rest9's tree: `a`
+  (Games.AllOptimalPlays, patterns a pair inside a list inside a pair; the
+  file is keyed by `a`, the block that holds a-split), `f'-◌∷◌`
+  (Games.Discussion, f' by recursion at Xf x with a step function of the
+  hypotheses), inductive-bar-section-implies-bars (InductiveBars.Basics,
+  the [] case by recursion on the bar alone), and goal₁ (same module: the
+  translation gave goal and rs' the hypothesis at α 0 twice, as rec1 and
+  rec2 α, and rs' compared the two; goal₁ uses rec1 (α 0) throughout and
+  rs' is dropped).
+- Left for later: ext-const in MonadOnTypes.Definition, a type in Setω
+  whose levels stand after ordinary binders, `{𝓤} {X : 𝓤 ̇} → ext-const'
+  X` with ext-const' quantifying 𝓥 in turn; the translator counts only
+  the leading levels. φ*max-is-at-least-β recurses on a membership proof
+  whose index unifies a pair.
+- Hand repairs in Games.ArgMinMax.ArgMinMax-Fin, Fin-argmin and
+  Fin-argmax: the translation passed their where-functions the induction
+  hypothesis as functions of the recursive call, so that h₃/α₁/α₂ (and
+  h₄/α₄/α₅) could not see that they spoke of the same value. Each is now
+  one helper F of the hypothesis IH, with `F (succ a) r p = F-h ...
+  (≤-decidable ...)`. The `contrapositive` of MLTT.Negation, which the
+  rest stage's tree leaves out, is written out as a λ. q of
+  Games.AlphaBeta.Examples, a table of 36 values over Fin 3 × Fin 2 ×
+  Fin 2 × Fin 3, is written as a function q₀ of four arguments with
+  Agda's first-match order kept and four absurd clauses through
+  Fin-0-is-empty.
+- rest11 (dl29 with these repairs): 22,035 of 22,894 admitted, 56
+  rejected, 32 holes, 771 blocked; 52 gained. The repair of f in
+  ArgMinMax-Fin was stale, since the generated f became a hole once
+  Fin-argmin had its override, and the three names lost (h, h₂, r') are
+  its neighbours. It is replaced by one repair of Fin-co-wf, keyed by
+  Fin-co-wf: a helper Fin-co-wf-up turns the induction hypothesis into
+  the result and the generated h, r', f, γ₁, h₂ are dropped (module
+  checked: 42 admitted, 0 rejected).
+- dl30, omega.rs: a hypothesis over levels may have its levels after other
+  binders. Kind::Fun records the positions of its levels among its
+  arguments (level_positions, former_positions), so that `ext-const 𝕋`,
+  `{𝓤} {X : 𝓤 ̇} → ext-const' 𝕋 X` with ext-const' quantifying 𝓥, is a
+  family over 𝓤 and 𝓥, at positions 0 and 2. A use `ϕ {𝓤} {X} {𝓥} {Y} u t`
+  becomes the instance at (𝓤, 𝓥) applied to X, Y, u, t. The former's
+  body takes the second level outward, `{X : 𝓤 ̇} → ext-const' 𝕋 X {𝓥}`
+  (push_levels), and an instance's type keeps the binders before its
+  later levels (instantiate_under). The positions are read only where the
+  leading levels alone left a type still in Setω, so nothing that read
+  before reads differently. Tests 174+1+1.
+- rest12 (dl30): 22,189 of 22,900 admitted, 61 rejected, 26 holes, 624
+  blocked; 156 gained, none lost. ext-const is now a family over its two
+  levels, `ext-const⁼ {𝓤, ℓ} 𝕋₀ 𝕋₁ 𝕋₂ = (X : 𝓤 ̇) → ext-const'⁼ {𝓤, ℓ}
+  𝕋₀ X 𝕋₁ 𝕋₂`, but its users still kept their hypotheses, since a
+  hypothesis passed on whole reached the call's rewriting with its
+  instance's levels in order rather than at their positions.
+- dl31, omega.rs: such a hypothesis, passed on whole, is its instance at
+  the levels the callee asks for, looked up directly.
+- Hand repairs: the two mutual groups of
+  TWA.Thesis.Chapter3.SearchableTypes-Examples
+  (dep-discrete-finite-seq-csearchable' with head-predicate and γ₄;
+  tychonoff' with head-predicate-tych and γ₆): in each, the step at succ δ
+  is a function of the induction hypothesis, the function at δ as a
+  function of the predicate, so that the function recurses on δ directly
+  and the head predicate is defined from it afterwards. γ and q of
+  TWA.BanachFixedPointTheorem: q takes γ at m and n as a parameter. tree,
+  outcome, quantifiers and selections of Games.TicTacToe0, with their
+  with-functions: each with-function is a helper with the function at k
+  given as a function of the board or of the moves, and the function calls
+  it at succ k with the value of `wins` written out. Each module checked
+  clean in a copy of the run tree (SearchableTypes-Examples 72 admitted,
+  BanachFixedPointTheorem 17, TicTacToe0 53).
+- rest13 (dl31): 22,292 of 22,897 admitted, 57 rejected, 24 holes, 524
+  blocked; 101 gained, none lost. The Monad copies that ext-const blocked
+  are admitted. Three repairs lacked use lines in the full run (the
+  module's own use lines differ from those of the copied tree I checked
+  them in), and the drops of f' and tychonoff' were refused, because
+  other declarations still mention those names.
+- dl32: (1) emit/modules.rs: a drop stands where an override in the same
+  folder declares the name itself, as for a member of a recursive group
+  that another member's override defines anew. (2) modparams.rs, a new
+  pass after params.rs: Agda leaves a module's own parameters out of calls
+  inside the module, as unknown visible arguments, and the translation
+  wrote `_`, which antt cannot fill when the parameter is a record
+  (`duploid-structure.A-has-shifts₁ _ (𝓓).pr₁ (𝓓).pr₂ A` in
+  Duploids.Duploid, where `_` is pt). Such an argument is now the caller's
+  variable of the same name, where the callee's binder is visible and the
+  two types have the same head, never a universe or a level. In a copy of
+  rest12's tree, writing pt for these `_` made the three Duploid modules
+  check clean (5, 24 and 63 admitted).
+- φ*max-is-at-least-β-split of Games.AlphaBeta.Maximizer: antt took m as
+  the recursion argument and found no structural call there. The override
+  splits on the list first, with helpers for the head and the tail, and
+  recurses on its tail (89 admitted, 0 rejected in a copy of the tree).
+- rest14 (dl32): 22,375 of 22,897 admitted, 19 rejected, 21 holes, 482
+  blocked; 96 gained, 16 lost. 14 of the losses are the stale f of
+  Games.ArgMinMax.ArgMinMax-Fin's helpers, which lacked a use line for
+  is-decidable; underlying-preduploid in two Duploid modules went from
+  `_`, which antt filled there, to `pt` at a level antt cannot find.
+- scripts-tychonoff/fixuses.py: checks every module of a run that has
+  overrides, reads antt's scope errors in the declarations of the
+  overrides, and adds the use lines antt suggests (or, where it suggests
+  none, the module of the run that alone declares the name). On rest14 it
+  added 7 use lines, to ArgMinMax-Fin, TicTacToe0 and
+  SearchableTypes-Examples.
+- EffectfulForcing: main-lemma of Internal.External, fundamental-lemma and
+  encodes→≡ of Internal.AnotherCorrectnessProof. Each has a where-function
+  that calls both the function and itself (rg, claim, claim), which
+  passed.rs declines. The override's helper takes the calls of the
+  function as parameters (main-lemma at a and b; fundamental-lemma at f,
+  g and t; encodes→≡ at enc j as a function of j) and recurses alone, and
+  the function passes them. External checks with 22 admitted,
+  AnotherCorrectnessProof with 40, both with 0 rejected and 0 holes, in a
+  copy of the tree.
+- AGDA2ANTT_CYCLIC_BODIES (emit/decl.rs): with this variable set, the
+  members of a declined recursive group are printed with their clauses as
+  they stand rather than as holes. antt refuses them; the text is the
+  starting point of an override, and saves rendering the dump by hand.
+- dl33 and rest15: modparams.rs filled the arguments at the positions of
+  the shared telescope, levels included, to give `pt` its levels. It
+  wrote 56,582 arguments, nearly all levels, and the emitter prints a
+  level variable in a term position as a hole: rest15 had 21,607
+  admitted and 167 holes. dl34 leaves levels to antt again, keeping the
+  positions of the shared telescope.
+- rest16 (dl34): 21,989 admitted, 191 holes. The positions of the shared
+  telescope, without levels, still wrote 8,530 arguments, among them
+  universes, and lost most of OrderedTypes.PredicativeLFP. modparams.rs is
+  back to the rule of dl32 (a visible binder of the same name and the same
+  head of type, never a universe or a level).
+- dl35, emit/mod.rs and emit/term.rs: `unfold_by_cases` unfolds a
+  definition by cases where the arguments settle the clause, unfolding
+  an argument that stands at a constructor pattern first. eta_hidden and
+  the reading of a head's type past its signature use it, so that a
+  lemma given short of its hidden binders, where `_≡_ {σ ⇒ τ}` of
+  EffectfulForcing.Internal.ExtensionalEquality expects them, gets its
+  λs back: `(λ x₁ x₂. e7 A σ {Γ = Γ} a b n s {i = x₁} {j = x₂})`. This
+  fixed the type mismatches of e2, compute-Rec-Succ2 and ⟦⌜Rec⌝⟧-aux of
+  EffectfulForcing.Internal.Correctness.
+- More EffectfulForcing repairs of the same kind as main-lemma's:
+  Rnorm-lemma with rnn' and church-encode-kleisli-extension with ϕ₁≡ϕ₂
+  (Correctness), church-encode-≡ with aux (PaperIndex, where aux's
+  hidden j is bound by a λ), church-encode-respects-≡ with ϕ₀≡ϕ₀ (Subst,
+  155 admitted, 0 rejected in a copy of the tree).
+- scripts-tychonoff/splice.py puts all of a module's overrides into an
+  emitted module, with their use lines and drops, for a check before a
+  run.
+- RelativeMonadOnStructuredTypes.OneSigmaStructure.𝟙-Σ-structure, behind
+  which 206 declarations wait, is a record in 𝓤ω whose field S is used
+  at three levels within the type of another field (Σ-is-S at 𝓤, 𝓥 and 𝓤
+  ⊔ 𝓥). A record of antt holds no field polymorphic in a level, so this
+  record stays untranslated.
+- rest17 (dl35): 22,576 of 22,905 admitted, 10 rejected, 11 holes, 308
+  blocked; 182 gained over rest14, none lost. Admitted now: the
+  EffectfulForcing modules External and Correctness, the chain of
+  Games.AlphaBeta behind φ*max-is-at-least-β-split, Games.TicTacToe0.
+  modparams.rs wrote 62 arguments, as with dl32. fixuses.py added a use
+  line for ≡-syntax to two overrides of AnotherCorrectnessProof.
+- γ of TWA.Thesis.Chapter4.ApproxOrder-Examples: γ at n calls its
+  where-function u∼ⁿv, which calls γ at the predecessor of n, and the
+  translation passed u∼ⁿv the call of γ at any number. The override splits
+  γ on n, with the two clauses of u∼ⁿv as helpers, the second given the
+  call at the predecessor (97 admitted, 0 rejected in a copy of the
+  tree). The unused where-helper IH of Fin-co-wf is dropped.
+- dl36 (modparams.rs): the calls in a declaration's type are read too,
+  under the type's own binders. Corollary-2, Corollary-2' and
+  Prose-optimal-plays-via-outcomes of Games.AlphaBeta.Article have
+  `q' O Xt nt q` in their types, where the module application
+  `Games.AlphaBeta.OptimalPlays O` left `_`, which antt did not solve.
+- rest19 (dl36): 22,597 of 22,908 admitted, 3 rejected, 6 holes, 302
+  blocked; 11 gained over rest18, none lost. modparams.rs wrote 218
+  arguments. What stays out of the rest: 𝟙-Σ-structure (206 behind it),
+  UF.PropTrunc's record in 𝓤ω (50), Hydra (35) and 𝕊 (11), the Setω
+  records Monad⁼, Monad⁺ and Monadᵖ⁼ where their hypotheses remain, and
+  ⊲'-is-well-founded of Hydra.
+- The regression on the installed modules: the 563 roots of regen-dl,
+  checked with the translator of the installed version (bin/agda2antt)
+  and with the current one, with the same overrides.
+
+- Regression on the installed modules (the 563 roots of regen-dl, with
+  today's overrides). regbase, with bin/agda2antt (dl21): 42,138 of
+  42,209 admitted, exactly the installed library. regnew, with dl36:
+  41,896 admitted, 217 lost and 4 gained. The losses are in Locales
+  (Spectrality, 𝒦-Duality₂, Sierpinski, StoneDuality) and
+  sup-complete-dcpo of DomainTheory, all now blocked by UF.PropTrunc's
+  record in 𝓤ω. modparams.rs had written `to-point pt fe ? X` where the
+  installed version has `to-point _ _ _ _ _`: `pt` and `fe` are
+  hypotheses in Setω, which omega.rs replaces by their instances where
+  the argument is unknown but cannot place as variables, so the
+  declarations kept their hypotheses in Setω.
+- dl37 (modparams.rs): an argument whose type lives in Setω is left
+  unknown, for omega.rs. Tests 174+1+1. Checked on both the installed
+  modules (regnew2) and the rest (rest20), since the `pt` of
+  Duploids.Duploid, which motivated modparams.rs, is such a hypothesis.
+
+- regnew2 and rest20 (dl37): nothing lost on either; 42,142 (+4) and
+  22,599 (+2). The 27 declarations of Duploids that dl32 was made for
+  are no longer blocked by PropTrunc but reach antt with their `_`
+  unsolved, as before dl32.
+- dl38: modparams.rs runs a second time after omega.rs, where `pt` has
+  become an instance, `propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}`. It
+  wrote 1,303 arguments in the rest (rest21: 22,640, +41, Duploids
+  admitted) but 17,839 in the installed modules (regnew3: 65 lost from
+  `truth` of Locales.Sierpinski.Definition, where the caller's `fe₀`,
+  `Fun-Ext {𝓤, 𝓤}`, is not the callee's `fe₀`).
+- dl39: after omega.rs, an instance is written only where it is the
+  caller's only one of that record; omega.rs makes the caller's
+  instances from the levels its calls use, so a sole one is the one the
+  call needs. Tests 174+1+1. Runs regnew4 and rest22.
+
+- regnew4 and rest22 (dl39): nothing lost on either; 42,142 of the
+  installed modules (+4) and 22,640 of the rest (+41 over rest20, the
+  Duploids). dl39 is installed as bin/agda2antt (19:40), the patch made
+  again by a plain diff (15,316 lines added, twelve new passes, applies
+  cleanly to the original), CHANGES.md at 83 entries.
+- Martin asked for a README more "from people to people", more humorous
+  without irony and inviting, better organized and with more links. He
+  approved an outline: a short tour, what is in it, how it was made,
+  where the translation needed a hand, what the translation tells us
+  (his three questions), checking it yourself, what is not done yet,
+  and a map of the repository. The detailed hand repairs moved to the new
+  docs/hand-repairs.md. scripts-tychonoff/linkdocs.py links module and
+  declaration names to the html pages, to be run after rendering.
+- ROOTS extended to 997 modules (the installed 563, the rest 418,
+  deprecated 16), and regen.sh started at 19:41 into
+  ~/.cache/VibeTopology-regen-all.
+
+## 2026-12-22, night: deprecated
+
+- The 16 modules of source/deprecated, dumped on their own and checked
+  with dl36 (run depr1): 1,551 of 1,640 declarations admitted, none
+  rejected, 9 with holes, 80 blocked.
+- Repaired by overrides, each checked in a copy of the tree:
+  - natural-transformation-nat-transf-as-sum-to-sum-is-equiv
+    (Categories.NaturalTransformation): the field `pr₂` of a
+    homotopy, which is `refl`, in place of a hole. This one unblocks
+    49 declarations.
+  - h-resp-≋ (EGroups.FreeOnSetoid): Agda matches the bit inside the
+    pair at the head of each word. Now the clauses split the two words,
+    and a helper h-resp-≋-cons splits the two bits, given the
+    components of the pairs and the call at the tails.
+  - fact (StructureIdentityPrinciple.monoids): the parameter
+    S-transport, `λ {A' m (refl , refl) → refl}`, is
+    fact-S-transport, which takes the structure and the equation by
+    their components and matches the two equations. The other
+    parameters are named so as to state its type.
+  - wikipedia-q (alpha-beta.example₁): the path is taken apart by
+    projections and nine helpers split one numeral of Fin each.
+    wikipedia-optimal-outcome＝, which is `refl`, then checks too, so
+    AnTT computes the minimax value 6 of the Wikipedia tree.
+- What remains in deprecated rests on records in Setω: 𝓡, ρ,
+  argminmax†, argmaxmin†, G-selection-tree† and optimal-play† of
+  alpha-beta.minimax on the algebra `Algebraᵖ⁼`, and those of
+  MonadOnTypes on `Monad` and `Monadᵖ⁼`.
+
+## 2026-12-22, night: the README, CONTRIBUTING.md and Human-declaration.md
+
+- Martin asked to see the new README on GitHub before the rebuild ends.
+  Pushed with his approval: 23da7bf (the new README and
+  docs/hand-repairs.md), 74765fb (for readers in a hurry: an "In a
+  hurry?" box, short answers to his three questions, shorter paragraphs,
+  the table folded), 07af39f (his opening sentence, "This repository,
+  VibeTopology, is an automatic translation of TypeTopology from Agda to
+  AnTT."), efcbccb (TypeTopology linked there; the invitation narrowed
+  to reports of differences, his "You decide"), bd1718e (CONTRIBUTING.md:
+  a mirror translation of TypeTopology's source/index.lagda, which takes
+  no contributions; Human-declaration.md: no human contribution other
+  than Martin's prompts).
+
+## 2026-12-22, late night: links, Recursion.md and Prompts.md
+
+- 1f8c709 "a lot of (undisclosed) prompts": the section "Who wrote
+  this" in the README.
+- Links in all markdown files, by `scripts-tychonoff/linkall.py`: module
+  names with html pages, repository paths and file names, and the first
+  mention per file of TypeTopology, AnTT, Agda, Rattle, Claude and the
+  version 949fc5d5. About 380 links; the words of every file checked
+  unchanged. It runs again after the rebuild, with `--decls`.
+- [`Recursion.md`](../Recursion.md), on how each recursion was reduced to AnTT's
+  eliminators, linked in the README's third paragraph and from the
+  documents on hand repairs.
+- [`Prompts.md`](../Prompts.md), Martin's prompts reconstructed from the session record
+  (typed messages, the queue of messages sent during work, and answers
+  chosen from a list), spelling corrected and practical messages
+  summarized, with a section on what such a file can and cannot show.
+- The README opens with Martin's parody "Anthropic takes full
+  responsibility for all mistakes", followed by a parenthesis of mine
+  marking it as parody.
+- dd7ba50 "full responsibility", pushed with Martin's approval. Then
+  Martin asked for the parenthesis to go: a6ae920 "I mean it". The
+  translator files, [`changes-needed.md`](../docs/changes-needed.md), ROOTS and the new overrides
+  wait for the rebuild.
+- a6ae920 "I mean it": the parenthesis after the opening sentence
+  removed, at Martin's request. fb77a6b "I am now embarrassing myself
+  publicly, and I don't take any responsibility" and 9ba67cf "The
+  greatest public embarrassment", both without changes, pushed.
+- 2026-12-22, about 21:40 GMT: VibeTopology made PUBLIC, at Martin's
+  request, with `gh repo edit --visibility public`.
+
+## 2026-12-22, night: the full rebuild, and three repairs that did not apply
+
+- The full rebuild (regen-all, translator dl39) ended after 2 h: 58,719
+  declarations in 1,834 modules, all admitted; residue 59,224, of which
+  58,720 admitted and 504 left out. Installed in VibeTopology (source/,
+  residue/), ORIGINS.tsv regenerated (59,489 lines), html rendering.
+  Nothing of the old library is lost: every old name is in the new one,
+  some in modules now called '…Defs…', one (`wildcathomnotation`) now in
+  its own module WildCategoryNotation. The residue counts one admitted
+  declaration more than the library check; the cause is not found yet.
+- Three deprecated repairs did not apply. Two lay in folders named after
+  the AnTT module (with `Defs`) instead of the Agda module, which is
+  where the translator looks; `fact` lacked use lines that the generated
+  module had supplied in my hand-spliced test. Folders moved, use lines
+  copied from the module's generated header. Tested through the
+  translator (depr2): 1,571 → 1,612 admitted in deprecated.
+- What `natural-transformation-…-is-equiv` had blocked then showed a new
+  shape: copattern definitions (left-unitor, its inverse, right-unitor,
+  its inverse, associator, its inverse) whose field `ax` mentions the
+  definition's own field `str`. passed.rs now reads such a field off in
+  the definition's own clauses, as it did in where-functions (dl40).
+- Martin: the next commit, whatever it does, is to be called "further
+  vibes".
+- dl40 as built was stale (build.sh will not overwrite a name); the
+  working version is dl41: the record argument of the projection is
+  found by its value, since omega.rs takes Setω parameters out of the
+  calls and Principal::At no longer points at it. Tests 174+1+1. depr3:
+  1,633 of 1,654 admitted, 0 rejected.
+- Re-emit of the whole library with dl41 on regen-all's dumps (54 min,
+  scratchpad reemit.sh): 58,783 declarations in 1,836 modules, all
+  admitted; residue 59,225, 58,783 admitted, 442 left out. The residue
+  and the library check now agree. Against the installed dl39 library:
+  nothing lost, eight deprecated modules complete. Installed 22:55;
+  dl41 is bin/agda2antt; ORIGINS.tsv 59,551 lines; html rendering.
+- The 442 left out: 206 on 𝟙-Σ-structure; 108 nested types (E 61, Hydra
+  36, 𝕊 11); 114 on records above every universe quantified over levels
+  (general-set-quotients-exist forms 74, Monad forms 20, PropTrunc 7, q
+  forms 8, Definition-2-4 forms 2, δ₁ 3); 6 Lifting questions; 8 minimax.
+- Documents brought up to the full library: README (How much, What is in
+  it, its table and the list of what is left out, What is not done
+  yet), changes-needed.md (counts, 16 rows of hand repairs, what is left
+  out), how-it-was-done.md (a section on 22 December, figures of the
+  rest with the measured times of rest1/6/10/14/17/22, the timeline,
+  what it leaves out, what comes next), highlights 23 and 24,
+  difficulties-and-decisions (timing, decisions 11 and 12),
+  translator/CHANGES.md (84 entries), the patch regenerated (15,399
+  lines added, applies cleanly), Prompts.md (the prompts since).

@@ -1,0 +1,11 @@
+-- OVERRIDE (hand-written), outcome. In Agda, its with-function with-286 receives outcome at any
+-- bound k', which is not a structural call. Here outcome-with receives outcome at k, for the
+-- moves of the board, and matches as with-286 does, on the tree that tree-with builds.
+abbrev outcome-with : (p' : Player) → (A : Matrix) → (k : ℕ) → (rec : (m : Move record { pr₁ = p' ; pr₂ = A }) → Games⋅TypeTrees.Path {0} (tree (play record { pr₁ = p' ; pr₂ = A } m) k) → R) → (w : Bool) → (w' : ◌+◌ {0, 0} (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing)) (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing) → 𝟘 {0})) → (ms : Games⋅TypeTrees.Path {0} (tree-with p' A (λ b'. tree b' k) w w')) → R
+outcome-with p' A k rec true w' _ = value (opponent p')
+outcome-with p' A k rec false (inl x) ms = rec (ms).pr₁ (ms).pr₂
+outcome-with p' A k rec false (inr x) _ = draw
+
+abbrev pub outcome : (b : Board) → (k : ℕ) → (x : Games⋅TypeTrees.Path {0} (tree b k)) → R
+outcome b zero _ = draw
+outcome r' (succ k) ms = outcome-with (r').pr₁ (r').pr₂ k (λ m ms'. outcome (play r' m) k ms') (◌||◌ (◌||◌ (◌||◌ (◌||◌ (◌&&◌ (◌&&◌ (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inr record {  } }) (opponent (r').pr₁)) (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inl (inr record {  }) }) (opponent (r').pr₁))) (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inl (inl (inr record {  })) }) (opponent (r').pr₁))) (l₁ (opponent (r').pr₁) (r').pr₂)) (l₂ (opponent (r').pr₁) (r').pr₂)) (col (opponent (r').pr₁) (r').pr₂)) (diag (opponent (r').pr₁) (r').pr₂)) (Move-decidable r') ms

@@ -3,72 +3,384 @@
 
 from VibeTopology.Agda.Builtin.Int use negsucc, pos, ℤ
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
-from VibeTopology.Integers.Addition use ◌+◌
-from VibeTopology.Integers.Multiplication use distributivity-mult-over-ℤ', pos-multiplication-equiv-to-ℕ, product-positive-negative-not-positive, ℤ*-assoc, ℤ-zero-left-base, ◌*◌
-from VibeTopology.Integers.Type' use pos-lc
+from VibeTopology.Integers.Addition use distributivity-pos-addition, negation-dist, ℤ+-assoc, ℤ+-comm, ℤ+-rearrangement, ℤ-sum-of-inverse-is-zero, ℤ-zero-left-neutral, ◌+◌, ◌-◌
+from VibeTopology.Integers.Multiplication use distributivity-mult-over-ℤ', mult-negation, negation-dist-over-mult', pos-multiplication-equiv-to-ℕ, product-positive-negative-not-positive, ℤ*-assoc, ℤ*-comm, ℤ-mult-right-id, ℤ-zero-left-base, ◌*◌
+from VibeTopology.Integers.Negation use -◌
+from VibeTopology.Integers.Order use ℤ-mult-right-cancellable
+from VibeTopology.Integers.Type' use negative, not-zero, pos-lc, positive, ℤ-is-set
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
-from VibeTopology.MLTT.Sigma use Sigma
+use VibeTopology.MLTT.Plus-Type as MLTT⋅Plus-Type
+from VibeTopology.MLTT.Plus-Type use inl, inr
+from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Universes use ◌̇
+use VibeTopology.Naturals.Addition as Naturals⋅Addition
+from VibeTopology.Naturals.Addition use addition-commutativity, zero-left-neutral
 use VibeTopology.Naturals.Division as Naturals⋅Division
+from VibeTopology.Naturals.Division use division
 use VibeTopology.Naturals.Multiplication as Naturals⋅Multiplication
-from VibeTopology.Naturals.Properties use positive-not-zero
+from VibeTopology.Naturals.Multiplication use zero-left-base
+from VibeTopology.Naturals.Order use Strict-Order-ℕ-ℕ
+from VibeTopology.Naturals.Properties use positive-not-zero, succ-lc
+from VibeTopology.Naturals.Subtraction use cosubtraction, subtraction'
 from VibeTopology.UF.Base use ap₂
+from VibeTopology.UF.Subsingletons use is-prop, to-subtype-＝
 
 -- @generated ◌∣◌
-abbrev pub ◌∣◌ : (x : ℤ) → (x' : ℤ) → ◌̇ {0}
-◌∣◌ a b = Sigma {0, 0} ℤ (λ x. ◌＝◌ {0} {X = ℤ} (◌*◌ a x) b)
+abbrev pub ◌∣◌ : (x' : ℤ) → (x'' : ℤ) → ◌̇ {0}
+◌∣◌ a b = Sigma {0, 0} ℤ (λ x'. ◌＝◌ {0} {X = ℤ} (◌*◌ a x') b)
 
--- @generated iii
-abbrev pub iii : (x : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x β) z) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (◌*◌ x α) k) (◌*◌ (◌*◌ x β) l)) (◌+◌ (◌*◌ y k) (◌*◌ z l))
-iii x y z k l α αₚ β βₚ = ap₂ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = ℤ} ◌+◌ {x₀ = ◌*◌ (◌*◌ x α) k} {x₁ = ◌*◌ y k} {y₀ = ◌*◌ (◌*◌ x β) l} {y₁ = ◌*◌ z l} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section k) {x = ◌*◌ x α} {x' = y} αₚ) (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section l) {x = ◌*◌ x β} {x' = z} βₚ)
+-- @generated iii₄
+abbrev pub iii₄ : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' β) z) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (◌*◌ x' α) k) (◌*◌ (◌*◌ x' β) l)) (◌+◌ (◌*◌ y k) (◌*◌ z l))
+iii₄ x' y z k l α αₚ β βₚ = ap₂ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = ℤ} ◌+◌ {x₀ = ◌*◌ (◌*◌ x' α) k} {x₁ = ◌*◌ y k} {y₀ = ◌*◌ (◌*◌ x' β) l} {y₁ = ◌*◌ z l} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section k) {x = ◌*◌ x' α} {x' = y} αₚ) (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section l) {x = ◌*◌ x' β} {x' = z} βₚ)
 
--- @generated ii
-abbrev pub ii : (x : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x β) z) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ x (◌*◌ α k)) (◌*◌ x (◌*◌ β l))) (◌+◌ (◌*◌ (◌*◌ x α) k) (◌*◌ (◌*◌ x β) l))
-ii x y z k l α αₚ β βₚ = ap₂ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = ℤ} ◌+◌ {x₀ = ◌*◌ x (◌*◌ α k)} {x₁ = ◌*◌ (◌*◌ x α) k} {y₀ = ◌*◌ x (◌*◌ β l)} {y₁ = ◌*◌ (◌*◌ x β) l} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ x α) k} {y = ◌*◌ x (◌*◌ α k)} (ℤ*-assoc x α k)) (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ x β) l} {y = ◌*◌ x (◌*◌ β l)} (ℤ*-assoc x β l))
+-- @generated ii₆
+abbrev pub ii₆ : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' β) z) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ x' (◌*◌ α k)) (◌*◌ x' (◌*◌ β l))) (◌+◌ (◌*◌ (◌*◌ x' α) k) (◌*◌ (◌*◌ x' β) l))
+ii₆ x' y z k l α αₚ β βₚ = ap₂ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = ℤ} ◌+◌ {x₀ = ◌*◌ x' (◌*◌ α k)} {x₁ = ◌*◌ (◌*◌ x' α) k} {y₀ = ◌*◌ x' (◌*◌ β l)} {y₁ = ◌*◌ (◌*◌ x' β) l} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ x' α) k} {y = ◌*◌ x' (◌*◌ α k)} (ℤ*-assoc x' α k)) (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ x' β) l} {y = ◌*◌ x' (◌*◌ β l)} (ℤ*-assoc x' β l))
 
--- @generated i
-abbrev pub i : (x : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x β) z) → ◌＝◌ {0} {X = ℤ} (◌*◌ x (◌+◌ (◌*◌ α k) (◌*◌ β l))) (◌+◌ (◌*◌ x (◌*◌ α k)) (◌*◌ x (◌*◌ β l)))
-i x y z k l α αₚ β βₚ = distributivity-mult-over-ℤ' (◌*◌ α k) (◌*◌ β l) x
+-- @generated i₆
+abbrev pub i₆ : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' β) z) → ◌＝◌ {0} {X = ℤ} (◌*◌ x' (◌+◌ (◌*◌ α k) (◌*◌ β l))) (◌+◌ (◌*◌ x' (◌*◌ α k)) (◌*◌ x' (◌*◌ β l)))
+i₆ x' y z k l α αₚ β βₚ = distributivity-mult-over-ℤ' (◌*◌ α k) (◌*◌ β l) x'
 
--- @generated I₂
-abbrev pub I₂ : (x : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x β) z) → ◌＝◌ {0} {X = ℤ} (◌*◌ x (◌+◌ (◌*◌ α k) (◌*◌ β l))) (◌+◌ (◌*◌ y k) (◌*◌ z l))
-I₂ x y z k l α αₚ β βₚ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ x (◌+◌ (◌*◌ α k) (◌*◌ β l))) {y = ◌+◌ (◌*◌ x (◌*◌ α k)) (◌*◌ x (◌*◌ β l))} {z = ◌+◌ (◌*◌ y k) (◌*◌ z l)} (i x y z k l α αₚ β βₚ) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ x (◌*◌ α k)) (◌*◌ x (◌*◌ β l))) {y = ◌+◌ (◌*◌ (◌*◌ x α) k) (◌*◌ (◌*◌ x β) l)} {z = ◌+◌ (◌*◌ y k) (◌*◌ z l)} (ii x y z k l α αₚ β βₚ) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ (◌*◌ x α) k) (◌*◌ (◌*◌ x β) l)) {y = ◌+◌ (◌*◌ y k) (◌*◌ z l)} {z = ◌+◌ (◌*◌ y k) (◌*◌ z l)} (iii x y z k l α αₚ β βₚ) (refl {x = ◌+◌ (◌*◌ y k) (◌*◌ z l)})))
+-- @generated I₉
+abbrev pub I₉ : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' β) z) → ◌＝◌ {0} {X = ℤ} (◌*◌ x' (◌+◌ (◌*◌ α k) (◌*◌ β l))) (◌+◌ (◌*◌ y k) (◌*◌ z l))
+I₉ x' y z k l α αₚ β βₚ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ x' (◌+◌ (◌*◌ α k) (◌*◌ β l))) {y = ◌+◌ (◌*◌ x' (◌*◌ α k)) (◌*◌ x' (◌*◌ β l))} {z = ◌+◌ (◌*◌ y k) (◌*◌ z l)} (i₆ x' y z k l α αₚ β βₚ) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ x' (◌*◌ α k)) (◌*◌ x' (◌*◌ β l))) {y = ◌+◌ (◌*◌ (◌*◌ x' α) k) (◌*◌ (◌*◌ x' β) l)} {z = ◌+◌ (◌*◌ y k) (◌*◌ z l)} (ii₆ x' y z k l α αₚ β βₚ) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ (◌*◌ x' α) k) (◌*◌ (◌*◌ x' β) l)) {y = ◌+◌ (◌*◌ y k) (◌*◌ z l)} {z = ◌+◌ (◌*◌ y k) (◌*◌ z l)} (iii₄ x' y z k l α αₚ β βₚ) (refl {x = ◌+◌ (◌*◌ y k) (◌*◌ z l)})))
 
--- @generated γ₂
-abbrev pub γ₂ : (x : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x β) z) → Sigma {0, 0} ℤ (λ v. ◌＝◌ {0} {X = ℤ} (◌*◌ x v) (◌+◌ (◌*◌ y k) (◌*◌ z l)))
-γ₂ x y z k l α αₚ β βₚ = record { pr₁ = ◌+◌ (◌*◌ α k) (◌*◌ β l) ; pr₂ = I₂ x y z k l α αₚ β βₚ }
+-- @generated γ₃
+abbrev pub γ₃ : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' β) z) → Sigma {0, 0} ℤ (λ v'. ◌＝◌ {0} {X = ℤ} (◌*◌ x' v') (◌+◌ (◌*◌ y k) (◌*◌ z l)))
+γ₃ x' y z k l α αₚ β βₚ = record { pr₁ = ◌+◌ (◌*◌ α k) (◌*◌ β l) ; pr₂ = I₉ x' y z k l α αₚ β βₚ }
 
 -- @generated ℤ-∣-respects-addition-of-multiples
-abbrev pub ℤ-∣-respects-addition-of-multiples : (x : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (x' : ◌∣◌ x y) → (x'' : ◌∣◌ x z) → ◌∣◌ x (◌+◌ (◌*◌ y k) (◌*◌ z l))
-ℤ-∣-respects-addition-of-multiples x y z k l r r' = γ₂ x y z k l (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂
+abbrev pub ℤ-∣-respects-addition-of-multiples : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (k : ℤ) → (l : ℤ) → (x'' : ◌∣◌ x' y) → (x''' : ◌∣◌ x' z) → ◌∣◌ x' (◌+◌ (◌*◌ y k) (◌*◌ z l))
+ℤ-∣-respects-addition-of-multiples x' y z k l r r' = γ₃ x' y z k l (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂
 
 -- @generated γ₁
-abbrev pub γ₁ : (a : ℕ) → (b : ℕ) → (x : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc x)) (pos (succ b))) → 𝟘 {0}
-γ₁ a b x p = product-positive-negative-not-positive (succ a) x b p
+abbrev pub γ₁ : (a : ℕ) → (b : ℕ) → (x' : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc x')) (pos (succ b))) → 𝟘 {0}
+γ₁ a b x' p = product-positive-negative-not-positive (succ a) x' b p
 
--- @generated I₁
-abbrev pub I₁ : (b : ℕ) → (x : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc x)) (pos (succ b))) → ◌＝◌ {0} {X = ℤ} (pos (succ b)) (pos zero)
-I₁ b x p = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (succ b)) {y = ◌*◌ (pos zero) (negsucc x)} {z = pos zero} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (negsucc x)} {y = pos (succ b)} p) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc x)) {y = pos zero} {z = pos zero} (ℤ-zero-left-base (negsucc x)) (refl {x = pos zero}))
+-- @generated I₂
+abbrev pub I₂ : (b : ℕ) → (x' : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc x')) (pos (succ b))) → ◌＝◌ {0} {X = ℤ} (pos (succ b)) (pos zero)
+I₂ b x' p = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (succ b)) {y = ◌*◌ (pos zero) (negsucc x')} {z = pos zero} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (negsucc x')} {y = pos (succ b)} p) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc x')) {y = pos zero} {z = pos zero} (ℤ-zero-left-base (negsucc x')) (refl {x = pos zero}))
 
 -- @generated γ
-abbrev pub γ : (b : ℕ) → (x : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc x)) (pos (succ b))) → 𝟘 {0}
-γ b x p = positive-not-zero b (pos-lc {x = succ b} {y = zero} (I₁ b x p))
+abbrev pub γ : (b : ℕ) → (x' : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc x')) (pos (succ b))) → 𝟘 {0}
+γ b x' p = positive-not-zero b (pos-lc {x = succ b} {y = zero} (I₂ b x' p))
 
--- @generated I
-abbrev pub I : (a : ℕ) → (b : ℕ) → (x : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos a) (pos x)) (pos b)) → ◌＝◌ {0} {X = ℤ} (pos (Naturals⋅Multiplication.◌*◌ a x)) (pos b)
-I a b x p = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (Naturals⋅Multiplication.◌*◌ a x)) {y = ◌*◌ (pos a) (pos x)} {z = pos b} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos a) (pos x)} {y = pos (Naturals⋅Multiplication.◌*◌ a x)} (pos-multiplication-equiv-to-ℕ a x)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos a) (pos x)) {y = pos b} {z = pos b} p (refl {x = pos b}))
+-- @generated I₁
+abbrev pub I₁ : (a : ℕ) → (b : ℕ) → (x' : ℕ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos a) (pos x')) (pos b)) → ◌＝◌ {0} {X = ℤ} (pos (Naturals⋅Multiplication.◌*◌ a x')) (pos b)
+I₁ a b x' p = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (Naturals⋅Multiplication.◌*◌ a x')) {y = ◌*◌ (pos a) (pos x')} {z = pos b} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos a) (pos x')} {y = pos (Naturals⋅Multiplication.◌*◌ a x')} (pos-multiplication-equiv-to-ℕ a x')) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos a) (pos x')) {y = pos b} {z = pos b} p (refl {x = pos b}))
 
 -- @generated pos-div-to-nat-div-split
 abbrev pub pos-div-to-nat-div-split : (a : ℕ) → (b : ℕ) → (pr₁ : ℤ) → (pr₂ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos a) pr₁) (pos b)) → Naturals⋅Division.◌∣◌ a b
-pos-div-to-nat-div-split a b (pos x) p = record { pr₁ = x ; pr₂ = pos-lc {x = Naturals⋅Multiplication.◌*◌ a x} {y = b} (I a b x p) }
-pos-div-to-nat-div-split a zero (negsucc x) p = record { pr₁ = zero ; pr₂ = refl {x = Naturals⋅Multiplication.◌*◌ a zero} }
-pos-div-to-nat-div-split zero (succ b) (negsucc x) p = 𝟘-elim {0, 0} {A = Naturals⋅Division.◌∣◌ zero (succ b)} (γ b x p)
-pos-div-to-nat-div-split (succ a) (succ b) (negsucc x) p = 𝟘-elim {0, 0} {A = Naturals⋅Division.◌∣◌ (succ a) (succ b)} (γ₁ a b x p)
+pos-div-to-nat-div-split a b (pos x') p = record { pr₁ = x' ; pr₂ = pos-lc {x = Naturals⋅Multiplication.◌*◌ a x'} {y = b} (I₁ a b x' p) }
+pos-div-to-nat-div-split a zero (negsucc x') p = record { pr₁ = zero ; pr₂ = refl {x = Naturals⋅Multiplication.◌*◌ a zero} }
+pos-div-to-nat-div-split zero (succ b) (negsucc x') p = 𝟘-elim {0, 0} {A = Naturals⋅Division.◌∣◌ zero (succ b)} (γ b x' p)
+pos-div-to-nat-div-split (succ a) (succ b) (negsucc x') p = 𝟘-elim {0, 0} {A = Naturals⋅Division.◌∣◌ (succ a) (succ b)} (γ₁ a b x' p)
 
 -- @generated pos-div-to-nat-div
-abbrev pub pos-div-to-nat-div : (a : ℕ) → (b : ℕ) → (x : ◌∣◌ (pos a) (pos b)) → Naturals⋅Division.◌∣◌ a b
+abbrev pub pos-div-to-nat-div : (a : ℕ) → (b : ℕ) → (x' : ◌∣◌ (pos a) (pos b)) → Naturals⋅Division.◌∣◌ a b
 pos-div-to-nat-div a b x3 = pos-div-to-nat-div-split a b (x3).pr₁ (x3).pr₂
+
+-- @generated I
+abbrev pub I : (a : ℤ) → (b : ℤ) → (nz : not-zero a) → (x' : ℤ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ a x') b) → (x'' : ℤ) → (p' : ◌＝◌ {0} {X = ℤ} (◌*◌ a x'') b) → ◌＝◌ {0} {X = ℤ} (◌*◌ x' a) (◌*◌ x'' a)
+I a b nz x' p x'' p' = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ x' a) {y = ◌*◌ a x'} {z = ◌*◌ x'' a} (ℤ*-comm x' a) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ a x') {y = b} {z = ◌*◌ x'' a} p (◌＝⟨◌⟩◌ {0} {X = ℤ} b {y = ◌*◌ a x''} {z = ◌*◌ x'' a} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ a x''} {y = b} p') (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ a x'') {y = ◌*◌ x'' a} {z = ◌*◌ x'' a} (ℤ*-comm a x'') (refl {x = ◌*◌ x'' a}))))
+
+-- @generated II
+abbrev pub II : (a : ℤ) → (b : ℤ) → (nz : not-zero a) → (x' : ℤ) → (p : ◌＝◌ {0} {X = ℤ} (◌*◌ a x') b) → (x'' : ℤ) → (p' : ◌＝◌ {0} {X = ℤ} (◌*◌ a x'') b) → ◌＝◌ {0} {X = ℤ} x' x''
+II a b nz x' p x'' p' = ℤ-mult-right-cancellable x' x'' a nz (I a b nz x' p x'' p')
+
+-- @generated ◌ℤ∣◌-is-prop
+abbrev pub ◌ℤ∣◌-is-prop : (a : ℤ) → (b : ℤ) → (x' : not-zero a) → is-prop {0} (◌∣◌ a b)
+◌ℤ∣◌-is-prop a b nz r r' = to-subtype-＝ {0, 0} {X = ℤ} {A = λ x'. ◌＝◌ {0} {X = ℤ} (◌*◌ a x') b} {x = (r).pr₁} {y = (r').pr₁} {a = (r).pr₂} {b = (r').pr₂} (λ x'. ℤ-is-set (◌*◌ a x') b) (II a b nz (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂)
+
+-- @generated goal
+abbrev pub goal : (a : ℕ) → (b : ℕ) → (x' : ℕ) → (p : ◌＝◌ {0} {X = ℕ} (Naturals⋅Multiplication.◌*◌ a x') b) → ◌＝◌ {0} {X = ℤ} (◌*◌ (pos a) (pos x')) (pos b)
+goal a b x' p = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos a) (pos x')) {y = pos (Naturals⋅Multiplication.◌*◌ a x')} {z = pos b} (pos-multiplication-equiv-to-ℕ a x') (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (Naturals⋅Multiplication.◌*◌ a x')) {y = pos b} {z = pos b} (ap {0, 0} {X = ℕ} {Y = ℤ} pos {x = Naturals⋅Multiplication.◌*◌ a x'} {x' = b} p) (refl {x = pos b}))
+
+-- @generated div-equiv-to-pos-div
+abbrev pub div-equiv-to-pos-div : (a : ℕ) → (b : ℕ) → (x' : Naturals⋅Division.◌∣◌ a b) → ◌∣◌ (pos a) (pos b)
+div-equiv-to-pos-div a b r = record { pr₁ = pos (r).pr₁ ; pr₂ = goal a b (r).pr₁ (r).pr₂ }
+
+-- @generated sign-split
+abbrev pub sign-split : (x' : ℤ) → MLTT⋅Plus-Type.◌+◌ {0, 0} (positive x') (negative x')
+sign-split (pos x') = inl record {  }
+sign-split (negsucc x') = inr record {  }
+
+-- @generated d'
+abbrev pub d' : (a : ℕ) → (d : ℕ) → ℕ
+d' a d = succ d
+
+-- @generated II₂
+abbrev pub II₂ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → ◌＝◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ r k)) (d' a d)
+II₂ a d q r e₁ l₁ k e₂ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ r k)) {y = succ (Naturals⋅Addition.◌+◌ k r)} {z = d' a d} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = Naturals⋅Addition.◌+◌ r k} {x' = Naturals⋅Addition.◌+◌ k r} (addition-commutativity r k)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ k r)) {y = d' a d} {z = d' a d} e₂ (refl {x = d' a d}))
+
+-- @generated k'₁
+abbrev pub k'₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → ℤ
+k'₁ a d q r e₁ l₁ k e₂ = pos k
+
+-- @generated xiiₐₚ
+abbrev pub xiiₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (succ (succ q))) (pos (d' a d)))) (◌*◌ (-◌ (pos (succ (succ q)))) (pos (d' a d)))
+xiiₐₚ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (-◌ (pos (succ (succ q)))) (pos (d' a d))} {y = -◌ (◌*◌ (pos (succ (succ q))) (pos (d' a d)))} (negation-dist-over-mult' (pos (succ (succ q))) (pos (d' a d)))
+
+-- @generated xii
+abbrev pub xii : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (-◌ (◌*◌ (pos (succ (succ q))) (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)) (◌+◌ (◌*◌ (-◌ (pos (succ (succ q)))) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂))
+xii a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (k'₁ a d q r e₁ l₁ k e₂)) {x = -◌ (◌*◌ (pos (succ (succ q))) (pos (d' a d)))} {x' = ◌*◌ (-◌ (pos (succ (succ q)))) (pos (d' a d))} (xiiₐₚ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated xiₐₚ
+abbrev pub xiₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (d' a d)) (pos (succ (succ q)))) (◌*◌ (pos (succ (succ q))) (pos (d' a d)))
+xiₐₚ a d q r e₁ l₁ k e₂ l₂ = ℤ*-comm (pos (d' a d)) (pos (succ (succ q)))
+
+-- @generated xi
+abbrev pub xi : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (-◌ (◌*◌ (pos (d' a d)) (pos (succ (succ q))))) (k'₁ a d q r e₁ l₁ k e₂)) (◌+◌ (-◌ (◌*◌ (pos (succ (succ q))) (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂))
+xi a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌+◌ (-◌ z) (k'₁ a d q r e₁ l₁ k e₂)) {x = ◌*◌ (pos (d' a d)) (pos (succ (succ q)))} {x' = ◌*◌ (pos (succ (succ q))) (pos (d' a d))} (xiₐₚ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated xₐₚ
+abbrev pub xₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌*◌ (-◌ (pos (d' a d))) (pos (succ (succ q)))) (-◌ (◌*◌ (pos (d' a d)) (pos (succ (succ q)))))
+xₐₚ a d q r e₁ l₁ k e₂ l₂ = negation-dist-over-mult' (pos (d' a d)) (pos (succ (succ q)))
+
+-- @generated x₁
+abbrev pub x₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (pos (succ (succ q)))) (k'₁ a d q r e₁ l₁ k e₂)) (◌+◌ (-◌ (◌*◌ (pos (d' a d)) (pos (succ (succ q))))) (k'₁ a d q r e₁ l₁ k e₂))
+x₁ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (k'₁ a d q r e₁ l₁ k e₂)) {x = ◌*◌ (-◌ (pos (d' a d))) (pos (succ (succ q)))} {x' = -◌ (◌*◌ (pos (d' a d)) (pos (succ (succ q))))} (xₐₚ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated q'
+abbrev pub q' : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → ℤ
+q' a d q r e₁ l₁ k e₂ = pos (succ q)
+
+-- @generated ixₐₚ
+abbrev pub ixₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero)))) (◌*◌ (-◌ (pos (d' a d))) (◌+◌ (q' a d q r e₁ l₁ k e₂) (pos (succ zero))))
+ixₐₚ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (-◌ (pos (d' a d))) (◌+◌ (q' a d q r e₁ l₁ k e₂) (pos (succ zero)))} {y = ◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero)))} (distributivity-mult-over-ℤ' (q' a d q r e₁ l₁ k e₂) (pos (succ zero)) (-◌ (pos (d' a d))))
+
+-- @generated ix₁
+abbrev pub ix₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero)))) (k'₁ a d q r e₁ l₁ k e₂)) (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (◌+◌ (q' a d q r e₁ l₁ k e₂) (pos (succ zero)))) (k'₁ a d q r e₁ l₁ k e₂))
+ix₁ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (k'₁ a d q r e₁ l₁ k e₂)) {x = ◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero)))} {x' = ◌*◌ (-◌ (pos (d' a d))) (◌+◌ (q' a d q r e₁ l₁ k e₂) (pos (succ zero)))} (ixₐₚ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated viiiₐₚ
+abbrev pub viiiₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero))) (-◌ (pos (d' a d)))
+viiiₐₚ a d q r e₁ l₁ k e₂ l₂ = ℤ-mult-right-id (-◌ (pos (d' a d)))
+
+-- @generated viii₁
+abbrev pub viii₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)) (◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero)))) (k'₁ a d q r e₁ l₁ k e₂))
+viii₁ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero)))) (k'₁ a d q r e₁ l₁ k e₂)} {y = ◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) z) (k'₁ a d q r e₁ l₁ k e₂)) {x = ◌*◌ (-◌ (pos (d' a d))) (pos (succ zero))} {x' = -◌ (pos (d' a d))} (viiiₐₚ a d q r e₁ l₁ k e₂ l₂))
+
+-- @generated viiₐₚ
+abbrev pub viiₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))) (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂))
+viiₐₚ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)} {y = -◌ (◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))} (negation-dist-over-mult' (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))
+
+-- @generated vii₁
+abbrev pub vii₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (-◌ (◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)) (◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂))
+vii₁ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌+◌ (◌+◌ z (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)) {x = -◌ (◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))} {x' = ◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)} (viiₐₚ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated vi₂
+abbrev pub vi₂ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)) (◌+◌ (◌+◌ (-◌ (◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂))
+vi₂ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌+◌ (◌+◌ (-◌ z) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)) {x = ◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d))} {x' = ◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂)} (ℤ*-comm (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))
+
+-- @generated v₂
+abbrev pub v₂ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (pos (d' a d))))) (◌+◌ (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂))
+v₂ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)} {y = ◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (pos (d' a d))))} (ℤ+-rearrangement (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂) (-◌ (pos (d' a d))))
+
+-- @generated vi₁
+abbrev pub vi₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (Naturals⋅Addition.◌+◌ k (succ r)))) (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d)))
+vi₁ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℕ} {Y = ℤ} (λ z. ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos z)) {x = Naturals⋅Addition.◌+◌ k (succ r)} {x' = d' a d} e₂
+
+-- @generated v₁
+abbrev pub v₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (◌+◌ (pos k) (pos (succ r)))) (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (Naturals⋅Addition.◌+◌ k (succ r))))
+v₁ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (◌-◌ (k'₁ a d q r e₁ l₁ k e₂)) {x = ◌+◌ (pos k) (pos (succ r))} {x' = pos (Naturals⋅Addition.◌+◌ k (succ r))} (distributivity-pos-addition k (succ r))
+
+-- @generated iv₁
+abbrev pub iv₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (◌+◌ (-◌ (k'₁ a d q r e₁ l₁ k e₂)) (-◌ (pos (succ r))))) (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (succ r)))))
+iv₁ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (◌+◌ (k'₁ a d q r e₁ l₁ k e₂)) {x = ◌+◌ (-◌ (k'₁ a d q r e₁ l₁ k e₂)) (-◌ (pos (succ r)))} {x' = -◌ (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (succ r)))} (negation-dist (k'₁ a d q r e₁ l₁ k e₂) (pos (succ r)))
+
+-- @generated iii₂
+abbrev pub iii₂ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (k'₁ a d q r e₁ l₁ k e₂))) (negsucc r)) (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (◌+◌ (-◌ (k'₁ a d q r e₁ l₁ k e₂)) (negsucc r)))
+iii₂ a d q r e₁ l₁ k e₂ l₂ = ℤ+-assoc (k'₁ a d q r e₁ l₁ k e₂) (-◌ (k'₁ a d q r e₁ l₁ k e₂)) (negsucc r)
+
+-- @generated ii₄
+abbrev pub ii₄ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (pos zero) (negsucc r)) (◌+◌ (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (k'₁ a d q r e₁ l₁ k e₂))) (negsucc r))
+ii₄ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (negsucc r)) {x = pos zero} {x' = ◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (k'₁ a d q r e₁ l₁ k e₂))} (◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (k'₁ a d q r e₁ l₁ k e₂))} {y = pos zero} (ℤ-sum-of-inverse-is-zero (k'₁ a d q r e₁ l₁ k e₂)))
+
+-- @generated i₄
+abbrev pub i₄ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (negsucc r) (◌+◌ (pos zero) (negsucc r))
+i₄ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (pos zero) (negsucc r)} {y = negsucc r} (ℤ-zero-left-neutral (negsucc r))
+
+-- @generated IV₁
+abbrev pub IV₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (succ r))) (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d)))
+IV₁ a d q r e₁ l₁ k e₂ l₂ = let r' = ◌+◌ (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (k'₁ a d q r e₁ l₁ k e₂))) (negsucc r) in ◌＝⟨◌⟩◌ {0} {X = ℤ} (negsucc r) {y = ◌+◌ (pos zero) (negsucc r)} {z = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} (i₄ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (pos zero) (negsucc r)) {y = r'} {z = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} (ii₄ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r' {y = ◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (◌+◌ (-◌ (k'₁ a d q r e₁ l₁ k e₂)) (negsucc r))} {z = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} (iii₂ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (◌-◌ (-◌ (k'₁ a d q r e₁ l₁ k e₂)) (pos (succ r)))) {y = ◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (-◌ (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (succ r))))} {z = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} (iv₁ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (◌+◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (succ r)))) {y = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (Naturals⋅Addition.◌+◌ k (succ r)))} {z = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} (v₁ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (Naturals⋅Addition.◌+◌ k (succ r)))) {y = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} {z = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} (vi₁ a d q r e₁ l₁ k e₂ l₂) (refl {x = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))}))))))
+
+-- @generated iv₂
+abbrev pub iv₂ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (-◌ (pos (succ r)))) (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))))
+iv₂ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d))))) {x = -◌ (pos (succ r))} {x' = ◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))} (IV₁ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated iiiₐₚ
+abbrev pub iiiₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (◌*◌ (pos (succ q)) (pos (d' a d)))
+iiiₐₚ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos (succ q)) (pos (d' a d))} {y = pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))} (pos-multiplication-equiv-to-ℕ (succ q) (d' a d))
+
+-- @generated iii₃
+abbrev pub iii₃ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (◌-◌ (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)))) (pos (succ r))) (◌-◌ (-◌ (◌*◌ (pos (succ q)) (pos (d' a d)))) (pos (succ r)))
+iii₃ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌-◌ (-◌ z) (pos (succ r))) {x = pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))} {x' = ◌*◌ (pos (succ q)) (pos (d' a d))} (iiiₐₚ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated ii₅
+abbrev pub ii₅ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r)))) (◌+◌ (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)))) (-◌ (pos (succ r))))
+ii₅ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)))) (-◌ (pos (succ r)))} {y = -◌ (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r)))} (negation-dist (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r)))
+
+-- @generated iₐₚ
+abbrev pub iₐₚ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r)))
+iₐₚ a d q r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r))} {y = pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))} (distributivity-pos-addition (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))
+
+-- @generated i₅
+abbrev pub i₅ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r)))) (-◌ (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r))))
+i₅ a d q r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} -◌ {x = pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))} {x' = ◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r))} (iₐₚ a d q r e₁ l₁ k e₂ l₂)
+
+-- @generated a'
+abbrev pub a' : (a : ℕ) → (d : ℕ) → ℤ
+a' a d = negsucc a
+
+-- @generated V'₁
+abbrev pub V'₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ (negsucc (succ q)) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂))
+V'₁ a d q r e₁ l₁ k e₂ l₂ = let r' = ◌+◌ (◌*◌ (negsucc (succ q)) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂) in let r'' = ◌+◌ (◌*◌ (-◌ (pos (d' a d))) (◌+◌ (q' a d q r e₁ l₁ k e₂) (pos (succ zero)))) (k'₁ a d q r e₁ l₁ k e₂) in let r''' = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r) in let r'''' = ◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (◌-◌ (k'₁ a d q r e₁ l₁ k e₂) (pos (d' a d))) in let r''''' = -◌ (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))) (pos (succ r))) in let r'''''' = ◌+◌ (-◌ (◌*◌ (pos (succ (succ q))) (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂) in let r''''''' = ◌+◌ (-◌ (◌*◌ (pos (d' a d)) (pos (succ (succ q))))) (k'₁ a d q r e₁ l₁ k e₂) in ◌＝⟨◌⟩◌ {0} {X = ℤ} (a' a d) {y = a' a d} {z = r'} (refl {x = a' a d}) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos (succ a))) {y = -◌ (pos r''')} {z = r'} (ap {0, 0} {X = ℤ} {Y = ℤ} -◌ {x = pos (succ a)} {x' = pos r'''} (ap {0, 0} {X = ℕ} {Y = ℤ} pos {x = succ a} {x' = r'''} e₁)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos r''')) {y = r'''''} {z = r'} (i₅ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r''''' {y = ◌+◌ (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)))) (-◌ (pos (succ r)))} {z = r'} (ii₅ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌-◌ (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)))) (pos (succ r))) {y = ◌-◌ (-◌ (◌*◌ (pos (succ q)) (pos (d' a d)))) (pos (succ r))} {z = r'} (iii₃ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌-◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (pos (succ r))) {y = r''''} {z = r'} (iv₂ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r'''' {y = ◌+◌ (◌+◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)} {z = r'} (v₂ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌-◌ (-◌ (◌*◌ (q' a d q r e₁ l₁ k e₂) (pos (d' a d)))) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂)) {y = ◌+◌ (◌+◌ (-◌ (◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)} {z = r'} (vi₂ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌-◌ (-◌ (◌*◌ (pos (d' a d)) (q' a d q r e₁ l₁ k e₂))) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂)) {y = ◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (-◌ (pos (d' a d)))) (k'₁ a d q r e₁ l₁ k e₂)} {z = r'} (vii₁ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌-◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂)) {y = ◌+◌ (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (-◌ (pos (d' a d))) (pos (succ zero)))) (k'₁ a d q r e₁ l₁ k e₂)} {z = r'} (viii₁ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌-◌ (◌*◌ (-◌ (pos (d' a d))) (q' a d q r e₁ l₁ k e₂)) (◌*◌ (pos (d' a d)) (pos (succ zero)))) (k'₁ a d q r e₁ l₁ k e₂)) {y = r''} {z = r'} (ix₁ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r'' {y = r''} {z = r'} (refl {x = r''}) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ (-◌ (pos (d' a d))) (pos (succ (succ q)))) (k'₁ a d q r e₁ l₁ k e₂)) {y = r'''''''} {z = r'} (x₁ a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r''''''' {y = r''''''} {z = r'} (xi a d q r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r'''''' {y = ◌+◌ (◌*◌ (-◌ (pos (succ (succ q)))) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂)} {z = r'} (xii a d q r e₁ l₁ k e₂ l₂) (refl {x = r'})))))))))))))))
+
+-- @generated III₁
+abbrev pub III₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d)) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ k (d' a d)) → ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ (negsucc (succ q)) (pos (d' a d))) (k'₁ a d q r e₁ l₁ k e₂))) ((Strict-Order-ℕ-ℕ).◌<◌ k (d' a d))
+III₁ a d q r e₁ l₁ k e₂ l₂ = record { pr₁ = V'₁ a d q r e₁ l₁ k e₂ l₂ ; pr₂ = l₂ }
+
+-- @generated I₇
+abbrev pub I₇ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (x' : Sigma {0, 0} ℕ (λ k. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (d' a d))) → Sigma {0, 0} ℕ (λ r'. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ (negsucc (succ q)) (pos (d' a d))) (pos r'))) ((Strict-Order-ℕ-ℕ).◌<◌ r' (d' a d)))
+I₇ a d q r e₁ l₁ r' = record { pr₁ = (r').pr₁ ; pr₂ = III₁ a d q r e₁ l₁ (r').pr₁ (r').pr₂ (cosubtraction (r').pr₁ d record { pr₁ = r ; pr₂ = succ-lc {i = Naturals⋅Addition.◌+◌ r (r').pr₁} {j = d} (II₂ a d q r e₁ l₁ (r').pr₁ (r').pr₂) }) }
+
+-- @generated γ₂
+abbrev pub γ₂ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → Sigma {0, 0} ℕ (λ r'. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ (negsucc (succ q)) (pos (d' a d))) (pos r'))) ((Strict-Order-ℕ-ℕ).◌<◌ r' (d' a d)))
+γ₂ a d q r e₁ l₁ = I₇ a d q r e₁ l₁ (subtraction' (succ r) (succ d) l₁)
+
+-- @generated II₁
+abbrev pub II₁ : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → ◌＝◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ r k)) (succ d)
+II₁ a d r e₁ l₁ k e₂ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ r k)) {y = succ (Naturals⋅Addition.◌+◌ k r)} {z = succ d} (ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = Naturals⋅Addition.◌+◌ r k} {x' = Naturals⋅Addition.◌+◌ k r} (addition-commutativity r k)) (◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ k r)) {y = succ d} {z = succ d} e₂ (refl {x = succ d}))
+
+-- @generated k'
+abbrev pub k' : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → ℤ
+k' a d r e₁ l₁ k e₂ = pos k
+
+-- @generated x
+abbrev pub x : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (negsucc zero) (pos (Naturals⋅Addition.◌+◌ k (succ r)))) (k' a d r e₁ l₁ k e₂)) (◌+◌ (◌*◌ (negsucc zero) (pos (succ d))) (k' a d r e₁ l₁ k e₂))
+x a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℕ} {Y = ℤ} (λ z. ◌+◌ (◌*◌ (negsucc zero) (pos z)) (k' a d r e₁ l₁ k e₂)) {x = Naturals⋅Addition.◌+◌ k (succ r)} {x' = succ d} e₂
+
+-- @generated n1
+abbrev pub n1 : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → ℤ
+n1 a d r e₁ l₁ = negsucc zero
+
+-- @generated ix
+abbrev pub ix : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌*◌ (negsucc zero) (◌+◌ (pos k) (pos (succ r)))) (k' a d r e₁ l₁ k e₂)) (◌+◌ (◌*◌ (negsucc zero) (pos (Naturals⋅Addition.◌+◌ k (succ r)))) (k' a d r e₁ l₁ k e₂))
+ix a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌+◌ (◌*◌ (negsucc zero) z) (k' a d r e₁ l₁ k e₂)) {x = ◌+◌ (pos k) (pos (succ r))} {x' = pos (Naturals⋅Addition.◌+◌ k (succ r))} (distributivity-pos-addition k (succ r))
+
+-- @generated viii
+abbrev pub viii : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (◌*◌ (negsucc zero) (pos (succ r)))) (k' a d r e₁ l₁ k e₂)) (◌+◌ (◌*◌ (negsucc zero) (◌+◌ (k' a d r e₁ l₁ k e₂) (pos (succ r)))) (k' a d r e₁ l₁ k e₂))
+viii a d r e₁ l₁ k e₂ l₂ = let r' = ◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (◌*◌ (negsucc zero) (pos (succ r))) in let r'' = ◌*◌ (negsucc zero) (◌+◌ (k' a d r e₁ l₁ k e₂) (pos (succ r))) in ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (k' a d r e₁ l₁ k e₂)) {x = r'} {x' = r''} (◌⁻¹ {0} {X = ℤ} {x = r''} {y = r'} (distributivity-mult-over-ℤ' (k' a d r e₁ l₁ k e₂) (pos (succ r)) (negsucc zero)))
+
+-- @generated vii
+abbrev pub vii : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (-◌ (pos (succ r)))) (k' a d r e₁ l₁ k e₂)) (◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (◌*◌ (negsucc zero) (pos (succ r)))) (k' a d r e₁ l₁ k e₂))
+vii a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) z) (k' a d r e₁ l₁ k e₂)) {x = -◌ (pos (succ r))} {x' = ◌*◌ (negsucc zero) (pos (succ r))} (mult-negation (pos (succ r)))
+
+-- @generated vi
+abbrev pub vi : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r)) (k' a d r e₁ l₁ k e₂)) (◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (negsucc r)) (k' a d r e₁ l₁ k e₂))
+vi a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. ◌+◌ (◌+◌ z (negsucc r)) (k' a d r e₁ l₁ k e₂)) {x = -◌ (k' a d r e₁ l₁ k e₂)} {x' = ◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)} (mult-negation (k' a d r e₁ l₁ k e₂))
+
+-- @generated v
+abbrev pub v : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (k' a d r e₁ l₁ k e₂) (◌+◌ (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r))) (◌+◌ (◌+◌ (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r)) (k' a d r e₁ l₁ k e₂))
+v a d r e₁ l₁ k e₂ l₂ = ℤ+-comm (k' a d r e₁ l₁ k e₂) (◌+◌ (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r))
+
+-- @generated iv
+abbrev pub iv : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ (k' a d r e₁ l₁ k e₂) (-◌ (k' a d r e₁ l₁ k e₂))) (negsucc r)) (◌+◌ (k' a d r e₁ l₁ k e₂) (◌+◌ (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r)))
+iv a d r e₁ l₁ k e₂ l₂ = ℤ+-assoc (k' a d r e₁ l₁ k e₂) (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r)
+
+-- @generated iii₁
+abbrev pub iii₁ : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (pos zero) (negsucc r)) (◌+◌ (◌+◌ (k' a d r e₁ l₁ k e₂) (-◌ (k' a d r e₁ l₁ k e₂))) (negsucc r))
+iii₁ a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (negsucc r)) {x = pos zero} {x' = ◌+◌ (k' a d r e₁ l₁ k e₂) (-◌ (k' a d r e₁ l₁ k e₂))} (◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (k' a d r e₁ l₁ k e₂) (-◌ (k' a d r e₁ l₁ k e₂))} {y = pos zero} (ℤ-sum-of-inverse-is-zero (k' a d r e₁ l₁ k e₂)))
+
+-- @generated ii₃
+abbrev pub ii₃ : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (negsucc r) (◌+◌ (pos zero) (negsucc r))
+ii₃ a d r e₁ l₁ k e₂ l₂ = ◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (pos zero) (negsucc r)} {y = negsucc r} (ℤ-zero-left-neutral (negsucc r))
+
+-- @generated ii₂
+abbrev pub ii₂ : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ zero r)) (succ r)
+ii₂ a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = Naturals⋅Addition.◌+◌ zero r} {x' = r} (zero-left-neutral r)
+
+-- @generated i₂
+abbrev pub i₂ : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (succ d)) r)) (succ (Naturals⋅Addition.◌+◌ zero r))
+i₂ a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℕ} {Y = ℕ} succ {x = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (succ d)) r} {x' = Naturals⋅Addition.◌+◌ zero r} (ap {0, 0} {X = ℕ} {Y = ℕ} (λ section. Naturals⋅Addition.◌+◌ section r) {x = Naturals⋅Multiplication.◌*◌ zero (succ d)} {x' = zero} (zero-left-base (succ d)))
+
+-- @generated IV
+abbrev pub IV : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℕ} (succ a) (succ r)
+IV a d r e₁ l₁ k e₂ l₂ = ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ a) {y = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r)} {z = succ r} e₁ (◌＝⟨◌⟩◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (succ d)) (succ r)) {y = succ (Naturals⋅Addition.◌+◌ zero r)} {z = succ r} (i₂ a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℕ} (succ (Naturals⋅Addition.◌+◌ zero r)) {y = succ r} {z = succ r} (ii₂ a d r e₁ l₁ k e₂ l₂) (refl {x = succ r})))
+
+-- @generated i₃
+abbrev pub i₃ : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (negsucc a) (negsucc r)
+i₃ a d r e₁ l₁ k e₂ l₂ = ap {0, 0} {X = ℕ} {Y = ℤ} negsucc {x = a} {x' = r} (succ-lc {i = a} {j = r} (IV a d r e₁ l₁ k e₂ l₂))
+
+-- @generated V'
+abbrev pub V' : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (l₂ : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ (n1 a d r e₁ l₁) (pos (succ d))) (k' a d r e₁ l₁ k e₂))
+V' a d r e₁ l₁ k e₂ l₂ = let r' = ◌+◌ (◌*◌ (n1 a d r e₁ l₁) (pos (succ d))) (k' a d r e₁ l₁ k e₂) in let r'' = ◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (◌*◌ (negsucc zero) (pos (succ r)))) (k' a d r e₁ l₁ k e₂) in let r''' = ◌+◌ (◌*◌ (negsucc zero) (◌+◌ (k' a d r e₁ l₁ k e₂) (pos (succ r)))) (k' a d r e₁ l₁ k e₂) in let r'''' = ◌+◌ (◌*◌ (negsucc zero) (pos (Naturals⋅Addition.◌+◌ k (succ r)))) (k' a d r e₁ l₁ k e₂) in let r''''' = ◌+◌ (◌+◌ (k' a d r e₁ l₁ k e₂) (-◌ (k' a d r e₁ l₁ k e₂))) (negsucc r) in let r'''''' = ◌+◌ (◌+◌ (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r)) (k' a d r e₁ l₁ k e₂) in let r''''''' = ◌+◌ (k' a d r e₁ l₁ k e₂) (◌+◌ (-◌ (k' a d r e₁ l₁ k e₂)) (negsucc r)) in let r'''''''' = ◌+◌ (◌*◌ (negsucc zero) (pos (succ d))) (k' a d r e₁ l₁ k e₂) in ◌＝⟨◌⟩◌ {0} {X = ℤ} (a' a d) {y = negsucc r} {z = r'} (i₃ a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (negsucc r) {y = ◌+◌ (pos zero) (negsucc r)} {z = r'} (ii₃ a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (pos zero) (negsucc r)) {y = r'''''} {z = r'} (iii₁ a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r''''' {y = r'''''''} {z = r'} (iv a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r''''''' {y = r''''''} {z = r'} (v a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r'''''' {y = ◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (negsucc r)) (k' a d r e₁ l₁ k e₂)} {z = r'} (vi a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌+◌ (◌*◌ (negsucc zero) (k' a d r e₁ l₁ k e₂)) (-◌ (pos (succ r)))) (k' a d r e₁ l₁ k e₂)) {y = r''} {z = r'} (vii a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r'' {y = r'''} {z = r'} (viii a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r''' {y = r''''} {z = r'} (ix a d r e₁ l₁ k e₂ l₂) (◌＝⟨◌⟩◌ {0} {X = ℤ} r'''' {y = r''''''''} {z = r'} (x a d r e₁ l₁ k e₂ l₂) (refl {x = r''''''''}))))))))))
+
+-- @generated III
+abbrev pub III : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (k : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d)) → (x' : (Strict-Order-ℕ-ℕ).◌<◌ k (succ d)) → ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ (n1 a d r e₁ l₁) (pos (succ d))) (k' a d r e₁ l₁ k e₂))) ((Strict-Order-ℕ-ℕ).◌<◌ k (succ d))
+III a d r e₁ l₁ k e₂ l₂ = record { pr₁ = V' a d r e₁ l₁ k e₂ l₂ ; pr₂ = l₂ }
+
+-- @generated I₆
+abbrev pub I₆ : (a : ℕ) → (d : ℕ) → (r : ℕ) → (e₁ : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) (succ r))) → (l₁ : (Strict-Order-ℕ-ℕ).◌<◌ (succ r) (d' a d)) → (x' : Sigma {0, 0} ℕ (λ k. ◌＝◌ {0} {X = ℕ} (Naturals⋅Addition.◌+◌ k (succ r)) (succ d))) → Sigma {0, 0} ℕ (λ r'. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ (n1 a d r e₁ l₁) (pos (succ d))) (pos r'))) ((Strict-Order-ℕ-ℕ).◌<◌ r' (succ d)))
+I₆ a d r e₁ l₁ r' = record { pr₁ = (r').pr₁ ; pr₂ = III a d r e₁ l₁ (r').pr₁ (r').pr₂ (cosubtraction (r').pr₁ d record { pr₁ = r ; pr₂ = succ-lc {i = Naturals⋅Addition.◌+◌ r (r').pr₁} {j = d} (II₁ a d r e₁ l₁ (r').pr₁ (r').pr₂) }) }
+
+-- @generated iii
+abbrev pub iii : (a : ℕ) → (d : ℕ) → (q : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) zero)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (succ q)) (pos (d' a d)))) (◌*◌ (-◌ (pos (succ q))) (pos (d' a d)))
+iii a d q e l = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (-◌ (pos (succ q))) (pos (d' a d))} {y = -◌ (◌*◌ (pos (succ q)) (pos (d' a d)))} (negation-dist-over-mult' (pos (succ q)) (pos (d' a d)))
+
+-- @generated ii₁
+abbrev pub ii₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) zero)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)))) (-◌ (◌*◌ (pos (succ q)) (pos (d' a d))))
+ii₁ a d q e l = ap {0, 0} {X = ℤ} {Y = ℤ} -◌ {x = pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))} {x' = ◌*◌ (pos (succ q)) (pos (d' a d))} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos (succ q)) (pos (d' a d))} {y = pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d))} (pos-multiplication-equiv-to-ℕ (succ q) (d' a d)))
+
+-- @generated i₁
+abbrev pub i₁ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) zero)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (d' a d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (succ a))) (-◌ (pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) zero)))
+i₁ a d q e l = let r = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) zero in ap {0, 0} {X = ℤ} {Y = ℤ} -◌ {x = pos (succ a)} {x' = pos r} (ap {0, 0} {X = ℕ} {Y = ℤ} pos {x = succ a} {x' = r} e)
+
+-- @generated I₅
+abbrev pub I₅ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) zero)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (d' a d)) → ◌＝◌ {0} {X = ℤ} (a' a d) (◌*◌ (negsucc q) (pos (d' a d)))
+I₅ a d q e l = ◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos (succ a))) {y = -◌ (pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)) zero))} {z = ◌*◌ (negsucc q) (pos (d' a d))} (i₁ a d q e l) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ q) (d' a d)))) {y = -◌ (◌*◌ (pos (succ q)) (pos (d' a d)))} {z = ◌*◌ (negsucc q) (pos (d' a d))} (ii₁ a d q e l) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (succ q)) (pos (d' a d)))) {y = ◌*◌ (-◌ (pos (succ q))) (pos (d' a d))} {z = ◌*◌ (negsucc q) (pos (d' a d))} (iii a d q e l) (refl {x = ◌*◌ (negsucc q) (pos (d' a d))})))
+
+-- @generated I₄
+abbrev pub I₄ : (a : ℕ) → (d : ℕ) → (e : ◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) zero)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ zero (d' a d)) → ◌＝◌ {0} {X = ℕ} (succ a) zero
+I₄ a d e l = let r = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ zero (d' a d)) zero in ◌＝⟨◌⟩◌ {0} {X = ℕ} (succ a) {y = r} {z = zero} e (◌＝⟨◌⟩◌ {0} {X = ℕ} r {y = zero} {z = zero} (zero-left-base (d' a d)) (refl {x = zero}))
+
+-- @generated f₁
+abbrev pub f₁ : (a : ℕ) → (d : ℕ) → (pr₁ : ℕ) → (pr₁' : ℕ) → (pr₂ : ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} (succ a) (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ pr₁ (d' a d)) pr₁')) ((Strict-Order-ℕ-ℕ).◌<◌ pr₁' (d' a d))) → Sigma {0, 0} ℤ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ q (pos (d' a d))) (pos r))) ((Strict-Order-ℕ-ℕ).◌<◌ r (d' a d))))
+f₁ a d zero zero r = 𝟘-elim {0, 0} {A = Sigma {0, 0} ℤ (λ q. Sigma {0, 0} ℕ (λ r'. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (a' a d) (◌+◌ (◌*◌ q (pos (d' a d))) (pos r'))) ((Strict-Order-ℕ-ℕ).◌<◌ r' (d' a d))))} (positive-not-zero a (I₄ a d (r).pr₁ (r).pr₂))
+f₁ a d (succ q) zero r = record { pr₁ = negsucc q ; pr₂ = record { pr₁ = zero ; pr₂ = record { pr₁ = I₅ a d q (r).pr₁ (r).pr₂ ; pr₂ = (r).pr₂ } } }
+f₁ a d zero (succ r) r' = record { pr₁ = negsucc zero ; pr₂ = I₆ a d r (r').pr₁ (r').pr₂ (subtraction' (succ r) (succ d) (r').pr₂) }
+f₁ a d (succ q) (succ r) r' = record { pr₁ = negsucc (succ q) ; pr₂ = γ₂ a d q r (r').pr₁ (r').pr₂ }
+
+-- @generated ii
+abbrev pub ii : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} a (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ d)) r)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ r (succ d)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (succ d))) (pos r)) (◌+◌ (◌*◌ (pos q) (pos (succ d))) (pos r))
+ii a d q r e l = ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌+◌ section (pos r)) {x = pos (Naturals⋅Multiplication.◌*◌ q (succ d))} {x' = ◌*◌ (pos q) (pos (succ d))} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos q) (pos (succ d))} {y = pos (Naturals⋅Multiplication.◌*◌ q (succ d))} (pos-multiplication-equiv-to-ℕ q (succ d)))
+
+-- @generated i
+abbrev pub i : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} a (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ d)) r)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ r (succ d)) → ◌＝◌ {0} {X = ℤ} (pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ d)) r)) (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (succ d))) (pos r))
+i a d q r e l = ◌⁻¹ {0} {X = ℤ} {x = ◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (succ d))) (pos r)} {y = pos (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ d)) r)} (distributivity-pos-addition (Naturals⋅Multiplication.◌*◌ q (succ d)) r)
+
+-- @generated I₃
+abbrev pub I₃ : (a : ℕ) → (d : ℕ) → (q : ℕ) → (r : ℕ) → (e : ◌＝◌ {0} {X = ℕ} a (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ d)) r)) → (l : (Strict-Order-ℕ-ℕ).◌<◌ r (succ d)) → ◌＝◌ {0} {X = ℤ} (pos a) (◌+◌ (◌*◌ (pos q) (pos (succ d))) (pos r))
+I₃ a d q r e l = let r' = Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ d)) r in ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos a) {y = pos r'} {z = ◌+◌ (◌*◌ (pos q) (pos (succ d))) (pos r)} (ap {0, 0} {X = ℕ} {Y = ℤ} pos {x = a} {x' = r'} e) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos r') {y = ◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (succ d))) (pos r)} {z = ◌+◌ (◌*◌ (pos q) (pos (succ d))) (pos r)} (i a d q r e l) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (pos (Naturals⋅Multiplication.◌*◌ q (succ d))) (pos r)) {y = ◌+◌ (◌*◌ (pos q) (pos (succ d))) (pos r)} {z = ◌+◌ (◌*◌ (pos q) (pos (succ d))) (pos r)} (ii a d q r e l) (refl {x = ◌+◌ (◌*◌ (pos q) (pos (succ d))) (pos r)})))
+
+-- @generated f
+abbrev pub f : (a : ℕ) → (d : ℕ) → (x' : Sigma {0, 0} ℕ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℕ} a (Naturals⋅Addition.◌+◌ (Naturals⋅Multiplication.◌*◌ q (succ d)) r)) ((Strict-Order-ℕ-ℕ).◌<◌ r (succ d))))) → Sigma {0, 0} ℤ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} (pos a) (◌+◌ (◌*◌ q (pos (succ d))) (pos r))) ((Strict-Order-ℕ-ℕ).◌<◌ r (succ d))))
+f a d r' = record { pr₁ = pos (r').pr₁ ; pr₂ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = record { pr₁ = I₃ a d (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂ ; pr₂ = (r').pr₂.pr₂.pr₂ } } }
+
+-- @generated ℤ-division
+abbrev pub ℤ-division : (a : ℤ) → (d : ℕ) → Sigma {0, 0} ℤ (λ q. Sigma {0, 0} ℕ (λ r. ◌×'◌ {0, 0} (◌＝◌ {0} {X = ℤ} a (◌+◌ (◌*◌ q (pos (succ d))) (pos r))) ((Strict-Order-ℕ-ℕ).◌<◌ r (succ d))))
+ℤ-division (pos a) d = f a d (division a d)
+ℤ-division (negsucc a) d = f₁ a d (division (succ a) d).pr₁ (division (succ a) d).pr₂.pr₁ (division (succ a) d).pr₂.pr₂
+
+-- @generated I₈
+abbrev pub I₈ : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (α : ℤ) → (αₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' α) y) → (β : ℤ) → (βₚ : ◌＝◌ {0} {X = ℤ} (◌*◌ x' β) z) → ◌＝◌ {0} {X = ℤ} (◌*◌ x' (◌+◌ α β)) (◌+◌ y z)
+I₈ x' y z α αₚ β βₚ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ x' (◌+◌ α β)) {y = ◌+◌ (◌*◌ x' α) (◌*◌ x' β)} {z = ◌+◌ y z} (distributivity-mult-over-ℤ' α β x') (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌*◌ x' α) (◌*◌ x' β)) {y = ◌+◌ y z} {z = ◌+◌ y z} (ap₂ {0, 0, 0} {X = ℤ} {Y = ℤ} {Z = ℤ} ◌+◌ {x₀ = ◌*◌ x' α} {x₁ = y} {y₀ = ◌*◌ x' β} {y₁ = z} αₚ βₚ) (refl {x = ◌+◌ y z}))
+
+-- @generated ℤ-∣-respects-addition
+abbrev pub ℤ-∣-respects-addition : (x' : ℤ) → (y : ℤ) → (z : ℤ) → (x'' : ◌∣◌ x' y) → (x''' : ◌∣◌ x' z) → ◌∣◌ x' (◌+◌ y z)
+ℤ-∣-respects-addition x' y z r r' = record { pr₁ = ◌+◌ (r).pr₁ (r').pr₁ ; pr₂ = I₈ x' y z (r).pr₁ (r).pr₂ (r').pr₁ (r').pr₂ }
 

@@ -5,6 +5,18 @@ from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.UF.Subsingletons use is-prop
 pub mod PropositionalTruncation
 
+-- @generated propositional-truncations-existᵖ⁺₁
+pub record propositional-truncations-existᵖ⁺₁ {F 𝓤} : Type _ where
+  pub ∥◌∥ : ◌̇ {𝓤} → ◌̇ {F ⊔ (𝓤 + 1)}
+  pub ∥∥-is-prop : (X : ◌̇ {𝓤}) → is-prop {F ⊔ (𝓤 + 1)} (∥◌∥ X)
+  pub ∣◌∣ : (X : ◌̇ {𝓤}) → X → ∥◌∥ X
+
+-- @generated propositional-truncations-existᵖ⁼₁
+pub record propositional-truncations-existᵖ⁼₁ {F 𝓤} : Type _ where
+  pub ∥◌∥ : ◌̇ {𝓤} → ◌̇ {F ⊔ 𝓤}
+  pub ∥∥-is-prop : (X : ◌̇ {𝓤}) → is-prop {F ⊔ 𝓤} (∥◌∥ X)
+  pub ∣◌∣ : (X : ◌̇ {𝓤}) → X → ∥◌∥ X
+
 -- @generated propositional-truncations-exist⁺₁
 pub record propositional-truncations-exist⁺₁ {𝓤} : Type _ where
   pub ∥◌∥ : ◌̇ {𝓤} → ◌̇ {𝓤 + 1}
@@ -23,5 +35,13 @@ pub record propositional-truncations-exist⁼₂ {𝓤 𝓥} (r : propositional-
 
 -- @generated propositional-truncations-exist⁺₂
 pub record propositional-truncations-exist⁺₂ {𝓤 𝓥} (r : propositional-truncations-exist⁺₁ {𝓤}) : Type _ where
+  pub ∥∥-rec : (X : ◌̇ {𝓤}) → (P : ◌̇ {𝓥}) → is-prop {𝓥} P → (X → P) → (r).∥◌∥ X → P
+
+-- @generated propositional-truncations-existᵖ⁼₂
+pub record propositional-truncations-existᵖ⁼₂ {F 𝓤 𝓥} (r : propositional-truncations-existᵖ⁼₁ {F, 𝓤}) : Type _ where
+  pub ∥∥-rec : (X : ◌̇ {𝓤}) → (P : ◌̇ {𝓥}) → is-prop {𝓥} P → (X → P) → (r).∥◌∥ X → P
+
+-- @generated propositional-truncations-existᵖ⁺₂
+pub record propositional-truncations-existᵖ⁺₂ {F 𝓤 𝓥} (r : propositional-truncations-existᵖ⁺₁ {F, 𝓤}) : Type _ where
   pub ∥∥-rec : (X : ◌̇ {𝓤}) → (P : ◌̇ {𝓥}) → is-prop {𝓥} P → (X → P) → (r).∥◌∥ X → P
 

@@ -1,2 +1,6 @@
+pub mod Algebras
 pub mod Construction
+pub mod Embedding
 pub mod Family
+pub mod IdentityViaSIP
+pub mod Monad

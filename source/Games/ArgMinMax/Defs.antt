@@ -1,0 +1,4 @@
+pub mod ArgMax-Listed
+pub mod ArgMin'-Listed
+pub mod ArgMin-Listed
+pub mod ArgMinMax-Listed

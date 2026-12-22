@@ -1,0 +1,17 @@
+from VibeTopology.Agda.Builtin.Nat use succ, ℕ
+from VibeTopology.MLTT.Id use transport⁻¹
+from VibeTopology.Naturals.Order use Order-ℕ-ℕ, ≤-succ, ≤-trans
+
+-- OVERRIDE (hand-written). In Agda the where-function h of δ-length uses the induction
+-- hypothesis IH = δ-length z xs, which the translation passes to h as the whole function
+-- λ xs' z' → δ-length z' xs', a call that is no part of the pattern x • xs. Here h takes IH
+-- itself, with Agda's clauses, and δ-length computes it at xs. The generated helpers that call
+-- δ-length are dropped, and what II₅ and II₆ do with IH is written out.
+-- drops: IH h₆ II₅ II₆
+abbrev δ-length-h {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (d' : is-discrete' {𝓤} X) → (z : X) → (x : X) → (xs : List {𝓤} X) → (IH : (Order-ℕ-ℕ).◌≤◌ (length {𝓤} {X = X} (δ {𝓤} {X = X} d' z xs)) (length {𝓤} {X = X} xs)) → (x' : is-decidable {𝓤} (◌＝◌ {𝓤} {X = X} z x)) → (Order-ℕ-ℕ).◌≤◌ (length {𝓤} {X = X} (δ {𝓤} {X = X} d' z (◌∷◌ x xs))) (succ (length {𝓤} {X = X} xs))
+δ-length-h fe {X = X} d' _ _ xs IH (inl (refl {x = z})) = transport⁻¹ {0, 0} {X = ℕ} (λ section. (Order-ℕ-ℕ).◌≤◌ section (succ (length {𝓤} {X = X} xs))) {x = length {𝓤} {X = X} (δ {𝓤} {X = X} d' z (◌∷◌ z xs))} {y = length {𝓤} {X = X} (δ {𝓤} {X = X} d' z xs)} (I₆ {𝓤} {X = X} d' xs z) (≤-trans (length {𝓤} {X = X} (δ {𝓤} {X = X} d' z xs)) (length {𝓤} {X = X} xs) (succ (length {𝓤} {X = X} xs)) IH (≤-succ (length {𝓤} {X = X} xs)))
+δ-length-h fe {X = X} d' z x xs IH (inr u) = transport⁻¹ {0, 0} {X = ℕ} (λ section. (Order-ℕ-ℕ).◌≤◌ section (succ (length {𝓤} {X = X} xs))) {x = length {𝓤} {X = X} (δ {𝓤} {X = X} d' z (◌∷◌ x xs))} {y = length {𝓤} {X = X} (◌∷◌ x (δ {𝓤} {X = X} d' z xs))} (I₇ {𝓤} fe {X = X} d' z x xs u) IH
+
+abbrev pub δ-length {𝓤} : (fe : Fun-Ext {𝓤, 0}) → {X : ◌̇ {𝓤}} → (d' : is-discrete' {𝓤} X) → (z : X) → (xs : List {𝓤} X) → (Order-ℕ-ℕ).◌≤◌ (length {𝓤} {X = X} (δ {𝓤} {X = X} d' z xs)) (length {𝓤} {X = X} xs)
+δ-length fe {X = X} d' z [] = record {  }
+δ-length fe {X = X} d' z (◌∷◌ x xs) = δ-length-h {𝓤} fe {X = X} d' z x xs (δ-length {𝓤} fe {X = X} d' z xs) ((d').discrete'-gives-discrete z x)

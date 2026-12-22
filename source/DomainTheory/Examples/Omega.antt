@@ -17,7 +17,6 @@ from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use is-decidable, ¬◌
-from VibeTopology.MLTT.Pi use domain
 from VibeTopology.MLTT.Plus-Properties use +disjoint
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
@@ -176,12 +175,12 @@ abbrev pub in-image-of-κ-if-compact {𝓤} : (pt₀ : propositional-truncations
 in-image-of-κ-if-compact pt₀ pt₁ pt₂ pt₃ fe pe P P_cpt = PropositionalTruncation.∥∥-functor {𝓤, 𝓤 + 1} pt₀ pt₁ pt₃ {X = Sigma {𝓤, 𝓤} (I {𝓤} pt₀ pt₂ fe pe P P_cpt) (λ i. ◌⊑◌ {𝓤} P (α {𝓤} pt₀ pt₂ fe pe P P_cpt i))} {Y = Sigma {𝓤, 𝓤 + 1} (Bool {𝓤}) (λ b. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (κ {𝓤} b) P)} (goal {𝓤} pt₀ pt₂ fe pe P P_cpt) (claim {𝓤} pt₀ pt₂ fe pe P P_cpt)
 
 -- @generated I₂-split
-abbrev pub I₂-split {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → (c : is-compact {𝓤, 𝓤 + 1, 𝓤} pt₀ pt₀ (Ω-DCPO {𝓤} pt₀ pt₁ fe pe) P) → (pr₁ : domain {𝓤, 𝓤 + 1} (Bool {𝓤}) (λ x. Ω {𝓤}) (κ {𝓤})) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (κ {𝓤} pr₁) P) → ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊤ {𝓤}))
+abbrev pub I₂-split {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → (c : is-compact {𝓤, 𝓤 + 1, 𝓤} pt₀ pt₀ (Ω-DCPO {𝓤} pt₀ pt₁ fe pe) P) → (pr₁ : Bool {𝓤}) → (pr₂ : ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (κ {𝓤} pr₁) P) → ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊤ {𝓤}))
 I₂-split pt₀ pt₁ fe pe _ c (inl _) refl = inl (refl {x = κ {𝓤} (inl record {  })})
 I₂-split pt₀ pt₁ fe pe _ c (inr _) refl = inr (refl {x = κ {𝓤} (inr record {  })})
 
 -- @generated I₂
-abbrev pub I₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → (c : is-compact {𝓤, 𝓤 + 1, 𝓤} pt₀ pt₀ (Ω-DCPO {𝓤} pt₀ pt₁ fe pe) P) → (x : Sigma {𝓤, 𝓤 + 1} (domain {𝓤, 𝓤 + 1} (Bool {𝓤}) (λ x. Ω {𝓤}) (κ {𝓤})) (λ b. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (κ {𝓤} b) P)) → ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊤ {𝓤}))
+abbrev pub I₂ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → (c : is-compact {𝓤, 𝓤 + 1, 𝓤} pt₀ pt₀ (Ω-DCPO {𝓤} pt₀ pt₁ fe pe) P) → (x : Sigma {𝓤, 𝓤 + 1} (Bool {𝓤}) (λ b. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (κ {𝓤} b) P)) → ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊤ {𝓤}))
 I₂ pt₀ pt₁ fe pe P c x8 = I₂-split {𝓤} pt₀ pt₁ fe pe P c (x8).pr₁ (x8).pr₂
 
 -- @generated I₁₁
@@ -190,7 +189,7 @@ I₁₁ pt₀ pt₁ fe pe _ c refl = λ e. 𝟘-is-not-𝟙 {𝓤} (ap {𝓤 + 1
 
 -- @generated I₁
 abbrev pub I₁ {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → (x : is-compact {𝓤, 𝓤 + 1, 𝓤} pt₀ pt₀ (Ω-DCPO {𝓤} pt₀ pt₂ fe pe) P) → ◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊤ {𝓤}))
-I₁ pt₀ pt₁ pt₂ pt₃ pt₄ fe pe P c = (pt₄).∥∥-rec (Sigma {𝓤, 𝓤 + 1} (domain {𝓤, 𝓤 + 1} (Bool {𝓤}) (λ x. Ω {𝓤}) (κ {𝓤})) (λ b. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (κ {𝓤} b) P)) (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊤ {𝓤}))) (+-is-prop {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊥ {𝓤})} (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊤ {𝓤})) (Ω-is-set {𝓤} fe pe P (⊥ {𝓤})) (Ω-is-set {𝓤} fe pe P (⊤ {𝓤})) (I₁₁ {𝓤} pt₀ pt₂ fe pe P c)) (I₂ {𝓤} pt₀ pt₂ fe pe P c) (in-image-of-κ-if-compact {𝓤} pt₀ pt₁ pt₂ pt₃ fe pe P c)
+I₁ pt₀ pt₁ pt₂ pt₃ pt₄ fe pe P c = (pt₄).∥∥-rec (Sigma {𝓤, 𝓤 + 1} (Bool {𝓤}) (λ b. ◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} (κ {𝓤} b) P)) (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊤ {𝓤}))) (+-is-prop {𝓤 + 1, 𝓤 + 1} {X = ◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊥ {𝓤})} (◌＝◌ {𝓤 + 1} {X = Ω {𝓤}} P (⊤ {𝓤})) (Ω-is-set {𝓤} fe pe P (⊥ {𝓤})) (Ω-is-set {𝓤} fe pe P (⊤ {𝓤})) (I₁₁ {𝓤} pt₀ pt₂ fe pe P c)) (I₂ {𝓤} pt₀ pt₂ fe pe P c) (in-image-of-κ-if-compact {𝓤} pt₀ pt₁ pt₂ pt₃ fe pe P c)
 
 -- @generated compact-iff-empty-or-unit
 abbrev pub compact-iff-empty-or-unit {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₁ {𝓤 + 1}) → (pt₂ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (pt₃ : propositional-truncations-exist₂ {𝓤, 𝓤 + 1} pt₀) → (pt₄ : propositional-truncations-exist₂ {𝓤 + 1, 𝓤 + 1} pt₁) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → ◌↔◌ {𝓤 + 1, 𝓤 + 1} (is-compact {𝓤, 𝓤 + 1, 𝓤} pt₀ pt₀ (Ω-DCPO {𝓤} pt₀ pt₂ fe pe) P) (◌+◌ {𝓤 + 1, 𝓤 + 1} (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊥ {𝓤})) (◌＝◌ {𝓤 + 1} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤} {X = ◌̇ {𝓤}} (is-prop {𝓤})} P (⊤ {𝓤})))
@@ -247,7 +246,7 @@ abbrev pub ∥◌∥ {𝓤 𝓤₁} : (pt : propositional-truncations-exist₁ {
 ∥◌∥ pt x = (pt).∥◌∥ x
 
 -- @generated inh
-abbrev pub inh {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → ∥◌∥ {𝓤, 𝓤} pt₀ (domain {𝓤, 𝓤 + 1} (Sigma {𝓤, 𝓤} (Bool {𝓤}) (λ b. ◌⊑◌ {𝓤} (κ {𝓤} b) P)) (λ x. Ω {𝓤}) (κ⁺ {𝓤} P))
+abbrev pub inh {𝓤} : (pt₀ : propositional-truncations-exist₁ {𝓤}) → (pt₁ : propositional-truncations-exist₂ {𝓤, 𝓤} pt₀) → (fe : Fun-Ext {𝓤, 𝓤}) → (pe : Prop-Ext {𝓤}) → (P : Ω {𝓤}) → ∥◌∥ {𝓤, 𝓤} pt₀ (Sigma {𝓤, 𝓤} (Bool {𝓤}) (λ b. ◌⊑◌ {𝓤} (κ {𝓤} b) P))
 inh pt₀ pt₁ fe pe P = (pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = ◌+◌ {𝓤, 𝓤} (𝟙 {𝓤}) (𝟙 {𝓤})} (λ b. ◌⊑◌ {𝓤} (κ {𝓤} b) P)) record { pr₁ = inl record {  } ; pr₂ = ⊥-is-least {𝓤, 𝓤 + 1, 𝓤} pt₀ pt₀ (Ω-DCPO⊥ {𝓤} pt₀ pt₁ fe pe) P }
 
 -- @generated κ⁺-is-directed

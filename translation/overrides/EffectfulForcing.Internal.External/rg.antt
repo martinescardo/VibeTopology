@@ -1,0 +1,3 @@
+-- OVERRIDE (hand-written): see the override of main-lemma.
+abbrev pub rg : {Γ : Cxt} → {σ : type} → (a : T Γ (◌⇒◌ ι (◌⇒◌ σ σ))) → (b : T Γ σ) → (t : T Γ ι) → (α : Baire) → (xs : 【◌】 Γ) → (ys : B【◌】 Γ) → (cr : Rs Γ α xs ys) → (k : ℕ) → R σ α (g {Γ = Γ} {σ = σ} a b t α xs ys cr k) (g' {Γ = Γ} {σ = σ} a b t α xs ys cr k)
+rg {Γ = Γ} {σ = σ} a b t α xs ys cr k = rg-h {Γ = Γ} {σ = σ} a b t α xs ys cr (main-lemma {Γ = Γ} {σ = (◌⇒◌ ι (◌⇒◌ σ σ))} a α xs ys cr) (main-lemma {Γ = Γ} {σ = σ} b α xs ys cr) k

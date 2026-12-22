@@ -45,7 +45,7 @@ group-is-singl-is-triv' G is = record { pr₁ = self-pr₁ ; pr₂ = self-pr₂ 
   self-pr₁ : ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} (triv {𝓤}) → ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G
   self-pr₁ = λ x. unit {𝓤} G
   self-pr₂ : is-iso {𝓤, 𝓤} (triv {𝓤}) G self-pr₁
-  self-pr₂ = record { pr₁ = record { pr₁ = record { pr₁ = λ a. record {  } ; pr₂ = λ x. ◌∙◌ {𝓤} {X = ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G} {x = self-pr₁ record {  }} {y = c₁ {𝓤} G is} {z = x} (p₁ {𝓤} G is) ((is).pr₂ x) } ; pr₂ = record { pr₁ = λ a. record {  } ; pr₂ = λ *. refl {x = record {  }} } } ; pr₂ = λ x y. triv-initial-is-hom {𝓤, 𝓤} G x y }
+  self-pr₂ = record { pr₁ = record { pr₁ = record { pr₁ = λ a. record {  } ; pr₂ = λ x. ◌∙◌ {𝓤} {X = ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G} {x = unit {𝓤} G} {y = c₁ {𝓤} G is} {z = x} (p₁ {𝓤} G is) ((is).pr₂ x) } ; pr₂ = record { pr₁ = λ a. record {  } ; pr₂ = λ *. refl {x = record {  }} } } ; pr₂ = λ x y. triv-initial-is-hom {𝓤, 𝓤} G x y }
 
 -- @generated c
 abbrev pub c {𝓤} : (G : Group {𝓤}) → (is : is-singleton {𝓤} (⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G)) → ⟨◌⟩ {𝓤, 𝓤} {S = Group-structure {𝓤}} G

@@ -1,0 +1,2 @@
+declaration	status	detail	generated signature
+TTT-optimal-play†	blocked-by:optimal-play†		abbrev pub TTT-optimal-play† : (x : Fun-Ext) → Games⋅TypeTrees.Path {0} TTT-tree

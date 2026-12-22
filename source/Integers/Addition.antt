@@ -233,3 +233,7 @@ abbrev pub ℤ-pred-is-minus-one : (x : ℤ) → ◌＝◌ {0} {X = ℤ} (pred�
 abbrev pub ℤ-zero-right-neutral : (x : ℤ) → ◌＝◌ {0} {X = ℤ} (◌+◌ x (pos zero)) x
 ℤ-zero-right-neutral x = refl {x = ◌+◌ x (pos zero)}
 
+-- @generated ℤ+-rearrangement
+abbrev pub ℤ+-rearrangement : (a : ℤ) → (b : ℤ) → (c : ℤ) → ◌＝◌ {0} {X = ℤ} (◌+◌ (◌+◌ a c) b) (◌+◌ a (◌+◌ b c))
+ℤ+-rearrangement a b c = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (◌+◌ a c) b) {y = ◌+◌ a (◌+◌ c b)} {z = ◌+◌ a (◌+◌ b c)} (ℤ+-assoc a c b) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ a (◌+◌ c b)) {y = ◌+◌ a (◌+◌ b c)} {z = ◌+◌ a (◌+◌ b c)} (ap {0, 0} {X = ℤ} {Y = ℤ} (◌+◌ a) {x = ◌+◌ c b} {x' = ◌+◌ b c} (ℤ+-comm c b)) (refl {x = ◌+◌ a (◌+◌ b c)}))
+

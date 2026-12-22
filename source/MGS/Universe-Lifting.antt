@@ -7,7 +7,7 @@ from VibeTopology.MGS.Equivalence-Constructions use Eq-Eq-cong', ≃-Sym
 from VibeTopology.MGS.Equivalences use equivs-are-invertible, invertibility-gives-≃, invertible, invertibles-are-equivs, is-equiv, Σ-cong, ≃-sym, ◌≃◌, ◌≃⟨◌⟩◌, ◌■
 from VibeTopology.MGS.FunExt-from-Univalence use dfunext, univalence-gives-dfunext
 from VibeTopology.MGS.HAE use invertibles-are-haes, is-hae
-from VibeTopology.MGS.MLTT use -Σ, ap, transport, type-of, Π, Σ-induction, ◌∼◌
+from VibeTopology.MGS.MLTT use -Σ, ap, transport, Π, Σ-induction, ◌∼◌
 from VibeTopology.MGS.Solved-Exercises use equiv-to-subsingleton
 from VibeTopology.MGS.Subsingleton-Theorems use Univalence
 from VibeTopology.MGS.Univalence use Eq→Id, Id→Eq, is-univalent, univalence-≃
@@ -271,6 +271,22 @@ global-≃-ap'⁼ ua A₀ A₁ A₂ φ₀ φ₁ X Y e' = ◌≃⟨◌⟩◌ {�
 abbrev pub global-≃-ap {𝓤 𝓥} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (A₀ : global-property-of-types {𝓤}) → (A₁ : global-property-of-types {𝓤 ⊔ 𝓥}) → (A₂ : global-property-of-types {𝓥}) → (-₀ : cumulative {𝓤, 𝓥} A₀ A₁) → (-₁ : cumulative {𝓥, 𝓤} A₂ A₁) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (x : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤, 𝓥} (A₀ X) (A₂ Y)
 global-≃-ap ua A₀ A₁ A₂ -₀ -₁ X Y x = global-≃-ap'⁼ {𝓤, 𝓥} ua A₀ A₁ A₂ -₀ -₁ X Y x
 
+-- @generated dᵖ⁺
+abbrev pub dᵖ⁺ {𝓤 𝓥 F} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y)
+dᵖ⁺ X Y e' = ◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) X (Lift {𝓥, 𝓤} Y) (Lift-≃ {𝓤, 𝓥} X) (◌≃⟨◌⟩◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} X Y (Lift {𝓥, 𝓤} Y) e' (◌≃⟨◌⟩◌ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} Y (Lift {𝓥, 𝓤} Y) (Lift {𝓥, 𝓤} Y) (≃-sym {𝓤 ⊔ 𝓥, 𝓥} (Lift {𝓥, 𝓤} Y) Y (Lift-≃ {𝓥, 𝓤} Y)) (◌■ {𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y))))
+
+-- @generated pᵖ⁺
+abbrev pub pᵖ⁺ {𝓤 𝓥 F} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y)
+pᵖ⁺ ua X Y e' = Eq→Id {𝓤 ⊔ 𝓥} ua (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y) (dᵖ⁺ {𝓤, 𝓥, F} X Y e')
+
+-- @generated dᵖ⁼
+abbrev pub dᵖ⁼ {𝓤 𝓥 F} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y)
+dᵖ⁼ X Y e' = ◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) X (Lift {𝓥, 𝓤} Y) (Lift-≃ {𝓤, 𝓥} X) (◌≃⟨◌⟩◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} X Y (Lift {𝓥, 𝓤} Y) e' (◌≃⟨◌⟩◌ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} Y (Lift {𝓥, 𝓤} Y) (Lift {𝓥, 𝓤} Y) (≃-sym {𝓤 ⊔ 𝓥, 𝓥} (Lift {𝓥, 𝓤} Y) Y (Lift-≃ {𝓥, 𝓤} Y)) (◌■ {𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y))))
+
+-- @generated pᵖ⁼
+abbrev pub pᵖ⁼ {𝓤 𝓥 F} : (ua : Univalence {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y)
+pᵖ⁼ ua X Y e' = Eq→Id {𝓤 ⊔ 𝓥} ua (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y) (dᵖ⁼ {𝓤, 𝓥, F} X Y e')
+
 -- @generated d⁺
 abbrev pub d⁺ {𝓤 𝓥} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (e' : ◌≃◌ {𝓤, 𝓥} X Y) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) (Lift {𝓥, 𝓤} Y)
 d⁺ X Y e' = ◌≃⟨◌⟩◌ {𝓤 ⊔ 𝓥, 𝓤, 𝓤 ⊔ 𝓥} (Lift {𝓤, 𝓥} X) X (Lift {𝓥, 𝓤} Y) (Lift-≃ {𝓤, 𝓥} X) (◌≃⟨◌⟩◌ {𝓤, 𝓥, 𝓤 ⊔ 𝓥} X Y (Lift {𝓥, 𝓤} Y) e' (◌≃⟨◌⟩◌ {𝓥, 𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} Y (Lift {𝓥, 𝓤} Y) (Lift {𝓥, 𝓤} Y) (≃-sym {𝓤 ⊔ 𝓥, 𝓥} (Lift {𝓥, 𝓤} Y) Y (Lift-≃ {𝓥, 𝓤} Y)) (◌■ {𝓤 ⊔ 𝓥} (Lift {𝓥, 𝓤} Y))))
@@ -300,16 +316,16 @@ abbrev pub lower-lift {𝓤 𝓥} : {X : ◌̇ {𝓤}} → (x : X) → ◌＝◌
 lower-lift {X = X} = λ x. refl {x = x}
 
 -- @generated type-of-Lift
-abbrev pub type-of-Lift {𝓤 𝓥} : ◌＝◌ {(𝓤 + 2) ⊔ (𝓥 + 2)} {X = Type ((𝓤 + 1) ⊔ (𝓥 + 1))} (type-of {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤} → ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥})) (◌̇ {𝓤} → ◌̇ {𝓤 ⊔ 𝓥})
-type-of-Lift = refl {x = type-of {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤} → ◌̇ {𝓤 ⊔ 𝓥}} (Lift {𝓤, 𝓥})}
+abbrev pub type-of-Lift {𝓤 𝓥} : ◌＝◌ {(𝓤 + 2) ⊔ (𝓥 + 2)} {X = Type ((𝓤 + 1) ⊔ (𝓥 + 1))} (◌̇ {𝓤} → ◌̇ {𝓤 ⊔ 𝓥}) (◌̇ {𝓤} → ◌̇ {𝓤 ⊔ 𝓥})
+type-of-Lift = refl {x = ◌̇ {𝓤} → ◌̇ {𝓤 ⊔ 𝓥}}
 
 -- @generated type-of-lift
-abbrev pub type-of-lift {𝓤 𝓥} : {X : ◌̇ {𝓤}} → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (type-of {𝓤 ⊔ 𝓥} {X = X → Lift {𝓤, 𝓥} X} (λ lower. record { lower = lower })) (X → Lift {𝓤, 𝓥} X)
-type-of-lift {X = X} = refl {x = type-of {𝓤 ⊔ 𝓥} {X = X → Lift {𝓤, 𝓥} X} (λ lower. record { lower = lower })}
+abbrev pub type-of-lift {𝓤 𝓥} : {X : ◌̇ {𝓤}} → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (X → Lift {𝓤, 𝓥} X) (X → Lift {𝓤, 𝓥} X)
+type-of-lift {X = X} = refl {x = X → Lift {𝓤, 𝓥} X}
 
 -- @generated type-of-lower
-abbrev pub type-of-lower {𝓤 𝓥} : {X : ◌̇ {𝓤}} → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (type-of {𝓤 ⊔ 𝓥} {X = Lift {𝓤, 𝓥} X → X} (λ r. (r).lower)) (Lift {𝓤, 𝓥} X → X)
-type-of-lower {X = X} = refl {x = type-of {𝓤 ⊔ 𝓥} {X = Lift {𝓤, 𝓥} X → X} (λ r. (r).lower)}
+abbrev pub type-of-lower {𝓤 𝓥} : {X : ◌̇ {𝓤}} → ◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = Type (𝓤 ⊔ 𝓥)} (Lift {𝓤, 𝓥} X → X) (Lift {𝓤, 𝓥} X → X)
+type-of-lower {X = X} = refl {x = Lift {𝓤, 𝓥} X → X}
 
 -- @generated univalence→''-dual
 abbrev pub univalence→''-dual {𝓤 𝓥} : (x : is-univalent {𝓤 ⊔ 𝓥}) → (Y : ◌̇ {𝓤}) → is-subsingleton {(𝓤 + 1) ⊔ (𝓥 + 1)} (-Σ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ 𝓥} (◌̇ {𝓤 ⊔ 𝓥}) (λ X. ◌≃◌ {𝓤 ⊔ 𝓥, 𝓤} X Y))

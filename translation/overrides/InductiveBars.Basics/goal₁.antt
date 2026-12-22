@@ -1,0 +1,10 @@
+from VibeTopology.Naturals.Order use ≤-trans
+
+-- OVERRIDE (hand-written). In Agda, goal uses the induction hypothesis ihs (α 0), and its rs'
+-- compares the length of the list it gives with the bound m, which is computed from ihs. The
+-- translation passes ihs (α 0) to goal and rs' as a second hypothesis, rec2 α, that is unrelated
+-- to the first, rec1, and so rs' has no proof. Here goal uses rec1 (α 0) throughout, and what
+-- rs' proves is written out in it.
+-- drops: rs'
+abbrev pub goal₁ {𝓥} : (V' : List {0} ℕ → ◌̇ {𝓥}) → (φ : (a : ℕ) → is-inductive-bar {0, 𝓥} {A = ℕ} (section₁ {0, 𝓥} {A = ℕ} V' a)) → (δ : ℕ → ℕ) → (rec1 : (i : ℕ) → (δ' : ℕ → ℕ) → Sigma {0, 𝓥} ℕ (λ m'. (α : ℕ → ℕ) → ◌≤¹◌ α δ' → Sigma {0, 𝓥} (List {0} ℕ) (λ s. ◌×'◌ {0, 𝓥} (◌≤ℕ◌ (length {0} {X = ℕ} s) m') (◌×'◌ {0, 𝓥} (◌extends◌ {0} {A = ℕ} α s) (◌∈◌ {0, 𝓥} {X = List {0} ℕ} s (λ s''. V' (◌++◌ {0} {X = ℕ} (◌∷◌ i []) s''))))))) → (rec2 : (α : ℕ → ℕ) → (δ' : ℕ → ℕ) → Sigma {0, 𝓥} ℕ (λ m'. (α' : ℕ → ℕ) → ◌≤¹◌ α' δ' → Sigma {0, 𝓥} (List {0} ℕ) (λ s. ◌×'◌ {0, 𝓥} (◌≤ℕ◌ (length {0} {X = ℕ} s) m') (◌×'◌ {0, 𝓥} (◌extends◌ {0} {A = ℕ} α' s) (◌∈◌ {0, 𝓥} {X = List {0} ℕ} s (λ s''. V' (◌++◌ {0} {X = ℕ} (◌∷◌ (α zero) []) s''))))))) → (α : ℕ → ℕ) → (x : ◌≤¹◌ α δ) → Sigma {0, 𝓥} (List {0} ℕ) (λ s. ◌×'◌ {0, 𝓥} (◌≤ℕ◌ (length {0} {X = ℕ} s) (succ (m {𝓥} V' φ δ rec1))) (◌×'◌ {0, 𝓥} (◌extends◌ {0} {A = ℕ} α s) (◌∈◌ {0, 𝓥} {X = List {0} ℕ} s V')))
+goal₁ V' φ δ rec1 rec2 α r = record { pr₁ = s' {𝓥} V' φ δ α r (rec1 (α zero)) ; pr₂ = record { pr₁ = ≤-trans (length {0} {X = ℕ} ((rec1 (α zero) (λ x. δ (succ x))).pr₂ (λ x. α (succ x)) (λ x. r (succ x))).pr₁) (μ {𝓥} V' φ δ rec1 (α zero)) (m {𝓥} V' φ δ rec1) ((rec1 (α zero) (λ x. δ (succ x))).pr₂ (λ x. α (succ x)) (λ x. r (succ x))).pr₂.pr₁ (upper {𝓥} V' φ δ rec1 (α zero) (r zero)) ; pr₂ = record { pr₁ = e' {𝓥} V' φ δ α r (rec1 (α zero)) ; pr₂ = ((rec1 (α zero) (λ x. δ (succ x))).pr₂ (λ x. α (succ x)) (λ x. r (succ x))).pr₂.pr₂.pr₂ } } }

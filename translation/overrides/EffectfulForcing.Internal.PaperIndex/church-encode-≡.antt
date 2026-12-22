@@ -1,0 +1,11 @@
+from VibeTopology.EffectfulForcing.MFPSAndVariations.Dialogue use β, η
+-- OVERRIDE (hand-written), church-encode-≡. In Agda, its where-function aux calls it at ϕ i'.
+-- Here church-encode-≡-aux takes that call as the parameter IH, a function of i', and
+-- church-encode-≡ passes it, with aux's hidden j bound by a λ, where the type of β≡ binds it
+-- explicitly. aux (its own override) is church-encode-≡-aux at church-encode-≡.
+abbrev church-encode-≡-aux : (A : Typeᵀ) → (ϕ : ℕ → D {0, 0, 0} ℕ ℕ ℕ) → (IH : (i' : ℕ) → ≡-syntax (𝒟ᵀ A ι) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ i')) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ i'))) → (i : ℕ) → (η₁ : 〖◌〗 (◌⇒◌ ι A)) → (η₂ : 〖◌〗 (◌⇒◌ ι A)) → (η≡ : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ ι A) η₁ η₂) → (β₁ : 〖◌〗 (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ ι A))) → (β₂ : 〖◌〗 (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ ι A))) → (β≡ : EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ ι A)) β₁ β₂) → (i' : ℕ) → {j : ℕ} → (x' : ◌＝◌ {0} {X = ℕ} i' j) → ≡-syntax A (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ i') η₁ β₁) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ j) η₂ β₂)
+church-encode-≡-aux A ϕ IH i η₁ η₂ η≡ β₁ β₂ β≡ i' refl = IH i' η₁ η₂ η≡ β₁ β₂ β≡
+
+abbrev pub church-encode-≡ : (A : Typeᵀ) → (d : 𝒟 ℕ) → ≡-syntax (𝒟ᵀ A ι) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) d) (church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) d)
+church-encode-≡ A (η n) = λ x₁ x₂ η≡ x₁' x₂' β≡. η≡ n n (refl {x = n})
+church-encode-≡ A (β ϕ i) = λ η₁ η₂ η≡ β₁ β₂ β≡. β≡ (λ x'. church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ x') η₁ β₁) (λ x'. church-encode {0, 0, 0, 0} {X = ℕ} {Y = ℕ} {Z = ℕ} (〖◌〗 A) (ϕ x') η₂ β₂) (λ i' j. church-encode-≡-aux A ϕ (λ i'. church-encode-≡ A (ϕ i')) i η₁ η₂ η≡ β₁ β₂ β≡ i' {j = j}) i i (refl {x = i})

@@ -6,11 +6,13 @@ from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
 from VibeTopology.Integers.Multiplication use negation-dist-over-mult, pos-multiplication-equiv-to-ℕ, ℤ*-assoc, ℤ*-comm, ℤ-zero-left-base, ◌*◌
 from VibeTopology.Integers.Negation use -◌
 from VibeTopology.Integers.Order use non-zero-multiplication, ℤ-mult-left-cancellable
-from VibeTopology.Integers.Type' use abs, from-is-zero, negsucc-not-pos, not-zero, pos-lc, pos-succ-not-zero
+from VibeTopology.Integers.Type' use abs, canonical-map-ℕ-to-ℤ, from-is-zero, negsucc-not-pos, negsucc-not-zero, not-zero, pos-lc, pos-succ-not-zero
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, ◌⁻¹, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Negation use ¬◌
+from VibeTopology.MLTT.Plus-Type use inl
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
@@ -18,8 +20,12 @@ from VibeTopology.Naturals.HCF use coprime, coprime-to-coprime', divbyhcf, hcf
 use VibeTopology.Naturals.Multiplication as Naturals⋅Multiplication
 from VibeTopology.Naturals.Multiplication use zero-left-base
 from VibeTopology.Naturals.Properties use positive-not-zero
+from VibeTopology.Notation.CanonicalMap use Canonical-Map
 from VibeTopology.Notation.General use ◌↔◌
-from VibeTopology.Rationals.Fractions use equiv-with-lowest-terms-is-equal, is-in-lowest-terms, is-in-lowest-terms-is-prop, ◌≈◌, 𝔽'
+from VibeTopology.Rationals.Fractions use canonical-map-ℤ-to-𝔽, equiv-with-lowest-terms-is-equal, is-in-lowest-terms, is-in-lowest-terms-is-prop, ◌≈◌, 𝔽', 𝔽-is-discrete
+from VibeTopology.TypeTopology.SigmaDiscrete use Σ-is-discrete
+from VibeTopology.UF.DiscreteAndSeparated use discrete-types-are-sets, is-discrete
+from VibeTopology.UF.Sets use is-set
 from VibeTopology.UF.Subsingletons use to-subtype-＝
 
 -- @generated ℚ
@@ -296,23 +302,23 @@ abbrev pub 1ℚ : ℚ
 abbrev pub 1/4 : ℚ
 1/4 = toℚ record { pr₁ = pos (succ zero) ; pr₂ = succ (succ (succ zero)) }
 
--- @generated I₄
-abbrev pub I₄ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos zero) (pos zero)) → ◌≈◌ record { pr₁ = pos zero ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero }
-I₄ a p e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (pos (succ zero))) {y = ◌*◌ (pos zero) (pos (succ zero))} {z = ◌*◌ (pos zero) (pos (succ a))} (refl {x = ◌*◌ (pos zero) (pos (succ zero))}) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos zero) {y = ◌*◌ (pos zero) (pos (succ a))} {z = ◌*◌ (pos zero) (pos (succ a))} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (pos (succ a))} {y = pos zero} (ℤ-zero-left-base (pos (succ a)))) (refl {x = ◌*◌ (pos zero) (pos (succ a))}))
+-- @generated I₆
+abbrev pub I₆ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos zero) (pos zero)) → ◌≈◌ record { pr₁ = pos zero ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero }
+I₆ a p e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (pos (succ zero))) {y = ◌*◌ (pos zero) (pos (succ zero))} {z = ◌*◌ (pos zero) (pos (succ a))} (refl {x = ◌*◌ (pos zero) (pos (succ zero))}) (◌＝⟨◌⟩◌ {0} {X = ℤ} (pos zero) {y = ◌*◌ (pos zero) (pos (succ a))} {z = ◌*◌ (pos zero) (pos (succ a))} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (pos (succ a))} {y = pos zero} (ℤ-zero-left-base (pos (succ a)))) (refl {x = ◌*◌ (pos zero) (pos (succ a))}))
 
--- @generated γ₈
-abbrev pub γ₈ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos zero) (pos zero)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p } 0ℚ
-γ₈ a p e = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p } {y = toℚ record { pr₁ = pos zero ; pr₂ = a }} {z = 0ℚ} (toℚ-to𝔽 record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p }) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos zero ; pr₂ = a }) {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (equiv→equality record { pr₁ = pos zero ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero } (I₄ a p e)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos zero ; pr₂ = zero }) {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (refl {x = toℚ record { pr₁ = pos zero ; pr₂ = zero }}) (refl {x = 0ℚ})))
+-- @generated γ₁₂
+abbrev pub γ₁₂ : (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos zero ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos zero) (pos zero)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p } 0ℚ
+γ₁₂ a p e = ◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ x. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p } {y = toℚ record { pr₁ = pos zero ; pr₂ = a }} {z = 0ℚ} (toℚ-to𝔽 record { pr₁ = record { pr₁ = pos zero ; pr₂ = a } ; pr₂ = p }) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos zero ; pr₂ = a }) {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (equiv→equality record { pr₁ = pos zero ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero } (I₆ a p e)) (◌＝⟨◌⟩◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos zero ; pr₂ = zero }) {y = toℚ record { pr₁ = pos zero ; pr₂ = zero }} {z = 0ℚ} (refl {x = toℚ record { pr₁ = pos zero ; pr₂ = zero }}) (refl {x = 0ℚ})))
 
--- @generated γ₇
-abbrev pub γ₇ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos (succ x)) (pos zero)) → 𝟘 {0}
-γ₇ x a p e = positive-not-zero x (pos-lc {x = succ x} {y = zero} e)
+-- @generated γ₁₀
+abbrev pub γ₁₀ : (x : ℕ) → (a : ℕ) → (p : is-in-lowest-terms record { pr₁ = pos (succ x) ; pr₂ = a }) → (e : ◌＝◌ {0} {X = ℤ} (pos (succ x)) (pos zero)) → 𝟘 {0}
+γ₁₀ x a p e = positive-not-zero x (pos-lc {x = succ x} {y = zero} e)
 
 -- @generated numerator-zero-is-zero-split
 abbrev pub numerator-zero-is-zero-split : (pr₁ : ℤ) → (pr₂ : ℕ) → (pr₂' : is-in-lowest-terms record { pr₁ = pr₁ ; pr₂ = pr₂ }) → (x : ◌＝◌ {0} {X = ℤ} pr₁ (pos zero)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pr₁ ; pr₂ = pr₂ } ; pr₂ = pr₂' } 0ℚ
 numerator-zero-is-zero-split (negsucc x) a p e = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = negsucc x ; pr₂ = a } ; pr₂ = p } 0ℚ} (negsucc-not-pos x zero e)
-numerator-zero-is-zero-split (pos (succ x)) a p e = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p } 0ℚ} (γ₇ x a p e)
-numerator-zero-is-zero-split (pos zero) a p e = γ₈ a p e
+numerator-zero-is-zero-split (pos (succ x)) a p e = 𝟘-elim {0, 0} {A = ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} record { pr₁ = record { pr₁ = pos (succ x) ; pr₂ = a } ; pr₂ = p } 0ℚ} (γ₁₀ x a p e)
+numerator-zero-is-zero-split (pos zero) a p e = γ₁₂ a p e
 
 -- @generated numerator-zero-is-zero
 abbrev pub numerator-zero-is-zero : (patternInTele0 : ℚ) → (x : ◌＝◌ {0} {X = ℤ} (patternInTele0).pr₁.pr₁ (pos zero)) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℤ} (λ v. ℕ)} is-in-lowest-terms} patternInTele0 0ℚ
@@ -333,4 +339,109 @@ abbrev pub ℚ-＝ : (patternInTele0 : ℚ) → (patternInTele1 : ℚ) → (x : 
 -- @generated 1/3
 abbrev pub 1/3 : ℚ
 1/3 = toℚ record { pr₁ = pos (succ zero) ; pr₂ = succ (succ zero) }
+
+-- @generated is-in-lowest-terms-is-discrete
+abbrev pub is-in-lowest-terms-is-discrete : (q' : 𝔽') → is-discrete {0} (is-in-lowest-terms q')
+is-in-lowest-terms-is-discrete q' α β = inl (is-in-lowest-terms-is-prop q' α β)
+
+-- @generated ℚ-is-discrete
+abbrev pub ℚ-is-discrete : is-discrete {0} ℚ
+ℚ-is-discrete = Σ-is-discrete {0, 0} {X = 𝔽'} is-in-lowest-terms 𝔽-is-discrete is-in-lowest-terms-is-discrete
+
+-- @generated ℚ-is-set
+abbrev pub ℚ-is-set : is-set {0} ℚ
+ℚ-is-set x y = discrete-types-are-sets {0} ℚ ℚ-is-discrete x y
+
+-- @generated canonical-map-𝔽-to-ℚ
+abbrev pub canonical-map-𝔽-to-ℚ : Canonical-Map {0, 0} 𝔽' ℚ
+canonical-map-𝔽-to-ℚ = record { ι = self-ι }
+  where
+  self-ι : 𝔽' → ℚ
+  self-ι = toℚ
+
+-- @generated ℤ-to-ℚ
+abbrev pub ℤ-to-ℚ : (x : ℤ) → ℚ
+ℤ-to-ℚ z = (canonical-map-𝔽-to-ℚ).ι ((canonical-map-ℤ-to-𝔽).ι z)
+
+-- @generated canonical-map-ℤ-to-ℚ
+abbrev pub canonical-map-ℤ-to-ℚ : Canonical-Map {0, 0} ℤ ℚ
+canonical-map-ℤ-to-ℚ = record { ι = self-ι }
+  where
+  self-ι : ℤ → ℚ
+  self-ι = ℤ-to-ℚ
+
+-- @generated ℕ-to-ℚ
+abbrev pub ℕ-to-ℚ : (x : ℕ) → ℚ
+ℕ-to-ℚ n = (canonical-map-ℤ-to-ℚ).ι ((canonical-map-ℕ-to-ℤ).ι n)
+
+-- @generated canonical-map-ℕ-to-ℚ
+abbrev pub canonical-map-ℕ-to-ℚ : Canonical-Map {0, 0} ℕ ℚ
+canonical-map-ℕ-to-ℚ = record { ι = self-ι }
+  where
+  self-ι : ℕ → ℚ
+  self-ι = ℕ-to-ℚ
+
+-- @generated γ₇
+abbrev pub γ₇ : (e : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} 0ℚ 1ℚ) → ◌＝◌ {0} {X = ℤ} (pos zero) (pos (succ zero))
+γ₇ e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (pos (succ zero))) {y = ◌*◌ (pos (succ zero)) (pos (succ zero))} {z = pos (succ zero)} (equality→equiv record { pr₁ = pos zero ; pr₂ = zero } record { pr₁ = pos (succ zero) ; pr₂ = zero } e) (refl {x = pos (succ zero)})
+
+-- @generated ℚ-zero-not-one
+abbrev pub ℚ-zero-not-one : ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} 0ℚ 1ℚ)
+ℚ-zero-not-one e = positive-not-zero zero (◌⁻¹ {0} {X = ℕ} {x = zero} {y = succ zero} (pos-lc {x = zero} {y = succ zero} (γ₇ e)))
+
+-- @generated 1/5
+abbrev pub 1/5 : ℚ
+1/5 = toℚ record { pr₁ = pos (succ zero) ; pr₂ = succ (succ (succ (succ zero))) }
+
+-- @generated 4/5
+abbrev pub 4/5 : ℚ
+4/5 = toℚ record { pr₁ = pos (succ (succ (succ (succ zero)))) ; pr₂ = succ (succ (succ (succ zero))) }
+
+-- @generated 2/5
+abbrev pub 2/5 : ℚ
+2/5 = toℚ record { pr₁ = pos (succ (succ zero)) ; pr₂ = succ (succ (succ (succ zero))) }
+
+-- @generated 3/4
+abbrev pub 3/4 : ℚ
+3/4 = toℚ record { pr₁ = pos (succ (succ (succ zero))) ; pr₂ = succ (succ (succ zero)) }
+
+-- @generated I₄
+abbrev pub I₄ : (x : ℕ) → (a : ℕ) → (e : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos (succ x) ; pr₂ = a }) 0ℚ) → ◌≈◌ record { pr₁ = pos (succ x) ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero }
+I₄ x a e = equality→equiv record { pr₁ = pos (succ x) ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero } e
+
+-- @generated γ₈
+abbrev pub γ₈ : (x : ℕ) → (a : ℕ) → (e : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos (succ x) ; pr₂ = a }) 0ℚ) → ◌＝◌ {0} {X = ℤ} (pos (succ x)) (pos zero)
+γ₈ x a e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos (succ x)) {y = pos (succ x)} {z = pos zero} (refl {x = pos (succ x)}) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos (succ x)) (pos (succ zero))) {y = ◌*◌ (pos zero) (pos (succ a))} {z = pos zero} (I₄ x a e) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (pos (succ a))) {y = pos zero} {z = pos zero} (ℤ-zero-left-base (pos (succ a))) (refl {x = pos zero})))
+
+-- @generated ℚ-positive-not-zero
+abbrev pub ℚ-positive-not-zero : (x : ℕ) → (a : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = pos (succ x) ; pr₂ = a }) 0ℚ)
+ℚ-positive-not-zero x a e = pos-succ-not-zero x (γ₈ x a e)
+
+-- @generated 3/5
+abbrev pub 3/5 : ℚ
+3/5 = toℚ record { pr₁ = pos (succ (succ (succ zero))) ; pr₂ = succ (succ (succ (succ zero))) }
+
+-- @generated -1ℚ
+abbrev pub -1ℚ : ℚ
+-1ℚ = toℚ record { pr₁ = negsucc zero ; pr₂ = zero }
+
+-- @generated q-has-qn
+abbrev pub q-has-qn : (q' : ℚ) → Sigma {0, 0} 𝔽' (λ q''. ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q' (toℚ q''))
+q-has-qn r = record { pr₁ = (r).pr₁ ; pr₂ = toℚ-to𝔽 record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂ } }
+
+-- @generated I₅
+abbrev pub I₅ : (x : ℕ) → (a : ℕ) → (e : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = negsucc x ; pr₂ = a }) 0ℚ) → ◌≈◌ record { pr₁ = negsucc x ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero }
+I₅ x a e = equality→equiv record { pr₁ = negsucc x ; pr₂ = a } record { pr₁ = pos zero ; pr₂ = zero } e
+
+-- @generated γ₉
+abbrev pub γ₉ : (x : ℕ) → (a : ℕ) → (e : ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = negsucc x ; pr₂ = a }) 0ℚ) → ◌＝◌ {0} {X = ℤ} (negsucc x) (pos zero)
+γ₉ x a e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (negsucc x) {y = negsucc x} {z = pos zero} (refl {x = negsucc x}) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (negsucc x) (pos (succ zero))) {y = ◌*◌ (pos zero) (pos (succ a))} {z = pos zero} (I₅ x a e) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (pos (succ a))) {y = pos zero} {z = pos zero} (ℤ-zero-left-base (pos (succ a))) (refl {x = pos zero})))
+
+-- @generated ℚ-negative-not-zero
+abbrev pub ℚ-negative-not-zero : (x : ℕ) → (a : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (toℚ record { pr₁ = negsucc x ; pr₂ = a }) 0ℚ)
+ℚ-negative-not-zero x a e = negsucc-not-zero x (γ₉ x a e)
+
+-- @generated ℚ⁴
+abbrev pub ℚ⁴ : ◌̇ {0 ⊔ 0}
+ℚ⁴ = ◌×'◌ {0, 0} ℚ (◌×'◌ {0, 0} ℚ (◌×'◌ {0, 0} ℚ ℚ))
 

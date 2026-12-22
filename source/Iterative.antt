@@ -1,4 +1,9 @@
+pub mod Finite
 pub mod Multisets
 pub mod Multisets-Addendum
+pub mod Multisets-HFLO
+pub mod Multisets-IdentificationExample
+pub mod Ordinals
+pub mod Ordinals-Addendum
 pub mod Sets
 pub mod Sets-Addendum

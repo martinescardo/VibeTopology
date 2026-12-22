@@ -14,7 +14,7 @@ use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use zero-is-not-one
 from VibeTopology.MLTT.Universes use ◌̇
-from VibeTopology.Notation.General use type-of, ◌↔◌
+from VibeTopology.Notation.General use ◌↔◌
 from VibeTopology.TypeTopology.DisconnectedTypes use is-connected₂
 from VibeTopology.TypeTopology.TotallySeparated use is-totally-separated
 from VibeTopology.UF.Base use happly
@@ -312,7 +312,7 @@ abbrev pub irrefutable-props-are-Π-compact-iff-WEM {𝓤} : (fe : Fun-Ext {𝓤
 irrefutable-props-are-Π-compact-iff-WEM fe = record { pr₁ = λ c. irrefutable-props-are-thinly-inhabited-gives-WEM {𝓤} fe (λ P' i ν'. Π-compact-nonempty-props-are-thinly-inhabited {𝓤} fe P' i (c P' i ν') ν') ; pr₂ = λ wem P' i ν'. thinly-inhabited-types-are-Π-compact {𝓤} fe P' (typal-WEM-gives-irrefutable-props-are-thinly-inhabited {𝓤} fe wem P' i ν') }
 
 -- @generated I
-abbrev pub I {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x : type-of {𝓤} {X = MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = is-empty {𝓤} X → ◌＝◌ {𝓤} {X = X → 𝟚} (σ₀ {𝓤} {X = X}) (σ₁ {𝓤} {X = X})} (λ x. ◌＝◌ {𝓤} {X = X → 𝟚} (σ₀ {𝓤} {X = X}) (σ₁ {𝓤} {X = X}) → is-empty {𝓤} X)} (emptiness-criterion {𝓤} fe X)) → ◌↔◌ {𝓤, 𝓤} (¬¬◌ {𝓤} X) (◌≠◌ {𝓤} {X = X → 𝟚} (σ₀ {𝓤} {X = X}) (σ₁ {𝓤} {X = X}))
+abbrev pub I {𝓤} : (fe : Fun-Ext {𝓤, 0}) → (X : ◌̇ {𝓤}) → (x : MLTT⋅Sigma-Type.Σ {𝓤, 𝓤} {X = is-empty {𝓤} X → ◌＝◌ {𝓤} {X = X → 𝟚} (σ₀ {𝓤} {X = X}) (σ₁ {𝓤} {X = X})} (λ x. ◌＝◌ {𝓤} {X = X → 𝟚} (σ₀ {𝓤} {X = X}) (σ₁ {𝓤} {X = X}) → is-empty {𝓤} X)) → ◌↔◌ {𝓤, 𝓤} (¬¬◌ {𝓤} X) (◌≠◌ {𝓤} {X = X → 𝟚} (σ₀ {𝓤} {X = X}) (σ₁ {𝓤} {X = X}))
 I fe X r = record { pr₁ = λ ν' e'. ν' ((r).pr₂ e') ; pr₂ = λ p x. p ((r).pr₁ x) }
 
 -- @generated nonemptiness-criterion

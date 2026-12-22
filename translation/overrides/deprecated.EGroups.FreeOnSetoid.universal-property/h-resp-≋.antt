@@ -1,0 +1,28 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+use VibeTopology.Groups.Free.free-group-construction
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.List use ◌++◌
+from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
+from VibeTopology.deprecated.EGroups.FreeOnSetoid.Defs use FA, finv, free-egroup-setoid, η, ∿-gives-≍, ≋-gives-≍, ≍-trans, ◌≋◌, ◌≍◌
+use VibeTopology.deprecated.EGroups.MediatingMap.free-group-mediating-map
+from VibeTopology.deprecated.EGroups.Setoid use Setoid, is-setoid-map, ∣◌∣
+from VibeTopology.deprecated.EGroups.Type' use E-assoc, E-inv, E-inv-left, E-inv-right, E-is-congruence, E-multiplication, E-refl, E-sym, E-trans, E-unit, E-unit-left, E-unit-right, EGroup, homs-preserve-inv, homs-preserve-unit, is-hom, underlying-relation, underlying-setoid, ⟨◌⟩
+use VibeTopology.deprecated.EGroups.Type'.E-group-theory
+from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Two-Properties use one-is-zero-elim, zero-is-one-elim
+from VibeTopology.deprecated.EGroups.Type'.E-group-theory use ≈-inv-cong
+-- OVERRIDE (hand-written). In Agda, the clauses match the bit inside the pair at the head of each
+-- list, ((₀ , a) • s), which agda2antt does not split. Here the clauses split the two lists, and
+-- the helper h-resp-≋-cons splits the two bits, given the pairs' components and the call at the
+-- tails.
+abbrev h-resp-≋-cons {𝓤 𝓥 𝓦} : (𝔸 : Setoid {𝓤, 𝓤}) → (𝓖 : EGroup {𝓥, 𝓦}) → (f : ∣◌∣ {𝓤, 𝓤} 𝔸 → ⟨◌⟩ {𝓥, 𝓦} 𝓖) → (f_resp : is-setoid-map {𝓤, 𝓤, 𝓥, 𝓦} 𝔸 (underlying-setoid {𝓥, 𝓦} 𝓖) f) → (s : FA {𝓤} 𝔸) → (t : FA {𝓤} 𝔸) → (m : 𝟚) → (n : 𝟚) → (a : ∣◌∣ {𝓤, 𝓤} 𝔸) → (b : ∣◌∣ {𝓤, 𝓤} 𝔸) → (e : ◌＝◌ {0} {X = 𝟚} m n) → (q : (𝔸).pr₂.pr₁ a b) → (IH : underlying-relation {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp t)) → underlying-relation {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp (◌∷◌ (record { pr₁ = m ; pr₂ = a }) s)) (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp (◌∷◌ (record { pr₁ = n ; pr₂ = b }) t))
+h-resp-≋-cons 𝔸 𝓖 f f_resp s t ₀ ₀ a b e q IH = E-is-congruence {𝓥, 𝓦} 𝓖 (f a) (f b) (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp t) (f_resp a b q) IH
+h-resp-≋-cons 𝔸 𝓖 f f_resp s t ₁ ₁ a b e q IH = E-is-congruence {𝓥, 𝓦} 𝓖 (E-inv {𝓥, 𝓦} 𝓖 (f a)) (E-inv {𝓥, 𝓦} 𝓖 (f b)) (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp t) (≈-inv-cong {𝓥, 𝓦} 𝓖 (f a) (f b) (f_resp a b q)) IH
+h-resp-≋-cons 𝔸 𝓖 f f_resp s t ₀ ₁ a b e q IH = zero-is-one-elim e
+h-resp-≋-cons 𝔸 𝓖 f f_resp s t ₁ ₀ a b e q IH = one-is-zero-elim e
+
+abbrev pub h-resp-≋ {𝓤 𝓥 𝓦} : (𝔸 : Setoid {𝓤, 𝓤}) → (𝓖 : EGroup {𝓥, 𝓦}) → (f : ∣◌∣ {𝓤, 𝓤} 𝔸 → ⟨◌⟩ {𝓥, 𝓦} 𝓖) → (f_resp : is-setoid-map {𝓤, 𝓤, 𝓥, 𝓦} 𝔸 (underlying-setoid {𝓥, 𝓦} 𝓖) f) → (s : FA {𝓤} 𝔸) → (t : FA {𝓤} 𝔸) → (x : ◌≋◌ {𝓤} 𝔸 s t) → underlying-relation {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp s) (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp t)
+h-resp-≋ 𝔸 𝓖 f f_resp [] [] x = E-refl {𝓥, 𝓦} 𝓖 (h {𝓤, 𝓥, 𝓦} 𝔸 𝓖 f f_resp [])
+h-resp-≋ 𝔸 𝓖 f f_resp [] (◌∷◌ z t) x = 𝟘-elim x
+h-resp-≋ 𝔸 𝓖 f f_resp (◌∷◌ y s) [] x = 𝟘-elim x
+h-resp-≋ 𝔸 𝓖 f f_resp (◌∷◌ y s) (◌∷◌ z t) x = h-resp-≋-cons 𝔸 𝓖 f f_resp s t (y).pr₁ (z).pr₁ (y).pr₂ (z).pr₂ (x).pr₁ (x).pr₂.pr₁ (h-resp-≋ 𝔸 𝓖 f f_resp s t (x).pr₂.pr₂)

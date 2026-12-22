@@ -1,0 +1,7 @@
+pub mod CommutativeLoopSpaces
+pub mod Majority
+pub mod Majority-streamlined
+pub mod Semilattices
+pub mod Semilattices-streamlined
+pub mod SimpleCaseOfWillard
+pub mod WeakNearUnanimity

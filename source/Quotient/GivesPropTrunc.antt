@@ -28,7 +28,7 @@ abbrev pub ∥∥-is-prop {𝓤} : (sq₀ : general-set-quotients-exist⁼₂ {�
 
 -- @generated propositional-truncations-from-set-quotients₁
 abbrev pub propositional-truncations-from-set-quotients₁ {𝓤} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 0, 𝓤} sq₀) → (fe : Fun-Ext {𝓤, 𝓤}) → propositional-truncations-exist₁ {𝓤}
-propositional-truncations-from-set-quotients₁ sq₀ sq₁ fe = record { ∥◌∥ = ∥◌∥ {𝓤} sq₀ ; ∥∥-is-prop = λ X. ∥∥-is-prop {𝓤} sq₀ sq₁ X fe ; ∣◌∣ = λ X. ∣◌∣ {𝓤} sq₀ {X = X} }
+propositional-truncations-from-set-quotients₁ sq₀ sq₁ fe = record { ∥◌∥ = λ x. ∥◌∥ {𝓤} sq₀ x ; ∥∥-is-prop = λ X. ∥∥-is-prop {𝓤} sq₀ sq₁ X fe ; ∣◌∣ = λ X x. ∣◌∣ {𝓤} sq₀ {X = X} x }
 
 -- @generated ∥∥-rec
 abbrev pub ∥∥-rec {𝓤 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 0, 𝓥} sq₀) → {X : ◌̇ {𝓤}} → {P : ◌̇ {𝓥}} → (x : is-prop {𝓥} P) → (x' : X → P) → (x'' : ∥◌∥ {𝓤} sq₀ X) → P
@@ -36,5 +36,5 @@ abbrev pub ∥∥-rec {𝓤 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {
 
 -- @generated propositional-truncations-from-set-quotients₂
 abbrev pub propositional-truncations-from-set-quotients₂ {𝓤 𝓥} : (sq₀ : general-set-quotients-exist⁼₂ {𝓤, 0}) → (sq₁ : general-set-quotients-exist⁼₃ {𝓤, 0, 𝓤} sq₀) → (fe : Fun-Ext {𝓤, 𝓤}) → (sq₂ : general-set-quotients-exist⁼₃ {𝓤, 0, 𝓥} sq₀) → propositional-truncations-exist₂ {𝓤, 𝓥} (propositional-truncations-from-set-quotients₁ {𝓤} sq₀ sq₁ fe)
-propositional-truncations-from-set-quotients₂ sq₀ sq₁ fe sq₂ = record { ∥∥-rec = λ X P. ∥∥-rec {𝓤, 𝓥} sq₀ sq₂ {X = X} {P = P} }
+propositional-truncations-from-set-quotients₂ sq₀ sq₁ fe sq₂ = record { ∥∥-rec = λ X P x x' x''. ∥∥-rec {𝓤, 𝓥} sq₀ sq₂ {X = X} {P = P} x x' x'' }
 

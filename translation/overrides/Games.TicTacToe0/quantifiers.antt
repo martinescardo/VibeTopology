@@ -1,0 +1,11 @@
+-- OVERRIDE (hand-written), quantifiers and its with-function with-396, as tree and with-238: quantifiers-with
+-- receives quantifiers at k as a function rec of the moves, quantifiers calls it at succ k, and with-396 (its own
+-- override) is quantifiers-with at quantifiers.
+abbrev quantifiers-with : (p' : Player) → (A : Matrix) → (k : ℕ) → (rec : (m : Move record { pr₁ = p' ; pr₂ = A }) → 𝓚 (tree (play record { pr₁ = p' ; pr₂ = A } m) k)) → (w : Bool) → (w' : ◌+◌ {0, 0} (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing)) (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0})} (λ x. ◌+◌ {0, 0} (◌+◌ {0, 0} (◌+◌ {0, 0} (𝟘 {0}) (𝟙 {0})) (𝟙 {0})) (𝟙 {0}))} (λ g. ◌＝◌ {0} {X = Maybe {0} Player} (A g) Nothing) → 𝟘 {0})) → 𝓚 (tree-with p' A (λ b'. tree b' k) w w')
+quantifiers-with p' A k rec true w' = record {  }
+quantifiers-with p' A k rec false (inl x) = record { pr₁ = quantifier p' (Move record { pr₁ = p' ; pr₂ = A }) (Move-compact record { pr₁ = p' ; pr₂ = A }) (Move-decidable record { pr₁ = p' ; pr₂ = A }) ; pr₂ = rec }
+quantifiers-with p' A k rec false (inr x) = record {  }
+
+abbrev pub quantifiers : (b : Board) → (k : ℕ) → 𝓚 (tree b k)
+quantifiers b zero = record {  }
+quantifiers r' (succ k) = quantifiers-with (r').pr₁ (r').pr₂ k (λ m. quantifiers (play r' m) k) (◌||◌ (◌||◌ (◌||◌ (◌||◌ (◌&&◌ (◌&&◌ (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inr record {  } }) (opponent (r').pr₁)) (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inl (inr record {  }) }) (opponent (r').pr₁))) (◌is◌ (opponent (r').pr₁) (r').pr₂ ((r').pr₂ record { pr₁ = inr record {  } ; pr₂ = inl (inl (inr record {  })) }) (opponent (r').pr₁))) (l₁ (opponent (r').pr₁) (r').pr₂)) (l₂ (opponent (r').pr₁) (r').pr₂)) (col (opponent (r').pr₁) (r').pr₂)) (diag (opponent (r').pr₁) (r').pr₂)) (Move-decidable r')

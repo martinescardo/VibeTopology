@@ -29,7 +29,11 @@ directories that it rests on about 2 hours.
 [`source/DomainTheory`](../source/DomainTheory/) and
 [`source/Locales`](../source/Locales/) took about 3 hours, 2¼ on the
 evening of 21 December and ¾ on the morning of 22 December, and their
-regeneration 1½ hours more.
+regeneration 1½ hours more. The rest of TypeTopology took about 6 hours
+of work on 22 December, [`deprecated`](../html/deprecated.html) about an hour, and the whole
+library, made again from scratch, two hours more, and one more for the
+last change. So the whole of TypeTopology's safe part was translated in
+three and a half days from the first question.
 
 ## Difficulties
 
@@ -74,7 +78,7 @@ regeneration 1½ hours more.
    TypeTopology, starting with MLTT, then
    [`source/TypeTopology`](../source/TypeTopology/), then
    [`source/Ordinals`](../source/Ordinals/) and
-   [`source/Groups`](../source/Groups/), with `source/TypeTopology` to
+   [`source/Groups`](../source/Groups/), with [`source/TypeTopology`](../source/TypeTopology/) to
    be completed before Ordinals, then
    [`source/Factorial`](../source/Factorial/),
    [`source/Fin`](../source/Fin/),
@@ -105,9 +109,16 @@ regeneration 1½ hours more.
    `E` of [`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html) and the 60 declarations that
    depend on it, and to install the rest of [`source/Various`](../source/Various/).
 10. **Shulman's splitting construction.** To restate the definition
-    `Shulman's-Splitting-Construction` of [`UF.Size`](../html/UF.Size.html), a statement in
+    [`Shulman's-Splitting-Construction`](../html/UF.Size.html#42140) of [`UF.Size`](../html/UF.Size.html), a statement in
     `𝓤ω`, without its hypothesis `Fun-Ext`, which every theorem that
     uses it assumes, as Claude recommended.
+11. **[`deprecated`](../html/deprecated.html) last.** To translate the rest of TypeTopology first
+    and leave its `deprecated` modules to the very end.
+12. **A public repository.** To make VibeTopology public on 22 December,
+    with a list of what is not done yet, and with this repository's
+    contributions limited to the translation itself, as
+    [`CONTRIBUTING.md`](../CONTRIBUTING.md) and
+    [`Human-declaration.md`](../Human-declaration.md) say.
 
 ## Decisions taken by Claude
 
@@ -144,7 +155,7 @@ regeneration 1½ hours more.
    rendered by their instances, and its own value, which AnTT has no
    type for, is left out.
 10. **All of [`source/Ordinals`](../source/Ordinals/) as roots.** The 76 modules of
-    `source/Ordinals` are listed one by one, as those of
+    [`source/Ordinals`](../source/Ordinals/) are listed one by one, as those of
     [`source/TypeTopology`](../source/TypeTopology/) are, since a module contributes its own
     declarations and what they use.
 11. **`Definition-7-2` by the translator.** A hand repair repeats the

@@ -1,4 +1,6 @@
 pub mod Addition
+pub mod Extension
+pub mod Functions
 pub mod Order
 pub mod Properties
 pub mod Type'

@@ -19,7 +19,6 @@ from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Naturals.ExitTruncation use minimal-witness
 from VibeTopology.Naturals.Order use Order-ℕ-ℕ, Strict-Order-ℕ-ℕ, less-not-bigger-or-equal, ≤-anti, ≤-is-prop-valued
-from VibeTopology.Notation.General use type-of
 from VibeTopology.NotionsOfDecidability.Decidable use map-decidable, ¬-preserves-decidability
 from VibeTopology.UF.DiscreteAndSeparated use discrete-types-are-cotransitive', 𝟚-is-discrete, 𝟚-is-set, 𝟚-is-¬¬-separated
 from VibeTopology.UF.Equiv use involution-swap, involutions-are-equivs, ⌜◌⌝, ◌≃◌
@@ -140,7 +139,7 @@ abbrev pub I₁ : (α : 𝟚ᴺ) → (β : 𝟚ᴺ) → (γ : 𝟚ᴺ) → (n : 
 I₁ α β γ n δ μ = discrete-types-are-cotransitive' {0} 𝟚 𝟚-is-discrete (α n) (β n) (γ n) δ
 
 -- @generated II₁
-abbrev pub II₁ : (α : 𝟚ᴺ) → (β : 𝟚ᴺ) → (γ : 𝟚ᴺ) → (n : ℕ) → (δ : ◌≠◌ {0} {X = 𝟚} (α n) (β n)) → (μ : (i : ℕ) → ◌≠◌ {0} {X = 𝟚} (α i) (β i) → (Order-ℕ-ℕ).◌≤◌ n i) → (x : type-of {0} {X = ◌+◌ {0, 0} (◌≠◌ {0} {X = 𝟚} (α n) (γ n)) (◌≠◌ {0} {X = 𝟚} (β n) (γ n))} (I₁ α β γ n δ μ)) → ◌+◌ {0, 0} (◌♯◌ α γ) (◌♯◌ β γ)
+abbrev pub II₁ : (α : 𝟚ᴺ) → (β : 𝟚ᴺ) → (γ : 𝟚ᴺ) → (n : ℕ) → (δ : ◌≠◌ {0} {X = 𝟚} (α n) (β n)) → (μ : (i : ℕ) → ◌≠◌ {0} {X = 𝟚} (α i) (β i) → (Order-ℕ-ℕ).◌≤◌ n i) → (x : ◌+◌ {0, 0} (◌≠◌ {0} {X = 𝟚} (α n) (γ n)) (◌≠◌ {0} {X = 𝟚} (β n) (γ n))) → ◌+◌ {0, 0} (◌♯◌ α γ) (◌♯◌ β γ)
 II₁ α β γ n δ μ (inl d) = inl (apartness-criterion α γ record { pr₁ = n ; pr₂ = d })
 II₁ α β γ n δ μ (inr d) = inr (apartness-criterion β γ record { pr₁ = n ; pr₂ = d })
 

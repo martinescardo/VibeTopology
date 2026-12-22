@@ -3,20 +3,29 @@
 
 from VibeTopology.MLTT.Id use ap, ◌⁻¹
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
+from VibeTopology.MLTT.Pi use Π
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.General use mapsto
-from VibeTopology.UF.Equiv use idtofun
+from VibeTopology.UF.Equiv use idtofun, is-equiv, ◌≃◌
 from VibeTopology.UF.FunExt use Fun-Ext
 from VibeTopology.UF.PropTrunc use propositional-truncations-exist₁, propositional-truncations-exist₂
 use VibeTopology.UF.PropTrunc.PropositionalTruncation
+use VibeTopology.UF.SIP-Examples.pointed-type
+use VibeTopology.UF.SIP-Examples.∞-hugemagma
+use VibeTopology.UF.SIP-Examples.∞-magma
+use VibeTopology.UF.SIP.sip
+use VibeTopology.UF.SIP.sip-join
+use VibeTopology.UF.SIP.sip-with-axioms
 from VibeTopology.UF.Sets use is-set
-from VibeTopology.UF.Subsingletons use Prop-Ext, is-prop, to-subtype-＝, ×-is-prop, 𝟙-is-prop
-from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop
+from VibeTopology.UF.Sets-Properties use being-set-is-prop
+from VibeTopology.UF.Subsingletons use Prop-Ext, is-prop, prop-criterion, to-subtype-＝, ×-is-prop, ×₈-is-prop, 𝟙-is-prop
+from VibeTopology.UF.Subsingletons-FunExt use being-prop-is-prop, implicit-Π-is-prop, Π-is-prop, Π₂-is-prop, Π₃-is-prop
 from VibeTopology.UF.SubtypeClassifier use holds-is-prop, Ω, ⊤, ◌holds
 from VibeTopology.UF.SubtypeClassifier-Properties use Ω-is-set
+from VibeTopology.UF.Univalence use is-univalent
 
 -- @generated ◌∧Ω◌
 abbrev pub ◌∧Ω◌ {𝓤} : (x : Ω {𝓤}) → (x' : Ω {𝓤}) → Ω {𝓤}
@@ -46,9 +55,9 @@ from-≤Ω r' r'' l p = γ {𝓤} (r').pr₁ (r').pr₂ (r'').pr₁ (r'').pr₂ 
 abbrev pub Ω₀ {𝓤 𝓥} : ◌̇ {(𝓤 ⊔ 𝓥) + 1}
 Ω₀ = Ω {𝓤 ⊔ 𝓥}
 
--- @generated δ
-abbrev pub δ {𝓤 𝓥} : {N : ◌̇ {𝓤}} → (𝕡 : N → Ω₀ {𝓤, 𝓥}) → (𝕦 : Ω₀ {𝓤, 𝓥}) → (φ : (n : N) → ◌≤Ω◌ {𝓤 ⊔ 𝓥} (𝕡 n) 𝕦) → (x : Sigma {𝓤, 𝓤 ⊔ 𝓥} N (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) → ◌holds {𝓤 ⊔ 𝓥} 𝕦
-δ {N = N} 𝕡 𝕦 φ r' = from-≤Ω {𝓤 ⊔ 𝓥} (𝕡 (r').pr₁) 𝕦 (φ (r').pr₁) (r').pr₂
+-- @generated δ₁
+abbrev pub δ₁ {𝓤 𝓥} : {N : ◌̇ {𝓤}} → (𝕡 : N → Ω₀ {𝓤, 𝓥}) → (𝕦 : Ω₀ {𝓤, 𝓥}) → (φ : (n : N) → ◌≤Ω◌ {𝓤 ⊔ 𝓥} (𝕡 n) 𝕦) → (x : Sigma {𝓤, 𝓤 ⊔ 𝓥} N (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) → ◌holds {𝓤 ⊔ 𝓥} 𝕦
+δ₁ {N = N} 𝕡 𝕦 φ r' = from-≤Ω {𝓤 ⊔ 𝓥} (𝕡 (r').pr₁) 𝕦 (φ (r').pr₁) (r').pr₂
 
 -- @generated Exists
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
@@ -56,7 +65,7 @@ Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
 -- @generated γ₇
 abbrev pub γ₇ {𝓤 𝓥} : (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → {N : ◌̇ {𝓤}} → (𝕡 : N → Ω₀ {𝓤, 𝓥}) → (𝕦 : Ω₀ {𝓤, 𝓥}) → (φ : (n : N) → ◌≤Ω◌ {𝓤 ⊔ 𝓥} (𝕡 n) 𝕦) → (x : Exists {𝓤, 𝓤 ⊔ 𝓥} pt₀ N (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) → ◌holds {𝓤 ⊔ 𝓥} 𝕦
-γ₇ pt₀ pt₁ {N = N} 𝕡 𝕦 φ x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓥} {X = N} (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) (◌holds {𝓤 ⊔ 𝓥} 𝕦) (holds-is-prop {𝓤 ⊔ 𝓥} 𝕦) (δ {𝓤, 𝓥} {N = N} 𝕡 𝕦 φ) x
+γ₇ pt₀ pt₁ {N = N} 𝕡 𝕦 φ x = (pt₁).∥∥-rec (MLTT⋅Sigma-Type.Σ {𝓤, 𝓤 ⊔ 𝓥} {X = N} (λ n. ◌holds {𝓤 ⊔ 𝓥} (𝕡 n))) (◌holds {𝓤 ⊔ 𝓥} 𝕦) (holds-is-prop {𝓤 ⊔ 𝓥} 𝕦) (δ₁ {𝓤, 𝓥} {N = N} 𝕡 𝕦 φ) x
 
 -- @generated ⋁Ω
 abbrev pub ⋁Ω {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → {N : ◌̇ {𝓤}} → (x : N → Ω {𝓥}) → Ω {𝓤 ⊔ 𝓥}
@@ -209,4 +218,20 @@ Frame = Sigma {𝓤 + 1, 𝓤 ⊔ (𝓥 + 1)} (◌̇ {𝓤}) (λ A. Sigma {𝓤 
 -- @generated Ω-qua-frame
 abbrev pub Ω-qua-frame {𝓤 𝓥} : (fe : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (pe : Prop-Ext {𝓤 ⊔ 𝓥}) → (pt₀ : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} pt₀) → Frame {(𝓤 ⊔ 𝓥) + 1, 𝓤}
 Ω-qua-frame fe pe pt₀ pt₁ = record { pr₁ = Ω₀ {𝓤, 𝓥} ; pr₂ = record { pr₁ = record { pr₁ = ⊤ {𝓤 ⊔ 𝓥} ; pr₂ = record { pr₁ = ◌∧Ω◌ {𝓤 ⊔ 𝓥} ; pr₂ = λ N. ⋁Ω {𝓤, 𝓤 ⊔ 𝓥} pt₀ {N = N} } } ; pr₂ = record { pr₁ = Ω-is-set {𝓤 ⊔ 𝓥} fe pe ; pr₂ = record { pr₁ = ∧-is-idempotent {𝓤, 𝓥} fe pe ; pr₂ = record { pr₁ = ∧-is-commutative {𝓤, 𝓥} fe pe ; pr₂ = record { pr₁ = ∧-is-associative {𝓤, 𝓥} fe pe ; pr₂ = record { pr₁ = ⊤-is-maximum {𝓤, 𝓥} fe pe ; pr₂ = record { pr₁ = ∧-⋁-distributivity {𝓤, 𝓥} fe pe pt₀ pt₁ ; pr₂ = record { pr₁ = λ N. ⋁-is-ub {𝓤, 𝓥} fe pe pt₀ {N = N} ; pr₂ = λ N. ⋁-is-lb-of-ubs {𝓤, 𝓥} fe pe pt₀ pt₁ {N = N} } } } } } } } } }
+
+-- @generated ◌≅[Frame]◌
+abbrev pub ◌≅[Frame]◌ {𝓤 𝓥} : (x : Frame {𝓤, 𝓥}) → (x' : Frame {𝓤, 𝓥}) → ◌̇ {𝓤 ⊔ (𝓥 + 1)}
+◌≅[Frame]◌ r' r'' = Sigma {𝓤, 𝓤 ⊔ (𝓥 + 1)} ((r').pr₁ → (r'').pr₁) (λ f. ◌×'◌ {𝓤, 𝓤 ⊔ (𝓥 + 1)} (is-equiv {𝓤, 𝓤} {X = (r').pr₁} {Y = (r'').pr₁} f) (◌×'◌ {𝓤, 𝓤 ⊔ (𝓥 + 1)} (◌＝◌ {𝓤} {X = (r'').pr₁} (f (r').pr₂.pr₁.pr₁) (r'').pr₂.pr₁.pr₁) (◌×'◌ {𝓤, 𝓤 ⊔ (𝓥 + 1)} (◌＝◌ {𝓤} {X = (r').pr₁ → (r').pr₁ → (r'').pr₁} (λ a b. f ((r').pr₂.pr₁.pr₂.pr₁ a b)) (λ a b. (r'').pr₂.pr₁.pr₂.pr₁ (f a) (f b))) (◌＝◌ {𝓤 ⊔ (𝓥 + 1)} {X = (N : Type 𝓥) → (N → (r').pr₁) → (r'').pr₁} (λ N 𝕒. f ((r').pr₂.pr₁.pr₂.pr₂ N 𝕒)) (λ N 𝕒. (r'').pr₂.pr₁.pr₂.pr₂ N (λ n. f (𝕒 n)))))))
+
+-- @generated δ
+abbrev pub δ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : Fun-Ext {𝓤, 𝓤 ⊔ (𝓥 + 1)}) → (fe₃ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : Fun-Ext {𝓥, 𝓤}) → (fe₆ : Fun-Ext {𝓥 + 1, 𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (⊤ : X) → (-∧- : X → X → X) → (⋁ : (N : ◌̇ {𝓥}) → (N → X) → X) → (x : frame-axioms {𝓤, 𝓥} X record { pr₁ = ⊤ ; pr₂ = record { pr₁ = -∧- ; pr₂ = ⋁ } }) → is-prop {𝓤 ⊔ (𝓥 + 1)} (frame-axioms {𝓤, 𝓥} X record { pr₁ = ⊤ ; pr₂ = record { pr₁ = -∧- ; pr₂ = ⋁ } })
+δ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ X ⊤ -∧- ⋁ r' = ×₈-is-prop {𝓤, 𝓤, 𝓤, 𝓤, 𝓤, 𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (is-set {𝓤} X) (Π {𝓤, 𝓤} {X = X} (λ x. ◌＝◌ {𝓤} {X = X} (-∧- x x) x)) ((x : X) → (y : X) → ◌＝◌ {𝓤} {X = X} (-∧- x y) (-∧- y x)) ((x : X) → (y : X) → (z : X) → ◌＝◌ {𝓤} {X = X} (-∧- x (-∧- y z)) (-∧- (-∧- x y) z)) (Π {𝓤, 𝓤} {X = X} (λ x. ◌＝◌ {𝓤} {X = X} (-∧- x ⊤) x)) (Π {𝓤, 𝓤 ⊔ (𝓥 + 1)} {X = X} (λ x. (x' : ◌̇ {𝓥}) → Π {𝓤 ⊔ 𝓥, 𝓤} {X = x' → X} (λ x''. ◌＝◌ {𝓤} {X = X} (-∧- x (⋁ x' x'')) (⋁ x' (λ n. -∧- x (x'' n)))))) ((x : ◌̇ {𝓥}) → (x' : x → X) → (y : x) → ◌＝◌ {𝓤} {X = X} (-∧- (x' y) (⋁ x x')) (x' y)) ((x : ◌̇ {𝓥}) → (x' : x → X) → (y : X) → ((n : x) → ◌≤◌ {𝓤, 𝓥} X ⊤ -∧- ⋁ (x' n) y) → ◌＝◌ {𝓤} {X = X} (-∧- (⋁ x x') y) (⋁ x x')) (being-set-is-prop {𝓤} fe₀ X) (Π-is-prop {𝓤, 𝓤} fe₀ {X = X} (λ x. ◌＝◌ {𝓤} {X = X} (-∧- x x) x) (λ x. (r').pr₁ (-∧- x x) x)) (Π₂-is-prop {𝓤, 𝓤, 𝓤} fe₀ fe₀ {X = X} {Y = λ x. X} (λ x x'. ◌＝◌ {𝓤} {X = X} (-∧- x x') (-∧- x' x)) (λ x y. (r').pr₁ (-∧- x y) (-∧- y x))) (Π₃-is-prop {𝓤, 𝓤, 𝓤, 𝓤} fe₀ fe₀ fe₀ {X = X} {Y = λ x. X} {Z = λ x x'. X} (λ x y x'. ◌＝◌ {𝓤} {X = X} (-∧- x (-∧- y x')) (-∧- (-∧- x y) x')) (λ x y z. (r').pr₁ (-∧- x (-∧- y z)) (-∧- (-∧- x y) z))) (Π-is-prop {𝓤, 𝓤} fe₀ {X = X} (λ x. ◌＝◌ {𝓤} {X = X} (-∧- x ⊤) x) (λ x. (r').pr₁ (-∧- x ⊤) x)) (Π-is-prop {𝓤, 𝓤 ⊔ (𝓥 + 1)} fe₂ {X = X} (λ x. (x' : ◌̇ {𝓥}) → Π {𝓤 ⊔ 𝓥, 𝓤} {X = x' → X} (λ x''. ◌＝◌ {𝓤} {X = X} (-∧- x (⋁ x' x'')) (⋁ x' (λ n. -∧- x (x'' n))))) (λ x. implicit-Π-is-prop {𝓥 + 1, 𝓤 ⊔ 𝓥} fe₆ {X = ◌̇ {𝓥}} (λ x'. Π {𝓤 ⊔ 𝓥, 𝓤} {X = x' → X} (λ x''. ◌＝◌ {𝓤} {X = X} (-∧- x (⋁ x' x'')) (⋁ x' (λ n. -∧- x (x'' n))))) (λ N. Π-is-prop {𝓤 ⊔ 𝓥, 𝓤} fe₃ {X = N → X} (λ x'. ◌＝◌ {𝓤} {X = X} (-∧- x (⋁ N x')) (⋁ N (λ n. -∧- x (x' n)))) (λ y. (r').pr₁ (-∧- x (⋁ N y)) (⋁ N (λ n. -∧- x (y n))))))) (implicit-Π-is-prop {𝓥 + 1, 𝓤 ⊔ 𝓥} fe₆ {X = ◌̇ {𝓥}} (λ x. (x' : x → X) → (y : x) → ◌＝◌ {𝓤} {X = X} (-∧- (x' y) (⋁ x x')) (x' y)) (λ n. Π₂-is-prop {𝓤 ⊔ 𝓥, 𝓥, 𝓤} fe₄ fe₅ {X = n → X} {Y = λ v. n} (λ x x'. ◌＝◌ {𝓤} {X = X} (-∧- (x x') (⋁ n x)) (x x')) (λ 𝕪 n'. (r').pr₁ (-∧- (𝕪 n') (⋁ n 𝕪)) (𝕪 n')))) (implicit-Π-is-prop {𝓥 + 1, 𝓤 ⊔ 𝓥} fe₆ {X = ◌̇ {𝓥}} (λ x. (x' : x → X) → (y : X) → ((n : x) → ◌≤◌ {𝓤, 𝓥} X ⊤ -∧- ⋁ (x' n) y) → ◌＝◌ {𝓤} {X = X} (-∧- (⋁ x x') y) (⋁ x x')) (λ n. Π₃-is-prop {𝓤 ⊔ 𝓥, 𝓤, 𝓤 ⊔ 𝓥, 𝓤} fe₄ fe₁ fe₃ {X = n → X} {Y = λ x. X} {Z = λ x x'. (n' : n) → ◌≤◌ {𝓤, 𝓥} X ⊤ -∧- ⋁ (x n') x'} (λ x y x'. ◌＝◌ {𝓤} {X = X} (-∧- (⋁ n x) y) (⋁ n x)) (λ 𝕪 u x. (r').pr₁ (-∧- (⋁ n 𝕪) u) (⋁ n 𝕪))))
+
+-- @generated frame-axioms-is-prop
+abbrev pub frame-axioms-is-prop {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : Fun-Ext {𝓤, 𝓤 ⊔ (𝓥 + 1)}) → (fe₃ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : Fun-Ext {𝓥, 𝓤}) → (fe₆ : Fun-Ext {𝓥 + 1, 𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (s : frame-structure {𝓤, 𝓥} X) → is-prop {𝓤 ⊔ (𝓥 + 1)} (frame-axioms {𝓤, 𝓥} X s)
+frame-axioms-is-prop fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ X r' = prop-criterion {𝓤 ⊔ (𝓥 + 1)} {X = frame-axioms {𝓤, 𝓥} X record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = (r').pr₂.pr₁ ; pr₂ = (r').pr₂.pr₂ } }} (δ {𝓤, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ X (r').pr₁ (r').pr₂.pr₁ (r').pr₂.pr₂)
+
+-- @generated characterization-of-Frame-＝
+abbrev pub characterization-of-Frame-＝ {𝓤 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤}) → (fe₁ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓥}) → (fe₂ : Fun-Ext {𝓤, 𝓤 ⊔ (𝓥 + 1)}) → (fe₃ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤}) → (fe₄ : Fun-Ext {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥}) → (fe₅ : Fun-Ext {𝓥, 𝓤}) → (fe₆ : Fun-Ext {𝓥 + 1, 𝓤 ⊔ 𝓥}) → (x : is-univalent {𝓤}) → (A : Frame {𝓤, 𝓥}) → (B : Frame {𝓤, 𝓥}) → ◌≃◌ {(𝓤 + 1) ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (◌＝◌ {(𝓤 + 1) ⊔ (𝓥 + 1)} {X = MLTT⋅Sigma-Type.Σ {𝓤 + 1, 𝓤 ⊔ (𝓥 + 1)} {X = ◌̇ {𝓤}} (λ A'. Sigma {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (frame-structure {𝓤, 𝓥} A') (frame-axioms {𝓤, 𝓥} A'))} A B) (◌≅[Frame]◌ {𝓤, 𝓥} A B)
+characterization-of-Frame-＝ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆ ua = sip.characterization-of-＝ {𝓤, 𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} ua {S = λ X. Sigma {𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} (frame-structure {𝓤, 𝓥} X) (frame-axioms {𝓤, 𝓥} X)} (sip-with-axioms.add-axioms {𝓤, 𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1), 𝓤 ⊔ (𝓥 + 1)} {S = frame-structure {𝓤, 𝓥}} (frame-axioms {𝓤, 𝓥}) (frame-axioms-is-prop {𝓤, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ fe₆) (sip-join.join {𝓤, 𝓤, 𝓤 ⊔ (𝓥 + 1), 𝓤, 𝓤 ⊔ (𝓥 + 1)} (pointed-type.Pointed {𝓤}) (λ X. ◌×'◌ {𝓤, 𝓤 ⊔ (𝓥 + 1)} (∞-magma.∞-magma-structure {𝓤} X) (∞-hugemagma.∞-hugemagma-structure {𝓤, 𝓥} X)) (pointed-type.sns-data {𝓤}) (sip-join.join {𝓤, 𝓤, 𝓤 ⊔ (𝓥 + 1), 𝓤, 𝓤 ⊔ (𝓥 + 1)} (∞-magma.∞-magma-structure {𝓤}) (∞-hugemagma.∞-hugemagma-structure {𝓤, 𝓥}) (∞-magma.sns-data {𝓤}) (∞-hugemagma.sns-data {𝓤, 𝓥}))))
 

@@ -1,0 +1,52 @@
+from VibeTopology.Agda.Builtin.Nat use ℕ
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Fin use Fin, Fin-0-is-empty, suc, 𝟎
+
+-- OVERRIDE (hand-written). Agda's q matches the path, a tuple, with patterns nested inside its
+-- components, which antt has no spelling for. Here q passes the four components to q₀, which
+-- matches on each, with one clause for each of the 36 paths, giving the value of the first of
+-- Agda's clauses that the path matches, and one clause for the empty Fin 0 in each place.
+abbrev q₀ : (a : Fin 3) → (b : Fin 2) → (c : Fin 2) → (d : Fin 3) → ℕ
+q₀ (𝟎) (𝟎) (𝟎) (𝟎) = 5
+q₀ (𝟎) (𝟎) (𝟎) (suc (𝟎)) = 6
+q₀ (𝟎) (𝟎) (𝟎) (suc (suc (𝟎))) = 6
+q₀ (𝟎) (𝟎) (suc (𝟎)) (𝟎) = 7
+q₀ (𝟎) (𝟎) (suc (𝟎)) (suc (𝟎)) = 4
+q₀ (𝟎) (𝟎) (suc (𝟎)) (suc (suc (𝟎))) = 5
+q₀ (𝟎) (suc (𝟎)) (𝟎) (𝟎) = 3
+q₀ (𝟎) (suc (𝟎)) (𝟎) (suc (𝟎)) = 3
+q₀ (𝟎) (suc (𝟎)) (𝟎) (suc (suc (𝟎))) = 3
+q₀ (𝟎) (suc (𝟎)) (suc (𝟎)) (𝟎) = 3
+q₀ (𝟎) (suc (𝟎)) (suc (𝟎)) (suc (𝟎)) = 3
+q₀ (𝟎) (suc (𝟎)) (suc (𝟎)) (suc (suc (𝟎))) = 3
+q₀ (suc (𝟎)) (𝟎) (𝟎) (𝟎) = 6
+q₀ (suc (𝟎)) (𝟎) (𝟎) (suc (𝟎)) = 6
+q₀ (suc (𝟎)) (𝟎) (𝟎) (suc (suc (𝟎))) = 6
+q₀ (suc (𝟎)) (𝟎) (suc (𝟎)) (𝟎) = 6
+q₀ (suc (𝟎)) (𝟎) (suc (𝟎)) (suc (𝟎)) = 9
+q₀ (suc (𝟎)) (𝟎) (suc (𝟎)) (suc (suc (𝟎))) = 9
+q₀ (suc (𝟎)) (suc (𝟎)) (𝟎) (𝟎) = 7
+q₀ (suc (𝟎)) (suc (𝟎)) (𝟎) (suc (𝟎)) = 7
+q₀ (suc (𝟎)) (suc (𝟎)) (𝟎) (suc (suc (𝟎))) = 7
+q₀ (suc (𝟎)) (suc (𝟎)) (suc (𝟎)) (𝟎) = 7
+q₀ (suc (𝟎)) (suc (𝟎)) (suc (𝟎)) (suc (𝟎)) = 7
+q₀ (suc (𝟎)) (suc (𝟎)) (suc (𝟎)) (suc (suc (𝟎))) = 7
+q₀ (suc (suc (𝟎))) (𝟎) (𝟎) (𝟎) = 5
+q₀ (suc (suc (𝟎))) (𝟎) (𝟎) (suc (𝟎)) = 5
+q₀ (suc (suc (𝟎))) (𝟎) (𝟎) (suc (suc (𝟎))) = 5
+q₀ (suc (suc (𝟎))) (𝟎) (suc (𝟎)) (𝟎) = 5
+q₀ (suc (suc (𝟎))) (𝟎) (suc (𝟎)) (suc (𝟎)) = 5
+q₀ (suc (suc (𝟎))) (𝟎) (suc (𝟎)) (suc (suc (𝟎))) = 5
+q₀ (suc (suc (𝟎))) (suc (𝟎)) (𝟎) (𝟎) = 9
+q₀ (suc (suc (𝟎))) (suc (𝟎)) (𝟎) (suc (𝟎)) = 9
+q₀ (suc (suc (𝟎))) (suc (𝟎)) (𝟎) (suc (suc (𝟎))) = 9
+q₀ (suc (suc (𝟎))) (suc (𝟎)) (suc (𝟎)) (𝟎) = 9
+q₀ (suc (suc (𝟎))) (suc (𝟎)) (suc (𝟎)) (suc (𝟎)) = 9
+q₀ (suc (suc (𝟎))) (suc (𝟎)) (suc (𝟎)) (suc (suc (𝟎))) = 9
+q₀ (suc (suc (suc (i)))) _ _ _ = 𝟘-elim {0, 0} {A = ℕ} (Fin-0-is-empty i)
+q₀ _ (suc (suc (i))) _ _ = 𝟘-elim {0, 0} {A = ℕ} (Fin-0-is-empty i)
+q₀ _ _ (suc (suc (i))) _ = 𝟘-elim {0, 0} {A = ℕ} (Fin-0-is-empty i)
+q₀ _ _ _ (suc (suc (suc (i)))) = 𝟘-elim {0, 0} {A = ℕ} (Fin-0-is-empty i)
+
+abbrev pub q : (x : Path wikipedia-tree) → ℕ
+q x = q₀ (x).pr₁ (x).pr₂.pr₁ (x).pr₂.pr₂.pr₁ (x).pr₂.pr₂.pr₂.pr₁

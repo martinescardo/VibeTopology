@@ -5,7 +5,7 @@ from VibeTopology.MLTT.Empty use unique-from-𝟘, 𝟘-elim, 𝟘-induction
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use ap, transport, transport⁻¹, ◌⁻¹, ◌∙◌, ◌∼◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Identity-Type use -Id, refl, ◌＝◌
-from VibeTopology.MLTT.Pi use Pi, codomain, domain, id, Π, ◌∘◌
+from VibeTopology.MLTT.Pi use Pi, id, Π, ◌∘◌
 from VibeTopology.MLTT.Plus use cases
 from VibeTopology.MLTT.Plus-Properties use +functor
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
@@ -397,16 +397,16 @@ abbrev pub ε₁₄ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {�
 abbrev pub ×-cong {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : ◌̇ {𝓦}) → (B : ◌̇ {𝓣}) → (x : ◌≃◌ {𝓤, 𝓦} X A) → (x' : ◌≃◌ {𝓥, 𝓣} Y B) → ◌≃◌ {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} (◌×'◌ {𝓤, 𝓥} X Y) (◌×'◌ {𝓦, 𝓣} A B)
 ×-cong X Y A B f' g' = qinveq {𝓤 ⊔ 𝓥, 𝓦 ⊔ 𝓣} {X = ◌×'◌ {𝓤, 𝓥} X Y} {Y = ◌×'◌ {𝓦, 𝓣} A B} (×functor {𝓤, 𝓥, 𝓦, 𝓣} {X = X} {Y = Y} {A = A} {B = B} (⌜◌⌝ {𝓤, 𝓦} {X = X} {Y = A} f') (⌜◌⌝ {𝓥, 𝓣} {X = Y} {Y = B} g')) record { pr₁ = ×functor {𝓦, 𝓣, 𝓤, 𝓥} {X = A} {Y = B} {A = X} {B = Y} (f').pr₂.pr₁.pr₁ (g').pr₂.pr₁.pr₁ ; pr₂ = record { pr₁ = ε₁₄ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B f' g' ; pr₂ = η₁₄ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B f' g' } }
 
+-- @generated g₁
+abbrev pub g₁ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : X → ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (x : ◌×'◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} (Sigma {𝓤, 𝓦} X A) (Sigma {𝓥, 𝓣} Y B)) → Sigma {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} X (λ x'. Sigma {𝓥, 𝓦 ⊔ 𝓣} Y (λ y. ◌×'◌ {𝓦, 𝓣} (A x') (B y)))
+g₁ X Y A B r = record { pr₁ = (r).pr₁.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₁.pr₂ ; pr₂ = (r).pr₂.pr₂ } } }
+
 -- @generated f₁
 abbrev pub f₁ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : X → ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (x : Sigma {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} X (λ x. Sigma {𝓥, 𝓦 ⊔ 𝓣} Y (λ y. ◌×'◌ {𝓦, 𝓣} (A x) (B y)))) → ◌×'◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} (Sigma {𝓤, 𝓦} X A) (Sigma {𝓥, 𝓣} Y B)
 f₁ X Y A B r = record { pr₁ = record { pr₁ = (r).pr₁ ; pr₂ = (r).pr₂.pr₂.pr₁ } ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂.pr₂ } }
 
--- @generated g₁
-abbrev pub g₁ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : X → ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (x : codomain {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = Sigma {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} X (λ x. Sigma {𝓥, 𝓦 ⊔ 𝓣} Y (λ y. ◌×'◌ {𝓦, 𝓣} (A x) (B y)))} {Y = ◌×'◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} (Sigma {𝓤, 𝓦} X A) (Sigma {𝓥, 𝓣} Y B)} (f₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B)) → domain {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} (Sigma {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} X (λ x'. Sigma {𝓥, 𝓦 ⊔ 𝓣} Y (λ y. ◌×'◌ {𝓦, 𝓣} (A x') (B y)))) (λ x'. ◌×'◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} (Sigma {𝓤, 𝓦} X A) (Sigma {𝓥, 𝓣} Y B)) (f₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B)
-g₁ X Y A B r = record { pr₁ = (r).pr₁.pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = record { pr₁ = (r).pr₁.pr₂ ; pr₂ = (r).pr₂.pr₂ } } }
-
 -- @generated η₃
-abbrev pub η₃ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : X → ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (τ : codomain {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣, ((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = Sigma {𝓤, (𝓥 ⊔ 𝓦) ⊔ 𝓣} X (λ x. Sigma {𝓥, 𝓦 ⊔ 𝓣} Y (λ y. ◌×'◌ {𝓦, 𝓣} (A x) (B y)))} {Y = ◌×'◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} (Sigma {𝓤, 𝓦} X A) (Sigma {𝓥, 𝓣} Y B)} (f₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B)) → ◌＝◌ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} {X = Sigma {𝓤, 𝓦} X A} (λ x. Sigma {𝓥, 𝓣} Y B)} (f₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B (g₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B τ)) τ
+abbrev pub η₃ {𝓤 𝓥 𝓦 𝓣} : (X : ◌̇ {𝓤}) → (Y : ◌̇ {𝓥}) → (A : X → ◌̇ {𝓦}) → (B : Y → ◌̇ {𝓣}) → (τ : ◌×'◌ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} (Sigma {𝓤, 𝓦} X A) (Sigma {𝓥, 𝓣} Y B)) → ◌＝◌ {((𝓤 ⊔ 𝓥) ⊔ 𝓦) ⊔ 𝓣} {X = MLTT⋅Sigma-Type.Σ {𝓤 ⊔ 𝓦, 𝓥 ⊔ 𝓣} {X = Sigma {𝓤, 𝓦} X A} (λ x. Sigma {𝓥, 𝓣} Y B)} (f₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B (g₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B τ)) τ
 η₃ X Y A B r = refl {x = f₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B (g₁ {𝓤, 𝓥, 𝓦, 𝓣} X Y A B record { pr₁ = record { pr₁ = (r).pr₁.pr₁ ; pr₂ = (r).pr₁.pr₂ } ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } })}
 
 -- @generated ε₃

@@ -1,47 +1,53 @@
 # Changes needed
 
 Everything that had to be changed, added or left out to translate
-TypeTopology into AnTT, in one place. The sections say what was changed
-in TypeTopology itself, in the names, in the translator and by hand,
-what is left out, and where each change is recorded in full. AnTT, its
-checker and its libraries, is used as Anthropic provides it.
+[TypeTopology](https://github.com/martinescardo/TypeTopology) into
+[AnTT](https://github.com/anthropics/rattle/tree/main/antt), in one
+place. The sections say what was changed in TypeTopology itself, in the
+names, in the translator and by hand, what is left out, and where each
+change is recorded in full. AnTT, its checker and its libraries, is used
+as Anthropic provides it.
 
 | kind of change | how many | where |
 |---|---|---|
 | changes to TypeTopology before translating | 3 patches | [`translation/*.patch`](../translation/) |
 | names written otherwise | 9 | [`translation/SPELLINGS.tsv`](../translation/SPELLINGS.tsv) |
-| changes to the translator | 70 | [`translator/CHANGES.md`](../translator/CHANGES.md) and the patch beside it |
-| hand repairs | 49 files | [`translation/overrides/`](../translation/overrides/) |
+| changes to the translator | 84 | [`translator/CHANGES.md`](../translator/CHANGES.md) and the patch beside it |
+| hand repairs | 98 files | [`translation/overrides/`](../translation/overrides/) |
 | hand repairs retired since | 3 files | [`translation/retired/`](../translation/retired/) |
-| declarations left out | 71 | [`residue/`](../residue/) |
+| declarations left out | 442 | [`residue/`](../residue/) |
 
 ## Changes to TypeTopology
 
-They are made to a copy of TypeTopology at version 949fc5d5, and
+They are made to a copy of TypeTopology at version [949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/), and
 [`translation/regen.sh`](../translation/regen.sh) applies them.
 
 1. **The built-in types**
    ([`builtins.patch`](../translation/builtins.patch), 7 modules:
-   `MLTT.Bool`, `MLTT.List`, `MLTT.Maybe`, `MLTT.Natural-Numbers-Type`,
-   `Naturals.Addition`, `Naturals.Multiplication`, `Integers.Type`).
-   `ℕ`, `Bool`, `List`, `Maybe` and `ℤ` are Agda's own types under
-   TypeTopology's names, since Agda binds each built-in notion once and
-   the translator needs it bound to Agda's own. The pragmas `NATPLUS`
-   and `NATTIMES` are removed. The types agree with TypeTopology's up to
-   the order of the constructors of `Bool`.
+   [`MLTT.Bool`](../html/MLTT.Bool.html),
+   [`MLTT.List`](../html/MLTT.List.html),
+   [`MLTT.Maybe`](../html/MLTT.Maybe.html), `MLTT.Natural-Numbers-Type`,
+   [`Naturals.Addition`](../html/Naturals.Addition.html),
+   [`Naturals.Multiplication`](../html/Naturals.Multiplication.html),
+   `Integers.Type`). `ℕ`, `Bool`, `List`, `Maybe` and `ℤ` are
+   [Agda](https://agda.readthedocs.io/)'s own types under TypeTopology's
+   names, since Agda binds each built-in notion once and the translator
+   needs it bound to Agda's own. The pragmas `NATPLUS` and `NATTIMES`
+   are removed. The types agree with TypeTopology's up to the order of
+   the constructors of `Bool`.
 2. **The inductive-recursive codes of ordinals**
    ([`ir-codes.patch`](../translation/ir-codes.patch), 3 modules:
-   `Ordinals.InductiveRecursiveCodesInterpretations`,
-   `TypeTopology.CompactTotallySeparatedTypesArticle` and its extended
+   [`Ordinals.InductiveRecursiveCodesInterpretations`](../html/Ordinals.InductiveRecursiveCodesInterpretations.html),
+   [`TypeTopology.CompactTotallySeparatedTypesArticle`](../html/TypeTopology.CompactTotallySeparatedTypesArticle.html) and its extended
    abstract). The codes `E` with `Δ : E → Ordᵀ` are an indexed family
    `E' : Ordᵀ → 𝓤₁ ̇`, since AnTT has indexed families and TypeTopology
    uses induction-recursion here. The codes move from `𝓤₀` to `𝓤₁`, so
-   `Definition-7-1` is stated at `𝓤₁`. Decided by Martin.
+   [`Definition-7-1`](../html/TypeTopology.CompactTotallySeparatedTypesArticle.html#49444) is stated at `𝓤₁`. Decided by Martin.
 3. **Shulman's splitting construction**
    ([`splitting.patch`](../translation/splitting.patch), 1 module:
-   `UF.Size`). Decided by Martin on 2026-12-21.
-   `Shulman's-Splitting-Construction` loses its hypothesis `Fun-Ext`,
-   and the call `ssc fe ρ` in `retracts-of-small-types-are-small`
+   [`UF.Size`](../html/UF.Size.html)). Decided by Martin on 2026-12-21.
+   [`Shulman's-Splitting-Construction`](../html/UF.Size.html#42140) loses its hypothesis `Fun-Ext`,
+   and the call `ssc fe ρ` in [`retracts-of-small-types-are-small`](../html/UF.Size.html#79537)
    becomes `ssc ρ`. The definition is a statement in `𝓤ω` with a
    hypothesis in `𝓤ω`, which has no rendering at fixed levels, and every
    theorem that uses it assumes `Fun-Ext`.
@@ -51,9 +57,9 @@ They are made to a copy of TypeTopology at version 949fc5d5, and
 - `ℕ`, `succ`, `Nothing`, `Just`, `ℤ` and `negsucc` are given back to
   Agda's `Nat`, `suc`, `nothing`, `just`, `Int` and `negsuc`.
 - A module part `Type`, a reserved word of AnTT, is `Type'`, as in
-  `Fin.Type'`.
-- The negation `¬` of `MGS.MLTT` is the operator `¬◌`.
-- `Id-equiv-Action-Iso_prelim` of `Groups.GroupActions` is
+  [`Fin.Type'`](../html/Fin.Type'.html).
+- The negation `¬` of [`MGS.MLTT`](../html/MGS.MLTT.html) is the operator [`¬◌`](../html/MGS.MLTT.html#5102).
+- `Id-equiv-Action-Iso_prelim` of [`Groups.GroupActions`](../html/Groups.GroupActions.html) is
   `Id-equiv-Action-Iso-prelim`.
 
 The translator makes further changes by rule, such as `◌` for the places
@@ -61,10 +67,10 @@ of an operator where Agda writes `_`.
 
 ## Changes to the translator
 
-The translator is Anthropic's `agda2antt`. The patch adds about 14,100
-lines to its 38,500, with eleven new passes and three new test
-fixtures, and its own 176 tests pass. `translator/CHANGES.md` describes
-the 70 changes one by one, with the declarations that called for them.
+The translator is Anthropic's `agda2antt`. The patch adds about 15,400
+lines to its 38,500, with twelve new passes and three new test
+fixtures, and its own 176 tests pass. [`translator/CHANGES.md`](../translator/CHANGES.md) describes
+the 84 changes one by one, with the declarations that called for them.
 
 The new passes:
 
@@ -81,6 +87,7 @@ The new passes:
 | `undot.rs` | gives variables to dot patterns among a where-function's leading arguments |
 | `unfold.rs` | writes a self-call that selects a clause without recursion as that clause's right-hand side |
 | `gentel.rs` | makes Agda's records of generalized levels, as in `Locales.Frame`, hidden level arguments |
+| `modparams.rs` | writes a module's own parameters, which Agda leaves out of calls inside the module, as the caller's variables of the same names, as `pt` in `Duploids.Duploid` |
 
 The passes and parts that existed and were changed:
 
@@ -106,7 +113,9 @@ with it.
 A hand repair stands in place of a generated declaration and repeats its
 statement exactly, which the translator checks. Each file begins with
 the reason for it. The repairs follow Agda's clauses except where the
-table says otherwise.
+table says otherwise. [`hand-repairs.md`](hand-repairs.md) describes each
+of them, and [`Recursion.md`](../Recursion.md) the recursions among them
+together with those that the translator rewrites by itself.
 
 | module | declarations | what AnTT asks for |
 |---|---|---|
@@ -139,25 +148,67 @@ table says otherwise.
 | `Locales.ScottLocale.ScottLocalesOfScottDomains` | `‡₂₁` | a match on membership in a pattern-matching λ, as a function defined by clauses |
 | `Locales.PatchLocale.SmallPatchConstruction` | `‡` | a step of a chain of inequalities stated at the family that the join is over |
 | `Locales.SIP.DistributiveLatticeSIP` | `characterization-of-distributive-lattice-＝` | a match on `refl` that needs axiom K, as constant functions that compute to `refl` at `refl` |
+| `Integers.Parity` | `ℤeven-or-odd` | structural recursion for size-change termination, by two helpers on the natural number |
+| `C-Spaces.Preliminaries.Sequence` and `ContinuityAxiom.Preliminaries` | `Lemma[cons-＝⟦⟧-≤]` and its twin | the same, by a helper on the bound |
+| `C-Spaces.UniformContinuity` | `Lemma[cons-UC]` | the step of the induction as one function of the hypothesis, with Agda's where-functions written out |
+| `InductiveBars.Sequences` and `InductiveBars.Basics` | `extends-prefix-decomposition`, `inductive-bar-section-implies-bars`, `goal₁` | recursion through a where-function made structural |
+| `DiscreteGraphicMonoids.ListsWithoutRepetitions` and `…More` | `δ-length`, `δ-deletion-lemma`, `split` | the same |
+| `Games.Discussion` and `Games.AllOptimalPlays` | `g-split`, `f'`, `a` | the same, and a pair inside a list inside a pair |
+| `Games.ArgMinMax.ArgMinMax-Fin` | `Fin-argmin`, `Fin-argmax`, `Fin-co-wf` | the same, by one helper of the induction hypothesis |
+| `Games.AlphaBeta.Examples` | `q` | a table of 36 values as a function of four arguments |
+| `Games.AlphaBeta.Maximizer` | `φ*max-is-at-least-β-split` | a split on the list first, and recursion on its tail |
+| `Games.TicTacToe0` | `tree`, `outcome`, `quantifiers`, `selections` and three with-functions | with-functions that call the function, as helpers given that call |
+| `TWA.BanachFixedPointTheorem` and two modules of `TWA.Thesis` | `γ`, `q`, `head-predicate`, `head-predicate-tych`, `dep-discrete-finite-seq-csearchable'`, `γ` | recursion through a where-function made structural |
+| `EffectfulForcing.Internal` | `main-lemma` and `rg` of `External`; `fundamental-lemma`, `encodes→≡`, `claim`, `claim₁` of `AnotherCorrectnessProof`; `Rnorm-lemma`, `church-encode-kleisli-extension`, `rnn'`, `ϕ₁≡ϕ₂` of `Correctness`; `church-encode-≡`, `aux` of `PaperIndex`; `church-encode-respects-≡`, `ϕ₀≡ϕ₀` of `Subst` | a where-function that calls both the function and itself, given the calls of the function as parameters |
+| `deprecated.Categories.NaturalTransformation` | `natural-transformation-nat-transf-as-sum-to-sum-is-equiv` | a field of a homotopy left open, which is `refl` |
+| `deprecated.EGroups.FreeOnSetoid` | `h-resp-≋` | the sign inside the pair at the head of each word, split by a helper |
+| `deprecated.StructureIdentityPrinciple` | `fact` | a pattern-matching λ on two `refl`s, as a helper by clauses |
+| `deprecated.alpha-beta` | `wikipedia-q` | a table over the numerals of `Fin`, by nine helpers |
 
-Three more repairs, `β` and `delete` of `MLTT.List` and `recurs` of
-`Ordinals.Fin`, were retired once the translator learned to write those
-declarations.
+Three more repairs, [`β`](../html/MLTT.List.html#60890) and
+[`delete`](../html/MLTT.List.html#22166) of
+[`MLTT.List`](../html/MLTT.List.html) and
+[`recurs`](../html/Ordinals.Fin.html#4495) of
+[`Ordinals.Fin`](../html/Ordinals.Fin.html), were retired once the
+translator learned to write those declarations.
 
 ## What is left out
 
-- The formulas of `Various.RootsOfBooleanFunctions`, 61 declarations.
-  Their data type `E` is nested, which AnTT does not have. Decided by
-  Martin, for now.
-- `global-invariance-under-≃-false` of `Various.LawvereFPT` with its two
-  where-functions. Its hypothesis takes a function of universes as its
-  argument.
-- `Question₀`, `Question₀-variation₀`, `Question₀-variation₁`,
-  `Question₁`, `of-course` and `positive-answer-to-Question₁` of
-  `Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`. The first four are
-  types with a type in `𝓤ω` as conclusion or as hypothesis, and the last
-  two use them.
-- The record `propositional-truncations-exist` of `UF.PropTrunc` itself,
-  which lives in `𝓤ω`. Its two records over levels,
-  `propositional-truncations-exist₁` and `propositional-truncations-exist₂`,
-  take its place everywhere and are translated.
+Of the 59,225 declarations translated, 442 are left out, which
+[`residue/`](../residue/) lists with AnTT's reasons. They fall into five
+groups.
+
+- 206 declarations rest on `𝟙-Σ-structure` of
+  [`RelativeMonadOnStructuredTypes.OneSigmaStructure`](../html/RelativeMonadOnStructuredTypes.OneSigmaStructure.html), most of them in
+  [`Games.FiniteHistoryDependentRelativeMonadic`](../html/Games.FiniteHistoryDependentRelativeMonadic.html). It is a record above
+  every universe whose fields are used at several levels at once, and
+  AnTT's records give each field one level.
+- 108 declarations are those of the nested data types and what rests on
+  them: the formulas `E` of
+  [`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html),
+  decided by Martin, `Hydra` of [`gist.Hydra`](../html/gist.Hydra.html)
+  and `𝕊` of
+  [`Iterative.Multisets-HFLO`](../html/Iterative.Multisets-HFLO.html).
+- 114 declarations rest on records stated above every universe and
+  quantified over levels inside their types: forms of
+  `general-set-quotients-exist` in
+  [`Quotient.Type'`](../html/Quotient.Type'.html), of `Monad` in
+  [`MonadOnTypes.Definition`](../html/MonadOnTypes.Definition.html) and
+  of `q` in [`UF.UniverseEmbedding`](../html/UF.UniverseEmbedding.html)
+  and [`MGS.Universe-Lifting`](../html/MGS.Universe-Lifting.html),
+  `propositional-truncations-exist` of
+  [`UF.PropTrunc`](../html/UF.PropTrunc.html) itself, `Definition-2-4`
+  of
+  [`Groups.MoreGroupsArticle`](../html/Groups.MoreGroupsArticle.html),
+  and `δ₁` of [`Various.LawvereFPT`](../html/Various.LawvereFPT.html).
+  Their forms at fixed levels take their place wherever those are
+  enough.
+- The six open questions of
+  [`Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`](../html/Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard.html), `Question₀`,
+  `Question₀-variation₀`, `Question₀-variation₁`, `Question₁`,
+  `of-course` and `positive-answer-to-Question₁`. The first four are
+  types with a type in `𝓤ω` as conclusion or as hypothesis, and the
+  last two use them.
+- 8 declarations of `deprecated.alpha-beta.minimax`, where two
+  selection functions call each other in a way that the translator
+  leaves as holes, and a level stands where a value is expected.

@@ -378,21 +378,21 @@ base₁₀ a = record { pr₁ = succ a ; pr₂ = refl {x = ◌+◌ (negsucc a) (
 abbrev pub ppnnp-lemma : (a : ℕ) → (b : ℕ) → Sigma {0, 0} ℕ (λ c. ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc b)) (negsucc c))
 ppnnp-lemma a = ℕ-induction {0} {A = λ x. Sigma {0, 0} ℕ (λ c. ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc x)) (negsucc c))} (base₁₀ a) (step₉ a)
 
--- @generated iii₆
-abbrev pub iii₆ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (succ a)) (pos (succ b)))) (◌*◌ (pos (succ a)) (-◌ (pos (succ b))))
-iii₆ a b c e₁ z e₂ d e₃ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos (succ a)) (-◌ (pos (succ b)))} {y = -◌ (◌*◌ (pos (succ a)) (pos (succ b)))} (negation-dist-over-mult (pos (succ a)) (pos (succ b)))
+-- @generated iii₇
+abbrev pub iii₇ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (succ a)) (pos (succ b)))) (◌*◌ (pos (succ a)) (-◌ (pos (succ b))))
+iii₇ a b c e₁ z e₂ d e₃ = ◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos (succ a)) (-◌ (pos (succ b)))} {y = -◌ (◌*◌ (pos (succ a)) (pos (succ b)))} (negation-dist-over-mult (pos (succ a)) (pos (succ b)))
 
--- @generated ii₁₀
-abbrev pub ii₁₀ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))) (-◌ (◌*◌ (pos (succ a)) (pos (succ b))))
-ii₁₀ a b c e₁ z e₂ d e₃ = ◌⁻¹ {0} {X = ℤ} {x = -◌ (◌*◌ (pos (succ a)) (pos (succ b)))} {y = -◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))} (ap {0, 0} {X = ℤ} {Y = ℤ} -◌ {x = ◌*◌ (pos (succ a)) (pos (succ b))} {x' = pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))} (pos-multiplication-equiv-to-ℕ (succ a) (succ b)))
+-- @generated ii₁₁
+abbrev pub ii₁₁ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))) (-◌ (◌*◌ (pos (succ a)) (pos (succ b))))
+ii₁₁ a b c e₁ z e₂ d e₃ = ◌⁻¹ {0} {X = ℤ} {x = -◌ (◌*◌ (pos (succ a)) (pos (succ b)))} {y = -◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))} (ap {0, 0} {X = ℤ} {Y = ℤ} -◌ {x = ◌*◌ (pos (succ a)) (pos (succ b))} {x' = pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))} (pos-multiplication-equiv-to-ℕ (succ a) (succ b)))
 
--- @generated i₁₁
-abbrev pub i₁₁ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (succ z))) (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))))
-i₁₁ a b c e₁ z e₂ d e₃ = ap {0, 0} {X = ℕ} {Y = ℤ} (λ α. -◌ (pos α)) {x = succ z} {x' = Naturals⋅Multiplication.◌*◌ (succ a) (succ b)} e₂
+-- @generated i₁₂
+abbrev pub i₁₂ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (-◌ (pos (succ z))) (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))))
+i₁₂ a b c e₁ z e₂ d e₃ = ap {0, 0} {X = ℕ} {Y = ℤ} (λ α. -◌ (pos α)) {x = succ z} {x' = Naturals⋅Multiplication.◌*◌ (succ a) (succ b)} e₂
 
 -- @generated III
 abbrev pub III : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (negsucc z) (◌*◌ (pos (succ a)) (negsucc b))
-III a b c e₁ z e₂ d e₃ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos (succ z))) {y = -◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))} {z = ◌*◌ (pos (succ a)) (negsucc b)} (i₁₁ a b c e₁ z e₂ d e₃) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))) {y = -◌ (◌*◌ (pos (succ a)) (pos (succ b)))} {z = ◌*◌ (pos (succ a)) (negsucc b)} (ii₁₀ a b c e₁ z e₂ d e₃) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (succ a)) (pos (succ b)))) {y = ◌*◌ (pos (succ a)) (-◌ (pos (succ b)))} {z = ◌*◌ (pos (succ a)) (negsucc b)} (iii₆ a b c e₁ z e₂ d e₃) (refl {x = ◌*◌ (pos (succ a)) (negsucc b)})))
+III a b c e₁ z e₂ d e₃ = ◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos (succ z))) {y = -◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))} {z = ◌*◌ (pos (succ a)) (negsucc b)} (i₁₂ a b c e₁ z e₂ d e₃) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (pos (Naturals⋅Multiplication.◌*◌ (succ a) (succ b)))) {y = -◌ (◌*◌ (pos (succ a)) (pos (succ b)))} {z = ◌*◌ (pos (succ a)) (negsucc b)} (ii₁₁ a b c e₁ z e₂ d e₃) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (◌*◌ (pos (succ a)) (pos (succ b)))) {y = ◌*◌ (pos (succ a)) (-◌ (pos (succ b)))} {z = ◌*◌ (pos (succ a)) (negsucc b)} (iii₇ a b c e₁ z e₂ d e₃) (refl {x = ◌*◌ (pos (succ a)) (negsucc b)})))
 
 -- @generated IV
 abbrev pub IV : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → (z : ℕ) → (e₂ : ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))) → (d : ℕ) → (e₃ : ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc a) (negsucc z)) (negsucc d)) → ◌＝◌ {0} {X = ℤ} (negsucc d) (pos (succ c))
@@ -406,22 +406,22 @@ abbrev pub γ' : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0}
 abbrev pub γ₂ : (a : ℕ) → (b : ℕ) → (c : ℕ) → (e₁ : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ a)) (negsucc (succ b))) (pos (succ c))) → ¬◌ {0} (Sigma {0, 0} ℕ (λ z. ◌＝◌ {0} {X = ℕ} (succ z) (Naturals⋅Multiplication.◌*◌ (succ a) (succ b))))
 γ₂ a b c e₁ r = γ' a b c e₁ (r).pr₁ (r).pr₂ (ppnnp-lemma a (r).pr₁)
 
--- @generated I₅
-abbrev pub I₅ : (b : ℕ) → (c : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc (succ b))) (pos (succ c))) → ◌＝◌ {0} {X = ℤ} (pos zero) (pos (succ c))
-I₅ b c e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos zero) {y = ◌*◌ (pos zero) (negsucc (succ b))} {z = pos (succ c)} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (negsucc (succ b))} {y = pos zero} (ℤ-zero-left-base (negsucc (succ b)))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc (succ b))) {y = pos (succ c)} {z = pos (succ c)} e (refl {x = pos (succ c)}))
+-- @generated I₇
+abbrev pub I₇ : (b : ℕ) → (c : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc (succ b))) (pos (succ c))) → ◌＝◌ {0} {X = ℤ} (pos zero) (pos (succ c))
+I₇ b c e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (pos zero) {y = ◌*◌ (pos zero) (negsucc (succ b))} {z = pos (succ c)} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (pos zero) (negsucc (succ b))} {y = pos zero} (ℤ-zero-left-base (negsucc (succ b)))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc (succ b))) {y = pos (succ c)} {z = pos (succ c)} e (refl {x = pos (succ c)}))
 
--- @generated II₁
-abbrev pub II₁ : (b : ℕ) → (c : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc (succ b))) (pos (succ c))) → 𝟘 {0}
-II₁ b c e = positive-not-zero c (◌⁻¹ {0} {X = ℕ} {x = zero} {y = succ c} (pos-lc {x = zero} {y = succ c} (I₅ b c e)))
+-- @generated II₂
+abbrev pub II₂ : (b : ℕ) → (c : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc (succ b))) (pos (succ c))) → 𝟘 {0}
+II₂ b c e = positive-not-zero c (◌⁻¹ {0} {X = ℕ} {x = zero} {y = succ c} (pos-lc {x = zero} {y = succ c} (I₇ b c e)))
 
--- @generated I₄
-abbrev pub I₄ : (c : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc zero)) (pos (succ c))) → ◌＝◌ {0} {X = ℕ} (succ c) zero
-I₄ c e = ◌⁻¹ {0} {X = ℕ} {x = zero} {y = succ c} (pos-lc {x = zero} {y = succ c} e)
+-- @generated I₆
+abbrev pub I₆ : (c : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos zero) (negsucc zero)) (pos (succ c))) → ◌＝◌ {0} {X = ℕ} (succ c) zero
+I₆ c e = ◌⁻¹ {0} {X = ℕ} {x = zero} {y = succ c} (pos-lc {x = zero} {y = succ c} e)
 
 -- @generated product-positive-negative-not-positive
 abbrev pub product-positive-negative-not-positive : (a : ℕ) → (b : ℕ) → (c : ℕ) → ¬◌ {0} (◌＝◌ {0} {X = ℤ} (◌*◌ (pos a) (negsucc b)) (pos (succ c)))
-product-positive-negative-not-positive zero zero c = λ e. 𝟘-elim {0, 0} {A = 𝟘 {0}} (positive-not-zero c (I₄ c e))
-product-positive-negative-not-positive zero (succ b) c = λ e. 𝟘-elim {0, 0} {A = 𝟘 {0}} (II₁ b c e)
+product-positive-negative-not-positive zero zero c = λ e. 𝟘-elim {0, 0} {A = 𝟘 {0}} (positive-not-zero c (I₆ c e))
+product-positive-negative-not-positive zero (succ b) c = λ e. 𝟘-elim {0, 0} {A = 𝟘 {0}} (II₂ b c e)
 product-positive-negative-not-positive (succ a) zero c = λ e. 𝟘-elim {0, 0} {A = 𝟘 {0}} (negsucc-not-pos a (succ c) e)
 product-positive-negative-not-positive (succ a) (succ b) c = λ e₁. γ₂ a b c e₁ (pos-mult-is-succ a b)
 
@@ -462,4 +462,49 @@ abbrev pub γ₁ : (x : ℤ) → (y : ℤ) → ◌＝◌ {0} {X = ℤ} (◌*◌ 
 -- @generated minus-times-minus-is-positive
 abbrev pub minus-times-minus-is-positive : (x : ℤ) → (y : ℤ) → ◌＝◌ {0} {X = ℤ} (◌*◌ (-◌ x) (-◌ y)) (◌*◌ x y)
 minus-times-minus-is-positive x y = γ₁ x y
+
+-- @generated I₅
+abbrev pub I₅ : (x : ℤ) → (y : ℤ) → (e : ◌＝◌ {0} {X = ℤ} (-◌ x) (-◌ y)) → ◌＝◌ {0} {X = ℤ} x y
+I₅ x y e = ◌＝⟨◌⟩◌ {0} {X = ℤ} x {y = -◌ (-◌ x)} {z = y} (◌⁻¹ {0} {X = ℤ} {x = -◌ (-◌ x)} {y = x} (minus-minus-is-plus x)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (-◌ x)) {y = -◌ (-◌ y)} {z = y} (ap {0, 0} {X = ℤ} {Y = ℤ} -◌ {x = -◌ x} {x' = -◌ y} e) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (-◌ y)) {y = y} {z = y} (minus-minus-is-plus y) (refl {x = y})))
+
+-- @generated negatives-equal
+abbrev pub negatives-equal : (x : ℤ) → (y : ℤ) → (x' : ◌＝◌ {0} {X = ℤ} (-◌ x) (-◌ y)) → ◌＝◌ {0} {X = ℤ} x y
+negatives-equal x y e = I₅ x y e
+
+-- @generated iii₆
+abbrev pub iii₆ : (n : ℕ) → (k : ℕ) → (m : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc k)) (negsucc m)) → ◌＝◌ {0} {X = ℤ} (-◌ (succℤ (◌+◌ (pos (succ n)) (pos m)))) (-◌ (succℤ (pos (Naturals⋅Addition.◌+◌ (succ n) m))))
+iii₆ n k m e = ap {0, 0} {X = ℤ} {Y = ℤ} (λ z. -◌ (succℤ z)) {x = ◌+◌ (pos (succ n)) (pos m)} {x' = pos (Naturals⋅Addition.◌+◌ (succ n) m)} (distributivity-pos-addition (succ n) m)
+
+-- @generated ii₁₀
+abbrev pub ii₁₀ : (n : ℕ) → (k : ℕ) → (m : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc k)) (negsucc m)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (-◌ (pos (succ n))) (-◌ (pos (succ m)))) (-◌ (◌+◌ (pos (succ n)) (pos (succ m))))
+ii₁₀ n k m e = negation-dist (pos (succ n)) (pos (succ m))
+
+-- @generated i₁₁
+abbrev pub i₁₁ : (n : ℕ) → (k : ℕ) → (m : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc k)) (negsucc m)) → ◌＝◌ {0} {X = ℤ} (◌+◌ (negsucc n) (◌*◌ (pos (succ n)) (negsucc k))) (◌+◌ (negsucc n) (negsucc m))
+i₁₁ n k m e = ap {0, 0} {X = ℤ} {Y = ℤ} (◌+◌ (negsucc n)) {x = ◌*◌ (pos (succ n)) (negsucc k)} {x' = negsucc m} e
+
+-- @generated II₁
+abbrev pub II₁ : (n : ℕ) → (k : ℕ) → (m : ℕ) → (e : ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc k)) (negsucc m)) → ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc (succ k))) (negsucc (Naturals⋅Addition.◌+◌ (succ n) m))
+II₁ n k m e = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (negsucc n) (◌*◌ (pos (succ n)) (negsucc k))) {y = ◌+◌ (negsucc n) (negsucc m)} {z = negsucc (Naturals⋅Addition.◌+◌ (succ n) m)} (i₁₁ n k m e) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌+◌ (negsucc n) (negsucc m)) {y = -◌ (◌+◌ (pos (succ n)) (pos (succ m)))} {z = negsucc (Naturals⋅Addition.◌+◌ (succ n) m)} (ii₁₀ n k m e) (◌＝⟨◌⟩◌ {0} {X = ℤ} (-◌ (succℤ (◌+◌ (pos (succ n)) (pos m)))) {y = -◌ (succℤ (pos (Naturals⋅Addition.◌+◌ (succ n) m)))} {z = negsucc (Naturals⋅Addition.◌+◌ (succ n) m)} (iii₆ n k m e) (refl {x = negsucc (Naturals⋅Addition.◌+◌ (succ n) m)})))
+
+-- @generated I₄
+abbrev pub I₄ : (n : ℕ) → (k : ℕ) → (x : Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc k)) (negsucc m))) → Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc (succ k))) (negsucc m))
+I₄ n k r = record { pr₁ = Naturals⋅Addition.◌+◌ (succ n) (r).pr₁ ; pr₂ = II₁ n k (r).pr₁ (r).pr₂ }
+
+-- @generated pos-times-negative
+abbrev pub pos-times-negative : (n : ℕ) → (k : ℕ) → Sigma {0, 0} ℕ (λ m. ◌＝◌ {0} {X = ℤ} (◌*◌ (pos (succ n)) (negsucc k)) (negsucc m))
+pos-times-negative n zero = record { pr₁ = n ; pr₂ = refl {x = ◌*◌ (pos (succ n)) (negsucc zero)} }
+pos-times-negative n (succ k) = I₄ n k (pos-times-negative n k)
+
+-- @generated γ₃
+abbrev pub γ₃ : (w : ℤ) → (x : ℤ) → (y : ℤ) → (z : ℤ) → ◌＝◌ {0} {X = ℤ} (◌*◌ (◌*◌ x y) (◌*◌ w z)) (◌*◌ (◌*◌ w y) (◌*◌ x z))
+γ₃ w x y z = ◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ x y) (◌*◌ w z)) {y = ◌*◌ (◌*◌ x (◌*◌ w z)) y} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ℤ-mult-rearrangement x y (◌*◌ w z)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ x (◌*◌ w z)) y) {y = ◌*◌ (◌*◌ (◌*◌ x w) z) y} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section y) {x = ◌*◌ x (◌*◌ w z)} {x' = ◌*◌ (◌*◌ x w) z} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ x w) z} {y = ◌*◌ x (◌*◌ w z)} (ℤ*-assoc x w z))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (◌*◌ x w) z) y) {y = ◌*◌ (◌*◌ (◌*◌ w x) z) y} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ a. ◌*◌ (◌*◌ a z) y) {x = ◌*◌ x w} {x' = ◌*◌ w x} (ℤ*-comm x w)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (◌*◌ w x) z) y) {y = ◌*◌ (◌*◌ w x) (◌*◌ z y)} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ℤ*-assoc (◌*◌ w x) z y) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ w x) (◌*◌ z y)) {y = ◌*◌ (◌*◌ w x) (◌*◌ y z)} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ap {0, 0} {X = ℤ} {Y = ℤ} (◌*◌ (◌*◌ w x)) {x = ◌*◌ z y} {x' = ◌*◌ y z} (ℤ*-comm z y)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ w x) (◌*◌ y z)) {y = ◌*◌ (◌*◌ (◌*◌ w x) y) z} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ (◌*◌ w x) y) z} {y = ◌*◌ (◌*◌ w x) (◌*◌ y z)} (ℤ*-assoc (◌*◌ w x) y z)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (◌*◌ w x) y) z) {y = ◌*◌ (◌*◌ w (◌*◌ x y)) z} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section z) {x = ◌*◌ (◌*◌ w x) y} {x' = ◌*◌ w (◌*◌ x y)} (ℤ*-assoc w x y)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ w (◌*◌ x y)) z) {y = ◌*◌ (◌*◌ w (◌*◌ y x)) z} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ a. ◌*◌ (◌*◌ w a) z) {x = ◌*◌ x y} {x' = ◌*◌ y x} (ℤ*-comm x y)) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ w (◌*◌ y x)) z) {y = ◌*◌ (◌*◌ (◌*◌ w y) x) z} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ap {0, 0} {X = ℤ} {Y = ℤ} (λ section. ◌*◌ section z) {x = ◌*◌ w (◌*◌ y x)} {x' = ◌*◌ (◌*◌ w y) x} (◌⁻¹ {0} {X = ℤ} {x = ◌*◌ (◌*◌ w y) x} {y = ◌*◌ w (◌*◌ y x)} (ℤ*-assoc w y x))) (◌＝⟨◌⟩◌ {0} {X = ℤ} (◌*◌ (◌*◌ (◌*◌ w y) x) z) {y = ◌*◌ (◌*◌ w y) (◌*◌ x z)} {z = ◌*◌ (◌*◌ w y) (◌*◌ x z)} (ℤ*-assoc (◌*◌ w y) x z) (refl {x = ◌*◌ (◌*◌ w y) (◌*◌ x z)}))))))))))
+
+-- @generated ℤ-mult-rearrangement''
+abbrev pub ℤ-mult-rearrangement'' : (w : ℤ) → (x : ℤ) → (y : ℤ) → (z : ℤ) → ◌＝◌ {0} {X = ℤ} (◌*◌ (◌*◌ x y) (◌*◌ w z)) (◌*◌ (◌*◌ w y) (◌*◌ x z))
+ℤ-mult-rearrangement'' w x y z = γ₃ w x y z
+
+-- @generated ℤ-zero-right-is-zero
+abbrev pub ℤ-zero-right-is-zero : (x : ℤ) → ◌＝◌ {0} {X = ℤ} (◌*◌ x (pos zero)) (pos zero)
+ℤ-zero-right-is-zero x = refl {x = ◌*◌ x (pos zero)}
 

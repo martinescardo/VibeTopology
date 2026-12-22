@@ -3,8 +3,9 @@
 Everything in this repository was made by prompts, as
 [Who wrote this](README.md#who-wrote-this) says. This file reconstructs
 them as accurately as the record allows, from the first question on
-19 December 2026 to the request for this file on 22 December. It closes
-with what a file like this can show and what it leaves out.
+19 December 2026 to the evening of 22 December, when the repository
+became public. It closes with what a file like this can show and what
+it leaves out.
 
 We first say how the list was made. We then give the prompts day by day,
 and we close with the limits of such a reconstruction.
@@ -23,7 +24,8 @@ messages, which are stored in three places:
 - the answers given by choosing an option in a question that Claude
   asked, of which there was one.
 
-About 140 prompts in all, then. Of these, 35 are a word or two, such as
+About 140 prompts in all, then, up to the request for this file, and
+about fifteen more since. Of these, 35 are a word or two, such as
 "ok", "yes" or "continue", each approving a step that Claude had
 proposed.
 
@@ -34,9 +36,11 @@ or opening a page in a browser, are summarized in a line.
 
 ## 19 December: the start, MLTT and the universe 𝓤ω
 
-- "Tell me how difficult it would be to translate [TypeTopology](https://github.com/martinescardo/TypeTopology) to [AnTT](https://github.com/anthropics/rattle/tree/main/antt),
-  and how much it would cost. I am interested in translating only the
-  safe part of TypeTopology, which starts at the top-level index.lagda."
+- "Tell me how difficult it would be to translate
+  [TypeTopology](https://github.com/martinescardo/TypeTopology) to
+  [AnTT](https://github.com/anthropics/rattle/tree/main/antt), and how
+  much it would cost. I am interested in translating only the safe part
+  of TypeTopology, which starts at the top-level index.lagda."
 - A request to install AnTT in a project beside TypeTopology.
 - "Translate MLTT first. Create a project VibeTopology for that, with
   source/MLTT within that."
@@ -203,6 +207,22 @@ or opening a page in a browser, are summarized in a line.
   'Prompts.md', discussing the shortcomings of trying to come up with
   such a file. Moreover, remove anything that can be embarrassing from
   such a file." This gave the present file.
+- "As a parody of recent AI declarations, where the authors 'take full
+  responsibility', start the main README file with 'Anthropic takes
+  full responsibility for all mistakes'. This should be the first
+  sentence." Then "Commit and push with 'full responsibility'."
+- "Remove the parenthetical remark in the first sentence, with commit
+  message 'I mean it', and push." Claude had added a remark after the
+  sentence marking it as parody.
+- "Now make the repository public. The commit message should be 'I am
+  now embarrassing myself publicly, and I don't take any
+  responsibility'." Then "Is this public now?", "Commit it with the
+  message 'The greatest public embarrassment' (proofread if
+  necessary)", "yes, push", "Go ahead and make it public", a few
+  messages about logging in to GitHub from the command line, and "done,
+  make it public now". VibeTopology became public that evening.
+- "The next commit, whatever it does, should be called 'further
+  vibes'."
 
 ## What such a file can and cannot show
 

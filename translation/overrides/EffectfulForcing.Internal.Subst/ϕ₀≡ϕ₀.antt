@@ -1,0 +1,3 @@
+-- OVERRIDE (hand-written): see the override of church-encode-respects-≡.
+abbrev pub ϕ₀≡ϕ₀ : (A : type) → (ϕ : ℕ → D {0, 0, 0} ℕ ℕ ℕ) → (n : ℕ) → (x₁' : 〖◌〗 (◌⇒◌ ι A)) → (x₂' : 〖◌〗 (◌⇒◌ ι A)) → EffectfulForcing⋅Internal⋅ExtensionalEquality.◌≡◌ (◌⇒◌ ι (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ (◌⇒◌ (◌⇒◌ ι A) (◌⇒◌ ι A)) A))) (ϕ₀ A ϕ n x₁' x₂') (ϕ₀ A ϕ n x₁' x₂')
+ϕ₀≡ϕ₀ A ϕ n x₁' x₂' = ϕ₀≡ϕ₀-h A ϕ n (λ i. church-encode-respects-≡ A (ϕ i)) x₁' x₂'

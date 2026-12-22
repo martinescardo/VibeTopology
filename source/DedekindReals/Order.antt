@@ -2,21 +2,22 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 use VibeTopology.DedekindReals.Type' as DedekindReals⋅Type'
-from VibeTopology.DedekindReals.Type' use Strict-Order-Chain-ℚ-ℚ-ℝ, Strict-Order-Chain-ℝ-ℚ-ℝ, Strict-Order-ℚ-ℝ, Strict-Order-ℝ-ℚ, isCut, lower-cut-of, rounded-from-real-L, ℚ<-not-itself-from-ℝ, ℝ-equality-from-left-cut', ℝ-is-set, ℝ-locatedness
+from VibeTopology.DedekindReals.Type' use Strict-Order-Chain-ℚ-ℚ-ℝ, Strict-Order-Chain-ℝ-ℚ-ℝ, Strict-Order-ℚ-ℝ, Strict-Order-ℝ-ℚ, disjoint-from-real, isCut, lower-cut-of, rounded-from-real-L, rounded-from-real-R, rounded-left-c, upper-cut-of, ℚ<-not-itself-from-ℝ, ℝ-equality-from-left-cut', ℝ-is-set, ℝ-locatedness
 from VibeTopology.MLTT.Empty use 𝟘-elim
 from VibeTopology.MLTT.Empty-Type use 𝟘
 from VibeTopology.MLTT.Id use transport, ◌⁻¹
 from VibeTopology.MLTT.Identity-Type use ◌＝◌
 from VibeTopology.MLTT.Negation use ¬¬◌, ¬◌
+from VibeTopology.MLTT.Plus use Cases
 from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Universes use ◌̇
 from VibeTopology.Notation.CanonicalMap use Canonical-Map
 from VibeTopology.Notation.General use left-cancellable
-from VibeTopology.Notation.Order use Order, Strict-Order, ◌>◌, ◌≮◌
+from VibeTopology.Notation.Order use Order, Strict-Order, Strict-Order-Chain, ◌>◌, ◌≮◌
 from VibeTopology.Rationals.Fractions use is-in-lowest-terms, 𝔽'
-from VibeTopology.Rationals.Order use 0<1/2, 1/2<1, Strict-Order-Chain-ℚ-ℚ-ℚ, Strict-Order-ℚ-ℚ, ℚ-dense, ℚ-trichotomous
+from VibeTopology.Rationals.Order use 0<1/2, 1/2<1, Strict-Order-Chain-ℚ-ℚ-ℚ, Strict-Order-ℚ-ℚ, ℚ-dense, ℚ-trichotomous, ℚ<-irrefl, ℚ<-trans
 from VibeTopology.Rationals.Type' use 1/2, ℚ
 from VibeTopology.UF.Embeddings use is-embedding, lc-maps-into-sets-are-embeddings
 from VibeTopology.UF.FunExt use Fun-Ext
@@ -32,9 +33,9 @@ from VibeTopology.UF.SubtypeClassifier use holds-is-prop
 abbrev pub Exists {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (X : ◌̇ {𝓤}) → (Y : X → ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
 Exists pt X Y = PropositionalTruncation.Exists {𝓤, 𝓥} pt X Y
 
--- @generated I₄
-abbrev pub I₄ : (pt : propositional-truncations-exist₁ {0}) → (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x : Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p k q)) → Exists {0, 0} pt ℚ (λ k. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p k q)
-I₄ pt p q l r = (pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p v q)) record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } }
+-- @generated I₈
+abbrev pub I₈ : (pt : propositional-truncations-exist₁ {0}) → (p : ℚ) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (x : Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p k q)) → Exists {0, 0} pt ℚ (λ k. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p k q)
+I₈ pt p q l r = (pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. (Strict-Order-Chain-ℚ-ℚ-ℚ).◌<◌<◌ p v q)) record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = (r).pr₂.pr₂ } }
 
 -- @generated ℝ
 abbrev pub ℝ : (pt : propositional-truncations-exist₁ {0}) → ◌̇ {1}
@@ -53,19 +54,19 @@ Strict-Order-ℝ-ℝ pt = record { ◌<◌ = self-◌<◌ }
 
 -- @generated embedding-preserves-order
 abbrev pub embedding-preserves-order : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (p : ℚ) → (q : ℚ) → (x : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (Strict-Order-ℝ-ℝ pt₀).◌<◌ ((DedekindReals⋅Type'.canonical-map-ℚ-to-ℝ pt₀ pt₁).ι p) ((DedekindReals⋅Type'.canonical-map-ℚ-to-ℝ pt₀ pt₁).ι q)
-embedding-preserves-order pt₀ pt₁ p q l = I₄ pt₀ p q l (ℚ-dense p q l)
+embedding-preserves-order pt₀ pt₁ p q l = I₈ pt₀ p q l (ℚ-dense p q l)
 
 -- @generated canonical-map-ℚ-to-ℝ
 abbrev pub canonical-map-ℚ-to-ℝ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → Canonical-Map {0, 1} ℚ (DedekindReals⋅Type'.ℝ pt₀)
 canonical-map-ℚ-to-ℝ pt₀ pt₁ = DedekindReals⋅Type'.canonical-map-ℚ-to-ℝ pt₀ pt₁
 
--- @generated I₃
-abbrev pub I₃ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x x) → ¬◌ {0} (Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℝ-ℚ-ℝ pt).◌<◌<◌ x k x))
-I₃ pt x l r = ℚ<-not-itself-from-ℝ pt (r).pr₁ x record { pr₁ = (r).pr₂.pr₂ ; pr₂ = (r).pr₂.pr₁ }
+-- @generated I₇
+abbrev pub I₇ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x x) → ¬◌ {0} (Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℝ-ℚ-ℝ pt).◌<◌<◌ x k x))
+I₇ pt x l r = ℚ<-not-itself-from-ℝ pt (r).pr₁ x record { pr₁ = (r).pr₂.pr₂ ; pr₂ = (r).pr₂.pr₁ }
 
 -- @generated <ℝ-irreflexive
 abbrev pub <ℝ-irreflexive : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → ◌≮◌ {1, 1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} (Strict-Order-ℝ-ℝ pt₀) x x
-<ℝ-irreflexive pt₀ pt₁ x l = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℝ-ℚ-ℝ pt₀).◌<◌<◌ x k x)) (𝟘 {0}) (𝟘-is-prop {0}) (I₃ pt₀ x l) l
+<ℝ-irreflexive pt₀ pt₁ x l = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℝ-ℚ-ℝ pt₀).◌<◌<◌ x k x)) (𝟘 {0}) (𝟘-is-prop {0}) (I₇ pt₀ x l) l
 
 -- @generated γ
 abbrev pub γ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → {p : ℚ} → {q : ℚ} → (e : ◌＝◌ {1} {X = DedekindReals⋅Type'.ℝ pt₀} ((canonical-map-ℚ-to-ℝ pt₀ pt₁).ι p) ((canonical-map-ℚ-to-ℝ pt₀ pt₁).ι q)) → (x : ◌+◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ p q) (◌+◌ {0, 0} (◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q) ((Strict-Order-ℚ-ℚ).◌<◌ q p))) → ◌＝◌ {0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p q
@@ -92,13 +93,13 @@ Order-ℝ-ℝ pt = record { ◌≤◌ = self-◌≤◌ }
   self-◌≤◌ : ℝ pt → ℝ pt → ◌̇ {0}
   self-◌≤◌ = ◌≤ℝ◌ pt
 
--- @generated I₁
-abbrev pub I₁ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (x<y : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (y≤z : (Order-ℝ-ℝ pt).◌≤◌ y z) → (x' : Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x) ((Strict-Order-ℚ-ℝ pt).◌<◌ q y))) → Sigma {0, 0} ℚ (λ q'. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q' x) ((Strict-Order-ℚ-ℝ pt).◌<◌ q' z))
-I₁ pt x y z x<y y≤z r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = y≤z (r).pr₁ (r).pr₂.pr₂ } }
+-- @generated I₃
+abbrev pub I₃ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (x<y : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (y≤z : (Order-ℝ-ℝ pt).◌≤◌ y z) → (x' : Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x) ((Strict-Order-ℚ-ℝ pt).◌<◌ q y))) → Sigma {0, 0} ℚ (λ q'. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q' x) ((Strict-Order-ℚ-ℝ pt).◌<◌ q' z))
+I₃ pt x y z x<y y≤z r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (r).pr₂.pr₁ ; pr₂ = y≤z (r).pr₁ (r).pr₂.pr₂ } }
 
 -- @generated ℝ<-≤-trans
 abbrev pub ℝ<-≤-trans : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (x' : (Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) → (x'' : (Order-ℝ-ℝ pt₀).◌≤◌ y z) → (Strict-Order-ℝ-ℝ pt₀).◌<◌ x z
-ℝ<-≤-trans pt₀ pt₁ x y z x<y y≤z = let r = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂) in PropositionalTruncation.∥∥-functor {0, 0} pt₀ pt₀ pt₁ {X = Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = r} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q y))} {Y = Sigma {0, 0} ℚ (λ q'. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = r} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q' x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q' z))} (I₁ pt₀ x y z x<y y≤z) x<y
+ℝ<-≤-trans pt₀ pt₁ x y z x<y y≤z = let r = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂) in PropositionalTruncation.∥∥-functor {0, 0} pt₀ pt₀ pt₁ {X = Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = r} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q y))} {Y = Sigma {0, 0} ℚ (λ q'. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = r} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q' x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q' z))} (I₃ pt₀ x y z x<y y≤z) x<y
 
 -- @generated ≤-is-prop
 abbrev pub ≤-is-prop : (fe : Fun-Ext {0, 0}) → (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → is-prop {0} ((Order-ℝ-ℝ pt).◌≤◌ x y)
@@ -112,59 +113,59 @@ abbrev pub <-is-prop : (pt : propositional-truncations-exist₁ {0}) → (x : �
 abbrev pub ◌♯◌ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → ◌̇ {0}
 ◌♯◌ pt x y = PropositionalTruncation.◌∨'◌ {0, 0} pt ((Strict-Order-ℝ-ℝ pt).◌<◌ x y) ((Strict-Order-ℝ-ℝ pt).◌<◌ y x)
 
+-- @generated II₂
+abbrev pub II₂ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (r : (Strict-Order-ℝ-ℝ pt).◌<◌ y x) → (Strict-Order-ℝ-ℝ pt).◌<◌ y y
+II₂ pt x y apart e r = transport {1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} ((Strict-Order-ℝ-ℝ pt).◌<◌ y) {x = x} {y = y} e r
+
+-- @generated III₂
+abbrev pub III₂ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (r : (Strict-Order-ℝ-ℝ pt).◌<◌ y x) → ¬◌ {0} (Sigma {0, 0} ℚ (λ p. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) p y) ((Strict-Order-ℚ-ℝ pt).◌<◌ p y)))
+III₂ pt x y apart e r r' = ℚ<-not-itself-from-ℝ pt (r').pr₁ y record { pr₁ = (r').pr₂.pr₂ ; pr₂ = (r').pr₂.pr₁ }
+
 -- @generated II₁
-abbrev pub II₁ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (r : (Strict-Order-ℝ-ℝ pt).◌<◌ y x) → (Strict-Order-ℝ-ℝ pt).◌<◌ y y
-II₁ pt x y apart e r = transport {1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} ((Strict-Order-ℝ-ℝ pt).◌<◌ y) {x = x} {y = y} e r
+abbrev pub II₁ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (Strict-Order-ℝ-ℝ pt).◌<◌ x x
+II₁ pt x y apart e l = let r = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂) in transport {1, 0} {X = r} ((Strict-Order-ℝ-ℝ pt).◌<◌ x) {x = y} {y = x} (◌⁻¹ {1} {X = r} {x = x} {y = y} e) l
 
 -- @generated III₁
-abbrev pub III₁ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (r : (Strict-Order-ℝ-ℝ pt).◌<◌ y x) → ¬◌ {0} (Sigma {0, 0} ℚ (λ p. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) p y) ((Strict-Order-ℚ-ℝ pt).◌<◌ p y)))
-III₁ pt x y apart e r r' = ℚ<-not-itself-from-ℝ pt (r').pr₁ y record { pr₁ = (r').pr₂.pr₂ ; pr₂ = (r').pr₂.pr₁ }
+abbrev pub III₁ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → ¬◌ {0} (Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt).◌<◌ q x)))
+III₁ pt x y apart e l r = ℚ<-not-itself-from-ℝ pt (r).pr₁ x record { pr₁ = (r).pr₂.pr₂ ; pr₂ = (r).pr₂.pr₁ }
 
--- @generated II
-abbrev pub II : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (Strict-Order-ℝ-ℝ pt).◌<◌ x x
-II pt x y apart e l = let r = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂) in transport {1, 0} {X = r} ((Strict-Order-ℝ-ℝ pt).◌<◌ x) {x = y} {y = x} (◌⁻¹ {1} {X = r} {x = x} {y = y} e) l
-
--- @generated III
-abbrev pub III : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (apart : ◌♯◌ pt x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → ¬◌ {0} (Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt).◌<◌ q x)))
-III pt x y apart e l r = ℚ<-not-itself-from-ℝ pt (r).pr₁ x record { pr₁ = (r).pr₂.pr₂ ; pr₂ = (r).pr₂.pr₁ }
-
--- @generated I
-abbrev pub I : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (apart : ◌♯◌ pt₀ x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → ¬◌ {0} (◌+◌ {0, 0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ y x))
-I pt₀ pt₁ x y apart e (inl l) = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt₀).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q x))) (𝟘 {0}) (𝟘-is-prop {0}) (III pt₀ x y apart e l) (II pt₀ x y apart e l)
-I pt₀ pt₁ x y apart e (inr r) = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ p. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) p y) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ p y))) (𝟘 {0}) (𝟘-is-prop {0}) (III₁ pt₀ x y apart e r) (II₁ pt₀ x y apart e r)
+-- @generated I₂
+abbrev pub I₂ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (apart : ◌♯◌ pt₀ x y) → (e : ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y) → ¬◌ {0} (◌+◌ {0, 0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ y x))
+I₂ pt₀ pt₁ x y apart e (inl l) = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt₀).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q x))) (𝟘 {0}) (𝟘-is-prop {0}) (III₁ pt₀ x y apart e l) (II₁ pt₀ x y apart e l)
+I₂ pt₀ pt₁ x y apart e (inr r) = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ p. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) p y) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ p y))) (𝟘 {0}) (𝟘-is-prop {0}) (III₂ pt₀ x y apart e r) (II₂ pt₀ x y apart e r)
 
 -- @generated apartness-gives-inequality
 abbrev pub apartness-gives-inequality : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : ◌♯◌ pt₀ x y) → ¬◌ {1} (◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y)
-apartness-gives-inequality pt₀ pt₁ x y apart e = (pt₁).∥∥-rec (◌+◌ {0, 0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ y x)) (𝟘 {0}) (𝟘-is-prop {0}) (I pt₀ pt₁ x y apart e) apart
+apartness-gives-inequality pt₀ pt₁ x y apart e = (pt₁).∥∥-rec (◌+◌ {0, 0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ y x)) (𝟘 {0}) (𝟘-is-prop {0}) (I₂ pt₀ pt₁ x y apart e) apart
+
+-- @generated I₉
+abbrev pub I₉ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (ν : ¬◌ {0} (◌♯◌ pt x y)) → ◌≮◌ {1, 1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} (Strict-Order-ℝ-ℝ pt) x y
+I₉ pt x y ν ℓ = ν ((pt).∣◌∣ (◌+◌ {0, 0} ((pt).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt).◌<◌ q y)))) ((Strict-Order-ℝ-ℝ pt).◌<◌ y x)) (inl ℓ))
+
+-- @generated II₃
+abbrev pub II₃ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (nl : ¬◌ {0} ((Strict-Order-ℝ-ℝ pt).◌<◌ x y)) → (p : ℚ) → (pLy : (Strict-Order-ℚ-ℝ pt).◌<◌ p y) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (q<y : (Strict-Order-ℚ-ℝ pt).◌<◌ q y) → (x' : ◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt).◌<◌ p x) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x)) → (Strict-Order-ℚ-ℝ pt).◌<◌ p x
+II₃ pt x y nl p pLy q l q<y (inl p<x) = p<x
+II₃ pt x y nl p pLy q l q<y (inr x<q) = 𝟘-elim {0, 0} {A = (Strict-Order-ℚ-ℝ pt).◌<◌ p x} (nl ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((x).pr₁.pr₂ v).pr₁} (λ x'. ((y).pr₁.pr₁ v).pr₁))) record { pr₁ = q ; pr₂ = record { pr₁ = x<q ; pr₂ = q<y } }))
 
 -- @generated I₅
-abbrev pub I₅ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (ν : ¬◌ {0} (◌♯◌ pt x y)) → ◌≮◌ {1, 1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} (Strict-Order-ℝ-ℝ pt) x y
-I₅ pt x y ν ℓ = ν ((pt).∣◌∣ (◌+◌ {0, 0} ((pt).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt).◌<◌ q y)))) ((Strict-Order-ℝ-ℝ pt).◌<◌ y x)) (inl ℓ))
-
--- @generated II₂
-abbrev pub II₂ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (nl : ¬◌ {0} ((Strict-Order-ℝ-ℝ pt).◌<◌ x y)) → (p : ℚ) → (pLy : (Strict-Order-ℚ-ℝ pt).◌<◌ p y) → (q : ℚ) → (l : (Strict-Order-ℚ-ℚ).◌<◌ p q) → (q<y : (Strict-Order-ℚ-ℝ pt).◌<◌ q y) → (x' : ◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt).◌<◌ p x) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x)) → (Strict-Order-ℚ-ℝ pt).◌<◌ p x
-II₂ pt x y nl p pLy q l q<y (inl p<x) = p<x
-II₂ pt x y nl p pLy q l q<y (inr x<q) = 𝟘-elim {0, 0} {A = (Strict-Order-ℚ-ℝ pt).◌<◌ p x} (nl ((pt).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((x).pr₁.pr₂ v).pr₁} (λ x'. ((y).pr₁.pr₁ v).pr₁))) record { pr₁ = q ; pr₂ = record { pr₁ = x<q ; pr₂ = q<y } }))
-
--- @generated I₂
-abbrev pub I₂ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (nl : ¬◌ {0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x y)) → (p : ℚ) → (pLy : (Strict-Order-ℚ-ℝ pt₀).◌<◌ p y) → (x' : Sigma {0, 0} ℚ (λ q. (Strict-Order-Chain-ℚ-ℚ-ℝ pt₀).◌<◌<◌ p q y)) → (Strict-Order-ℚ-ℝ pt₀).◌<◌ p x
-I₂ pt₀ pt₁ x y nl p pLy r = (pt₁).∥∥-rec (◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt₀).◌<◌ p x) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) (r).pr₁ x)) (◌∈◌ {0, 0} {X = ℚ} p (lower-cut-of pt₀ x)) (holds-is-prop {0} (lower-cut-of pt₀ x p)) (II₂ pt₀ x y nl p pLy (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂) (ℝ-locatedness pt₀ x p (r).pr₁ (r).pr₂.pr₁)
+abbrev pub I₅ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (nl : ¬◌ {0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x y)) → (p : ℚ) → (pLy : (Strict-Order-ℚ-ℝ pt₀).◌<◌ p y) → (x' : Sigma {0, 0} ℚ (λ q. (Strict-Order-Chain-ℚ-ℚ-ℝ pt₀).◌<◌<◌ p q y)) → (Strict-Order-ℚ-ℝ pt₀).◌<◌ p x
+I₅ pt₀ pt₁ x y nl p pLy r = (pt₁).∥∥-rec (◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt₀).◌<◌ p x) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) (r).pr₁ x)) (◌∈◌ {0, 0} {X = ℚ} p (lower-cut-of pt₀ x)) (holds-is-prop {0} (lower-cut-of pt₀ x p)) (II₃ pt₀ x y nl p pLy (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂) (ℝ-locatedness pt₀ x p (r).pr₁ (r).pr₂.pr₁)
 
 -- @generated ℝ-not-less-is-greater-or-equal
 abbrev pub ℝ-not-less-is-greater-or-equal : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : ¬◌ {0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x y)) → (Order-ℝ-ℝ pt₀).◌≤◌ y x
-ℝ-not-less-is-greater-or-equal pt₀ pt₁ x y nl p pLy = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ q. (Strict-Order-Chain-ℚ-ℚ-ℝ pt₀).◌<◌<◌ p q y)) (◌∈◌ {0, 0} {X = ℚ} p (lower-cut-of pt₀ x)) (holds-is-prop {0} (lower-cut-of pt₀ x p)) (I₂ pt₀ pt₁ x y nl p pLy) ((rounded-from-real-L pt₀ y p).pr₁ pLy)
+ℝ-not-less-is-greater-or-equal pt₀ pt₁ x y nl p pLy = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ q. (Strict-Order-Chain-ℚ-ℚ-ℝ pt₀).◌<◌<◌ p q y)) (◌∈◌ {0, 0} {X = ℚ} p (lower-cut-of pt₀ x)) (holds-is-prop {0} (lower-cut-of pt₀ x p)) (I₅ pt₀ pt₁ x y nl p pLy) ((rounded-from-real-L pt₀ y p).pr₁ pLy)
 
--- @generated IV
-abbrev pub IV : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (ν : ¬◌ {0} (◌♯◌ pt₀ x y)) → (Order-ℝ-ℝ pt₀).◌≤◌ y x
-IV pt₀ pt₁ x y ν = ℝ-not-less-is-greater-or-equal pt₀ pt₁ x y (I₅ pt₀ x y ν)
+-- @generated IV₂
+abbrev pub IV₂ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (ν : ¬◌ {0} (◌♯◌ pt₀ x y)) → (Order-ℝ-ℝ pt₀).◌≤◌ y x
+IV₂ pt₀ pt₁ x y ν = ℝ-not-less-is-greater-or-equal pt₀ pt₁ x y (I₉ pt₀ x y ν)
 
--- @generated II₃
-abbrev pub II₃ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (ν : ¬◌ {0} (◌♯◌ pt x y)) → ◌≮◌ {1, 1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} (Strict-Order-ℝ-ℝ pt) y x
-II₃ pt x y ν ℓ = ν ((pt).∣◌∣ (◌+◌ {0, 0} ((Strict-Order-ℝ-ℝ pt).◌<◌ x y) ((pt).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt).◌<◌ y q) ((Strict-Order-ℚ-ℝ pt).◌<◌ q x))))) (inr ℓ))
+-- @generated II₄
+abbrev pub II₄ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (ν : ¬◌ {0} (◌♯◌ pt x y)) → ◌≮◌ {1, 1, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} (Strict-Order-ℝ-ℝ pt) y x
+II₄ pt x y ν ℓ = ν ((pt).∣◌∣ (◌+◌ {0, 0} ((Strict-Order-ℝ-ℝ pt).◌<◌ x y) ((pt).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt).◌<◌ y q) ((Strict-Order-ℚ-ℝ pt).◌<◌ q x))))) (inr ℓ))
 
--- @generated III₂
-abbrev pub III₂ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (ν : ¬◌ {0} (◌♯◌ pt₀ x y)) → (Order-ℝ-ℝ pt₀).◌≤◌ x y
-III₂ pt₀ pt₁ x y ν = ℝ-not-less-is-greater-or-equal pt₀ pt₁ y x (II₃ pt₀ x y ν)
+-- @generated III₄
+abbrev pub III₄ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (ν : ¬◌ {0} (◌♯◌ pt₀ x y)) → (Order-ℝ-ℝ pt₀).◌≤◌ x y
+III₄ pt₀ pt₁ x y ν = ℝ-not-less-is-greater-or-equal pt₀ pt₁ y x (II₄ pt₀ x y ν)
 
 -- @generated ≤-ℝ-ℝ-antisym
 abbrev pub ≤-ℝ-ℝ-antisym : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : (Order-ℝ-ℝ pt₀).◌≤◌ x y) → (x'' : (Order-ℝ-ℝ pt₀).◌≤◌ y x) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y
@@ -172,7 +173,7 @@ abbrev pub ≤-ℝ-ℝ-antisym : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {
 
 -- @generated ♯-is-tight
 abbrev pub ♯-is-tight : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : ¬◌ {0} (◌♯◌ pt₀ x y)) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y
-♯-is-tight fe₀ fe₁ pe pt₀ pt₁ x y ν = ≤-ℝ-ℝ-antisym fe₀ fe₁ pe pt₀ pt₁ x y (III₂ pt₀ pt₁ x y ν) (IV pt₀ pt₁ x y ν)
+♯-is-tight fe₀ fe₁ pe pt₀ pt₁ x y ν = ≤-ℝ-ℝ-antisym fe₀ fe₁ pe pt₀ pt₁ x y (III₄ pt₀ pt₁ x y ν) (IV₂ pt₀ pt₁ x y ν)
 
 -- @generated ℝ-is-¬¬-separated
 abbrev pub ℝ-is-¬¬-separated : (fe₀ : Fun-Ext {0, 0}) → (fe₁ : Fun-Ext {0, 1}) → (pe : Prop-Ext {0}) → (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : ¬¬◌ {1} (◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y)) → ◌＝◌ {1} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} x y
@@ -193,4 +194,93 @@ abbrev pub ℝ-zero-less-than-one : (pt₀ : propositional-truncations-exist₁ 
 -- @generated ℝ-zero-apart-from-one
 abbrev pub ℝ-zero-apart-from-one : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → ◌♯◌ pt₀ (0ℝ pt₀ pt₁) (1ℝ pt₀ pt₁)
 ℝ-zero-apart-from-one pt₀ pt₁ = (pt₀).∣◌∣ (◌+◌ {0, 0} ((pt₀).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt₀).◌<◌ (0ℝ pt₀ pt₁) q) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q (1ℝ pt₀ pt₁))))) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ (1ℝ pt₀ pt₁) (0ℝ pt₀ pt₁))) (inl (ℝ-zero-less-than-one pt₀ pt₁))
+
+-- @generated Strict-Order-Chain-ℝ-ℝ-ℝ
+abbrev pub Strict-Order-Chain-ℝ-ℝ-ℝ : (pt : propositional-truncations-exist₁ {0}) → Strict-Order-Chain {1, 1, 1, 0, 0} (ℝ pt) (ℝ pt) (ℝ pt) (Strict-Order-ℝ-ℝ pt).◌<◌ (Strict-Order-ℝ-ℝ pt).◌<◌
+Strict-Order-Chain-ℝ-ℝ-ℝ pt = record { ◌<◌<◌ = self-◌<◌<◌ }
+  where
+  self-◌<◌<◌ : ℝ pt → ℝ pt → ℝ pt → ◌̇ {0 ⊔ 0}
+  self-◌<◌<◌ = λ p q r. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℝ pt).◌<◌ p q) ((Strict-Order-ℝ-ℝ pt).◌<◌ q r)
+
+-- @generated ◌∨'◌
+abbrev pub ◌∨'◌ {𝓤 𝓥} : (pt : propositional-truncations-exist₁ {𝓤 ⊔ 𝓥}) → (x : ◌̇ {𝓤}) → (x' : ◌̇ {𝓥}) → ◌̇ {𝓤 ⊔ 𝓥}
+◌∨'◌ pt x x' = PropositionalTruncation.◌∨'◌ {𝓤, 𝓥} pt x x'
+
+-- @generated III
+abbrev pub III : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (q : ℚ) → (qRx : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x) → (qLy : (Strict-Order-ℚ-ℝ pt).◌<◌ q y) → (r : ℚ) → (r<q : (Strict-Order-ℚ-ℚ).◌<◌ r q) → (rRx : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) r x) → (s : ℚ) → (q<s : (Strict-Order-ℚ-ℚ).◌<◌ q s) → (sLy : (Strict-Order-ℚ-ℝ pt).◌<◌ s y) → ◌∨'◌ {0, 0} pt ((Strict-Order-ℚ-ℝ pt).◌<◌ r z) ((Strict-Order-ℝ-ℚ pt).◌<◌ z s)
+III pt x y z l q qRx qLy r r<q rRx s q<s sLy = ℝ-locatedness pt z r s (ℚ<-trans r q s r<q q<s)
+
+-- @generated IV
+abbrev pub IV : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (l : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (q : ℚ) → (qRx : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x) → (qLy : (Strict-Order-ℚ-ℝ pt).◌<◌ q y) → (r : ℚ) → (r<q : (Strict-Order-ℚ-ℚ).◌<◌ r q) → (rRx : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) r x) → (s : ℚ) → (q<s : (Strict-Order-ℚ-ℚ).◌<◌ q s) → (sLy : (Strict-Order-ℚ-ℝ pt).◌<◌ s y) → (x' : ◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt).◌<◌ r z) ((Strict-Order-ℝ-ℚ pt).◌<◌ z s)) → ◌∨'◌ {0, 0} pt ((Strict-Order-ℝ-ℝ pt).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt).◌<◌ z y)
+IV pt x y z l q qRx qLy r r<q rRx s q<s sLy (inl rLz) = let r' = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((x).pr₁.pr₂ v).pr₁} (λ x'. ((z).pr₁.pr₁ v).pr₁)) in (pt).∣◌∣ (◌+◌ {0, 0} ((pt).∥◌∥ r') ((Strict-Order-ℝ-ℝ pt).◌<◌ z y)) (inl ((pt).∣◌∣ r' record { pr₁ = r ; pr₂ = record { pr₁ = rRx ; pr₂ = rLz } }))
+IV pt x y z l q qRx qLy r r<q rRx s q<s sLy (inr sRz) = let r' = MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((z).pr₁.pr₂ v).pr₁} (λ x'. ((y).pr₁.pr₁ v).pr₁)) in (pt).∣◌∣ (◌+◌ {0, 0} ((Strict-Order-ℝ-ℝ pt).◌<◌ x z) ((pt).∥◌∥ r')) (inr ((pt).∣◌∣ r' record { pr₁ = s ; pr₂ = record { pr₁ = sRz ; pr₂ = sLy } }))
+
+-- @generated II
+abbrev pub II : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (l : (Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) → (q : ℚ) → (qRx : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q x) → (qLy : (Strict-Order-ℚ-ℝ pt₀).◌<◌ q y) → (x' : ◌×'◌ {0, 0} (Sigma {0, 0} ℚ (λ r. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ r q) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) r x))) (Sigma {0, 0} ℚ (λ s. (Strict-Order-Chain-ℚ-ℚ-ℝ pt₀).◌<◌<◌ q s y))) → ◌∨'◌ {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)
+II pt₀ pt₁ x y z l q qRx qLy r' = (pt₁).∥∥-rec (◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt₀).◌<◌ (r').pr₁.pr₁ z) ((Strict-Order-ℝ-ℚ pt₀).◌<◌ z (r').pr₂.pr₁)) (PropositionalTruncation.◌∨'◌ {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)) (PropositionalTruncation.∨-is-prop {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)) (IV pt₀ x y z l q qRx qLy (r').pr₁.pr₁ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂) (III pt₀ x y z l q qRx qLy (r').pr₁.pr₁ (r').pr₁.pr₂.pr₁ (r').pr₁.pr₂.pr₂ (r').pr₂.pr₁ (r').pr₂.pr₂.pr₁ (r').pr₂.pr₂.pr₂)
+
+-- @generated I₁
+abbrev pub I₁ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (l : (Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) → (x' : Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q y))) → ◌∨'◌ {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)
+I₁ pt₀ pt₁ x y z l r = let r'' = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂) in (pt₁).∥∥-rec (◌×'◌ {0, 0} (Sigma {0, 0} ℚ (λ r'. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ r' (r).pr₁) (◌>◌ {1, 0, 0} {X = r''} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) r' x))) (Sigma {0, 0} ℚ (λ s. (Strict-Order-Chain-ℚ-ℚ-ℝ pt₀).◌<◌<◌ (r).pr₁ s y))) (PropositionalTruncation.◌∨'◌ {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)) (PropositionalTruncation.∨-is-prop {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)) (II pt₀ pt₁ x y z l (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂) (PropositionalTruncation.binary-choice {0, 0} pt₀ pt₀ pt₀ pt₁ pt₁ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ r'. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ r' (r).pr₁) (◌>◌ {1, 0, 0} {X = r''} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) r' x))) (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ s. (Strict-Order-Chain-ℚ-ℚ-ℝ pt₀).◌<◌<◌ (r).pr₁ s y)) ((rounded-from-real-R pt₀ x (r).pr₁).pr₁ (r).pr₂.pr₁) ((rounded-from-real-L pt₀ y (r).pr₁).pr₁ (r).pr₂.pr₂))
+
+-- @generated weak-linearity
+abbrev pub weak-linearity : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (x' : (Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) → ◌∨'◌ {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)
+weak-linearity pt₀ pt₁ x y z l = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q y))) (PropositionalTruncation.◌∨'◌ {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)) (PropositionalTruncation.∨-is-prop {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)) (I₁ pt₀ pt₁ x y z l) l
+
+-- @generated weak-linearity'
+abbrev pub weak-linearity' : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (x' : (Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) → ◌∨'◌ {0, 0} pt₀ ((Strict-Order-ℝ-ℝ pt₀).◌<◌ x z) ((Strict-Order-ℝ-ℝ pt₀).◌<◌ z y)
+weak-linearity' pt₀ pt₁ x y z l = let r''' = ◌+◌ {0, 0} ((pt₀).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((x).pr₁.pr₂ v).pr₁} (λ v'. ((z).pr₁.pr₁ v).pr₁)))) ((pt₀).∥◌∥ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((z).pr₁.pr₂ v).pr₁} (λ v'. ((y).pr₁.pr₁ v).pr₁)))) in PropositionalTruncation.◌>>=◌ {0, 0} pt₀ pt₀ pt₁ {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt₀).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q y))} r''' l (λ r. PropositionalTruncation.◌>>=◌ {0, 0} pt₀ pt₀ pt₁ {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ q (r).pr₁) (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} q (upper-cut-of pt₀ x)))} r''' ((rounded-from-real-R pt₀ x (r).pr₁).pr₁ (r).pr₂.pr₁) (λ r''. PropositionalTruncation.◌>>=◌ {0, 0} pt₀ pt₀ pt₁ {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ p. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ (r).pr₁ p) (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} p (lower-cut-of pt₀ y)))} r''' ((rounded-from-real-L pt₀ y (r).pr₁).pr₁ (r).pr₂.pr₂) (λ r'. PropositionalTruncation.◌>>=◌ {0, 0} pt₀ pt₀ pt₁ {X = ◌+◌ {0, 0} (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (r'').pr₁ (z).pr₁.pr₁) (◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (r').pr₁ (z).pr₁.pr₂)} r''' (ℝ-locatedness pt₀ z (r'').pr₁ (r').pr₁ (ℚ<-trans (r'').pr₁ (r).pr₁ (r').pr₁ (r'').pr₂.pr₁ (r').pr₂.pr₁)) (λ t. Cases {0, 0, 0} {X = ◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (r'').pr₁ (z).pr₁.pr₁} {Y = ◌∈◌ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (r').pr₁ (z).pr₁.pr₂} {A = (pt₀).∥◌∥ r'''} t (λ r<z. (pt₀).∣◌∣ r''' (inl ((pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((x).pr₁.pr₂ v).pr₁} (λ v'. ((z).pr₁.pr₁ v).pr₁))) record { pr₁ = (r'').pr₁ ; pr₂ = record { pr₁ = (r'').pr₂.pr₂ ; pr₂ = r<z } }))) (λ z<s. (pt₀).∣◌∣ r''' (inr ((pt₀).∣◌∣ (MLTT⋅Sigma-Type.Σ {0, 0} {X = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (λ v. MLTT⋅Sigma-Type.Σ {0, 0} {X = ((z).pr₁.pr₂ v).pr₁} (λ v'. ((y).pr₁.pr₁ v).pr₁))) record { pr₁ = (r').pr₁ ; pr₂ = record { pr₁ = z<s ; pr₂ = (r').pr₂.pr₂ } })))))))
+
+-- @generated ℝ-archimedean
+abbrev pub ℝ-archimedean : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (x' : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → Exists {0, 0} pt ℚ (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt).◌<◌ q y))
+ℝ-archimedean pt x y l = l
+
+-- @generated I₄
+abbrev pub I₄ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (x≤y : (Order-ℝ-ℝ pt).◌≤◌ x y) → (y<x : (Strict-Order-ℝ-ℝ pt).◌<◌ y x) → ¬◌ {0} (Sigma {0, 0} ℚ (λ q. (Strict-Order-Chain-ℝ-ℚ-ℝ pt).◌<◌<◌ y q x))
+I₄ pt x y x≤y y<x r = ℚ<-not-itself-from-ℝ pt (r).pr₁ y record { pr₁ = x≤y (r).pr₁ (r).pr₂.pr₂ ; pr₂ = (r).pr₂.pr₁ }
+
+-- @generated ℝ-less-than-or-equal-not-greater
+abbrev pub ℝ-less-than-or-equal-not-greater : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : (Order-ℝ-ℝ pt₀).◌≤◌ x y) → ¬◌ {0} ((Strict-Order-ℝ-ℝ pt₀).◌<◌ y x)
+ℝ-less-than-or-equal-not-greater pt₀ pt₁ x y x≤y y<x = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ q. (Strict-Order-Chain-ℝ-ℚ-ℝ pt₀).◌<◌<◌ y q x)) (𝟘 {0}) (𝟘-is-prop {0}) (I₄ pt₀ x y x≤y y<x) y<x
+
+-- @generated ℝ-less-than-not-greater-or-equal
+abbrev pub ℝ-less-than-not-greater-or-equal : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (x' : (Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) → ¬◌ {0} ((Order-ℝ-ℝ pt₀).◌≤◌ y x)
+ℝ-less-than-not-greater-or-equal pt₀ pt₁ x y l₁ l₂ = ℝ-less-than-or-equal-not-greater pt₀ pt₁ y x l₂ l₁
+
+-- @generated k<l
+abbrev pub k<l : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (x<y : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (y<z : (Strict-Order-ℝ-ℝ pt).◌<◌ y z) → (k : ℚ) → (x<k : (Strict-Order-ℝ-ℚ pt).◌<◌ x k) → (k<y : (Strict-Order-ℚ-ℝ pt).◌<◌ k y) → (l : ℚ) → (y<l : (Strict-Order-ℝ-ℚ pt).◌<◌ y l) → (l<z : (Strict-Order-ℚ-ℝ pt).◌<◌ l z) → (Strict-Order-ℚ-ℚ).◌<◌ k l
+k<l pt x y z x<y y<z k x<k k<y l y<l l<z = disjoint-from-real pt y k l record { pr₁ = k<y ; pr₂ = y<l }
+
+-- @generated k<z
+abbrev pub k<z : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (x<y : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (y<z : (Strict-Order-ℝ-ℝ pt).◌<◌ y z) → (k : ℚ) → (x<k : (Strict-Order-ℝ-ℚ pt).◌<◌ x k) → (k<y : (Strict-Order-ℚ-ℝ pt).◌<◌ k y) → (l : ℚ) → (y<l : (Strict-Order-ℝ-ℚ pt).◌<◌ y l) → (l<z : (Strict-Order-ℚ-ℝ pt).◌<◌ l z) → (Strict-Order-ℚ-ℝ pt).◌<◌ k z
+k<z pt x y z x<y y<z k x<k k<y l y<l l<z = rounded-left-c pt (lower-cut-of pt z) (rounded-from-real-L pt z) k l (k<l pt x y z x<y y<z k x<k k<y l y<l l<z) l<z
+
+-- @generated I
+abbrev pub I : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (x<y : (Strict-Order-ℝ-ℝ pt).◌<◌ x y) → (y<z : (Strict-Order-ℝ-ℝ pt).◌<◌ y z) → (x' : ◌×'◌ {0, 0} (Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℝ-ℚ-ℝ pt).◌<◌<◌ x k y)) (Sigma {0, 0} ℚ (λ l. (Strict-Order-Chain-ℝ-ℚ-ℝ pt).◌<◌<◌ y l z))) → Sigma {0, 0} ℚ (λ m. (Strict-Order-Chain-ℝ-ℚ-ℝ pt).◌<◌<◌ x m z)
+I pt x y z x<y y<z r = record { pr₁ = (r).pr₁.pr₁ ; pr₂ = record { pr₁ = (r).pr₁.pr₂.pr₁ ; pr₂ = k<z pt x y z x<y y<z (r).pr₁.pr₁ (r).pr₁.pr₂.pr₁ (r).pr₁.pr₂.pr₂ (r).pr₂.pr₁ (r).pr₂.pr₂.pr₁ (r).pr₂.pr₂.pr₂ } }
+
+-- @generated ℝ<-trans
+abbrev pub ℝ<-trans : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (x' : (Strict-Order-ℝ-ℝ pt₀).◌<◌ x y) → (x'' : (Strict-Order-ℝ-ℝ pt₀).◌<◌ y z) → (Strict-Order-ℝ-ℝ pt₀).◌<◌ x z
+ℝ<-trans pt₀ pt₁ x y z x<y y<z = PropositionalTruncation.∥∥-functor {0, 0} pt₀ pt₀ pt₁ {X = ◌×'◌ {0, 0} (Sigma {0, 0} ℚ (λ k. (Strict-Order-Chain-ℝ-ℚ-ℝ pt₀).◌<◌<◌ x k y)) (Sigma {0, 0} ℚ (λ l. (Strict-Order-Chain-ℝ-ℚ-ℝ pt₀).◌<◌<◌ y l z))} {Y = Sigma {0, 0} ℚ (λ m. (Strict-Order-Chain-ℝ-ℚ-ℝ pt₀).◌<◌<◌ x m z)} (I pt₀ x y z x<y y<z) (PropositionalTruncation.binary-choice {0, 0} pt₀ pt₀ pt₀ pt₁ pt₁ (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt₀).◌<◌ x q) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q y))) (MLTT⋅Sigma-Type.Σ {0, 0} {X = ℚ} (λ q. ◌×'◌ {0, 0} ((Strict-Order-ℝ-ℚ pt₀).◌<◌ y q) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q z))) x<y y<z)
+
+-- @generated IV₁
+abbrev pub IV₁ : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (x≤y : (Order-ℝ-ℝ pt).◌≤◌ x y) → (y<z : (Strict-Order-ℝ-ℝ pt).◌<◌ y z) → (q : ℚ) → (qRy : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q y) → (qLz : (Strict-Order-ℚ-ℝ pt).◌<◌ q z) → (k : ℚ) → (k<q : (Strict-Order-ℚ-ℚ).◌<◌ k q) → (kRy : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) k y) → (x' : ◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt).◌<◌ k x) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x)) → ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x
+IV₁ pt x y z x≤y y<z q qRy qLz k k<q kRy (inl kLx) = 𝟘-elim {0, 0} {A = ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt) q x} (ℚ<-irrefl k (disjoint-from-real pt y k k record { pr₁ = x≤y k kLx ; pr₂ = kRy }))
+IV₁ pt x y z x≤y y<z q qRy qLz k k<q kRy (inr qRx) = qRx
+
+-- @generated III₃
+abbrev pub III₃ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (x≤y : (Order-ℝ-ℝ pt₀).◌≤◌ x y) → (y<z : (Strict-Order-ℝ-ℝ pt₀).◌<◌ y z) → (q : ℚ) → (qRy : ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q y) → (qLz : (Strict-Order-ℚ-ℝ pt₀).◌<◌ q z) → (x' : Sigma {0, 0} ℚ (λ k. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ k q) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) k y))) → ◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q x
+III₃ pt₀ pt₁ x y z x≤y y<z q qRy qLz r = (pt₁).∥∥-rec (◌+◌ {0, 0} ((Strict-Order-ℚ-ℝ pt₀).◌<◌ (r).pr₁ x) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q x)) (◌∈◌ {0, 0} {X = ℚ} q (upper-cut-of pt₀ x)) (holds-is-prop {0} (upper-cut-of pt₀ x q)) (IV₁ pt₀ x y z x≤y y<z q qRy qLz (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂) (ℝ-locatedness pt₀ x (r).pr₁ q (r).pr₂.pr₁)
+
+-- @generated I₆
+abbrev pub I₆ : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (x≤y : (Order-ℝ-ℝ pt₀).◌≤◌ x y) → (y<z : (Strict-Order-ℝ-ℝ pt₀).◌<◌ y z) → (x' : Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q y) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q z))) → Sigma {0, 0} ℚ (λ q'. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q' x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q' z))
+I₆ pt₀ pt₁ x y z x≤y y<z r = record { pr₁ = (r).pr₁ ; pr₂ = record { pr₁ = (pt₁).∥∥-rec (Sigma {0, 0} ℚ (λ k. ◌×'◌ {0, 0} ((Strict-Order-ℚ-ℚ).◌<◌ k (r).pr₁) (◌>◌ {1, 0, 0} {X = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂)} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) k y))) (◌∈◌ {0, 0} {X = ℚ} (r).pr₁ (upper-cut-of pt₀ x)) (holds-is-prop {0} (upper-cut-of pt₀ x (r).pr₁)) (III₃ pt₀ pt₁ x y z x≤y y<z (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂) ((rounded-from-real-R pt₀ y (r).pr₁).pr₁ (r).pr₂.pr₁) ; pr₂ = (r).pr₂.pr₂ } }
+
+-- @generated ℝ≤-<-trans
+abbrev pub ℝ≤-<-trans : (pt₀ : propositional-truncations-exist₁ {0}) → (pt₁ : propositional-truncations-exist₂ {0, 0} pt₀) → (x : ℝ pt₀) → (y : ℝ pt₀) → (z : ℝ pt₀) → (x' : (Order-ℝ-ℝ pt₀).◌≤◌ x y) → (x'' : (Strict-Order-ℝ-ℝ pt₀).◌<◌ y z) → (Strict-Order-ℝ-ℝ pt₀).◌<◌ x z
+ℝ≤-<-trans pt₀ pt₁ x y z x≤y y<z = let r = MLTT⋅Sigma-Type.Σ {1, 0} {X = ◌×'◌ {1, 1} (𝓟 {0} ℚ) (𝓟 {0} ℚ)} (λ patternInTele0. isCut pt₀ (patternInTele0).pr₁ (patternInTele0).pr₂) in PropositionalTruncation.∥∥-functor {0, 0} pt₀ pt₀ pt₁ {X = Sigma {0, 0} ℚ (λ q. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = r} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q y) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q z))} {Y = Sigma {0, 0} ℚ (λ q'. ◌×'◌ {0, 0} (◌>◌ {1, 0, 0} {X = r} {Y = MLTT⋅Sigma-Type.Σ {0, 0} {X = 𝔽'} is-in-lowest-terms} (Strict-Order-ℝ-ℚ pt₀) q' x) ((Strict-Order-ℚ-ℝ pt₀).◌<◌ q' z))} (I₆ pt₀ pt₁ x y z x≤y y<z) y<z
+
+-- @generated ℝ≤-trans
+abbrev pub ℝ≤-trans : (pt : propositional-truncations-exist₁ {0}) → (x : ℝ pt) → (y : ℝ pt) → (z : ℝ pt) → (x' : (Order-ℝ-ℝ pt).◌≤◌ x y) → (x'' : (Order-ℝ-ℝ pt).◌≤◌ y z) → (Order-ℝ-ℝ pt).◌≤◌ x z
+ℝ≤-trans pt r r' r'' f g = λ q qLx. g q (f q qLx)
 
