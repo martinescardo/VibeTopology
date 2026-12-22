@@ -448,6 +448,11 @@ The library is made with 2.8.0, which keeps them by name.
   says how to apply them,
   [`agda2antt-changes.patch`](translator/agda2antt-changes.patch) is the
   patch, and [`CHANGES.md`](translator/CHANGES.md) describes each change.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) says where contributions go: to
+  TypeTopology, since this repository is a mirror translation of it.
+- [`Human-declaration.md`](Human-declaration.md) declares that the only
+  human contribution here is Martin's prompts, which got the translation
+  done and discussed it.
 - [`docs/`](docs/) tells how the translation was done:
   - [`changes-needed.md`](docs/changes-needed.md), every change needed,
     in one place;
