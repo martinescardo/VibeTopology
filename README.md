@@ -1,8 +1,6 @@
 # VibeTopology
 
-Anthropic takes full responsibility for all mistakes. (A parody of
-recent AI declarations, whose authors take full responsibility.
-Anthropic has not been asked.)
+Anthropic takes full responsibility for all mistakes.
 
 This repository, VibeTopology, is an automatic translation of
 [TypeTopology](https://github.com/martinescardo/TypeTopology) from
