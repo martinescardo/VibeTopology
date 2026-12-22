@@ -1,5 +1,8 @@
 # VibeTopology
 
+This repository, VibeTopology, is an automatic translation of
+TypeTopology from Agda to AnTT.
+
 **TypeTopology was created by people, for people.** Martin Escardo
 started it around 2010, and its contributors have written it with him
 ever since, as a blackboard for new mathematics and, in its own words,
