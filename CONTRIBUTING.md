@@ -16,7 +16,9 @@ stays a translation of TypeTopology at version 949fc5d5.
 again from a later version, for anyone who wishes to.
 
 GitHub keeps this repository archived, as a read-only record of the
-experiment. A statement here that differs from TypeTopology's is a fault
-of the translation, and TypeTopology's statement is the one to trust.
+experiment. Beside the differences made by design, which
+[`docs/changes-needed.md`](docs/changes-needed.md) lists, a statement
+here that differs from TypeTopology's is a fault of the translation, and
+TypeTopology's statement is the one to trust.
 How this repository is made is recorded in
 [`Human-declaration.md`](Human-declaration.md).

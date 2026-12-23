@@ -6,7 +6,9 @@ with a comment that says why it is there. The translator puts each one
 where it would have written its own declaration, after checking that it
 repeats the generated statement exactly. So every repair proves the
 statement that [TypeTopology](https://github.com/martinescardo/TypeTopology) proves, and only the proof is written
-differently. The repairs follow [Agda](https://agda.readthedocs.io/)'s own clauses, except those of
+differently, except for the three nested data types, which are declared
+together with a copy of their list or vector type, as the last section
+describes. The repairs follow [Agda](https://agda.readthedocs.io/)'s own clauses, except those of
 `mult-commutativity` and of `backward-is-order-preserving'`, which give
 proofs of their own. Most of them concern recursion, which
 [`Recursion.md`](../Recursion.md) discusses as a whole.

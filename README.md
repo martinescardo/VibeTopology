@@ -43,10 +43,15 @@ end.
 The experiment is completed. Between 19 and 23 December 2026, every
 module that TypeTopology's
 [`index.lagda`](https://github.com/martinescardo/TypeTopology/blob/949fc5d5/source/index.lagda)
-gathers was translated, and AnTT admits 59,213 of its 59,270
-declarations. The other 57 wait for features that AnTT is still to gain.
-The library stays as the experiment left it, a translation of
-TypeTopology at version
+gathers was translated. The translation has 59,270 declarations, more
+than TypeTopology itself, since it adds copies of declarations at
+levels, parts of records, where-functions as declarations of their own
+and the helpers of hand repairs. AnTT admits 59,213 of them. The other
+57 are left out: 47 need features that AnTT lacks, above all records
+above every universe, 8 in `minimax` need such a feature and a mutual
+recursion that the translator leaves as holes, and 2 are copies that the
+translator gets wrong and that nothing uses. The library stays as the
+experiment left it, a translation of TypeTopology at version
 [949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5),
 and [`translation/regen.sh`](translation/regen.sh) makes it again for
 anyone who wishes to repeat the experiment on a later version. GitHub
@@ -57,27 +62,33 @@ keeps the repository archived, as a read-only record of the experiment.
 The creator of this repository didn't create any section themselves.
 Everything was prompted. With a **lot** of prompts.
 [`Human-declaration.md`](Human-declaration.md) says so formally, and
-[`Prompts.md`](Prompts.md) reconstructs the prompts themselves.
+[`Prompts.md`](Prompts.md) reconstructs the prompts themselves. A few
+sentences, such as the first ones of this README, are Martin's own
+words, taken from his prompts.
 
 ## In a hurry?
 
 - **What it is.** An experiment, now completed: TypeTopology translated
   from Agda into AnTT by a machine, and checked again by AnTT,
   declaration by declaration.
-- **How much.** All of TypeTopology's safe part: 59,213 declarations,
-  all admitted by AnTT. 57 more wait for features that AnTT is still to
-  gain. [What is in it](#what-is-in-it) has the table.
+- **How much.** Every module of TypeTopology's safe part. The
+  translation has 59,270 declarations, of which AnTT admits 59,213, and
+  [What is in it](#what-is-in-it) has the table and the reasons for the
+  57 left out.
 - **Where to look.** [`html/index.html`](html/index.html), with every
-  name linked to its definition here and to its original in TypeTopology.
+  name linked to its definition here and to its original in
+  TypeTopology's pages.
 - **What it tells us.** Every recursion in it reduces to the eliminators
   of AnTT's data types, and the one inductive-recursive definition to an
   indexed family, one universe up. [What the translation tells
   us](#what-the-translation-tells-us) has the short answers, and
   [`Recursion.md`](Recursion.md) the whole story.
-- **Spotted a difference?** A statement here that differs from
-  TypeTopology's is a fault of the translation, and TypeTopology's
-  statement is the one to trust. Questions about the mathematics itself
-  belong to [TypeTopology](https://github.com/martinescardo/TypeTopology).
+- **Spotted a difference?** Beside the differences made by design, which
+  [`docs/changes-needed.md`](docs/changes-needed.md) lists, a statement
+  here that differs from TypeTopology's is a fault of the translation,
+  and TypeTopology's statement is the one to trust. Questions about the
+  mathematics itself belong to
+  [TypeTopology](https://github.com/martinescardo/TypeTopology).
 
 ## Contents
 
@@ -126,7 +137,11 @@ modules. They translate every module of TypeTopology that
 [`index.lagda`](https://github.com/martinescardo/TypeTopology/blob/949fc5d5/source/index.lagda)
 gathers, the MLTT modules and the
 [`deprecated`](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/source/deprecated)
-ones included: 59,270 declarations, of which 57 are left out.
+ones included: 59,270 declarations, of which 57 are left out. These are
+declarations of the translation, which outnumber TypeTopology's: a
+declaration over levels may become several copies, a record above every
+universe several records, a where-function a declaration of its own, and
+the hand repairs add helpers.
 
 <details>
 <summary>The library by directory of TypeTopology</summary>
@@ -204,8 +219,7 @@ gives the same counts module by module.
 
 </details>
 
-The 57 declarations left out are these, each group with what it waits
-for:
+The 57 declarations left out are these, each group with its reason:
 
 - **38 declarations** that are records stated above every universe,
   or that still take such a record whole: `𝟙-Σ-structure` of
@@ -338,11 +352,13 @@ see the argument getting smaller, while Agda is also happy to see a
 whole set of calls shrink together. And AnTT likes its pattern matching
 out in the open, in clauses, rather than tucked inside a pair or a λ.
 
-So a few dozen declarations were written by hand, each in
-[`translation/overrides`](translation/overrides/) with a comment saying
-why. The translator checks that each repeats the generated statement
-exactly, so each proves exactly what TypeTopology proves. They come in a
-few kinds:
+So some declarations were written by hand, in the 123 files of
+[`translation/overrides`](translation/overrides/), each with a comment
+saying why. The translator checks that each repeats the statement that
+it generates, so each repair proves what TypeTopology proves. The three
+nested data types are the exception: they are declared differently, as
+the last kind below says, and the statements about them are about these
+new declarations. The repairs come in a few kinds:
 
 - **Recursion through a where-function, made structural.**
   `remove-length` of [`MLTT.List`](html/MLTT.List.html) recurses through
@@ -363,6 +379,16 @@ few kinds:
 - **Copatterns, as one record value.** Copattern clauses with different
   patterns become one record value, as for [`φ`](html/Groups.Aut.html#3801) of
   [`Groups.Aut`](html/Groups.Aut.html).
+- **Nested data types, declared with a copy of their collection.** `𝕊`
+  of [`Iterative.Multisets-HFLO`](html/Iterative.Multisets-HFLO.html),
+  `Hydra` of [`gist.Hydra`](html/gist.Hydra.html) and `E` of
+  [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html)
+  each take a list or a vector of themselves, which AnTT refuses. Each
+  is declared in one mutual block with a copy of its list or vector
+  type, and its original constructor, `[_]`, `Node` or `𝕗`, becomes a
+  function that converts the list or vector into the copy. The functions
+  and proofs that match on these constructors are written again over the
+  copy.
 
 Each repair is described in
 [`docs/hand-repairs.md`](docs/hand-repairs.md).
@@ -392,10 +418,12 @@ types. Its elaborator turns each structural recursion into eliminators,
 and its kernel checks the result, one recursion at a time.
 
 The recursions that Agda accepts by size-change termination were first
-rewritten by hand as structural ones, each proving exactly the statement
-that TypeTopology proves: `mult-commutativity`, `twist-involute`,
-`backward-is-order-preserving'`, `even-not-odd'`, `ℤeven-or-odd` and
-`Lemma[cons-＝⟦⟧-≤]` with its twin, all described in
+rewritten by hand as structural ones, each proving the statement that
+TypeTopology proves: `mult-commutativity`, `twist-involute`,
+`backward-is-order-preserving'`, `even-not-odd'`, `ℤeven-or-odd`,
+`Lemma[cons-＝⟦⟧-≤]` with its twin, and `recurs₁` of
+[`gist.Hydra`](html/gist.Hydra.html), which recurses on two
+accessibility proofs in lexicographic order, all described in
 [`docs/hand-repairs.md`](docs/hand-repairs.md).
 
 These are the eliminators of AnTT's type theory, a [predicative
@@ -405,9 +433,9 @@ rather than of Martin-Löf type theory itself. The library uses no
 cubical primitive and declares no axiom: it is written with Π types,
 records, indexed inductive families and universes. Univalence, function
 extensionality and propositional truncations stay hypotheses, as in
-TypeTopology. AnTT's definitional equality has some rules of its own,
-such as η for records, and whether any proof relies on them is still to
-be checked.
+TypeTopology. AnTT's definitional equality has rules beyond those of
+Martin-Löf type theory, such as η for records, and whether any proof
+relies on them is left open.
 
 ### Induction-recursion
 
@@ -430,8 +458,8 @@ the experts.
 ### Trust
 
 **Short answer:** a second, independent checker has read every
-declaration, and every statement can be compared with its original at a
-click.
+declaration in the library, and every statement can be compared with its
+original at a click.
 
 Every declaration in [`source/`](source/) has been checked by AnTT,
 independently of Agda. The checks so far ran on macOS with AnTT's main
@@ -439,16 +467,25 @@ kernel. [AnTT's
 documentation](https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md)
 vouches for its verdicts on x86-64 Linux, where it also has a [proved
 kernel](https://github.com/anthropics/rattle/blob/main/antt/docs/core-checker.md),
-and [`translation/check-linux.sh`](translation/check-linux.sh) is ready
-to check the library there with both.
+and [`translation/check-linux.sh`](translation/check-linux.sh) is written
+to check the library there with both. It has not been run.
 
 The translator itself is unverified, so the agreement of each generated
 statement with TypeTopology's rests on it. That is what the
 links back to TypeTopology's pages are for: any statement can be set
-beside its original and compared by eye. Two things differ in form by
-design. Statements above every universe are rendered as families of
-statements at levels, and three patches change TypeTopology before it is
-translated.
+beside its original and compared by eye. Several things differ by
+design: statements above every universe are rendered as families of
+statements at levels, a declaration over a function on universes
+becomes a copy for each function it is applied to, the three nested
+data types are declared with a copy of their collection, a few names are
+spelled differently, and three patches change TypeTopology before it is
+translated, one of them reordering the constructors of `Bool`.
+[`docs/changes-needed.md`](docs/changes-needed.md) lists them all.
+
+The links lead to TypeTopology's pages as they are now, which follow its
+latest version, while the translation is of version 949fc5d5. Where
+TypeTopology has changed since, a link may lead to a later form of a
+definition, or to a page that no longer has it.
 
 The changes to the translator, the hand repairs and these documents were
 written by Claude, at Martin's request, and the decisions are recorded
@@ -487,13 +524,19 @@ The library is made with 2.8.0, which keeps them by name.
 
 ## What the experiment leaves open
 
-The experiment ends with two things open:
+The experiment ends with these things open:
 
-- The records above every universe themselves, such as `𝟙-Σ-structure`
-  of
+- The 57 declarations left out, which [What is in it](#what-is-in-it)
+  lists with their reasons. 47 need features that AnTT lacks: records
+  above every universe, such as `𝟙-Σ-structure` of
   [`RelativeMonadOnStructuredTypes.OneSigmaStructure`](html/RelativeMonadOnStructuredTypes.OneSigmaStructure.html),
-  and the few declarations that still take one whole. Their records
-  over levels stand for them elsewhere.
+  whose records over levels stand for them elsewhere, and quantification
+  over levels or over families of universes inside a type. The 8 of
+  `minimax` also need a mutual recursion that the translator leaves as
+  holes, and 2 are copies that the translator gets wrong and that
+  nothing uses.
+- Whether any proof relies on the rules of AnTT's definitional equality
+  beyond those of Martin-Löf type theory, such as η for records.
 - A check of the whole library on x86-64 Linux and by AnTT's proved
   kernel, by [`translation/check-linux.sh`](translation/check-linux.sh)
   on a Linux machine, or by its workflow in a fork of this repository
@@ -528,8 +571,8 @@ The experiment ends with two things open:
     has since learned to do without;
   - [`regen.sh`](translation/regen.sh), which makes [`source/`](source/) and
     [`residue/`](residue/) from scratch;
-  - [`check-linux.sh`](translation/check-linux.sh), which checks the
-    library on Linux with both of AnTT's kernels;
+  - [`check-linux.sh`](translation/check-linux.sh), written to check the
+    library on Linux with both of AnTT's kernels, and not yet run;
   - [`render-html.py`](translation/render-html.py), which writes [`html/`](html/)
     from [`source/`](source/) with AnTT's `antt tokens`. It reads
     [`FIXITIES.tsv`](translation/FIXITIES.tsv), the fixities of
@@ -549,7 +592,8 @@ The experiment ends with two things open:
   TypeTopology, since this repository is a mirror translation of it.
 - [`Human-declaration.md`](Human-declaration.md) declares that the only
   human contribution here is Martin's prompts, which got the translation
-  done and discussed it.
+  done and discussed it, and a few sentences of which appear here word
+  for word.
 - [`Prompts.md`](Prompts.md) reconstructs those prompts, day by day, and
   says what such a reconstruction can and cannot show.
 - [`docs/`](docs/) tells how the translation was done:

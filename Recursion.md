@@ -70,12 +70,12 @@ described in [`translator/CHANGES.md`](translator/CHANGES.md):
 
 ## What needed a hand
 
-The rest were written by hand, each proving exactly the statement that
+The rest were written by hand, each proving the statement that
 TypeTopology proves, since the translator checks that a hand repair
 repeats the generated statement. All of them are described in
 [`docs/hand-repairs.md`](docs/hand-repairs.md).
 
-- **Size-change termination.** Seven recursions that Agda accepts by
+- **Size-change termination.** Eight recursions that Agda accepts by
   size-change termination were rewritten as structural ones:
   [`mult-commutativity`](html/Naturals.Multiplication.html#3453) of
   [`Naturals.Multiplication`](html/Naturals.Multiplication.html),
@@ -86,10 +86,14 @@ repeats the generated statement. All of them are described in
   [`even-not-odd'`](html/Naturals.Parity.html#6729) of [`Naturals.Parity`](html/Naturals.Parity.html),
   [`ℤeven-or-odd`](html/Integers.Parity.html#6563) of [`Integers.Parity`](html/Integers.Parity.html), and `Lemma[cons-＝⟦⟧-≤]` of
   [`C-Spaces.Preliminaries.Sequence`](html/C-Spaces.Preliminaries.Sequence.html) with its twin in
-  [`ContinuityAxiom.Preliminaries`](html/ContinuityAxiom.Preliminaries.html). Two of them, `mult-commutativity` and
-  `backward-is-order-preserving'`, needed proofs of their own: the first
-  recurses on one argument with the help of a small lemma, and the
-  second rests on three lemmas on lists, each by structural recursion.
+  [`ContinuityAxiom.Preliminaries`](html/ContinuityAxiom.Preliminaries.html), and `recurs₁` of
+  [`gist.Hydra`](html/gist.Hydra.html), which recurses on two
+  accessibility proofs in lexicographic order. Three of them needed
+  proofs of their own: `mult-commutativity` recurses on one argument with
+  the help of a small lemma, `backward-is-order-preserving'` rests on
+  three lemmas on lists, each by structural recursion, and `recurs₁`
+  recurses on the second accessibility proof, with the hypothesis on the
+  first passed as an argument.
   The others follow Agda's clauses, through helpers whose calls are
   structural, or by writing a call out with Agda's own clauses.
 - **A where-function that calls both the function and itself.** The

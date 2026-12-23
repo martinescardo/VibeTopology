@@ -4,7 +4,9 @@ No human contribution is allowed in this repository, other than the
 prompts by Martin Escardo that get the translation done and discuss it.
 
 Everything in this repository was made by [Claude](https://www.anthropic.com/claude), Anthropic's AI model,
-in response to those prompts, or by programs that Claude ran. Claude
+in response to those prompts, or by programs that Claude ran, except a
+few sentences, such as the first ones of the [README](README.md), which
+are Martin's own words, taken from his prompts. Claude
 wrote the changes to the translator `agda2antt` in
 [`translator/`](translator/), the patches, the hand repairs and the
 scripts in [`translation/`](translation/), and the documents, this one

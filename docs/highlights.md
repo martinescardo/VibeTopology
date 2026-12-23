@@ -138,9 +138,11 @@ December 2026. The full account is
     their functions and proofs written over the copy. The battle with
     the hydra still computes `f-Hydra 3 ＝ 37` by `refl`. The library
     holds 59,213 declarations in 1,835 modules, with 123 files of hand
-    repairs, and 57 declarations are left out, all of them waiting for
-    features of AnTT.
+    repairs, and 57 declarations are left out.
 27. **The experiment completed.** With the nested types translated,
     every module that `index.lagda` gathers is in the library: 59,213
-    declarations admitted by AnTT, and 57 waiting for features of AnTT.
+    declarations admitted by AnTT. Of the 57 left out, 47 need features
+    that AnTT lacks, 8 also need a mutual recursion that the translator
+    leaves as holes, and 2 are copies that the translator gets wrong and
+    that nothing uses.
     The library stays at TypeTopology's version 949fc5d5.

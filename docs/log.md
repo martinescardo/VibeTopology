@@ -889,6 +889,18 @@ are listed only where the mistake was mine rather than the code's.
   looks overrides up. Fixed by a design that needs no repair of them:
   the vector functions defined over the copy too, so Agda's refl steps
   hold by computation.
+- 2026-12-23, afternoon: the README that went out with "experiment
+  completed" and was archived had claims I had not checked against the
+  facts: the translation's declaration counts presented as
+  TypeTopology's, "All of TypeTopology's safe part" beside 57 left out,
+  "the other 57 wait for features that AnTT is still to gain" (2 are
+  translator failures on unused copies, minimax's holes are the
+  translator's), "a few dozen" hand-written declarations (123 files),
+  "each proves exactly what TypeTopology proves" (the nested types are
+  declared differently), "two things differ in form" (more do),
+  check-linux.sh called "ready" though never run, and open questions
+  listed inconsistently. I then said I had recorded this entry before I
+  had written it.
 
 ## 2026-12-21, 17:30 GMT: paused on euler, to continue on tychonoff
 
@@ -1866,3 +1878,17 @@ State at the pause:
   check by the workflow is described for a fork, in "Checking it
   yourself" and "What the experiment leaves open"; CONTRIBUTING.md's
   last paragraph likewise.
+- Committed and pushed 4fc6a31 "archive this repository".
+- 2026-12-23: martinescardo/VibeTopology archived on GitHub (read-only, still public), after 4fc6a31.
+- Corrections to the README after a check of its claims, prepared while
+  the repository is archived: the counts are the translation's, not
+  TypeTopology's; the 57 left out with their true reasons (47 need
+  features AnTT lacks, 8 in minimax also a mutual recursion left as
+  holes, 2 copies the translator gets wrong); 123 files of hand repairs;
+  the nested types as the exception to "proves what TypeTopology
+  proves", with a kind of their own; recurs₁ of gist.Hydra among the
+  size-change recursions; the differences by design listed fully;
+  check-linux.sh not yet run; the open questions in one list; the links
+  to TypeTopology's live pages; a few sentences are Martin's own words
+  (README, Human-declaration.md). The same corrections in Recursion.md,
+  CONTRIBUTING.md, hand-repairs.md, how-it-was-done.md and highlights.

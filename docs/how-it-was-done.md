@@ -785,12 +785,15 @@ pruned. It differs from TypeTopology in the following ways.
   the inductive-recursive codes are an indexed family, which moves them
   from `𝓤₀` to `𝓤₁`, so that `Definition-7-1` is stated at `𝓤₁`. This
   is a change of statement, decided by Martin.
-- The declarations of 123 files are hand repairs. Each states exactly
-  what TypeTopology states. The repair of `mult-commutativity` gives a
-  proof of its own, and the repairs of the three `filter-member` lemmas
-  compute as Agda's do at every list built from `[]` and `_∷_`, while at
-  a list variable they wait for the list where Agda's reduce to a call
-  of the lemma.
+- The declarations of 123 files are hand repairs. Each states what
+  TypeTopology states, except that the three nested data types, `𝕊`,
+  `Hydra` and `E`, are declared together with a copy of their list or
+  vector type, with their original constructors as functions into the
+  copy, so that the statements about them are about these declarations.
+  The repair of `mult-commutativity` gives a proof of its own, and the
+  repairs of the three `filter-member` lemmas compute as Agda's do at
+  every list built from `[]` and `_∷_`, while at a list variable they
+  wait for the list where Agda's reduce to a call of the lemma.
 - The where-functions of TypeTopology become functions of their own,
   often with arguments added, as a recursive call passed in or the
   components of a pair taken apart. Their names and argument lists
@@ -826,18 +829,23 @@ a monad, six are the open questions of
 and what uses them, three are in
 [`Various.LawvereFPT`](../html/Various.LawvereFPT.html), whose
 hypothesis quantifies over families that take a universe as an
-argument, and two are copies that no declaration uses.
+argument, and two are copies that the translator gets wrong and that no
+declaration uses.
 [`changes-needed.md`](changes-needed.md) lists them in full.
 
 ## The end of the experiment
 
 The experiment ended on 23 December 2026, five days after it began.
 Every module that `index.lagda` gathers has been translated, its three
-nested data types included, and AnTT admits 59,213 declarations. What is
-left waits for features of AnTT: records above every universe, and
-quantification over levels and over families of universes inside a
-type. A check of the whole library on Linux with AnTT's proved kernel
-can still be made on the library as it stands.
+nested data types included, and AnTT admits 59,213 declarations. Of the
+57 left out, 47 need features that AnTT lacks: records above every
+universe, and quantification over levels and over families of universes
+inside a type. The 8 of `minimax` also need a mutual recursion that the
+translator leaves as holes, and 2 are copies that the translator gets
+wrong and that nothing uses. Whether any proof relies on the rules of
+AnTT's definitional equality beyond those of Martin-Löf type theory is
+also left open. A check of the whole library on Linux with AnTT's proved
+kernel can still be made on the library as it stands.
 
 ## Reproducing the translation
 
