@@ -23,7 +23,7 @@ They are made to a copy of TypeTopology at version [949fc5d5](https://github.com
 [`translation/regen.sh`](../translation/regen.sh) applies them.
 
 1. **The built-in types**
-   ([`builtins.patch`](../translation/builtins.patch), 7 modules:
+   ([`builtins.patch`](../translation/builtins.patch), 8 modules:
    [`MLTT.Bool`](../html/MLTT.Bool.html),
    [`MLTT.List`](../html/MLTT.List.html),
    [`MLTT.Maybe`](../html/MLTT.Maybe.html), `MLTT.Natural-Numbers-Type`,
@@ -34,7 +34,13 @@ They are made to a copy of TypeTopology at version [949fc5d5](https://github.com
    names, since Agda binds each built-in notion once and the translator
    needs it bound to Agda's own. The pragmas `NATPLUS` and `NATTIMES`
    are removed. The types agree with TypeTopology's up to the order of
-   the constructors of `Bool`.
+   the constructors of `Bool`. The eighth module,
+   [`EffectfulForcing.MFPSAndVariations.LambdaCalculusVersionOfMFPS`](../html/EffectfulForcing.MFPSAndVariations.LambdaCalculusVersionOfMFPS.html),
+   imports `List`, `[]` and `_∷_` from `MLTT.Athenian` in place of
+   opening the type `List`, since with the built-in lists Agda reads
+   its `_∷_` and the constructor `_∷_` of
+   [`EffectfulForcing.MFPSAndVariations.Continuity`](../html/EffectfulForcing.MFPSAndVariations.Continuity.html)
+   at different fixities and takes `mod (x ∷ s)` as ambiguous.
 2. **The inductive-recursive codes of ordinals**
    ([`ir-codes.patch`](../translation/ir-codes.patch), 3 modules:
    [`Ordinals.InductiveRecursiveCodesInterpretations`](../html/Ordinals.InductiveRecursiveCodesInterpretations.html),

@@ -1834,3 +1834,12 @@ State at the pause:
   data types), how-it-was-done (23 December, timeline, figures, what it
   leaves out, what comes next), highlights 26, difficulties-and-decisions
   (Claude 15).
+- Committed and pushed 6f479ea "complete translation" (138 files): the
+  library of 59,213 declarations, residue, ORIGINS.tsv, html, the hand
+  repairs of 𝕊, Hydra and E, the translator patch with dl42 and dl43,
+  and the documents. Prompts.md stays as published.
+- Checked the changes to TypeTopology: the copy behind the library
+  (regen-all) differs from 949fc5d5 in exactly 12 modules, and the three
+  patches in translation/ applied to 949fc5d5 give it exactly.
+  changes-needed.md said builtins.patch changes 7 modules; corrected to
+  8, with the EffectfulForcing import described.
