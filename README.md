@@ -49,7 +49,8 @@ The library stays as the experiment left it, a translation of
 TypeTopology at version
 [949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5),
 and [`translation/regen.sh`](translation/regen.sh) makes it again for
-anyone who wishes to repeat the experiment on a later version.
+anyone who wishes to repeat the experiment on a later version. GitHub
+keeps the repository archived, as a read-only record of the experiment.
 
 ## Who wrote this
 
@@ -73,11 +74,10 @@ Everything was prompted. With a **lot** of prompts.
   indexed family, one universe up. [What the translation tells
   us](#what-the-translation-tells-us) has the short answers, and
   [`Recursion.md`](Recursion.md) the whole story.
-- **Spotted a difference?** If a statement here differs from
-  TypeTopology's, please tell us by [opening an
-  issue](https://github.com/martinescardo/VibeTopology/issues).
-  Questions about the mathematics itself belong to
-  [TypeTopology](https://github.com/martinescardo/TypeTopology).
+- **Spotted a difference?** A statement here that differs from
+  TypeTopology's is a fault of the translation, and TypeTopology's
+  statement is the one to trust. Questions about the mathematics itself
+  belong to [TypeTopology](https://github.com/martinescardo/TypeTopology).
 
 ## Contents
 
@@ -468,8 +468,9 @@ kernel](https://github.com/anthropics/rattle/blob/main/antt/docs/core-checker.md
 
     translation/check-linux.sh
 
-The workflow [`check-linux.yml`](.github/workflows/check-linux.yml) runs
-that script on GitHub's machines when started by hand.
+The script runs on any x86-64 Linux machine. The workflow
+[`check-linux.yml`](.github/workflows/check-linux.yml) runs it on
+GitHub's machines, when started by hand in a fork of this repository.
 
 To make the whole translation again from TypeTopology, run
 [`translation/regen.sh`](translation/regen.sh). It applies the three
@@ -495,8 +496,8 @@ The experiment ends with two things open:
   over levels stand for them elsewhere.
 - A check of the whole library on x86-64 Linux and by AnTT's proved
   kernel, by [`translation/check-linux.sh`](translation/check-linux.sh)
-  on a Linux machine, or by its workflow on GitHub, which its owner can
-  start from the repository's Actions tab.
+  on a Linux machine, or by its workflow in a fork of this repository
+  on GitHub.
 
 ## A map of the repository
 

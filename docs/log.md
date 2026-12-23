@@ -1859,3 +1859,10 @@ State at the pause:
 - The opening of the README and of how-it-was-done.md now call the
   translation experimental, and the README's second sentence says that
   the experiment is completed and no further work is intended here.
+- Committed and pushed 19a055b "experiment completed".
+- Edits for archiving the repository on GitHub: the README's section on
+  the experiment says the repository is kept archived as a read-only
+  record; "Spotted a difference?" no longer invites issues; the Linux
+  check by the workflow is described for a fork, in "Checking it
+  yourself" and "What the experiment leaves open"; CONTRIBUTING.md's
+  last paragraph likewise.

@@ -15,7 +15,8 @@ stays a translation of TypeTopology at version 949fc5d5.
 [`translation/regen.sh`](translation/regen.sh) makes the translation
 again from a later version, for anyone who wishes to.
 
-A report that a statement here differs from TypeTopology's is welcome as
-an issue on this repository, since such a difference is a fault of the
-translation. How this repository is made is recorded in
+GitHub keeps this repository archived, as a read-only record of the
+experiment. A statement here that differs from TypeTopology's is a fault
+of the translation, and TypeTopology's statement is the one to trust.
+How this repository is made is recorded in
 [`Human-declaration.md`](Human-declaration.md).
