@@ -2,10 +2,12 @@
 
 Anthropic takes full responsibility for all mistakes.
 
-This repository, VibeTopology, is an automatic translation of
-[TypeTopology](https://github.com/martinescardo/TypeTopology) from
+This repository, VibeTopology, is an experimental automatic translation
+of [TypeTopology](https://github.com/martinescardo/TypeTopology) from
 [Agda](https://agda.readthedocs.io/) to
-[AnTT](https://github.com/anthropics/rattle/tree/main/antt).
+[AnTT](https://github.com/anthropics/rattle/tree/main/antt). The
+experiment is completed, and we don't intend to carry out further work
+here.
 
 **TypeTopology was created by people, for people.** [Martin
 Escardo](https://www.cs.bham.ac.uk/~mhe/) started it around 2010, and
@@ -31,6 +33,24 @@ leads back to the original. [`Recursion.md`](Recursion.md) tells how
 each of TypeTopology's recursions was reduced to the eliminators that
 AnTT checks.
 
+## An experiment, completed
+
+VibeTopology is an experiment. It asks whether an AI model, prompted by
+a mathematician, can carry a large library of mathematics from one proof
+assistant to another, with every declaration checked again at the other
+end.
+
+The experiment is completed. Between 19 and 23 December 2026, every
+module that TypeTopology's
+[`index.lagda`](https://github.com/martinescardo/TypeTopology/blob/949fc5d5/source/index.lagda)
+gathers was translated, and AnTT admits 59,213 of its 59,270
+declarations. The other 57 wait for features that AnTT is still to gain.
+The library stays as the experiment left it, a translation of
+TypeTopology at version
+[949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5),
+and [`translation/regen.sh`](translation/regen.sh) makes it again for
+anyone who wishes to repeat the experiment on a later version.
+
 ## Who wrote this
 
 The creator of this repository didn't create any section themselves.
@@ -40,8 +60,9 @@ Everything was prompted. With a **lot** of prompts.
 
 ## In a hurry?
 
-- **What it is.** TypeTopology, translated from Agda into AnTT by a
-  machine, and checked again by AnTT, declaration by declaration.
+- **What it is.** An experiment, now completed: TypeTopology translated
+  from Agda into AnTT by a machine, and checked again by AnTT,
+  declaration by declaration.
 - **How much.** All of TypeTopology's safe part: 59,213 declarations,
   all admitted by AnTT. 57 more wait for features that AnTT is still to
   gain. [What is in it](#what-is-in-it) has the table.
@@ -67,7 +88,7 @@ Everything was prompted. With a **lot** of prompts.
   hand](#where-the-translation-needed-a-hand)
 - [What the translation tells us](#what-the-translation-tells-us)
 - [Checking it yourself](#checking-it-yourself)
-- [What is not done yet](#what-is-not-done-yet)
+- [What the experiment leaves open](#what-the-experiment-leaves-open)
 - [A map of the repository](#a-map-of-the-repository)
 
 ## A short tour
@@ -463,7 +484,9 @@ same library except for 16 coercion instances, such as
 `canonical-map-Ordinalᵀ-Ordinal`, which it unfolds where they are used.
 The library is made with 2.8.0, which keeps them by name.
 
-## What is not done yet
+## What the experiment leaves open
+
+The experiment ends with two things open:
 
 - The records above every universe themselves, such as `𝟙-Σ-structure`
   of

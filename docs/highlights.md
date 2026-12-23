@@ -140,3 +140,7 @@ December 2026. The full account is
     holds 59,213 declarations in 1,835 modules, with 123 files of hand
     repairs, and 57 declarations are left out, all of them waiting for
     features of AnTT.
+27. **The experiment completed.** With the nested types translated,
+    every module that `index.lagda` gathers is in the library: 59,213
+    declarations admitted by AnTT, and 57 waiting for features of AnTT.
+    The library stays at TypeTopology's version 949fc5d5.

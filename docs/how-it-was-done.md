@@ -1,15 +1,21 @@
 # How the translation was done
 
-VibeTopology is a translation of [TypeTopology](https://github.com/martinescardo/TypeTopology) into [AnTT](https://github.com/anthropics/rattle/tree/main/antt), the proof
-assistant of Anthropic's [Rattle](https://github.com/anthropics/rattle) project. Between 19 and 20 December
-2026 it reached all of [`source/TypeTopology`](../source/TypeTopology/) together with everything
-those modules use: 10,034 declarations in 336 modules, every one of
-them checked by AnTT. The work was done by [Claude](https://www.anthropic.com/claude), Anthropic's model,
-running in Claude Code, and directed by Martin Escardo, who chose what
-to translate and in what order, and took the decisions that changed
+VibeTopology is an experimental translation of
+[TypeTopology](https://github.com/martinescardo/TypeTopology) into
+[AnTT](https://github.com/anthropics/rattle/tree/main/antt), the proof
+assistant of Anthropic's [Rattle](https://github.com/anthropics/rattle)
+project. Between 19 and 20 December 2026 it reached all of
+[`source/TypeTopology`](../source/TypeTopology/) together with
+everything those modules use: 10,034 declarations in 336 modules, every
+one of them checked by AnTT. The work was done by
+[Claude](https://www.anthropic.com/claude), Anthropic's model, running
+in Claude Code, and directed by Martin Escardo, who chose what to
+translate and in what order, and took the decisions that changed
 TypeTopology or the shape of the translation. The project is
 deliberately vibe coded: Claude wrote the code, the hand repairs and
-this account, and Martin steered.
+this account, and Martin steered. The work was an experiment, completed
+on 23 December 2026 with every module that `index.lagda` gathers
+translated.
 
 We first describe the setting: the two systems, the translator that
 connects them, and the rules that the work kept to. We then follow the
@@ -823,14 +829,15 @@ hypothesis quantifies over families that take a universe as an
 argument, and two are copies that no declaration uses.
 [`changes-needed.md`](changes-needed.md) lists them in full.
 
-## What comes next
+## The end of the experiment
 
-Every module that `index.lagda` gathers has been translated, its
-three nested data types included. What is left waits for features of
-AnTT: records above every universe, and quantification over levels and
-over families of universes inside a type. A check of the
-whole library on Linux with AnTT's proved kernel is the other step still
-to take.
+The experiment ended on 23 December 2026, five days after it began.
+Every module that `index.lagda` gathers has been translated, its three
+nested data types included, and AnTT admits 59,213 declarations. What is
+left waits for features of AnTT: records above every universe, and
+quantification over levels and over families of universes inside a
+type. A check of the whole library on Linux with AnTT's proved kernel
+can still be made on the library as it stands.
 
 ## Reproducing the translation
 

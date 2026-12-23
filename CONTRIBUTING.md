@@ -10,8 +10,10 @@ The place to contribute is
 [TypeTopology](https://github.com/martinescardo/TypeTopology) itself.
 New mathematics, corrections and improvements are welcome there, and
 its [README](https://github.com/martinescardo/TypeTopology/blob/master/README.md)
-says how to contribute. They reach VibeTopology when the translation is
-made again from a later version of TypeTopology.
+says how to contribute. VibeTopology is a completed experiment, and
+stays a translation of TypeTopology at version 949fc5d5.
+[`translation/regen.sh`](translation/regen.sh) makes the translation
+again from a later version, for anyone who wishes to.
 
 A report that a statement here differs from TypeTopology's is welcome as
 an issue on this repository, since such a difference is a fault of the

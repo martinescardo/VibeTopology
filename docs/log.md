@@ -1849,3 +1849,13 @@ State at the pause:
   made from the copy behind the library; applied to 949fc5d5 it gives
   that copy exactly. Linked from the README (map and "Changes to
   TypeTopology before translating") and from changes-needed.md.
+- Committed and pushed cc8f359 "the changes to TypeTopology in one diff".
+- VibeTopology described as an experiment, now completed: a README
+  section "An experiment, completed", the first item of "In a hurry?",
+  "What is not done yet" renamed "What the experiment leaves open";
+  CONTRIBUTING.md (the library stays at 949fc5d5, regen.sh for a later
+  version); how-it-was-done.md (opening sentence, "What comes next"
+  became "The end of the experiment"); highlights 27.
+- The opening of the README and of how-it-was-done.md now call the
+  translation experimental, and the README's second sentence says that
+  the experiment is completed and no further work is intended here.
