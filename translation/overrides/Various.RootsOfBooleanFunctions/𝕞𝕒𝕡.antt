@@ -1,0 +1,5 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+
+-- OVERRIDE (hand-written): 𝕞𝕒𝕡 over the mutual copy of E, defined in E.antt.
+abbrev pub 𝕞𝕒𝕡 : {n : ℕ} → {m : ℕ} → (f : ◌^◌ {0} (E m) n → ◌^◌ {0} (E m) m) → (x : E n) → E m
+𝕞𝕒𝕡 f e = E-𝕞𝕒𝕡 f e

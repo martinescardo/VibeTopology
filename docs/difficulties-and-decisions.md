@@ -177,3 +177,7 @@ three and a half days from the first question.
     function by unfolding definitions, and after one change to this
     made a test run loop, each reading of a type unfolds at most 200
     times.
+15. **The functions on vectors through the copy.** In the repair of
+    `E`, `evals`, `𝕔𝕠𝕟𝕤s` and `𝕞𝕒𝕡s` are defined through the mutual
+    copy too, rather than kept as Agda has them, so that each of Agda's
+    clauses holds by computation and the later proofs need no repair.

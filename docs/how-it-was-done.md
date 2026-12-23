@@ -388,6 +388,41 @@ field mentions another field of the same definition, as `ax` of
 emit phase was run again on the same dumps in under an hour, and the
 library installed at 22:55.
 
+### 23 December: two functions on levels at once, and the nested types
+
+Of the 442 declarations left out, 206 rested on `𝟙-Σ-structure`,
+although that record had already been split into records over levels.
+What kept its hypothesis whole through all of
+[`Games.FiniteHistoryDependentRelativeMonadic`](../html/Games.FiniteHistoryDependentRelativeMonadic.html)
+was `path-sequenceₛ`, which takes two functions on levels, that of the
+monad of its module and that of its own monad, and which `sequenceᴶᵀ`
+calls with the second at the function of a J-transformer, which has a
+free level. The translator made a copy at such a function only for a
+declaration that takes one function on levels. Once it made copies at
+any mix of functions, 274 declarations were admitted, among them those
+of `Groups.Free`, whose copies of module applications have the same
+shape. Two smaller changes followed, for a universe inside an open copy
+and for a clause without patterns, and the type `𝕊` of
+[`Iterative.Multisets-HFLO`](../html/Iterative.Multisets-HFLO.html),
+which nests itself in its vectors, was given a hand repair that declares
+the two together, as AnTT's documentation advises. The work was done
+from the MacBook Air over ssh, with the runs on the Mac mini.
+
+The two other nested types, `Hydra` of
+[`gist.Hydra`](../html/gist.Hydra.html) and the formulas `E` of
+[`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html),
+were then repaired by hand in the same way, although their functions
+match on the nested constructor. For `Hydra` thirteen declarations were
+written again over the copy, among them the proof that the battle
+relation is well founded, which Agda gives by a recursion on two
+accessibility proofs in lexicographic order and AnTT takes one at a
+time. For `E` it was enough to define the functions on vectors through
+the copy too, after which all of Agda's clauses, and the steps by `refl`
+of the proofs that use them, hold by computation, and only three proofs
+were written again. Both modules keep their computations: `f-Hydra 3 ＝
+37` and `formulas-agreement₄` hold by `refl`. The day's work ran from
+about 00:30 to 10:30.
+
 ### The figures
 
 The closure of [`source/TypeTopology`](../source/TypeTopology/) with everything it uses, as
@@ -446,10 +481,10 @@ The rest of TypeTopology, the 418 modules outside the earlier stages and
 | 22 Dec, 18:11 | 22,905 | 22,576 | definitions by cases unfolded, hidden binders bound |
 | 22 Dec, 19:41 | 22,908 | 22,640 | module parameters given back, the remaining repairs |
 
-The library in VibeTopology holds 58,783 declarations in 1,836 modules,
+The library in VibeTopology holds 59,213 declarations in 1,835 modules,
 all admitted: every module that TypeTopology's `index.lagda` gathers,
-[`deprecated`](../html/deprecated.html) included, after pruning and without the test runs'
-scaffolding. 442 of the 59,225 declarations translated are left out,
+`deprecated` included, after pruning and without the test runs'
+scaffolding. 57 of the 59,270 declarations translated are left out,
 for the reasons given below. The table in the
 [README](../README.md#what-is-in-it) gives the figures by directory.
 
@@ -496,6 +531,9 @@ record, in GMT.
 | 22 Dec, 19:41 | the whole library made again, `deprecated` included |
 | 22 Dec, 21:41 | the full regeneration finished, 58,719 declarations |
 | 22 Dec, 22:55 | the emit phase run again with the last change, and the library installed, 58,783 declarations |
+| 23 Dec, 04:25 | copies at two functions on levels, 59,057 declarations |
+| 23 Dec, 09:06 | a universe in an open copy, the repair of `𝕊`, 59,079 declarations |
+| 23 Dec, 10:33 | the repairs of `Hydra` and `E`, 59,213 declarations, installed |
 
 So [`source/TypeTopology`](../source/TypeTopology/) with everything it uses was translated in 35½
 hours from the first question, of which 8 hours were the pause
@@ -602,7 +640,7 @@ the order in which they were made. By theme:
 
 ### Hand repairs
 
-The library rests on hand repairs in 98 files, each a file in
+The library rests on hand repairs in 123 files, each a file in
 [`translation/overrides`](../translation/overrides/) with a comment
 saying why it is needed, described one by one in
 [`hand-repairs.md`](hand-repairs.md), and, for the recursions, together
@@ -741,7 +779,7 @@ pruned. It differs from TypeTopology in the following ways.
   the inductive-recursive codes are an indexed family, which moves them
   from `𝓤₀` to `𝓤₁`, so that `Definition-7-1` is stated at `𝓤₁`. This
   is a change of statement, decided by Martin.
-- The declarations of 98 files are hand repairs. Each states exactly
+- The declarations of 123 files are hand repairs. Each states exactly
   what TypeTopology states. The repair of `mult-commutativity` gives a
   proof of its own, and the repairs of the three `filter-member` lemmas
   compute as Agda's do at every list built from `[]` and `_∷_`, while at
@@ -772,29 +810,27 @@ univalence, which refutes axiom K, can be taken as a hypothesis.
 
 ### What it leaves out
 
-Of the 59,225 declarations translated, 442 are left out, with their
-reasons in [`residue/`](../residue/). 206 rest on `𝟙-Σ-structure` of
-[`RelativeMonadOnStructuredTypes.OneSigmaStructure`](../html/RelativeMonadOnStructuredTypes.OneSigmaStructure.html),
-a record above every universe whose fields are used at several levels at
-once. 108 are the nested data types `E` of
-[`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html),
-`Hydra` of [`gist.Hydra`](../html/gist.Hydra.html) and `𝕊` of
-[`Iterative.Multisets-HFLO`](../html/Iterative.Multisets-HFLO.html),
-with what rests on them. 114 rest on records stated above every universe
-and quantified over levels inside their types, such as the forms of
-`general-set-quotients-exist`, of `Monad` and the record
-`propositional-truncations-exist` itself. Six are the open questions of
+Of the 59,270 declarations translated, 57 are left out, with their
+reasons in [`residue/`](../residue/). 38 are records stated above every
+universe, such as `𝟙-Σ-structure`, the forms of `Monad` and
+`propositional-truncations-exist`, or take one of them whole. Eight are
+in `deprecated.alpha-beta.minimax`, which rests on the algebras of such
+a monad, six are the open questions of
 [`Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`](../html/Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard.html)
-and what uses them, and eight are in `deprecated.alpha-beta.minimax`.
+and what uses them, three are in
+[`Various.LawvereFPT`](../html/Various.LawvereFPT.html), whose
+hypothesis quantifies over families that take a universe as an
+argument, and two are copies that no declaration uses.
 [`changes-needed.md`](changes-needed.md) lists them in full.
 
 ## What comes next
 
-Every module that `index.lagda` gathers has been translated. What is
-left waits for features of AnTT: nested data types, records whose
-fields live at several levels, and quantification over levels inside a
-type. A check of the whole library on Linux with AnTT's proved kernel is
-the other step still to take.
+Every module that `index.lagda` gathers has been translated, its
+three nested data types included. What is left waits for features of
+AnTT: records above every universe, and quantification over levels and
+over families of universes inside a type. A check of the
+whole library on Linux with AnTT's proved kernel is the other step still
+to take.
 
 ## Reproducing the translation
 

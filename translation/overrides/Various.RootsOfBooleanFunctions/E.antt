@@ -1,0 +1,53 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Two use ₀, 𝟚
+
+-- OVERRIDE (hand-written), the data type E of formulas. Its constructor 𝕗 takes a vector of
+-- formulas, a nested occurrence, which antt refuses (NestedRecursion); its documentation advises
+-- declaring the collection beside the type. So E is declared together with Es, its own vectors,
+-- in one mutual block, and 𝕗 is a function that converts a vector of _^_ by Es-of, so that every
+-- statement of the module is the one that TypeTopology states. The functions eval, 𝕔𝕠𝕟𝕤 and 𝕞𝕒𝕡,
+-- which Agda defines together with their forms on vectors, are E-eval, E-𝕔𝕠𝕟𝕤 and E-𝕞𝕒𝕡 below,
+-- recursive through E and Es, and the forms on vectors are those on Es after Es-of. Then each of
+-- Agda's clauses, at 𝕗 es and at a vector e , es, holds by computation, and so do the steps by
+-- refl of the proofs that use them.
+mutual
+  pub data E (n : ℕ) : Type 0 where
+    O : E n
+    E-node : (x : Es n n) → E n
+  pub data Es (n : ℕ) : ℕ → Type 0 where
+    Es-nil : Es n zero
+    Es-cons : {k : ℕ} → (x : E n) → (xs : Es n k) → Es n (succ k)
+
+abbrev pub Es-of : {n : ℕ} → {k : ℕ} → (x : ◌^◌ {0} (E n) k) → Es n k
+Es-of ⟨⟩ = Es-nil
+Es-of (◌-◌ x xs) = Es-cons x (Es-of xs)
+
+abbrev pub 𝕗 : {n : ℕ} → (x : ◌^◌ {0} (E n) n) → E n
+𝕗 x = E-node (Es-of x)
+
+abbrev mutual
+  pub E-eval : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → (x : E n) → 𝟚
+  E-eval f O = ₀
+  E-eval f (E-node xs) = f (E-evals f xs)
+
+  pub E-evals : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → {k : ℕ} → (xs : Es n k) → ◌^◌ {0} 𝟚 k
+  E-evals f Es-nil = ⟨⟩
+  E-evals f (Es-cons x xs) = ◌-◌ (E-eval f x) (E-evals f xs)
+
+abbrev mutual
+  pub E-𝕔𝕠𝕟𝕤 : {n : ℕ} → (e₀ : E (succ n)) → (x : E n) → E (succ n)
+  E-𝕔𝕠𝕟𝕤 e₀ O = O
+  E-𝕔𝕠𝕟𝕤 e₀ (E-node xs) = 𝕗 (◌-◌ e₀ (E-𝕔𝕠𝕟𝕤s e₀ xs))
+
+  pub E-𝕔𝕠𝕟𝕤s : {n : ℕ} → {k : ℕ} → (e₀ : E (succ n)) → (xs : Es n k) → ◌^◌ {0} (E (succ n)) k
+  E-𝕔𝕠𝕟𝕤s e₀ Es-nil = ⟨⟩
+  E-𝕔𝕠𝕟𝕤s e₀ (Es-cons x xs) = ◌-◌ (E-𝕔𝕠𝕟𝕤 e₀ x) (E-𝕔𝕠𝕟𝕤s e₀ xs)
+
+abbrev mutual
+  pub E-𝕞𝕒𝕡 : {n : ℕ} → {m : ℕ} → (f : ◌^◌ {0} (E m) n → ◌^◌ {0} (E m) m) → (x : E n) → E m
+  E-𝕞𝕒𝕡 f O = O
+  E-𝕞𝕒𝕡 f (E-node xs) = 𝕗 (f (E-𝕞𝕒𝕡s f xs))
+
+  pub E-𝕞𝕒𝕡s : {n : ℕ} → {m : ℕ} → {k : ℕ} → (f : ◌^◌ {0} (E m) n → ◌^◌ {0} (E m) m) → (xs : Es n k) → ◌^◌ {0} (E m) k
+  E-𝕞𝕒𝕡s f Es-nil = ⟨⟩
+  E-𝕞𝕒𝕡s f (Es-cons x xs) = ◌-◌ (E-𝕞𝕒𝕡 f x) (E-𝕞𝕒𝕡s f xs)

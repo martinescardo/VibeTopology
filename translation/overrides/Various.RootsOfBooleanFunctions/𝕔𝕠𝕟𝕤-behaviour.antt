@@ -1,0 +1,20 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ap
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Two use ₀, 𝟚
+from VibeTopology.MLTT.Pi use ◌∘◌
+from VibeTopology.UF.Base use ap₂
+
+-- OVERRIDE (hand-written): Agda's proof over the mutual copy of E (see E.antt), with the statement
+-- for the vector of a formula stated over Es; 𝕔𝕠𝕟𝕤s-behaviour keeps its own clauses.
+abbrev mutual
+  pub E-𝕔𝕠𝕟𝕤-behaviour : {n : ℕ} → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = 𝟚} (eval {n = succ n} f (𝕔𝕠𝕟𝕤 {n = n} e₀ e)) (E-eval (λ x. f (◌-◌ (E-eval f e₀) x)) e)
+  E-𝕔𝕠𝕟𝕤-behaviour f e₀ O = refl {x = ₀}
+  E-𝕔𝕠𝕟𝕤-behaviour {n = n} f e₀ (E-node xs) = ap {0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = 𝟚} (λ v. f (◌-◌ (E-eval f e₀) v)) (E-𝕔𝕠𝕟𝕤s-behaviour f e₀ xs)
+
+  pub E-𝕔𝕠𝕟𝕤s-behaviour : {n : ℕ} → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (e₀ : E (succ n)) → {k : ℕ} → (xs : Es n k) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 k} (evals {n = succ n} f {k = k} (E-𝕔𝕠𝕟𝕤s e₀ xs)) (E-evals (λ x. f (◌-◌ (E-eval f e₀) x)) xs)
+  E-𝕔𝕠𝕟𝕤s-behaviour f e₀ Es-nil = refl {x = ⟨⟩}
+  E-𝕔𝕠𝕟𝕤s-behaviour f e₀ (Es-cons {k = j} x xs) = ap₂ {0, 0, 0} {X = 𝟚} {Y = ◌^◌ {0} 𝟚 j} {Z = ◌^◌ {0} 𝟚 (succ j)} (λ a v. ◌-◌ a v) (E-𝕔𝕠𝕟𝕤-behaviour f e₀ x) (E-𝕔𝕠𝕟𝕤s-behaviour f e₀ xs)
+
+abbrev pub 𝕔𝕠𝕟𝕤-behaviour : {n : ℕ} → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = 𝟚} (eval {n = succ n} f (𝕔𝕠𝕟𝕤 {n = n} e₀ e)) (eval {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f e₀))) e)
+𝕔𝕠𝕟𝕤-behaviour f e₀ e = E-𝕔𝕠𝕟𝕤-behaviour f e₀ e

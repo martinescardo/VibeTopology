@@ -1,5 +1,0 @@
-declaration	status	detail	generated signature
-𝕁-transfᵖ⁺	blocked-by:𝟙-Σ-structure		abbrev pub 𝕁-transfᵖ⁺ {𝓦₀ ℓ} : {ρ : 𝟙-Σ-structure} → (x : Fun-Ext) → (x' : Relative-Monadᵖ⁺ {ℓ} ρ) → (x'' : 𝕊 {𝓦₀} (ρ ?)) → Relative-Monadᵖ⁺ {ℓ ⊔ (𝓦₀ + 1)} ρ
-𝕁-transfᵖ⁼	blocked-by:𝟙-Σ-structure		abbrev pub 𝕁-transfᵖ⁼ {𝓦₀ ℓ} : {ρ : 𝟙-Σ-structure} → (x : Fun-Ext) → (x' : Relative-Monadᵖ⁼ {ℓ} ρ) → (x'' : 𝕊 {𝓦₀} (ρ ?)) → Relative-Monadᵖ⁼ {ℓ ⊔ 𝓦₀} ρ
-𝕁-transf⁺	blocked-by:𝟙-Σ-structure		abbrev pub 𝕁-transf⁺ {𝓦₀} : {ρ : 𝟙-Σ-structure} → (x : Fun-Ext) → (x' : Relative-Monad⁺ ρ) → (x'' : 𝕊 {𝓦₀} (ρ ?)) → Relative-Monadᵖ⁺ {𝓦₀ + 1} ρ
-𝕁-transf⁼	blocked-by:𝟙-Σ-structure		abbrev pub 𝕁-transf⁼ {𝓦₀} : {ρ : 𝟙-Σ-structure} → (x : Fun-Ext) → (x' : Relative-Monad⁼ ρ) → (x'' : 𝕊 {𝓦₀} (ρ ?)) → Relative-Monadᵖ⁼ {𝓦₀} ρ

@@ -1,0 +1,7 @@
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Universes use ◌̇
+
+-- OVERRIDE (hand-written): Agda's clause matches on the constructor Node, which is a function
+-- over the mutual copy here (see Hydra.antt).
+abbrev pub HeadLocation : (x : Hydra) → ◌̇ {0}
+HeadLocation (Hydra-node xs) = ◌+◌ {0, 0} (HeadLocation₀ (Hydras-to-list xs)) (HeadLocation₁ (Hydras-to-list xs))

@@ -54,17 +54,6 @@ midpoint-operation r = (r).pr₂.pr₁
 abbrev pub is-interval-object {𝓤 𝓥} : (𝓘 : Convex-body {𝓤}) → (x : ⟨◌⟩ {𝓤} 𝓘) → (x' : ⟨◌⟩ {𝓤} 𝓘) → ◌̇ {𝓤 ⊔ (𝓥 + 1)}
 is-interval-object 𝓘 u v = (𝓐 : Convex-body {𝓥}) → (a : ⟨◌⟩ {𝓥} 𝓐) → (b : ⟨◌⟩ {𝓥} 𝓐) → existsUnique {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (⟨◌⟩ {𝓤} 𝓘 → ⟨◌⟩ {𝓥} 𝓐) (λ h. ◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓥} {X = (𝓐).pr₁} (h u) a) (◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓥} {X = (𝓐).pr₁} (h v) b) ((x : ⟨◌⟩ {𝓤} 𝓘) → (y : ⟨◌⟩ {𝓤} 𝓘) → ◌＝◌ {𝓥} {X = (𝓐).pr₁} (h (midpoint-operation {𝓤} 𝓘 x y)) (midpoint-operation {𝓥} 𝓐 (h x) (h y)))))
 
--- @generated Interval-object₀
-pub record Interval-object₀ {𝓤} : Type _ where
-  pub 𝕀' : ◌̇ {𝓤}
-  pub ◌⊕◌ : 𝕀' → 𝕀' → 𝕀'
-  pub u : 𝕀'
-  pub v : 𝕀'
-  pub mpaa : midpoint-algebra-axioms {𝓤} 𝕀' ◌⊕◌
-  pub ca : cancellative {𝓤} {X = 𝕀'} ◌⊕◌
-  pub ia : iterative {𝓤} {A = 𝕀'} ◌⊕◌
-  pub universal-property : is-interval-object {𝓤, 𝓤} record { pr₁ = 𝕀' ; pr₂ = record { pr₁ = ◌⊕◌ ; pr₂ = record { pr₁ = mpaa ; pr₂ = record { pr₁ = ca ; pr₂ = ia } } } } u v
-
 -- @generated Midpoint-algebra
 abbrev pub Midpoint-algebra {𝓤} : ◌̇ {𝓤 + 1}
 Midpoint-algebra = Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ A. Sigma {𝓤, 𝓤} (A → A → A) (midpoint-algebra-axioms {𝓤} A))
@@ -97,6 +86,17 @@ iterative-uniqueness· {A = 𝕀'} -⊕- r r' = λ x. (r').pr₂.pr₂ (λ i. (r
 -- @generated iterative-uniqueness
 abbrev pub iterative-uniqueness {𝓤} : (fe : FunExt {𝓤, 𝓤}) → {A : ◌̇ {𝓤}} → (-⊕- : A → A → A) → (F : iterative {𝓤} {A = A} -⊕-) → (M : iterative {𝓤} {A = A} -⊕-) → ◌＝◌ {𝓤} {X = (ℕ → A) → A} (F).pr₁ (M).pr₁
 iterative-uniqueness fe {A = A} -⊕- F M = dfunext {𝓤, 𝓤} fe (ℕ → A) (λ x. A) (F).pr₁ (M).pr₁ (iterative-uniqueness· {𝓤} {A = A} -⊕- F M)
+
+-- @generated Interval-object₀
+pub record Interval-object₀ {𝓤} : Type _ where
+  pub 𝕀' : ◌̇ {𝓤}
+  pub ◌⊕◌ : 𝕀' → 𝕀' → 𝕀'
+  pub u : 𝕀'
+  pub v : 𝕀'
+  pub mpaa : midpoint-algebra-axioms {𝓤} 𝕀' ◌⊕◌
+  pub ca : cancellative {𝓤} {X = 𝕀'} ◌⊕◌
+  pub ia : iterative {𝓤} {A = 𝕀'} ◌⊕◌
+  pub universal-property : is-interval-object {𝓤, 𝓤} record { pr₁ = 𝕀' ; pr₂ = record { pr₁ = ◌⊕◌ ; pr₂ = record { pr₁ = mpaa ; pr₂ = record { pr₁ = ca ; pr₂ = ia } } } } u v
 
 -- @generated ⊕-hom-composition
 abbrev pub ⊕-hom-composition {𝓤 𝓥 𝓦} : (𝓐 : Convex-body {𝓤}) → (𝓑 : Convex-body {𝓥}) → (𝓒 : Convex-body {𝓦}) → (h₁ : ⟨◌⟩ {𝓤} 𝓐 → ⟨◌⟩ {𝓥} 𝓑) → (h₂ : ⟨◌⟩ {𝓥} 𝓑 → ⟨◌⟩ {𝓦} 𝓒) → (x : is-⊕-homomorphism {𝓤, 𝓥} 𝓐 𝓑 h₁) → (x' : is-⊕-homomorphism {𝓥, 𝓦} 𝓑 𝓒 h₂) → is-⊕-homomorphism {𝓤, 𝓦} 𝓐 𝓒 (◌∘◌ {𝓤, 𝓥, 𝓦} {X = ⟨◌⟩ {𝓤} 𝓐} {Y = ⟨◌⟩ {𝓥} 𝓑} {Z = λ x''. ⟨◌⟩ {𝓦} 𝓒} h₂ h₁)

@@ -1,0 +1,18 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ap
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.UF.Base use ap₂
+
+-- OVERRIDE (hand-written): Agda's proof over the mutual copy of E (see E.antt), with the statement
+-- for the vector of a formula stated over Es; 𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s keeps its own clauses.
+abbrev mutual
+  pub E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 : {n : ℕ} → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = E (succ n)} (E-𝕞𝕒𝕡 (λ v. ◌-◌ e₀ v) e) (E-𝕔𝕠𝕟𝕤 e₀ e)
+  E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 e₀ O = refl {x = O}
+  E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 {n = n} e₀ (E-node xs) = ap {0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = E (succ n)} (λ w. 𝕗 (◌-◌ e₀ w)) (E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s e₀ xs)
+
+  pub E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s : {n : ℕ} → (e₀ : E (succ n)) → {k : ℕ} → (xs : Es n k) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) k} (E-𝕞𝕒𝕡s (λ v. ◌-◌ e₀ v) xs) (E-𝕔𝕠𝕟𝕤s e₀ xs)
+  E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s e₀ Es-nil = refl {x = ⟨⟩}
+  E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s {n = n} e₀ (Es-cons {k = j} x xs) = ap₂ {0, 0, 0} {X = E (succ n)} {Y = ◌^◌ {0} (E (succ n)) j} {Z = ◌^◌ {0} (E (succ n)) (succ j)} (λ a w. ◌-◌ a w) (E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 e₀ x) (E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s e₀ xs)
+
+abbrev pub 𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 : {n : ℕ} → (k : ℕ) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = E (succ n)} (𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} e₀) e) (𝕔𝕠𝕟𝕤 {n = n} e₀ e)
+𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 k e₀ e = E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 e₀ e

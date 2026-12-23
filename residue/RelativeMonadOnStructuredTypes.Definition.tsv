@@ -3,12 +3,6 @@ Relative-Monadᵖ⁺	blocked-by:𝟙-Σ-structure
 Relative-Monadᵖ⁼	blocked-by:𝟙-Σ-structure		
 Relative-Monad⁺	blocked-by:𝟙-Σ-structure		
 Relative-Monad⁼	blocked-by:𝟙-Σ-structure		
-Relative-Algebra	blocked-by:𝟙-Σ-structure		
-Relative-Algebraᵖ⁺	blocked-by:𝟙-Σ-structure		
-Relative-Algebraᵖ⁼	blocked-by:𝟙-Σ-structure		
-Relative-Algebra⁺	blocked-by:𝟙-Σ-structure		
-Relative-Algebra⁼	blocked-by:𝟙-Σ-structure		
-tensorᵣ	blocked-by:𝟙-Σ-structure		abbrev pub tensorᵣ {𝓤 𝓥} : {ρ : 𝟙-Σ-structure} → {ℓ : ?} → (𝕋 : Relative-Monad ρ ℓ) → (𝓧 : 𝕊 {𝓤} (ρ ?)) → (𝓨 : ⟨◌⟩ {𝓤} (ρ ?) 𝓧 → 𝕊 {𝓥} (ρ ?)) → (x : (𝕋).functor ? 𝓧) → (x' : (x' : ⟨◌⟩ {𝓤} (ρ ?) 𝓧) → (𝕋).functor ? (𝓨 x')) → (𝕋).functor ? (Sigmaₛ {𝓤, 𝓥} (ρ ?) (ρ ?) (ρ ?) (ρ ? ?) 𝓧 𝓨)
 affine-gives-ext-constᵖ⁺	blocked-by:𝟙-Σ-structure		abbrev pub affine-gives-ext-constᵖ⁺ {ℓ} : {ρ : 𝟙-Σ-structure} → (𝕋 : Relative-Monadᵖ⁺ {ℓ} ρ) → (x : Fun-Ext) → (x' : is-affineᵖ⁺ 𝕋) → ext-constᵖ⁺ 𝕋
 affine-gives-ext-constᵖ⁼	blocked-by:𝟙-Σ-structure		abbrev pub affine-gives-ext-constᵖ⁼ {ℓ} : {ρ : 𝟙-Σ-structure} → (𝕋 : Relative-Monadᵖ⁼ {ℓ} ρ) → (x : Fun-Ext) → (x' : is-affineᵖ⁼ 𝕋) → ext-constᵖ⁼ 𝕋
 affine-gives-ext-const⁺	blocked-by:𝟙-Σ-structure		abbrev pub affine-gives-ext-const⁺ : {ρ : 𝟙-Σ-structure} → (𝕋 : Relative-Monad⁺ ρ) → (x : Fun-Ext) → (x' : is-affine⁺ 𝕋) → ext-const⁺ 𝕋

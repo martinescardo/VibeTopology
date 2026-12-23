@@ -1,0 +1,6 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+
+-- OVERRIDE (hand-written): Agda's clause matches on the constructor Node, which is a function
+-- over the mutual copy here (see Hydra.antt).
+abbrev pub heads : (x : Hydra) → List {0} Hydra
+heads (Hydra-node xs) = Hydras-to-list xs

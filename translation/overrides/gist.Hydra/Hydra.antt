@@ -1,0 +1,38 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+
+-- OVERRIDE (hand-written), the data type Hydra. Its constructor takes a list of hydras, a nested
+-- occurrence, which antt refuses (NestedRecursion); its documentation advises declaring the
+-- collection beside the type. So Hydra is declared together with Hydras, its own lists, in one
+-- mutual block, with the conversions to and from List Hydra and the proofs that they are inverse.
+-- Node is a function, so every statement of the module is the one that TypeTopology states;
+-- the declarations that match on Node match on Hydra-node instead.
+mutual
+  pub data Hydra : Type 0 where
+    Hydra-node : (x : Hydras) → Hydra
+  pub data Hydras : Type 0 where
+    Hydras-nil : Hydras
+    Hydras-cons : (x : Hydra) → (xs : Hydras) → Hydras
+
+abbrev pub Hydras-to-list : (xs : Hydras) → List {0} Hydra
+Hydras-to-list Hydras-nil = []
+Hydras-to-list (Hydras-cons x xs) = ◌∷◌ x (Hydras-to-list xs)
+
+abbrev pub Hydras-of-list : (hs : List {0} Hydra) → Hydras
+Hydras-of-list [] = Hydras-nil
+Hydras-of-list (◌∷◌ h hs) = Hydras-cons h (Hydras-of-list hs)
+
+abbrev pub Node : (x : List {0} Hydra) → Hydra
+Node hs = Hydra-node (Hydras-of-list hs)
+
+abbrev pub Hydras-to-of : (hs : List {0} Hydra) → ◌＝◌ {0} {X = List {0} Hydra} (Hydras-to-list (Hydras-of-list hs)) hs
+Hydras-to-of [] = refl {x = []}
+Hydras-to-of (◌∷◌ h hs) = ap {0, 0} {X = List {0} Hydra} {Y = List {0} Hydra} (λ t. ◌∷◌ h t) (Hydras-to-of hs)
+
+abbrev pub Hydras-of-to : (xs : Hydras) → ◌＝◌ {0} {X = Hydras} (Hydras-of-list (Hydras-to-list xs)) xs
+Hydras-of-to Hydras-nil = refl {x = Hydras-nil}
+Hydras-of-to (Hydras-cons x xs) = ap {0, 0} {X = Hydras} {Y = Hydras} (λ t. Hydras-cons x t) (Hydras-of-to xs)
+
+abbrev pub Node-to-list : (xs : Hydras) → ◌＝◌ {0} {X = Hydra} (Node (Hydras-to-list xs)) (Hydra-node xs)
+Node-to-list xs = ap {0, 0} {X = Hydras} {Y = Hydra} (λ t. Hydra-node t) (Hydras-of-to xs)

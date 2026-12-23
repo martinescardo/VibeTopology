@@ -1,0 +1,19 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+
+-- OVERRIDE (hand-written): Agda's clauses match an equation between two values of Node, a
+-- function over the mutual copy here (see Hydra.antt). Hydra-⊲-heads reads the step off at
+-- Hydra-node, where a location is one of the list of heads itself, and the proof that the two
+-- conversions are inverse moves it to the lists.
+abbrev pub Hydra-⊲-heads : (xs : Hydras) → (ys : Hydras) → (n : ℕ) → (l : HeadLocation (Hydra-node ys)) → (p : ◌＝◌ {0} {X = Hydra} (Hydra-node xs) (cut n (Hydra-node ys) l)) → ◌⊲'◌ (Hydras-to-list xs) (Hydras-to-list ys)
+Hydra-⊲-heads xs ys n (inl l) p = record { pr₁ = n ; pr₂ = inl record { pr₁ = l ; pr₂ = ◌∙◌ {0} {X = List {0} Hydra} (ap {0, 0} {X = Hydra} {Y = List {0} Hydra} heads p) (Hydras-to-of (cut₀ (Hydras-to-list ys) l)) } }
+Hydra-⊲-heads xs ys n (inr l) p = record { pr₁ = n ; pr₂ = inr record { pr₁ = l ; pr₂ = ◌∙◌ {0} {X = List {0} Hydra} (ap {0, 0} {X = Hydra} {Y = List {0} Hydra} heads p) (Hydras-to-of (cut₁ n (Hydras-to-list ys) l)) } }
+
+abbrev pub Hydra-⊲'-moved : {a : List {0} Hydra} → {b : List {0} Hydra} → {c : List {0} Hydra} → {d : List {0} Hydra} → (e : ◌＝◌ {0} {X = List {0} Hydra} a b) → (e' : ◌＝◌ {0} {X = List {0} Hydra} c d) → (r : ◌⊲'◌ a c) → ◌⊲'◌ b d
+Hydra-⊲'-moved refl refl r = r
+
+abbrev pub ⊲⇒⊲'-split : {hs : List {0} Hydra} → (hs' : List {0} Hydra) → (pr₁ : ℕ) → (pr₁' : HeadLocation (Node hs')) → (pr₂ : ◌＝◌ {0} {X = Hydra} (Node hs) (cut pr₁ (Node hs') pr₁')) → ◌⊲'◌ hs hs'
+⊲⇒⊲'-split {hs = hs} hs' n l p = Hydra-⊲'-moved (Hydras-to-of hs) (Hydras-to-of hs') (Hydra-⊲-heads (Hydras-of-list hs) (Hydras-of-list hs') n l p)

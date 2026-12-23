@@ -54,6 +54,10 @@ midpoint-operation r = (r).pr₂.pr₁
 abbrev pub is-interval-object {𝓤 𝓥} : (𝓘 : Convex-body {𝓤}) → (x : ⟨◌⟩ {𝓤} 𝓘) → (x' : ⟨◌⟩ {𝓤} 𝓘) → ◌̇ {𝓤 ⊔ (𝓥 + 1)}
 is-interval-object 𝓘 u' v' = (𝓐 : Convex-body {𝓥}) → (a : ⟨◌⟩ {𝓥} 𝓐) → (b : ⟨◌⟩ {𝓥} 𝓐) → existsUnique {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (⟨◌⟩ {𝓤} 𝓘 → ⟨◌⟩ {𝓥} 𝓐) (λ h. ◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓥} {X = (𝓐).pr₁} (h u') a) (◌×'◌ {𝓥, 𝓤 ⊔ 𝓥} (◌＝◌ {𝓥} {X = (𝓐).pr₁} (h v') b) ((x : ⟨◌⟩ {𝓤} 𝓘) → (y : ⟨◌⟩ {𝓤} 𝓘) → ◌＝◌ {𝓥} {X = (𝓐).pr₁} (h (midpoint-operation {𝓤} 𝓘 x y)) (midpoint-operation {𝓥} 𝓐 (h x) (h y)))))
 
+-- @generated Midpoint-algebra
+abbrev pub Midpoint-algebra {𝓤} : ◌̇ {𝓤 + 1}
+Midpoint-algebra = Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ A. Sigma {𝓤, 𝓤} (A → A → A) (midpoint-algebra-axioms {𝓤} A))
+
 -- @generated Interval-object₀
 pub record Interval-object₀ {𝓤} : Type _ where
   pub 𝕀' : ◌̇ {𝓤}
@@ -64,10 +68,6 @@ pub record Interval-object₀ {𝓤} : Type _ where
   pub ca : cancellative {𝓤} {X = 𝕀'} ◌⊕◌
   pub ia : iterative {𝓤} {A = 𝕀'} ◌⊕◌
   pub universal-property : is-interval-object {𝓤, 𝓤} record { pr₁ = 𝕀' ; pr₂ = record { pr₁ = ◌⊕◌ ; pr₂ = record { pr₁ = mpaa ; pr₂ = record { pr₁ = ca ; pr₂ = ia } } } } u v
-
--- @generated Midpoint-algebra
-abbrev pub Midpoint-algebra {𝓤} : ◌̇ {𝓤 + 1}
-Midpoint-algebra = Sigma {𝓤 + 1, 𝓤} (◌̇ {𝓤}) (λ A. Sigma {𝓤, 𝓤} (A → A → A) (midpoint-algebra-axioms {𝓤} A))
 
 -- @generated v
 abbrev pub v {𝓥} : (io : Interval-object₀ {𝓥}) → (io).𝕀'

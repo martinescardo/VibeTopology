@@ -12,10 +12,10 @@ as Anthropic provides it.
 |---|---|---|
 | changes to TypeTopology before translating | 3 patches | [`translation/*.patch`](../translation/) |
 | names written otherwise | 9 | [`translation/SPELLINGS.tsv`](../translation/SPELLINGS.tsv) |
-| changes to the translator | 84 | [`translator/CHANGES.md`](../translator/CHANGES.md) and the patch beside it |
-| hand repairs | 98 files | [`translation/overrides/`](../translation/overrides/) |
+| changes to the translator | 86 | [`translator/CHANGES.md`](../translator/CHANGES.md) and the patch beside it |
+| hand repairs | 123 files | [`translation/overrides/`](../translation/overrides/) |
 | hand repairs retired since | 3 files | [`translation/retired/`](../translation/retired/) |
-| declarations left out | 442 | [`residue/`](../residue/) |
+| declarations left out | 57 | [`residue/`](../residue/) |
 
 ## Changes to TypeTopology
 
@@ -67,10 +67,10 @@ of an operator where Agda writes `_`.
 
 ## Changes to the translator
 
-The translator is Anthropic's `agda2antt`. The patch adds about 15,400
+The translator is Anthropic's `agda2antt`. The patch adds about 15,500
 lines to its 38,500, with twelve new passes and three new test
 fixtures, and its own 176 tests pass. [`translator/CHANGES.md`](../translator/CHANGES.md) describes
-the 84 changes one by one, with the declarations that called for them.
+the 86 changes one by one, with the declarations that called for them.
 
 The new passes:
 
@@ -164,6 +164,9 @@ together with those that the translator rewrites by itself.
 | `deprecated.EGroups.FreeOnSetoid` | `h-resp-≋` | the sign inside the pair at the head of each word, split by a helper |
 | `deprecated.StructureIdentityPrinciple` | `fact` | a pattern-matching λ on two `refl`s, as a helper by clauses |
 | `deprecated.alpha-beta` | `wikipedia-q` | a table over the numerals of `Fin`, by nine helpers |
+| `Iterative.Multisets-HFLO` | `𝕊` | a nested data type, declared together with its vectors in one mutual block, and `[_]` a function through them |
+| `gist.Hydra` | `Hydra` and the thirteen declarations that match on `Node` | a nested data type, declared together with its lists, `Node` a function through them, and the well foundedness proved by recursion through both, on one accessibility proof at a time |
+| `Various.RootsOfBooleanFunctions` | `E`, `eval`, `evals`, `𝕔𝕠𝕟𝕤`, `𝕔𝕠𝕟𝕤s`, `𝕞𝕒𝕡`, `𝕞𝕒𝕡s` and the three proofs that match on `𝕗` | a nested data type, declared together with its vectors, `𝕗` a function through them, and each function and proof by recursion through both |
 
 Three more repairs, [`β`](../html/MLTT.List.html#60890) and
 [`delete`](../html/MLTT.List.html#22166) of
@@ -174,41 +177,44 @@ translator learned to write those declarations.
 
 ## What is left out
 
-Of the 59,225 declarations translated, 442 are left out, which
+Of the 59,270 declarations translated, 57 are left out, which
 [`residue/`](../residue/) lists with AnTT's reasons. They fall into five
 groups.
 
-- 206 declarations rest on `𝟙-Σ-structure` of
-  [`RelativeMonadOnStructuredTypes.OneSigmaStructure`](../html/RelativeMonadOnStructuredTypes.OneSigmaStructure.html), most of them in
-  [`Games.FiniteHistoryDependentRelativeMonadic`](../html/Games.FiniteHistoryDependentRelativeMonadic.html). It is a record above
-  every universe whose fields are used at several levels at once, and
-  AnTT's records give each field one level.
-- 108 declarations are those of the nested data types and what rests on
-  them: the formulas `E` of
-  [`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html),
-  decided by Martin, `Hydra` of [`gist.Hydra`](../html/gist.Hydra.html)
-  and `𝕊` of
-  [`Iterative.Multisets-HFLO`](../html/Iterative.Multisets-HFLO.html).
-- 114 declarations rest on records stated above every universe and
-  quantified over levels inside their types: forms of
-  `general-set-quotients-exist` in
-  [`Quotient.Type'`](../html/Quotient.Type'.html), of `Monad` in
-  [`MonadOnTypes.Definition`](../html/MonadOnTypes.Definition.html) and
-  of `q` in [`UF.UniverseEmbedding`](../html/UF.UniverseEmbedding.html)
-  and [`MGS.Universe-Lifting`](../html/MGS.Universe-Lifting.html),
+- 38 declarations are records stated above every universe, or take
+  such a record whole: `𝟙-Σ-structure` of
+  [`RelativeMonadOnStructuredTypes.OneSigmaStructure`](../html/RelativeMonadOnStructuredTypes.OneSigmaStructure.html)
+  and the four forms of `Relative-Monad` and of
+  `affine-gives-ext-const` that take it whole, the forms of `Monad` in
+  [`MonadOnTypes.Definition`](../html/MonadOnTypes.Definition.html) with
+  those of `Algebra` and of the definitions over a monad that still
+  take one whole, two forms of `general-set-quotients-exist` in
+  [`Quotient.Type'`](../html/Quotient.Type'.html), and
   `propositional-truncations-exist` of
-  [`UF.PropTrunc`](../html/UF.PropTrunc.html) itself, `Definition-2-4`
-  of
-  [`Groups.MoreGroupsArticle`](../html/Groups.MoreGroupsArticle.html),
-  and `δ₁` of [`Various.LawvereFPT`](../html/Various.LawvereFPT.html).
-  Their forms at fixed levels take their place wherever those are
-  enough.
+  [`UF.PropTrunc`](../html/UF.PropTrunc.html) with the six declarations
+  of [`OrderedTypes.PredicativeLFP`](../html/OrderedTypes.PredicativeLFP.html)
+  whose hypothesis is a function into a record above every universe.
+  Their records over levels take their place wherever those are enough.
+- 8 declarations of `deprecated.alpha-beta.minimax`, which rest on the
+  algebras of a monad stated above every universe, where two selection
+  functions call each other in a way that the translator leaves as
+  holes, and a level stands where a value is expected.
 - The six open questions of
   [`Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard`](../html/Lifting.AnAlgebraWhichIsNotAlwaysFree-blackboard.html), `Question₀`,
   `Question₀-variation₀`, `Question₀-variation₁`, `Question₁`,
   `of-course` and `positive-answer-to-Question₁`. The first four are
-  types with a type in `𝓤ω` as conclusion or as hypothesis, and the
-  last two use them.
-- 8 declarations of `deprecated.alpha-beta.minimax`, where two
-  selection functions call each other in a way that the translator
-  leaves as holes, and a level stands where a value is expected.
+  types in `𝓤ω`, since a free algebra is free for algebras in every
+  universe, and the last two use them.
+- 3 declarations of [`Various.LawvereFPT`](../html/Various.LawvereFPT.html),
+  `global-invariance-under-≃-false` with its where-functions, whose
+  hypothesis quantifies over families `(𝓤 : Universe) → 𝓤 ̇ → 𝓤 ⁺ ̇`
+  that take a universe as an argument. AnTT has no type for such a
+  quantification.
+- 2 copies of `Definition-2-4` of
+  [`Groups.MoreGroupsArticle`](../html/Groups.MoreGroupsArticle.html)
+  at functions on levels with a free part, which the translator makes
+  only to complete a family of copies and which no declaration uses.
+
+The nested data types `𝕊`, `Hydra` and `E` are translated by hand
+repairs, which [`hand-repairs.md`](hand-repairs.md#nested-data-types)
+describes.

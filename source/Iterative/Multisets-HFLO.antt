@@ -15,9 +15,9 @@ from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
 from VibeTopology.MLTT.Negation use is-empty
 from VibeTopology.MLTT.Pi use Pi, Π, ◌∘◌
 from VibeTopology.MLTT.Plus use cases, dep-cases
-from VibeTopology.MLTT.Plus-Type use inr, ◌+◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
 use VibeTopology.MLTT.Sigma as MLTT⋅Sigma
-from VibeTopology.MLTT.Sigma use Sigma
+from VibeTopology.MLTT.Sigma use Sigma, uncurry
 use VibeTopology.MLTT.Sigma-Type as MLTT⋅Sigma-Type
 from VibeTopology.MLTT.Unit use 𝟙
 from VibeTopology.MLTT.Universes use ◌̇
@@ -184,6 +184,29 @@ abbrev pub ×ᴹ'-hflo-data {𝓤} : (M : 𝕄 {𝓤}) → (N : 𝕄 {𝓤}) →
 abbrev pub ◌×ᴴ'◌ {𝓤} : (x : ℍ {𝓤}) → (x' : ℍ {𝓤}) → ℍ {𝓤}
 ◌×ᴴ'◌ r r' = record { pr₁ = Iterative⋅Multisets-Addendum.◌×ᴹ'◌ {𝓤} (r).pr₁ (r').pr₁ ; pr₂ = ×ᴹ'-hflo-data {𝓤} (r).pr₁ (r').pr₁ (r).pr₂ (r').pr₂ }
 
+-- @generated 𝕊
+-- OVERRIDE (hand-written: overrides/Iterative.Multisets-HFLO/𝕊.antt)
+-- OVERRIDE (hand-written), the data type 𝕊. Agda's 𝕊 nests itself in the vectors ◌^◌ of its
+-- module, [_] : 𝕊 ^ n → 𝕊, and antt has no form for a type that occurs inside another type former
+-- (NestedRecursion). As antt's documentation advises, the vectors of 𝕊 are declared beside it in
+-- one mutual block, 𝕊-vector, and [_] (spelled -'◌-') is a function that converts a vector of
+-- ◌^◌ into one of 𝕊-vector and applies the constructor 𝕊-node. Nothing in the module matches on
+-- [_]; examplesˢ holds by computation as before, since both sides compute to 𝕊-node applied to
+-- the same 𝕊-vector.
+mutual
+  pub data 𝕊 {𝓤} : Type 𝓤 where
+    𝕊-node : {n : ℕ} → (x : 𝕊-vector n) → 𝕊
+  pub data 𝕊-vector {𝓤} : ℕ → Type 𝓤 where
+    𝕊-nil : 𝕊-vector zero
+    𝕊-cons : {n : ℕ} → (x : 𝕊) → (xs : 𝕊-vector n) → 𝕊-vector (succ n)
+
+abbrev pub 𝕊-vector-of {𝓤} : {n : ℕ} → (x : ◌^◌ {𝓤, 𝓤} (𝕊 {𝓤}) n) → 𝕊-vector {𝓤} n
+𝕊-vector-of · = 𝕊-nil
+𝕊-vector-of (◌-◌ x xs) = 𝕊-cons x (𝕊-vector-of xs)
+
+abbrev pub -'◌-' {𝓤} : {n : ℕ} → (x : ◌^◌ {𝓤, 𝓤} (𝕊 {𝓤}) n) → 𝕊 {𝓤}
+-'◌-' x = 𝕊-node (𝕊-vector-of x)
+
 -- @generated 𝟘ᴹ
 abbrev pub 𝟘ᴹ {𝓤} : Iterative⋅Multisets-Addendum.𝕄 {𝓤}
 𝟘ᴹ = Iterative⋅Multisets-Addendum.𝟘ᴹ {𝓤}
@@ -220,6 +243,23 @@ abbrev pub 𝟚ᴴ {𝓤} : ℍ {𝓤}
 abbrev pub 𝟛ᴴ' {𝓤} : ℍ {𝓤}
 𝟛ᴴ' = ◌+ᴴ◌ {𝓤} (𝟚ᴴ {𝓤}) (𝟙ᴴ {𝓤})
 
+-- @generated to-vector
+abbrev pub to-vector {𝓤} : (n : ℕ) → (x : Fin n → 𝕊 {𝓤}) → ◌^◌ {𝓤, 𝓤} (𝕊 {𝓤}) n
+to-vector zero f = ·
+to-vector (succ n) f = ◌-◌ {n = n} (f (inr record {  })) (to-vector {𝓤} n (λ x. f (inl x)))
+
+-- @generated to-𝕊-curried
+abbrev pub to-𝕊-curried {𝓤} : (M : 𝕄 {𝓤}) → (x : hflo-data {𝓤} M) → 𝕊 {𝓤}
+to-𝕊-curried (ssup X φ) r = -'◌-' {n = (r).pr₁.pr₁} (to-vector {𝓤} (r).pr₁.pr₁ (λ i. to-𝕊-curried {𝓤} (φ (((r).pr₁.pr₂).pr₂.pr₁.pr₁ i)) ((r).pr₂ (((r).pr₁.pr₂).pr₂.pr₁.pr₁ i))))
+
+-- @generated to-𝕊
+abbrev pub to-𝕊 {𝓤} : (x : ℍ {𝓤}) → 𝕊 {𝓤}
+to-𝕊 = uncurry {𝓤 + 1, 𝓤, 𝓤} {X = Iterative⋅Multisets.𝕄 {𝓤}} {Y = hflo-data {𝓤}} {Z = 𝕊 {𝓤}} (to-𝕊-curried {𝓤})
+
+-- @generated s
+abbrev pub s {𝓤} : (x : ℍ {𝓤}) → 𝕊 {𝓤}
+s x = to-𝕊 {𝓤} x
+
 -- @generated 𝟛ᴴ
 abbrev pub 𝟛ᴴ {𝓤} : ℍ {𝓤}
 𝟛ᴴ = ◌+ᴴ◌ {𝓤} (𝟙ᴴ {𝓤}) (𝟚ᴴ {𝓤})
@@ -227,6 +267,30 @@ abbrev pub 𝟛ᴴ {𝓤} : ℍ {𝓤}
 -- @generated 𝟘ᴴ
 abbrev pub 𝟘ᴴ {𝓤} : ℍ {𝓤}
 𝟘ᴴ = record { pr₁ = Iterative⋅Multisets-Addendum.𝟘ᴹ {𝓤} ; pr₂ = 𝟘ᴹ-hflo-data {𝓤} }
+
+-- @generated 𝟛ˢ'
+abbrev pub 𝟛ˢ' {𝓤} : 𝕊 {𝓤}
+𝟛ˢ' = s {𝓤} (𝟛ᴴ' {𝓤})
+
+-- @generated 𝟛ˢ
+abbrev pub 𝟛ˢ {𝓤} : 𝕊 {𝓤}
+𝟛ˢ = s {𝓤} (𝟛ᴴ {𝓤})
+
+-- @generated 𝟚ˢ
+abbrev pub 𝟚ˢ {𝓤} : 𝕊 {𝓤}
+𝟚ˢ = s {𝓤} (𝟚ᴴ {𝓤})
+
+-- @generated 𝟙ˢ
+abbrev pub 𝟙ˢ {𝓤} : 𝕊 {𝓤}
+𝟙ˢ = s {𝓤} (𝟙ᴴ {𝓤})
+
+-- @generated 𝟘ˢ
+abbrev pub 𝟘ˢ {𝓤} : 𝕊 {𝓤}
+𝟘ˢ = s {𝓤} (𝟘ᴴ {𝓤})
+
+-- @generated examplesˢ
+abbrev pub examplesˢ {𝓤} : (ua₀ : Univalence {0}) → (ua₁ : Univalence {𝓤}) → MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (𝟘ˢ {𝓤}) (-'◌-' {n = zero} ·)) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (𝟙ˢ {𝓤}) (-'◌-' {n = succ zero} (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (𝟚ˢ {𝓤}) (-'◌-' {n = succ (succ zero)} (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟙ˢ {𝓤}) ·)))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (𝟛ˢ {𝓤}) (-'◌-' {n = succ (succ (succ zero))} (◌-◌ {n = succ (succ zero)} (𝟘ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟙ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·))))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (𝟛ˢ' {𝓤}) (-'◌-' {n = succ (succ (succ zero))} (◌-◌ {n = succ (succ zero)} (𝟘ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟙ˢ {𝓤}) ·))))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌×ᴴ◌ {𝓤} ua₀ ua₁ (𝟚ᴴ {𝓤}) (𝟚ᴴ {𝓤}))) (-'◌-' {n = succ (succ (succ (succ zero)))} (◌-◌ {n = succ (succ (succ zero))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ zero)} (𝟙ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟙ˢ {𝓤}) (◌-◌ {n = zero} (-'◌-' {n = succ (succ zero)} (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·))) ·)))))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌×ᴴ'◌ {𝓤} (𝟚ᴴ {𝓤}) (𝟚ᴴ {𝓤}))) (-'◌-' {n = succ (succ (succ (succ zero)))} (◌-◌ {n = succ (succ (succ zero))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ zero)} (𝟘ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟙ˢ {𝓤}) ·)))))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌+ᴴ◌ {𝓤} (𝟘ᴴ {𝓤}) (𝟙ᴴ {𝓤}))) (𝟙ˢ {𝓤})) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌+ᴴ◌ {𝓤} (𝟙ᴴ {𝓤}) (𝟘ᴴ {𝓤}))) (𝟙ˢ {𝓤})) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌+ᴴ◌ {𝓤} (𝟙ᴴ {𝓤}) (𝟙ᴴ {𝓤}))) (-'◌-' {n = succ (succ zero)} (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·)))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌+ᴴ◌ {𝓤} (𝟛ᴴ {𝓤}) (𝟛ᴴ {𝓤}))) (-'◌-' {n = succ (succ (succ (succ (succ (succ zero)))))} (◌-◌ {n = succ (succ (succ (succ (succ zero))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ zero)))} (𝟙ˢ {𝓤}) (◌-◌ {n = succ (succ (succ zero))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ zero)} (𝟘ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟙ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·)))))))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌×ᴴ◌ {𝓤} ua₀ ua₁ (𝟛ᴴ {𝓤}) (𝟛ᴴ {𝓤}))) (-'◌-' {n = succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))} (◌-◌ {n = succ (succ (succ (succ (succ (succ (succ (succ zero)))))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ (succ (succ zero))))))} (𝟙ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ (succ zero)))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ zero))))} (𝟙ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ zero)))} (-'◌-' {n = succ (succ zero)} (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·))) (◌-◌ {n = succ (succ (succ zero))} (𝟙ˢ {𝓤}) (◌-◌ {n = succ (succ zero)} (𝟘ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟙ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·))))))))))) (MLTT⋅Sigma.◌×'◌ {𝓤, 𝓤} (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌×ᴴ'◌ {𝓤} (𝟛ᴴ {𝓤}) (𝟛ᴴ {𝓤}))) (-'◌-' {n = succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))} (◌-◌ {n = succ (succ (succ (succ (succ (succ (succ (succ zero)))))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ (succ (succ zero))))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ (succ zero)))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ zero))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ zero)))} (𝟙ˢ {𝓤}) (◌-◌ {n = succ (succ (succ zero))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ zero)} (𝟘ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·))))))))))) (◌＝◌ {𝓤} {X = 𝕊 {𝓤}} (s {𝓤} (◌×ᴴ◌ {𝓤} ua₀ ua₁ (𝟛ᴴ' {𝓤}) (𝟛ᴴ' {𝓤}))) (-'◌-' {n = succ (succ (succ (succ (succ (succ (succ (succ (succ zero))))))))} (◌-◌ {n = succ (succ (succ (succ (succ (succ (succ (succ zero)))))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ (succ (succ zero))))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ (succ zero)))))} (𝟙ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ (succ zero))))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ (succ zero)))} (𝟘ˢ {𝓤}) (◌-◌ {n = succ (succ (succ zero))} (𝟙ˢ {𝓤}) (◌-◌ {n = succ (succ zero)} (𝟙ˢ {𝓤}) (◌-◌ {n = succ zero} (𝟙ˢ {𝓤}) (◌-◌ {n = zero} (-'◌-' {n = succ (succ zero)} (◌-◌ {n = succ zero} (𝟘ˢ {𝓤}) (◌-◌ {n = zero} (𝟘ˢ {𝓤}) ·))) ·)))))))))))))))))))))))
+examplesˢ ua₀ ua₁ = record { pr₁ = refl {x = 𝟘ˢ {𝓤}} ; pr₂ = record { pr₁ = refl {x = 𝟙ˢ {𝓤}} ; pr₂ = record { pr₁ = refl {x = 𝟚ˢ {𝓤}} ; pr₂ = record { pr₁ = refl {x = 𝟛ˢ {𝓤}} ; pr₂ = record { pr₁ = refl {x = 𝟛ˢ' {𝓤}} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌×ᴴ◌ {𝓤} ua₀ ua₁ (𝟚ᴴ {𝓤}) (𝟚ᴴ {𝓤}))} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌×ᴴ'◌ {𝓤} (𝟚ᴴ {𝓤}) (𝟚ᴴ {𝓤}))} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌+ᴴ◌ {𝓤} (𝟘ᴴ {𝓤}) (𝟙ᴴ {𝓤}))} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌+ᴴ◌ {𝓤} (𝟙ᴴ {𝓤}) (𝟘ᴴ {𝓤}))} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌+ᴴ◌ {𝓤} (𝟙ᴴ {𝓤}) (𝟙ᴴ {𝓤}))} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌+ᴴ◌ {𝓤} (𝟛ᴴ {𝓤}) (𝟛ᴴ {𝓤}))} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌×ᴴ◌ {𝓤} ua₀ ua₁ (𝟛ᴴ {𝓤}) (𝟛ᴴ {𝓤}))} ; pr₂ = record { pr₁ = refl {x = s {𝓤} (◌×ᴴ'◌ {𝓤} (𝟛ᴴ {𝓤}) (𝟛ᴴ {𝓤}))} ; pr₂ = refl {x = s {𝓤} (◌×ᴴ◌ {𝓤} ua₀ ua₁ (𝟛ᴴ' {𝓤}) (𝟛ᴴ' {𝓤}))} } } } } } } } } } } } } }
 
 -- @generated ℍ-underlying-mset
 abbrev pub ℍ-underlying-mset {𝓤} : (x : ℍ {𝓤}) → 𝕄 {𝓤}

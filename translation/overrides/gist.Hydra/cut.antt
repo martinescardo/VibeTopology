@@ -1,0 +1,9 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+
+-- OVERRIDE (hand-written): Agda's clauses match on the constructor Node, which is a function
+-- over the mutual copy here (see Hydra.antt).
+abbrev pub cut : (x : ℕ) → (h : Hydra) → (x' : HeadLocation h) → Hydra
+cut n (Hydra-node xs) (inl l) = Node (cut₀ (Hydras-to-list xs) l)
+cut n (Hydra-node xs) (inr l) = Node (cut₁ n (Hydras-to-list xs) l)

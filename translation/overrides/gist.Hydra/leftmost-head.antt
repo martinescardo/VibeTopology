@@ -1,0 +1,12 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.List use xis-not-cons
+from VibeTopology.MLTT.Negation use ◌≠◌
+
+-- OVERRIDE (hand-written): Agda's clauses match on the constructor Node, which is a function over
+-- the mutual copy here (see Hydra.antt); Hydra-lm is leftmost-head₀ over Hydras.
+abbrev pub leftmost-head : (h : Hydra) → (x : ◌≠◌ {0} {X = Hydra} h (Node [])) → HeadLocation h
+leftmost-head (Hydra-node Hydras-nil) neq = 𝟘-elim {0, 0} {A = HeadLocation (Hydra-node Hydras-nil)} (neq (refl {x = Hydra-node Hydras-nil}))
+leftmost-head (Hydra-node (Hydras-cons y ys)) neq = Hydra-lm (Hydras-cons y ys) (λ p. xis-not-cons {0} {X = Hydra} y (Hydras-to-list ys) (◌⁻¹ {0} {X = List {0} Hydra} p))

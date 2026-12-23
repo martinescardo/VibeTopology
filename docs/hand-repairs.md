@@ -20,8 +20,8 @@ the directories under
 [`source/InjectiveTypes`](../source/InjectiveTypes/), then
 [`source/DomainTheory`](../source/DomainTheory/) and
 [`source/Locales`](../source/Locales/), then the remaining modules of
-TypeTopology, and last those of
-[`source/deprecated`](../source/deprecated/). Most of them are of a few
+TypeTopology, those of [`source/deprecated`](../source/deprecated/),
+and last the repairs of the nested data types. Most of them are of a few
 kinds, which
 [the README](../README.md#where-the-translation-needed-a-hand) gives
 with an example each.
@@ -281,6 +281,56 @@ own, and the function passes them.
   each split one numeral of [`Fin`](../html/Fin.html). With it AnTT
   computes the minimax value 6 of that tree, and checks
   `wikipedia-optimal-outcome＝` by `refl`.
+
+## Nested data types
+
+AnTT has no form for a type that occurs inside another type former, as
+in a constructor that takes a list or a vector of the type itself, and
+its documentation advises declaring the collection beside the type, in
+one mutual block. Three types of TypeTopology are of that kind. Each
+repair declares the type with a copy of its collection and makes the
+original constructor a function that converts the collection, so that
+every statement of the module stays the one that TypeTopology states.
+
+- `𝕊` in [`Iterative.Multisets-HFLO`](../html/Iterative.Multisets-HFLO.html), the type of the pictures of the
+  hereditarily finitely linearly ordered iterative multisets, whose
+  constructor `[_] : 𝕊 ^ n → 𝕊` takes a vector of `𝕊` itself. The
+  repair declares `𝕊` and its vectors `𝕊-vector` together, with the
+  constructor `𝕊-node`, and makes `[_]` a function that turns a vector
+  of `_^_` into one of `𝕊-vector` by `𝕊-vector-of`. Nothing in the
+  module matches on `[_]`, and `examplesˢ` still holds by `refl`, since
+  both sides of each equation compute to `𝕊-node` applied to the same
+  vector.
+- `Hydra` in [`gist.Hydra`](../html/gist.Hydra.html), whose constructor `Node` takes a list of
+  hydras. The repair declares `Hydra` with `Hydras`, its own lists,
+  converts by `Hydras-to-list` and `Hydras-of-list`, and proves the two
+  conversions inverse. Thirteen declarations match on `Node`, and their
+  clauses match on `Hydra-node` instead. The location of a head in
+  `Node hs` lies in the list of heads of the copy, which is `hs` only up
+  to the proof that the conversions are inverse, so
+  `Hydra-⊲-heads`, `Hydra-below₀` and `Hydra-below₁` move steps of `_⊲_`
+  along that proof. The well foundedness of `_⊲_` and of `_⊲'_` is proved
+  by `Hydra-wf` and `Hydra-wfs`, which recurse through `Hydra` and
+  `Hydras`. In Agda, the where-function of `⊲'-is-well-founded` recurses
+  on two accessibility proofs in lexicographic order, and AnTT recurses
+  on one argument, so `Hydra-S` recurses on the second and takes the
+  hypothesis on the first as an argument, which `recurs₁` passes on as
+  it recurses on the first. `f-Hydra 3 ＝ 37` still holds by `refl`, so
+  AnTT computes the battle through the copy.
+- `E` in
+  [`Various.RootsOfBooleanFunctions`](../html/Various.RootsOfBooleanFunctions.html),
+  the formulas whose constructor `𝕗 : E n ^ n → E n` takes a vector of
+  formulas. The repair declares `E` with `Es`, its own vectors, and `𝕗`
+  converts a vector of `_^_` by `Es-of`. Agda defines `eval`, `𝕔𝕠𝕟𝕤` and
+  `𝕞𝕒𝕡` each together with its form on vectors. The repair defines them
+  through `E` and `Es`, and each form on vectors as the form on `Es`
+  after `Es-of`. Then every one of Agda's clauses, at `𝕗 es` and at a
+  vector `e , es`, holds by computation, and so do the steps by `refl`
+  of the proofs that use them. Only the three proofs that match on `𝕗`,
+  `𝕔𝕠𝕟𝕤-behaviour`, `𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤` and `𝕞𝕒𝕡-𝕞𝕒𝕡`, are written again, by
+  recursion through `E` and `Es`, and their forms on vectors keep Agda's
+  clauses. `formulas-agreement₄` and the two examples of formulas still
+  hold by `refl`.
 
 ## Repairs retired
 

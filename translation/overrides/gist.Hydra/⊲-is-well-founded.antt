@@ -1,0 +1,19 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Identity-Type use refl
+from VibeTopology.Ordinals.Notions use acc, is-accessible
+
+-- OVERRIDE (hand-written). In Agda, ⊲-is-well-founded and ⊲'-is-well-founded call each other,
+-- from a hydra to its list of heads; antt recurses through the types of one mutual block, and
+-- List Hydra is not one of them. So Hydra-wf and Hydra-wfs recurse through Hydra and Hydras (see
+-- Hydra.antt), and ⊲'-is-well-founded keeps its own clauses, calling this one.
+abbrev mutual
+  pub Hydra-wf : (x : Hydra) → is-accessible {0, 0} {X = Hydra} ◌⊲◌ x
+  Hydra-wf (Hydra-node ys) = acc {x = Hydra-node ys} (Hydra-recurs (Hydras-to-list ys) (Hydra-wfs ys) ys (refl {x = Hydras-to-list ys}))
+
+  pub Hydra-wfs : (ys : Hydras) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ (Hydras-to-list ys)
+  Hydra-wfs Hydras-nil = acc {x = []} (λ h r. 𝟘-elim {0, 0} {A = is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ h} (xis-minimum h r))
+  Hydra-wfs (Hydras-cons y ys) = acc {x = ◌∷◌ y (Hydras-to-list ys)} (recurs₁ y (Hydras-to-list ys) y (Hydras-to-list ys) (Hydra-wf y) (Hydra-wfs ys))
+
+abbrev pub ⊲-is-well-founded : is-well-founded {0, 0} {X = Hydra} ◌⊲◌
+⊲-is-well-founded x = Hydra-wf x

@@ -1,0 +1,5 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+
+-- OVERRIDE (hand-written): 𝕔𝕠𝕟𝕤s, E-𝕔𝕠𝕟𝕤s after Es-of, over the mutual copy of E, defined in E.antt.
+abbrev pub 𝕔𝕠𝕟𝕤s : {n : ℕ} → {k : ℕ} → (x : E (succ n)) → (x' : ◌^◌ {0} (E n) k) → ◌^◌ {0} (E (succ n)) k
+𝕔𝕠𝕟𝕤s e₀ v = E-𝕔𝕠𝕟𝕤s e₀ (Es-of v)

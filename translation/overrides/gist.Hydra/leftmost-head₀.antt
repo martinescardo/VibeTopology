@@ -1,0 +1,19 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.List use xis-not-cons
+from VibeTopology.MLTT.Negation use ◌≠◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+
+-- OVERRIDE (hand-written). Agda's clauses match the head of the list on the constructor Node,
+-- which is a function over the mutual copy here (see Hydra.antt), and recurse on the heads of
+-- that head, which antt reaches only through Hydras. Hydra-lm is the function on Hydras, and
+-- moves the location of leftmost-head₀' from Node of the list of heads to the head itself.
+abbrev pub Hydra-lm : (ys : Hydras) → (ne : ◌≠◌ {0} {X = List {0} Hydra} (Hydras-to-list ys) []) → ◌+◌ {0, 0} (HeadLocation₀ (Hydras-to-list ys)) (HeadLocation₁ (Hydras-to-list ys))
+Hydra-lm Hydras-nil ne = 𝟘-elim {0, 0} {A = ◌+◌ {0, 0} (HeadLocation₀ []) (HeadLocation₁ [])} (ne (refl {x = []}))
+Hydra-lm (Hydras-cons (Hydra-node Hydras-nil) zs) ne = inl (here {hs = Hydras-to-list zs})
+Hydra-lm (Hydras-cons (Hydra-node (Hydras-cons y ys)) zs) ne = transport {0, 0} {X = Hydra} (λ z. ◌+◌ {0, 0} (HeadLocation₀ (◌∷◌ z (Hydras-to-list zs))) (HeadLocation₁ (◌∷◌ z (Hydras-to-list zs)))) (Node-to-list (Hydras-cons y ys)) (leftmost-head₀' y (Hydras-to-list ys) (Hydras-to-list zs) (λ p. xis-not-cons {0} {X = Hydra} (Node (◌∷◌ y (Hydras-to-list ys))) (Hydras-to-list zs) (◌⁻¹ {0} {X = List {0} Hydra} p)) (Hydra-lm (Hydras-cons y ys) (λ p. xis-not-cons {0} {X = Hydra} y (Hydras-to-list ys) (◌⁻¹ {0} {X = List {0} Hydra} p))))
+
+abbrev pub leftmost-head₀ : (hs : List {0} Hydra) → (x : ◌≠◌ {0} {X = List {0} Hydra} hs []) → ◌+◌ {0, 0} (HeadLocation₀ hs) (HeadLocation₁ hs)
+leftmost-head₀ hs neq = transport {0, 0} {X = List {0} Hydra} (λ z. ◌+◌ {0, 0} (HeadLocation₀ z) (HeadLocation₁ z)) (Hydras-to-of hs) (Hydra-lm (Hydras-of-list hs) (λ p. neq (◌∙◌ {0} {X = List {0} Hydra} (◌⁻¹ {0} {X = List {0} Hydra} (Hydras-to-of hs)) p)))

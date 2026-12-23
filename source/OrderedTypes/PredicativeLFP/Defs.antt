@@ -346,17 +346,6 @@ local-inductive-definitions-↓-has-sup-implies-monotone fe₀ fe₁ fe₂ pt₀
 abbrev pub local-inductive-definitions-Γ-is-monotone {𝓤 𝓣 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓤, 𝓣}) → (fe₂ : Fun-Ext {𝓣, 𝓣}) → (pt₀ : propositional-truncations-exist₁ {(𝓤 ⊔ 𝓣) ⊔ 𝓥}) → (pt₁ : propositional-truncations-exist₂ {(𝓤 ⊔ 𝓣) ⊔ 𝓥, (𝓤 ⊔ 𝓣) ⊔ 𝓥} pt₀) → (fe₃ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) → (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) → (fe₅ : Fun-Ext {𝓥, 𝓣}) → {B : ◌̇ {𝓥}} → (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅) → (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L) → (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β) → (ϕ : 𝓟 {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌×'◌ {𝓥, 𝓤} B (⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L))) → (i : local-inductive-definitions-is-local {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ pt₀ fe₃ fe₄ fe₅ {B = B} L β h ϕ) → is-monotone-endomap {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L (local-inductive-definitions-Γ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ pt₀ fe₃ fe₄ fe₅ {B = B} L β h ϕ i)
 local-inductive-definitions-Γ-is-monotone fe₀ fe₁ fe₂ pt₀ pt₁ fe₃ fe₄ fe₅ {B = B} L β h ϕ i x y o = local-inductive-definitions-↓-has-sup-implies-monotone {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ pt₀ pt₁ fe₃ fe₄ fe₅ {B = B} L β h ϕ x y (local-inductive-definitions-Γ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ pt₀ fe₃ fe₄ fe₅ {B = B} L β h ϕ i x) (local-inductive-definitions-Γ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ pt₀ fe₃ fe₄ fe₅ {B = B} L β h ϕ i y) o (local-inductive-definitions-Γx-is-lub {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ pt₀ fe₃ fe₄ fe₅ {B = B} L β h ϕ i x y o) (local-inductive-definitions-Γy-is-lub {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ pt₀ fe₃ fe₄ fe₅ {B = B} L β h ϕ i x y o)
 
--- @generated inductively-generated-subset-exists₀
-pub record inductively-generated-subset-exists₀ {𝓤 𝓣 𝓥} (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) (fe₁ : Fun-Ext {𝓤, 𝓣}) (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) (fe₃ : Fun-Ext {𝓣, 𝓣}) (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) (fe₅ : Fun-Ext {𝓥, 𝓣}) {B : ◌̇ {𝓥}} (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅) (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L) (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β) (ϕ : 𝓟 {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌×'◌ {𝓥, 𝓤} B (⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L))) : Type _ where
-  pub Ind : B → ◌̇ {𝓤 ⊔ (𝓥 + 1)}
-  pub Ind-trunc : (b : B) → is-prop {𝓤 ⊔ (𝓥 + 1)} (Ind b)
-  pub c-closed : c-closure {𝓤, 𝓣, 𝓥, 𝓤 ⊔ (𝓥 + 1)} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h (λ b. record { pr₁ = Ind b ; pr₂ = Ind-trunc b })
-  pub ϕ-closed : ◌closure {𝓤, 𝓣, 𝓥, 𝓤 ⊔ (𝓥 + 1)} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h ϕ (λ b. record { pr₁ = Ind b ; pr₂ = Ind-trunc b })
-
--- @generated inductively-generated-subset-exists₁
-pub record inductively-generated-subset-exists₁ {𝓤 𝓣 𝓥 𝓦} (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) (fe₁ : Fun-Ext {𝓤, 𝓣}) (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) (fe₃ : Fun-Ext {𝓣, 𝓣}) (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) (fe₅ : Fun-Ext {𝓥, 𝓣}) {B : ◌̇ {𝓥}} (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅) (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L) (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β) (ϕ : 𝓟 {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌×'◌ {𝓥, 𝓤} B (⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L))) (r : inductively-generated-subset-exists₀ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β h ϕ) : Type _ where
-  pub Ind-initial : (P : 𝓟 {𝓦, 𝓥} B) → c-closure {𝓤, 𝓣, 𝓥, 𝓦} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h P → ◌closure {𝓤, 𝓣, 𝓥, 𝓦} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h ϕ P → ◌⊆◌ {𝓥, 𝓤 ⊔ (𝓥 + 1), 𝓦} B (λ b. record { pr₁ = (r).Ind b ; pr₂ = (r).Ind-trunc b }) P
-
 -- @generated ⋁◌₁
 abbrev pub ⋁◌₁ {𝓤 𝓣 𝓥} : (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓤, 𝓣}) → (fe₂ : Fun-Ext {𝓣, 𝓣}) → (fe₃ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) → (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) → (fe₅ : Fun-Ext {𝓥, 𝓣}) → {B : ◌̇ {𝓥}} → (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅) → (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L) → (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β) → (x : Fam {𝓤, 𝓥} (OrderedTypes⋅SupLattice.⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L)) → OrderedTypes⋅SupLattice.⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L
 ⋁◌₁ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β h x = join-of {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L x
@@ -388,6 +377,17 @@ abbrev pub ◌is-lub-of◌ {𝓤 𝓣 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤, 𝓤 
 -- @generated ◌is-an-upper-bound-of◌
 abbrev pub ◌is-an-upper-bound-of◌ {𝓤 𝓣 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓤, 𝓣}) → (fe₂ : Fun-Ext {𝓣, 𝓣}) → (fe₃ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) → (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) → (fe₅ : Fun-Ext {𝓥, 𝓣}) → {B : ◌̇ {𝓥}} → (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅) → (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L) → (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β) → (fe₆ : Fun-Ext {𝓦, 𝓣}) → (x : OrderedTypes⋅SupLattice.⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L) → (x' : Fam {𝓤, 𝓦} (OrderedTypes⋅SupLattice.⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L)) → Ω {𝓣 ⊔ 𝓦}
 ◌is-an-upper-bound-of◌ fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β h fe₆ x x' = Joins-◌is-an-upper-bound-of◌ {𝓤, 𝓣, 𝓦} {A = OrderedTypes⋅SupLattice.⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L} (◌≤◌ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β h) fe₆ x x'
+
+-- @generated inductively-generated-subset-exists₀
+pub record inductively-generated-subset-exists₀ {𝓤 𝓣 𝓥} (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) (fe₁ : Fun-Ext {𝓤, 𝓣}) (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) (fe₃ : Fun-Ext {𝓣, 𝓣}) (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) (fe₅ : Fun-Ext {𝓥, 𝓣}) {B : ◌̇ {𝓥}} (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅) (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L) (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β) (ϕ : 𝓟 {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌×'◌ {𝓥, 𝓤} B (⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L))) : Type _ where
+  pub Ind : B → ◌̇ {𝓤 ⊔ (𝓥 + 1)}
+  pub Ind-trunc : (b : B) → is-prop {𝓤 ⊔ (𝓥 + 1)} (Ind b)
+  pub c-closed : c-closure {𝓤, 𝓣, 𝓥, 𝓤 ⊔ (𝓥 + 1)} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h (λ b. record { pr₁ = Ind b ; pr₂ = Ind-trunc b })
+  pub ϕ-closed : ◌closure {𝓤, 𝓣, 𝓥, 𝓤 ⊔ (𝓥 + 1)} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h ϕ (λ b. record { pr₁ = Ind b ; pr₂ = Ind-trunc b })
+
+-- @generated inductively-generated-subset-exists₁
+pub record inductively-generated-subset-exists₁ {𝓤 𝓣 𝓥 𝓦} (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) (fe₁ : Fun-Ext {𝓤, 𝓣}) (fe₂ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) (fe₃ : Fun-Ext {𝓣, 𝓣}) (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) (fe₅ : Fun-Ext {𝓥, 𝓣}) {B : ◌̇ {𝓥}} (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅) (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L) (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β) (ϕ : 𝓟 {𝓤 ⊔ 𝓥, 𝓤 ⊔ 𝓥} (◌×'◌ {𝓥, 𝓤} B (⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₃ fe₂ fe₅ L))) (r : inductively-generated-subset-exists₀ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β h ϕ) : Type _ where
+  pub Ind-initial : (P : 𝓟 {𝓦, 𝓥} B) → c-closure {𝓤, 𝓣, 𝓥, 𝓦} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h P → ◌closure {𝓤, 𝓣, 𝓥, 𝓦} fe₀ fe₁ fe₃ fe₂ fe₄ fe₅ {B = B} L β h ϕ P → ◌⊆◌ {𝓥, 𝓤 ⊔ (𝓥 + 1), 𝓦} B (λ b. record { pr₁ = (r).Ind b ; pr₂ = (r).Ind-trunc b }) P
 
 -- @generated upper-bound
 abbrev pub upper-bound {𝓤 𝓣 𝓥 𝓦} : (fe₀ : Fun-Ext {𝓤, 𝓤 ⊔ 𝓣}) → (fe₁ : Fun-Ext {𝓤, 𝓣}) → (fe₂ : Fun-Ext {𝓣, 𝓣}) → (fe₃ : Fun-Ext {(𝓤 ⊔ 𝓣) ⊔ 𝓥, 𝓣}) → (fe₄ : Fun-Ext {𝓣 ⊔ 𝓥, 𝓣}) → (fe₅ : Fun-Ext {𝓥, 𝓣}) → {B : ◌̇ {𝓥}} → (L : Sup-Lattice {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅) → (β : B → ⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L) → (h : is-basis {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₄ fe₅ {B = B} L β) → (fe₆ : Fun-Ext {𝓦, 𝓣}) → (x : Fam {𝓤, 𝓦} (OrderedTypes⋅SupLattice.⟨◌⟩ {𝓤, 𝓣, 𝓥} fe₀ fe₁ fe₂ fe₃ fe₅ L)) → ◌̇ {(𝓤 ⊔ 𝓣) ⊔ 𝓦}

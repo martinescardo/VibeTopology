@@ -1,0 +1,13 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.MLTT.Id use ◌⁻¹
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.Ordinals.Notions use acc, is-accessible
+
+-- OVERRIDE (hand-written): Agda's clause matches on the constructor Node, which is a function
+-- over the mutual copy here (see Hydra.antt). Hydra-recurs states it at Hydra-node, with the list of
+-- heads as a variable, on whose accessibility antt recurses.
+abbrev pub Hydra-recurs : (hs' : List {0} Hydra) → (a : is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs') → (ys : Hydras) → (e : ◌＝◌ {0} {X = List {0} Hydra} hs' (Hydras-to-list ys)) → (h' : Hydra) → (r : ◌⊲◌ h' (Hydra-node ys)) → is-accessible {0, 0} {X = Hydra} ◌⊲◌ h'
+Hydra-recurs hs' (acc rec₁) ys e (Hydra-node zs) r = acc {x = Hydra-node zs} (Hydra-recurs (Hydras-to-list zs) (rec₁ (Hydras-to-list zs) (Hydra-⊲'-moved (refl {x = Hydras-to-list zs}) (◌⁻¹ {0} {X = List {0} Hydra} e) (Hydra-⊲-heads zs ys (r).pr₁ (r).pr₂.pr₁ (r).pr₂.pr₂))) zs (refl {x = Hydras-to-list zs}))
+
+abbrev pub recurs : (hs : List {0} Hydra) → (hs' : List {0} Hydra) → (x : is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs') → (h' : Hydra) → (x' : ◌⊲◌ h' (Node hs')) → is-accessible {0, 0} {X = Hydra} ◌⊲◌ h'
+recurs hs hs' a h' r = Hydra-recurs hs' a (Hydras-of-list hs') (◌⁻¹ {0} {X = List {0} Hydra} (Hydras-to-of hs')) h' r

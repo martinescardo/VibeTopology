@@ -1,0 +1,12 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.List use xis-not-cons
+from VibeTopology.Ordinals.Notions use acc, is-accessible
+
+-- OVERRIDE (hand-written): Agda's clauses match on the constructor Node, which is a function over
+-- the mutual copy here (see Hydra.antt). The head that is cut and the hydra that is left are those
+-- of the where-functions cut-head and cut-hydra, written out at Hydra-node.
+abbrev pub battle : (n : ℕ) → (x : ℕ) → (h : Hydra) → (x' : is-accessible {0, 0} {X = Hydra} ◌⊲◌ h) → ℕ
+battle n turn (Hydra-node Hydras-nil) (acc rec₁) = zero
+battle n turn (Hydra-node (Hydras-cons y ys)) (acc rec₁) = succ (battle n (succ turn) (cut turn (Hydra-node (Hydras-cons y ys)) (leftmost-head (Hydra-node (Hydras-cons y ys)) (λ p. xis-not-cons {0} {X = Hydra} y (Hydras-to-list ys) (◌⁻¹ {0} {X = List {0} Hydra} (ap {0, 0} {X = Hydra} {Y = List {0} Hydra} heads p))))) (rec₁ (cut turn (Hydra-node (Hydras-cons y ys)) (leftmost-head (Hydra-node (Hydras-cons y ys)) (λ p. xis-not-cons {0} {X = Hydra} y (Hydras-to-list ys) (◌⁻¹ {0} {X = List {0} Hydra} (ap {0, 0} {X = Hydra} {Y = List {0} Hydra} heads p))))) record { pr₁ = turn ; pr₂ = record { pr₁ = (leftmost-head (Hydra-node (Hydras-cons y ys)) (λ p. xis-not-cons {0} {X = Hydra} y (Hydras-to-list ys) (◌⁻¹ {0} {X = List {0} Hydra} (ap {0, 0} {X = Hydra} {Y = List {0} Hydra} heads p)))) ; pr₂ = refl {x = (cut turn (Hydra-node (Hydras-cons y ys)) (leftmost-head (Hydra-node (Hydras-cons y ys)) (λ p. xis-not-cons {0} {X = Hydra} y (Hydras-to-list ys) (◌⁻¹ {0} {X = List {0} Hydra} (ap {0, 0} {X = Hydra} {Y = List {0} Hydra} heads p)))))} } }))

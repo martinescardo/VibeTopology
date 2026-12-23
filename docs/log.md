@@ -28,28 +28,28 @@ such a declaration.
 
 ## 2026-12-20
 
-- Work on the closure of [`source/TypeTopology`](../source/TypeTopology/), the modules that
+- Work on the closure of `source/TypeTopology`, the modules that
   `TypeTopology/index.lagda` imports: 11,243 declarations, 10,171
   admitted in the morning.
 - Translator changes for pairs matched under constructors, functions
   that call each other, dotted arguments, levels, literals and module
   copies, and three hand repairs, `mult-commutativity`, `recurs` and
   `𝔻-sequence-unfolds`, then a fourth, `id-is-vv-equiv`. The repair of
-  [`β`](../html/MLTT.List.html#60890) in [`MLTT.List`](../html/MLTT.List.html) was retired, since the translator now writes it.
+  `β` in `MLTT.List` was retired, since the translator now writes it.
 - In the evening: 11,362 declarations, 10,998 admitted. The closure of
   UF has 7,566 of 7,743 admitted, and MLTT remains 660 of 660. Outside
   the inductive-recursive codes of
-  [`Ordinals.InductiveRecursiveCodesInterpretations`](../html/Ordinals.InductiveRecursiveCodesInterpretations.html)
-  everything is admitted except seven declarations whose own type is
-  `𝓤ω`, which AnTT has no type for. Their records and definitions over
-  levels, which take their place, are admitted.
+  `Ordinals.InductiveRecursiveCodesInterpretations` everything is
+  admitted except seven declarations whose own type is `𝓤ω`, which AnTT
+  has no type for. Their records and definitions over levels, which take
+  their place, are admitted.
 - Decision (Martin): the inductive-recursive codes are translated as an
   indexed family. In the work copy of TypeTopology only, `E` becomes
   `Σ E'` for a family `E' : Ordᵀ → 𝓤₁ ̇`, with `Δ = pr₁` and pattern
   synonyms for the old constructors, so `E` moves from `𝓤₀` to `𝓤₁`.
   Two further edits follow from this: one level in `⌜Σ⌝-＝`, and
   `Definition-7-1 : 𝓤₁ ̇` in the Article and the Extended Abstract.
-  [Agda](https://agda.readthedocs.io/) accepts the result. The change is
+  Agda accepts the result. The change is
   `~/claude/VibeTopology/translation/ir-codes.patch`.
 - Translator: a new pass, `nested.rs`, takes apart a constructor field
   whose type is a record over the data type, `ν₀ : Σ E'` becoming
@@ -89,11 +89,11 @@ such a declaration.
   copy, as a public function does (`e-lc`), and a passed-in recursive
   call that reaches a where-helper twice is one argument (`f-is-order-
   preserving`, `γ` in `Κ-agreement`). The copy for `delete` in
-  [`MLTT.List`](../html/MLTT.List.html) makes its hand repair unnecessary, and the repair moved
-  to [`translation/retired/`](../translation/retired/).
-- [`regen.sh`](../translation/regen.sh) now applies [`ir-codes.patch`](../translation/ir-codes.patch), and the VibeTopology README
+  `MLTT.List` makes its hand repair unnecessary, and the repair moved
+  to `translation/retired/`.
+- `regen.sh` now applies `ir-codes.patch`, and the VibeTopology README
   describes it.
-- Full runs: with [`ir-codes.patch`](../translation/ir-codes.patch), TT 11,352 of 11,386 admitted (1
+- Full runs: with `ir-codes.patch`, TT 11,352 of 11,386 admitted (1
   refused, 4 holes, 29 blocked); without it, 10,990 of 11,355, as
   before. UF 7,560 of 7,737, MLTT 660 of 660. No declaration that was
   admitted before is lost. The translator's 176 tests pass.
@@ -114,7 +114,7 @@ such a declaration.
 - Translator: a passed-in recursive call that is an earlier one at
   other values is the earlier argument applied to those values. This
   settles `gf` in `Κ-agreement`.
-- Full runs: with [`ir-codes.patch`](../translation/ir-codes.patch), TT 11,380 of 11,388 admitted. The
+- Full runs: with `ir-codes.patch`, TT 11,380 of 11,388 admitted. The
   eight left are `propositional-truncations-exist`,
   `general-set-quotients-exist⁼` and `general-set-quotients-exist⁺`,
   whose types are in `𝓤ω`, and five declarations that use them whole
@@ -125,25 +125,24 @@ such a declaration.
   Extended Abstract are otherwise admitted in full. UF 7,560 of 7,737
   and MLTT 660 of 660, as before; no run lost a declaration. The
   translator's 176 tests pass.
-- Martin chose to install the translation of [`source/TypeTopology`](../source/TypeTopology/) in
-  VibeTopology. [`translation/ROOTS`](../translation/ROOTS) now lists the 39 modules of
-  `source/TypeTopology` after the MLTT modules, and [`regen.sh`](../translation/regen.sh) is
+- Martin chose to install the translation of `source/TypeTopology` in
+  VibeTopology. `translation/ROOTS` now lists the 39 modules of
+  `source/TypeTopology` after the MLTT modules, and `regen.sh` is
   running from scratch into `~/.cache/VibeTopology-regen-tt`.
-- Martin's order for what follows: [`source/Ordinals`](../source/Ordinals/), then
-  [`source/Groups`](../source/Groups/). At the pinned version these hold 76 and 29 modules,
-  all with `--safe`. [`Ordinals.ToppedAdditionProperties`](../html/Ordinals.ToppedAdditionProperties.html) is the one
+- Martin's order for what follows: `source/Ordinals`, then
+  `source/Groups`. At the pinned version these hold 76 and 29 modules,
+  all with `--safe`. `Ordinals.ToppedAdditionProperties` is the one
   module that `Ordinals.index` leaves out; it is translated with the
   rest of the directory.
-- Started the Agda stage for [`source/Ordinals`](../source/Ordinals/)
-  and [`source/Groups`](../source/Groups/) (105 modules) in a work copy
-  of their own, `~/.cache/VibeTopology-og`, with both source patches,
-  alongside the regeneration of
-  [`source/TypeTopology`](../source/TypeTopology/).
-- [`regen.sh`](../translation/regen.sh) finished and the result is installed in
-  `~/claude/VibeTopology` ([`source/`](../source/), [`residue/`](../residue/)), checked in place:
+- Started the Agda stage for `source/Ordinals` and `source/Groups` (105
+  modules) in a work copy of their own, `~/.cache/VibeTopology-og`,
+  with both source patches, alongside the regeneration of
+  `source/TypeTopology`.
+- `regen.sh` finished and the result is installed in
+  `~/claude/VibeTopology` (`source/`, `residue/`), checked in place:
   336 modules, 10,025 declarations, all admitted. Before pruning,
   10,033 declarations: MLTT 514 of 514, the modules of
-  [`source/TypeTopology`](../source/TypeTopology/) 4,381 of 4,383 (the two blocked are
+  `source/TypeTopology` 4,381 of 4,383 (the two blocked are
   `Definition-2-16` and `Prose-set-replacement-and-quotients`), what
   they use from elsewhere 5,125 of 5,131 (the three 𝓤ω holes and three
   declarations blocked by them). Every declaration of the
@@ -152,19 +151,19 @@ such a declaration.
 
 ## 2026-12-20, late night: Ordinals and Groups, first measurement
 
-- Agda stage and translation of the 105 modules of [`source/Ordinals`](../source/Ordinals/)
-  and [`source/Groups`](../source/Groups/), with the current translator (run og1): 12,117
+- Agda stage and translation of the 105 modules of `source/Ordinals`
+  and `source/Groups`, with the current translator (run og1): 12,117
   declarations in their closure, 10,709 admitted, 50 rejected, 25
   holes, 1,333 blocked. Not admitted, by directory: Ordinals 694,
   Groups 611, and a few in Quotient, EGroups, Iterative, Relations.
-- The largest roots: [`expᴸ[𝟙+◌]'`](../html/Ordinals.Exponentiation.DecreasingList.html#82656) (217 blocked),
+- The largest roots: `expᴸ[𝟙+◌]'` (217 blocked),
   `general-set-quotients-exist` (172, a 𝓤ω hole), `PSL2Z` (114),
-  `S-edge` (69), [`exponentiationᴸ`](../html/Ordinals.Exponentiation.DecreasingList.html#266225) (55). Most rejections in Ordinals
+  `S-edge` (69), `exponentiationᴸ` (55). Most rejections in Ordinals
   are "too many arguments for this constructor", in
-  [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html).
+  `Ordinals.Exponentiation.DecreasingList`.
 - Translator, omega.rs `drop_unused_data_parameters`: a parameter in
-  `𝓤ω` that a data type never uses (`ua` and `pt` of [`is-decreasing`](../html/Ordinals.Exponentiation.DecreasingList.html#7393),
-  module parameters of [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html)) was
+  `𝓤ω` that a data type never uses (`ua` and `pt` of `is-decreasing`,
+  module parameters of `Ordinals.Exponentiation.DecreasingList`) was
   taken out of the data type, its constructors' types and its
   mentions, but not out of the constructor terms, which the dump
   writes with the parameters first; every use of a constructor then
@@ -200,15 +199,15 @@ such a declaration.
   (`head-lex (inr (refl , u))`) and pairs with a dot pattern inside;
   it then stops at "an argument between an index and the matched
   argument depends on the index". No effect on any run, so reverted.
-- Hand repair (override) for [`is-decreasing-pr₂-swap-tails`](../html/Ordinals.Exponentiation.DecreasingList.html#19323) in
-  [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html): the pairs stay whole and
+- Hand repair (override) for `is-decreasing-pr₂-swap-tails` in
+  `Ordinals.Exponentiation.DecreasingList`: the pairs stay whole and
   the two `refl` matches become `transport`; the clause for an empty
   list, which Agda leaves out, is absurd. Run og10: 11,271 admitted
   (from 11,066), 9 rejected, 33 holes, 809 blocked; nothing lost.
-- Retired the hand repair of [`recurs`](../html/Ordinals.Fin.html#4495) ([`Ordinals.Fin`](../html/Ordinals.Fin.html)), which
+- Retired the hand repair of `recurs` (`Ordinals.Fin`), which
   generalize.rs now writes itself: without it the TT run admits
   11,381 of 11,389 (the extra declaration is `recurs-gen`). The file is
-  in [`translation/retired/Ordinals.Fin/`](../translation/retired/Ordinals.Fin/). To do at the next install in
+  in `translation/retired/Ordinals.Fin/`. To do at the next install in
   VibeTopology: the README's "Hand repairs" section loses `recurs` and
   gains `is-decreasing-pr₂-swap-tails`.
 - uncurry.rs, functions that call themselves and match a record
@@ -222,16 +221,16 @@ such a declaration.
   that passed.rs leaves the tail `l` alone and the call it passes in,
   at the parent's `xs`, is structural. og11 11,278, og14 11,385
   admitted (19 rejected, 26 holes, 741 blocked); nothing lost.
-- Hand repairs in [`Ordinals.Exponentiation.DecreasingList`](../html/Ordinals.Exponentiation.DecreasingList.html), all for
+- Hand repairs in `Ordinals.Exponentiation.DecreasingList`, all for
   Agda clauses that match `refl` inside a pair or write a dot inside a
   pair (AnTT's pair patterns bind variables only; a translator pass
   would have to rebuild the types of each clause's variables before
   unification, so these are written by hand, each following Agda's
   case split, with transport/ap/to-×-＝/segment-inclusion-lc where
-  Agda has refl): [`expᴸ-tail-is-order-preserving`](../html/Ordinals.Exponentiation.DecreasingList.html#176338),
-  [`expᴸ-map-is-order-preserving`](../html/Ordinals.Exponentiation.DecreasingList.html#116480) (with a helper on lists),
-  [`f`](../html/Ordinals.Exponentiation.DecreasingList.html#183638) (the block holding `f-split'-split`), [`f-is-order-preserving`](../html/Ordinals.Exponentiation.DecreasingList.html#225693)
-  (26 clauses) and [`gf-is-id`](../html/Ordinals.Exponentiation.DecreasingList.html#206955). Overrides apply to a whole emitted
+  Agda has refl): `expᴸ-tail-is-order-preserving`,
+  `expᴸ-map-is-order-preserving` (with a helper on lists),
+  `f` (the block holding `f-split'-split`), `f-is-order-preserving`
+  (26 clauses) and `gf-is-id`. Overrides apply to a whole emitted
   block, so a function the translator made is repaired through the
   block of the function it was made from. og18: 11,439 admitted
   (19 rejected, 23 holes, 691 blocked); nothing lost.
@@ -322,10 +321,10 @@ such a declaration.
 - At Martin's request, ~/claude/VibeTopology became a git repository and
   was pushed as the private GitHub repository martinescardo/VibeTopology
   (version 83b25584, committed under Martin's name only). Added for it:
-  [`translator/`](../translator/) (the patch of translator changes, [`CHANGES.md`](../translator/CHANGES.md) with
+  `translator/` (the patch of translator changes, `CHANGES.md` with
   their description, and a README naming AnTT version 3237c1496) and
-  [`docs/`](../docs/) ([`how-it-was-done.md`](../docs/how-it-was-done.md), an account of the work with its ups
-  and downs, and [`log.md`](../docs/log.md), a copy of this log). The README points to
+  `docs/` (`how-it-was-done.md`, an account of the work with its ups
+  and downs, and `log.md`, a copy of this log). The README points to
   both and describes the tools by the repository's own files. Martin
   left the choices to me: the repository is VibeTopology itself, AnTT
   is not included, and the account was pushed for him to revise there.
@@ -841,10 +840,10 @@ are listed only where the mistake was mine rather than the code's.
   why connections drop. The session dropped at 15:46:33 anyway, as one
   had at 13:59:04: tychonoff never slept (17 days up, Wi-Fi steady) and
   the connection was closed from euler's side or on the way, and the
-  caffeinate, a child of the session, died with it.
-  [Claude](https://www.anthropic.com/claude) Code also runs its own
-  caffeinate while it works. The remedy is on the other side: run Claude
-  inside `screen` on tychonoff, so that a drop leaves it running.
+  caffeinate, a child of the session, died with it. Claude Code also
+  runs its own caffeinate while it works. The remedy is on the other
+  side: run Claude inside `screen` on tychonoff, so that a drop leaves
+  it running.
 - 2026-12-22, evening: I checked hand repairs by splicing them into a
   copy of an earlier run's tree, whose module happened to bring in names
   that the full run's module does not (◌∘◌, id, Fin-Compact,
@@ -880,6 +879,16 @@ are listed only where the mistake was mine rather than the code's.
   In the full rebuild two were not found, being filed under the AnTT
   module's name rather than the Agda module's, and the third lacked use
   lines. A repair is now tested only by a translator run.
+
+- 2026-12-23: in the first repair of E I overrode the two where-functions
+  c₀-property of ε-formula-lemma and of unroll-εᵉ-lemma. The translator
+  finds an override of a where-function by the last part of its Agda
+  name before names are assigned, and Agda has three where-functions
+  called c₀-property, so all three groups lost their rec treatment and
+  became holes, and my repairs went stale. I had not read how passed.rs
+  looks overrides up. Fixed by a design that needs no repair of them:
+  the vector functions defined over the copy too, so Agda's refl steps
+  hold by computation.
 
 ## 2026-12-21, 17:30 GMT: paused on euler, to continue on tychonoff
 
@@ -1260,7 +1269,7 @@ State at the pause:
   that a public version can carry a list of what is not done yet.
 - translation/origins.py writes translation/ORIGINS.tsv: for each
   declaration, the page and anchor of its definition in TypeTopology's
-  html (local html of [949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/), whose anchors agree with the published
+  html (local html of 949fc5d5, whose anchors agree with the published
   pages checked). Named anchors 13,567; the only definition of its name in
   the page 8,591; where-functions found as the first definition of their
   name after a parent that uses them 6,932; copies made by module
@@ -1626,10 +1635,10 @@ State at the pause:
   mention per file of TypeTopology, AnTT, Agda, Rattle, Claude and the
   version 949fc5d5. About 380 links; the words of every file checked
   unchanged. It runs again after the rebuild, with `--decls`.
-- [`Recursion.md`](../Recursion.md), on how each recursion was reduced to AnTT's
+- `Recursion.md`, on how each recursion was reduced to AnTT's
   eliminators, linked in the README's third paragraph and from the
   documents on hand repairs.
-- [`Prompts.md`](../Prompts.md), Martin's prompts reconstructed from the session record
+- `Prompts.md`, Martin's prompts reconstructed from the session record
   (typed messages, the queue of messages sent during work, and answers
   chosen from a list), spelling corrected and practical messages
   summarized, with a section on what such a file can and cannot show.
@@ -1638,7 +1647,7 @@ State at the pause:
   marking it as parody.
 - dd7ba50 "full responsibility", pushed with Martin's approval. Then
   Martin asked for the parenthesis to go: a6ae920 "I mean it". The
-  translator files, [`changes-needed.md`](../docs/changes-needed.md), ROOTS and the new overrides
+  translator files, `changes-needed.md`, ROOTS and the new overrides
   wait for the rebuild.
 - a6ae920 "I mean it": the parenthesis after the opening sentence
   removed, at Martin's request. fb77a6b "I am now embarrassing myself
@@ -1694,3 +1703,134 @@ State at the pause:
   difficulties-and-decisions (timing, decisions 11 and 12),
   translator/CHANGES.md (84 entries), the patch regenerated (15,399
   lines added, applies cleanly), Prompts.md (the prompts since).
+
+## 2026-12-23, early morning: the relative monads (from euler, runs on tychonoff)
+
+- The session now runs on
+  euler; the dumps and builds are on tychonoff, used over ssh. Jobs
+  there are started as `( cmd > log 2>&1 < /dev/null & )`; nohup and
+  screen do not run from my shell.
+- The 206 declarations blocked by 𝟙-Σ-structure: the record itself was
+  already split (𝟙-Σ-structure₁, ₂), and Relative-Monad⁺/⁼ into three
+  records each. What kept ρ whole through the whole of
+  Games.FiniteHistoryDependentRelativeMonadic was `path-sequenceₛ`,
+  which takes two functions on levels (ℓ of 𝕋 and ℓ' of 𝕄) and is
+  called at mixed pairs: 𝕋 at ⁺ and 𝕄 = 𝕁𝕋 at λ 𝓤 → 𝓤 ⁺ ⊔ 𝓦₀, or both
+  open in the ᵖ forms. levelfun.rs made a copy at an open function
+  only for declarations with a single such function.
+- dl42 (levelfun.rs): a copy for any mix of closed and open functions;
+  closed ones put in and taken out of the calls, open ones keeping
+  their binder as a level, their part; the suffix of a key with
+  different functions joins their suffixes (path-sequenceₛ⁼ᵖ⁼). Tests
+  174+1+1. Test run on the six modules of RelativeMonadOnStructuredTypes
+  and the Games module: dl41 655 of 767 admitted, 111 blocked; dl42
+  745 of 750, left: the record 𝟙-Σ-structure itself, the unsplit
+  Relative-Monad⁼ and Relative-Monadᵖ⁼, and affine-gives-ext-const⁼/ᵖ⁼
+  (levels quantified inside their types).
+- Full re-emit with dl42 started 03:32 (~/.cache/VibeTopology-reemit42).
+- reemit42 (dl42, on regen-all's dumps) finished: residue 59,230
+  declarations, 59,057 admitted, 16 rejected, 17 holes, 140 blocked;
+  the pruned library 59,057 in 1,836 modules, every module 0 rejected
+  and 0 holes. Against reemit41 (58,783): nothing lost by name (257
+  moved between the parts of Quotient.Type'), 274 gained: Games.
+  FiniteHistoryDependentRelativeMonadic 180, Groups.Free's parts 84,
+  Groups.MoreGroupsArticle 10. The free group modules had the same
+  shape: copies of module applications that take two functions on
+  levels, ℓ of FreeGroupInterface and ℓ' of free-group-construction-step₂.
+- The 173 left: nested types 108 (E 61, Hydra 36, 𝕊 11); records in
+  Setω themselves and what still takes them whole 39 (𝟙-Σ-structure 9,
+  Monad forms 20, propositional-truncations-exist 7 in
+  OrderedTypes.PredicativeLFP, general-set-quotients-existᵖ⁺/ᵖ⁼ 2,
+  minus overlaps); qᵖ forms 8; minimax 8; Lifting questions 6; δ₁ 3;
+  Definition-2-4ᵖ⁺/ᵖ⁼ 2.
+- Causes seen: affine-gives-ext-const (8): ext-const is a type in Setω
+  with a level after an ordinary argument ({𝓤} {X} {𝓥} {Y}), so its
+  calls do not pass the levels; PredicativeLFP: ind-e is a hypothesis
+  whose type is a function into a record in Setω; Reader was made
+  parts but the original stays named.
+- dl43 (levelfun.rs): (1) open_in rewrites the level inside a universe
+  too: map_term leaves Term::Sort alone, so in an open copy `ℓ (𝓤 ⊔ 𝓥)`
+  stayed applied inside `Set …` (q of UF.UniverseEmbedding and
+  MGS.Universe-Lifting at ᵖ⁺/ᵖ⁼: "a universe whose level is not a level
+  expression"); (2) an open copy of a definition whose clause has no
+  patterns (Definition-2-4 = general-set-quotients-exist) binds the part
+  by a pattern rather than a λ, since the level goes to the front of
+  the signature and the λ was checked against `Type _`. Tests 174+1+1.
+- Hand repair Iterative.Multisets-HFLO/𝕊.antt: 𝕊 and its vectors
+  𝕊-vector in one mutual block, as antt's documentation advises for a
+  nested type; [_] (-'◌-') a function through 𝕊-vector-of. Nothing
+  matches on [_], and examplesˢ holds by refl as before. Tested through
+  the translator (hf42c): Multisets-HFLO 547 of 547 admitted. First try
+  wrote 𝕊-vector {𝓤} inside the block, which antt refuses.
+- Hydra and E are not done: their functions match on Node hs and 𝕗 es,
+  and HeadLocation₀/₁ are indexed by List Hydra at Node hs ∷ hs'; with a
+  mutual copy those matches go through conversions that compute only on
+  closed values, so the refl proofs need commutation lemmas: a rewrite
+  of about 100 declarations.
+- Full re-emit with dl43 and the 𝕊 repair started 08:12
+  (~/.cache/VibeTopology-reemit43).
+- reemit43 (dl43 + the 𝕊 repair) finished 09:06: residue 59,233, 59,079
+  admitted, 154 left out; the pruned library 59,079 in 1,835 modules,
+  every module 0 rejected, 0 holes. Nothing lost by name against
+  reemit41 or reemit42; gained against reemit42: Multisets-HFLO 11, q
+  forms 8 (and the three helpers of the 𝕊 repair). Definition-2-4ᵖ⁺/ᵖ⁼
+  still rejected: copies made only to complete the family, which no
+  caller needs; they do not arise in a run of Groups.Free and
+  Groups.MoreGroupsArticle alone (3,229 of 3,229 admitted).
+  (reemit42 finished at 04:25, not when I looked at 08:03.)
+- Installed in VibeTopology on tychonoff (source/, residue/ by rsync
+  --delete; Quotient.Type' parts rearranged, 1,835 modules),
+  ORIGINS.tsv regenerated (59,845 lines), html rendering. Patch
+  regenerated on euler: 15,469 lines added, 315 removed, applies
+  cleanly. Documents: README (figures, table, the 154 in six groups,
+  what is not done yet), changes-needed (86 changes, 99 files, the 𝕊
+  row, what is left out), hand-repairs.md (a section on the nested
+  type), how-it-was-done (a section on 23 December, timeline, what it
+  leaves out, what comes next), highlights 25, CHANGES.md (85, 86).
+
+- gist.Hydra done: 14 override files in translation/overrides/gist.Hydra.
+  Hydra declared with Hydras (its own lists) in one mutual block,
+  Hydras-to-list/Hydras-of-list and the proofs that they are inverse,
+  Node a function, so every statement is TypeTopology's. Repaired: heads,
+  HeadLocation, cut, cut₁ (recursion on the location), ⊲⇒⊲'-split (via
+  Hydra-⊲-heads), recurs (Hydra-recurs, list of heads as a variable with
+  an equation, since antt recurses on an accessibility proof only at a
+  variable index), recurs₁ (Hydra-S on the second accessibility proof,
+  the first passed as a hypothesis, for Agda's lexicographic recursion),
+  recurs' (Hydra-T), ⊲-is-well-founded (Hydra-wf/Hydra-wfs through the
+  mutual types; ⊲'-is-well-founded keeps its generated clauses and leaves
+  the generated block, since the repairs no longer cite each other),
+  leftmost-head₀ (Hydra-lm on Hydras), leftmost-head, cut-head, battle.
+  Check hy43c: gist.Hydra 59/59 admitted, f-Hydra3 = 37 by refl.
+  Learned: check.sh's residue total leaves out a module that antt stops
+  on (a scope error from an import outside the pruned roots): its first
+  run showed "22 admitted, 0 left" with gist.Hydra not checked at all.
+  Always run antt check on the module itself.
+- Various.RootsOfBooleanFunctions (E) done: 10 override files. E declared
+  with Es (its own vectors) in one mutual block; 𝕗 = E-node ∘ Es-of, a
+  function. eval, 𝕔𝕠𝕟𝕤, 𝕞𝕒𝕡 are E-eval, E-𝕔𝕠𝕟𝕤, E-𝕞𝕒𝕡 (in E.antt,
+  recursive through E and Es, their vector forms returning vectors of
+  _^_), and evals, 𝕔𝕠𝕟𝕤s, 𝕞𝕒𝕡s are the Es forms after Es-of. The point:
+  then every Agda clause, at 𝕗 es and at e , es, holds by computation,
+  so the later proofs' refl steps (c₀-property of ε-formula-lemma, of
+  unroll-εᵉ-lemma) and the generated proofs on vectors go through
+  unchanged. The three proofs on E (𝕔𝕠𝕟𝕤-behaviour, 𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤,
+  𝕞𝕒𝕡-𝕞𝕒𝕡) recurse through E and Es, with the vector statement over Es.
+  Check re43b: the module 120/120 admitted, formulas-agreement₄,
+  example₃-formula(') by refl. Full run reemit44 started 09:38.
+
+- reemit44 (dl43, with the Hydra and E repairs) finished 10:33: residue
+  59,270, 59,213 admitted, 57 left out; the pruned library 59,213 in
+  1,835 modules, 0 rejected, 0 holes. Nothing lost by name against
+  reemit41 or reemit43; gained against reemit43 exactly the 97 (E 61,
+  Hydra 36); the other 37 admitted are helpers that the repairs declare.
+  Left: 38 Setω records and their whole uses, minimax 8 (rests on
+  Algebraᵖ⁼), Lifting questions 6, δ₁ 3, unused Definition-2-4ᵖ copies 2.
+- Installed in VibeTopology on tychonoff (source/, residue/ 20 files),
+  ORIGINS.tsv regenerated, html rendering. Documents: README (figures,
+  table, the 57 in five groups, the nested types translated), changes-
+  needed (123 files, rows for Hydra and E, what is left out),
+  hand-repairs.md (Nested data types: 𝕊, Hydra, E), Recursion.md (Nested
+  data types), how-it-was-done (23 December, timeline, figures, what it
+  leaves out, what comes next), highlights 26, difficulties-and-decisions
+  (Claude 15).

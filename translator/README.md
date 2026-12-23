@@ -8,7 +8,7 @@ extended for [TypeTopology](https://github.com/martinescardo/TypeTopology).
 
 - [`agda2antt-changes.patch`](agda2antt-changes.patch) holds those
   extensions, as differences from the translator of that version: about
-  15,400 lines added to its 38,500, among them twelve new passes
+  15,500 lines added to its 38,500, among them twelve new passes
   (`omega.rs`, `inner.rs`, `levelfun.rs`, `nested.rs`, `tuple.rs`,
   `dots.rs`, `generalize.rs`, `implicit.rs`, `undot.rs`, `unfold.rs`,
   `gentel.rs` and `modparams.rs`), and three new test fixtures. The

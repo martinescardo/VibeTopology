@@ -1,0 +1,49 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.MLTT.Plus-Type use inl, inr, ◌+◌
+from VibeTopology.MLTT.Sigma use Sigma
+from VibeTopology.Ordinals.Notions use acc, is-accessible
+
+-- OVERRIDE (hand-written). In Agda, recurs₁ and its where-function recurs' call each other, and
+-- recurs₁ recurses on its two accessibility arguments in lexicographic order; antt recurses on one
+-- argument. Hydra-S recurses on the second, and takes the hypothesis on the first as an argument,
+-- which recurs₁ passes on as it recurses on the first. Hydra-T is recurs' over that hypothesis.
+-- Hydra-below₀ and Hydra-below₁ are the steps that Agda writes with refl: the location moves to
+-- the list of heads of Node hs, which is hs only up to the proof that the conversions to and from
+-- the mutual copy are inverse (see Hydra.antt).
+abbrev pub Hydra-cut₀-moved : {a : List {0} Hydra} → {b : List {0} Hydra} → (e : ◌＝◌ {0} {X = List {0} Hydra} a b) → (l : HeadLocation₀ a) → ◌＝◌ {0} {X = List {0} Hydra} (cut₀ a l) (cut₀ b (transport {0, 0} {X = List {0} Hydra} HeadLocation₀ e l))
+Hydra-cut₀-moved {a = a} refl l = refl {x = cut₀ a l}
+
+abbrev pub Hydra-cut₁-moved : (n : ℕ) → {a : List {0} Hydra} → {b : List {0} Hydra} → (e : ◌＝◌ {0} {X = List {0} Hydra} a b) → (l : HeadLocation₁ a) → ◌＝◌ {0} {X = List {0} Hydra} (cut₁ n a l) (cut₁ n b (transport {0, 0} {X = List {0} Hydra} HeadLocation₁ e l))
+Hydra-cut₁-moved n {a = a} refl l = refl {x = cut₁ n a l}
+
+abbrev pub Hydra-below₀ : (hs : List {0} Hydra) → (l : HeadLocation₀ hs) → ◌⊲◌ (Node (cut₀ hs l)) (Node hs)
+Hydra-below₀ hs l = record { pr₁ = zero ; pr₂ = record { pr₁ = inl (transport {0, 0} {X = List {0} Hydra} HeadLocation₀ (◌⁻¹ {0} {X = List {0} Hydra} (Hydras-to-of hs)) l) ; pr₂ = ap {0, 0} {X = List {0} Hydra} {Y = Hydra} Node (Hydra-cut₀-moved (◌⁻¹ {0} {X = List {0} Hydra} (Hydras-to-of hs)) l) } }
+
+abbrev pub Hydra-below₁ : (n : ℕ) → (hs : List {0} Hydra) → (l : HeadLocation₁ hs) → ◌⊲◌ (Node (cut₁ n hs l)) (Node hs)
+Hydra-below₁ n hs l = record { pr₁ = n ; pr₂ = record { pr₁ = inr (transport {0, 0} {X = List {0} Hydra} HeadLocation₁ (◌⁻¹ {0} {X = List {0} Hydra} (Hydras-to-of hs)) l) ; pr₂ = ap {0, 0} {X = List {0} Hydra} {Y = Hydra} Node (Hydra-cut₁-moved n (◌⁻¹ {0} {X = List {0} Hydra} (Hydras-to-of hs)) l) } }
+
+abbrev pub Hydra-T : (hs' : List {0} Hydra) → (rec₂ : (y : List {0} Hydra) → ◌⊲'◌ y hs' → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ y) → (hs₀ : List {0} Hydra) → (ih : (y : Hydra) → ◌⊲◌ y (Node hs₀) → (ys : List {0} Hydra) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ys → (zs : List {0} Hydra) → ◌⊲'◌ zs (◌∷◌ y ys) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ zs) → (l : HeadLocation₀ hs₀) → (n : ℕ) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ (cons-mult {0} {X = Hydra} (Node (cut₀ hs₀ l)) (succ n) hs')
+Hydra-T hs' rec₂ hs₀ ih l zero = acc {x = ◌∷◌ (Node (cut₀ hs₀ l)) hs'} (ih (Node (cut₀ hs₀ l)) (Hydra-below₀ hs₀ l) hs' (acc {x = hs'} rec₂))
+Hydra-T hs' rec₂ hs₀ ih l (succ n) = acc {x = ◌∷◌ (Node (cut₀ hs₀ l)) (cons-mult {0} {X = Hydra} (Node (cut₀ hs₀ l)) (succ n) hs')} (ih (Node (cut₀ hs₀ l)) (Hydra-below₀ hs₀ l) (cons-mult {0} {X = Hydra} (Node (cut₀ hs₀ l)) (succ n) hs') (Hydra-T hs' rec₂ hs₀ ih l n))
+
+abbrev pub Hydra-S₀ : (h' : Hydra) → (ih : (y : Hydra) → ◌⊲◌ y h' → (ys : List {0} Hydra) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ys → (zs : List {0} Hydra) → ◌⊲'◌ zs (◌∷◌ y ys) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ zs) → (hs' : List {0} Hydra) → (rec₂ : (y : List {0} Hydra) → ◌⊲'◌ y hs' → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ y) → (self : (zs : List {0} Hydra) → ◌⊲'◌ zs hs' → (ws : List {0} Hydra) → ◌⊲'◌ ws (◌∷◌ h' zs) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ws) → (n : ℕ) → (l : HeadLocation₀ (◌∷◌ h' hs')) → (hs'' : List {0} Hydra) → (e : ◌＝◌ {0} {X = List {0} Hydra} hs'' (cut₀ (◌∷◌ h' hs') l)) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs''
+Hydra-S₀ _ ih hs' rec₂ self n here _ refl = acc {x = hs'} rec₂
+Hydra-S₀ h' ih hs' rec₂ self n (next l) _ refl = acc {x = ◌∷◌ h' (cut₀ hs' l)} (self (cut₀ hs' l) record { pr₁ = n ; pr₂ = inl record { pr₁ = l ; pr₂ = refl {x = cut₀ hs' l} } })
+
+abbrev pub Hydra-S₁ : (h' : Hydra) → (ih : (y : Hydra) → ◌⊲◌ y h' → (ys : List {0} Hydra) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ys → (zs : List {0} Hydra) → ◌⊲'◌ zs (◌∷◌ y ys) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ zs) → (hs' : List {0} Hydra) → (rec₂ : (y : List {0} Hydra) → ◌⊲'◌ y hs' → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ y) → (self : (zs : List {0} Hydra) → ◌⊲'◌ zs hs' → (ws : List {0} Hydra) → ◌⊲'◌ ws (◌∷◌ h' zs) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ws) → (n : ℕ) → (l : HeadLocation₁ (◌∷◌ h' hs')) → (hs'' : List {0} Hydra) → (e : ◌＝◌ {0} {X = List {0} Hydra} hs'' (cut₁ n (◌∷◌ h' hs') l)) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs''
+Hydra-S₁ h' ih hs' rec₂ self n (next₁ l) _ refl = acc {x = ◌∷◌ h' (cut₁ n hs' l)} (self (cut₁ n hs' l) record { pr₁ = n ; pr₂ = inr record { pr₁ = l ; pr₂ = refl {x = cut₁ n hs' l} } })
+Hydra-S₁ _ ih hs' rec₂ self n (here₁ {hs = hs₀} l) _ refl = acc {x = ◌∷◌ (Node (cut₁ n hs₀ l)) hs'} (ih (Node (cut₁ n hs₀ l)) (Hydra-below₁ n hs₀ l) hs' (acc {x = hs'} rec₂))
+Hydra-S₁ _ ih hs' rec₂ self n (here₀ {hs = hs₀} l) _ refl = Hydra-T hs' rec₂ hs₀ ih l n
+
+abbrev pub Hydra-S-split : (h' : Hydra) → (ih : (y : Hydra) → ◌⊲◌ y h' → (ys : List {0} Hydra) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ys → (zs : List {0} Hydra) → ◌⊲'◌ zs (◌∷◌ y ys) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ zs) → (hs' : List {0} Hydra) → (rec₂ : (y : List {0} Hydra) → ◌⊲'◌ y hs' → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ y) → (self : (zs : List {0} Hydra) → ◌⊲'◌ zs hs' → (ws : List {0} Hydra) → ◌⊲'◌ ws (◌∷◌ h' zs) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ws) → (hs'' : List {0} Hydra) → (n : ℕ) → (r : ◌+◌ {0, 0} (Sigma {0, 0} (HeadLocation₀ (◌∷◌ h' hs')) (λ l. ◌＝◌ {0} {X = List {0} Hydra} hs'' (cut₀ (◌∷◌ h' hs') l))) (Sigma {0, 0} (HeadLocation₁ (◌∷◌ h' hs')) (λ l. ◌＝◌ {0} {X = List {0} Hydra} hs'' (cut₁ n (◌∷◌ h' hs') l)))) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs''
+Hydra-S-split h' ih hs' rec₂ self hs'' n (inl q) = Hydra-S₀ h' ih hs' rec₂ self n (q).pr₁ hs'' (q).pr₂
+Hydra-S-split h' ih hs' rec₂ self hs'' n (inr q) = Hydra-S₁ h' ih hs' rec₂ self n (q).pr₁ hs'' (q).pr₂
+
+abbrev pub Hydra-S : (h' : Hydra) → (ih : (y : Hydra) → ◌⊲◌ y h' → (ys : List {0} Hydra) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ ys → (zs : List {0} Hydra) → ◌⊲'◌ zs (◌∷◌ y ys) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ zs) → (hs' : List {0} Hydra) → (a : is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs') → (hs'' : List {0} Hydra) → (r : ◌⊲'◌ hs'' (◌∷◌ h' hs')) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs''
+Hydra-S h' ih hs' (acc rec₂) hs'' r = Hydra-S-split h' ih hs' rec₂ (λ zs q. Hydra-S h' ih zs (rec₂ zs q)) hs'' (r).pr₁ (r).pr₂
+
+abbrev pub recurs₁ : (h : Hydra) → (hs : List {0} Hydra) → (h' : Hydra) → (hs' : List {0} Hydra) → (x : is-accessible {0, 0} {X = Hydra} ◌⊲◌ h') → (x' : is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs') → (hs'' : List {0} Hydra) → (x'' : ◌⊲'◌ hs'' (◌∷◌ h' hs')) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ hs''
+recurs₁ h hs h' hs' (acc rec₁) a₂ hs'' r = Hydra-S h' (λ y q ys a zs r'. recurs₁ h hs y ys (rec₁ y q) a zs r') hs' a₂ hs'' r

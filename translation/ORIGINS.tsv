@@ -14028,29 +14028,77 @@ Games.FiniteHistoryDependentRelativeMonadic	-'◌-'◌Attainsᴬ◌ᵖ⁺	Games.
 Games.FiniteHistoryDependentRelativeMonadic	-'◌-'◌Attainsᴬ◌ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	-'◌-'◌Attainsᴬ◌⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	-'◌-'◌Attainsᴬ◌⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IHᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IHᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IHᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IHᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IH⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IH⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IH⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IH⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IIIᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IIIᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IIIᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IIIᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	III⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	III⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₀ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₀ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₀⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₀⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₁ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₁ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₁⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₁⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₂ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₂ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₂⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	III₂⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IIᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IIᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IIᵖ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	IIᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IIᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	IIᵖ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	II⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	II⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	II⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	II⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₀ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₀ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₀⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₀⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₁ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₁ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₁⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₁⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₂ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₂ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₂⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₂⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₃ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₃ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₃⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	II₃⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁺₃	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	Iᵖ⁼₃	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	I⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	I⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	I⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	I⁺₃	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	I⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	I⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	I⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	I⁼₃	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	JTᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	JTᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
@@ -14060,8 +14108,12 @@ Games.FiniteHistoryDependentRelativeMonadic	Kᵖ⁺	Games.FiniteHistoryDependent
 Games.FiniteHistoryDependentRelativeMonadic	Kᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	K⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	K⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	Mᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	Mᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	M⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	M⁺ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	M⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	M⁼ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Path-structureᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Path-structureᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Path-structure⁺	Games.FiniteHistoryDependentRelativeMonadic	
@@ -14090,16 +14142,46 @@ Games.FiniteHistoryDependentRelativeMonadic	T-Strategyᵖ⁺	Games.FiniteHistory
 Games.FiniteHistoryDependentRelativeMonadic	T-Strategyᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-Strategy⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-Strategy⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-equilibrium-theoremᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-equilibrium-theoremᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-equilibrium-theorem⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-equilibrium-theorem⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-main-lemmaᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-main-lemmaᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-main-lemma⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-main-lemma⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategy-lemmaᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategy-lemmaᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategy-lemma⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategy-lemma⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategyᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategyᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategy⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-selection-strategy⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-sgpe-lemmaᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-sgpe-lemmaᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-sgpe-lemma⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-sgpe-lemma⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-spᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-spᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-sp⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-sp⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-strategic-pathᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	T-strategic-pathᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-strategic-path⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T-strategic-path⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Tᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Tᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	T⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	bᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	bᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	b⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	b⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	cᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	cᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	c⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	c⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	extᴬᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	extᴬᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	extᴬ⁺	Games.FiniteHistoryDependentRelativeMonadic	
@@ -14120,12 +14202,22 @@ Games.FiniteHistoryDependentRelativeMonadic	gᵖ⁺	Games.FiniteHistoryDependent
 Games.FiniteHistoryDependentRelativeMonadic	gᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	g⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	g⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	is-in-T-equilibriumᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	is-in-T-equilibriumᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	is-in-T-equilibrium⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	is-in-T-equilibrium⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpe'ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpe'ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpe'⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpe'⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpeᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpeᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpe⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	is-in-T-sgpe⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	main-theoremᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	main-theoremᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	main-theorem⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	main-theorem⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	mapᵀ-path-head-lemma'ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	mapᵀ-path-head-lemma'ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	mapᵀ-path-head-lemma'⁺	Games.FiniteHistoryDependentRelativeMonadic	
@@ -14146,8 +14238,20 @@ Games.FiniteHistoryDependentRelativeMonadic	path-headᵖ⁺	Games.FiniteHistoryD
 Games.FiniteHistoryDependentRelativeMonadic	path-headᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	path-head⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	path-head⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	path-sequenceₛᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	path-sequenceₛᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	path-sequenceₛ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	path-sequenceₛ⁺ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	path-sequenceₛ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	path-sequenceₛ⁼ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	pᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	pᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	p⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	p⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	sequenceᴶᵀᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	sequenceᴶᵀᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	sequenceᴶᵀ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	sequenceᴶᵀ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	sequenceᴷᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	sequenceᴷᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	sequenceᴷ⁺	Games.FiniteHistoryDependentRelativeMonadic	
@@ -14164,21 +14268,73 @@ Games.FiniteHistoryDependentRelativeMonadic	subpredᵖ⁺	Games.FiniteHistoryDep
 Games.FiniteHistoryDependentRelativeMonadic	subpredᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	subpred⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	subpred⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	tᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	tᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	tᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	tᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	t⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	t⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	t⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	t⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Θᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Θᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Θ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	Θ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γ₀ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γ₀ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γ₀⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	γ₀⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	δᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	δᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	δ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	δ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	ηᵀᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	ηᵀᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	ηᵀ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	ηᵀ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	νᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	νᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	νᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	νᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	ν⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	ν⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	ν⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	ν⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σfᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σfᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σfᵖ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σfᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σfᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σfᵖ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σf⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σf⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σf⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σf⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σf⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σf⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σᵖ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σᵖ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	σ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	τᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	τᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	τᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	τᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	τ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	τ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	τ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	τ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⊗ᴶᵀ-in-terms-of-⊗ᵀᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⊗ᴶᵀ-in-terms-of-⊗ᵀᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
@@ -14199,31 +14355,55 @@ Games.FiniteHistoryDependentRelativeMonadic	⟨◌⟩⁼₁	Games.FiniteHistoryD
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁺₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁺₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁼₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆ᵖ⁼₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁺₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁺₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁼₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅1⦆⁼₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁺₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁺₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁼₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆ᵖ⁼₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁺₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁺₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁼₃	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅2⦆⁼₄	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆ᵖ⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆ᵖ⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆ᵖ⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆ᵖ⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆⁺	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆⁺₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆⁺₂	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆⁼	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆⁼₁	Games.FiniteHistoryDependentRelativeMonadic	
+Games.FiniteHistoryDependentRelativeMonadic	⦅3⦆⁼₂	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅ii⦆ᵖ⁺	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅ii⦆ᵖ⁼	Games.FiniteHistoryDependentRelativeMonadic	
 Games.FiniteHistoryDependentRelativeMonadic	⦅ii⦆⁺	Games.FiniteHistoryDependentRelativeMonadic	
@@ -14529,6 +14709,10 @@ Groups.Free	Corollary₃[large-free-groups-from-pt-fe-pe]₀	Groups.Free
 Groups.Free	Corollary₃[large-free-groups-from-pt-fe-pe]₁	Groups.Free	
 Groups.Free	Corollary₄[large-free-groups-from-ua-pt]₀	Groups.Free	
 Groups.Free	Corollary₄[large-free-groups-from-ua-pt]₁	Groups.Free	
+Groups.Free	Lemma[free-groups-from-general-set-quotients]ᵖ⁺₀	Groups.Free	
+Groups.Free	Lemma[free-groups-from-general-set-quotients]ᵖ⁺₁	Groups.Free	
+Groups.Free	Lemma[free-groups-from-general-set-quotients]ᵖ⁼₀	Groups.Free	
+Groups.Free	Lemma[free-groups-from-general-set-quotients]ᵖ⁼₁	Groups.Free	
 Groups.Free	Lemma[free-groups-from-general-set-quotients]⁺₀	Groups.Free	
 Groups.Free	Lemma[free-groups-from-general-set-quotients]⁺₁	Groups.Free	
 Groups.Free	Lemma[free-groups-from-general-set-quotients]⁼₀	Groups.Free	
@@ -14544,34 +14728,72 @@ Groups.Free	η	Groups.Free
 Groups.Free	η-is-embedding	Groups.Free	
 Groups.Free	η-is-small	Groups.Free	3462
 Groups.Free	𝓕	Groups.Free	
+Groups.Free.FreeGroupInterface	extension-to-free-group-uniquenessᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	extension-to-free-group-uniquenessᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	extension-to-free-group-uniqueness⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	extension-to-free-group-uniqueness⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-free-group-construction-step₃-𝓖ᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-free-group-construction-step₃-𝓖ᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-free-group-construction-step₃-𝓖⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-free-group-construction-step₃-𝓖⁺ᵖ⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-free-group-construction-step₃-𝓖⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-free-group-construction-step₃-𝓖⁼ᵖ⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁺ᵖ⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁼ᵖ⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-free-group-construction-step₃-𝓖ᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-free-group-construction-step₃-𝓖ᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₂-free-group-construction-step₃-𝓖⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-free-group-construction-step₃-𝓖⁺ᵖ⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₂-free-group-construction-step₃-𝓖⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-free-group-construction-step₃-𝓖⁼ᵖ⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-ηᴳʳᵖᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-ηᴳʳᵖᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₂-ηᴳʳᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-ηᴳʳᵖ⁺ᵖ⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₂-ηᴳʳᵖ⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₂-ηᴳʳᵖ⁼ᵖ⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₃-𝓖ᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-construction-step₃-𝓖ᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₃-𝓖⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-construction-step₃-𝓖⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-extensionᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-extensionᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-extension⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-extension⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-is-homᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-is-homᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-is-hom⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-is-hom⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-triangleᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-group-triangleᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-triangle⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group-triangle⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	free-groupᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	free-groupᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	free-group⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	η-free-group-is-embeddingᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	η-free-group-is-embeddingᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	η-free-group-is-embedding⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	η-free-group-is-embedding⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	η-free-group-is-smallᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	η-free-group-is-smallᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	η-free-group-is-small⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	η-free-group-is-small⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	η-free-groupᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	η-free-groupᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	η-free-group⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	η-free-group⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	ηᴳʳᵖᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	ηᴳʳᵖᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	ηᴳʳᵖ⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	ηᴳʳᵖ⁼	Groups.Free	
+Groups.Free.FreeGroupInterface	𝓖ᵖ⁺	Groups.Free	
+Groups.Free.FreeGroupInterface	𝓖ᵖ⁼	Groups.Free	
 Groups.Free.FreeGroupInterface	𝓖⁺	Groups.Free	
 Groups.Free.FreeGroupInterface	𝓖⁼	Groups.Free	
 Groups.Free.free-group-construction	Church-Rosser⋆	Groups.Free	
@@ -15156,6 +15378,8 @@ Groups.Free.resize-free-group	◌▷⋆◌	Groups.Free
 Groups.Free.resize-free-group	𝓕	Groups.Free	
 Groups.Free.resize-free-group	𝓕⁻	Groups.Free	resize-free-group.𝓕⁻
 Groups.Free.resize-free-group	𝕜	Groups.Free	resize-free-group.𝕜
+Groups.Free.resize-universal-map	FA/∾ᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	FA/∾ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	FA/∾⁺	Groups.Free	
 Groups.Free.resize-universal-map	FA/∾⁼	Groups.Free	
 Groups.Free.resize-universal-map	FAᵖ⁺	Groups.Free	
@@ -15178,26 +15402,54 @@ Groups.Free.resize-universal-map	fe'ᵖ⁺	Groups.Free
 Groups.Free.resize-universal-map	fe'ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	fe'⁺	Groups.Free	
 Groups.Free.resize-universal-map	fe'⁼	Groups.Free	
+Groups.Free.resize-universal-map	fiber-η/∾-lemmaᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	fiber-η/∾-lemmaᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	fiber-η/∾-lemma⁺	Groups.Free	
 Groups.Free.resize-universal-map	fiber-η/∾-lemma⁼	Groups.Free	
+Groups.Free.resize-universal-map	fiber-ηηᴳʳᵖ-lemmaᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	fiber-ηηᴳʳᵖ-lemmaᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	fiber-ηηᴳʳᵖ-lemma⁺	Groups.Free	
 Groups.Free.resize-universal-map	fiber-ηηᴳʳᵖ-lemma⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-FA/∾ᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-FA/∾ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-FA/∾⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-FA/∾⁺ᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-FA/∾⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-FA/∾⁼ᵖ⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-η/∾ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-η/∾⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-η/∾⁺ᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-η/∾⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-η/∾⁼ᵖ⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁺ᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₁-free-group-construction-step₂-ηᴳʳᵖ⁼ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-◌∾◌ᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-◌∾◌ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-◌∾◌⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₁-◌∾◌⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-FA/∾ᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-FA/∾ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₂-FA/∾⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-FA/∾⁺ᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₂-FA/∾⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-FA/∾⁼ᵖ⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-η/∾ᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-η/∾ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₂-η/∾⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-η/∾⁺ᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₂-η/∾⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-η/∾⁼ᵖ⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-ηᴳʳᵖᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-ηᴳʳᵖᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₂-ηᴳʳᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-ηᴳʳᵖ⁺ᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	free-group-construction-step₂-ηᴳʳᵖ⁼	Groups.Free	
+Groups.Free.resize-universal-map	free-group-construction-step₂-ηᴳʳᵖ⁼ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	generatorᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	generatorᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	generator⁺	Groups.Free	
@@ -15210,8 +15462,12 @@ Groups.Free.resize-universal-map	pe'ᵖ⁺	Groups.Free
 Groups.Free.resize-universal-map	pe'ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	pe'⁺	Groups.Free	
 Groups.Free.resize-universal-map	pe'⁼	Groups.Free	
+Groups.Free.resize-universal-map	smallness-of-ηᴳʳᵖ-fibers-is-propᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	smallness-of-ηᴳʳᵖ-fibers-is-propᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	smallness-of-ηᴳʳᵖ-fibers-is-prop⁺	Groups.Free	
 Groups.Free.resize-universal-map	smallness-of-ηᴳʳᵖ-fibers-is-prop⁼	Groups.Free	
+Groups.Free.resize-universal-map	the-ηᴳʳᵖ-fibers-of-equivalence-classes-are-tinyᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	the-ηᴳʳᵖ-fibers-of-equivalence-classes-are-tinyᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	the-ηᴳʳᵖ-fibers-of-equivalence-classes-are-tiny⁺	Groups.Free	
 Groups.Free.resize-universal-map	the-ηᴳʳᵖ-fibers-of-equivalence-classes-are-tiny⁼	Groups.Free	
 Groups.Free.resize-universal-map	the-∾-fibers-of-η-are-propsᵖ⁺	Groups.Free	
@@ -15238,12 +15494,20 @@ Groups.Free.resize-universal-map	δᵖ⁺	Groups.Free
 Groups.Free.resize-universal-map	δᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	δ⁺	Groups.Free	
 Groups.Free.resize-universal-map	δ⁼	Groups.Free	
+Groups.Free.resize-universal-map	η/∾ᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	η/∾ᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	η/∾⁺	Groups.Free	
 Groups.Free.resize-universal-map	η/∾⁼	Groups.Free	
+Groups.Free.resize-universal-map	ηᴳʳᵖ-is-largeᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	ηᴳʳᵖ-is-largeᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	ηᴳʳᵖ-is-large⁺	Groups.Free	
 Groups.Free.resize-universal-map	ηᴳʳᵖ-is-large⁼	Groups.Free	
+Groups.Free.resize-universal-map	ηᴳʳᵖ-is-tinyᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	ηᴳʳᵖ-is-tinyᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	ηᴳʳᵖ-is-tiny⁺	Groups.Free	
 Groups.Free.resize-universal-map	ηᴳʳᵖ-is-tiny⁼	Groups.Free	
+Groups.Free.resize-universal-map	ηᴳʳᵖᵖ⁺	Groups.Free	
+Groups.Free.resize-universal-map	ηᴳʳᵖᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	ηᴳʳᵖ⁺	Groups.Free	
 Groups.Free.resize-universal-map	ηᴳʳᵖ⁼	Groups.Free	
 Groups.Free.resize-universal-map	ηᵖ⁺	Groups.Free	
@@ -15807,8 +16071,12 @@ Groups.MoreGroupsArticle	Lemma-7-4	Groups.MoreGroupsArticle	Lemma-7-4
 Groups.MoreGroupsArticle	Lemma-7-6	Groups.MoreGroupsArticle	Lemma-7-6
 Groups.MoreGroupsArticle	Lemma-7-7	Groups.MoreGroupsArticle	Lemma-7-7
 Groups.MoreGroupsArticle	Lemma-7-7'	Groups.MoreGroupsArticle	Lemma-7-7'
+Groups.MoreGroupsArticle	Lemma-7-8ᵖ⁺	Groups.MoreGroupsArticle	
+Groups.MoreGroupsArticle	Lemma-7-8ᵖ⁼	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Lemma-7-8⁺	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Lemma-7-8⁼	Groups.MoreGroupsArticle	
+Groups.MoreGroupsArticle	Lemma-7-9ᵖ⁺	Groups.MoreGroupsArticle	
+Groups.MoreGroupsArticle	Lemma-7-9ᵖ⁼	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Lemma-7-9⁺	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Lemma-7-9⁼	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Lemma-8-4-1	Groups.MoreGroupsArticle	Lemma-8-4-1
@@ -15832,6 +16100,8 @@ Groups.MoreGroupsArticle	Proposition-4-17'	Groups.MoreGroupsArticle	Proposition-
 Groups.MoreGroupsArticle	Proposition-4-17''	Groups.MoreGroupsArticle	Proposition-4-17''
 Groups.MoreGroupsArticle	Proposition-5-1	Groups.MoreGroupsArticle	Proposition-5-1
 Groups.MoreGroupsArticle	Proposition-5-1'	Groups.MoreGroupsArticle	Proposition-5-1'
+Groups.MoreGroupsArticle	Proposition-7-16ᵖ⁺	Groups.MoreGroupsArticle	
+Groups.MoreGroupsArticle	Proposition-7-16ᵖ⁼	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Proposition-7-16⁺	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Proposition-7-16⁼	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Proposition-8-8	Groups.MoreGroupsArticle	Proposition-8-8
@@ -15928,6 +16198,10 @@ Groups.MoreGroupsArticle	Theorem-4-8'	Groups.MoreGroupsArticle	Theorem-4-8'
 Groups.MoreGroupsArticle	Theorem-6-2-1	Groups.MoreGroupsArticle	Theorem-6-2-1
 Groups.MoreGroupsArticle	Theorem-6-2-2	Groups.MoreGroupsArticle	Theorem-6-2-2
 Groups.MoreGroupsArticle	Theorem-6-2-3	Groups.MoreGroupsArticle	Theorem-6-2-3
+Groups.MoreGroupsArticle	Theorem-7-10ᵖ⁺₀	Groups.MoreGroupsArticle	
+Groups.MoreGroupsArticle	Theorem-7-10ᵖ⁺₁	Groups.MoreGroupsArticle	
+Groups.MoreGroupsArticle	Theorem-7-10ᵖ⁼₀	Groups.MoreGroupsArticle	
+Groups.MoreGroupsArticle	Theorem-7-10ᵖ⁼₁	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Theorem-7-10⁺₀	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Theorem-7-10⁺₁	Groups.MoreGroupsArticle	
 Groups.MoreGroupsArticle	Theorem-7-10⁼₀	Groups.MoreGroupsArticle	
@@ -19755,12 +20029,14 @@ Iterative.Multisets-Addendum	𝟙ᴹ-is-h-isolated	Iterative.Multisets-Addendum	
 Iterative.Multisets-Addendum	𝟙ᴹ-is-iset	Iterative.Multisets-Addendum	𝟙ᴹ-is-iset
 Iterative.Multisets-Addendum	𝟚ᴹ	Iterative.Multisets-Addendum	𝟚ᴹ
 Iterative.Multisets-HFLO	+ᴹ-hflo-data	Iterative.Multisets-HFLO	+ᴹ-hflo-data
+Iterative.Multisets-HFLO	-'◌-'	Iterative.Multisets-HFLO	𝕊.[_]
 Iterative.Multisets-HFLO	I	Iterative.Multisets-HFLO	1931
 Iterative.Multisets-HFLO	I-split	Iterative.Multisets-HFLO	
 Iterative.Multisets-HFLO	a	Iterative.Multisets-HFLO	3031
 Iterative.Multisets-HFLO	a₁	Iterative.Multisets-HFLO	3977
 Iterative.Multisets-HFLO	b	Iterative.Multisets-HFLO	
 Iterative.Multisets-HFLO	b₁	Iterative.Multisets-HFLO	
+Iterative.Multisets-HFLO	examplesˢ	Iterative.Multisets-HFLO	examplesˢ
 Iterative.Multisets-HFLO	h	Iterative.Multisets-HFLO	3160
 Iterative.Multisets-HFLO	hflo-data	Iterative.Multisets-HFLO	hflo-data
 Iterative.Multisets-HFLO	hflo-data-gives-finite-linear-order	Iterative.Multisets-HFLO	hflo-data-gives-finite-linear-order
@@ -19772,6 +20048,10 @@ Iterative.Multisets-HFLO	h₁₁	Iterative.Multisets-HFLO	4413
 Iterative.Multisets-HFLO	h₂	Iterative.Multisets-HFLO	3482
 Iterative.Multisets-HFLO	h₂₁	Iterative.Multisets-HFLO	4441
 Iterative.Multisets-HFLO	h₃	Iterative.Multisets-HFLO	4106
+Iterative.Multisets-HFLO	s	Iterative.Multisets-HFLO	s
+Iterative.Multisets-HFLO	to-vector	Iterative.Multisets-HFLO	to-vector
+Iterative.Multisets-HFLO	to-𝕊	Iterative.Multisets-HFLO	to-𝕊
+Iterative.Multisets-HFLO	to-𝕊-curried	Iterative.Multisets-HFLO	to-𝕊-curried
 Iterative.Multisets-HFLO	u	Iterative.Multisets-HFLO	
 Iterative.Multisets-HFLO	u₁	Iterative.Multisets-HFLO	
 Iterative.Multisets-HFLO	v	Iterative.Multisets-HFLO	4473
@@ -19798,18 +20078,24 @@ Iterative.Multisets-HFLO	𝕄	Iterative.Multisets	691
 Iterative.Multisets-HFLO	𝕄-forest	Iterative.Multisets	1742
 Iterative.Multisets-HFLO	𝕄-root	Iterative.Multisets	1708
 Iterative.Multisets-HFLO	𝕄-subtrees-have-hflo-data	Iterative.Multisets-HFLO	𝕄-subtrees-have-hflo-data
+Iterative.Multisets-HFLO	𝕊	Iterative.Multisets-HFLO	𝕊
+Iterative.Multisets-HFLO	𝟘ˢ	Iterative.Multisets-HFLO	𝟘ˢ
 Iterative.Multisets-HFLO	𝟘ᴴ	Iterative.Multisets-HFLO	𝟘ᴴ
 Iterative.Multisets-HFLO	𝟘ᴴ-equality	Iterative.Multisets-HFLO	𝟘ᴴ-equality
 Iterative.Multisets-HFLO	𝟘ᴴ-equality-split	Iterative.Multisets-HFLO	
 Iterative.Multisets-HFLO	𝟘ᴴ-equality-split-ssup	Iterative.Multisets-HFLO	
 Iterative.Multisets-HFLO	𝟘ᴹ	Iterative.Multisets-Addendum	1236
 Iterative.Multisets-HFLO	𝟘ᴹ-hflo-data	Iterative.Multisets-HFLO	𝟘ᴹ-hflo-data
+Iterative.Multisets-HFLO	𝟙ˢ	Iterative.Multisets-HFLO	𝟙ˢ
 Iterative.Multisets-HFLO	𝟙ᴴ	Iterative.Multisets-HFLO	𝟙ᴴ
 Iterative.Multisets-HFLO	𝟙ᴹ	Iterative.Multisets-Addendum	1471
 Iterative.Multisets-HFLO	𝟙ᴹ-hflo-data	Iterative.Multisets-HFLO	𝟙ᴹ-hflo-data
+Iterative.Multisets-HFLO	𝟚ˢ	Iterative.Multisets-HFLO	𝟚ˢ
 Iterative.Multisets-HFLO	𝟚ᴴ	Iterative.Multisets-HFLO	𝟚ᴴ
 Iterative.Multisets-HFLO	𝟚ᴹ	Iterative.Multisets-Addendum	1801
 Iterative.Multisets-HFLO	𝟚ᴹ-hflo-data	Iterative.Multisets-HFLO	𝟚ᴹ-hflo-data
+Iterative.Multisets-HFLO	𝟛ˢ	Iterative.Multisets-HFLO	𝟛ˢ
+Iterative.Multisets-HFLO	𝟛ˢ'	Iterative.Multisets-HFLO	𝟛ˢ'
 Iterative.Multisets-HFLO	𝟛ᴴ	Iterative.Multisets-HFLO	𝟛ᴴ
 Iterative.Multisets-HFLO	𝟛ᴴ'	Iterative.Multisets-HFLO	𝟛ᴴ'
 Iterative.Multisets-IdentificationExample	I	Iterative.Multisets-IdentificationExample	630
@@ -29849,6 +30135,8 @@ MGS.Universe-Lifting	fe₃	MGS.Universe-Lifting	3452
 MGS.Universe-Lifting	g'	MGS.Universe-Lifting	1777
 MGS.Universe-Lifting	global-property-of-types	MGS.Universe-Lifting	global-property-of-types
 MGS.Universe-Lifting	global-≃-ap	MGS.Universe-Lifting	global-≃-ap
+MGS.Universe-Lifting	global-≃-ap'ᵖ⁺	MGS.Universe-Lifting	
+MGS.Universe-Lifting	global-≃-ap'ᵖ⁼	MGS.Universe-Lifting	
 MGS.Universe-Lifting	global-≃-ap'⁺	MGS.Universe-Lifting	
 MGS.Universe-Lifting	global-≃-ap'⁼	MGS.Universe-Lifting	
 MGS.Universe-Lifting	h'	MGS.Universe-Lifting	1846
@@ -29874,6 +30162,8 @@ MGS.Universe-Lifting	p⁺	MGS.Universe-Lifting
 MGS.Universe-Lifting	p⁼	MGS.Universe-Lifting	
 MGS.Universe-Lifting	p₁	MGS.Universe-Lifting	5137
 MGS.Universe-Lifting	p₂	MGS.Universe-Lifting	7344
+MGS.Universe-Lifting	qᵖ⁺	MGS.Universe-Lifting	
+MGS.Universe-Lifting	qᵖ⁼	MGS.Universe-Lifting	
 MGS.Universe-Lifting	q⁺	MGS.Universe-Lifting	
 MGS.Universe-Lifting	q⁼	MGS.Universe-Lifting	
 MGS.Universe-Lifting	s	MGS.Universe-Lifting	4202
@@ -41927,14 +42217,14 @@ Quotient.Large.large-quotient	η-relates-identified-points	Quotient.Large	large-
 Quotient.Large.large-quotient	η-surjection	Quotient.Large	large-quotient.η-surjection
 Quotient.Large.large-quotient	φ	Quotient.Large	5484
 Quotient.Type'	-	Quotient.Type	
+Quotient.Type'	/-is-set₂	Quotient.Type	1983
 Quotient.Type'	/-is-set₃	Quotient.Type	1983
 Quotient.Type'	/-is-set₄	Quotient.Type	1983
 Quotient.Type'	/-is-set₅	Quotient.Type	1983
-Quotient.Type'	/-is-set₆	Quotient.Type	1983
+Quotient.Type'	/-universality₂	Quotient.Type	2063
 Quotient.Type'	/-universality₃	Quotient.Type	2063
 Quotient.Type'	/-universality₄	Quotient.Type	2063
 Quotient.Type'	/-universality₅	Quotient.Type	2063
-Quotient.Type'	/-universality₆	Quotient.Type	2063
 Quotient.Type'	EqRel	Quotient.Type	EqRel
 Quotient.Type'	are-effectiveᵖ⁺	Quotient.Type	
 Quotient.Type'	are-effectiveᵖ⁼	Quotient.Type	
@@ -41955,18 +42245,18 @@ Quotient.Type'	large-set-quotients-exist₂	Quotient.Type
 Quotient.Type'	large-set-quotients-exist₃	Quotient.Type	
 Quotient.Type'	set-quotients-exist₂	Quotient.Type	
 Quotient.Type'	set-quotients-exist₃	Quotient.Type	
+Quotient.Type'	η/-identifies-related-points₂	Quotient.Type	1799
 Quotient.Type'	η/-identifies-related-points₃	Quotient.Type	1799
 Quotient.Type'	η/-identifies-related-points₄	Quotient.Type	1799
 Quotient.Type'	η/-identifies-related-points₅	Quotient.Type	1799
-Quotient.Type'	η/-identifies-related-points₆	Quotient.Type	1799
+Quotient.Type'	η/₂	Quotient.Type	1730
 Quotient.Type'	η/₃	Quotient.Type	1730
 Quotient.Type'	η/₄	Quotient.Type	1730
 Quotient.Type'	η/₅	Quotient.Type	1730
-Quotient.Type'	η/₆	Quotient.Type	1730
+Quotient.Type'	◌/◌₂	Quotient.Type	
 Quotient.Type'	◌/◌₃	Quotient.Type	
 Quotient.Type'	◌/◌₄	Quotient.Type	
 Quotient.Type'	◌/◌₅	Quotient.Type	
-Quotient.Type'	◌/◌₆	Quotient.Type	
 Quotient.Type'	◌≈[◌]'◌	Quotient.Type	_≈[_]_
 Quotient.Type'.general-set-quotients-exist	/-inductionᵖ⁺	Quotient.Type	
 Quotient.Type'.general-set-quotients-exist	/-inductionᵖ⁼	Quotient.Type	
@@ -43906,26 +44196,26 @@ RelativeMonadOnStructuredTypes.Definition	Tᵖ⁺	RelativeMonadOnStructuredTypes
 RelativeMonadOnStructuredTypes.Definition	Tᵖ⁼	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	T⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	T⁼	RelativeMonadOnStructuredTypes.Definition	
-RelativeMonadOnStructuredTypes.Definition	aassoc₅	RelativeMonadOnStructuredTypes.Definition	6273
-RelativeMonadOnStructuredTypes.Definition	aassoc₆	RelativeMonadOnStructuredTypes.Definition	6273
-RelativeMonadOnStructuredTypes.Definition	aassoc₇	RelativeMonadOnStructuredTypes.Definition	6273
-RelativeMonadOnStructuredTypes.Definition	aassoc₈	RelativeMonadOnStructuredTypes.Definition	6273
-RelativeMonadOnStructuredTypes.Definition	aext₅	RelativeMonadOnStructuredTypes.Definition	6047
-RelativeMonadOnStructuredTypes.Definition	aext₆	RelativeMonadOnStructuredTypes.Definition	6047
-RelativeMonadOnStructuredTypes.Definition	aext₇	RelativeMonadOnStructuredTypes.Definition	6047
-RelativeMonadOnStructuredTypes.Definition	aext₈	RelativeMonadOnStructuredTypes.Definition	6047
+RelativeMonadOnStructuredTypes.Definition	aassoc	RelativeMonadOnStructuredTypes.Definition	6273
+RelativeMonadOnStructuredTypes.Definition	aassoc₁	RelativeMonadOnStructuredTypes.Definition	6273
+RelativeMonadOnStructuredTypes.Definition	aassoc₂	RelativeMonadOnStructuredTypes.Definition	6273
+RelativeMonadOnStructuredTypes.Definition	aassoc₃	RelativeMonadOnStructuredTypes.Definition	6273
+RelativeMonadOnStructuredTypes.Definition	aext	RelativeMonadOnStructuredTypes.Definition	6047
+RelativeMonadOnStructuredTypes.Definition	aext₁	RelativeMonadOnStructuredTypes.Definition	6047
+RelativeMonadOnStructuredTypes.Definition	aext₂	RelativeMonadOnStructuredTypes.Definition	6047
+RelativeMonadOnStructuredTypes.Definition	aext₃	RelativeMonadOnStructuredTypes.Definition	6047
 RelativeMonadOnStructuredTypes.Definition	affine-gives-ext-const'ᵖ⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	affine-gives-ext-const'ᵖ⁼	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	affine-gives-ext-const'⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	affine-gives-ext-const'⁼	RelativeMonadOnStructuredTypes.Definition	
+RelativeMonadOnStructuredTypes.Definition	assoc₄	RelativeMonadOnStructuredTypes.Definition	859
 RelativeMonadOnStructuredTypes.Definition	assoc₅	RelativeMonadOnStructuredTypes.Definition	859
 RelativeMonadOnStructuredTypes.Definition	assoc₆	RelativeMonadOnStructuredTypes.Definition	859
 RelativeMonadOnStructuredTypes.Definition	assoc₇	RelativeMonadOnStructuredTypes.Definition	859
-RelativeMonadOnStructuredTypes.Definition	assoc₈	RelativeMonadOnStructuredTypes.Definition	859
-RelativeMonadOnStructuredTypes.Definition	aunit₅	RelativeMonadOnStructuredTypes.Definition	6139
-RelativeMonadOnStructuredTypes.Definition	aunit₆	RelativeMonadOnStructuredTypes.Definition	6139
-RelativeMonadOnStructuredTypes.Definition	aunit₇	RelativeMonadOnStructuredTypes.Definition	6139
-RelativeMonadOnStructuredTypes.Definition	aunit₈	RelativeMonadOnStructuredTypes.Definition	6139
+RelativeMonadOnStructuredTypes.Definition	aunit	RelativeMonadOnStructuredTypes.Definition	6139
+RelativeMonadOnStructuredTypes.Definition	aunit₁	RelativeMonadOnStructuredTypes.Definition	6139
+RelativeMonadOnStructuredTypes.Definition	aunit₂	RelativeMonadOnStructuredTypes.Definition	6139
+RelativeMonadOnStructuredTypes.Definition	aunit₃	RelativeMonadOnStructuredTypes.Definition	6139
 RelativeMonadOnStructuredTypes.Definition	ext-const'ᵖ⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	ext-const'ᵖ⁼	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	ext-const'⁺	RelativeMonadOnStructuredTypes.Definition	
@@ -43938,14 +44228,14 @@ RelativeMonadOnStructuredTypes.Definition	ext-constᵖ⁺	RelativeMonadOnStructu
 RelativeMonadOnStructuredTypes.Definition	ext-constᵖ⁼	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	ext-const⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	ext-const⁼	RelativeMonadOnStructuredTypes.Definition	
+RelativeMonadOnStructuredTypes.Definition	ext-η₄	RelativeMonadOnStructuredTypes.Definition	634
 RelativeMonadOnStructuredTypes.Definition	ext-η₅	RelativeMonadOnStructuredTypes.Definition	634
 RelativeMonadOnStructuredTypes.Definition	ext-η₆	RelativeMonadOnStructuredTypes.Definition	634
 RelativeMonadOnStructuredTypes.Definition	ext-η₇	RelativeMonadOnStructuredTypes.Definition	634
-RelativeMonadOnStructuredTypes.Definition	ext-η₈	RelativeMonadOnStructuredTypes.Definition	634
+RelativeMonadOnStructuredTypes.Definition	ext₄	RelativeMonadOnStructuredTypes.Definition	537
 RelativeMonadOnStructuredTypes.Definition	ext₅	RelativeMonadOnStructuredTypes.Definition	537
 RelativeMonadOnStructuredTypes.Definition	ext₆	RelativeMonadOnStructuredTypes.Definition	537
 RelativeMonadOnStructuredTypes.Definition	ext₇	RelativeMonadOnStructuredTypes.Definition	537
-RelativeMonadOnStructuredTypes.Definition	ext₈	RelativeMonadOnStructuredTypes.Definition	537
 RelativeMonadOnStructuredTypes.Definition	free-relative-algebraᵖ⁺₁	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	free-relative-algebraᵖ⁺₂	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	free-relative-algebraᵖ⁼₁	RelativeMonadOnStructuredTypes.Definition	
@@ -43954,10 +44244,10 @@ RelativeMonadOnStructuredTypes.Definition	free-relative-algebra⁺₁	RelativeMo
 RelativeMonadOnStructuredTypes.Definition	free-relative-algebra⁺₂	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	free-relative-algebra⁼₁	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	free-relative-algebra⁼₂	RelativeMonadOnStructuredTypes.Definition	
+RelativeMonadOnStructuredTypes.Definition	functor₄	RelativeMonadOnStructuredTypes.Definition	403
 RelativeMonadOnStructuredTypes.Definition	functor₅	RelativeMonadOnStructuredTypes.Definition	403
 RelativeMonadOnStructuredTypes.Definition	functor₆	RelativeMonadOnStructuredTypes.Definition	403
 RelativeMonadOnStructuredTypes.Definition	functor₇	RelativeMonadOnStructuredTypes.Definition	403
-RelativeMonadOnStructuredTypes.Definition	functor₈	RelativeMonadOnStructuredTypes.Definition	403
 RelativeMonadOnStructuredTypes.Definition	fᵖ⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	fᵖ⁺₁	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	fᵖ⁼	RelativeMonadOnStructuredTypes.Definition	
@@ -43982,10 +44272,10 @@ RelativeMonadOnStructuredTypes.Definition	tensorᵣᵖ⁺	RelativeMonadOnStructu
 RelativeMonadOnStructuredTypes.Definition	tensorᵣᵖ⁼	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	tensorᵣ⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	tensorᵣ⁼	RelativeMonadOnStructuredTypes.Definition	
+RelativeMonadOnStructuredTypes.Definition	unit₄	RelativeMonadOnStructuredTypes.Definition	710
 RelativeMonadOnStructuredTypes.Definition	unit₅	RelativeMonadOnStructuredTypes.Definition	710
 RelativeMonadOnStructuredTypes.Definition	unit₆	RelativeMonadOnStructuredTypes.Definition	710
 RelativeMonadOnStructuredTypes.Definition	unit₇	RelativeMonadOnStructuredTypes.Definition	710
-RelativeMonadOnStructuredTypes.Definition	unit₈	RelativeMonadOnStructuredTypes.Definition	710
 RelativeMonadOnStructuredTypes.Definition	γᵖ⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	γᵖ⁺₁	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	γᵖ⁺₂	RelativeMonadOnStructuredTypes.Definition	
@@ -44002,10 +44292,10 @@ RelativeMonadOnStructuredTypes.Definition	η⁻¹ᵖ⁺	RelativeMonadOnStructure
 RelativeMonadOnStructuredTypes.Definition	η⁻¹ᵖ⁼	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	η⁻¹⁺	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	η⁻¹⁼	RelativeMonadOnStructuredTypes.Definition	
+RelativeMonadOnStructuredTypes.Definition	η₄	RelativeMonadOnStructuredTypes.Definition	476
 RelativeMonadOnStructuredTypes.Definition	η₅	RelativeMonadOnStructuredTypes.Definition	476
 RelativeMonadOnStructuredTypes.Definition	η₆	RelativeMonadOnStructuredTypes.Definition	476
 RelativeMonadOnStructuredTypes.Definition	η₇	RelativeMonadOnStructuredTypes.Definition	476
-RelativeMonadOnStructuredTypes.Definition	η₈	RelativeMonadOnStructuredTypes.Definition	476
 RelativeMonadOnStructuredTypes.Definition	⟨◌⟩	RelativeMonadOnStructuredTypes.Definition	
 RelativeMonadOnStructuredTypes.Definition	𝕊	RelativeMonadOnStructuredTypes.OneSigmaStructure	292
 RelativeMonadOnStructuredTypes.Definition	𝟙ₛ	RelativeMonadOnStructuredTypes.OneSigmaStructure	478
@@ -56437,6 +56727,8 @@ UF.UniverseEmbedding	d⁼	UF.UniverseEmbedding
 UF.UniverseEmbedding	global-property-of-types	UF.UniverseEmbedding	global-property-of-types
 UF.UniverseEmbedding	global-property-of-types⁺	UF.UniverseEmbedding	global-property-of-types⁺
 UF.UniverseEmbedding	global-≃-ap	UF.UniverseEmbedding	global-≃-ap
+UF.UniverseEmbedding	global-≃-ap'ᵖ⁺	UF.UniverseEmbedding	
+UF.UniverseEmbedding	global-≃-ap'ᵖ⁼	UF.UniverseEmbedding	
 UF.UniverseEmbedding	global-≃-ap'⁺	UF.UniverseEmbedding	
 UF.UniverseEmbedding	global-≃-ap'⁼	UF.UniverseEmbedding	
 UF.UniverseEmbedding	global-≃-ap⁺	UF.UniverseEmbedding	global-≃-ap⁺
@@ -56461,6 +56753,8 @@ UF.UniverseEmbedding	pᵖ⁼	UF.UniverseEmbedding
 UF.UniverseEmbedding	p⁺	UF.UniverseEmbedding	
 UF.UniverseEmbedding	p⁼	UF.UniverseEmbedding	
 UF.UniverseEmbedding	p₁	UF.UniverseEmbedding	9006
+UF.UniverseEmbedding	qᵖ⁺	UF.UniverseEmbedding	
+UF.UniverseEmbedding	qᵖ⁼	UF.UniverseEmbedding	
 UF.UniverseEmbedding	q⁺	UF.UniverseEmbedding	
 UF.UniverseEmbedding	q⁼	UF.UniverseEmbedding	
 UF.UniverseEmbedding	the-only-hSet-embedding-is-Lift-hSet	UF.UniverseEmbedding	the-only-hSet-embedding-is-Lift-hSet
@@ -57849,10 +58143,30 @@ Various.RootsOfBooleanFunctions	A-property→	Various.RootsOfBooleanFunctions	A-
 Various.RootsOfBooleanFunctions	A𝟚	Various.RootsOfBooleanFunctions	A𝟚
 Various.RootsOfBooleanFunctions	A𝟚-property←	Various.RootsOfBooleanFunctions	A𝟚-property←
 Various.RootsOfBooleanFunctions	A𝟚-property→	Various.RootsOfBooleanFunctions	A𝟚-property→
+Various.RootsOfBooleanFunctions	E	Various.RootsOfBooleanFunctions	E
 Various.RootsOfBooleanFunctions	I	Various.RootsOfBooleanFunctions	
 Various.RootsOfBooleanFunctions	II	Various.RootsOfBooleanFunctions	5827
+Various.RootsOfBooleanFunctions	III	Various.RootsOfBooleanFunctions	11661
+Various.RootsOfBooleanFunctions	III₁	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	III₂	Various.RootsOfBooleanFunctions	18070
+Various.RootsOfBooleanFunctions	III₃	Various.RootsOfBooleanFunctions	19513
 Various.RootsOfBooleanFunctions	II₁	Various.RootsOfBooleanFunctions	6710
+Various.RootsOfBooleanFunctions	II₂	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	II₃	Various.RootsOfBooleanFunctions	11608
+Various.RootsOfBooleanFunctions	II₄	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	II₅	Various.RootsOfBooleanFunctions	18003
+Various.RootsOfBooleanFunctions	II₆	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	II₇	Various.RootsOfBooleanFunctions	19451
+Various.RootsOfBooleanFunctions	IV	Various.RootsOfBooleanFunctions	11730
+Various.RootsOfBooleanFunctions	IV₁	Various.RootsOfBooleanFunctions	18123
 Various.RootsOfBooleanFunctions	I₁	Various.RootsOfBooleanFunctions	6648
+Various.RootsOfBooleanFunctions	I₂	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	I₃	Various.RootsOfBooleanFunctions	11540
+Various.RootsOfBooleanFunctions	I₄	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	I₅	Various.RootsOfBooleanFunctions	17944
+Various.RootsOfBooleanFunctions	I₆	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	I₇	Various.RootsOfBooleanFunctions	19415
+Various.RootsOfBooleanFunctions	O	Various.RootsOfBooleanFunctions	E.O
 Various.RootsOfBooleanFunctions	b₀	Various.RootsOfBooleanFunctions	
 Various.RootsOfBooleanFunctions	b₀-property	Various.RootsOfBooleanFunctions	
 Various.RootsOfBooleanFunctions	b₀-property₁	Various.RootsOfBooleanFunctions	
@@ -57861,25 +58175,57 @@ Various.RootsOfBooleanFunctions	b₀₂	Various.RootsOfBooleanFunctions
 Various.RootsOfBooleanFunctions	b₀₃	Various.RootsOfBooleanFunctions	20785
 Various.RootsOfBooleanFunctions	b₀₄	Various.RootsOfBooleanFunctions	21954
 Various.RootsOfBooleanFunctions	cons	Various.RootsOfBooleanFunctions	cons
+Various.RootsOfBooleanFunctions	c₀	Various.RootsOfBooleanFunctions	9703
+Various.RootsOfBooleanFunctions	c₀-property	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	c₀-property₁	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	c₀-property₂	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	c₀₁	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	c₀₂	Various.RootsOfBooleanFunctions	12992
+Various.RootsOfBooleanFunctions	c₀₃	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	c₀₄	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	c₁	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	c₁₁	Various.RootsOfBooleanFunctions	
+Various.RootsOfBooleanFunctions	es	Various.RootsOfBooleanFunctions	10481
+Various.RootsOfBooleanFunctions	eval	Various.RootsOfBooleanFunctions	8180
+Various.RootsOfBooleanFunctions	evals	Various.RootsOfBooleanFunctions	8197
 Various.RootsOfBooleanFunctions	example₂	Various.RootsOfBooleanFunctions	example₂
 Various.RootsOfBooleanFunctions	example₃	Various.RootsOfBooleanFunctions	example₃
+Various.RootsOfBooleanFunctions	example₃-formula	Various.RootsOfBooleanFunctions	example₃-formula
+Various.RootsOfBooleanFunctions	example₃-formula'	Various.RootsOfBooleanFunctions	example₃-formula'
+Various.RootsOfBooleanFunctions	formulas-agreement₃	Various.RootsOfBooleanFunctions	formulas-agreement₃
+Various.RootsOfBooleanFunctions	formulas-agreement₄	Various.RootsOfBooleanFunctions	formulas-agreement₄
+Various.RootsOfBooleanFunctions	formulas-are-equal	Various.RootsOfBooleanFunctions	formulas-are-equal
 Various.RootsOfBooleanFunctions	has-root	Various.RootsOfBooleanFunctions	has-root
 Various.RootsOfBooleanFunctions	is-putative-root	Various.RootsOfBooleanFunctions	is-putative-root
 Various.RootsOfBooleanFunctions	is-root	Various.RootsOfBooleanFunctions	is-root
 Various.RootsOfBooleanFunctions	lex-order	Various.RootsOfBooleanFunctions	lex-order
 Various.RootsOfBooleanFunctions	lower-bound-property	Various.RootsOfBooleanFunctions	lower-bound-property
 Various.RootsOfBooleanFunctions	motivating-fact	Various.RootsOfBooleanFunctions	motivating-fact
+Various.RootsOfBooleanFunctions	putative-root-formula-theorem	Various.RootsOfBooleanFunctions	putative-root-formula-theorem
 Various.RootsOfBooleanFunctions	root-existence-criterion	Various.RootsOfBooleanFunctions	root-existence-criterion
+Various.RootsOfBooleanFunctions	unroll-εᵉ	Various.RootsOfBooleanFunctions	unroll-εᵉ
+Various.RootsOfBooleanFunctions	unroll-εᵉ-lemma	Various.RootsOfBooleanFunctions	unroll-εᵉ-lemma
 Various.RootsOfBooleanFunctions	γ	Various.RootsOfBooleanFunctions	2031
+Various.RootsOfBooleanFunctions	γ₁	Various.RootsOfBooleanFunctions	11087
+Various.RootsOfBooleanFunctions	γ₂	Various.RootsOfBooleanFunctions	12331
+Various.RootsOfBooleanFunctions	γ₃	Various.RootsOfBooleanFunctions	17467
+Various.RootsOfBooleanFunctions	γ₄	Various.RootsOfBooleanFunctions	19015
 Various.RootsOfBooleanFunctions	γ₅	Various.RootsOfBooleanFunctions	21088
 Various.RootsOfBooleanFunctions	γ₆	Various.RootsOfBooleanFunctions	22681
+Various.RootsOfBooleanFunctions	δ	Various.RootsOfBooleanFunctions	
 Various.RootsOfBooleanFunctions	δ₁	Various.RootsOfBooleanFunctions	
 Various.RootsOfBooleanFunctions	δ₂	Various.RootsOfBooleanFunctions	
 Various.RootsOfBooleanFunctions	ε	Various.RootsOfBooleanFunctions	ε
+Various.RootsOfBooleanFunctions	ε-formula	Various.RootsOfBooleanFunctions	ε-formula
+Various.RootsOfBooleanFunctions	ε-formula'	Various.RootsOfBooleanFunctions	ε-formula'
+Various.RootsOfBooleanFunctions	ε-formula'-theorem	Various.RootsOfBooleanFunctions	ε-formula'-theorem
+Various.RootsOfBooleanFunctions	ε-formula-lemma	Various.RootsOfBooleanFunctions	ε-formula-lemma
+Various.RootsOfBooleanFunctions	ε-formula-theorem	Various.RootsOfBooleanFunctions	ε-formula-theorem
 Various.RootsOfBooleanFunctions	ε-gives-putative-root	Various.RootsOfBooleanFunctions	ε-gives-putative-root
 Various.RootsOfBooleanFunctions	ε-is-roots-infimum	Various.RootsOfBooleanFunctions	ε-is-roots-infimum
 Various.RootsOfBooleanFunctions	ε-is-roots-lower-bound	Various.RootsOfBooleanFunctions	ε-is-roots-lower-bound
 Various.RootsOfBooleanFunctions	ε-is-upper-bound-of-roots-lower-bounds	Various.RootsOfBooleanFunctions	ε-is-upper-bound-of-roots-lower-bounds
+Various.RootsOfBooleanFunctions	εᵉ	Various.RootsOfBooleanFunctions	εᵉ
 Various.RootsOfBooleanFunctions	ε𝟚	Various.RootsOfBooleanFunctions	ε𝟚
 Various.RootsOfBooleanFunctions	ε𝟚-gives-putative-root	Various.RootsOfBooleanFunctions	ε𝟚-gives-putative-root
 Various.RootsOfBooleanFunctions	σ	Various.RootsOfBooleanFunctions	σ
@@ -57888,6 +58234,17 @@ Various.RootsOfBooleanFunctions	◌-◌	Various.RootsOfBooleanFunctions	_^_._,_
 Various.RootsOfBooleanFunctions	◌^◌	Various.RootsOfBooleanFunctions	_^_
 Various.RootsOfBooleanFunctions	◌≤₂ₗₑₓ◌	Various.RootsOfBooleanFunctions	_≤₂ₗₑₓ_
 Various.RootsOfBooleanFunctions	⟨⟩	Various.RootsOfBooleanFunctions	_^_.⟨⟩
+Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤	Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤
+Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤-behaviour	Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤-behaviour
+Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤s	Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤s
+Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤s-behaviour	Various.RootsOfBooleanFunctions	𝕔𝕠𝕟𝕤s-behaviour
+Various.RootsOfBooleanFunctions	𝕗	Various.RootsOfBooleanFunctions	E.𝕗
+Various.RootsOfBooleanFunctions	𝕞𝕒𝕡	Various.RootsOfBooleanFunctions	𝕞𝕒𝕡
+Various.RootsOfBooleanFunctions	𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤	Various.RootsOfBooleanFunctions	𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤
+Various.RootsOfBooleanFunctions	𝕞𝕒𝕡-𝕞𝕒𝕡	Various.RootsOfBooleanFunctions	𝕞𝕒𝕡-𝕞𝕒𝕡
+Various.RootsOfBooleanFunctions	𝕞𝕒𝕡-𝕞𝕒𝕡s	Various.RootsOfBooleanFunctions	𝕞𝕒𝕡-𝕞𝕒𝕡s
+Various.RootsOfBooleanFunctions	𝕞𝕒𝕡s	Various.RootsOfBooleanFunctions	𝕞𝕒𝕡s
+Various.RootsOfBooleanFunctions	𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s	Various.RootsOfBooleanFunctions	𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s
 Various.RootsOfBooleanFunctions	𝟚^n-has-inf	Various.RootsOfBooleanFunctions	𝟚^n-has-inf
 Various.UnivalenceFromScratch	A	Various.UnivalenceFromScratch	
 Various.UnivalenceFromScratch	A₁	Various.UnivalenceFromScratch	20356
@@ -58922,7 +59279,49 @@ gist.DependentlyTypedTensors.Tensor	†₁	gist.DependentlyTypedTensors	2805
 gist.DependentlyTypedTensors.Tensor	‡	gist.DependentlyTypedTensors	1845
 gist.DependentlyTypedTensors.Tensor	‡₁	gist.DependentlyTypedTensors	3195
 gist.DependentlyTypedTensors.Tensor	◌by◌	gist.DependentlyTypedTensors	Tensor._by_
+gist.Hydra	HeadLocation	gist.Hydra	HeadLocation
+gist.Hydra	HeadLocation₀	gist.Hydra	HeadLocation₀
+gist.Hydra	HeadLocation₀-gives-is-non-empty	gist.Hydra	HeadLocation₀-gives-is-non-empty
+gist.Hydra	HeadLocation₁	gist.Hydra	HeadLocation₁
+gist.Hydra	HeadLocation₁-gives-is-non-empty	gist.Hydra	HeadLocation₁-gives-is-non-empty
+gist.Hydra	Hydra	gist.Hydra	Hydra
+gist.Hydra	Node	gist.Hydra	Hydra.Node
+gist.Hydra	battle	gist.Hydra	6706
 gist.Hydra	cons-mult	gist.Hydra	cons-mult
+gist.Hydra	cut	gist.Hydra	cut
+gist.Hydra	cut-head	gist.Hydra	6939
+gist.Hydra	cut-hydra	gist.Hydra	7077
+gist.Hydra	cut₀	gist.Hydra	cut₀
+gist.Hydra	cut₁	gist.Hydra	cut₁
+gist.Hydra	defeated	gist.Hydra	defeated
+gist.Hydra	example₁	gist.Hydra	example₁
+gist.Hydra	example₂	gist.Hydra	example₂
+gist.Hydra	f-Hydra	gist.Hydra	f-Hydra
+gist.Hydra	f-Hydra0	gist.Hydra	f-Hydra0
+gist.Hydra	f-Hydra1	gist.Hydra	f-Hydra1
+gist.Hydra	f-Hydra2	gist.Hydra	f-Hydra2
+gist.Hydra	f-Hydra3	gist.Hydra	f-Hydra3
+gist.Hydra	heads	gist.Hydra	heads
+gist.Hydra	here	gist.Hydra	HeadLocation₀.here
+gist.Hydra	here₀	gist.Hydra	HeadLocation₁.here₀
+gist.Hydra	here₁	gist.Hydra	HeadLocation₁.here₁
+gist.Hydra	leftmost-head	gist.Hydra	leftmost-head
+gist.Hydra	leftmost-head₀	gist.Hydra	leftmost-head₀
+gist.Hydra	leftmost-head₀'	gist.Hydra	6099
+gist.Hydra	next	gist.Hydra	HeadLocation₀.next
+gist.Hydra	next₁	gist.Hydra	HeadLocation₁.next
+gist.Hydra	recurs	gist.Hydra	
+gist.Hydra	recurs'	gist.Hydra	5448
+gist.Hydra	recurs₁	gist.Hydra	
+gist.Hydra	tall-hydra	gist.Hydra	6600
+gist.Hydra	xis-minimum	gist.Hydra	[]-is-minimum
+gist.Hydra	xis-minimum-split	gist.Hydra	
+gist.Hydra	⊲'-is-well-founded	gist.Hydra	⊲'-is-well-founded
+gist.Hydra	⊲-is-well-founded	gist.Hydra	⊲-is-well-founded
+gist.Hydra	⊲⇒⊲'	gist.Hydra	⊲⇒⊲'
+gist.Hydra	⊲⇒⊲'-split	gist.Hydra	
+gist.Hydra	◌⊲'◌	gist.Hydra	_⊲'_
+gist.Hydra	◌⊲◌	gist.Hydra	_⊲_
 gist.InjectivesVersusAlgebras	A	gist.InjectivesVersusAlgebras	2211
 gist.InjectivesVersusAlgebras	A₁	gist.InjectivesVersusAlgebras	5342
 gist.InjectivesVersusAlgebras	DNE-gives-𝟘-is-Π-defined	gist.InjectivesVersusAlgebras	DNE-gives-𝟘-is-Π-defined

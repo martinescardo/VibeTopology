@@ -127,3 +127,16 @@ December 2026. The full account is
     `index.lagda` gathers, with 98 files of hand repairs. 442
     declarations wait for features of AnTT, records whose fields live at
     several levels above all, and nested data types.
+25. **Two functions on levels at once.** A change to the translator that
+    copies a declaration over several functions on levels at any mix of
+    them admitted 274 more declarations, most of them in
+    `Games.FiniteHistoryDependentRelativeMonadic` and `Groups.Free`, and
+    a hand repair declared the nested type `𝕊` together with its vectors.
+26. **The nested types by hand.** `Hydra` and the formulas `E`, whose
+    constructors take a list and a vector of the type itself, were
+    declared each with a copy of its collection, as AnTT advises, and
+    their functions and proofs written over the copy. The battle with
+    the hydra still computes `f-Hydra 3 ＝ 37` by `refl`. The library
+    holds 59,213 declarations in 1,835 modules, with 123 files of hand
+    repairs, and 57 declarations are left out, all of them waiting for
+    features of AnTT.

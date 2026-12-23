@@ -4563,8 +4563,8 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/inner.rs b/tools/agda2antt/src
 +}
 diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/src/levelfun.rs
 --- a/tools/agda2antt/src/levelfun.rs	1970-01-01 01:00:00
-+++ b/tools/agda2antt/src/levelfun.rs	2026-12-22 17:01:11
-@@ -0,0 +1,1793 @@
++++ b/tools/agda2antt/src/levelfun.rs	2026-12-23 08:08:05
+@@ -0,0 +1,1863 @@
 +// Copyright 2026 Anthropic PBC
 +// SPDX-License-Identifier: Apache-2.0
 +
@@ -5085,6 +5085,14 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +        let at = x + under;
 +        match t {
 +            Term::Var(k, args) if *k == at => Some(db::apply(&db::shift(v, at as isize, 0), args)),
++            // map_term leaves a universe's level alone: `𝓤 ⊔ ℓ 𝓥 ̇` (the q of
++            // UF.UniverseEmbedding at an open function, whose equation lives in such a universe)
++            Term::Sort(crate::syntax::Sort::Set(l)) => Some(Term::Sort(crate::syntax::Sort::Set(
++                Rc::new(open_in(l, at, v, slots)),
++            ))),
++            Term::Sort(crate::syntax::Sort::Prop(l)) => Some(Term::Sort(
++                crate::syntax::Sort::Prop(Rc::new(open_in(l, at, v, slots))),
++            )),
 +            Term::Def(g, args) => {
 +                let [s] = slots.get(g)?.as_slice() else {
 +                    return None;
@@ -5188,7 +5196,38 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +                    info: binders[s].0,
 +                    value: v.clone(),
 +                });
-+                let mut t = db::apply(&db::shift(body, m as isize + 1, 0), &args);
++                let t = db::apply(&db::shift(body, m as isize + 1, 0), &args);
++                if k == 0 && c.tel.is_empty() {
++                    // a clause with no patterns, as `Definition-2-4 = general-set-quotients-exist`:
++                    // it binds the arguments up to the slot, and the part, by patterns, so that
++                    // the part, a level, can go to the front of the signature like any other
++                    let mut tel = Vec::new();
++                    let mut ty = (*out.ty).clone();
++                    for j in 0..=m {
++                        let Term::Pi(a, x, b) = ty else {
++                            return Err("its type has too few binders".into());
++                        };
++                        tel.push(Binder {
++                            name: x.clone(),
++                            ty: a.value.clone(),
++                        });
++                        let _ = j;
++                        ty = (*b).clone();
++                    }
++                    let pats = (0..=m)
++                        .map(|j| Arg {
++                            info: binders[j].0,
++                            value: Pattern::Var(m - j),
++                        })
++                        .collect();
++                    new.push(Clause {
++                        tel,
++                        pats,
++                        body: Some(Rc::new(t)),
++                    });
++                    continue;
++                }
++                let mut t = t;
 +                for j in (0..=m).rev() {
 +                    let (info, name) = &binders[k + j];
 +                    t = Term::Lam(info.visibility, name.clone(), Rc::new(t));
@@ -5312,21 +5351,24 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +                map_term(t, 0, &|t, _| {
 +                    let Term::Def(f, args) = t else { return None };
 +                    let ss = slots.get(f)?;
-+                    if ss
++                    // each function closed, or open with a part free of its argument, as
++                    // `path-sequenceₛ` is called at `_⁺` for its monad and at
++                    // `λ 𝓤 → 𝓤 ⁺ ⊔ 𝓦₀` for the J-transformer of that monad
++                    let key: Option<Vec<Term>> = ss
 +                        .iter()
-+                        .all(|s| args.get(*s).is_some_and(|a| closed(&a.value)))
++                        .map(|s| {
++                            let a = args.get(*s)?;
++                            if closed(&a.value) {
++                                Some(canonical(lib, &a.value))
++                            } else {
++                                open_shape(lib, lv.as_ref()?, &a.value).map(|(shape, _)| shape)
++                            }
++                        })
++                        .collect();
++                    if let Some(key) = key
++                        && !key.iter().any(has_unknown)
 +                    {
-+                        let key: Vec<Term> =
-+                            ss.iter().map(|s| canonical(lib, &args[*s].value)).collect();
-+                        if !key.iter().any(has_unknown) {
-+                            wanted.borrow_mut().push((f.clone(), key));
-+                        }
-+                    } else if let [s] = ss.as_slice()
-+                        && let Some(a) = args.get(*s)
-+                        && let Some(lv) = &lv
-+                        && let Some((shape, _)) = open_shape(lib, lv, &a.value)
-+                    {
-+                        wanted.borrow_mut().push((f.clone(), vec![shape]));
++                        wanted.borrow_mut().push((f.clone(), key));
 +                    }
 +                    None
 +                });
@@ -5372,7 +5414,13 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +            let n = suffixes.len();
 +            let sfx = suffixes
 +                .entry(key.clone())
-+                .or_insert_with(|| suffix(&terms[0], n))
++                .or_insert_with(|| {
++                    if terms.iter().all(|t| *t == terms[0]) {
++                        suffix(&terms[0], n)
++                    } else {
++                        terms.iter().map(|t| suffix(t, n)).collect()
++                    }
++                })
 +                .clone();
 +            let mut group: Vec<QName> = vec![owner.clone()];
 +            if let Some(Defn::Record { con, fields }) =
@@ -5410,6 +5458,24 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +                    && is_open(&terms[0])
 +                {
 +                    put_in_entry_open(ge, *s, v, &slots, lv.as_ref().map(|l| &l.level))
++                } else if terms.iter().any(is_open) {
++                    // closed functions are taken out, and an open one keeps its binder, now of
++                    // its part, at its position less the closed ones before it
++                    let shut: Vec<(usize, Rc<Term>)> = (at.iter().zip(&terms))
++                        .filter(|(_, c)| !is_open(c))
++                        .map(|(a, _)| a.clone())
++                        .collect();
++                    let mut r = put_in_entry(ge, &shut, &slots);
++                    for ((s, v), c) in at.iter().zip(&terms) {
++                        if !is_open(c) {
++                            continue;
++                        }
++                        let s2 = s - shut.iter().filter(|(t, _)| t < s).count();
++                        r = r.and_then(|e| {
++                            put_in_entry_open(&e, s2, v, &slots, lv.as_ref().map(|l| &l.level))
++                        });
++                    }
++                    r
 +                } else {
 +                    put_in_entry(ge, &at, &slots)
 +                };
@@ -5520,26 +5586,30 @@ diff -ruN -x target -x .git a/tools/agda2antt/src/levelfun.rs b/tools/agda2antt/
 +                }
 +            };
 +            let ss = slots.get(f)?;
-+            if !ss
-+                .iter()
-+                .all(|s| args.get(*s).is_some_and(|a| closed(&a.value)))
-+            {
-+                // at an open function, the copy at its shape takes its part there
-+                let [s] = ss.as_slice() else { return None };
-+                let (shape, part) = open_shape(lib, lv.as_ref()?, &args.get(*s)?.value)?;
-+                let copy = made.get(&(f.clone(), vec![format!("{shape:?}")]))?;
-+                let mut args = args.clone();
-+                args[*s].value = Rc::new(part);
-+                return Some(mk(copy.clone(), args));
++            // a closed function is taken out of the call; at an open one, the copy at its shape
++            // takes its part there
++            let mut key: Vec<String> = Vec::new();
++            let mut parts: HashMap<usize, Term> = HashMap::new();
++            for s in ss {
++                let a = args.get(*s)?;
++                if closed(&a.value) {
++                    key.push(format!("{:?}", canonical(lib, &a.value)));
++                } else {
++                    let (shape, part) = open_shape(lib, lv.as_ref()?, &a.value)?;
++                    key.push(format!("{shape:?}"));
++                    parts.insert(*s, part);
++                }
 +            }
-+            let key: Vec<String> = ss
-+                .iter()
-+                .map(|s| format!("{:?}", canonical(lib, &args[*s].value)))
-+                .collect();
 +            let copy = made.get(&(f.clone(), key))?;
 +            let args = (args.iter().enumerate())
-+                .filter(|(i, _)| !ss.contains(i))
-+                .map(|(_, a)| a.clone())
++                .filter(|(i, _)| !ss.contains(i) || parts.contains_key(i))
++                .map(|(i, a)| match parts.get(&i) {
++                    Some(p) => Arg {
++                        info: a.info,
++                        value: Rc::new(p.clone()),
++                    },
++                    None => a.clone(),
++                })
 +                .collect();
 +            Some(mk(copy.clone(), args))
 +        })

@@ -1,0 +1,7 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.Ordinals.Notions use acc, is-accessible
+
+-- OVERRIDE (hand-written): Hydra-T, over the hypothesis that recurs₁ gives (see recurs₁.antt).
+abbrev pub recurs' : (h : Hydra) → (hs : List {0} Hydra) → (hs' : List {0} Hydra) → (rec₂ : (y : List {0} Hydra) → ◌⊲'◌ y hs' → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ y) → (n : ℕ) → (hs'' : List {0} Hydra) → (rec₁ : (y : Hydra) → ◌⊲◌ y (Node hs'') → is-accessible {0, 0} {X = Hydra} ◌⊲◌ y) → (l : HeadLocation₀ hs'') → (n' : ℕ) → is-accessible {0, 0} {X = List {0} Hydra} ◌⊲'◌ (cons-mult {0} {X = Hydra} (Node (cut₀ hs'' l)) (succ n') hs')
+recurs' h hs hs' rec₂ n hs'' rec₁ l n' = Hydra-T hs' rec₂ hs'' (λ y q ys a zs r'. recurs₁ h hs y ys (rec₁ y q) a zs r') l n'

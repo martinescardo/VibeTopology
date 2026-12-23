@@ -1,5 +1,0 @@
-declaration	status	detail	generated signature
-Relative-Monad	blocked-by:𝟙-Σ-structure		
-T	blocked-by:𝟙-Σ-structure		abbrev pub T {𝓤} : {ρ : 𝟙-Σ-structure} → {ℓ : ?} → (r : Relative-Monad ρ ℓ) → (x : 𝕊 {𝓤} (ρ ?)) → ◌̇
-map	blocked-by:𝟙-Σ-structure		abbrev pub map {𝓤 𝓥} : {ρ : 𝟙-Σ-structure} → {ℓ : ?} → (r : Relative-Monad ρ ℓ) → (𝓧 : 𝕊 {𝓤} (ρ ?)) → (𝓨 : 𝕊 {𝓥} (ρ ?)) → (x : ⟨◌⟩ {𝓤} (ρ ?) 𝓧 → ⟨◌⟩ {𝓥} (ρ ?) 𝓨) → (x' : T {𝓤} {ρ = ρ} {ℓ = ℓ} r 𝓧) → T {𝓥} {ρ = ρ} {ℓ = ℓ} r 𝓨
-◌⊗ᵣ◌	blocked-by:𝟙-Σ-structure		abbrev pub ◌⊗ᵣ◌ {𝓤 𝓥} : {ρ : 𝟙-Σ-structure} → {ℓ : ?} → (r : Relative-Monad ρ ℓ) → (𝓧 : 𝕊 {𝓤} (ρ ?)) → (𝓨 : ⟨◌⟩ {𝓤} (ρ ?) 𝓧 → 𝕊 {𝓥} (ρ ?)) → (x : T {𝓤} {ρ = ρ} {ℓ = ℓ} r 𝓧) → (x' : (x' : ⟨◌⟩ {𝓤} (ρ ?) 𝓧) → T {𝓥} {ρ = ρ} {ℓ = ℓ} r (𝓨 x')) → T {𝓤 ⊔ 𝓥} {ρ = ρ} {ℓ = ℓ} r (Sigmaₛ {𝓤, 𝓥} (ρ ?) (ρ ?) (ρ ?) (ρ ? ?) 𝓧 𝓨)

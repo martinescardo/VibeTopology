@@ -1,0 +1,22 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+
+-- OVERRIDE (hand-written), the data type 𝕊. Agda's 𝕊 nests itself in the vectors ◌^◌ of its
+-- module, [_] : 𝕊 ^ n → 𝕊, and antt has no form for a type that occurs inside another type former
+-- (NestedRecursion). As antt's documentation advises, the vectors of 𝕊 are declared beside it in
+-- one mutual block, 𝕊-vector, and [_] (spelled -'◌-') is a function that converts a vector of
+-- ◌^◌ into one of 𝕊-vector and applies the constructor 𝕊-node. Nothing in the module matches on
+-- [_]; examplesˢ holds by computation as before, since both sides compute to 𝕊-node applied to
+-- the same 𝕊-vector.
+mutual
+  pub data 𝕊 {𝓤} : Type 𝓤 where
+    𝕊-node : {n : ℕ} → (x : 𝕊-vector n) → 𝕊
+  pub data 𝕊-vector {𝓤} : ℕ → Type 𝓤 where
+    𝕊-nil : 𝕊-vector zero
+    𝕊-cons : {n : ℕ} → (x : 𝕊) → (xs : 𝕊-vector n) → 𝕊-vector (succ n)
+
+abbrev pub 𝕊-vector-of {𝓤} : {n : ℕ} → (x : ◌^◌ {𝓤, 𝓤} (𝕊 {𝓤}) n) → 𝕊-vector {𝓤} n
+𝕊-vector-of · = 𝕊-nil
+𝕊-vector-of (◌-◌ x xs) = 𝕊-cons x (𝕊-vector-of xs)
+
+abbrev pub -'◌-' {𝓤} : {n : ℕ} → (x : ◌^◌ {𝓤, 𝓤} (𝕊 {𝓤}) n) → 𝕊 {𝓤}
+-'◌-' x = 𝕊-node (𝕊-vector-of x)

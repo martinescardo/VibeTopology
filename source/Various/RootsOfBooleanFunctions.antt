@@ -2,10 +2,13 @@
 -- (TypeTopology, Agda 2.8.0). Do not edit by hand: regenerate.
 
 from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
-from VibeTopology.MLTT.Empty use 𝟘-elim
-from VibeTopology.MLTT.Id use transport, ◌⁻¹, ◌＝⟨◌⟩◌
+from VibeTopology.MLTT.Two use ₀, 𝟚
+from VibeTopology.MLTT.Id use ap
 from VibeTopology.MLTT.Identity-Type use refl, ◌＝◌
+from VibeTopology.UF.Base use ap₂
 from VibeTopology.MLTT.Pi use ◌∘◌
+from VibeTopology.MLTT.Empty use 𝟘-elim
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌, ◌＝⟨◌⟩◌
 from VibeTopology.MLTT.Sigma use Sigma, ◌×'◌
 from VibeTopology.MLTT.Two use ₀, ₁, 𝟚
 from VibeTopology.MLTT.Two-Properties use different-from-₁-equal-₀, order-𝟚-𝟚, zero-is-not-one, ₀-minimal-converse, ₁-top, ◌≤₂◌
@@ -93,6 +96,71 @@ A-property→ {n = (succ n)} f p (◌-◌ x xs) = II n f p x xs (λ x'. A-proper
 abbrev pub A𝟚-property← : (f : 𝟚 → 𝟚) → (x : (b : 𝟚) → ◌＝◌ {0} {X = 𝟚} (f b) ₁) → ◌＝◌ {0} {X = 𝟚} (A𝟚 f) ₁
 A𝟚-property← f α = α (ε𝟚 f)
 
+-- @generated E
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/E.antt)
+-- OVERRIDE (hand-written), the data type E of formulas. Its constructor 𝕗 takes a vector of
+-- formulas, a nested occurrence, which antt refuses (NestedRecursion); its documentation advises
+-- declaring the collection beside the type. So E is declared together with Es, its own vectors,
+-- in one mutual block, and 𝕗 is a function that converts a vector of _^_ by Es-of, so that every
+-- statement of the module is the one that TypeTopology states. The functions eval, 𝕔𝕠𝕟𝕤 and 𝕞𝕒𝕡,
+-- which Agda defines together with their forms on vectors, are E-eval, E-𝕔𝕠𝕟𝕤 and E-𝕞𝕒𝕡 below,
+-- recursive through E and Es, and the forms on vectors are those on Es after Es-of. Then each of
+-- Agda's clauses, at 𝕗 es and at a vector e , es, holds by computation, and so do the steps by
+-- refl of the proofs that use them.
+mutual
+  pub data E (n : ℕ) : Type 0 where
+    O : E n
+    E-node : (x : Es n n) → E n
+  pub data Es (n : ℕ) : ℕ → Type 0 where
+    Es-nil : Es n zero
+    Es-cons : {k : ℕ} → (x : E n) → (xs : Es n k) → Es n (succ k)
+
+abbrev pub Es-of : {n : ℕ} → {k : ℕ} → (x : ◌^◌ {0} (E n) k) → Es n k
+Es-of ⟨⟩ = Es-nil
+Es-of (◌-◌ x xs) = Es-cons x (Es-of xs)
+
+abbrev pub 𝕗 : {n : ℕ} → (x : ◌^◌ {0} (E n) n) → E n
+𝕗 x = E-node (Es-of x)
+
+abbrev mutual
+  pub E-eval : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → (x : E n) → 𝟚
+  E-eval f O = ₀
+  E-eval f (E-node xs) = f (E-evals f xs)
+
+  pub E-evals : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → {k : ℕ} → (xs : Es n k) → ◌^◌ {0} 𝟚 k
+  E-evals f Es-nil = ⟨⟩
+  E-evals f (Es-cons x xs) = ◌-◌ (E-eval f x) (E-evals f xs)
+
+abbrev mutual
+  pub E-𝕔𝕠𝕟𝕤 : {n : ℕ} → (e₀ : E (succ n)) → (x : E n) → E (succ n)
+  E-𝕔𝕠𝕟𝕤 e₀ O = O
+  E-𝕔𝕠𝕟𝕤 e₀ (E-node xs) = 𝕗 (◌-◌ e₀ (E-𝕔𝕠𝕟𝕤s e₀ xs))
+
+  pub E-𝕔𝕠𝕟𝕤s : {n : ℕ} → {k : ℕ} → (e₀ : E (succ n)) → (xs : Es n k) → ◌^◌ {0} (E (succ n)) k
+  E-𝕔𝕠𝕟𝕤s e₀ Es-nil = ⟨⟩
+  E-𝕔𝕠𝕟𝕤s e₀ (Es-cons x xs) = ◌-◌ (E-𝕔𝕠𝕟𝕤 e₀ x) (E-𝕔𝕠𝕟𝕤s e₀ xs)
+
+abbrev mutual
+  pub E-𝕞𝕒𝕡 : {n : ℕ} → {m : ℕ} → (f : ◌^◌ {0} (E m) n → ◌^◌ {0} (E m) m) → (x : E n) → E m
+  E-𝕞𝕒𝕡 f O = O
+  E-𝕞𝕒𝕡 f (E-node xs) = 𝕗 (f (E-𝕞𝕒𝕡s f xs))
+
+  pub E-𝕞𝕒𝕡s : {n : ℕ} → {m : ℕ} → {k : ℕ} → (f : ◌^◌ {0} (E m) n → ◌^◌ {0} (E m) m) → (xs : Es n k) → ◌^◌ {0} (E m) k
+  E-𝕞𝕒𝕡s f Es-nil = ⟨⟩
+  E-𝕞𝕒𝕡s f (Es-cons x xs) = ◌-◌ (E-𝕞𝕒𝕡 f x) (E-𝕞𝕒𝕡s f xs)
+
+-- @generated eval
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/eval.antt)
+-- OVERRIDE (hand-written): eval over the mutual copy of E, defined in E.antt.
+abbrev pub eval : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → (x : E n) → 𝟚
+eval f x = E-eval f x
+
+-- @generated evals
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/evals.antt)
+-- OVERRIDE (hand-written): evals, E-evals after Es-of, over the mutual copy of E, defined in E.antt.
+abbrev pub evals : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → {k : ℕ} → (x : ◌^◌ {0} (E n) k) → ◌^◌ {0} 𝟚 k
+evals f v = E-evals f (Es-of v)
+
 -- @generated example₂
 abbrev pub example₂ : (f : ◌^◌ {0} 𝟚 (succ (succ zero)) → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 (succ (succ zero))} (ε {n = succ (succ zero)} f) (◌-◌ {n = succ zero} (f (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩))) ⟨⟩))) (◌-◌ {n = zero} (f (◌-◌ {n = succ zero} (f (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩))) ⟨⟩))) (◌-◌ {n = zero} ₀ ⟨⟩))) ⟨⟩))
 example₂ f = refl {x = ε {n = succ (succ zero)} f}
@@ -100,6 +168,204 @@ example₂ f = refl {x = ε {n = succ (succ zero)} f}
 -- @generated example₃
 abbrev pub example₃ : (f : ◌^◌ {0} 𝟚 (succ (succ (succ zero))) → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 (succ (succ (succ zero)))} (ε {n = succ (succ (succ zero))} f) (◌-◌ {n = succ (succ zero)} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} (f (◌-◌ {n = succ (succ zero)} ₀ (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} ₀ (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} ₀ ⟨⟩)))) ⟨⟩)))
 example₃ f = refl {x = ε {n = succ (succ (succ zero))} f}
+
+-- @generated 𝕔𝕠𝕟𝕤s
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/𝕔𝕠𝕟𝕤s.antt)
+-- OVERRIDE (hand-written): 𝕔𝕠𝕟𝕤s, E-𝕔𝕠𝕟𝕤s after Es-of, over the mutual copy of E, defined in E.antt.
+abbrev pub 𝕔𝕠𝕟𝕤s : {n : ℕ} → {k : ℕ} → (x : E (succ n)) → (x' : ◌^◌ {0} (E n) k) → ◌^◌ {0} (E (succ n)) k
+𝕔𝕠𝕟𝕤s e₀ v = E-𝕔𝕠𝕟𝕤s e₀ (Es-of v)
+
+-- @generated c₀
+abbrev pub c₀ : (n : ℕ) → (rec : ◌^◌ {0} (E n) n) → E (succ n)
+c₀ n rec = 𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O rec))
+
+-- @generated ε-formula
+abbrev pub ε-formula : (n : ℕ) → ◌^◌ {0} (E n) n
+ε-formula zero = ⟨⟩
+ε-formula (succ n) = ◌-◌ {n = n} (c₀ n (ε-formula n)) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀ n (ε-formula n)) (ε-formula n))
+
+-- @generated example₃-formula
+abbrev pub example₃-formula : ◌＝◌ {0} {X = ◌^◌ {0} (E (succ (succ (succ zero)))) (succ (succ (succ zero)))} (ε-formula (succ (succ (succ zero)))) (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))
+example₃-formula = refl {x = ε-formula (succ (succ (succ zero)))}
+
+-- @generated 𝕔𝕠𝕟𝕤
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/𝕔𝕠𝕟𝕤.antt)
+-- OVERRIDE (hand-written): 𝕔𝕠𝕟𝕤 over the mutual copy of E, defined in E.antt.
+abbrev pub 𝕔𝕠𝕟𝕤 : {n : ℕ} → (x : E (succ n)) → (x' : E n) → E (succ n)
+𝕔𝕠𝕟𝕤 e₀ e = E-𝕔𝕠𝕟𝕤 e₀ e
+
+-- @generated c₀₂
+abbrev pub c₀₂ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → E k) → (rec : (◌^◌ {0} (E k) n → E k) → ◌^◌ {0} (E k) n) → E k
+c₀₂ n {k = k} f rec = f (◌-◌ {n = n} O (rec (λ x. f (◌-◌ {n = n} O x))))
+
+-- @generated εᵉ
+abbrev pub εᵉ : {n : ℕ} → {k : ℕ} → (x : ◌^◌ {0} (E k) n → E k) → ◌^◌ {0} (E k) n
+εᵉ {n = zero} {k = k} f = ⟨⟩
+εᵉ {n = (succ n)} {k = k} f = ◌-◌ {n = n} (c₀₂ n {k = k} f (λ x. εᵉ {n = n} {k = k} x)) (εᵉ {n = n} {k = k} (λ x. f (◌-◌ {n = n} (c₀₂ n {k = k} f (λ x'. εᵉ {n = n} {k = k} x')) x)))
+
+-- @generated ε-formula'
+abbrev pub ε-formula' : (n : ℕ) → ◌^◌ {0} (E n) n
+ε-formula' n = εᵉ {n = n} {k = n} 𝕗
+
+-- @generated example₃-formula'
+abbrev pub example₃-formula' : ◌＝◌ {0} {X = ◌^◌ {0} (E (succ (succ (succ zero)))) (succ (succ (succ zero)))} (ε-formula' (succ (succ (succ zero)))) (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} (𝕗 (◌-◌ {n = succ (succ zero)} O (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = succ zero} O (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))) (◌-◌ {n = zero} O ⟨⟩)))) ⟨⟩)))
+example₃-formula' = refl {x = ε-formula' (succ (succ (succ zero)))}
+
+-- @generated formulas-agreement₃
+abbrev pub formulas-agreement₃ : ◌＝◌ {0} {X = ◌^◌ {0} (E (succ (succ (succ zero)))) (succ (succ (succ zero)))} (ε-formula' (succ (succ (succ zero)))) (ε-formula (succ (succ (succ zero))))
+formulas-agreement₃ = refl {x = ε-formula' (succ (succ (succ zero)))}
+
+-- @generated formulas-agreement₄
+abbrev pub formulas-agreement₄ : ◌＝◌ {0} {X = ◌^◌ {0} (E (succ (succ (succ (succ zero))))) (succ (succ (succ (succ zero))))} (ε-formula' (succ (succ (succ (succ zero))))) (ε-formula (succ (succ (succ (succ zero)))))
+formulas-agreement₄ = refl {x = ε-formula' (succ (succ (succ (succ zero))))}
+
+-- @generated II₆
+abbrev pub II₆ : (n : ℕ) → (rec : ◌＝◌ {0} {X = ◌^◌ {0} (E n) n} (ε-formula' n) (ε-formula n)) → ◌＝◌ {0} {X = E (succ n)} (𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula' n)))) (𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n))))
+II₆ n rec = ap {0, 0} {X = ◌^◌ {0} (E n) n} {Y = E (succ n)} (λ x. 𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O x))) {x = ε-formula' n} {x' = ε-formula n} rec
+
+-- @generated c₁₁
+abbrev pub c₁₁ : (n : ℕ) → E (succ n)
+c₁₁ n = 𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n)))
+
+-- @generated 𝕞𝕒𝕡s
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/𝕞𝕒𝕡s.antt)
+-- OVERRIDE (hand-written): 𝕞𝕒𝕡s, E-𝕞𝕒𝕡s after Es-of, over the mutual copy of E, defined in E.antt.
+abbrev pub 𝕞𝕒𝕡s : {n : ℕ} → {m : ℕ} → {k : ℕ} → (f : ◌^◌ {0} (E m) n → ◌^◌ {0} (E m) m) → (x : ◌^◌ {0} (E n) k) → ◌^◌ {0} (E m) k
+𝕞𝕒𝕡s f v = E-𝕞𝕒𝕡s f (Es-of v)
+
+-- @generated 𝕞𝕒𝕡
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/𝕞𝕒𝕡.antt)
+-- OVERRIDE (hand-written): 𝕞𝕒𝕡 over the mutual copy of E, defined in E.antt.
+abbrev pub 𝕞𝕒𝕡 : {n : ℕ} → {m : ℕ} → (f : ◌^◌ {0} (E m) n → ◌^◌ {0} (E m) m) → (x : E n) → E m
+𝕞𝕒𝕡 f e = E-𝕞𝕒𝕡 f e
+
+-- @generated 𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤.antt)
+-- OVERRIDE (hand-written): Agda's proof over the mutual copy of E (see E.antt), with the statement
+-- for the vector of a formula stated over Es; 𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s keeps its own clauses.
+abbrev mutual
+  pub E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 : {n : ℕ} → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = E (succ n)} (E-𝕞𝕒𝕡 (λ v. ◌-◌ e₀ v) e) (E-𝕔𝕠𝕟𝕤 e₀ e)
+  E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 e₀ O = refl {x = O}
+  E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 {n = n} e₀ (E-node xs) = ap {0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = E (succ n)} (λ w. 𝕗 (◌-◌ e₀ w)) (E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s e₀ xs)
+
+  pub E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s : {n : ℕ} → (e₀ : E (succ n)) → {k : ℕ} → (xs : Es n k) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) k} (E-𝕞𝕒𝕡s (λ v. ◌-◌ e₀ v) xs) (E-𝕔𝕠𝕟𝕤s e₀ xs)
+  E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s e₀ Es-nil = refl {x = ⟨⟩}
+  E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s {n = n} e₀ (Es-cons {k = j} x xs) = ap₂ {0, 0, 0} {X = E (succ n)} {Y = ◌^◌ {0} (E (succ n)) j} {Z = ◌^◌ {0} (E (succ n)) (succ j)} (λ a w. ◌-◌ a w) (E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 e₀ x) (E-𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s e₀ xs)
+
+abbrev pub 𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 : {n : ℕ} → (k : ℕ) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = E (succ n)} (𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} e₀) e) (𝕔𝕠𝕟𝕤 {n = n} e₀ e)
+𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 k e₀ e = E-𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 e₀ e
+
+-- @generated 𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s
+abbrev pub 𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s : {n : ℕ} → {k : ℕ} → (e₀ : E (succ n)) → (es' : ◌^◌ {0} (E n) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) k} (𝕞𝕒𝕡s {n = n} {m = succ n} {k = k} (cons {0} {X = E (succ n)} {n = n} e₀) es') (𝕔𝕠𝕟𝕤s {n = n} {k = k} e₀ es')
+𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s {n = n} e₀ ⟨⟩ = refl {x = 𝕞𝕒𝕡s {n = n} {m = succ n} {k = zero} (cons {0} {X = E (succ n)} {n = n} e₀) ⟨⟩}
+𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s {n = n} e₀ (◌-◌ {n = n'} e es') = ap₂ {0, 0, 0} {X = E (succ n)} {Y = ◌^◌ {0} (E (succ n)) n'} {Z = ◌^◌ {0} (E (succ n)) (succ n')} (◌-◌ {n = n'}) {x₀ = 𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} e₀) e} {x₁ = 𝕔𝕠𝕟𝕤 {n = n} e₀ e} {y₀ = 𝕞𝕒𝕡s {n = n} {m = succ n} {k = n'} (cons {0} {X = E (succ n)} {n = n} e₀) es'} {y₁ = 𝕔𝕠𝕟𝕤s {n = n} {k = n'} e₀ es'} (𝕞𝕒𝕡-cons-𝕔𝕠𝕟𝕤 {n = n} (succ n') e₀ e) (𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s {n = n} {k = n'} e₀ es')
+
+-- @generated c₁
+abbrev pub c₁ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → E (succ n)
+c₁ n {k = k} f = 𝕗 (◌-◌ {n = n} O (εᵉ {n = n} {k = succ n} (λ x. 𝕗 (◌-◌ {n = n} O x))))
+
+-- @generated IV₁
+abbrev pub IV₁ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → (rec : (f' : ◌^◌ {0} (E (succ n)) n → ◌^◌ {0} (E (succ n)) (succ n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) n} (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (𝕞𝕒𝕡s {n = succ n} {m = k} {k = n} f (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (◌-◌ {n = n} (c₁ n {k = k} f)) (εᵉ {n = n} {k = n} 𝕗)))) (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (𝕞𝕒𝕡s {n = succ n} {m = k} {k = n} f (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (◌-◌ {n = n} (c₁ n {k = k} f))))))
+IV₁ n {k = k} f rec = let r = εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (◌-◌ {n = n} (c₁ n {k = k} f))) in let r' = 𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (◌-◌ {n = n} (c₁ n {k = k} f)) (εᵉ {n = n} {k = n} 𝕗) in ap {0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E k) (succ n)} (λ x. ◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (𝕞𝕒𝕡s {n = succ n} {m = k} {k = n} f x)) {x = r'} {x' = r} (◌⁻¹ {0} {X = ◌^◌ {0} (E (succ n)) n} {x = r} {y = r'} (rec (◌-◌ {n = n} (c₁ n {k = k} f))))
+
+-- @generated 𝕞𝕒𝕡-𝕞𝕒𝕡
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/𝕞𝕒𝕡-𝕞𝕒𝕡.antt)
+-- OVERRIDE (hand-written): Agda's proof over the mutual copy of E (see E.antt), with the statement
+-- for the vector of a formula stated over Es; 𝕞𝕒𝕡-𝕞𝕒𝕡s keeps its own clauses.
+abbrev mutual
+  pub E-𝕞𝕒𝕡-𝕞𝕒𝕡 : {n : ℕ} → {m : ℕ} → (f : ◌^◌ {0} (E m) (succ n) → ◌^◌ {0} (E m) m) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = E m} (E-𝕞𝕒𝕡 f (E-𝕞𝕒𝕡 (λ v. ◌-◌ e₀ v) e)) (E-𝕞𝕒𝕡 (λ v. f (◌-◌ (E-𝕞𝕒𝕡 f e₀) v)) e)
+  E-𝕞𝕒𝕡-𝕞𝕒𝕡 f e₀ O = refl {x = O}
+  E-𝕞𝕒𝕡-𝕞𝕒𝕡 {n = n} {m = m} f e₀ (E-node xs) = ap {0, 0} {X = ◌^◌ {0} (E m) n} {Y = E m} (λ w. 𝕗 (f (◌-◌ (E-𝕞𝕒𝕡 f e₀) w))) (E-𝕞𝕒𝕡-𝕞𝕒𝕡s f e₀ xs)
+
+  pub E-𝕞𝕒𝕡-𝕞𝕒𝕡s : {n : ℕ} → {m : ℕ} → (f : ◌^◌ {0} (E m) (succ n) → ◌^◌ {0} (E m) m) → (e₀ : E (succ n)) → {k : ℕ} → (xs : Es n k) → ◌＝◌ {0} {X = ◌^◌ {0} (E m) k} (𝕞𝕒𝕡s {n = succ n} {m = m} {k = k} f (E-𝕞𝕒𝕡s (λ v. ◌-◌ e₀ v) xs)) (E-𝕞𝕒𝕡s (λ v. f (◌-◌ (E-𝕞𝕒𝕡 f e₀) v)) xs)
+  E-𝕞𝕒𝕡-𝕞𝕒𝕡s f e₀ Es-nil = refl {x = ⟨⟩}
+  E-𝕞𝕒𝕡-𝕞𝕒𝕡s {n = n} {m = m} f e₀ (Es-cons {k = j} x xs) = ap₂ {0, 0, 0} {X = E m} {Y = ◌^◌ {0} (E m) j} {Z = ◌^◌ {0} (E m) (succ j)} (λ a w. ◌-◌ a w) (E-𝕞𝕒𝕡-𝕞𝕒𝕡 f e₀ x) (E-𝕞𝕒𝕡-𝕞𝕒𝕡s f e₀ xs)
+
+abbrev pub 𝕞𝕒𝕡-𝕞𝕒𝕡 : {n : ℕ} → {m : ℕ} → (f : ◌^◌ {0} (E m) (succ n) → ◌^◌ {0} (E m) m) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = E m} (𝕞𝕒𝕡 {n = succ n} {m = m} f (𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} e₀) e)) (𝕞𝕒𝕡 {n = n} {m = m} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E m) n} {Y = ◌^◌ {0} (E m) (succ n)} {Z = λ x. ◌^◌ {0} (E m) m} f (cons {0} {X = E m} {n = n} (𝕞𝕒𝕡 {n = succ n} {m = m} f e₀))) e)
+𝕞𝕒𝕡-𝕞𝕒𝕡 f e₀ e = E-𝕞𝕒𝕡-𝕞𝕒𝕡 f e₀ e
+
+-- @generated 𝕞𝕒𝕡-𝕞𝕒𝕡s
+abbrev pub 𝕞𝕒𝕡-𝕞𝕒𝕡s : {n : ℕ} → {m : ℕ} → {k : ℕ} → (f : ◌^◌ {0} (E m) (succ n) → ◌^◌ {0} (E m) m) → (e₀ : E (succ n)) → (es' : ◌^◌ {0} (E n) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E m) k} (𝕞𝕒𝕡s {n = succ n} {m = m} {k = k} f (𝕞𝕒𝕡s {n = n} {m = succ n} {k = k} (cons {0} {X = E (succ n)} {n = n} e₀) es')) (𝕞𝕒𝕡s {n = n} {m = m} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E m) n} {Y = ◌^◌ {0} (E m) (succ n)} {Z = λ x. ◌^◌ {0} (E m) m} f (cons {0} {X = E m} {n = n} (𝕞𝕒𝕡 {n = succ n} {m = m} f e₀))) es')
+𝕞𝕒𝕡-𝕞𝕒𝕡s {n = n} {m = m} f e₀ ⟨⟩ = refl {x = 𝕞𝕒𝕡s {n = succ n} {m = m} {k = zero} f (𝕞𝕒𝕡s {n = n} {m = succ n} {k = zero} (cons {0} {X = E (succ n)} {n = n} e₀) ⟨⟩)}
+𝕞𝕒𝕡-𝕞𝕒𝕡s {n = n} {m = m} f e₀ (◌-◌ {n = n'} e es') = let r = ◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E m) n} {Y = ◌^◌ {0} (E m) (succ n)} {Z = λ x. ◌^◌ {0} (E m) m} f (cons {0} {X = E m} {n = n} (𝕞𝕒𝕡 {n = succ n} {m = m} f e₀)) in ap₂ {0, 0, 0} {X = E m} {Y = ◌^◌ {0} (E m) n'} {Z = ◌^◌ {0} (E m) (succ n')} (◌-◌ {n = n'}) {x₀ = 𝕞𝕒𝕡 {n = succ n} {m = m} f (𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} e₀) e)} {x₁ = 𝕞𝕒𝕡 {n = n} {m = m} r e} {y₀ = 𝕞𝕒𝕡s {n = succ n} {m = m} {k = n'} f (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n'} (cons {0} {X = E (succ n)} {n = n} e₀) es')} {y₁ = 𝕞𝕒𝕡s {n = n} {m = m} {k = n'} r es'} (𝕞𝕒𝕡-𝕞𝕒𝕡 {n = n} {m = m} f e₀ e) (𝕞𝕒𝕡-𝕞𝕒𝕡s {n = n} {m = m} {k = n'} f e₀ es')
+
+-- @generated III₂
+abbrev pub III₂ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) (succ n)} {Z = λ x. ◌^◌ {0} (E k) k} f (cons {0} {X = E k} {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)))) (εᵉ {n = n} {k = n} 𝕗))) (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (𝕞𝕒𝕡s {n = succ n} {m = k} {k = n} f (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (cons {0} {X = E (succ n)} {n = n} (c₁ n {k = k} f)) (εᵉ {n = n} {k = n} 𝕗))))
+III₂ n {k = k} f = let r = 𝕞𝕒𝕡s {n = n} {m = k} {k = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) (succ n)} {Z = λ x. ◌^◌ {0} (E k) k} f (cons {0} {X = E k} {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)))) (εᵉ {n = n} {k = n} 𝕗) in let r' = 𝕞𝕒𝕡s {n = succ n} {m = k} {k = n} f (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (cons {0} {X = E (succ n)} {n = n} (c₁ n {k = k} f)) (εᵉ {n = n} {k = n} 𝕗)) in ap {0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f))) {x = r} {x' = r'} (◌⁻¹ {0} {X = ◌^◌ {0} (E k) n} {x = r'} {y = r} (𝕞𝕒𝕡-𝕞𝕒𝕡s {n = n} {m = k} {k = n} f (c₁ n {k = k} f) (εᵉ {n = n} {k = n} 𝕗)))
+
+-- @generated II₅
+abbrev pub II₅ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → (rec : (f' : ◌^◌ {0} (E k) n → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) n} (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 (λ x. f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x))))) (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} (λ x. f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x)) (εᵉ {n = n} {k = n} 𝕗)))
+II₅ n {k = k} f rec = ap {0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f))) {x = εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 (λ x. f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x)))} {x' = 𝕞𝕒𝕡s {n = n} {m = k} {k = n} (λ x. f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x)) (εᵉ {n = n} {k = n} 𝕗)} (rec (λ x. f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x)))
+
+-- @generated III₁
+abbrev pub III₁ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → (rec : (f' : ◌^◌ {0} (E (succ n)) n → ◌^◌ {0} (E (succ n)) (succ n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) n} (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → ◌＝◌ {0} {X = E k} (𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕗 (◌-◌ {n = n} O (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (◌-◌ {n = n} O) (εᵉ {n = n} {k = n} 𝕗))))) (𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕗 (◌-◌ {n = n} O (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (◌-◌ {n = n} O))))))
+III₁ n {k = k} f rec = let r = εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (◌-◌ {n = n} O)) in let r' = 𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (◌-◌ {n = n} O) (εᵉ {n = n} {k = n} 𝕗) in ap {0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = E k} (λ x. 𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕗 (◌-◌ {n = n} O x))) {x = r'} {x' = r} (◌⁻¹ {0} {X = ◌^◌ {0} (E (succ n)) n} {x = r} {y = r'} (rec (◌-◌ {n = n} O)))
+
+-- @generated II₄
+abbrev pub II₄ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = E k} (𝕞𝕒𝕡 {n = n} {m = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) (succ n)} {Z = λ x. ◌^◌ {0} (E k) k} f (cons {0} {X = E k} {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f O))) (𝕗 (εᵉ {n = n} {k = n} 𝕗))) (𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} O) (𝕗 (εᵉ {n = n} {k = n} 𝕗))))
+II₄ n {k = k} f = ◌⁻¹ {0} {X = E k} {x = 𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} O) (𝕗 (εᵉ {n = n} {k = n} 𝕗)))} {y = 𝕞𝕒𝕡 {n = n} {m = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) (succ n)} {Z = λ x. ◌^◌ {0} (E k) k} f (cons {0} {X = E k} {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f O))) (𝕗 (εᵉ {n = n} {k = n} 𝕗))} (𝕞𝕒𝕡-𝕞𝕒𝕡 {n = n} {m = k} f O (𝕗 (εᵉ {n = n} {k = n} 𝕗)))
+
+-- @generated I₄
+abbrev pub I₄ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → (rec : (f' : ◌^◌ {0} (E k) n → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) n} (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → ◌＝◌ {0} {X = E k} (𝕗 (f (◌-◌ {n = n} O (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 (λ x. f (◌-◌ {n = n} O x))))))) (𝕗 (f (◌-◌ {n = n} O (𝕞𝕒𝕡s {n = n} {m = k} {k = n} (λ x. f (◌-◌ {n = n} O x)) (εᵉ {n = n} {k = n} 𝕗)))))
+I₄ n {k = k} f rec = ap {0, 0} {X = ◌^◌ {0} (E k) n} {Y = E k} (λ x. 𝕗 (f (◌-◌ {n = n} O x))) {x = εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 (λ x. f (◌-◌ {n = n} O x)))} {x' = 𝕞𝕒𝕡s {n = n} {m = k} {k = n} (λ x. f (◌-◌ {n = n} O x)) (εᵉ {n = n} {k = n} 𝕗)} (rec (λ x. f (◌-◌ {n = n} O x)))
+
+-- @generated c₀₃
+abbrev pub c₀₃ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → E k
+c₀₃ n {k = k} f = 𝕗 (f (◌-◌ {n = n} O (εᵉ {n = n} {k = k} (λ x. 𝕗 (f (◌-◌ {n = n} O x))))))
+
+-- @generated c₀-property₁
+abbrev pub c₀-property₁ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → (rec1 : (f' : ◌^◌ {0} (E k) n → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) n} (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → (rec2 : (f' : ◌^◌ {0} (E (succ n)) n → ◌^◌ {0} (E (succ n)) (succ n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) n} (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → ◌＝◌ {0} {X = E k} (c₀₃ n {k = k} f) (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f))
+c₀-property₁ n {k = k} f rec1 rec2 = ◌＝⟨◌⟩◌ {0} {X = E k} (𝕗 (f (◌-◌ {n = n} O (εᵉ {n = n} {k = k} (λ x. 𝕗 (f (◌-◌ {n = n} O x))))))) {y = 𝕗 (f (◌-◌ {n = n} O (𝕞𝕒𝕡s {n = n} {m = k} {k = n} (λ x. f (◌-◌ {n = n} O x)) (εᵉ {n = n} {k = n} 𝕗))))} {z = 𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)} (I₄ n {k = k} f rec1) (◌＝⟨◌⟩◌ {0} {X = E k} (𝕞𝕒𝕡 {n = n} {m = k} (λ x. f (◌-◌ {n = n} O x)) (𝕗 (εᵉ {n = n} {k = n} 𝕗))) {y = 𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕞𝕒𝕡 {n = n} {m = succ n} (cons {0} {X = E (succ n)} {n = n} O) (𝕗 (εᵉ {n = n} {k = n} 𝕗)))} {z = 𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)} (II₄ n {k = k} f) (◌＝⟨◌⟩◌ {0} {X = E k} (𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕗 (◌-◌ {n = n} O (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (◌-◌ {n = n} O) (εᵉ {n = n} {k = n} 𝕗))))) {y = 𝕞𝕒𝕡 {n = succ n} {m = k} f (𝕗 (◌-◌ {n = n} O (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (◌-◌ {n = n} O)))))} {z = 𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)} (III₁ n {k = k} f rec2) (refl {x = 𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)})))
+
+-- @generated I₅
+abbrev pub I₅ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → (rec1 : (f' : ◌^◌ {0} (E k) n → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) n} (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → (rec2 : (f' : ◌^◌ {0} (E (succ n)) n → ◌^◌ {0} (E (succ n)) (succ n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) n} (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (c₀₃ n {k = k} f) (εᵉ {n = n} {k = k} (λ x. 𝕗 (f (◌-◌ {n = n} (c₀₃ n {k = k} f) x))))) (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (εᵉ {n = n} {k = k} (λ x. 𝕗 (f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x)))))
+I₅ n {k = k} f rec1 rec2 = ap {0, 0} {X = E k} {Y = ◌^◌ {0} (E k) (succ n)} (λ x. ◌-◌ {n = n} x (εᵉ {n = n} {k = k} (λ x'. 𝕗 (f (◌-◌ {n = n} x x'))))) {x = c₀₃ n {k = k} f} {x' = 𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)} (c₀-property₁ n {k = k} f rec1 rec2)
+
+-- @generated γ₃
+abbrev pub γ₃ : (n : ℕ) → {k : ℕ} → (f : ◌^◌ {0} (E k) (succ n) → ◌^◌ {0} (E k) k) → (rec1 : (f' : ◌^◌ {0} (E k) n → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) n} (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → (rec2 : (f' : ◌^◌ {0} (E (succ n)) n → ◌^◌ {0} (E (succ n)) (succ n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) n} (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 f')) (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} f' (εᵉ {n = n} {k = n} 𝕗))) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (εᵉ {n = succ n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) (succ n)} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f)) (𝕞𝕒𝕡s {n = succ n} {m = k} {k = succ n} f (εᵉ {n = succ n} {k = succ n} 𝕗))
+γ₃ n {k = k} f rec1 rec2 = let r = 𝕞𝕒𝕡s {n = succ n} {m = k} {k = succ n} f (εᵉ {n = succ n} {k = succ n} 𝕗) in let r' = 𝕞𝕒𝕡s {n = succ n} {m = k} {k = n} f (𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (cons {0} {X = E (succ n)} {n = n} (c₁ n {k = k} f)) (εᵉ {n = n} {k = n} 𝕗)) in let r'' = 𝕞𝕒𝕡s {n = n} {m = k} {k = n} (λ x. f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x)) (εᵉ {n = n} {k = n} 𝕗) in let r''' = εᵉ {n = n} {k = k} (λ x. 𝕗 (f (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) x))) in ◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (εᵉ {n = succ n} {k = k} (λ x. 𝕗 (f x))) {y = ◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) r'''} {z = r} (I₅ n {k = k} f rec1 rec2) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) r''') {y = ◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) r''} {z = r} (II₅ n {k = k} f rec1) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) r'') {y = ◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) r'} {z = r} (III₂ n {k = k} f) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} (E k) (succ n)} (◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) r') {y = ◌-◌ {n = n} (𝕞𝕒𝕡 {n = succ n} {m = k} f (c₁ n {k = k} f)) (𝕞𝕒𝕡s {n = succ n} {m = k} {k = n} f (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (◌-◌ {n = n} (c₁ n {k = k} f)))))} {z = r} (IV₁ n {k = k} f rec2) (refl {x = r}))))
+
+-- @generated unroll-εᵉ-lemma
+abbrev pub unroll-εᵉ-lemma : {n : ℕ} → {k : ℕ} → (f : ◌^◌ {0} (E k) n → ◌^◌ {0} (E k) k) → ◌＝◌ {0} {X = ◌^◌ {0} (E k) n} (εᵉ {n = n} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) n} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f)) (𝕞𝕒𝕡s {n = n} {m = k} {k = n} f (εᵉ {n = n} {k = n} 𝕗))
+unroll-εᵉ-lemma {n = zero} {k = k} f = refl {x = εᵉ {n = zero} {k = k} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E k) zero} {Y = ◌^◌ {0} (E k) k} {Z = λ x. E k} 𝕗 f)}
+unroll-εᵉ-lemma {n = (succ n)} {k = k} f = γ₃ n {k = k} f (λ f'. unroll-εᵉ-lemma {n = n} {k = k} f') (λ f'. unroll-εᵉ-lemma {n = n} {k = succ n} f')
+
+-- @generated unroll-εᵉ
+abbrev pub unroll-εᵉ : {n : ℕ} → (e₀ : E (succ n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) n} (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (cons {0} {X = E (succ n)} {n = n} e₀))) (𝕔𝕠𝕟𝕤s {n = n} {k = n} e₀ (εᵉ {n = n} {k = n} 𝕗))
+unroll-εᵉ {n = n} e₀ = ◌∙◌ {0} {X = ◌^◌ {0} (E (succ n)) n} {x = εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (cons {0} {X = E (succ n)} {n = n} e₀))} {y = 𝕞𝕒𝕡s {n = n} {m = succ n} {k = n} (◌-◌ {n = n} e₀) (εᵉ {n = n} {k = n} 𝕗)} {z = 𝕔𝕠𝕟𝕤s {n = n} {k = n} e₀ (εᵉ {n = n} {k = n} 𝕗)} (unroll-εᵉ-lemma {n = n} {k = succ n} (◌-◌ {n = n} e₀)) (𝕞𝕒𝕡s-cons-𝕔𝕠𝕟𝕤s {n = n} {k = n} e₀ (εᵉ {n = n} {k = n} 𝕗))
+
+-- @generated I₆
+abbrev pub I₆ : (n : ℕ) → ◌＝◌ {0} {X = E (succ n)} (𝕗 (◌-◌ {n = n} O (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (cons {0} {X = E (succ n)} {n = n} O))))) (𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (εᵉ {n = n} {k = n} 𝕗))))
+I₆ n = ap {0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = E (succ n)} (λ x. 𝕗 (◌-◌ {n = n} O x)) {x = εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (cons {0} {X = E (succ n)} {n = n} O))} {x' = 𝕔𝕠𝕟𝕤s {n = n} {k = n} O (εᵉ {n = n} {k = n} 𝕗)} (unroll-εᵉ {n = n} O)
+
+-- @generated c₀₄
+abbrev pub c₀₄ : (n : ℕ) → E (succ n)
+c₀₄ n = 𝕗 (◌-◌ {n = n} O (εᵉ {n = n} {k = succ n} (λ x. 𝕗 (◌-◌ {n = n} O x))))
+
+-- @generated c₀-property₂
+abbrev pub c₀-property₂ : (n : ℕ) → (rec : ◌＝◌ {0} {X = ◌^◌ {0} (E n) n} (ε-formula' n) (ε-formula n)) → ◌＝◌ {0} {X = E (succ n)} (c₀₄ n) (c₁₁ n)
+c₀-property₂ n rec = ◌＝⟨◌⟩◌ {0} {X = E (succ n)} (𝕗 (◌-◌ {n = n} O (εᵉ {n = n} {k = succ n} (λ x. 𝕗 (◌-◌ {n = n} O x))))) {y = 𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (εᵉ {n = n} {k = n} 𝕗)))} {z = c₁₁ n} (I₆ n) (◌＝⟨◌⟩◌ {0} {X = E (succ n)} (𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (εᵉ {n = n} {k = n} 𝕗)))) {y = 𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n)))} {z = c₁₁ n} (II₆ n rec) (refl {x = 𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n)))}))
+
+-- @generated III₃
+abbrev pub III₃ : (n : ℕ) → (rec : ◌＝◌ {0} {X = ◌^◌ {0} (E n) n} (ε-formula' n) (ε-formula n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) (succ n)} (◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (ε-formula n))) (◌-◌ {n = n} (c₁₁ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₁₁ n) (ε-formula n)))
+III₃ n rec = ap {0, 0} {X = E (succ n)} {Y = ◌^◌ {0} (E (succ n)) (succ n)} (λ x. ◌-◌ {n = n} x (𝕔𝕠𝕟𝕤s {n = n} {k = n} x (ε-formula n))) {x = c₀₄ n} {x' = c₁₁ n} (c₀-property₂ n rec)
+
+-- @generated II₇
+abbrev pub II₇ : (n : ℕ) → (rec : ◌＝◌ {0} {X = ◌^◌ {0} (E n) n} (ε-formula' n) (ε-formula n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) (succ n)} (◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (ε-formula' n))) (◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (ε-formula n)))
+II₇ n rec = ap {0, 0} {X = ◌^◌ {0} (E n) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} (λ x. ◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) x)) {x = ε-formula' n} {x' = ε-formula n} rec
+
+-- @generated I₇
+abbrev pub I₇ : (n : ℕ) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) (succ n)} (◌-◌ {n = n} (c₀₄ n) (εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (cons {0} {X = E (succ n)} {n = n} (c₀₄ n))))) (◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (εᵉ {n = n} {k = n} 𝕗)))
+I₇ n = ap {0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} (◌-◌ {n = n} (c₀₄ n)) {x = εᵉ {n = n} {k = succ n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} (E (succ n)) n} {Y = ◌^◌ {0} (E (succ n)) (succ n)} {Z = λ x. E (succ n)} 𝕗 (cons {0} {X = E (succ n)} {n = n} (c₀₄ n)))} {x' = 𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (εᵉ {n = n} {k = n} 𝕗)} (unroll-εᵉ {n = n} (c₀₄ n))
+
+-- @generated γ₄
+abbrev pub γ₄ : (n : ℕ) → (rec : ◌＝◌ {0} {X = ◌^◌ {0} (E n) n} (ε-formula' n) (ε-formula n)) → ◌＝◌ {0} {X = ◌^◌ {0} (E (succ n)) (succ n)} (ε-formula' (succ n)) (ε-formula (succ n))
+γ₄ n rec = ◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} (E (succ n)) (succ n)} (εᵉ {n = succ n} {k = succ n} 𝕗) {y = ◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (εᵉ {n = n} {k = n} 𝕗))} {z = ε-formula (succ n)} (I₇ n) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} (E (succ n)) (succ n)} (◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (εᵉ {n = n} {k = n} 𝕗))) {y = ◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (ε-formula n))} {z = ε-formula (succ n)} (II₇ n rec) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} (E (succ n)) (succ n)} (◌-◌ {n = n} (c₀₄ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₄ n) (ε-formula n))) {y = ◌-◌ {n = n} (c₁₁ n) (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₁₁ n) (ε-formula n))} {z = ε-formula (succ n)} (III₃ n rec) (refl {x = ε-formula (succ n)})))
+
+-- @generated formulas-are-equal
+abbrev pub formulas-are-equal : (n : ℕ) → ◌＝◌ {0} {X = ◌^◌ {0} (E n) n} (ε-formula' n) (ε-formula n)
+formulas-are-equal zero = refl {x = ε-formula' zero}
+formulas-are-equal (succ n) = γ₄ n (formulas-are-equal n)
 
 -- @generated has-root
 abbrev pub has-root {𝓤} : {X : ◌̇ {𝓤}} → (x : X → 𝟚) → ◌̇ {𝓤}
@@ -125,6 +391,88 @@ abbrev pub ε-gives-putative-root : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → �
 abbrev pub b₀₂ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → 𝟚
 b₀₂ n f = f (◌-◌ {n = n} ₀ (ε {n = n} (λ x. f (◌-◌ {n = n} ₀ x))))
 
+-- @generated es
+abbrev pub es : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → ◌^◌ {0} (E n) n
+es n f = ε-formula n
+
+-- @generated IV
+abbrev pub IV : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (rec : (f' : ◌^◌ {0} 𝟚 n → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f' {k = n} (ε-formula n)) (ε {n = n} f')) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f) (evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (b₀₂ n f))) {k = n} (es n f))) (◌-◌ {n = n} (b₀₂ n f) (ε {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (b₀₂ n f)))))
+IV n f rec = let r = ◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (b₀₂ n f)) in ap {0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f)) {x = evals {n = n} r {k = n} (es n f)} {x' = ε {n = n} r} (rec (λ x. f (◌-◌ {n = n} (b₀₂ n f) x)))
+
+-- @generated II₂
+abbrev pub II₂ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (rec : (f' : ◌^◌ {0} 𝟚 n → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f' {k = n} (ε-formula n)) (ε {n = n} f')) → ◌＝◌ {0} {X = 𝟚} (f (◌-◌ {n = n} ₀ (evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} ₀)) {k = n} (es n f)))) (f (◌-◌ {n = n} ₀ (ε {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} ₀)))))
+II₂ n f rec = let r = ◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} ₀) in ap {0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = 𝟚} (λ x. f (◌-◌ {n = n} ₀ x)) {x = evals {n = n} r {k = n} (es n f)} {x' = ε {n = n} r} (rec (λ x. f (◌-◌ {n = n} ₀ x)))
+
+-- @generated 𝕔𝕠𝕟𝕤-behaviour
+-- OVERRIDE (hand-written: overrides/Various.RootsOfBooleanFunctions/𝕔𝕠𝕟𝕤-behaviour.antt)
+-- OVERRIDE (hand-written): Agda's proof over the mutual copy of E (see E.antt), with the statement
+-- for the vector of a formula stated over Es; 𝕔𝕠𝕟𝕤s-behaviour keeps its own clauses.
+abbrev mutual
+  pub E-𝕔𝕠𝕟𝕤-behaviour : {n : ℕ} → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = 𝟚} (eval {n = succ n} f (𝕔𝕠𝕟𝕤 {n = n} e₀ e)) (E-eval (λ x. f (◌-◌ (E-eval f e₀) x)) e)
+  E-𝕔𝕠𝕟𝕤-behaviour f e₀ O = refl {x = ₀}
+  E-𝕔𝕠𝕟𝕤-behaviour {n = n} f e₀ (E-node xs) = ap {0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = 𝟚} (λ v. f (◌-◌ (E-eval f e₀) v)) (E-𝕔𝕠𝕟𝕤s-behaviour f e₀ xs)
+
+  pub E-𝕔𝕠𝕟𝕤s-behaviour : {n : ℕ} → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (e₀ : E (succ n)) → {k : ℕ} → (xs : Es n k) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 k} (evals {n = succ n} f {k = k} (E-𝕔𝕠𝕟𝕤s e₀ xs)) (E-evals (λ x. f (◌-◌ (E-eval f e₀) x)) xs)
+  E-𝕔𝕠𝕟𝕤s-behaviour f e₀ Es-nil = refl {x = ⟨⟩}
+  E-𝕔𝕠𝕟𝕤s-behaviour f e₀ (Es-cons {k = j} x xs) = ap₂ {0, 0, 0} {X = 𝟚} {Y = ◌^◌ {0} 𝟚 j} {Z = ◌^◌ {0} 𝟚 (succ j)} (λ a v. ◌-◌ a v) (E-𝕔𝕠𝕟𝕤-behaviour f e₀ x) (E-𝕔𝕠𝕟𝕤s-behaviour f e₀ xs)
+
+abbrev pub 𝕔𝕠𝕟𝕤-behaviour : {n : ℕ} → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (e₀ : E (succ n)) → (e : E n) → ◌＝◌ {0} {X = 𝟚} (eval {n = succ n} f (𝕔𝕠𝕟𝕤 {n = n} e₀ e)) (eval {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f e₀))) e)
+𝕔𝕠𝕟𝕤-behaviour f e₀ e = E-𝕔𝕠𝕟𝕤-behaviour f e₀ e
+
+-- @generated 𝕔𝕠𝕟𝕤s-behaviour
+abbrev pub 𝕔𝕠𝕟𝕤s-behaviour : {n : ℕ} → {k : ℕ} → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (e₀ : E (succ n)) → (es' : ◌^◌ {0} (E n) k) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 k} (evals {n = succ n} f {k = k} (𝕔𝕠𝕟𝕤s {n = n} {k = k} e₀ es')) (evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f e₀))) {k = k} es')
+𝕔𝕠𝕟𝕤s-behaviour {n = n} f e₀ ⟨⟩ = refl {x = evals {n = succ n} f {k = zero} (𝕔𝕠𝕟𝕤s {n = n} {k = zero} e₀ ⟨⟩)}
+𝕔𝕠𝕟𝕤s-behaviour {n = n} f e₀ (◌-◌ {n = n'} e es') = let r = ◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f e₀)) in ap₂ {0, 0, 0} {X = 𝟚} {Y = ◌^◌ {0} 𝟚 n'} {Z = ◌^◌ {0} 𝟚 (succ n')} (◌-◌ {n = n'}) {x₀ = eval {n = succ n} f (𝕔𝕠𝕟𝕤 {n = n} e₀ e)} {x₁ = eval {n = n} r e} {y₀ = evals {n = succ n} f {k = n'} (𝕔𝕠𝕟𝕤s {n = n} {k = n'} e₀ es')} {y₁ = evals {n = n} r {k = n'} es'} (𝕔𝕠𝕟𝕤-behaviour {n = n} f e₀ e) (𝕔𝕠𝕟𝕤s-behaviour {n = n} {k = n'} f e₀ es')
+
+-- @generated I₂
+abbrev pub I₂ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → ◌＝◌ {0} {X = 𝟚} (f (◌-◌ {n = n} ₀ (evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n))))) (f (◌-◌ {n = n} ₀ (evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f O))) {k = n} (ε-formula n))))
+I₂ n f = ap {0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = 𝟚} (λ x. f (◌-◌ {n = n} ₀ x)) {x = evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n))} {x' = evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f O))) {k = n} (ε-formula n)} (𝕔𝕠𝕟𝕤s-behaviour {n = n} {k = n} f O (ε-formula n))
+
+-- @generated c₀₁
+abbrev pub c₀₁ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → E (succ n)
+c₀₁ n f = 𝕗 (◌-◌ {n = n} O (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n)))
+
+-- @generated c₀-property
+abbrev pub c₀-property : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (rec : (f' : ◌^◌ {0} 𝟚 n → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f' {k = n} (ε-formula n)) (ε {n = n} f')) → ◌＝◌ {0} {X = 𝟚} (eval {n = succ n} f (c₀₁ n f)) (b₀₂ n f)
+c₀-property n f rec = ◌＝⟨◌⟩◌ {0} {X = 𝟚} (f (◌-◌ {n = n} ₀ (evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} O (ε-formula n))))) {y = f (◌-◌ {n = n} ₀ (evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f O))) {k = n} (ε-formula n)))} {z = b₀₂ n f} (I₂ n f) (◌＝⟨◌⟩◌ {0} {X = 𝟚} (f (◌-◌ {n = n} ₀ (evals {n = n} (λ x. f (◌-◌ {n = n} ₀ x)) {k = n} (ε-formula n)))) {y = f (◌-◌ {n = n} ₀ (ε {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} ₀))))} {z = b₀₂ n f} (II₂ n f rec) (refl {x = b₀₂ n f}))
+
+-- @generated III
+abbrev pub III : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (rec : (f' : ◌^◌ {0} 𝟚 n → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f' {k = n} (ε-formula n)) (ε {n = n} f')) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f) (evals {n = n} (λ x. f (◌-◌ {n = n} (eval {n = succ n} f (c₀₁ n f)) x)) {k = n} (ε-formula n))) (◌-◌ {n = n} (b₀₂ n f) (evals {n = n} (λ x. f (◌-◌ {n = n} (b₀₂ n f) x)) {k = n} (ε-formula n)))
+III n f rec = ap {0, 0} {X = 𝟚} {Y = ◌^◌ {0} 𝟚 (succ n)} (λ -'. ◌-◌ {n = n} (b₀₂ n f) (evals {n = n} (λ x. f (◌-◌ {n = n} -' x)) {k = n} (ε-formula n))) {x = eval {n = succ n} f (c₀₁ n f)} {x' = b₀₂ n f} (c₀-property n f rec)
+
+-- @generated II₃
+abbrev pub II₃ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f) (evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₁ n f) (ε-formula n)))) (◌-◌ {n = n} (b₀₂ n f) (evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f (c₀₁ n f)))) {k = n} (ε-formula n)))
+II₃ n f = ap {0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f)) {x = evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₁ n f) (ε-formula n))} {x' = evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f (c₀₁ n f)))) {k = n} (ε-formula n)} (𝕔𝕠𝕟𝕤s-behaviour {n = n} {k = n} f (c₀₁ n f) (ε-formula n))
+
+-- @generated I₃
+abbrev pub I₃ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (rec : (f' : ◌^◌ {0} 𝟚 n → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f' {k = n} (ε-formula n)) (ε {n = n} f')) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (eval {n = succ n} f (c₀₁ n f)) (evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₁ n f) (ε-formula n)))) (◌-◌ {n = n} (b₀₂ n f) (evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₁ n f) (ε-formula n))))
+I₃ n f rec = ap {0, 0} {X = 𝟚} {Y = ◌^◌ {0} 𝟚 (succ n)} (λ -'. ◌-◌ {n = n} -' (evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₁ n f) (ε-formula n)))) {x = eval {n = succ n} f (c₀₁ n f)} {x' = b₀₂ n f} (c₀-property n f rec)
+
+-- @generated γ₁
+abbrev pub γ₁ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (rec : (f' : ◌^◌ {0} 𝟚 n → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f' {k = n} (ε-formula n)) (ε {n = n} f')) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (evals {n = succ n} f {k = succ n} (ε-formula (succ n))) (ε {n = succ n} f)
+γ₁ n f rec = let r = evals {n = succ n} f {k = n} (𝕔𝕠𝕟𝕤s {n = n} {k = n} (c₀₁ n f) (ε-formula n)) in let r' = evals {n = n} (λ x. f (◌-◌ {n = n} (b₀₂ n f) x)) {k = n} (ε-formula n) in ◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (eval {n = succ n} f (c₀₁ n f)) r) {y = ◌-◌ {n = n} (b₀₂ n f) r} {z = ε {n = succ n} f} (I₃ n f rec) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f) r) {y = ◌-◌ {n = n} (b₀₂ n f) (evals {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (eval {n = succ n} f (c₀₁ n f)))) {k = n} (ε-formula n))} {z = ε {n = succ n} f} (II₃ n f) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f) (evals {n = n} (λ x. f (◌-◌ {n = n} (eval {n = succ n} f (c₀₁ n f)) x)) {k = n} (ε-formula n))) {y = ◌-◌ {n = n} (b₀₂ n f) r'} {z = ε {n = succ n} f} (III n f rec) (◌＝⟨◌⟩◌ {0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌-◌ {n = n} (b₀₂ n f) r') {y = ◌-◌ {n = n} (b₀₂ n f) (ε {n = n} (◌∘◌ {0, 0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = ◌^◌ {0} 𝟚 (succ n)} {Z = λ x. 𝟚} f (cons {0} {X = 𝟚} {n = n} (b₀₂ n f))))} {z = ε {n = succ n} f} (IV n f rec) (refl {x = ε {n = succ n} f}))))
+
+-- @generated ε-formula-lemma
+abbrev pub ε-formula-lemma : (n : ℕ) → (f : ◌^◌ {0} 𝟚 n → 𝟚) → ◌＝◌ {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f {k = n} (ε-formula n)) (ε {n = n} f)
+ε-formula-lemma zero f = refl {x = evals {n = zero} f {k = zero} (ε-formula zero)}
+ε-formula-lemma (succ n) f = γ₁ n f (λ f'. ε-formula-lemma n f')
+
+-- @generated δ
+abbrev pub δ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 n → 𝟚) → (x : is-putative-root {0} {X = ◌^◌ {0} 𝟚 n} (ε {n = n} f) f) → is-putative-root {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f {k = n} (ε-formula n)) f
+δ n f i ρ = ◌＝⟨◌⟩◌ {0} {X = 𝟚} (f (evals {n = n} f {k = n} (ε-formula n))) {y = f (ε {n = n} f)} {z = ₀} (ap {0, 0} {X = ◌^◌ {0} 𝟚 n} {Y = 𝟚} f {x = evals {n = n} f {k = n} (ε-formula n)} {x' = ε {n = n} f} (ε-formula-lemma n f)) (◌＝⟨◌⟩◌ {0} {X = 𝟚} (f (ε {n = n} f)) {y = ₀} {z = ₀} (i ρ) (refl {x = ₀}))
+
+-- @generated γ₂
+abbrev pub γ₂ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 n → 𝟚) → is-putative-root {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f {k = n} (ε-formula n)) f
+γ₂ n f = δ n f (ε-gives-putative-root {n = n} f)
+
+-- @generated ε-formula-theorem
+abbrev pub ε-formula-theorem : (n : ℕ) → (f : ◌^◌ {0} 𝟚 n → 𝟚) → is-putative-root {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f {k = n} (ε-formula n)) f
+ε-formula-theorem n f = γ₂ n f
+
+-- @generated putative-root-formula-theorem
+abbrev pub putative-root-formula-theorem : (n : ℕ) → Sigma {0, 0} (◌^◌ {0} (E n) n) (λ es'. (f : ◌^◌ {0} 𝟚 n → 𝟚) → is-putative-root {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f {k = n} es') f)
+putative-root-formula-theorem n = record { pr₁ = ε-formula n ; pr₂ = ε-formula-theorem n }
+
 -- @generated II₁
 abbrev pub II₁ : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → (x : ◌＝◌ {0} {X = 𝟚} (f (ε {n = n} f)) ₀) → has-root {0} {X = ◌^◌ {0} 𝟚 n} f
 II₁ {n = n} f p = record { pr₁ = ε {n = n} f ; pr₂ = p }
@@ -136,6 +484,10 @@ I₁ {n = n} f = ε-gives-putative-root {n = n} f
 -- @generated root-existence-criterion
 abbrev pub root-existence-criterion : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → ◌↔◌ {0, 0} (has-root {0} {X = ◌^◌ {0} 𝟚 n} f) (is-root {0} {X = ◌^◌ {0} 𝟚 n} (ε {n = n} f) f)
 root-existence-criterion {n = n} f = record { pr₁ = I₁ {n = n} f ; pr₂ = II₁ {n = n} f }
+
+-- @generated ε-formula'-theorem
+abbrev pub ε-formula'-theorem : (n : ℕ) → (f : ◌^◌ {0} 𝟚 n → 𝟚) → is-putative-root {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f {k = n} (ε-formula' n)) f
+ε-formula'-theorem n f = transport {0, 0} {X = ◌^◌ {0} (E n) n} (λ x. is-putative-root {0} {X = ◌^◌ {0} 𝟚 n} (evals {n = n} f {k = n} x) f) {x = ε-formula n} {y = ε-formula' n} (◌⁻¹ {0} {X = ◌^◌ {0} (E n) n} {x = ε-formula' n} {y = ε-formula n} (formulas-are-equal n)) (ε-formula-theorem n f)
 
 -- @generated b₀₄
 abbrev pub b₀₄ : (n : ℕ) → (f : ◌^◌ {0} 𝟚 (succ n) → 𝟚) → (xs : ◌^◌ {0} 𝟚 (succ n)) → (lower_bound : is-roots-lower-bound {0, 0} {X = ◌^◌ {0} 𝟚 (succ n)} (◌≤₂ₗₑₓ◌ {n = succ n}) f xs) → 𝟚

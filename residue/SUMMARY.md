@@ -1,10 +1,6 @@
 # Residue of the generated cubical library
 
-Written by 'agda2antt residue' from antt's own report on each module.
-admitted = checked by the kernel; rejected = antt refused the
-declaration itself; holes = the translator left a '?'; blocked =
-rejected only because something it uses was not admitted. Each module's
-rows are in residue/<Module>.tsv.
+Written by 'agda2antt residue' from antt's own report on each module. admitted = checked by the kernel; rejected = antt refused the declaration itself; holes = the translator left a '?'; blocked = rejected only because something it uses was not admitted. Each module's rows are in residue/<Module>.tsv.
 
 | module | declarations | admitted | rejected | holes | blocked |
 |---|---|---|---|---|---|
@@ -420,7 +416,7 @@ rows are in residue/<Module>.tsv.
 | Games.Examples.search | 8 | 8 | 0 | 0 | 0 |
 | Games.FiniteHistoryDependent | 56 | 56 | 0 | 0 | 0 |
 | Games.FiniteHistoryDependentMonadic | 404 | 404 | 0 | 0 | 0 |
-| Games.FiniteHistoryDependentRelativeMonadic | 415 | 232 | 0 | 0 | 183 |
+| Games.FiniteHistoryDependentRelativeMonadic | 412 | 412 | 0 | 0 | 0 |
 | Games.OptimalPlays | 18 | 18 | 0 | 0 | 0 |
 | Games.SequenceJ-via-SequenceK | 24 | 24 | 0 | 0 | 0 |
 | Games.TicTacToe0 | 53 | 53 | 0 | 0 | 0 |
@@ -430,12 +426,12 @@ rows are in residue/<Module>.tsv.
 | Groups.Aut | 20 | 20 | 0 | 0 | 0 |
 | Groups.Cokernel.cokernel | 12 | 12 | 0 | 0 | 0 |
 | Groups.Cokernel | 31 | 31 | 0 | 0 | 0 |
-| Groups.Free.Defs.FreeGroupInterface | 56 | 30 | 0 | 0 | 26 |
+| Groups.Free.Defs.FreeGroupInterface | 68 | 68 | 0 | 0 | 0 |
 | Groups.Free.Defs.free-group-construction-reduction | 46 | 46 | 0 | 0 | 0 |
-| Groups.Free.Defs.free-group-construction | 469 | 463 | 0 | 0 | 6 |
+| Groups.Free.Defs.free-group-construction | 463 | 463 | 0 | 0 | 0 |
 | Groups.Free.Defs.resize-free-group | 73 | 73 | 0 | 0 | 0 |
-| Groups.Free.Defs.resize-universal-map | 134 | 110 | 0 | 0 | 24 |
-| Groups.Free | 22 | 18 | 0 | 0 | 4 |
+| Groups.Free.Defs.resize-universal-map | 152 | 152 | 0 | 0 | 0 |
+| Groups.Free | 22 | 22 | 0 | 0 | 0 |
 | Groups.GroupActions.from-automorphism | 3 | 3 | 0 | 0 | 0 |
 | Groups.GroupActions | 86 | 86 | 0 | 0 | 0 |
 | Groups.GroupStructureGivesEM | 47 | 47 | 0 | 0 | 0 |
@@ -454,7 +450,7 @@ rows are in residue/<Module>.tsv.
 | Groups.ModularGroup.Type' | 18 | 18 | 0 | 0 | 0 |
 | Groups.ModularGroup.UniversalProperty | 46 | 46 | 0 | 0 | 0 |
 | Groups.MoreGroupsArticle.Defs.examples | 5 | 5 | 0 | 0 | 0 |
-| Groups.MoreGroupsArticle | 243 | 231 | 2 | 0 | 10 |
+| Groups.MoreGroupsArticle | 243 | 241 | 2 | 0 | 0 |
 | Groups.Opposite | 5 | 5 | 0 | 0 | 0 |
 | Groups.Quotient.GroupQuotient | 39 | 39 | 0 | 0 | 0 |
 | Groups.Quotient | 8 | 8 | 0 | 0 | 0 |
@@ -541,7 +537,7 @@ rows are in residue/<Module>.tsv.
 | Integers.Type' | 31 | 31 | 0 | 0 | 0 |
 | Iterative.Finite | 51 | 51 | 0 | 0 | 0 |
 | Iterative.Multisets-Addendum | 79 | 79 | 0 | 0 | 0 |
-| Iterative.Multisets-HFLO | 67 | 56 | 1 | 0 | 10 |
+| Iterative.Multisets-HFLO | 70 | 70 | 0 | 0 | 0 |
 | Iterative.Multisets-IdentificationExample | 9 | 9 | 0 | 0 | 0 |
 | Iterative.Multisets | 43 | 43 | 0 | 0 | 0 |
 | Iterative.Ordinals-Addendum | 5 | 5 | 0 | 0 | 0 |
@@ -863,7 +859,7 @@ rows are in residue/<Module>.tsv.
 | MGS.Unique-Existence | 21 | 21 | 0 | 0 | 0 |
 | MGS.Univalence.example-of-a-nonset | 9 | 9 | 0 | 0 | 0 |
 | MGS.Univalence | 9 | 9 | 0 | 0 | 0 |
-| MGS.Universe-Lifting | 87 | 83 | 0 | 2 | 2 |
+| MGS.Universe-Lifting | 87 | 87 | 0 | 0 | 0 |
 | MGS.Yoneda | 53 | 53 | 0 | 0 | 0 |
 | MGS.hlevels | 37 | 37 | 0 | 0 | 0 |
 | MLTT.AlternativePlus | 1 | 1 | 0 | 0 | 0 |
@@ -1192,9 +1188,8 @@ rows are in residue/<Module>.tsv.
 | Quotient.Large-Variation.quotient | 132 | 132 | 0 | 0 | 0 |
 | Quotient.Large-Variation | 8 | 8 | 0 | 0 | 0 |
 | Quotient.Large | 3 | 3 | 0 | 0 | 0 |
-| Quotient.Type'.Defs.general-set-quotients-exist | 245 | 244 | 0 | 1 | 0 |
-| Quotient.Type'.Defs | 13 | 13 | 0 | 0 | 0 |
-| Quotient.Type' | 11 | 8 | 0 | 2 | 1 |
+| Quotient.Type'.general-set-quotients-exist | 244 | 244 | 0 | 0 | 0 |
+| Quotient.Type' | 23 | 21 | 0 | 2 | 0 |
 | Rationals.Abs | 123 | 123 | 0 | 0 | 0 |
 | Rationals.Addition | 38 | 38 | 0 | 0 | 0 |
 | Rationals.Extension | 83 | 83 | 0 | 0 | 0 |
@@ -1222,13 +1217,13 @@ rows are in residue/<Module>.tsv.
 | Relations.ChurchRosser | 18 | 18 | 0 | 0 | 0 |
 | Relations.SRTclosure.psrt | 8 | 8 | 0 | 0 | 0 |
 | Relations.SRTclosure | 42 | 42 | 0 | 0 | 0 |
-| RelativeMonadOnStructuredTypes.Definition.Defs.Relative-Monad | 16 | 12 | 0 | 0 | 4 |
+| RelativeMonadOnStructuredTypes.Definition.Defs.Relative-Monad | 12 | 12 | 0 | 0 | 0 |
 | RelativeMonadOnStructuredTypes.Definition.Defs.relative-T-definitions | 32 | 32 | 0 | 0 | 0 |
 | RelativeMonadOnStructuredTypes.Definition.Defs | 15 | 15 | 0 | 0 | 0 |
 | RelativeMonadOnStructuredTypes.Definition.relative-α-definitions | 40 | 40 | 0 | 0 | 0 |
-| RelativeMonadOnStructuredTypes.Definition | 115 | 101 | 0 | 0 | 14 |
+| RelativeMonadOnStructuredTypes.Definition | 109 | 101 | 0 | 0 | 8 |
 | RelativeMonadOnStructuredTypes.J-transf.relative-JT-definitions | 52 | 52 | 0 | 0 | 0 |
-| RelativeMonadOnStructuredTypes.J-transf | 63 | 59 | 0 | 0 | 4 |
+| RelativeMonadOnStructuredTypes.J-transf | 59 | 59 | 0 | 0 | 0 |
 | RelativeMonadOnStructuredTypes.NELWR | 11 | 11 | 0 | 0 | 0 |
 | RelativeMonadOnStructuredTypes.OneSigmaStructure.Defs.𝟙-Σ-structure | 6 | 5 | 0 | 1 | 0 |
 | RelativeMonadOnStructuredTypes.OneSigmaStructure.Defs | 2 | 2 | 0 | 0 | 0 |
@@ -1545,7 +1540,7 @@ rows are in residue/<Module>.tsv.
 | UF.Truncations | 6 | 6 | 0 | 0 | 0 |
 | UF.UA-FunExt | 49 | 49 | 0 | 0 | 0 |
 | UF.Univalence | 65 | 65 | 0 | 0 | 0 |
-| UF.UniverseEmbedding | 69 | 65 | 0 | 2 | 2 |
+| UF.UniverseEmbedding | 69 | 69 | 0 | 0 | 0 |
 | UF.Universes | 15 | 15 | 0 | 0 | 0 |
 | UF.Yoneda | 118 | 118 | 0 | 0 | 0 |
 | Various.CantorTheoremForEmbeddings | 7 | 7 | 0 | 0 | 0 |
@@ -1576,7 +1571,7 @@ rows are in residue/<Module>.tsv.
 | Various.Pataraia-Taylor.Defs | 7 | 7 | 0 | 0 | 0 |
 | Various.Pataraia-Taylor | 9 | 9 | 0 | 0 | 0 |
 | Various.Pataraia | 1 | 1 | 0 | 0 | 0 |
-| Various.RootsOfBooleanFunctions | 105 | 44 | 7 | 0 | 54 |
+| Various.RootsOfBooleanFunctions | 120 | 120 | 0 | 0 | 0 |
 | Various.UnivalenceFromScratch | 24 | 24 | 0 | 0 | 0 |
 | W.Numbers | 85 | 85 | 0 | 0 | 0 |
 | W.Paths.weaker-notion-of-path | 5 | 5 | 0 | 0 | 0 |
@@ -1647,7 +1642,7 @@ rows are in residue/<Module>.tsv.
 | gist.2-injective-types | 77 | 77 | 0 | 0 | 0 |
 | gist.Ackermann | 12 | 12 | 0 | 0 | 0 |
 | gist.DependentlyTypedTensors.Tensor | 22 | 22 | 0 | 0 | 0 |
-| gist.Hydra | 37 | 1 | 2 | 0 | 34 |
+| gist.Hydra | 59 | 59 | 0 | 0 | 0 |
 | gist.InjectivesVersusAlgebras.lifting-algebras-as-categories | 35 | 35 | 0 | 0 | 0 |
 | gist.InjectivesVersusAlgebras.pullback-naturality-for-ainjectivity-induced-by-aflabbiness | 24 | 24 | 0 | 0 | 0 |
 | gist.InjectivesVersusAlgebras.pullback-naturality-for-Σ-and-Π | 20 | 20 | 0 | 0 | 0 |
@@ -1671,4 +1666,4 @@ rows are in residue/<Module>.tsv.
 | gist.transport-discussion.discussion | 14 | 14 | 0 | 0 | 0 |
 | gist.transport-discussion | 16 | 16 | 0 | 0 | 0 |
 | gist.wrong-proofs | 5 | 5 | 0 | 0 | 0 |
-| **total** | 59225 | 58783 | 16 | 18 | 408 |
+| **total** | 59270 | 59213 | 6 | 13 | 38 |

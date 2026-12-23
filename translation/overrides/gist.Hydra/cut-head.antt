@@ -1,0 +1,10 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Id use ap, transport, ◌⁻¹, ◌∙◌
+from VibeTopology.MLTT.List use xis-not-cons
+from VibeTopology.Ordinals.Notions use acc, is-accessible
+
+-- OVERRIDE (hand-written): the list of heads of Node (h ∷ hs) is h followed by the list of
+-- heads of the mutual copy of hs (see Hydra.antt), which is hs only up to a proof.
+abbrev pub cut-head : (n : ℕ) → (turn : ℕ) → (h : Hydra) → (hs : List {0} Hydra) → (rec₁ : (y : Hydra) → ◌⊲◌ y (Node (◌∷◌ h hs)) → is-accessible {0, 0} {X = Hydra} ◌⊲◌ y) → HeadLocation (Node (◌∷◌ h hs))
+cut-head n turn h hs rec₁ = leftmost-head (Node (◌∷◌ h hs)) (λ p. xis-not-cons {0} {X = Hydra} h (Hydras-to-list (Hydras-of-list hs)) (◌⁻¹ {0} {X = List {0} Hydra} (ap {0, 0} {X = Hydra} {Y = List {0} Hydra} heads p)))

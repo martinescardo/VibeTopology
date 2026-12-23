@@ -1,0 +1,6 @@
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Two use ₀, 𝟚
+
+-- OVERRIDE (hand-written): evals, E-evals after Es-of, over the mutual copy of E, defined in E.antt.
+abbrev pub evals : {n : ℕ} → (f : ◌^◌ {0} 𝟚 n → 𝟚) → {k : ℕ} → (x : ◌^◌ {0} (E n) k) → ◌^◌ {0} 𝟚 k
+evals f v = E-evals f (Es-of v)

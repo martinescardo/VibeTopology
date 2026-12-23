@@ -138,10 +138,25 @@ type being defined inside another type, as a vector or a list of it.
 They are the formulas `E` of
 [`Various.RootsOfBooleanFunctions`](html/Various.RootsOfBooleanFunctions.html),
 whose constructor `𝕗` takes a vector of formulas, `Hydra` of
-[`gist.Hydra`](html/gist.Hydra.html), whose heads are a list of hydras, and `𝕊` of
-[`Iterative.Multisets-HFLO`](html/Iterative.Multisets-HFLO.html). AnTT asks a constructor to mention the type
-directly, so these wait for nested types in AnTT, together with what is
-built on them.
+[`gist.Hydra`](html/gist.Hydra.html), whose heads are a list of hydras,
+and `𝕊` of
+[`Iterative.Multisets-HFLO`](html/Iterative.Multisets-HFLO.html). AnTT
+asks a constructor to mention the type directly, and its documentation
+advises declaring a copy of the collection with the type, in one mutual
+block. The hand repairs do this, and make each original constructor a
+function that converts the collection into the copy.
+
+A function that Agda defines together with its form on lists or
+vectors, as `eval` with `evals`, then recurses through the two types of
+the block, `E` and its vectors `Es`, which AnTT checks as one structural
+recursion. The well foundedness of the battle relation of `Hydra` is
+proved in the same way, by `Hydra-wf` and `Hydra-wfs`. Its
+where-function, which Agda accepts by a recursion on two accessibility
+proofs in lexicographic order, became a function that recurses on the
+second and takes the hypothesis on the first as an argument, given by a
+function that recurses on the first.
+[`docs/hand-repairs.md`](docs/hand-repairs.md#nested-data-types)
+describes the three repairs.
 
 ## What this shows
 

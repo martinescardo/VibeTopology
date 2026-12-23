@@ -658,3 +658,28 @@ The changes made since, for [`source/Ordinals`](../source/Ordinals/):
   [`right-unitor`](../html/deprecated.Categories.NaturalTransformation.html#61640),
   [`associator`](../html/deprecated.Categories.NaturalTransformation.html#9956)
   and their inverses, and what rests on them.
+- `levelfun.rs` copies a declaration that takes several functions on
+  levels at any mix of closed and open ones (2026-12-23). Before, a
+  call at a function with a free part, such as λ 𝓤 → 𝓤 ⁺ ⊔ 𝓦₀, got
+  its copy only when the declaration took a single function on levels.
+  `path-sequenceₛ` of `Games.FiniteHistoryDependentRelativeMonadic`
+  takes two, the function of the monad of its module and that of its
+  own monad, and `sequenceᴶᵀ` calls it with the first at `_⁺` and the
+  second at the function of the J-transformer of that monad, an open
+  one. The copies of module applications in `Groups.Free` take two in
+  the same way. A closed function is now put in and taken out of the
+  calls, as before, and an open one keeps its binder, now of its part,
+  a level. A copy at different functions takes the suffixes of all of
+  them, as `path-sequenceₛ⁼ᵖ⁼`. This admits 274 declarations: 180 of
+  the Games module, 84 of `Groups.Free` and 10 of
+  `Groups.MoreGroupsArticle`.
+- `levelfun.rs` puts the free part of an open function in inside a
+  universe too, and binds it by a pattern in a definition whose clause
+  has none (2026-12-23). The level of a universe is not reached by the
+  pass that rewrites terms, so in the copies of `q` of
+  `UF.UniverseEmbedding` and `MGS.Universe-Lifting` at open functions
+  the function stayed applied inside `𝓤 ⊔ ℓ 𝓥 ̇`. And
+  `Definition-2-4 = general-set-quotients-exist` of
+  `Groups.MoreGroupsArticle` has a clause without patterns, so its open
+  copy bound the part by a λ, which was left checked against a universe
+  once the level went to the front of the signature.

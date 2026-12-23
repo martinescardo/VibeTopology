@@ -1,0 +1,12 @@
+from VibeTopology.Agda.Builtin.List use List, [], ◌∷◌
+from VibeTopology.Agda.Builtin.Nat use succ, zero, ℕ
+from VibeTopology.MLTT.Empty use 𝟘-elim
+
+-- OVERRIDE (hand-written): Agda's clauses match the head of the list on the constructor Node,
+-- which is a function over the mutual copy here (see Hydra.antt). The location fixes that head,
+-- so the clauses leave it as _, and the recursion goes down the location.
+abbrev pub cut₁ : (x : ℕ) → (hs : List {0} Hydra) → (x' : HeadLocation₁ hs) → List {0} Hydra
+cut₁ n [] l = 𝟘-elim {0, 0} {A = List {0} Hydra} (HeadLocation₁-gives-is-non-empty {hs = []} l)
+cut₁ n (◌∷◌ h hs') (next₁ l) = ◌∷◌ h (cut₁ n hs' l)
+cut₁ n (◌∷◌ _ hs') (here₀ {hs = hs} l) = cons-mult {0} {X = Hydra} (Node (cut₀ hs l)) (succ n) hs'
+cut₁ n (◌∷◌ _ hs') (here₁ {hs = hs} l) = ◌∷◌ (Node (cut₁ n hs l)) hs'
