@@ -20,7 +20,10 @@ as Anthropic provides it.
 ## Changes to TypeTopology
 
 They are made to a copy of TypeTopology at version [949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/), and
-[`translation/regen.sh`](../translation/regen.sh) applies them.
+[`translation/regen.sh`](../translation/regen.sh) applies them. Together
+they change 12 modules, and
+[`typetopology-changes.diff`](typetopology-changes.diff) gathers them in
+one diff.
 
 1. **The built-in types**
    ([`builtins.patch`](../translation/builtins.patch), 8 modules:

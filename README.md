@@ -274,6 +274,11 @@ hand repairs. All of them are gathered in one place in
 
 ### Changes to TypeTopology before translating
 
+The three patches below change 12 modules of TypeTopology, and
+[`docs/typetopology-changes.diff`](docs/typetopology-changes.diff)
+gathers them in one diff against version
+[949fc5d5](https://github.com/martinescardo/TypeTopology/tree/949fc5d5/).
+
 - **The built-in types**, [`builtins.patch`](translation/builtins.patch).
   Agda binds each built-in notion, such as natural numbers and lists,
   once in a session, and the translator needs them bound to Agda's own
@@ -490,7 +495,8 @@ The library is made with 2.8.0, which keeps them by name.
   - [`builtins.patch`](translation/builtins.patch),
     [`ir-codes.patch`](translation/ir-codes.patch) and
     [`splitting.patch`](translation/splitting.patch), the changes made to
-    TypeTopology before translating;
+    TypeTopology before translating, together in
+    [`docs/typetopology-changes.diff`](docs/typetopology-changes.diff);
   - [`SPELLINGS.tsv`](translation/SPELLINGS.tsv), the names spelled
     differently;
   - [`overrides/`](translation/overrides/), the hand repairs, and
@@ -525,6 +531,9 @@ The library is made with 2.8.0, which keeps them by name.
 - [`docs/`](docs/) tells how the translation was done:
   - [`changes-needed.md`](docs/changes-needed.md), every change needed,
     in one place;
+  - [`typetopology-changes.diff`](docs/typetopology-changes.diff), the
+    changes made to TypeTopology before translating, as one diff of its
+    12 modules;
   - [`hand-repairs.md`](docs/hand-repairs.md), each hand repair;
   - [`highlights.md`](docs/highlights.md), the milestones;
   - [`difficulties-and-decisions.md`](docs/difficulties-and-decisions.md),

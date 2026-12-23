@@ -1,0 +1,216 @@
+diff -ruN a/source/EffectfulForcing/MFPSAndVariations/LambdaCalculusVersionOfMFPS.lagda b/source/EffectfulForcing/MFPSAndVariations/LambdaCalculusVersionOfMFPS.lagda
+--- a/source/EffectfulForcing/MFPSAndVariations/LambdaCalculusVersionOfMFPS.lagda
++++ b/source/EffectfulForcing/MFPSAndVariations/LambdaCalculusVersionOfMFPS.lagda
+@@ -291,8 +291,7 @@
+ 
+ module examples where
+ 
+- open import MLTT.Athenian using (List)
+- open List
++ open import MLTT.Athenian using (List ; [] ; _∷_)
+ 
+  max : ℕ → ℕ → ℕ
+  max 0        y        = y
+diff -ruN a/source/Integers/Type.lagda b/source/Integers/Type.lagda
+--- a/source/Integers/Type.lagda
++++ b/source/Integers/Type.lagda
+@@ -28,13 +28,7 @@
+ 
+ \begin{code}
+ 
+-data ℤ : 𝓤₀ ̇ where
+- pos     : ℕ → ℤ
+- negsucc : ℕ → ℤ
+-
+-{-# BUILTIN INTEGER       ℤ       #-}
+-{-# BUILTIN INTEGERPOS    pos     #-}
+-{-# BUILTIN INTEGERNEGSUC negsucc #-}
++open import Agda.Builtin.Int public using (pos) renaming (Int to ℤ ; negsuc to negsucc)
+ 
+ \end{code}
+ 
+diff -ruN a/source/MLTT/Bool.lagda b/source/MLTT/Bool.lagda
+--- a/source/MLTT/Bool.lagda
++++ b/source/MLTT/Bool.lagda
+@@ -8,12 +8,7 @@
+ 
+ open import MLTT.Spartan
+ 
+-data Bool : 𝓤₀ ̇ where
+- true false : Bool
+-
+-{-# BUILTIN BOOL  Bool  #-}
+-{-# BUILTIN FALSE false #-}
+-{-# BUILTIN TRUE  true  #-}
++open import Agda.Builtin.Bool public using (Bool ; true ; false)
+ 
+ true-is-not-false : true ≠ false
+ true-is-not-false p = transport f p ⋆
+diff -ruN a/source/MLTT/List.lagda b/source/MLTT/List.lagda
+--- a/source/MLTT/List.lagda
++++ b/source/MLTT/List.lagda
+@@ -18,13 +18,7 @@
+ open import UF.Base
+ open import UF.Subsingletons
+ 
+-data List {𝓤} (X : 𝓤 ̇ ) : 𝓤 ̇ where
+- [] : List X
+- _∷_ : X → List X → List X
+-
+-infixr 3 _∷_
+-
+-{-# BUILTIN LIST List #-}
++open import Agda.Builtin.List public using (List ; []) renaming (_∷_ to infixr 3 _∷_)
+ 
+ length : {X : 𝓤 ̇ } → List X → ℕ
+ length []       = 0
+diff -ruN a/source/MLTT/Maybe.lagda b/source/MLTT/Maybe.lagda
+--- a/source/MLTT/Maybe.lagda
++++ b/source/MLTT/Maybe.lagda
+@@ -8,11 +8,7 @@
+ 
+ open import MLTT.Spartan
+ 
+-data Maybe {𝓤 : Universe} (A : 𝓤 ̇ ) : 𝓤 ̇ where
+- Nothing : Maybe A
+- Just    : A → Maybe A
+-
+-{-# BUILTIN MAYBE Maybe #-}
++open import Agda.Builtin.Maybe public using (Maybe) renaming (nothing to Nothing ; just to Just)
+ 
+ Just-is-not-Nothing : {A : 𝓤 ̇ } {a : A} → Just a ≠ Nothing
+ Just-is-not-Nothing {𝓤} {A} p = transport f p ⋆
+diff -ruN a/source/MLTT/Natural-Numbers-Type.lagda b/source/MLTT/Natural-Numbers-Type.lagda
+--- a/source/MLTT/Natural-Numbers-Type.lagda
++++ b/source/MLTT/Natural-Numbers-Type.lagda
+@@ -8,10 +8,6 @@
+ 
+ open import MLTT.Universes
+ 
+-data ℕ : 𝓤₀ ̇  where
+- zero : ℕ
+- succ : ℕ → ℕ
+-
+-{-# BUILTIN NATURAL ℕ #-}
++open import Agda.Builtin.Nat public using (zero) renaming (Nat to ℕ ; suc to succ)
+ 
+ \end{code}
+diff -ruN a/source/Naturals/Addition.lagda b/source/Naturals/Addition.lagda
+--- a/source/Naturals/Addition.lagda
++++ b/source/Naturals/Addition.lagda
+@@ -18,7 +18,6 @@
+ _+ᴸ_ : ℕ → ℕ → ℕ
+ m +ᴸ n = n + m
+ 
+-{-# BUILTIN NATPLUS _+_ #-}
+ 
+ zero-right-neutral : (n : ℕ) → n + 0 ＝ n
+ zero-right-neutral n = refl
+diff -ruN a/source/Naturals/Multiplication.lagda b/source/Naturals/Multiplication.lagda
+--- a/source/Naturals/Multiplication.lagda
++++ b/source/Naturals/Multiplication.lagda
+@@ -28,7 +28,6 @@
+ 
+ infixl 32 _*_
+ 
+-{-# BUILTIN NATTIMES _*_ #-}
+ 
+ _*ᴸ_ : (x y : ℕ) → ℕ
+ x *ᴸ y = y * x
+diff -ruN a/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda b/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda
+--- a/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda
++++ b/source/Ordinals/InductiveRecursiveCodesInterpretations.lagda
+@@ -97,22 +97,25 @@
+ 
+ \begin{code}
+ 
+-data E : 𝓤₀ ̇
+-Δ : E → Ordᵀ
++data E' : Ordᵀ → 𝓤₁ ̇ where
++ ⌜𝟙⌝'   : E' 𝟙ᵒ
++ ⌜ω+𝟙⌝' : E' (succₒ ω)
++ _⌜+⌝'_ : (ν₀ ν₁ : Σ E') → E' (pr₁ ν₀ +ᵒ pr₁ ν₁)
++ _⌜×⌝'_ : (ν₀ ν₁ : Σ E') → E' (pr₁ ν₀ ×ᵒ pr₁ ν₁)
++ ⌜Σ⌝'   : (ν : Σ E') (A : ⟨ pr₁ ν ⟩ → Σ E') → E' (∑ (pr₁ ν) (λ x → pr₁ (A x)))
+ 
+-data E where
+- ⌜𝟙⌝   : E
+- ⌜ω+𝟙⌝ : E
+- _⌜+⌝_ : E → E → E
+- _⌜×⌝_ : E → E → E
+- ⌜Σ⌝   : (ν : E) → (⟨ Δ ν ⟩ → E) → E
++E : 𝓤₁ ̇
++E = Σ E'
+ 
+-Δ ⌜𝟙⌝         = 𝟙ᵒ
+-Δ ⌜ω+𝟙⌝       = succₒ ω
+-Δ (ν₀ ⌜+⌝ ν₁) = Δ ν₀ +ᵒ Δ ν₁
+-Δ (ν₀ ⌜×⌝ ν₁) = Δ ν₀ ×ᵒ Δ ν₁
+-Δ (⌜Σ⌝ ν A)   = ∑ (Δ ν) (Δ ∘ A)
++Δ : E → Ordᵀ
++Δ = pr₁
+ 
++pattern ⌜𝟙⌝         = (_ , ⌜𝟙⌝')
++pattern ⌜ω+𝟙⌝       = (_ , ⌜ω+𝟙⌝')
++pattern _⌜+⌝_ ν₀ ν₁ = (_ , ν₀ ⌜+⌝' ν₁)
++pattern _⌜×⌝_ ν₀ ν₁ = (_ , ν₀ ⌜×⌝' ν₁)
++pattern ⌜Σ⌝ ν A     = (_ , ⌜Σ⌝' ν A)
++
+ is-⌜+⌝ : E → 𝓤₀ ̇
+ is-⌜+⌝ ⌜𝟙⌝       = 𝟘
+ is-⌜+⌝ ⌜ω+𝟙⌝     = 𝟘
+@@ -879,7 +882,7 @@
+          → (A : ⟨ Δ ν ⟩ → E) (A' : ⟨ Δ ν' ⟩ → E)
+          → ((n : ℕ) → A (ρ ν n) ＝ A' (ρ ν' n))
+          → ⌜Σ⌝ ν A ＝ ⌜Σ⌝ ν' A'
+-  ⌜Σ⌝-＝ ν .ν refl A A' h = ap (⌜Σ⌝ ν) (dfunext (fe 𝓤₀ 𝓤₀) I)
++  ⌜Σ⌝-＝ ν .ν refl A A' h = ap (⌜Σ⌝ ν) (dfunext (fe 𝓤₀ 𝓤₁) I)
+    where
+     I : A ∼ A'
+     I x = A x               ＝⟨ ap A ((ρσ ν x)⁻¹) ⟩
+diff -ruN a/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda b/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda
+--- a/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda
++++ b/source/TypeTopology/CompactTotallySeparatedTypesArticle.lagda
+@@ -2586,7 +2586,7 @@
+ \begin{code}
+ 
+ -- def:E
+-Definition-7-1 : 𝓤₀ ̇
++Definition-7-1 : 𝓤₁ ̇
+ Definition-7-1 = IRC.E
+ 
+ Definition-7-1-Δ : IRC.E → Ordᵀ
+diff -ruN a/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda b/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda
+--- a/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda
++++ b/source/TypeTopology/CompactTotallySeparatedTypesExtendedAbstract.lagda
+@@ -1675,7 +1675,7 @@
+ \begin{code}
+ 
+ -- def:E
+-Definition-7-1 : 𝓤₀ ̇
++Definition-7-1 : 𝓤₁ ̇
+ Definition-7-1 = IRC.E
+ 
+ Definition-7-1-Δ : IRC.E → Ordᵀ
+diff -ruN a/source/UF/Size.lagda b/source/UF/Size.lagda
+--- a/source/UF/Size.lagda
++++ b/source/UF/Size.lagda
+@@ -910,8 +910,7 @@
+ 
+ Shulman's-Splitting-Construction : 𝓤ω
+ Shulman's-Splitting-Construction =
+- Fun-Ext
+- → {𝓤 𝓥 : Universe} {X : 𝓤 ̇ } {Y : 𝓥 ̇ }
++ {𝓤 𝓥 : Universe} {X : 𝓤 ̇ } {Y : 𝓥 ̇ }
+  → (ρ : retract Y of X)
+  → let f = section ρ ∘ retraction ρ in
+    let A = Σ a ꞉ (ℕ → X) , Π n ꞉ ℕ , f (a (succ n)) ＝ a n in
+@@ -938,7 +937,7 @@
+   A : 𝓦 ̇
+   A = Σ a ꞉ (ℕ → X') , Π n ꞉ ℕ , f (a (succ n)) ＝ a n
+   shulman-splitting : Σ ρ' ꞉ retract A of X' , section ρ' ∘ retraction ρ' ∼ f
+-  shulman-splitting = ssc fe ρ
++  shulman-splitting = ssc ρ
+ 
+   ρ' = pr₁ shulman-splitting
+   r' : X' → A

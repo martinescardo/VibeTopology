@@ -1843,3 +1843,9 @@ State at the pause:
   patches in translation/ applied to 949fc5d5 give it exactly.
   changes-needed.md said builtins.patch changes 7 modules; corrected to
   8, with the EffectfulForcing import described.
+- Committed and pushed 4975417 "builtins.patch changes eight modules".
+- docs/typetopology-changes.diff: the changes to TypeTopology as one
+  diff of its 12 modules against 949fc5d5 (26 lines added, 47 removed),
+  made from the copy behind the library; applied to 949fc5d5 it gives
+  that copy exactly. Linked from the README (map and "Changes to
+  TypeTopology before translating") and from changes-needed.md.
